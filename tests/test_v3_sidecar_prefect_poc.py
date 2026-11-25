@@ -11712,6 +11712,76 @@ _V3_06D_PROJECTION_AFTER_COMPLETION = {
     "checkpoint_count": 2,
 }
 
+#: The frozen synthetic flow and sole-task name of the additive V3-06E
+#: spawn-intent boundary — a distinct literal (never the 05F/05G, 06B,
+#: 06C, or 06D names), mirroring the fixture module's own constant, so
+#: every earlier reader assertion stays exact.
+_V3_06E_FLOW_AND_TASK_NAME = "daily-review-sidecar-spawn-intent"
+
+#: The one importable V3-06E deployment entrypoint of the same single
+#: fixture module (the dedicated proof-gated spawn-intent flow).
+_V3_06E_FLOW_ENTRYPOINT_ATTR = "v3_06e_issue_spawn_intent_flow"
+
+#: The additive V3-06E typed-port mode token of the test-owned request
+#: (the spawn-intent success row).
+_V3_06E_PORT_MODE = "issue_spawn_intent"
+
+#: The additive V3-06E lease-fence typed-port mode token of the
+#: test-owned request (the C4A zero-write fence rejection row; the port
+#: derives this row's C4A occurrence time from the durable lease_until
+#: while the preceding real C3C call keeps the request's valid leased
+#: instant).
+_V3_06E_FENCE_PORT_MODE = "issue_spawn_intent_lease_fence"
+
+#: The fixed committed disposition literal of the frozen c4a closed
+#: classification vocabulary (mirrored as a literal because no parent
+#: process imports the c4a module).
+_V3_06E_COMMITTED_DISPOSITION = "committed"
+
+#: The fixed zero-write fence disposition literal of the frozen c4a
+#: closed classification vocabulary (equality at the lease boundary, no
+#: grace window), mirrored as a literal for the same reason.
+_V3_06E_FENCE_DISPOSITION = "ownership_or_time_fence_rejected"
+
+#: The fixed absent-identifier literal of the 06E safe tuple for every
+#: zero-write C4A disposition (mirroring the fixture module's own
+#: constant; no sequence-3 checkpoint exists to name).
+_V3_06E_ABSENT_IDENTIFIER = ""
+
+#: The fixed opaque prefix of every service-minted spawn-intent
+#: idempotency key (the frozen c4a module's own literal, mirrored for
+#: the children's in-child key-shape boolean; the key value itself
+#: stays unexposed).
+_V3_06E_SPAWN_KEY_PREFIX = "drssik_"
+
+#: The fixed opaque prefix of every service-minted spawn-intent
+#: operation key (the frozen c4a module's own operation-key literal:
+#: the c4a service mints a distinct operation key for the one
+#: sequence-3 SPAWN INTENT row, where the c3c completion service
+#: reused the persisted prepare operation key; mirrored for the
+#: children's in-child row-aware key-shape boolean; the key value
+#: itself stays unexposed).
+_V3_06E_SPAWN_OPERATION_KEY_PREFIX = "drssop_"
+
+#: The fixed opaque prefix of every derived spawn-descriptor id (the
+#: frozen c4a module's own literal, mirrored for the 06E success row's
+#: evidence-shape assertion; the descriptor value itself stays
+#: unexposed).
+_V3_06E_DESCRIPTOR_ID_PREFIX = "drssd_"
+
+#: The frozen continuation-projection values of the durable prefix-3
+#: spawn-intent shape the 06E success row observes: the durable
+#: progress is spawn_intent_committed, the only projectable action
+#: reconciles or proves the current phase effect, and no sequence-4 or
+#: later row ever exists in this slice.
+_V3_06E_PROJECTION_AFTER_SPAWN_INTENT = {
+    "action": "reconcile_or_prove_current_phase_effect",
+    "phase": "spawn",
+    "progress": "spawn_intent_committed",
+    "prerequisite": "none",
+    "checkpoint_count": 3,
+}
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -14075,6 +14145,8 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.application.sidecar_prepare_effect_proof",
         # The one additive V3-06D module joins the same closed set.
         "trader.application.sidecar_prepare_completion",
+        # The one additive V3-06E module joins the same closed set too.
+        "trader.application.sidecar_spawn_intent",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14308,16 +14380,18 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     new_06c_modules = {"trader.application.sidecar_prepare_effect_proof"}
     # The one additive V3-06D module joins the same closed set too.
     new_06d_modules = {"trader.application.sidecar_prepare_completion"}
+    # The one additive V3-06E module joins the same closed set too.
+    new_06e_modules = {"trader.application.sidecar_spawn_intent"}
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
-    ) | {
+    ) | new_06e_modules | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
     }, sorted(trader_imports)
-    # No trader import ever sits at module level: every one of the six
-    # approved exact-module imports lives inside a function.
+    # No trader import ever sits at module level: every one of the
+    # nine approved exact-module imports lives inside a function.
     for node in tree.body:
         if isinstance(node, ast.Import):
             names = [alias.name for alias in node.names]
@@ -14481,13 +14555,14 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
     # The dedicated 06C flow: exactly one sole-task call, whose value
     # is the target of the flow's single assignment and the flow's
     # single return — the one bounded exposure channel of the fixed
-    # safe identifiers — and one of the fixture's exactly TWO
+    # safe identifiers — and one of the fixture's exactly THREE
     # deliberate result-persistence opt-ins (the pinned runtime keeps
     # flow returns in memory by default): the additive 06D completion
-    # flow persists its own fixed safe classification tuple through
-    # the same explicit rationale, so exactly these two flows' terminal
-    # states ever carry a persisted result the executor's single
-    # client read observes.
+    # flow and the additive V3-06E spawn-intent flow persist their own
+    # fixed safe classification tuples through the same explicit
+    # rationale, so exactly these three flows' terminal states ever
+    # carry a persisted result the executor's single client read
+    # observes.
     flow_decorators = [
         node
         for node in tree.body
@@ -14520,6 +14595,11 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
     assert persisting_flows == [
         "v3_06c_verify_prepare_effect_flow",
         "v3_06d_complete_prepare_flow",
+        # The one additive V3-06E spawn-intent flow joins the same
+        # closed persisting-flow set through the same explicit
+        # result-persistence rationale (its own dedicated boundary
+        # test pins its flow shape and safe tuple).
+        "v3_06e_issue_spawn_intent_flow",
     ], persisting_flows
     flow_06c = functions["v3_06c_verify_prepare_effect_flow"]
     flow_task_calls = [
@@ -15155,6 +15235,404 @@ def test_v3_06d_fixture_boundary_is_frozen() -> None:
         _V3_06A_V3_READER_CHILD_SOURCE,
     ):
         assert _V3_06D_COMPLETION_KEY_PREFIX in program
+
+
+def test_v3_06e_fixture_boundary_is_frozen() -> None:
+    # Static, runs everywhere (never imports the fixture module): the
+    # additive 06E proof-gated spawn-intent boundary inside the one 06A
+    # fixture module stays frozen — the one new real module path (the
+    # c4a spawn-intent module) joins the approved trader-import
+    # allowlist and nothing else, the dedicated 06E flow persists
+    # exactly its fixed safe classification tuple (the fixture's third
+    # deliberate result-persistence opt-in, the same explicit rationale
+    # as 06C/06D) and calls its sole task exactly once returning
+    # exactly that task call, the sole task makes exactly one typed
+    # ``port.issue_spawn_intent`` call, the typed port method keeps the
+    # frozen 06A guard order before its one spawn-helper call and
+    # routes exactly the two 06E mode tokens to it, and the one spawn
+    # helper reconstructs only the named isolated store, constructs
+    # exactly one real c3b verifier, one real c3c service, and one
+    # real c4a service, makes exactly one verify call over one
+    # ``VerifySidecarPrepareEffectRequest``, exactly one
+    # ``complete_prepare`` call whose single argument is one
+    # ``CompleteSidecarPrepareRequest`` construction, and exactly one
+    # ``issue_spawn_intent`` call whose single argument is one
+    # ``IssueSidecarSpawnIntentRequest`` construction whose
+    # ``prepare_completion`` value is the bare original ``completion``
+    # object the c3c call returned — never calling the repository's
+    # append, the producer, the assembler, the persistence service,
+    # any intent surface, or any later-stage spawn surface itself. The
+    # helper's single derivation branch derives the C4A lease-fence
+    # occurrence time from the strictly read durable
+    # ``baseline.parent_job.lease_until`` (failing closed when the
+    # parent holds no lease) while the preceding C3C call always keeps
+    # the request's parsed ``occurred_at`` — and its only return value
+    # is the fixed three-field safe classification tuple: the C4A
+    # typed disposition value plus, for the committed disposition only,
+    # the committed sequence-3 checkpoint id and semantic fingerprint,
+    # with the fixed absent literal for every zero-write disposition.
+    # The audited children never open the c4a module (it runs only
+    # inside the flow-run process through this fixture), and both
+    # child programs mirror the fixed spawn literals their assertions
+    # rely on.
+    source = (
+        PROJECT_ROOT / _V3_06A_FIXTURE_RELATIVE_PATH
+    ).read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=_V3_06A_FIXTURE_RELATIVE_PATH)
+    functions = {
+        node.name: node
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    # The frozen 06E surface literals.
+    assert '"daily-review-sidecar-spawn-intent"' in source
+    assert (
+        'FIXTURE_06E_ENTRYPOINT_ATTR = '
+        '"v3_06e_issue_spawn_intent_flow"' in source
+    )
+    assert 'PORT_MODE_ISSUE_SPAWN_INTENT = "issue_spawn_intent"' in source
+    assert '"issue_spawn_intent_lease_fence"' in source
+    assert "PORT_MODE_ISSUE_SPAWN_INTENT" in ast.unparse(
+        functions["_load_request"]
+    )
+    # The dedicated 06E flow: the third deliberate result-persistence
+    # opt-in persisting exactly the fixed safe classification tuple,
+    # exactly one sole-task call whose value is the target of the
+    # flow's single assignment and the flow's single return.
+    flow_06e_decorators = [
+        decorator
+        for decorator in functions[
+            "v3_06e_issue_spawn_intent_flow"
+        ].decorator_list
+        if isinstance(decorator, ast.Call)
+        and isinstance(decorator.func, ast.Attribute)
+        and decorator.func.attr == "flow"
+    ]
+    assert len(flow_06e_decorators) == 1, flow_06e_decorators
+    persist_keywords = [
+        keyword.value.value
+        for keyword in flow_06e_decorators[0].keywords
+        if keyword.arg == "persist_result"
+        and isinstance(keyword.value, ast.Constant)
+    ]
+    assert persist_keywords == [True], persist_keywords
+    flow_06e = functions["v3_06e_issue_spawn_intent_flow"]
+    flow_task_calls = [
+        node
+        for node in ast.walk(flow_06e)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "typed_sidecar_spawn_intent_task"
+    ]
+    assert len(flow_task_calls) == 1, flow_task_calls
+    flow_returns = [
+        node for node in flow_06e.body if isinstance(node, ast.Return)
+    ]
+    assert len(flow_returns) == 1, flow_returns
+    assert isinstance(flow_returns[0].value, ast.Name), flow_returns
+    flow_task_assignments = [
+        node
+        for node in flow_06e.body
+        if isinstance(node, ast.Assign)
+        and node.value is flow_task_calls[0]
+    ]
+    assert len(flow_task_assignments) == 1, flow_task_assignments
+    assert [target.id for target in flow_task_assignments[0].targets] == [
+        flow_returns[0].value.id
+    ]
+    # The sole 06E task: exactly one ``port.issue_spawn_intent()`` call
+    # on the injected port.
+    task_06e = functions["typed_sidecar_spawn_intent_task"]
+    port_spawn_calls = [
+        node.lineno
+        for node in ast.walk(task_06e)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "issue_spawn_intent"
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "port"
+    ]
+    assert len(port_spawn_calls) == 1, port_spawn_calls
+    # The typed port method: the frozen 06A guard order (request load,
+    # genuine-Prefect-runtime proof) before the one spawn-helper call,
+    # with the exact two 06E mode tokens routing to it.
+    port_spawn = functions["issue_spawn_intent"]
+    load_calls = [
+        node.lineno
+        for node in ast.walk(port_spawn)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_load_request"
+    ]
+    guard_calls = [
+        node.lineno
+        for node in ast.walk(port_spawn)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_require_prefect_runtime_available"
+    ]
+    helper_calls = [
+        node.lineno
+        for node in ast.walk(port_spawn)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_issue_spawn_intent_once"
+    ]
+    assert load_calls and guard_calls and helper_calls
+    assert max(load_calls) < min(helper_calls)
+    assert max(guard_calls) < min(helper_calls)
+    assert "PORT_MODE_ISSUE_SPAWN_INTENT" in ast.unparse(port_spawn)
+    assert "PORT_MODE_ISSUE_SPAWN_INTENT_LEASE_FENCE" in ast.unparse(
+        port_spawn
+    )
+    # The one spawn helper: exactly one store open of the proven
+    # request path, one real verifier construction, one verify call
+    # over one VerifySidecarPrepareEffectRequest, one real completion
+    # service construction and one complete_prepare call whose single
+    # argument is one CompleteSidecarPrepareRequest construction, and
+    # one real issuance service construction and one issue_spawn_intent
+    # call whose single argument is one IssueSidecarSpawnIntentRequest
+    # construction — and none of the surfaces whose authority belongs
+    # to the services or any later stage.
+    spawn_helper = functions["_issue_spawn_intent_once"]
+    store_opens = [
+        node.lineno
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "open"
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "CandidateStore"
+    ]
+    assert len(store_opens) == 1, store_opens
+    verifier_constructions = [
+        node.lineno
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarPrepareEffectVerifier"
+    ]
+    assert len(verifier_constructions) == 1, verifier_constructions
+    verify_calls = [
+        node
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "verify_prepare_effect"
+    ]
+    assert len(verify_calls) == 1
+    verify_call = verify_calls[0]
+    assert isinstance(verify_call.func, ast.Attribute)
+    assert isinstance(verify_call.func.value, ast.Call)
+    assert isinstance(verify_call.func.value.func, ast.Name)
+    assert (
+        verify_call.func.value.func.id == "SidecarPrepareEffectVerifier"
+    )
+    assert len(verify_call.args) == 1
+    assert isinstance(verify_call.args[0], ast.Call)
+    assert isinstance(verify_call.args[0].func, ast.Name)
+    assert (
+        verify_call.args[0].func.id == "VerifySidecarPrepareEffectRequest"
+    )
+    completion_service_constructions = [
+        node.lineno
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarPrepareCompletionService"
+    ]
+    assert len(completion_service_constructions) == 1, (
+        completion_service_constructions
+    )
+    complete_calls = [
+        node
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "complete_prepare"
+    ]
+    assert len(complete_calls) == 1
+    complete_call = complete_calls[0]
+    assert len(complete_call.args) == 1
+    assert isinstance(complete_call.args[0], ast.Call)
+    assert isinstance(complete_call.args[0].func, ast.Name)
+    assert (
+        complete_call.args[0].func.id == "CompleteSidecarPrepareRequest"
+    )
+    issuance_service_constructions = [
+        node.lineno
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarSpawnIntentIssuanceService"
+    ]
+    assert len(issuance_service_constructions) == 1, (
+        issuance_service_constructions
+    )
+    issue_calls = [
+        node
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "issue_spawn_intent"
+    ]
+    assert len(issue_calls) == 1
+    issue_call = issue_calls[0]
+    assert len(issue_call.args) == 1
+    assert isinstance(issue_call.args[0], ast.Call)
+    assert isinstance(issue_call.args[0].func, ast.Name)
+    assert (
+        issue_call.args[0].func.id == "IssueSidecarSpawnIntentRequest"
+    )
+    # The exact-original-completion rule: the issuance request's
+    # ``prepare_completion`` value is the bare ``completion`` name —
+    # the very object the one complete_prepare call returned, assigned
+    # by the helper's own single assignment of that call — so no
+    # serialization, copy, reconstruction, or second object can stand
+    # between the c3c result and the c4a request.
+    issue_request_keywords = {
+        keyword.arg: keyword.value
+        for keyword in issue_call.args[0].keywords
+    }
+    assert set(issue_request_keywords) == {
+        "prepare_completion",
+        "expected_attempt_count",
+        "occurred_at",
+        "claim_token",
+    }, sorted(issue_request_keywords)
+    assert isinstance(
+        issue_request_keywords["prepare_completion"], ast.Name
+    )
+    assert issue_request_keywords["prepare_completion"].id == "completion"
+    completion_assignments = [
+        node
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.Assign)
+        and node.value is complete_call
+    ]
+    assert len(completion_assignments) == 1, completion_assignments
+    assert [target.id for target in completion_assignments[0].targets] == [
+        "completion"
+    ]
+    for banned_call in (
+        "append_checkpoint",
+        "produce_daily_review_prepare_facts",
+        "assemble_sidecar_prepare_manifest",
+        "SidecarPreparePersistenceService",
+        "persist_prepare",
+        "SidecarNextIntentIssuanceService",
+        "issue_next_intent",
+        "sidecar_spawn_completion",
+        "SidecarSpawnCompletion",
+        "sidecar_spawn_attempt_request",
+        "SidecarSpawnAttemptRequest",
+        "sidecar_child_claim_store",
+        "SidecarChildClaimStore",
+    ):
+        assert banned_call not in ast.unparse(spawn_helper), banned_call
+    # The helper's exact trader import set: the c3c completion module,
+    # the c3b proof module, the c4a spawn-intent module, and the real
+    # store module — nothing else.
+    helper_trader_imports = {
+        node.module
+        for node in ast.walk(spawn_helper)
+        if isinstance(node, ast.ImportFrom)
+        and (node.module or "").startswith("trader")
+    }
+    assert helper_trader_imports == {
+        "trader.application.sidecar_prepare_completion",
+        "trader.application.sidecar_prepare_effect_proof",
+        "trader.application.sidecar_spawn_intent",
+        "trader.persistence.store",
+    }, sorted(helper_trader_imports)
+    # The one derivation branch: the lease-fence row's C4A occurrence
+    # time is the strictly read durable lease_until of the baseline
+    # occurrence's parent job — never the request text — failing
+    # closed on an unleased parent, while the preceding C3C call
+    # always keeps the request's parsed occurrence time. The helper's
+    # only port-mode conditional is this single branch: both modes
+    # otherwise share one unbranched code path.
+    helper_unparse = ast.unparse(spawn_helper)
+    assert (
+        helper_unparse.count("PORT_MODE_ISSUE_SPAWN_INTENT_LEASE_FENCE") == 1
+    ), "the spawn helper must carry exactly one fence branch"
+    assert (
+        "occurred_at = _parse_request_utc(request['occurred_at'])"
+        in helper_unparse
+    ), "the C3C call must keep the request's parsed occurrence time"
+    assert (
+        "lease_until = baseline.parent_job.lease_until" in helper_unparse
+    ), "the fence row must derive its C4A time from the durable lease_until"
+    assert "if lease_until is None:" in helper_unparse, (
+        "the fence derivation must fail closed on an unleased parent"
+    )
+    assert "spawn_occurred_at = lease_until" in helper_unparse
+    assert "occurred_at=occurred_at" in helper_unparse, (
+        "the CompleteSidecarPrepareRequest must carry the request's "
+        "parsed occurrence time directly"
+    )
+    # The helper's only return value: the fixed three-field safe
+    # classification tuple — the C4A typed disposition value plus the
+    # committed sequence-3 checkpoint id and semantic fingerprint for
+    # the committed disposition, the fixed absent literal otherwise —
+    # so neither the proof, the original completion object, the C4A
+    # request, nor the full C4A result crosses the port boundary.
+    helper_returns = [
+        node
+        for node in spawn_helper.body
+        if isinstance(node, ast.Return)
+    ]
+    assert len(helper_returns) == 1, helper_returns
+    return_value = helper_returns[0].value
+    assert isinstance(return_value, ast.Tuple), ast.unparse(return_value)
+    assert len(return_value.elts) == 3
+    assert ast.unparse(return_value.elts[0]) == "result.disposition.value"
+    for conditional_elt, committed_path in (
+        (return_value.elts[1], "spawn_checkpoint.checkpoint_id"),
+        (return_value.elts[2], "spawn_checkpoint.semantic_fingerprint"),
+    ):
+        assert isinstance(conditional_elt, ast.IfExp), ast.unparse(
+            conditional_elt
+        )
+        assert ast.unparse(conditional_elt.test) == (
+            "spawn_checkpoint is not None"
+        )
+        assert ast.unparse(conditional_elt.body) == committed_path
+        assert isinstance(conditional_elt.orelse, ast.Name)
+        assert conditional_elt.orelse.id == "SPAWN_ABSENT_IDENTIFIER"
+    # The audited children never open the c4a module: the issuance
+    # service runs only inside the flow-run process through this
+    # fixture, so the exact module path stays refused by the 06A
+    # repository-open allowlist.
+    assert not _v3_06a_allowed_repo_open(
+        os.fspath(
+            PROJECT_ROOT
+            / "trader"
+            / "application"
+            / "sidecar_spawn_intent.py"
+        )
+    )
+    # The two-way literal mirrors both child programs and the executor
+    # rely on: the flow/task name and deployment entrypoint routing,
+    # the two mode tokens, the two disposition literals of the frozen
+    # c4a vocabulary the executor's bounded result read expects, and
+    # the spawn-intent idempotency- and operation-key prefixes behind
+    # both children's in-child row-aware key-shape booleans.
+    for literal in (
+        _V3_06E_FLOW_AND_TASK_NAME,
+        _V3_06E_FLOW_ENTRYPOINT_ATTR,
+        _V3_06E_PORT_MODE,
+        _V3_06E_FENCE_PORT_MODE,
+        _V3_06E_COMMITTED_DISPOSITION,
+        _V3_06E_FENCE_DISPOSITION,
+    ):
+        assert literal in _V3_06A_EXECUTOR_CHILD_SOURCE, literal
+    for program in (
+        _V3_06A_EXECUTOR_CHILD_SOURCE,
+        _V3_06A_V3_READER_CHILD_SOURCE,
+    ):
+        assert _V3_06E_SPAWN_KEY_PREFIX in program
+        assert _V3_06E_SPAWN_OPERATION_KEY_PREFIX in program
 
 
 def test_v3_06a_child_program_literals_stay_honest() -> None:
@@ -16815,6 +17293,8 @@ if mode not in (
     "proof-rejection",
     "complete-success",
     "complete-fence",
+    "spawn-success",
+    "spawn-fence",
 ):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
@@ -17412,6 +17892,25 @@ _V3_06C_ABSENT_EVIDENCE_TEXT = (
 # unexposed from this process.
 _V3_06D_COMPLETION_KEY_PREFIX = "drspcik_"
 
+# The fixed opaque prefix of every service-minted spawn-intent
+# idempotency key (the frozen c4a module's own literal, mirrored
+# verbatim per the child programs' shared-literal discipline) for the
+# in-child key-shape boolean below; the key value itself stays
+# unexposed from this process (the c4a module itself runs only inside
+# the flow-run process).
+_V3_06E_SPAWN_KEY_PREFIX = "drssik_"
+
+# The fixed opaque prefix of every service-minted spawn-intent
+# operation key (the frozen c4a module's own operation-key literal,
+# mirrored verbatim per the child programs' shared-literal discipline)
+# for the in-child row-aware key-shape boolean below — the c4a service
+# mints a distinct operation key for the one sequence-3 SPAWN INTENT
+# row, where the c3c completion service reused the persisted prepare
+# operation key; the key value itself stays unexposed from this
+# process (the c4a module itself runs only inside the flow-run
+# process).
+_V3_06E_SPAWN_OPERATION_KEY_PREFIX = "drssop_"
+
 
 def _open_v3_store():
     _install_v3_06a_namespace_stubs()
@@ -17502,15 +18001,17 @@ def _v3_setup_fixture():
             "proof-rejection",
             "complete-success",
             "complete-fence",
+            "spawn-success",
+            "spawn-fence",
         ):
             # The additive V3-06B pre-schedule seed: once the RUNNING
             # job and occurrence exist, the persist-prepare, proof,
-            # and completion rows append exactly one prepare INTENT
-            # through the existing application service and the same
-            # synthetic constants the typed request later carries, so
-            # the persist, proof, and completion boundaries read their
-            # exact already existing sequence-1 INTENT prefix. Every
-            # old mode skips this block untouched.
+            # completion, and spawn rows append exactly one prepare
+            # INTENT through the existing application service and the
+            # same synthetic constants the typed request later
+            # carries, so the persist, proof, completion, and spawn
+            # boundaries read their exact already existing sequence-1
+            # INTENT prefix. Every old mode skips this block untouched.
             from trader.application.sidecar_intent_issuance import (
                 IssueSidecarNextIntentRequest,
                 SidecarNextIntentIssuanceService,
@@ -17538,16 +18039,18 @@ def _v3_setup_fixture():
                 "proof-rejection",
                 "complete-success",
                 "complete-fence",
+                "spawn-success",
+                "spawn-fence",
             ):
                 # The additive V3-06C pre-schedule manifest seed: the
-                # proof and completion rows additionally commit
-                # exactly one real c2b manifest BEFORE any Prefect run
-                # exists, through the same genuine
+                # proof, completion, and spawn rows additionally
+                # commit exactly one real c2b manifest BEFORE any
+                # Prefect run exists, through the same genuine
                 # producer/assembler/persistence-service chain the
                 # 06B flow-run path uses and the same deterministic
                 # synthetic capture the fixture mints — so the later
-                # proof's replay (both rows mint their proof over the
-                # identical bundle) reconstructs exactly this
+                # proof's replay (every such row mints its proof over
+                # the identical bundle) reconstructs exactly this
                 # committed manifest (whose absence the controlled
                 # rejection row proves fail-closed). The bytes minted
                 # here are synthetic test fixture data bound to the
@@ -17739,11 +18242,23 @@ def _v3_observe():
                 ),
                 "operation_key_shape_ok": _key_shape_ok(
                     record.operation_key,
-                    SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+                    (
+                        _V3_06E_SPAWN_OPERATION_KEY_PREFIX
+                        if (
+                            record.sequence == 3
+                            and record.phase.value == "spawn"
+                            and record.kind.value == "intent"
+                        )
+                        else SIDECAR_INTENT_OPERATION_KEY_PREFIX
+                    ),
                 ),
                 "completion_key_shape_ok": _key_shape_ok(
                     record.idempotency_key,
                     _V3_06D_COMPLETION_KEY_PREFIX,
+                ),
+                "spawn_key_shape_ok": _key_shape_ok(
+                    record.idempotency_key,
+                    _V3_06E_SPAWN_KEY_PREFIX,
                 ),
             }
             for record in occurrence.checkpoints
@@ -17780,12 +18295,13 @@ def _write_request_file():
         # The two additive V3-06B persist-prepare mode rows carry
         # their own fixed port-mode tokens; every old mode keeps its
         # exact previous token pair below. The two additive V3-06D
-        # completion rows carry their own tokens too, and BOTH carry
-        # the same valid leased instant as occurred_at: the port's
-        # lease-fence branch derives that row's occurrence time from
-        # the strictly read durable lease_until instead of trusting
-        # this file, so the request text alone would have committed —
-        # the fence outcome proves the durable-lease derivation.
+        # completion rows and the two additive V3-06E spawn rows carry
+        # their own tokens too, and ALL of them carry the same valid
+        # leased instant as occurred_at: the port's lease-fence branch
+        # derives that row's fence-target occurrence time from the
+        # strictly read durable lease_until instead of trusting this
+        # file, so the request text alone would have committed — the
+        # fence outcome proves the durable-lease derivation.
         "port_mode": (
             "controlled_failure"
             if mode == "failure"
@@ -17803,6 +18319,10 @@ def _write_request_file():
             if mode == "complete-success"
             else "complete_prepare_lease_fence"
             if mode == "complete-fence"
+            else "issue_spawn_intent"
+            if mode == "spawn-success"
+            else "issue_spawn_intent_lease_fence"
+            if mode == "spawn-fence"
             else "issue"
         ),
         "prefect_runtime": (
@@ -17867,6 +18387,13 @@ async def _main():
             # port, never a raised failure.
             "complete-success",
             "complete-fence",
+            # Both 06E rows end COMPLETED for the same reason: the
+            # zero-write C4A fence rejection follows the genuine
+            # preceding C3C sequence-2 write and is still a typed
+            # disposition RETURNED through the port, never a raised
+            # failure.
+            "spawn-success",
+            "spawn-fence",
         )
         else "FAILED"
     )
@@ -17926,8 +18453,11 @@ async def _main():
             )
             proof_mode = mode in ("proof-success", "proof-rejection")
             completion_mode = mode in ("complete-success", "complete-fence")
+            spawn_mode = mode in ("spawn-success", "spawn-fence")
             entrypoint_attr = (
-                "v3_06d_complete_prepare_flow"
+                "v3_06e_issue_spawn_intent_flow"
+                if spawn_mode
+                else "v3_06d_complete_prepare_flow"
                 if completion_mode
                 else "v3_06c_verify_prepare_effect_flow"
                 if proof_mode
@@ -17936,7 +18466,9 @@ async def _main():
                 else "v3_06a_typed_sidecar_flow"
             )
             fixture_flow_and_task_name = (
-                "daily-review-sidecar-prepare-completion"
+                "daily-review-sidecar-spawn-intent"
+                if spawn_mode
+                else "daily-review-sidecar-prepare-completion"
                 if completion_mode
                 else "daily-review-sidecar-prepare-effect-proof"
                 if proof_mode
@@ -17969,7 +18501,9 @@ async def _main():
                         id=deployment_id,
                         flow_id=flow_id,
                         name=(
-                            "daily-review-sidecar-prepare-completion"
+                            "daily-review-sidecar-spawn-intent"
+                            if spawn_mode
+                            else "daily-review-sidecar-prepare-completion"
                             if completion_mode
                             else "daily-review-sidecar-prepare-effect-proof"
                             if proof_mode
@@ -18190,7 +18724,9 @@ async def _main():
                 register_existing(
                     deployment_id,
                     (
-                        "daily-review-sidecar-prepare-completion"
+                        "daily-review-sidecar-spawn-intent"
+                        if spawn_mode
+                        else "daily-review-sidecar-prepare-completion"
                         if completion_mode
                         else "daily-review-sidecar-prepare-effect-proof"
                         if proof_mode
@@ -18690,6 +19226,87 @@ async def _main():
                     "checkpoint_id": completion_checkpoint_id,
                     "semantic_fingerprint": completion_fingerprint,
                 }
+            if mode in ("spawn-success", "spawn-fence"):
+                # The one V3-06E operational observation window over
+                # the terminal flow-run state — the same held-loopback
+                # client read the proof and completion rows use. Both
+                # 06E rows end COMPLETED (the C4A fence rejection is
+                # a typed disposition RETURNED through the port after
+                # the genuine preceding C3C sequence-2 write, never a
+                # raised failure), and the flow's one persisted result
+                # is the fixed safe three-field classification tuple
+                # the dedicated 06E flow persists through its explicit
+                # result opt-in: the C4A typed disposition value plus,
+                # exactly for the committed disposition, the committed
+                # sequence-3 checkpoint id and semantic fingerprint —
+                # the fixed absent literals for every zero-write
+                # disposition. Nothing else about the minted proof,
+                # the original completion object, the C4A request, or
+                # the full C4A result object is ever observed,
+                # rendered, or carried; the authoritative V3 truth
+                # stays the strict store reads, and any shape drift is
+                # a fixed-class stop.
+                from prefect.client.orchestration import get_client
+
+                with temporary_settings(
+                    {PREFECT_API_URL: runner_api_url}
+                ):
+                    async with get_client() as client:
+                        spawn_flow_run = await client.read_flow_run(
+                            uuid.UUID(
+                                payload["scheduled_run"]["flow_run_id"]
+                            )
+                        )
+                spawn_result = await spawn_flow_run.state.result()
+                if (
+                    type(spawn_result) is not tuple
+                    or len(spawn_result) != 3
+                    or any(
+                        type(spawn_item) is not str
+                        for spawn_item in spawn_result
+                    )
+                ):
+                    raise RuntimeError(
+                        "the V3-06E spawn result is not the fixed "
+                        "safe three-field classification tuple"
+                    )
+                (
+                    spawn_disposition,
+                    spawn_checkpoint_id,
+                    spawn_fingerprint,
+                ) = spawn_result
+                spawn_hex64 = set("0123456789abcdef")
+                expected_spawn_disposition = (
+                    "committed"
+                    if mode == "spawn-success"
+                    else "ownership_or_time_fence_rejected"
+                )
+                if spawn_disposition != expected_spawn_disposition:
+                    raise RuntimeError(
+                        "the V3-06E spawn classification is not the "
+                        "expected typed disposition"
+                    )
+                if mode == "spawn-success":
+                    if (
+                        not spawn_checkpoint_id
+                        or len(spawn_fingerprint) != 64
+                        or not set(spawn_fingerprint) <= spawn_hex64
+                    ):
+                        raise RuntimeError(
+                            "a V3-06E committed identifier carries an "
+                            "unexpected shape"
+                        )
+                else:
+                    if spawn_checkpoint_id != "" or spawn_fingerprint != "":
+                        raise RuntimeError(
+                            "a V3-06E zero-write disposition carries an "
+                            "unexpected non-empty identifier"
+                        )
+                payload["spawn_observation"] = {
+                    "disposition": spawn_disposition,
+                    "checkpoint_id": spawn_checkpoint_id,
+                    "semantic_fingerprint": spawn_fingerprint,
+                }
             payload["v3_after"] = _v3_observe()
 
             _enter_stage("server-teardown")
@@ -18913,6 +19530,25 @@ class _V3_06A_ForbiddenParentPackagePresent(Exception):
 # value itself stays unexposed from this process.
 _V3_06D_COMPLETION_KEY_PREFIX = "drspcik_"
 
+# The fixed opaque prefix of every service-minted spawn-intent
+# idempotency key (the frozen c4a module's own literal, mirrored
+# verbatim per the child programs' shared-literal discipline) for the
+# in-child key-shape boolean inside the strict read below; the key
+# value itself stays unexposed from this process (this reader never
+# imports the c4a module).
+_V3_06E_SPAWN_KEY_PREFIX = "drssik_"
+
+# The fixed opaque prefix of every service-minted spawn-intent
+# operation key (the frozen c4a module's own operation-key literal,
+# mirrored verbatim per the child programs' shared-literal discipline)
+# for the in-child row-aware key-shape boolean inside the strict read
+# below — the c4a service mints a distinct operation key for the one
+# sequence-3 SPAWN INTENT row, where the c3c completion service reused
+# the persisted prepare operation key; the key value itself stays
+# unexposed from this process (this reader never imports the c4a
+# module).
+_V3_06E_SPAWN_OPERATION_KEY_PREFIX = "drssop_"
+
 
 def _install_v3_06a_namespace_stubs():
     # The exact Codex-approved source loading (ADR section "Codex
@@ -19043,11 +19679,23 @@ def _strict_read():
                 ),
                 "operation_key_shape_ok": _key_shape_ok(
                     record.operation_key,
-                    SIDECAR_INTENT_OPERATION_KEY_PREFIX,
+                    (
+                        _V3_06E_SPAWN_OPERATION_KEY_PREFIX
+                        if (
+                            record.sequence == 3
+                            and record.phase.value == "spawn"
+                            and record.kind.value == "intent"
+                        )
+                        else SIDECAR_INTENT_OPERATION_KEY_PREFIX
+                    ),
                 ),
                 "completion_key_shape_ok": _key_shape_ok(
                     record.idempotency_key,
                     _V3_06D_COMPLETION_KEY_PREFIX,
+                ),
+                "spawn_key_shape_ok": _key_shape_ok(
+                    record.idempotency_key,
+                    _V3_06E_SPAWN_KEY_PREFIX,
                 ),
             }
             for record in occurrence.checkpoints
@@ -19441,8 +20089,9 @@ def _run_v3_06a_typed_port_scenario(
     # Prefect-unavailable rows — with success intent issuance
     # appending its one row, persistence/rejection preserving the
     # existing row, and the Kernel continuation projection exactly as
-    # frozen. The synthetic claim token never appears on any payload
-    # surface.
+    # frozen (the 06E spawn rows additionally prove their own
+    # three-row and C3C-prefix-2 outcomes below). The synthetic claim
+    # token never appears on any payload surface.
     v3_before = executor_payload["v3_before"]
     v3_after = executor_payload["v3_after"]
     if mode not in (
@@ -19453,6 +20102,8 @@ def _run_v3_06a_typed_port_scenario(
         "proof-rejection",
         "complete-success",
         "complete-fence",
+        "spawn-success",
+        "spawn-fence",
     ):
         assert v3_before["checkpoint_count"] == 0
         assert v3_before["checkpoints"] == []
@@ -19469,11 +20120,13 @@ def _run_v3_06a_typed_port_scenario(
             "proof-rejection",
             "complete-success",
             "complete-fence",
+            "spawn-success",
+            "spawn-fence",
         ):
-            # The additive V3-06C pre-schedule seed: the proof and
-            # completion rows start from the already-issued sequence-1
-            # (prepare, intent) row AND its one already-committed real
-            # c2b manifest.
+            # The additive V3-06C pre-schedule seed: the proof,
+            # completion, and spawn rows start from the already-issued
+            # sequence-1 (prepare, intent) row AND its one
+            # already-committed real c2b manifest.
             assert v3_before["manifest"]["present"] is True
             assert isinstance(v3_before["manifest"]["manifest_id"], str)
             assert v3_before["manifest"]["manifest_id"]
@@ -19573,6 +20226,195 @@ def _run_v3_06a_typed_port_scenario(
         )
         assert completion_observation["semantic_fingerprint"] == (
             completed_row["semantic_fingerprint"]
+        )
+    elif mode == "spawn-success":
+        # The V3-06E spawn-intent success row: exactly three
+        # checkpoints — the unchanged sequence-1 (prepare, intent) row,
+        # the one legal sequence-2 (prepare, completed) row the real
+        # C3C service appended INSIDE the same task process (the
+        # genuine prerequisite write), and exactly one legal sequence-3
+        # (spawn, intent) append by the real C4A service over that
+        # exact original completion object. The sequence-3 row binds
+        # its sequence-2 predecessor through the exact predecessor
+        # id/fingerprint pair, carries the attempt-one authorization
+        # and the request's fixed UTC occurrence time, both minted key
+        # shapes, and the fixed five-entry evidence in order: the
+        # sequence-2 completion record id/fingerprint (exactly the
+        # durable sequence-2 row), the genuine proof entry exactly
+        # equal to that sequence-2 row's own proof entry, the one
+        # unchanged committed manifest (never a second manifest), the
+        # committed work-plan entry exactly equal to that sequence-2
+        # row's own work-plan entry, and the derived
+        # spawn-descriptor id/fingerprint (the descriptor derivation
+        # contract the c4a service itself re-proves). Never a
+        # sequence-4 or later row: the Kernel continuation projection
+        # is exactly the deterministic prefix-3 cell. The parent
+        # DomainJob keeps its exact identity/attempt/lease facts (the
+        # global parent equality below), the semantic outcome stays
+        # absent (never GREEN), and the flow's only exposure — the
+        # fixed safe classification tuple — binds exactly the durable
+        # sequence-3 checkpoint id and semantic fingerprint.
+        assert v3_after["checkpoint_count"] == 3
+        intent_row, completed_row, spawn_row = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert completed_row["predecessor_fingerprint"] == (
+            intent_row["semantic_fingerprint"]
+        )
+        assert completed_row["operation_key_shape_ok"] is True
+        assert completed_row["completion_key_shape_ok"] is True
+        assert completed_row["checkpoint_id"]
+        completed_evidence = completed_row["evidence"]
+        assert len(completed_evidence) == 3
+        assert completed_evidence[1] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert spawn_row["sequence"] == 3
+        assert spawn_row["phase"] == "spawn"
+        assert spawn_row["kind"] == "intent"
+        assert spawn_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert spawn_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert spawn_row["authorized_attempt_count"] == 1
+        assert spawn_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert spawn_row["predecessor_checkpoint_id"] == (
+            completed_row["checkpoint_id"]
+        )
+        assert spawn_row["predecessor_fingerprint"] == (
+            completed_row["semantic_fingerprint"]
+        )
+        assert spawn_row["operation_key_shape_ok"] is True
+        assert spawn_row["spawn_key_shape_ok"] is True
+        assert spawn_row["checkpoint_id"]
+        assert len(spawn_row["semantic_fingerprint"]) == 64
+        assert set(spawn_row["semantic_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        spawn_evidence = spawn_row["evidence"]
+        assert len(spawn_evidence) == 5
+        assert spawn_evidence[0] == {
+            "ref": completed_row["checkpoint_id"],
+            "sha256": completed_row["semantic_fingerprint"],
+        }
+        assert spawn_evidence[1]["ref"].startswith(_V3_06C_PROOF_ID_PREFIX)
+        assert len(spawn_evidence[1]["ref"]) == (
+            len(_V3_06C_PROOF_ID_PREFIX) + 64
+        )
+        assert set(spawn_evidence[1]["ref"][
+            len(_V3_06C_PROOF_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
+        assert len(spawn_evidence[1]["sha256"]) == 64
+        assert set(spawn_evidence[1]["sha256"]) <= set("0123456789abcdef")
+        assert spawn_evidence[1] == completed_evidence[0]
+        assert spawn_evidence[2] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert spawn_evidence[3]["ref"]
+        assert len(spawn_evidence[3]["sha256"]) == 64
+        assert set(spawn_evidence[3]["sha256"]) <= set("0123456789abcdef")
+        assert spawn_evidence[3] == completed_evidence[2]
+        assert spawn_evidence[4]["ref"].startswith(_V3_06E_DESCRIPTOR_ID_PREFIX)
+        assert len(spawn_evidence[4]["ref"]) == (
+            len(_V3_06E_DESCRIPTOR_ID_PREFIX) + 64
+        )
+        assert set(spawn_evidence[4]["ref"][
+            len(_V3_06E_DESCRIPTOR_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
+        assert len(spawn_evidence[4]["sha256"]) == 64
+        assert set(spawn_evidence[4]["sha256"]) <= set("0123456789abcdef")
+        assert v3_after["manifest"] == v3_before["manifest"]
+        assert v3_after["manifest"]["present"] is True
+        assert v3_after["continuation"] == _V3_06E_PROJECTION_AFTER_SPAWN_INTENT
+        spawn_observation = executor_payload["spawn_observation"]
+        assert set(spawn_observation) == {
+            "disposition",
+            "checkpoint_id",
+            "semantic_fingerprint",
+        }
+        assert spawn_observation["disposition"] == (
+            _V3_06E_COMMITTED_DISPOSITION
+        )
+        assert spawn_observation["checkpoint_id"] == (
+            spawn_row["checkpoint_id"]
+        )
+        assert spawn_observation["semantic_fingerprint"] == (
+            spawn_row["semantic_fingerprint"]
+        )
+    elif mode == "spawn-fence":
+        # The zero-write V3-06E C4A fence row, with the distinction
+        # explicit: the durable chain ends at exactly TWO rows because
+        # the sequence-2 (prepare, completed) row is the genuine
+        # preceding write the real C3C service made INSIDE the same
+        # task process over the same genuine c3b proof — the C4A
+        # issuance itself made ZERO writes. The unchanged sequence-1
+        # intent row, the legal C3C sequence-2 shape (the exact
+        # predecessor pair, attempt-one authorization, both minted key
+        # shapes, and the fixed three-entry evidence whose manifest
+        # entry is exactly the one committed manifest), the one
+        # committed manifest identity, and the Kernel continuation
+        # projection — exactly the deterministic prefix-2 cell — all
+        # stand as the C4A baseline; the flow's only exposure is the
+        # fixed safe classification tuple carrying exactly the C4A
+        # ``ownership_or_time_fence_rejected`` disposition with the
+        # two fixed absent-identifier literals (no sequence-3
+        # checkpoint exists to name). The port derived this row's C4A
+        # occurrence time from the strictly read durable lease_until,
+        # so the unchanged real repository fence inside the unchanged
+        # real c4a service alone rejected at the lease boundary with
+        # no grace window; Prefect COMPLETED is operational evidence
+        # only.
+        assert v3_after["checkpoint_count"] == 2
+        intent_row, completed_row = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert completed_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert completed_row["authorized_attempt_count"] == 1
+        assert completed_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert completed_row["predecessor_fingerprint"] == (
+            intent_row["semantic_fingerprint"]
+        )
+        assert completed_row["operation_key_shape_ok"] is True
+        assert completed_row["completion_key_shape_ok"] is True
+        assert completed_row["checkpoint_id"]
+        assert len(completed_row["semantic_fingerprint"]) == 64
+        assert set(completed_row["semantic_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        completed_evidence = completed_row["evidence"]
+        assert len(completed_evidence) == 3
+        assert completed_evidence[1] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert v3_after["manifest"] == v3_before["manifest"]
+        assert v3_after["manifest"]["present"] is True
+        assert v3_after["continuation"] == _V3_06D_PROJECTION_AFTER_COMPLETION
+        spawn_observation = executor_payload["spawn_observation"]
+        assert set(spawn_observation) == {
+            "disposition",
+            "checkpoint_id",
+            "semantic_fingerprint",
+        }
+        assert spawn_observation["disposition"] == (
+            _V3_06E_FENCE_DISPOSITION
+        )
+        assert spawn_observation["checkpoint_id"] == (
+            _V3_06E_ABSENT_IDENTIFIER
+        )
+        assert spawn_observation["semantic_fingerprint"] == (
+            _V3_06E_ABSENT_IDENTIFIER
         )
     elif expect_intent:
         assert v3_after["checkpoint_count"] == 1
@@ -19758,6 +20600,11 @@ def _run_v3_06a_typed_port_scenario(
         # observation; every other mode's executor payload never
         # exposes one.
         assert "completion_observation" not in executor_payload
+    if mode not in ("spawn-success", "spawn-fence"):
+        # Only the 06E spawn rows ever carry a spawn-surface
+        # observation; every other mode's executor payload never
+        # exposes one.
+        assert "spawn_observation" not in executor_payload
 
     # The fresh post-exit Prefect reader: the frozen 05F safe surface
     # over this row's operational store — identity, names, terminal
@@ -19771,7 +20618,9 @@ def _run_v3_06a_typed_port_scenario(
     assert prefect_reader_payload["socket_events"] == []
     assert prefect_reader_payload["credential_names_scrubbed"] == []
     expected_flow_task_name = (
-        _V3_06D_FLOW_AND_TASK_NAME
+        _V3_06E_FLOW_AND_TASK_NAME
+        if mode in ("spawn-success", "spawn-fence")
+        else _V3_06D_FLOW_AND_TASK_NAME
         if mode in ("complete-success", "complete-fence")
         else _V3_06C_FLOW_AND_TASK_NAME
         if mode in ("proof-success", "proof-rejection")
@@ -19877,6 +20726,8 @@ def _run_v3_06a_typed_port_scenario(
             "proof-rejection",
             "complete-success",
             "complete-fence",
+            "spawn-success",
+            "spawn-fence",
         )
         else 0
     )
@@ -20018,8 +20869,11 @@ def _run_v3_06a_typed_port_scenario(
     # exact sequence-1 ``(prepare, intent)`` record semantics with the
     # service-minted key shapes — plus, for the one 06D completion
     # success row, the exact legal sequence-2 ``(prepare, completed)``
-    # record bound to that intent — so nothing the former in-process
-    # facade read checked is lost. This module's 06A section holds no
+    # record bound to that intent — and, for the two 06E spawn rows,
+    # the exact two-row C3C baseline or the exact three-row prefix
+    # whose sequence-3 ``(spawn, intent)`` record binds that
+    # completion — so nothing the former in-process facade read
+    # checked is lost. This module's 06A section holds no
     # parent-process ``trader.persistence`` import of any kind.
     assert v3_reader_payload["parent"] == _V3_06A_EXPECTED_V3_PARENT
     if mode == "complete-success":
@@ -20092,6 +20946,151 @@ def _run_v3_06a_typed_port_scenario(
             "ref": v3_reader_payload["manifest"]["manifest_id"],
             "sha256": v3_reader_payload["manifest"]["manifest_fingerprint"],
         }
+    elif mode == "spawn-success":
+        # The 06E success row's strict reader agrees on the exact
+        # three-row prefix: the unchanged sequence-1 intent row (the
+        # same fixed semantics as the single-row modes below), the one
+        # legal C3C sequence-2 completion bound to it, and the one
+        # legal C4A sequence-3 (spawn, intent) row bound to that
+        # completion — the exact sequence-2 predecessor pair, the
+        # attempt/time semantics, both minted key shapes, and the
+        # fixed five-entry evidence in order: the sequence-2
+        # completion record, the genuine proof (exactly the sequence-2
+        # row's own proof entry), the one committed manifest the
+        # reader itself observed, the committed work plan (exactly the
+        # sequence-2 row's own work-plan entry), and the derived spawn
+        # descriptor (the descriptor derivation contract the c4a
+        # service itself re-proves at every boundary it owns) — with
+        # the complete five-entry evidence tuple read back exactly and
+        # in order, equal entry-for-entry to the parent-side observed
+        # spawn evidence, so the descriptor id/fingerprint at index 4
+        # is read back exactly as the durable row carries it.
+        (
+            reader_intent_row,
+            reader_completed_row,
+            reader_spawn_row,
+        ) = v3_reader_payload["checkpoints"]
+        assert reader_intent_row["sequence"] == 1
+        assert reader_intent_row["phase"] == "prepare"
+        assert reader_intent_row["kind"] == "intent"
+        assert reader_intent_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert reader_intent_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert reader_intent_row["authorized_attempt_count"] == 1
+        assert reader_intent_row["occurred_at"] == (
+            _V3_06A_OCCURRED_AT.isoformat()
+        )
+        assert reader_intent_row["predecessor_checkpoint_id"] is None
+        assert reader_intent_row["predecessor_fingerprint"] is None
+        assert reader_intent_row["evidence"] == [
+            {
+                "ref": _V3_06A_EVIDENCE_REF,
+                "sha256": _V3_06A_EVIDENCE_SHA256,
+            }
+        ]
+        assert reader_intent_row["idempotency_key_shape_ok"] is True
+        assert reader_intent_row["operation_key_shape_ok"] is True
+        assert reader_completed_row["sequence"] == 2
+        assert reader_completed_row["phase"] == "prepare"
+        assert reader_completed_row["kind"] == "completed"
+        assert reader_completed_row["predecessor_checkpoint_id"] == (
+            reader_intent_row["checkpoint_id"]
+        )
+        assert reader_completed_row["predecessor_fingerprint"] == (
+            reader_intent_row["semantic_fingerprint"]
+        )
+        assert reader_completed_row["operation_key_shape_ok"] is True
+        assert reader_completed_row["completion_key_shape_ok"] is True
+        assert reader_spawn_row["sequence"] == 3
+        assert reader_spawn_row["phase"] == "spawn"
+        assert reader_spawn_row["kind"] == "intent"
+        assert reader_spawn_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert reader_spawn_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert reader_spawn_row["authorized_attempt_count"] == 1
+        assert reader_spawn_row["occurred_at"] == (
+            _V3_06A_OCCURRED_AT.isoformat()
+        )
+        assert reader_spawn_row["predecessor_checkpoint_id"] == (
+            reader_completed_row["checkpoint_id"]
+        )
+        assert reader_spawn_row["predecessor_fingerprint"] == (
+            reader_completed_row["semantic_fingerprint"]
+        )
+        assert reader_spawn_row["operation_key_shape_ok"] is True
+        assert reader_spawn_row["spawn_key_shape_ok"] is True
+        assert reader_spawn_row["checkpoint_id"] == (
+            v3_after["checkpoints"][2]["checkpoint_id"]
+        )
+        assert reader_spawn_row["semantic_fingerprint"] == (
+            v3_after["checkpoints"][2]["semantic_fingerprint"]
+        )
+        reader_spawn_evidence = reader_spawn_row["evidence"]
+        assert len(reader_spawn_evidence) == 5
+        assert reader_spawn_evidence[0] == {
+            "ref": reader_completed_row["checkpoint_id"],
+            "sha256": reader_completed_row["semantic_fingerprint"],
+        }
+        assert reader_spawn_evidence[1]["ref"].startswith(
+            _V3_06C_PROOF_ID_PREFIX
+        )
+        assert reader_spawn_evidence[2] == {
+            "ref": v3_reader_payload["manifest"]["manifest_id"],
+            "sha256": v3_reader_payload["manifest"]["manifest_fingerprint"],
+        }
+        assert len(reader_spawn_evidence[3]["sha256"]) == 64
+        assert set(reader_spawn_evidence[3]["sha256"]) <= set(
+            "0123456789abcdef"
+        )
+        assert reader_spawn_evidence[4]["ref"].startswith(
+            _V3_06E_DESCRIPTOR_ID_PREFIX
+        )
+        assert len(reader_spawn_evidence[4]["ref"]) == (
+            len(_V3_06E_DESCRIPTOR_ID_PREFIX) + 64
+        )
+        assert len(reader_spawn_evidence[4]["sha256"]) == 64
+        assert set(reader_spawn_evidence[4]["sha256"]) <= set(
+            "0123456789abcdef"
+        )
+        reader_completed_evidence = reader_completed_row["evidence"]
+        assert len(reader_completed_evidence) == 3
+        assert reader_spawn_evidence[1] == reader_completed_evidence[0]
+        assert reader_spawn_evidence[3] == reader_completed_evidence[2]
+        assert reader_spawn_evidence == spawn_evidence
+    elif mode == "spawn-fence":
+        # The 06E fence row's strict reader agrees on the exact
+        # two-row prefix with the same explicit distinction: the
+        # sequence-2 (prepare, completed) row is the genuine preceding
+        # C3C write inside the task process, and the C4A issuance made
+        # zero writes — no sequence-3 or later row exists.
+        (
+            reader_intent_row,
+            reader_completed_row,
+        ) = v3_reader_payload["checkpoints"]
+        assert reader_intent_row["sequence"] == 1
+        assert reader_intent_row["phase"] == "prepare"
+        assert reader_intent_row["kind"] == "intent"
+        assert reader_intent_row["checkpoint_id"] == (
+            v3_after["checkpoints"][0]["checkpoint_id"]
+        )
+        assert reader_intent_row["semantic_fingerprint"] == (
+            v3_after["checkpoints"][0]["semantic_fingerprint"]
+        )
+        assert reader_completed_row["sequence"] == 2
+        assert reader_completed_row["phase"] == "prepare"
+        assert reader_completed_row["kind"] == "completed"
+        assert reader_completed_row["predecessor_checkpoint_id"] == (
+            reader_intent_row["checkpoint_id"]
+        )
+        assert reader_completed_row["predecessor_fingerprint"] == (
+            reader_intent_row["semantic_fingerprint"]
+        )
+        assert reader_completed_row["operation_key_shape_ok"] is True
+        assert reader_completed_row["completion_key_shape_ok"] is True
+        assert reader_completed_row["checkpoint_id"] == (
+            v3_after["checkpoints"][1]["checkpoint_id"]
+        )
+        assert reader_completed_row["semantic_fingerprint"] == (
+            v3_after["checkpoints"][1]["semantic_fingerprint"]
+        )
     elif expect_intent or mode in ("persist-invalid", "proof-rejection"):
         (reader_row,) = v3_reader_payload["checkpoints"]
         assert reader_row["sequence"] == 1
@@ -20890,6 +21889,202 @@ def test_v3_06d_lease_fence_completion_rejects_zero_write_with_completed_states(
     assert v3_after["manifest"] == v3_before["manifest"]
     assert v3_before["checkpoints"] == v3_after["checkpoints"]
     assert v3_before["occurrence_digest"] == v3_after["occurrence_digest"]
+    assert v3_before["parent_digest"] == v3_after["parent_digest"]
+    assert v3_after["parent"]["attempt_count"] == 1
+    assert v3_after["parent"]["lease_until"] == (
+        _V3_06A_LEASE_UNTIL.isoformat()
+    )
+    assert v3_after["parent"]["status"] == "running"
+
+
+@requires_prefect_poc
+def test_v3_06e_prefect_spawn_intent_commits_one_legal_sequence3_row(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06E spawn-intent success row: the identical bounded
+    # scheduled one-cycle path and pre-schedule seed of the 06C/06D
+    # rows — one fresh temporary Prefect root/SQLite/profile/empty cwd
+    # plus one freshly initialized isolated V3 SQLite store carrying
+    # the valid sequence-1 (prepare, intent) row and exactly one real
+    # c2b-persisted manifest, one synthetic
+    # ``daily-review-sidecar-spawn-intent`` flow/deployment/schedule,
+    # and exactly one scheduled run materialized inside the bounded
+    # window and consumed by exactly one bounded
+    # ``Runner.start(run_once=True)`` cycle — with the typed request
+    # asking the injected proof-gated application port to issue the
+    # spawn intent: inside the one task's process the real c3b
+    # verifier mints the genuine proof over the same narrow read-only
+    # source, the real c3c ``complete_prepare`` makes exactly one
+    # genuine sequence-2 PREPARE COMPLETED write, the port strictly
+    # observes that legal sequence-2 checkpoint as the C4A baseline,
+    # and the exact original in-memory completion object goes straight
+    # to the real c4a
+    # ``SidecarSpawnIntentIssuanceService.issue_spawn_intent`` through
+    # the open store's strict repository port — the whole chain never
+    # crossing any Prefect parameter, result, or state payload. The
+    # authoritative V3 result proven here: exactly three checkpoints —
+    # the unchanged sequence-1 intent row, the C3C sequence-2
+    # completion, and exactly one legal sequence-3 (spawn, intent)
+    # append bound to that completion through the exact predecessor
+    # pair, attempt-one authorization, fixed occurrence time, both
+    # minted key shapes, and the fixed five-entry ordered evidence
+    # (completion record, genuine proof, the one unchanged committed
+    # manifest, work plan, derived descriptor) — the DomainJob keeps
+    # its exact identity/attempt/lease facts, the semantic outcome
+    # stays absent (never GREEN), the Kernel continuation projection is
+    # exactly the deterministic prefix-3 cell with NO sequence-4 or
+    # later row ever created, and the flow's only exposure — the fixed
+    # safe classification tuple the dedicated 06E flow persists —
+    # binds exactly the durable sequence-3 checkpoint id and semantic
+    # fingerprint. The fresh strict post-exit V3 reader agrees on the
+    # whole three-row prefix, and Prefect COMPLETED is operational
+    # evidence only.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06E Prefect spawn-intent success is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-intent-success-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="spawn-success",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": _V3_06E_PORT_MODE,
+        "prefect_runtime": "available",
+    }
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["manifest"]["present"] is True
+    assert v3_after["manifest"] == v3_before["manifest"]
+    assert v3_before["parent_digest"] == v3_after["parent_digest"]
+    assert v3_after["parent"]["attempt_count"] == 1
+    assert v3_after["parent"]["lease_until"] == (
+        _V3_06A_LEASE_UNTIL.isoformat()
+    )
+    assert v3_after["parent"]["status"] == "running"
+
+
+@requires_prefect_poc
+def test_v3_06e_lease_fence_spawn_intent_rejects_zero_write_after_c3c_sequence2(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06E C4A lease-fence rejection row: the identical bounded
+    # scheduled one-cycle path and pre-schedule seed of the 06E success
+    # row, with the typed request carrying the one lease-fence mode.
+    # The port first establishes and strictly observes the same real
+    # prefix-2+manifest baseline via the real c3b verifier and exactly
+    # one real c3c ``complete_prepare`` call (the genuine preceding
+    # sequence-2 write, made with the request's valid leased instant),
+    # then passes the exact original completion object — with the C4A
+    # occurrence time derived from the strictly read durable
+    # ``lease_until`` of the parent job — to the unchanged real c4a
+    # service, whose unchanged real repository fence alone yields the
+    # existing ``ownership_or_time_fence_rejected`` zero-write
+    # classification (equality at the lease boundary, no grace
+    # window). The authoritative V3 result proven here, with the
+    # distinction explicit: the durable chain ends at exactly TWO rows
+    # because sequence-2 is the preceding C3C write made inside the
+    # same task process — the C4A issuance itself made ZERO writes —
+    # so the checkpoint prefix, the one committed manifest, the Kernel
+    # continuation projection (exactly the deterministic prefix-2
+    # cell), and the DomainJob identity/attempt/lease facts stand as
+    # the C4A baseline, and the flow's only exposure is the fixed safe
+    # classification tuple carrying exactly the fence disposition with
+    # the two fixed absent-identifier literals. The rejection is a
+    # typed disposition RETURNED through the port, never a raised
+    # failure: both the flow run and its sole task are operationally
+    # terminal COMPLETED (one attempt each), the fresh strict post-exit
+    # V3 reader agrees on the durable truth, and no business failure
+    # and no semantic outcome is inferred from the COMPLETED states.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06E Prefect spawn-intent lease fence is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-intent-lease-fence-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="spawn-fence",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": _V3_06E_FENCE_PORT_MODE,
+        "prefect_runtime": "available",
+    }
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["manifest"]["present"] is True
+    assert v3_after["manifest"] == v3_before["manifest"]
     assert v3_before["parent_digest"] == v3_after["parent_digest"]
     assert v3_after["parent"]["attempt_count"] == 1
     assert v3_after["parent"]["lease_until"] == (

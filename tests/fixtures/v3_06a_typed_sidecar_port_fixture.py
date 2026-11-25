@@ -128,6 +128,47 @@ process. It is test-only per the frozen boundary ADR
   bounded task/flow result, persisted by the dedicated 06D flow
   through the same explicit ``persist_result=True`` rationale as the
   06C flow and readable by the test-owned executor;
+- the additive V3-06E ``issue_spawn_intent`` port mode adds exactly one
+  typed application-port path behind the same guards that chains the
+  real predecessor services and the real C4A issuance in one Prefect
+  child process: the port's ``issue_spawn_intent`` method reconstructs
+  only the exact ``CandidateStore`` named in the same test-owned
+  request format, mints one genuine ``SidecarPrepareEffectProof``
+  through the real existing
+  ``SidecarPrepareEffectVerifier.verify_prepare_effect`` over the same
+  narrow 06C read-only proof source (exactly as the 06D path does),
+  then calls the existing
+  ``SidecarPrepareCompletionService.complete_prepare`` exactly once —
+  the genuine prerequisite sequence-2 PREPARE ``COMPLETED`` write —
+  strictly re-reads the occurrence to observe the resulting legal
+  sequence-2 checkpoint as the C4A precondition/baseline (failing
+  closed unless the durable prefix carries exactly the complete
+  committed completion semantics and the committed manifest is
+  unchanged), and then passes that exact original in-memory
+  completion object directly into the existing
+  ``SidecarSpawnIntentIssuanceService.issue_spawn_intent`` through one
+  ``IssueSidecarSpawnIntentRequest`` built only from the request's
+  attempt count and claim token plus one occurrence time (the
+  request's parsed instant on the success row; the strictly derived
+  durable ``lease_until`` on the lease-fence row, while the preceding
+  C3C call always keeps the request's valid leased instant). The
+  minted proof, its private verifier capability, the completion
+  request, the original C3C completion object and its one-object
+  capability, the C4A request, and the full C4A result object are
+  never serialized, copied, reconstructed, or carried through any
+  Prefect parameter, result, or state payload. The path is reached
+  only through its own dedicated additive flow and sole task
+  (``v3_06e_issue_spawn_intent_flow`` /
+  ``typed_sidecar_spawn_intent_task`` under the frozen distinct name
+  ``daily-review-sidecar-spawn-intent``). The only return value is
+  one fixed three-field safe tuple — the C4A typed disposition value
+  plus the committed sequence-3 checkpoint id and semantic
+  fingerprint for the committed disposition, fixed empty literals for
+  every zero-write disposition — persisted by the dedicated 06E flow
+  through the same explicit ``persist_result=True`` rationale as the
+  06C/06D flows; the path spawns no work, creates no child
+  ``DomainJob``, appends no sequence-4 or later row, and proves no
+  spawn effect;
 - the exact Codex-approved source loading (ADR section "Codex
   source-loading review"): namespace-package stubs are registered for
   all three forbidden package initializers — ``trader`` (whose
@@ -222,6 +263,16 @@ FIXTURE_06D_FLOW_AND_TASK_NAME = (
     "daily-review-sidecar-prepare-completion"
 )
 
+#: The one importable V3-06E deployment entrypoint of this fixture
+#: module: the dedicated proof-gated spawn-intent flow below, loaded
+#: from the same single fixture file.
+FIXTURE_06E_ENTRYPOINT_ATTR = "v3_06e_issue_spawn_intent_flow"
+
+#: The frozen synthetic flow and sole-task name of the additive V3-06E
+#: spawn-intent boundary — a distinct literal (never the 05F/05G, 06B,
+#: 06C, or 06D names), so every earlier reader assertion stays exact.
+FIXTURE_06E_FLOW_AND_TASK_NAME = "daily-review-sidecar-spawn-intent"
+
 #: The one environment name carrying the absolute path of the
 #: test-owned typed request file (written by the test-owned executor
 #: inside the scenario's temporary state root; its values — the
@@ -257,6 +308,10 @@ PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE = (
 PORT_MODE_COMPLETE_PREPARE = "complete_prepare"
 PORT_MODE_COMPLETE_PREPARE_LEASE_FENCE = (
     "complete_prepare_lease_fence"
+)
+PORT_MODE_ISSUE_SPAWN_INTENT = "issue_spawn_intent"
+PORT_MODE_ISSUE_SPAWN_INTENT_LEASE_FENCE = (
+    "issue_spawn_intent_lease_fence"
 )
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
@@ -351,10 +406,13 @@ def _record_replay_stage_marker(marker: str) -> None:
 #: assembler, and persistence-service modules, — for the additive
 #: V3-06C read-only verify mode — the exact real c3b prepare
 #: effect-proof module (whose own frozen import closure stays inside
-#: the producer/assembler/jobs set), and — for the additive V3-06D
+#: the producer/assembler/jobs set), — for the additive V3-06D
 #: proof-gated completion mode — the exact real c3c prepare-completion
 #: module (whose own frozen import closure stays inside the
-#: proof/jobs/persistence-errors set). The three package initializers
+#: proof/jobs/persistence-errors set), and — for the additive V3-06E
+#: spawn-intent mode — the exact real c4a spawn-intent module (whose
+#: own frozen import closure stays inside the completion/proof/jobs/
+#: persistence-errors set). The three package initializers
 #: ``trader``/``trader.application``/``trader.persistence`` are replaced
 #: by namespace stubs (see ``_install_v3_06a_namespace_stubs``), every
 #: facade re-export import stays unreachable, and every V2 module and
@@ -368,6 +426,7 @@ ALLOWED_TRADER_IMPORT_MODULES = (
     "trader.application.sidecar_prepare_persistence",
     "trader.application.sidecar_prepare_effect_proof",
     "trader.application.sidecar_prepare_completion",
+    "trader.application.sidecar_spawn_intent",
 )
 
 #: The three package initializers whose execution this boundary forbids
@@ -553,6 +612,8 @@ def _load_request() -> dict:
         PORT_MODE_VERIFY_PREPARE_EFFECT_MISSING_EVIDENCE,
         PORT_MODE_COMPLETE_PREPARE,
         PORT_MODE_COMPLETE_PREPARE_LEASE_FENCE,
+        PORT_MODE_ISSUE_SPAWN_INTENT,
+        PORT_MODE_ISSUE_SPAWN_INTENT_LEASE_FENCE,
     ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
@@ -1315,6 +1376,285 @@ def _complete_prepare_once(request: dict) -> tuple:
     )
 
 
+#: The fixed absent-identifier literal of the one 06E result tuple: the
+#: two safe-identifier fields carry this exact empty literal for every
+#: zero-write C4A disposition (no sequence-3 checkpoint exists to
+#: name), never a derived, echoed, or absent-marked value.
+SPAWN_ABSENT_IDENTIFIER = ""
+
+
+def _issue_spawn_intent_once(request: dict) -> tuple:
+    """The one proof-gated SPAWN INTENT issuance boundary (06E).
+
+    Installs the same three exact namespace-package stubs and proves
+    the requested isolated V3 store path lies outside the repository
+    checkout before reconstructing only the exact ``CandidateStore``
+    named in the test-owned request. Inside the one open store, while
+    the task is running and before the store closes, the complete real
+    chain runs in this one process with no Prefect serialization
+    anywhere between its steps: the same strict durable reads as the
+    06D boundary (the requested registered occurrence, its exact
+    sequence-1 PREPARE INTENT prefix, and the one already committed C1
+    manifest record) feed the real existing c3b verifier exactly as in
+    06C/06D to mint one genuine ``SidecarPrepareEffectProof``; the
+    exact in-memory minted proof plus the caller's ownership/time
+    capability go straight to the existing real c3c
+    ``SidecarPrepareCompletionService.complete_prepare`` — exactly one
+    call, the genuine prerequisite sequence-2 PREPARE ``COMPLETED``
+    write; one further strict repository read observes the resulting
+    legal sequence-2 checkpoint as the C4A precondition/baseline,
+    failing closed unless the durable prefix is exactly the complete
+    committed completion semantics — the exact sequence-2 PREPARE
+    COMPLETED boundary of the occurrence and parent, the authorized
+    attempt count, the exact C3C occurrence time, the completion record
+    identity, and the sequence-1 predecessor pair — and the post-C3C
+    committed manifest still equals the manifest record read before
+    completion; and the exact ORIGINAL completion object the c3c call
+    returned — never a copy, clone, reconstruction, or serialization —
+    is passed directly into the existing real c4a
+    ``SidecarSpawnIntentIssuanceService.issue_spawn_intent`` through
+    one ``IssueSidecarSpawnIntentRequest`` built only from the
+    request's attempt count and claim token plus one occurrence time.
+    The two 06E modes share this one code path with exactly one
+    derivation branch: the lease-fence row derives the C4A occurrence
+    time from the strictly read durable ``lease_until`` of the
+    baseline occurrence's parent job (failing closed when the parent
+    holds no lease) while the preceding C3C call always keeps the
+    request's parsed valid leased instant, so equality at the lease
+    boundary is guaranteed against durable truth and the unchanged
+    real repository fence inside the unchanged real c4a service alone
+    yields the zero-write ``ownership_or_time_fence_rejected``
+    classification; the success row keeps the request's parsed
+    occurrence time for both calls. The minted proof, its private
+    verifier capability, the completion request, the original
+    completion object and its one-object capability, the C4A request,
+    and the full C4A result are never serialized, copied,
+    reconstructed, or returned: the only return value is the fixed
+    three-field safe tuple — the C4A typed disposition value plus the
+    committed sequence-3 checkpoint id and semantic fingerprint for
+    the committed disposition, fixed empty literals for every
+    zero-write disposition. The store handle is closed on every path.
+    """
+
+    _install_v3_06a_namespace_stubs()
+    _require_store_path_outside_checkout(request)
+    from trader.application.sidecar_prepare_completion import (
+        CompleteSidecarPrepareRequest,
+        SidecarPrepareCompletionService,
+    )
+    from trader.application.sidecar_prepare_effect_proof import (
+        SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION,
+        SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION,
+        SidecarPrepareEffectVerifier,
+        SidecarPrepareEffectVerifierIdentity,
+        VerifySidecarPrepareEffectRequest,
+    )
+    from trader.application.sidecar_spawn_intent import (
+        IssueSidecarSpawnIntentRequest,
+        SidecarSpawnIntentIssuanceService,
+    )
+    from trader.persistence.store import CandidateStore
+
+    occurred_at = _parse_request_utc(request["occurred_at"])
+    store = CandidateStore.open(request["v3_store_path"])
+    try:
+        repository = store.sidecar_repository()
+        occurrence = repository.get(request["occurrence_id"])
+        if occurrence is None:
+            raise ValueError(
+                "the V3-06E typed-port request names an occurrence not "
+                "registered in the named store; the application port "
+                "fails closed"
+            ) from None
+        checkpoints = occurrence.checkpoints
+        if len(checkpoints) != 1:
+            raise ValueError(
+                "the V3-06E typed-port request names an occurrence "
+                "without the exact sequence-1 prepare intent prefix; "
+                "the application port fails closed"
+            ) from None
+        intent = checkpoints[0]
+        record = repository.get_prepare_manifest(request["occurrence_id"])
+        if record is None:
+            raise ValueError(
+                "the V3-06E typed-port request names an occurrence with "
+                "no committed prepare manifest; the application port "
+                "fails closed"
+            ) from None
+        # The genuine c3b verifier, exactly as in 06C/06D: one real
+        # verifier construction over the same narrow 06C proof source,
+        # one verify call whose every field is an expectation copied
+        # from the durable reads above. The minted proof exists only
+        # in this task's memory from here on.
+        proof = SidecarPrepareEffectVerifier(
+            _V3_06CIsolatedPrepareEffectProofSource(
+                repository, request["occurrence_id"]
+            )
+        ).verify_prepare_effect(
+            VerifySidecarPrepareEffectRequest(
+                proof_contract_version=(
+                    SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION
+                ),
+                verifier_identity=(
+                    SidecarPrepareEffectVerifierIdentity.PREPARE_C3A_C2A_C1_REPLAY
+                ),
+                verifier_version=SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION,
+                occurrence_id=occurrence.occurrence_id,
+                parent_job_identity=occurrence.parent_job.identity,
+                parent_job_fingerprint=occurrence.parent_job_fingerprint,
+                intent_checkpoint_id=intent.checkpoint_id,
+                intent_fingerprint=intent.semantic_fingerprint,
+                phase=intent.phase,
+                intent_idempotency_key=intent.idempotency_key,
+                operation_key=intent.operation_key,
+                evidence=intent.evidence,
+                expected_manifest_id=record.manifest.manifest_id,
+                expected_manifest_fingerprint=(
+                    record.manifest.manifest_fingerprint
+                ),
+            )
+        )
+        # The exact in-memory proof plus the ownership/time capability,
+        # straight to the existing real c3c service over the same open
+        # store's strict repository port — exactly one call, the
+        # genuine prerequisite sequence-2 PREPARE COMPLETED write. The
+        # returned completion object is the one original object.
+        completion = SidecarPrepareCompletionService(
+            repository
+        ).complete_prepare(
+            CompleteSidecarPrepareRequest(
+                proof=proof,
+                expected_attempt_count=request["expected_attempt_count"],
+                occurred_at=occurred_at,
+                claim_token=request["claim_token"],
+            )
+        )
+        # The strict C4A precondition observation: one further strict
+        # repository read must observe the resulting legal sequence-2
+        # checkpoint as the current durable prefix — the exact
+        # sequence-2 PREPARE COMPLETED boundary of this occurrence and
+        # parent, the request's authorized attempt count, the exact
+        # C3C occurrence time semantics, the complete binding to the
+        # committed completion, and the exact predecessor pair binding
+        # it to the sequence-1 intent — and the post-C3C committed
+        # manifest must still equal the manifest record read before
+        # completion; never trusting the in-memory result object
+        # alone.
+        completion_record = completion.checkpoint
+        if completion_record is None:
+            raise ValueError(
+                "the V3-06E typed-port prerequisite prepare completion "
+                "made no committed sequence-2 write; the application "
+                "port fails closed"
+            ) from None
+        baseline = repository.get(request["occurrence_id"])
+        if baseline is None:
+            raise ValueError(
+                "the V3-06E typed-port request names an occurrence not "
+                "registered in the named store; the application port "
+                "fails closed"
+            ) from None
+        baseline_checkpoints = baseline.checkpoints
+        if (
+            len(baseline_checkpoints) != 2
+            or baseline_checkpoints[1].sequence != 2
+            or baseline_checkpoints[1].phase != "prepare"
+            or baseline_checkpoints[1].kind != "completed"
+            or baseline_checkpoints[1].occurrence_id
+            != request["occurrence_id"]
+            or baseline_checkpoints[1].parent_job_id
+            != occurrence.parent_job.identity.job_id
+            or baseline_checkpoints[1].authorized_attempt_count
+            != request["expected_attempt_count"]
+            or baseline_checkpoints[1].occurred_at != occurred_at
+            or baseline_checkpoints[1].checkpoint_id
+            != completion_record.checkpoint_id
+            or baseline_checkpoints[1].semantic_fingerprint
+            != completion_record.semantic_fingerprint
+            or baseline_checkpoints[1].predecessor_checkpoint_id
+            != intent.checkpoint_id
+            or baseline_checkpoints[1].predecessor_fingerprint
+            != intent.semantic_fingerprint
+        ):
+            raise ValueError(
+                "the V3-06E typed-port observed durable state without "
+                "the exact legal sequence-2 completion baseline; the "
+                "application port fails closed"
+            ) from None
+        baseline_manifest = repository.get_prepare_manifest(
+            request["occurrence_id"]
+        )
+        if (
+            baseline_manifest is None
+            or baseline_manifest.manifest.manifest_id
+            != record.manifest.manifest_id
+            or baseline_manifest.manifest.manifest_fingerprint
+            != record.manifest.manifest_fingerprint
+        ):
+            raise ValueError(
+                "the V3-06E typed-port observed a post-completion "
+                "committed manifest differing from the manifest read "
+                "before completion; the application port fails closed"
+            ) from None
+        spawn_occurred_at = occurred_at
+        if request["port_mode"] == PORT_MODE_ISSUE_SPAWN_INTENT_LEASE_FENCE:
+            # The lease-fence row's C4A occurrence time is derived from
+            # the strictly read durable ``lease_until`` of the baseline
+            # occurrence's parent job — never trusted from the request
+            # text — so equality at the lease boundary is guaranteed
+            # against durable truth; an unleased parent fails closed
+            # here before any C4A call. The preceding C3C call above
+            # always keeps the request's valid leased instant.
+            lease_until = baseline.parent_job.lease_until
+            if lease_until is None:
+                raise ValueError(
+                    "the V3-06E typed-port request names an occurrence "
+                    "whose parent job holds no lease; the application "
+                    "port fails closed"
+                ) from None
+            spawn_occurred_at = lease_until
+        # The exact ORIGINAL completion object the c3c call returned —
+        # no serialization, copy, or reconstruction of it, its
+        # capability, or the request — straight to the existing real
+        # c4a service over the same open store's strict repository
+        # port.
+        result = SidecarSpawnIntentIssuanceService(
+            repository
+        ).issue_spawn_intent(
+            IssueSidecarSpawnIntentRequest(
+                prepare_completion=completion,
+                expected_attempt_count=request["expected_attempt_count"],
+                occurred_at=spawn_occurred_at,
+                claim_token=request["claim_token"],
+            )
+        )
+        # Fixed successful boundary: the one application issuance call
+        # returned without raising, before the finally cleanup below
+        # runs (the marker is written only here, never on its raise
+        # paths).
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_SERVICE_CALL_RETURN)
+    finally:
+        store.close()
+        # Fixed successful boundary: the store close returned inside
+        # this finally cleanup; the marker is written only after that
+        # close returned, never when it raises.
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
+    spawn_checkpoint = result.checkpoint
+    return (
+        result.disposition.value,
+        (
+            spawn_checkpoint.checkpoint_id
+            if spawn_checkpoint is not None
+            else SPAWN_ABSENT_IDENTIFIER
+        ),
+        (
+            spawn_checkpoint.semantic_fingerprint
+            if spawn_checkpoint is not None
+            else SPAWN_ABSENT_IDENTIFIER
+        ),
+    )
+
+
 #: One flow-run process is allowed exactly one typed application-port
 #: invocation; the guard fails closed on any second invocation instead
 #: of letting an unbounded call pattern pass silently.
@@ -1429,6 +1769,38 @@ class V3_06ATypedSidecarIntentPort:
         ):
             raise V3_06AFixedApplicationPortFailure
         return _complete_prepare_once(request)
+
+    def issue_spawn_intent(self) -> tuple:
+        # The additive V3-06E typed application-port path: the same
+        # one-call process guard, genuine-Prefect-context proof, and
+        # fixed non-sensitive controlled failure, routed to the one
+        # proof-gated spawn-intent boundary whose only return value is
+        # the fixed three-field classification tuple. The one
+        # lease-fence mode routes to the same boundary, whose single
+        # derivation branch derives the C4A occurrence time from the
+        # strictly read durable lease_until (failing closed when the
+        # parent holds no lease) while the preceding real C3C call
+        # always keeps the request's valid leased instant, so the
+        # unchanged real repository fence inside the unchanged real
+        # c4a service alone yields the zero-write fence
+        # classification after the genuine prerequisite sequence-2
+        # write.
+        global _PORT_INVOCATIONS
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY)
+        _PORT_INVOCATIONS += 1
+        if _PORT_INVOCATIONS > 1:
+            raise AssertionError(
+                "the V3-06A typed application port was invoked more than "
+                "once in one flow-run process"
+            )
+        request = _load_request()
+        _require_prefect_runtime_available(request)
+        if request["port_mode"] not in (
+            PORT_MODE_ISSUE_SPAWN_INTENT,
+            PORT_MODE_ISSUE_SPAWN_INTENT_LEASE_FENCE,
+        ):
+            raise V3_06AFixedApplicationPortFailure
+        return _issue_spawn_intent_once(request)
 
 
 @prefect.task(
@@ -1632,6 +2004,72 @@ def v3_06d_complete_prepare_flow() -> tuple:
     # function returns.
     _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN)
     return completion_outcome
+
+
+@prefect.task(
+    # The same pinned task-run-name discipline as the four sole tasks
+    # above: the exact frozen distinct 06E literal pins the persisted
+    # task-run name with no generated suffix, so the 06E reader
+    # assertions stay exact.
+    name=FIXTURE_06E_FLOW_AND_TASK_NAME,
+    task_run_name=FIXTURE_06E_FLOW_AND_TASK_NAME,
+)
+def typed_sidecar_spawn_intent_task(
+    port: V3_06ATypedSidecarIntentPort,
+) -> tuple:
+    # The sole 06E task: one typed proof-gated spawn-intent
+    # application-port invocation whose only result is the fixed
+    # three-field classification tuple — the C4A typed disposition
+    # value plus the committed sequence-3 checkpoint id and semantic
+    # fingerprint for the committed disposition, fixed empty literals
+    # for every zero-write disposition. Terminal COMPLETED/FAILED
+    # states are operational evidence only and no semantic outcome is
+    # created, validated, promoted, or inferred; no spawn execution
+    # and no child DomainJob exists anywhere in this path.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_ENTRY)
+    spawn_outcome = port.issue_spawn_intent()
+    # Fixed success event: the port method returned without raising.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN)
+    # Fixed successful boundary: the task function body completed
+    # after its port invocation and success marker; the marker is
+    # written immediately before the task function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_FUNCTION_RETURN)
+    return spawn_outcome
+
+
+@prefect.flow(
+    name=FIXTURE_06E_FLOW_AND_TASK_NAME,
+    # The third deliberate result-persistence opt-in of this fixture,
+    # with exactly the 06C/06D rationale: the pinned runtime keeps flow
+    # returns in memory by default, so only this 06E flow persists its
+    # result — the fixed safe classification/identifier tuple — through
+    # the pinned result store beneath the run-owned PREFECT_HOME, which
+    # is the one bounded channel the executor's post-run client read
+    # observes. The minted proof, its verifier capability, the
+    # completion request, the original completion object and its
+    # capability, the C4A request, and the full C4A result object are
+    # never persisted or read back; the 06A/06B flows keep the default
+    # and persist nothing.
+    persist_result=True,
+)
+def v3_06e_issue_spawn_intent_flow() -> tuple:
+    # The dedicated additive 06E flow: no parameters, the same one
+    # typed test-owned port object injected into its sole task, the
+    # frozen distinct name so every earlier reader assertion stays
+    # exact, and the sole task's fixed safe classification tuple as the
+    # flow's own return value. The proof, the completion, and the C4A
+    # result never leave the task's process memory: only the fixed
+    # safe tuple crosses the flow boundary — the one permitted bounded
+    # persisted result.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_ENTRY)
+    spawn_outcome = typed_sidecar_spawn_intent_task(
+        V3_06ATypedSidecarIntentPort()
+    )
+    # Fixed successful boundary: the sole task call returned in the
+    # flow; the marker is written immediately before the flow
+    # function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN)
+    return spawn_outcome
 
 
 # Replay-only stage trace, fixed event: the fixture module finished
