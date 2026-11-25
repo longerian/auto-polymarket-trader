@@ -285,6 +285,67 @@ def _minutes_between(a_utc: str, b_utc: str) -> float:
     return float(row[0])
 
 
+def settlement_freeze_check(
+    conn: sqlite3.Connection, date_str: str, days: int = 3
+) -> dict[str, Any]:
+    """Issue #548 P2 — resolved-settlement freeze detection.
+
+    The 11/8 lane batch-disable froze ``strategy_results`` new-resolved
+    inflow for 17 days while every daily report kept showing the same
+    cumulative numbers (reports show the number, never the *change*), so
+    nobody questioned it. This check makes the freeze visible: for each
+    of the trailing ``days`` Beijing days (ending at ``date_str``), count
+    markets whose match started that day and rows newly resolved that
+    day. Zero new resolved rows on every day that had started matches
+    → FROZEN alert; zero resolved but also no started matches → normal
+    quiet day (NOT frozen). Read-only, deterministic SQL only.
+    """
+    from datetime import timedelta
+
+    day = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=TZ)
+    per_day: list[dict[str, Any]] = []
+    for offset in range(days):
+        d = day - timedelta(days=offset)
+        d_str = d.strftime("%Y-%m-%d")
+        start_utc, end_utc = beijing_window_utc(d_str)
+        resolved = conn.execute(
+            "SELECT COUNT(*) FROM strategy_results "
+            "WHERE julianday(resolved_at) >= julianday(?) "
+            "AND julianday(resolved_at) < julianday(?)",
+            (start_utc, end_utc),
+        ).fetchone()[0]
+        started = conn.execute(
+            "SELECT COUNT(*) FROM markets "
+            "WHERE julianday(starts_at) >= julianday(?) "
+            "AND julianday(starts_at) < julianday(?)",
+            (start_utc, end_utc),
+        ).fetchone()[0]
+        per_day.append(
+            {"date": d_str, "started_matches": int(started), "resolved_rows": int(resolved)}
+        )
+    # A day is "active" if any market started that day. Freeze = every
+    # active day in the window resolved 0 rows AND at least one active day.
+    active_days = [d for d in per_day if d["started_matches"] > 0]
+    frozen = bool(active_days) and all(d["resolved_rows"] == 0 for d in active_days)
+    return {
+        "status": "FROZEN" if frozen else "OK",
+        "window_days": days,
+        "per_day": per_day,
+        "active_days": len(active_days),
+        (
+            "problem"
+            if frozen
+            else "note"
+        ): (
+            f"resolved 样本连续 {len(active_days)} 个有比赛日零新增 — "
+            "结算链路疑似冻结（参考 #548：T-2 lane 被批量禁用时"
+            " exactly 出现此形态）"
+            if frozen
+            else "trailing window has new settlements or no active match days"
+        ),
+    }
+
+
 def t2_capacity_check(
     conn: sqlite3.Connection,
     start_utc: str,
@@ -469,6 +530,8 @@ def render_skeleton(
     baseline: dict[str, Any] | None = None,
     hindsight_reconcile: dict[str, Any] | None = None,
     hindsight_sync: dict[str, Any] | None = None,
+    lane_guard: dict[str, Any] | None = None,
+    freeze: dict[str, Any] | None = None,
 ) -> str:
     """Deterministic report skeleton: stats filled, LLM sections left as
     explicit placeholder markers."""
@@ -523,6 +586,43 @@ def render_skeleton(
         f" 笔 {paper['duplicate_settlements']['excluded_realized_pnl']} USD"
         f"，#296 口径）"
     )
+    lines.append("")
+    lines.append("### 🚨 #548 监控盲区护栏")
+    if lane_guard is not None:
+        if lane_guard.get("status") == "OK":
+            lines.append(
+                f"- ✅ lane 存活：T-2 {lane_guard.get('t2_enabled')}/"
+                f"{lane_guard.get('expected_t2_lanes')} + recovery "
+                f"{lane_guard.get('recovery_enabled')}/"
+                f"{lane_guard.get('expected_recovery_lanes')} 全部 enabled"
+            )
+        elif lane_guard.get("status") == "ALERT":
+            lines.append(
+                "- 🚨 lane 存活告警：T-2 dispatcher/recovery lane 有缺失或被禁用！"
+            )
+            for p in lane_guard.get("problems", []):
+                lines.append(f"  - {p}")
+            lines.append(
+                "  - 处置：核查 gateway cron 列表并重新 enable（#548 事故形态）"
+            )
+        else:
+            lines.append(
+                f"- ⚠️ gateway 状态不可读（fail-soft，不阻塞本报告）："
+                f"{lane_guard.get('error')}"
+            )
+    if freeze is not None:
+        if freeze.get("status") == "FROZEN":
+            lines.append(
+                f"- 🚨 结算冻结告警：{freeze.get('problem')}"
+            )
+        else:
+            per_day = freeze.get("per_day", [])
+            recent = ", ".join(
+                f"{d['date']}({d['resolved_rows']})" for d in per_day
+            )
+            lines.append(
+                f"- ✅ 结算流动正常（近 {freeze.get('window_days')} 日新 resolved：{recent}）"
+            )
     lines.append("")
     lines.append("### 归因分析")
     if miss_rows:
@@ -700,6 +800,8 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
     want_stats = args.step in ("all", "stats")
     want_t2 = args.step in ("all", "t2-capacity")
     want_baseline = args.step in ("all", "baseline")
+    want_guard = args.step in ("all", "stats")  # #548: guards ride the stats step
+    want_freeze = want_guard
     now_utc = args.now or datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
         start_utc, end_utc = beijing_window_utc(args.date)
@@ -721,6 +823,20 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         canonical = performance_summary(conn) if want_stats else None
         t2 = t2_capacity_check(conn, start_utc, end_utc, now_utc) if want_t2 else None
         baseline = compute_baseline(conn) if want_baseline else None
+        # #548 P1：gateway T-2 lane 存活护栏（fail-soft：读不到 gateway 状态
+        # 只报告 error，不阻塞复盘主体）
+        lane_guard = None
+        if want_guard:
+            _gll_spec = _ilu.spec_from_file_location(
+                "gateway_lane_liveness",
+                Path(__file__).with_name("gateway_lane_liveness.py"),
+            )
+            _gll = _ilu.module_from_spec(_gll_spec)
+            _gll_spec.loader.exec_module(_gll)
+
+            lane_guard = _gll.check_lane_liveness(_gll.DEFAULT_STATE_DB)
+        # #548 P2：结算冻结检测（同库只读 SQL，无额外 IO）
+        freeze = settlement_freeze_check(conn, args.date) if want_freeze else None
         conn.close()
     except sqlite3.Error as exc:
         result["status"] = STATUS_DB_ERROR
@@ -777,6 +893,8 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
                 baseline,
                 hindsight_reconcile=reconcile_info,
                 hindsight_sync=sync_info,
+                lane_guard=lane_guard,
+                freeze=freeze,
             )
             if want_stats
             else None
@@ -802,6 +920,10 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         result["t2_capacity"] = t2
     if want_baseline:
         result["baseline"] = baseline
+    if want_guard:
+        result["lane_guard"] = lane_guard
+    if want_freeze:
+        result["settlement_freeze"] = freeze
 
     if not want_stats:
         # data-only steps: structured JSON out, no report write
