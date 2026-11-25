@@ -868,6 +868,54 @@ class TestP1PitCutoff:
         # 赛后 9999 的 Elo 必须被排除；取到的是赛前 1600-1500=100
         assert m1.elo_diff == 100.0
 
+    def test_late_decision_kickoff_branch_wins(self, tmp_path):
+        """R2 P3 观察：decision_ts > kickoff 时 cutoff 取 kickoff。
+
+        反例：kickoff 12:00、decision 13:00、一条 12:30 的赛后
+        Elo（9999）。若 cutoff 误用 decision_ts，12:30 观测会泄漏
+        进来（12:30 <= 13:00）；正确 cutoff=kickoff 时它被排除。
+        """
+        from trader.lessons.slice_analyzer import build_samples
+
+        trader_db = tmp_path / "trader.db"
+        football_db = tmp_path / "football.db"
+        self._build_db_with_post_kickoff_elo(trader_db, football_db)
+        # 决策时点移到开球之后（decision_ts > kickoff）
+        conn = sqlite3.connect(trader_db)
+        conn.execute(
+            "UPDATE research_runs SET created_at = '2026-01-10T13:00:00Z' "
+            "WHERE market_id = 'm1'"
+        )
+        conn.execute(
+            "UPDATE market_resolutions SET resolved_at = '2026-01-10T13:30:00Z' "
+            "WHERE market_id = 'm1'"
+        )
+        conn.commit()
+        conn.close()
+        # 一条介于 kickoff 与 decision 之间的赛后 Elo
+        conn = sqlite3.connect(football_db)
+        conn.execute(
+            """
+            INSERT INTO feature_observations
+                (entity_type, entity_id, feature_key, observed_at,
+                 provider, provider_entity_id, fetched_at,
+                 source_status, raw_payload_hash, value_json)
+            VALUES ('fixture', 'm1', 'elo', '2026-01-10T12:30:00Z',
+                    'clubelo', 'm1', '2026-01-10T12:30:00Z',
+                    'fresh', 'h1', ?)
+            """,
+            (json.dumps({"home_elo": 9999.0, "away_elo": 1000.0}),),
+        )
+        conn.commit()
+        conn.close()
+        samples, _ = build_samples(
+            trader_db, football_db, as_of="2026-06-01T00:00:00Z"
+        )
+        m1 = next(s for s in samples if s.market_id == "m1")
+        # kickoff（12:00）而非 decision_ts（13:00）必须胜出：
+        # 12:30 的 9999 被排除，仅剩赛前 1600-1500=100
+        assert m1.elo_diff == 100.0
+
     def test_kickoff_missing_warns_and_excludes_elo(self, tmp_path):
         from trader.lessons.slice_analyzer import build_samples
 
