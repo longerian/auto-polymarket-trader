@@ -1687,6 +1687,7 @@ class CodexTraderApp:
         run_started_at_epoch: float | None = None,
         whole_run_budget_seconds: int | None = None,
         candidate_key: str | None = None,
+        v1s_only: bool = False,
     ) -> dict[str, Any]:
         """Issue #96: deterministically run the k3-on T-24 delegation
         batch for one workflow. This is the structural replacement for
@@ -2298,7 +2299,14 @@ class CodexTraderApp:
             # pollution) nor propagate an exception into the live loop.
             return live_record
 
-        pending_keys = list(batch_keys)
+        # Issue #548: standalone v1s slot (--v1s-only). The main-arm
+        # batch is skipped entirely (its whole-run window belongs to the
+        # shadow arm today), leaving every pending candidate to the v1s
+        # phase below with the FULL budget anchor of this invocation.
+        # The shared delegate lifecycle, budget floors, receipt/identity
+        # gates and promote contract are unchanged — this only changes
+        # WHO consumes the window, never any guard.
+        pending_keys = [] if v1s_only else list(batch_keys)
         futures: dict[concurrent.futures.Future, str] = {}
         stopped = False
         try:
@@ -4726,6 +4734,16 @@ def _build_parser() -> argparse.ArgumentParser:
             "write"
         ),
     )
+    k3_dispatch_parser.add_argument(
+        "--v1s-only",
+        action="store_true",
+        default=False,
+        help=(
+            "Issue #548: standalone v1s shadow slot — skip the main-arm "
+            "batch and give the v1s phase this invocation's full budget "
+            "window (separate cron slot, same guards)"
+        ),
+    )
     k3_dispatch_parser.add_argument("--json", action="store_true")
 
     k3_bridge_parser = subcommands.add_parser(
@@ -5011,6 +5029,7 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
             run_started_at_epoch=args.run_started_at_epoch,
             whole_run_budget_seconds=args.whole_run_budget_seconds,
             candidate_key=args.candidate_key,
+            v1s_only=getattr(args, "v1s_only", False),
         )
     if args.command == "scan-note":
         return app.scan_note(
