@@ -100,7 +100,7 @@ import os
 import sqlite3
 import subprocess
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
@@ -300,8 +300,6 @@ def settlement_freeze_check(
     → FROZEN alert; zero resolved but also no started matches → normal
     quiet day (NOT frozen). Read-only, deterministic SQL only.
     """
-    from datetime import timedelta
-
     day = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=TZ)
     per_day: list[dict[str, Any]] = []
     for offset in range(days):

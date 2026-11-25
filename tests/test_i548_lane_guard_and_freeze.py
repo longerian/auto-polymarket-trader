@@ -137,6 +137,21 @@ def test_liveness_cli_exit_codes(tmp_path):
     assert payload["status"] == "OK"
 
 
+def test_liveness_ignores_non_lane_observer_jobs(tmp_path):
+    """A future "T-2 Dispatcher 监控" watch cron (no 固定15分钟 marker)
+    must NOT be counted as a lane (#548 review P3-2)."""
+    import gateway_lane_liveness as gll
+
+    lanes = HEALTHY_LANES + [
+        ("Polymarket T-2 Dispatcher 监控观察", 1),
+    ]
+    db = tmp_path / "openclaw.sqlite"
+    _build_state_db(db, lanes)
+    res = gll.check_lane_liveness(db)
+    assert res["status"] == "OK"
+    assert res["t2_found"] == 4  # observer not miscounted
+
+
 def test_expected_topology_syncs_with_automation_constant():
     import gateway_lane_liveness as gll
 

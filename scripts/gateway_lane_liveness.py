@@ -50,18 +50,21 @@ EXPECTED_TOTAL = EXPECTED_T2_LANES + EXPECTED_RECOVERY_LANES
 
 # Gateway cron job names as registered by the operator (see
 # openclaw/cron/cron-manifest.yaml). Lane A carries the legacy name
-# without an explicit "Lane" suffix.
-T2_NAME_PATTERNS = ("T-2 Dispatcher",)
-RECOVERY_NAME_PATTERNS = ("recovery dispatcher",)
+# without an explicit "Lane" suffix. Matching requires BOTH the dispatcher
+# marker AND the fixed-15-minute marker, so a future non-lane T-2 observer
+# job (e.g. a "T-2 Dispatcher 监控" watch cron) is NOT miscounted as a
+# lane, while "... Dispatcher Lane B（固定15分钟）" still matches.
+T2_NAME_MARKERS = ("t-2 dispatcher", "（固定15分钟）")
+RECOVERY_NAME_MARKERS = ("recovery dispatcher",)
 
 EXIT_OK = 0
 EXIT_ALERT = 2
 EXIT_ERROR = 3
 
 
-def _job_matches(name: str, patterns: tuple[str, ...]) -> bool:
+def _job_matches(name: str, markers: tuple[str, ...]) -> bool:
     lowered = name.lower()
-    return any(p.lower() in lowered for p in patterns)
+    return all(m in lowered for m in markers)
 
 
 def _copy_state_db(state_db: Path) -> Path:
@@ -96,9 +99,9 @@ def _fetch_lanes(db_copy: Path) -> list[dict[str, object]]:
     for row in rows:
         name = str(row["name"])
         kind = None
-        if _job_matches(name, T2_NAME_PATTERNS):
+        if _job_matches(name, T2_NAME_MARKERS):
             kind = "t2"
-        elif _job_matches(name, RECOVERY_NAME_PATTERNS):
+        elif _job_matches(name, RECOVERY_NAME_MARKERS):
             kind = "recovery"
         if kind is None:
             continue
@@ -138,9 +141,11 @@ def check_lane_liveness(state_db: Path) -> dict[str, object]:
         return result
     try:
         lanes = _fetch_lanes(db_copy)
-    except sqlite3.Error as exc:
+    except Exception as exc:  # noqa: BLE001 — fail-closed, temp dir cleanup
         result["status"] = "ERROR"
-        result["error"] = f"gateway state DB read failed: {exc}"
+        result["error"] = (
+            f"gateway state DB read failed: {type(exc).__name__}: {exc}"
+        )
         return result
     finally:
         shutil.rmtree(db_copy.parent, ignore_errors=True)
