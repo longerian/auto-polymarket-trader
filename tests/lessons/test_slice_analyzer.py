@@ -607,9 +607,13 @@ class TestAnalyze:
         r1 = analyze(trader_db=trader_db, football_db=None,
                      as_of="2026-01-12T00:00:00Z")
         r2 = analyze(trader_db=trader_db, football_db=None,
-                     as_of="2026-02-12T00:00:00Z")
-        # as_of 不同但样本/参数相同 → fingerprint 相同（幂等基础）
+                     as_of="2026-01-12T00:00:00Z")
+        # 同样本集、同参数、同 as_of → fingerprint 相同（真幂等）
         assert report_fingerprint(r1) == report_fingerprint(r2)
+        # P1-1（review）：as_of 在指纹内 —— 不同分析时点不复用
+        r3 = analyze(trader_db=trader_db, football_db=None,
+                     as_of="2026-02-12T00:00:00Z")
+        assert report_fingerprint(r1) != report_fingerprint(r3)
 
 
 class TestWriteReport:
@@ -766,3 +770,319 @@ class TestCliSurface:
                 )
         finally:
             trader_db.chmod(0o644)
+
+
+# ---------------------------------------------------------------------------
+# Review fixes（#551 独立 review）：全部反例/回归测试
+# ---------------------------------------------------------------------------
+
+
+class TestP1FingerprintIncludesIdsAndAsOf:
+    """P1-1：fingerprint = config + sorted(market_ids) + as_of + n。"""
+
+    def _analyze(self, tmp_path):
+        trader_db = tmp_path / "trader.db"
+        _build_trader_db(trader_db)
+        return trader_db
+
+    def test_different_ids_same_n_not_skipped(self, tmp_path):
+        # 同 config 同 n=4 但样本集不同（第二个库的 market_id 前缀
+        # 不同）→ 不得被幂等 skip 静默丢弃
+        reports_dir = tmp_path / "slice-reports"
+        trader_db = self._analyze(tmp_path)
+        r1 = analyze(trader_db=trader_db, football_db=None,
+                     as_of="2026-01-12T00:00:00Z")
+        first = write_report(r1, reports_dir=reports_dir, run_id="r1")
+        assert first["written"] is True
+        # 构造不同 ids 的报告（同 n、同 config）
+        r2 = dict(r1)
+        r2["market_ids"] = sorted(f"x{i}" for i in range(4))
+        second = write_report(r2, reports_dir=reports_dir, run_id="r2")
+        assert second["written"] is True
+        assert second["idempotent_skip"] is False
+        assert len(list(reports_dir.glob("*.json"))) == 2
+
+    def test_same_ids_same_as_of_true_idempotent(self, tmp_path):
+        reports_dir = tmp_path / "slice-reports"
+        trader_db = self._analyze(tmp_path)
+        r1 = analyze(trader_db=trader_db, football_db=None,
+                     as_of="2026-01-12T00:00:00Z")
+        write_report(r1, reports_dir=reports_dir, run_id="r1")
+        r2 = analyze(trader_db=trader_db, football_db=None,
+                     as_of="2026-01-12T00:00:00Z")
+        second = write_report(r2, reports_dir=reports_dir, run_id="r2")
+        assert second["written"] is False
+        assert second["idempotent_skip"] is True
+        assert len(list(reports_dir.glob("*.json"))) == 1
+
+    def test_report_contains_sorted_ids_and_as_of(self, tmp_path):
+        trader_db = self._analyze(tmp_path)
+        r1 = analyze(trader_db=trader_db, football_db=None,
+                     as_of="2026-01-12T00:00:00Z")
+        assert r1["market_ids"] == ["m1", "m2", "m3", "m4"]
+        assert r1["as_of"] == "2026-01-12T00:00:00Z"
+
+
+class TestP1PitCutoff:
+    """P1-2：PIT cutoff = min(kickoff, decision_ts)，防 Elo 泄漏。"""
+
+    def _build_db_with_post_kickoff_elo(self, trader_path: Path,
+                                        football_path: Path) -> None:
+        _build_trader_db(trader_path)
+        _build_football_db(football_path, with_fixture_elo=False)
+        conn = sqlite3.connect(football_path)
+        # m1 的赛后 Elo 观测（observed_at 在 kickoff 之后）+ 一条
+        # 赛前观测（更旧的值）
+        for obs_at, home_elo, away_elo in [
+            ("2026-01-09T00:00:00Z", 1600.0, 1500.0),  # 赛前 ✓
+            ("2026-01-10T13:00:00Z", 9999.0, 1000.0),  # 开球后 ✗
+        ]:
+            conn.execute(
+                """
+                INSERT INTO feature_observations
+                    (entity_type, entity_id, feature_key, observed_at,
+                     provider, provider_entity_id, fetched_at,
+                     source_status, raw_payload_hash, value_json)
+                VALUES ('fixture', 'm1', 'elo', ?,
+                        'clubelo', 'm1', ?,
+                        'fresh', 'h1', ?)
+                """,
+                (obs_at, obs_at,
+                 json.dumps({"home_elo": home_elo,
+                             "away_elo": away_elo})),
+            )
+        conn.commit()
+        conn.close()
+
+    def test_post_kickoff_elo_excluded(self, tmp_path):
+        from trader.lessons.slice_analyzer import build_samples
+
+        trader_db = tmp_path / "trader.db"
+        football_db = tmp_path / "football.db"
+        self._build_db_with_post_kickoff_elo(trader_db, football_db)
+        # as_of 远晚于 kickoff（分析时点），但 PIT cutoff 独立于 as_of
+        samples, warnings = build_samples(
+            trader_db, football_db, as_of="2026-06-01T00:00:00Z"
+        )
+        m1 = next(s for s in samples if s.market_id == "m1")
+        # 赛后 9999 的 Elo 必须被排除；取到的是赛前 1600-1500=100
+        assert m1.elo_diff == 100.0
+
+    def test_kickoff_missing_warns_and_excludes_elo(self, tmp_path):
+        from trader.lessons.slice_analyzer import build_samples
+
+        trader_db = tmp_path / "trader.db"
+        _build_trader_db(trader_db)
+        # 删除 m1 的 market 元数据（kickoff 缺失路径：直接断
+        # markets 关联 —— 用 meta 空表模拟最简单）
+        conn = sqlite3.connect(trader_db)
+        conn.execute("DELETE FROM markets WHERE market_id = 'm1'")
+        conn.commit()
+        conn.close()
+        football_db = tmp_path / "football.db"
+        _build_football_db(football_db)  # 有 m1 elo
+        samples, warnings = build_samples(
+            trader_db, football_db, as_of="2026-06-01T00:00:00Z"
+        )
+        m1 = next(s for s in samples if s.market_id == "m1")
+        assert m1.elo_diff is None
+        codes = {w["code"] for w in warnings}
+        assert "elo_kickoff_missing" in codes
+
+
+class TestP2CalibrationBucketRightEdge:
+    """P2-1：末桶无条件含右端点 p==1.0。"""
+
+    def test_p_equals_one_counted_in_last_bucket(self):
+        for p in (0.92, 0.95, 1.0):
+            samples = [
+                _sample("m", probs={"home": p, "draw": 0.0,
+                                    "away": 1.0 - p},
+                        outcome="home")
+            ]
+            curve = calibration_curve(samples, outcome="home",
+                                      buckets=10)
+            total = sum(b["n"] for b in curve)
+            assert total == 1, f"p={p} lost from calibration buckets"
+            if p == 1.0:
+                assert curve[9]["n"] == 1
+                assert curve[9]["predicted_mean"] == 1.0
+
+
+class TestP2EloBinsNoDoubleCount:
+    """P2-2：Elo 分箱左闭右开 + 末桶右闭，sum(bins.n) == n。"""
+
+    def test_bins_sum_equals_n(self):
+        samples = [
+            _sample(
+                f"m{i}",
+                probs={"home": 0.5, "draw": 0.25, "away": 0.25},
+                outcome=("home" if i % 2 == 0 else "away"),
+                elo_diff=-200.0 + i * 40.0,
+            )
+            for i in range(11)
+        ]
+        result = elo_isotonic(samples)
+        assert result is not None
+        assert sum(b["n"] for b in result["bins"]) == result["n"] == 11
+
+
+class TestP2MurphyBinnedGrouping:
+    """P2-3：binned 口径输出 + 两口径恒等式。"""
+
+    def test_binned_fields_present(self):
+        samples = [
+            _sample("m1", probs={"home": 0.6, "draw": 0.25,
+                                 "away": 0.15}, outcome="home"),
+            _sample("m2", probs={"home": 0.45, "draw": 0.30,
+                                 "away": 0.25}, outcome="draw"),
+        ]
+        result = brier_decomposition(samples)
+        for po in result["per_outcome"].values():
+            for key in ("rel_predvalue", "res_predvalue",
+                        "rel_binned", "res_binned"):
+                assert key in po
+        assert "decomposition_grouping" in result
+        assert "rel_binned" in result and "res_binned" in result
+
+    def test_identity_both_groupings(self):
+        samples = [
+            _sample("m1", probs={"home": 0.6, "draw": 0.25,
+                                 "away": 0.15}, outcome="home"),
+            _sample("m2", probs={"home": 0.45, "draw": 0.30,
+                                 "away": 0.25}, outcome="draw"),
+            _sample("m3", probs={"home": 0.20, "draw": 0.30,
+                                 "away": 0.50}, outcome="away"),
+            _sample("m4", probs={"home": 0.70, "draw": 0.20,
+                                 "away": 0.10}, outcome="home"),
+        ]
+        result = brier_decomposition(samples)
+        assert result["identity_verified"] is True
+        # 手算校验（分箱口径恒等式也严格成立）
+        for outcome in ("home", "draw", "away"):
+            po = result["per_outcome"][outcome]
+            pairs = [
+                (s.probs.get(outcome, 0.0),
+                 1.0 if s.outcome == outcome else 0.0)
+                for s in samples
+            ]
+            tot = sum((p - o) ** 2 for p, o in pairs) / 4
+            assert po["rel_binned"] - po["res_binned"] + \
+                po["uncertainty"] == pytest.approx(tot, abs=1e-6)
+            assert po["rel_predvalue"] - po["res_predvalue"] + \
+                po["uncertainty"] == pytest.approx(tot, abs=1e-6)
+
+
+class TestP3FlbTopBandRightEdge:
+    """P3-①：FLB 顶带含 p==hi 端点。"""
+
+    def test_p_at_max_prob_counted(self):
+        samples = [
+            _sample("m", probs={"home": 0.95, "draw": 0.05,
+                                "away": 0.0}, outcome="home")
+        ]
+        result = favorite_longshot_bias(samples)
+        total = sum(b["n"] for b in result["bands"])
+        assert total == 1
+        assert result["bands"][-1]["n"] == 1
+
+
+class TestP3IdentityUnrounded:
+    """P3-②：identity 用未舍入值（构造舍入敏感 fixture）。"""
+
+    def test_identity_robust_to_rounding(self):
+        # 预测值带 >6 位小数：若 identity 用舍入分量会失真
+        samples = [
+            _sample("m1", probs={"home": 0.1234567891,
+                                 "draw": 0.3765432109,
+                                 "away": 0.5}, outcome="away"),
+            _sample("m2", probs={"home": 0.7333333333,
+                                 "draw": 0.2666666667,
+                                 "away": 0.0}, outcome="home"),
+        ]
+        result = brier_decomposition(samples)
+        assert result["identity_verified"] is True
+
+
+class TestP3DailyMinN:
+    """P3-⑥：逐日聚合最小 n 过滤。"""
+
+    def test_below_min_n_days_excluded_from_cusum(self):
+        # 20 天正常 + 1 天 n=1 剧烈离群：该日不进 CUSUM/SPC
+        series = [
+            {"day": f"2026-01-{d:02d}", "n": 10, "hit_rate": 0.5,
+             "brier_mean": 0.4}
+            for d in range(1, 21)
+        ]
+        series.append(
+            {"day": "2026-01-21", "n": 1, "hit_rate": 0.0,
+             "brier_mean": 1.0}
+        )
+        result = cusum_changepoints(series, "hit_rate")
+        assert result is not None
+        assert result["changepoints"] == []
+        spc = spc_control_limits(series, "brier_mean")
+        assert len(spc["ewma_series"]) == 20  # 离群日被排除
+
+    def test_daily_series_flags_below_min_n(self):
+        samples = [
+            _sample("m1", probs={"home": 0.6, "draw": 0.25,
+                                 "away": 0.15}, outcome="home",
+                    resolved_day="2026-01-10"),
+            _sample("m2", probs={"home": 0.45, "draw": 0.3,
+                                 "away": 0.25}, outcome="draw",
+                    resolved_day="2026-01-10"),
+            _sample("m3", probs={"home": 0.5, "draw": 0.3,
+                                 "away": 0.2}, outcome="home",
+                    resolved_day="2026-01-11"),
+        ]
+        series = daily_series(samples, min_n=2)
+        assert series[0]["below_min_n"] is False
+        assert series[1]["below_min_n"] is True
+
+    def test_daily_min_n_default(self):
+        from trader.lessons.slice_analyzer import DAILY_MIN_N
+
+        assert 1 <= DAILY_MIN_N <= 5  # 小值护栏
+
+    def test_report_notes_daily_min_n(self, tmp_path):
+        trader_db = tmp_path / "trader.db"
+        _build_trader_db(trader_db)
+        report = analyze(trader_db=trader_db, football_db=None,
+                         as_of="2026-01-12T00:00:00Z")
+        assert report["l3"]["daily_min_n"] >= 1
+
+
+class TestP3WriteReportOexcl:
+    """P3-④：O_EXCL 原子创建防 TOCTOU。"""
+
+    def test_duplicate_run_id_rejected(self, tmp_path):
+        import os
+
+        reports_dir = tmp_path / "slice-reports"
+        trader_db = tmp_path / "trader.db"
+        _build_trader_db(trader_db)
+        r1 = analyze(trader_db=trader_db, football_db=None,
+                     as_of="2026-01-12T00:00:00Z")
+        write_report(r1, reports_dir=reports_dir, run_id="dup")
+        # 先占位一个不同 fingerprint 的同名文件（模拟 TOCTOU 窗口
+        # 内出现的文件）
+        other = dict(r1)
+        other["market_ids"] = ["z1"]
+        with pytest.raises(OSError):
+            write_report(other, reports_dir=reports_dir, run_id="dup")
+        assert os.path.exists(reports_dir / "dup.json")
+
+
+class TestP3ReportsDirDefault:
+    """P3-⑤：默认 reports dir 锚定仓库根。"""
+
+    def test_default_is_absolute_repo_root_path(self):
+        from trader.lessons.slice_analyzer import (
+            DEFAULT_SLICE_REPORTS_DIR,
+        )
+
+        assert DEFAULT_SLICE_REPORTS_DIR.is_absolute()
+        assert DEFAULT_SLICE_REPORTS_DIR.parts[-3:] == (
+            "data", "lesson-registry", "slice-reports"
+        )

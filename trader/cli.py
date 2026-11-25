@@ -4919,7 +4919,15 @@ def _build_parser() -> argparse.ArgumentParser:
     lessons.add_argument("--football-db", default=None)
     lessons.add_argument("--ledgers-db", default=None)
     lessons.add_argument("--all", action="store_true")
-    lessons.add_argument("--now", default=None)
+    lessons.add_argument(
+        "--now",
+        default=None,
+        help=(
+            "#551 slice-analyze: analysis-time as_of (report timestamp, "
+            "freeze-window anchor); Elo/xG PIT cutoff is per-market "
+            "min(kickoff, decision_ts) and independent of --now"
+        ),
+    )
     lessons.add_argument(
         "--file",
         default=None,

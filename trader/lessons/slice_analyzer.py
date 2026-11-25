@@ -33,8 +33,16 @@
 
 **输出**：``data/lesson-registry/slice-reports/<run>.json``，schema
 id ``slice_analysis/1``（additive 版本化：后续 PR 只加字段不改
-已有字段）。幂等：报告 fingerprint = 维度池 × 指标集 × 阈值参数
-的 sha256；同 fingerprint 已存在的报告（不管 run 名）直接 skip。
+已有字段）。幂等：报告 fingerprint = config × sorted(market_ids)
+× as_of × n_samples 的 sha256（P1-1：不同样本集/不同分析时点
+不会被误 skip）；同 fingerprint 已存在的报告（不管 run 名）
+直接 skip。写盘用 O_EXCL 原子创建防 TOCTOU（P3-④）。
+
+CLI 语义（P1-2，review）：``--now``/``as_of`` 是**分析时点**，
+仅用于报告时间戳与冻结告警窗口锚点；Elo/xG 的 PIT 截止独立
+计算：每市场 ``cutoff = min(kickoff, decision_ts)``，开球后
+观测的 Elo/xG 不会泄漏进分析。kickoff 缺失的市场 Elo 侧
+剔除并告警（不猜）。
 
 PR-1 明确不做（留给 PR-2/PR-3）：BH 显著性筛选、L4 收缩、
 LLM 假设生成、cohort 接线、lesson registry 写入。
@@ -43,12 +51,14 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sqlite3
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from typing import Any
 
+from trader.dbpaths import repo_root
 from trader.lessons.forecast_samples import (
     OUTCOMES,
     TraderDbReadError,
@@ -83,8 +93,16 @@ FROZEN_CONSECUTIVE_DAYS = 5
 #: L1 最小样本数（单组分解指标的护栏；不足时输出 n 但不解读）。
 L1_MIN_GROUP_N = 10
 
-#: 报告默认输出根目录。
-DEFAULT_SLICE_REPORTS_DIR = Path("data/lesson-registry/slice-reports")
+#: L3：逐日聚合进入 CUSUM/SPC 的最小样本数（小值护栏；
+#: 低于该值的日不参与换点/控制限估计，减少小样本噪声，
+#: 报告 ``l3.daily_min_n`` 注明）。
+DAILY_MIN_N = 2
+
+#: 报告默认输出根目录（锚定仓库根，与其它 DB 默认路径的
+#: 解析方式对齐 —— 不随 CWD 漂移）。
+DEFAULT_SLICE_REPORTS_DIR = (
+    repo_root() / "data" / "lesson-registry" / "slice-reports"
+)
 
 
 # ---------------------------------------------------------------------------
@@ -159,11 +177,14 @@ def load_feature_observations(
     feature_key: str,
     entity_type: str,
     entity_ids: list[str],
-    as_of: str,
+    cutoffs: dict[str, str],
 ) -> dict[str, dict[str, Any]]:
     """PIT 截断的赛前最近观测（Elo/xG），复用 warehouse 语义。
 
-    只读直连 feature_observations（observed_at <= cutoff AND
+    每个实体的截止时刻由调用方逐市场给出
+    （``cutoff = min(kickoff, decision_ts)``，见 build_samples ——
+    防止开球后观测的 Elo/xG 泄漏进赛前特征）。只读直连
+    feature_observations（observed_at <= cutoff AND
     fetched_at <= cutoff，取最近一条）；文件/表缺失 → 空映射
     （fail-open）；瞬态错误 → ``TraderDbReadError``。
     """
@@ -175,6 +196,9 @@ def load_feature_observations(
         conn = _connect_ro(p)
         out: dict[str, dict[str, Any]] = {}
         for entity_id in entity_ids:
+            cutoff = cutoffs.get(entity_id)
+            if cutoff is None:
+                continue
             row = conn.execute(
                 """
                 SELECT observed_at, provider, value_json
@@ -185,7 +209,7 @@ def load_feature_observations(
                 ORDER BY observed_at DESC, fetched_at DESC, id DESC
                 LIMIT 1
                 """,
-                (entity_type, entity_id, feature_key, as_of, as_of),
+                (entity_type, entity_id, feature_key, cutoff, cutoff),
             ).fetchone()
             if row is None:
                 continue
@@ -267,7 +291,6 @@ def build_samples(
         meta = load_market_meta(trader_db)
     except TraderDbReadError:
         raise
-    meta_by_id = {m.market_id: m for m in meta}
     if not meta:
         warnings.append(
             {"code": "market_meta_empty", "detail": "no market_resolutions"}
@@ -279,7 +302,30 @@ def build_samples(
     elo_by_id: dict[str, dict[str, Any]] = {}
     xg_by_id: dict[str, dict[str, Any]] = {}
     market_ids = [r["market_id"] for r in raw]
-    if football_db is not None and Path(football_db).exists() and market_ids:
+    meta_by_id: dict[str, SliceMarketMeta] = {m.market_id: m for m in meta}
+    # P1-2（review）：PIT 截止 = min(kickoff, decision_ts)，逐市场；
+    # kickoff 缺失的市场 Elo 侧剔除并告警（不猜 cutoff）。
+    cutoffs: dict[str, str] = {}
+    kickoff_missing: list[str] = []
+    for r in raw:
+        mid = r["market_id"]
+        m = meta_by_id.get(mid)
+        if m is None or not m.kickoff:
+            kickoff_missing.append(mid)
+            continue
+        cutoffs[mid] = min(str(m.kickoff), str(r["decision_ts"]))
+    if kickoff_missing:
+        warnings.append(
+            {
+                "code": "elo_kickoff_missing",
+                "detail": (
+                    "kickoff missing for markets; elo/xg excluded "
+                    "for those samples (no PIT cutoff guessed): "
+                    + ",".join(sorted(kickoff_missing))
+                ),
+            }
+        )
+    if football_db is not None and Path(football_db).exists() and cutoffs:
         try:
             # 直接尝试 fixture-alias 精确关联
             elo_by_id = load_feature_observations(
@@ -287,14 +333,14 @@ def build_samples(
                 feature_key="elo",
                 entity_type="fixture",
                 entity_ids=market_ids,
-                as_of=as_of,
+                cutoffs=cutoffs,
             )
             xg_by_id = load_feature_observations(
                 football_db,
                 feature_key="xg",
                 entity_type="fixture",
                 entity_ids=market_ids,
-                as_of=as_of,
+                cutoffs=cutoffs,
             )
         except TraderDbReadError:
             raise
@@ -371,19 +417,30 @@ def build_samples(
 
 
 def brier_decomposition(samples: list[SliceSample]) -> dict[str, Any] | None:
-    """Murphy 三分量分解（多类扩展，按预测值分组）。
+    """Murphy 三分量分解（多类扩展）。
 
-    对每个结局 o 独立做二分 Murphy 分解（p_o vs indicator(o)），
-    分组 = p_o 的去重预测值（Murphy 经典口径；分组维度另外
-    通过 ``groups`` 字段透出 league 频次供后续 PR 下钻）：
+    两种分组口径同时输出（P2-3，review）：
+
+    - ``rel_predvalue``/``res_predvalue``：按**去重预测值**分组
+      （Murphy 经典口径）。注意：当预测值几乎唯一时，该口径
+      的 RES 趋近「组间结果方差」、恒等式平凡真 —— 主要作为
+      数学校验参考，不应单独用于解读模型判别力；
+    - ``rel_binned``/``res_binned``：按 **10 桶分箱分组**（桶口径
+      与校准曲线一致，首桶含左端点，末桶右闭），这是推荐的
+      判别力/校准解读口径。
+
+    对每个结局 o 独立做二分 Murphy 分解（p_o vs indicator(o)）：
 
     - REL = Σ_g (n_g/n)·(p_g − ō_g)²     （组内预测均值 vs 实际频率）
     - RES = Σ_g (n_g/n)·(ō_g − ō)²       （组实际频率 vs 全局频率）
     - UNC = E[(o − ō)²]
 
-    恒等式 E[(p−o)²] = REL − RES + UNC 严格成立（PAVA 分组是
-    预测值的函数，交叉项为零；测试手算验证）。三分量为三个
-    结局的平均（多类 Brier 的逐类平均口径）。
+    恒等式 E[(p−o)²] = REL − RES + UNC 在两种口径下都严格成立
+    （分组是预测值的函数，交叉项为零；测试手算验证）。
+    ``identity_verified`` 用**未舍入**分量计算（P3-②，review），
+    输出的舍入值仅供展示。三分量为三个结局的平均（多类 Brier
+    的逐类平均口径）。报告字段 ``decomposition_grouping`` 注明
+    两种口径语义，防下游误读。
     """
     if not samples:
         return None
@@ -391,66 +448,115 @@ def brier_decomposition(samples: list[SliceSample]) -> dict[str, Any] | None:
     for s in samples:
         groups.setdefault(s.league or "unknown", []).append(s)
 
-    # 逐结局的分解（分组 = 去重预测值）
+    # 逐结局的分解（两种分组口径：去重预测值 + 10 桶分箱）
     rel_total = 0.0
     res_total = 0.0
     unc_total = 0.0
+    rel_binned_total = 0.0
+    res_binned_total = 0.0
     per_outcome: dict[str, dict[str, Any]] = {}
+    identity_ok = True
     n_all = len(samples)
     for outcome in OUTCOMES:
         pairs = [
             (s.probs.get(outcome, 0.0), 1.0 if s.outcome == outcome else 0.0)
             for s in samples
         ]
+        total_o = sum((p - o) ** 2 for p, o in pairs) / n_all
         o_bar = sum(o for _, o in pairs) / n_all
-        by_p: dict[float, list[float]] = {}
-        for p, o in pairs:
-            by_p.setdefault(p, []).append(o)
-        rel_o = 0.0
-        res_o = 0.0
-        for p, obs_g in sorted(by_p.items()):
-            n_g = len(obs_g)
-            o_bar_g = sum(obs_g) / n_g
-            rel_o += n_g * (p - o_bar_g) ** 2
-            res_o += n_g * (o_bar_g - o_bar) ** 2
-        rel_o /= n_all
-        res_o /= n_all
-        unc_o = sum((o - o_bar) ** 2 for _, o in pairs) / n_all
+
+        def _decompose(group_key):
+            # group_key: float → 组键。返回未舍入
+            # (rel, res, unc, within_eff)，其中 within_eff =
+            # Σ_g E_g[(p−p_g)²] + 2Σ_g E_g[(p−p_g)(o−o_g)]
+            # （组内预测噪声 + 组内预测×结局交叉项）。去重预测值
+            # 口径下 p≡p_g，within_eff 恒为 0；分箱口径下把它
+            # 加回 REL，使恒等式 E[(p−o)²] = REL − RES + UNC 在
+            # 两种口径下都**严格**成立（分组是预测值的函数，
+            # 组内项全部计入 REL 侧；测试手算验证）。
+            by_g: dict[Any, list[tuple[float, float]]] = {}
+            for p, o in pairs:
+                by_g.setdefault(group_key(p), []).append((p, o))
+            rel = 0.0
+            res = 0.0
+            within = 0.0
+            for g in sorted(by_g, key=lambda g: (g is None, g)):
+                obs_g = by_g[g]
+                n_g = len(obs_g)
+                p_g = sum(p for p, _ in obs_g) / n_g
+                o_bar_g = sum(o for _, o in obs_g) / n_g
+                rel += n_g * (p_g - o_bar_g) ** 2
+                res += n_g * (o_bar_g - o_bar) ** 2
+                for p, o in obs_g:
+                    within += (p - p_g) ** 2 + 2.0 * (p - p_g) * (o_bar_g - o)
+            rel /= n_all
+            res /= n_all
+            within /= n_all
+            unc = sum((o - o_bar) ** 2 for _, o in pairs) / n_all
+            return rel + within, res, unc, within
+
+        # P2-3：口径 1 —— 去重预测值分组（原 Murphy 经典口径）
+        rel_o, res_o, unc_o, _ = _decompose(lambda p: p)
+        # P2-3：口径 2 —— 10 桶分箱（与校准曲线同口径；首桶含
+        # 左端点，末桶右闭含 p==1.0）
+        width = 1.0 / CALIBRATION_BUCKETS
+
+        def _bucket(p: float) -> int:
+            # 与 calibration_curve 相同的区间口径（对 0.1 类
+            # 不精确宽度稳健）：lo <= p < hi，末桶右闭。
+            for i in range(CALIBRATION_BUCKETS - 1):
+                if i * width <= p < (i + 1) * width:
+                    return i
+            return CALIBRATION_BUCKETS - 1
+
+        # 分箱口径的组内预测噪声计入 REL（见 docstring：恒等式
+        # 在「组均值预测」语义下严格成立）
+        rel_b, res_b, unc_b, _within_b = _decompose(_bucket)
+        # identity 恒等式验证（两种口径，未舍入分量，P3-②）
+        if abs(rel_o - res_o + unc_o - total_o) > 1e-9:
+            identity_ok = False
+        if abs(rel_b - res_b + unc_b - total_o) > 1e-9:
+            identity_ok = False
         per_outcome[outcome] = {
             "reliability": round(rel_o, 6),
             "resolution": round(res_o, 6),
             "uncertainty": round(unc_o, 6),
             "base_rate": round(o_bar, 6),
+            "rel_predvalue": round(rel_o, 6),
+            "res_predvalue": round(res_o, 6),
+            "rel_binned": round(rel_b, 6),
+            "res_binned": round(res_b, 6),
         }
         rel_total += rel_o
         res_total += res_o
         unc_total += unc_o
+        rel_binned_total += rel_b
+        res_binned_total += res_b
     k = len(OUTCOMES)
     brier_mean = sum(s.brier for s in samples) / len(samples)
-    # 逐结局 total 验证（identity 恒等式）
-    identity_ok = True
-    for outcome in OUTCOMES:
-        po = per_outcome[outcome]
-        pairs = [
-            (s.probs.get(outcome, 0.0),
-             1.0 if s.outcome == outcome else 0.0)
-            for s in samples
-        ]
-        total_o = sum((p - o) ** 2 for p, o in pairs) / n_all
-        if abs(
-            po["reliability"] - po["resolution"] + po["uncertainty"]
-            - total_o
-        ) > 1e-6:
-            identity_ok = False
     return {
         "n": n_all,
         "groups": {g: len(v) for g, v in sorted(groups.items())},
         "reliability": round(rel_total / k, 6),
         "resolution": round(res_total / k, 6),
         "uncertainty": round(unc_total / k, 6),
+        "rel_predvalue": round(rel_total / k, 6),
+        "res_predvalue": round(res_total / k, 6),
+        "rel_binned": round(rel_binned_total / k, 6),
+        "res_binned": round(res_binned_total / k, 6),
         "brier_mean": round(brier_mean, 6),
         "decomposition_check": round(
             rel_total / k - res_total / k + unc_total / k, 6
+        ),
+        "decomposition_grouping": (
+            "rel_predvalue/res_predvalue group by distinct predicted "
+            "values (classic Murphy; near-unique predictions make RES "
+            'degenerate toward "between-group outcome variance" — '
+            "reference only). rel_binned/res_binned group by the same "
+            "10 probability buckets as the calibration curve (last "
+            "bucket right-closed) — the recommended interpretation "
+            "basis. identity_verified checks both groupings on "
+            "unrounded components."
         ),
         "identity_verified": identity_ok,
         "per_outcome": per_outcome,
@@ -463,7 +569,9 @@ def calibration_curve(
     outcome: str,
     buckets: int = CALIBRATION_BUCKETS,
 ) -> list[dict[str, Any]] | None:
-    """10 桶校准曲线（预测均值 vs 实际频率）。"""
+    """10 桶校准曲线（预测均值 vs 实际频率）。桶口径：左闭右开，
+    末桶无条件右闭（含 p==1.0；P2-1，review —— 不再依赖空桶
+    回退）。"""
     if not samples:
         return None
     width = 1.0 / buckets
@@ -472,12 +580,11 @@ def calibration_curve(
         lo = i * width
         hi = lo + width
         in_bucket = [
-            s for s in samples if lo <= s.probs.get(outcome, 0.0) < hi
-        ] or (
-            [s for s in samples if s.probs.get(outcome, 0.0) == 1.0]
-            if i == buckets - 1
-            else []
-        )
+            s
+            for s in samples
+            if lo <= s.probs.get(outcome, 0.0) < hi
+            or (i == buckets - 1 and s.probs.get(outcome, 0.0) == hi)
+        ]
         n = len(in_bucket)
         if n == 0:
             rows.append(
@@ -535,7 +642,9 @@ def favorite_longshot_bias(
     """FLB：价格带十档 binomial 单侧检验。
 
     逐档：该档内样本（以最大概率结局为「被押结局」）实际命中率
-    vs 隐含（=预测概率均值），检验 hit-rate < implied（高估）。
+    vs 隐含（=**模型预测概率**均值，非市场隐含价格），检验
+    hit-rate < implied（高估）。价格带口径：左闭右开，末带右闭
+    （含 p==max_prob 端点；P3-①，review）。
     汇总回归斜率 = Σ(pred·obs)/Σ(pred²)（过原点最小二乘）。
     """
     if not samples:
@@ -551,6 +660,10 @@ def favorite_longshot_bias(
             s
             for s in samples
             if lo <= s.probs.get(s.selected, 0.0) < hi
+            or (
+                i == bands - 1
+                and s.probs.get(s.selected, 0.0) == hi
+            )
         ]
         n = len(in_band)
         if n == 0:
@@ -672,12 +785,18 @@ def elo_isotonic(samples: list[SliceSample]) -> dict[str, Any] | None:
     if len(edges) < 2:
         edges = [usable[0].elo_diff, usable[-1].elo_diff]  # type: ignore[index]
     bin_points: list[tuple[float, float, int]] = []  # (x_rep, y, n)
-    for lo, hi in zip(edges[:-1], edges[1:]):
+    for i, (lo, hi) in enumerate(zip(edges[:-1], edges[1:])):
+        # P2-2（review）：左闭右开、末桶右闭，无回退 —— 去重后的
+        # 相邻边界不会重叠计数（sum(bins.n) == n 严格成立）。
         in_bin = [
             s
             for s in usable
-            if lo <= s.elo_diff <= hi  # type: ignore[operator]
-        ] or [s for s in usable if s.elo_diff == lo]  # type: ignore[index]
+            if lo <= s.elo_diff < hi  # type: ignore[operator]
+            or (
+                i == len(edges) - 2
+                and s.elo_diff == hi  # type: ignore[operator]
+            )
+        ]
         if not in_bin:
             continue
         y = sum(1 for s in in_bin if s.outcome == "home") / len(in_bin)
@@ -710,8 +829,15 @@ def elo_isotonic(samples: list[SliceSample]) -> dict[str, Any] | None:
 
 def daily_series(
     samples: list[SliceSample],
+    *,
+    min_n: int = DAILY_MIN_N,
 ) -> list[dict[str, Any]]:
-    """逐日（resolved_day）命中率和 Brier 序列（按日升序）。"""
+    """逐日（resolved_day）命中率和 Brier 序列（按日升序）。
+
+    P3-⑥（review）：低于 ``min_n`` 样本的日仍输出统计（透明），
+    但下游 CUSUM/SPC 会跳过它们（见 cusum_changepoints /
+    spc_control_limits 的 n 过滤）；报告 ``l3.daily_min_n`` 注明。
+    """
     by_day: dict[str, list[SliceSample]] = {}
     for s in samples:
         by_day.setdefault(s.resolved_day, []).append(s)
@@ -719,6 +845,7 @@ def daily_series(
         {
             "day": day,
             "n": len(rows),
+            "below_min_n": len(rows) < min_n,
             "hit_rate": sum(1 for s in rows if s.outcome == s.selected)
             / len(rows),
             "brier_mean": sum(s.brier for s in rows) / len(rows),
@@ -733,9 +860,17 @@ def cusum_changepoints(
     *,
     k_sigma: float = CUSUM_K_SIGMA,
     h_sigma: float = CUSUM_H_SIGMA,
+    min_n: int = DAILY_MIN_N,
 ) -> dict[str, Any] | None:
-    """双侧 CUSUM 换点检测（日级聚合序列）。"""
-    values = [row[metric] for row in series if row["n"] > 0]
+    """双侧 CUSUM 换点检测（日级聚合序列）。
+
+    注意（P3-③，review）：in-control 参数（mean/σ）由**全序列**
+    估计 —— 若序列内存在真实漂移，均值被拉偏、σ 被放大，检测
+    因此偏**保守**（换点检出偏晚/偏少）；这是有意权衡（避免
+    把噪声当漂移），解读时结合 EWMA 控制限交叉看。
+    低于 ``min_n`` 样本的日不参与估计与检测（P3-⑥）。
+    """
+    values = [row[metric] for row in series if row["n"] >= min_n]
     if len(values) < 3:
         return None
     mean = sum(values) / len(values)
@@ -750,7 +885,7 @@ def cusum_changepoints(
     cp_low: float = 0.0
     changepoints: list[dict[str, Any]] = []
     for row in series:
-        if row["n"] == 0:
+        if row["n"] < min_n:
             continue
         v = row[metric]
         cp_high = max(0.0, cp_high + (v - mean) - k)
@@ -781,9 +916,13 @@ def spc_control_limits(
     *,
     lam: float = EWMA_LAMBDA,
     control_sigma: float = EWMA_CONTROL_SIGMA,
+    min_n: int = DAILY_MIN_N,
 ) -> dict[str, Any] | None:
-    """EWMA ±3σ 控制图（live 逐日 Brier 的 SPC 控制限）。"""
-    values = [row[metric] for row in series if row["n"] > 0]
+    """EWMA ±3σ 控制图（live 逐日 Brier 的 SPC 控制限）。
+
+    低于 ``min_n`` 样本的日不参与估计与监控（P3-⑥，review）。
+    """
+    values = [row[metric] for row in series if row["n"] >= min_n]
     if len(values) < 2:
         return None
     # 中心线：全序列均值（长期水平）；σ：逐次差分估计
@@ -804,7 +943,7 @@ def spc_control_limits(
     violations: list[dict[str, Any]] = []
     t = 0
     for row in series:
-        if row["n"] == 0:
+        if row["n"] < min_n:
             continue
         ewma = lam * row[metric] + (1 - lam) * ewma
         t += 1
@@ -1031,23 +1170,30 @@ def analyze(
         "schema_id": SLICE_SCHEMA_ID,
         "as_of": as_of,
         "n_samples": len(samples),
+        "market_ids": sorted(s.market_id for s in samples),
         "config": cfg.fingerprint_extra(),
         "warnings": warnings,
         "l1": l1,
         "l2": l2,
-        "l3": l3,
+        "l3": {**l3, "daily_min_n": DAILY_MIN_N},
     }
 
 
 def report_fingerprint(report: dict[str, Any]) -> str:
-    """切片 fingerprint（维度×指标×阈值参数，幂等 skip 依据）。
+    """切片 fingerprint（幂等 skip 依据）。
 
-    只取 config + n_samples + 样本 market_id 集合 —— 同一数据面
-    同一参数的重复运行产生相同 fingerprint（时间戳不在其中）。
+    P1-1（review）：对 **config + sorted(market_ids) + as_of +
+    n_samples** 联合哈希 —— 同参数不同样本集/不同分析时点的
+    报告不再被误 skip，同数据面同时点的重复运行仍真幂等。
     """
-    cfg = report.get("config", {})
+    payload = {
+        "config": report.get("config", {}),
+        "market_ids": report.get("market_ids", []),
+        "as_of": report.get("as_of"),
+        "n_samples": report.get("n_samples"),
+    }
     digest = sha256(
-        json.dumps(cfg, sort_keys=True).encode()
+        json.dumps(payload, sort_keys=True).encode()
     ).hexdigest()
     return f"sha256:{digest}"
 
@@ -1061,7 +1207,9 @@ def write_report(
     """落盘 slice-reports/<run>.json（幂等）。
 
     同 fingerprint 的既有报告（任意 run 名）→ idempotent skip
-    （返回 skip 标记，不重写）。目录不存在则创建。
+    （返回 skip 标记，不重写）。目录不存在则创建。写文件用
+    O_EXCL 原子创建（P3-④，review：防 TOCTOU —— 创建即独占，
+    重名 run 直接失败而不是覆盖/覆盖竞态）。
     """
     root = Path(reports_dir)
     root.mkdir(parents=True, exist_ok=True)
@@ -1086,10 +1234,17 @@ def write_report(
     report_out = dict(report)
     report_out["fingerprint"] = fp
     path = root / f"{run_id}.json"
-    path.write_text(
-        json.dumps(report_out, indent=2, sort_keys=True, ensure_ascii=False)
-        + "\n"
-    )
+    # P3-④：O_EXCL 原子创建（写临时 fd 后 rename 亦可，但独占
+    # 创建直接拒绝重名 run，语义更简单）。
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    fd = os.open(path, flags, 0o644)
+    with os.fdopen(fd, "w") as fh:
+        fh.write(
+            json.dumps(
+                report_out, indent=2, sort_keys=True, ensure_ascii=False
+            )
+            + "\n"
+        )
     return {"written": True, "idempotent_skip": False, "path": str(path),
             "fingerprint": fp}
 
@@ -1133,6 +1288,8 @@ __all__ = [
     "EWMA_LAMBDA",
     "EWMA_CONTROL_SIGMA",
     "FROZEN_CONSECUTIVE_DAYS",
+    "L1_MIN_GROUP_N",
+    "DAILY_MIN_N",
     "DEFAULT_SLICE_REPORTS_DIR",
     "TraderDbReadError",
     "SliceAnalyzerConfig",

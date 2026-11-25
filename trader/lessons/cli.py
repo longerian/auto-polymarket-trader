@@ -56,6 +56,10 @@ def run_lessons_command(
         # engine (L1 decomposition + L2 bias tests + L3 changepoint/
         # SPC/freeze). Read-only on all inputs; ``--audit`` mirrors
         # the full analysis with ZERO report writes.
+        # P1-2 (review): ``now``/as_of is the ANALYSIS time (report
+        # timestamp / freeze-window anchor); the Elo/xG PIT cutoff
+        # is per-market min(kickoff, decision_ts) inside the engine
+        # and independent of this timestamp.
         from trader.lessons.domain_distiller import default_trader_db
         from trader.lessons.slice_analyzer import (
             DEFAULT_SLICE_REPORTS_DIR,
