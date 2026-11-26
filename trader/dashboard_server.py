@@ -21,6 +21,10 @@ _WORKFLOW_ROUTE = re.compile(r"^/api/workflows/([^/]+)$")
 _ORDER_TIMELINE_ROUTE = re.compile(r"^/api/orders/([^/]*)/timeline$")
 _RESEARCH_DETAIL_ROUTE = re.compile(r"^/api/research/([^/]+)$")
 _RESEARCH_PHASEES = frozenset({"T24", "T2"})
+_AUTOMATION_KINDS = frozenset({"base", "t2"})
+_AUTOMATION_STATUSES = frozenset(
+    {"scheduled", "running", "completed", "failed", "missed"}
+)
 _DATE_FILTER = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 _POSITIVE_ASCII_INTEGER = re.compile(r"[1-9][0-9]*")
 _STATIC_FILES = {
@@ -90,6 +94,23 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 return self._json(
                     HTTPStatus.OK,
                     self.server.dashboard_store.predictions(
+                        self.server.dashboard_clock()
+                    ),
+                )
+            if path == "/api/automation":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._automation_page(),
+                )
+            if path == "/api/delegations":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._delegations_page(),
+                )
+            if path == "/api/cron":
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.cron_manifest(
                         self.server.dashboard_clock()
                     ),
                 )
@@ -177,6 +198,36 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.server.dashboard_clock(),
             phase=phase,
             date=date,
+            offset=offset,
+            limit=limit,
+        )
+
+    def _automation_page(self) -> dict[str, Any] | object:
+        params = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        kind = params.get("kind", [None])[0]
+        status = params.get("status", [None])[0]
+        offset, limit, error = _parse_paging_params(params)
+        if error is not None:
+            return self._json(HTTPStatus.BAD_REQUEST, {"error": error})
+        if kind is not None and kind not in _AUTOMATION_KINDS:
+            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_kind"})
+        if status is not None and status not in _AUTOMATION_STATUSES:
+            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_status"})
+        return self.server.dashboard_store.automation_page(
+            self.server.dashboard_clock(),
+            kind=kind,
+            status=status,
+            offset=offset,
+            limit=limit,
+        )
+
+    def _delegations_page(self) -> dict[str, Any] | object:
+        params = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        offset, limit, error = _parse_paging_params(params)
+        if error is not None:
+            return self._json(HTTPStatus.BAD_REQUEST, {"error": error})
+        return self.server.dashboard_store.delegations_page(
+            self.server.dashboard_clock(),
             offset=offset,
             limit=limit,
         )
@@ -278,6 +329,20 @@ def create_dashboard_server(
         raise ValueError("dashboard server must bind to the loopback address")
     store = DashboardReadStore.open(Path(db_path))
     return DashboardHTTPServer((host, port), store)
+
+
+def _parse_paging_params(params: dict[str, list[str]]) -> tuple[int, int, str | None]:
+    """Shared offset/limit parsing for the P2 paginated endpoints."""
+    offset_raw = params.get("offset", ["0"])[0]
+    limit_raw = params.get("limit", ["50"])[0]
+    try:
+        offset = int(offset_raw)
+        limit = int(limit_raw)
+    except ValueError:
+        return 0, 50, "invalid_paging"
+    if offset < 0 or limit < 1 or limit > 200:
+        return 0, 50, "invalid_paging"
+    return offset, limit, None
 
 
 def serve_dashboard(

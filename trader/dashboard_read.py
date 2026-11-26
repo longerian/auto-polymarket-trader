@@ -7,11 +7,22 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any, Self
 
+from trader.cron_manifest import parse_cron_manifest
 from trader.dashboard_models import (
     AccountOverview,
     ActualPnlPoint,
     AlertView,
+    AutomationKindAggregateView,
     AutomationRunView,
+    AutomationTimelineRowView,
+    AutomationView,
+    CronJobView,
+    CronManifestView,
+    DelegationModelPairView,
+    DelegationPhaseAggregateView,
+    DelegationRowView,
+    DelegationStatusAggregateView,
+    DelegationsView,
     DiagnosticsView,
     DiagnosticView,
     EquityPoint,
@@ -35,6 +46,10 @@ from trader.dashboard_models import (
     StrategyView,
     UpcomingMatchView,
     WorkflowView,
+)
+from trader.delegation_traces import (
+    discover_delegation_files,
+    parse_delegations_file,
 )
 from trader.performance_query import (
     SCOPE_CASH,
@@ -96,6 +111,13 @@ _DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
 class DashboardReadStore:
+    # Delegation JSONL trace files are resolved lazily at first use from
+    # the data root recorded at store construction (Issue #556 module 6).
+    # Explicit attribute (not derived from the sqlite path) so tests can
+    # point it at a tmp fixture tree.
+    delegation_data_root: Path | None = None
+    cron_manifest_path: Path | None = None
+
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
         self.conn.row_factory = sqlite3.Row
@@ -446,6 +468,314 @@ class DashboardReadStore:
         )
         return ResearchDetailView(
             generated_at=now, market=view, assessments=assessments
+        )
+
+    # ---- Issue #556 module 6 P2: system operations ----
+
+    _AUTOMATION_KINDS = frozenset({"base", "t2"})
+    _AUTOMATION_STATUSES = frozenset(
+        {"scheduled", "running", "completed", "failed", "missed"}
+    )
+    _AUTOMATION_WINDOW = timedelta(days=7)
+
+    def automation_page(
+        self,
+        now: datetime,
+        *,
+        kind: str | None = None,
+        status: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> AutomationView:
+        """Paginated automation_runs timeline with 7-day kind aggregates.
+
+        Read-only: single SELECT family over ``automation_runs``. Elapsed
+        time is derived from started_at/completed_at (None while running or
+        for never-started rows) — never from lease bookkeeping.
+        """
+        now = _utc(now)
+        if kind is not None and kind not in self._AUTOMATION_KINDS:
+            raise ValueError("kind filter must be base or t2")
+        if status is not None and status not in self._AUTOMATION_STATUSES:
+            raise ValueError("status filter must be a known automation status")
+        filters: list[str] = []
+        params: list[object] = []
+        if kind is not None:
+            filters.append("kind = ?")
+            params.append(kind)
+        if status is not None:
+            filters.append("status = ?")
+            params.append(status)
+        where = (" WHERE " + " AND ".join(filters)) if filters else ""
+        total = int(
+            self.conn.execute(
+                "SELECT COUNT(*) AS n FROM automation_runs" + where,
+                tuple(params),
+            ).fetchone()["n"]
+        )
+        rows = self.conn.execute(
+            "SELECT id, kind, workflow_id, scope_key, scheduled_for,"
+            " started_at, completed_at, status, failure_count, claim_count"
+            " FROM automation_runs" + where
+            + " ORDER BY scheduled_for DESC, id DESC LIMIT ? OFFSET ?",
+            (*params, int(limit), int(offset)),
+        ).fetchall()
+        window_start = _timestamp(now - self._AUTOMATION_WINDOW)
+        aggregates = [
+            AutomationKindAggregateView(
+                kind=str(row["kind"]),
+                window_runs=int(row["n"]),
+                window_completed=int(row["completed"]),
+                window_failures=int(row["failed"]),
+                window_fail_closed=int(row["missed"]),
+            )
+            for row in self.conn.execute(
+                "SELECT kind, COUNT(*) AS n,"
+                " SUM(status = 'completed') AS completed,"
+                " SUM(status = 'failed') AS failed,"
+                " SUM(status = 'missed') AS missed"
+                " FROM automation_runs WHERE scheduled_for >= ?"
+                " GROUP BY kind ORDER BY kind",
+                (window_start,),
+            )
+        ]
+        return AutomationView(
+            generated_at=now,
+            total_runs=total,
+            offset=int(offset),
+            limit=int(limit),
+            kind=kind,
+            status=status,
+            rows=tuple(self._automation_row(row) for row in rows),
+            last_7_days=tuple(aggregates),
+        )
+
+    def _automation_row(
+        self, row: sqlite3.Row
+    ) -> AutomationTimelineRowView:
+        started = _optional_time(row["started_at"])
+        completed = _optional_time(row["completed_at"])
+        elapsed = (
+            (completed - started).total_seconds()
+            if started is not None and completed is not None
+            else None
+        )
+        return AutomationTimelineRowView(
+            id=str(row["id"]),
+            kind=str(row["kind"]),
+            workflow_id=str(row["workflow_id"]),
+            scope_key=str(row["scope_key"]),
+            scheduled_for=_parse_time(row["scheduled_for"]),
+            started_at=started,
+            completed_at=completed,
+            status=str(row["status"]),
+            elapsed_seconds=elapsed,
+            failure_count=int(row["failure_count"]),
+            claim_count=int(row["claim_count"]),
+        )
+
+    def delegations_page(
+        self,
+        now: datetime,
+        *,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> DelegationsView:
+        """Aggregate all delegation JSONL traces, newest first, read-only.
+
+        Files come from ``self.delegation_data_root`` (falls back to the
+        conventional ``data/`` beside the database). Unreadable or partially
+        malformed files are reported in ``skipped_sources`` instead of
+        failing the endpoint.
+        """
+        now = _utc(now)
+        data_root = self._resolve_data_root()
+        files = discover_delegation_files(data_root) if data_root else ()
+        sources: list[str] = []
+        skipped: list[str] = []
+        records: list[dict[str, Any]] = []
+        for path in files:
+            parsed = parse_delegations_file(path)
+            if parsed:
+                sources.append(str(path))
+                records.extend(parsed)
+            elif path.stat().st_size == 0:
+                sources.append(str(path))
+            else:
+                skipped.append(str(path))
+        if not files:
+            skipped.append(
+                f"no delegation JSONL found under {data_root}"
+                if data_root
+                else "data root unavailable"
+            )
+        records.sort(
+            key=lambda record: str(record.get("started_at") or ""),
+            reverse=True,
+        )
+        total = len(records)
+        window = records[int(offset) : int(offset) + int(limit)]
+        status_counts: dict[str, int] = {}
+        phase_stats: dict[str, list[int]] = {}
+        pair_counts: dict[tuple[str, str], int] = {}
+        fallback_count = 0
+        completed_valid = 0
+        for record in records:
+            status = str(record.get("status") or "unknown")
+            status_counts[status] = status_counts.get(status, 0) + 1
+            if status == "completed_valid":
+                completed_valid += 1
+            phase = str(record.get("phase") or "unknown")
+            stats = phase_stats.setdefault(phase, [0, 0, 0])
+            stats[0] += 1
+            if status == "completed_valid":
+                stats[1] += 1
+            if record.get("fallback_used") is True:
+                stats[2] += 1
+                fallback_count += 1
+            requested = record.get("requested_model")
+            effective = record.get("effective_model")
+            if requested and effective:
+                key = (str(requested), str(effective))
+                pair_counts[key] = pair_counts.get(key, 0) + 1
+        return DelegationsView(
+            generated_at=now,
+            sources=tuple(sources),
+            skipped_sources=tuple(skipped),
+            total_delegations=total,
+            offset=int(offset),
+            limit=int(limit),
+            rows=tuple(self._delegation_row(record) for record in window),
+            completed_valid_count=completed_valid,
+            completed_valid_rate=(
+                completed_valid / total if total else None
+            ),
+            fallback_count=fallback_count,
+            by_status=tuple(
+                DelegationStatusAggregateView(status=status, count=count)
+                for status, count in sorted(
+                    status_counts.items(), key=lambda item: -item[1]
+                )
+            ),
+            by_phase=tuple(
+                DelegationPhaseAggregateView(
+                    phase=phase,
+                    count=stats[0],
+                    completed_valid=stats[1],
+                    completed_valid_rate=(
+                        stats[1] / stats[0] if stats[0] else None
+                    ),
+                    fallback_count=stats[2],
+                )
+                for phase, stats in sorted(phase_stats.items())
+            ),
+            by_model_pair=tuple(
+                DelegationModelPairView(
+                    requested_model=requested,
+                    effective_model=effective,
+                    count=count,
+                )
+                for (requested, effective), count in sorted(
+                    pair_counts.items(), key=lambda item: -item[1]
+                )
+            ),
+        )
+
+    def _delegation_row(
+        self, record: Mapping[str, Any]
+    ) -> DelegationRowView:
+        started_raw = record.get("started_at")
+        started = (
+            None
+            if not started_raw
+            else _parse_iso_lenient(str(started_raw))
+        )
+        elapsed = record.get("elapsed_seconds")
+        return DelegationRowView(
+            task_id=str(record.get("task_id") or "unknown"),
+            phase=str(record.get("phase") or "unknown"),
+            subject_id=str(record.get("subject_id") or "—"),
+            requested_model=_optional_str_value(record.get("requested_model")),
+            effective_model=_optional_str_value(record.get("effective_model")),
+            status=str(record.get("status") or "unknown"),
+            fallback_used=(
+                None
+                if record.get("fallback_used") is None
+                else bool(record.get("fallback_used"))
+            ),
+            fallback_layer=_optional_str_value(record.get("fallback_layer")),
+            fallback_reason=_optional_str_value(record.get("fallback_reason")),
+            validation_result=_optional_str_value(
+                record.get("validation_result")
+            ),
+            started_at=started,
+            elapsed_seconds=(
+                None if elapsed is None else float(elapsed)
+            ),
+        )
+
+    def _resolve_data_root(self) -> Path | None:
+        if self.delegation_data_root is not None:
+            return Path(self.delegation_data_root)
+        # Conventional production layout: data/trader.db → data/
+        row = self.conn.execute(
+            "PRAGMA database_list"
+        ).fetchall()
+        for entry in row:
+            file = entry["file"]
+            if file:
+                return Path(str(file)).resolve().parent
+        return None
+
+    def cron_manifest(self, now: datetime) -> CronManifestView:
+        """Render the repository-side cron manifest (read-only, no gateway).
+
+        Gateway runtime state (last/next run) is out of scope: the dashboard
+        server has no gateway credentials, so those columns are the
+        frontend's explicit "pending wiring" placeholder.
+        """
+        now = _utc(now)
+        path = (
+            Path(self.cron_manifest_path)
+            if self.cron_manifest_path is not None
+            else Path("openclaw/cron/cron-manifest.yaml")
+        )
+        if not path.is_file():
+            return CronManifestView(
+                generated_at=now,
+                source="missing",
+                manifest_path=str(path),
+                note=(
+                    "cron manifest not found at "
+                    f"{path}: gateway cron runtime state is not persisted "
+                    "in trader.db, and the repository-side manifest file "
+                    "is absent — nothing to render"
+                ),
+                jobs=(),
+            )
+        jobs = parse_cron_manifest(path)
+        return CronManifestView(
+            generated_at=now,
+            source="ok",
+            manifest_path=str(path),
+            note=(
+                "manifest = repository-side declaration; last/next run is "
+                "gateway runtime state and is not queried by this server"
+            ),
+            jobs=tuple(
+                CronJobView(
+                    name=job.name,
+                    job_id=job.job_id,
+                    schedule_expr=job.schedule_expr,
+                    schedule_tz=job.schedule_tz,
+                    delivery_channel=job.delivery_channel,
+                    delivery_target=job.delivery_target,
+                    timeout_seconds=job.timeout_seconds,
+                    prompt_file=job.prompt_file,
+                    failure_alert_after=job.failure_alert_after,
+                )
+                for job in jobs
+            ),
         )
 
     def _prediction_row(self, row: sqlite3.Row) -> PredictionRowView:
@@ -1565,6 +1895,25 @@ def _parse_time(value: str) -> datetime:
 
 def _optional_time(value: str | None) -> datetime | None:
     return None if value is None else _parse_time(value)
+
+
+def _parse_iso_lenient(value: str) -> datetime | None:
+    """Parse delegation trace timestamps; bad values degrade to None.
+
+    Trace files are operational JSONL, not database rows: a malformed
+    timestamp must never take the whole delegations view down.
+    """
+    try:
+        return _parse_time(value)
+    except ValueError:
+        return None
+
+
+def _optional_str_value(value: object) -> str | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    return text or None
 
 
 def _freshness(

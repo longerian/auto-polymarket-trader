@@ -314,3 +314,115 @@ class OrderTimelineView(DashboardModel):
     remote_order_id: str | None
     status: str
     events: tuple[OrderTimelineEvent, ...]
+
+
+# ---- Module 6 (Issue #556 P2): system operations ----
+
+
+class AutomationTimelineRowView(DashboardModel):
+    id: str
+    kind: str
+    workflow_id: str
+    scope_key: str
+    scheduled_for: datetime
+    started_at: datetime | None = None
+    completed_at: datetime | None = None
+    status: str
+    # Derived wall-clock seconds from started_at/completed_at; None when
+    # either endpoint is missing (scheduled/missed rows).
+    elapsed_seconds: float | None = None
+    failure_count: int = 0
+    claim_count: int = 0
+
+
+class AutomationKindAggregateView(DashboardModel):
+    kind: str
+    window_runs: int = 0
+    window_failures: int = 0
+    # Fail-closed events: terminal `missed` rows inside the 7-day window
+    # (Issue #55: overdue non-terminal rows fail closed as missed).
+    window_fail_closed: int = 0
+    window_completed: int = 0
+
+
+class AutomationView(DashboardModel):
+    generated_at: datetime
+    total_runs: int
+    offset: int
+    limit: int
+    kind: str | None = None
+    status: str | None = None
+    rows: tuple[AutomationTimelineRowView, ...] = ()
+    last_7_days: tuple[AutomationKindAggregateView, ...] = ()
+
+
+class DelegationRowView(DashboardModel):
+    task_id: str
+    phase: str
+    subject_id: str
+    requested_model: str | None = None
+    effective_model: str | None = None
+    status: str
+    fallback_used: bool | None = None
+    fallback_layer: str | None = None
+    fallback_reason: str | None = None
+    validation_result: str | None = None
+    started_at: datetime | None = None
+    elapsed_seconds: float | None = None
+
+
+class DelegationStatusAggregateView(DashboardModel):
+    status: str
+    count: int = 0
+
+
+class DelegationPhaseAggregateView(DashboardModel):
+    phase: str
+    count: int = 0
+    completed_valid: int = 0
+    completed_valid_rate: float | None = None
+    fallback_count: int = 0
+
+
+class DelegationModelPairView(DashboardModel):
+    requested_model: str
+    effective_model: str
+    count: int = 0
+
+
+class DelegationsView(DashboardModel):
+    generated_at: datetime
+    # Source list must stay honest when a file is unreadable/partial.
+    sources: tuple[str, ...] = ()
+    skipped_sources: tuple[str, ...] = ()
+    total_delegations: int = 0
+    offset: int
+    limit: int
+    rows: tuple[DelegationRowView, ...] = ()
+    completed_valid_count: int = 0
+    completed_valid_rate: float | None = None
+    fallback_count: int = 0
+    by_status: tuple[DelegationStatusAggregateView, ...] = ()
+    by_phase: tuple[DelegationPhaseAggregateView, ...] = ()
+    by_model_pair: tuple[DelegationModelPairView, ...] = ()
+
+
+class CronJobView(DashboardModel):
+    name: str
+    job_id: str | None = None
+    schedule_expr: str | None = None
+    schedule_tz: str | None = None
+    delivery_channel: str | None = None
+    delivery_target: str | None = None
+    timeout_seconds: int | None = None
+    prompt_file: str | None = None
+    failure_alert_after: int | None = None
+
+
+class CronManifestView(DashboardModel):
+    generated_at: datetime
+    # "ok" | "missing" — manifest file absent from the repository.
+    source: str
+    manifest_path: str | None = None
+    note: str | None = None
+    jobs: tuple[CronJobView, ...] = ()
