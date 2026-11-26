@@ -69,6 +69,8 @@ from trader.lessons.spec import (
     Lesson,
     LessonType,
     Population,
+    domain_insight_fingerprint,
+    hypothesis_fingerprint,
 )
 from trader.market_blind import assert_market_blind
 
@@ -118,12 +120,64 @@ def _domain_lesson(
     )
 
 
+def _validation_artifact(
+    lesson_id: str,
+    lesson: Lesson | DomainInsightLesson,
+    *,
+    stats: dict,
+) -> dict:
+    """R1-P1: build the validation artifact EXACTLY like the
+    production write entry (registry.record_validation consumers) —
+    domain_distiller / slice_significance / service all construct
+    this shape before handing it to record_validation. The registry
+    itself now persists ``stats`` into the event payload (PR-3 R1),
+    so fixtures through record_validation prove the REAL chain:
+    writer → event → projection → injection read.
+    """
+    fingerprint = (
+        domain_insight_fingerprint(lesson)
+        if isinstance(lesson, DomainInsightLesson)
+        else hypothesis_fingerprint(lesson)
+    )
+    statement = (
+        lesson.hypothesis.judgement.statement
+        if isinstance(lesson, DomainInsightLesson)
+        else lesson.statement
+    )
+    return {
+        "validation_id": "V001",
+        "lesson_id": lesson_id,
+        "lesson_type": (
+            "domain_insight"
+            if isinstance(lesson, DomainInsightLesson)
+            else lesson.lesson_type.value
+        ),
+        "hypothesis_fingerprint": fingerprint,
+        "statement": statement,
+        "computed_at": NOW,
+        "batch_id": "test-batch",
+        "gate": "SUPPORTED",
+        "gate_reasons": [],
+        "stats": stats,
+    }
+
+
 def _registry(
     tmp_path: Path,
     lessons: list[tuple[str, Lesson | DomainInsightLesson, bool]],
     *,
     cohort_stats: dict | None = None,
 ) -> Path:
+    """Seed a registry through the REAL production write path.
+
+    R1-P1: SUPPORTED marks are recorded via
+    ``registry.record_validation`` (the sole production write entry
+    for validation events) — NOT hand-written ``append_event``
+    fixtures. Two cohort shapes are exercised (R1-P1②):
+    ``stats['cohort']`` (slice_significance writer) and
+    ``stats['aux']['cohort']`` (domain_distiller writer); both must
+    reach the injection-side confidence annotation.
+    """
     root = tmp_path / "lesson-registry"
     registry = LessonRegistry(root)
     for lesson_id, lesson, supported in lessons:
@@ -132,30 +186,14 @@ def _registry(
         else:
             registry.create_lesson(lesson)
         if supported:
-            registry.append_event(
-                "validation_completed",
-                lesson_id=lesson_id,
-                payload={
-                    "validation_id": f"v-{lesson_id}",
-                    "validation_hash": "sha256:x",
-                    "gate": "SUPPORTED",
-                    "batch_id": None,
-                    "q_value": None,
-                    "completed_at": NOW,
-                    # #551 PR-3: cohort evidence counts in the
-                    # supporting-validation artifact (the shape
-                    # slice_significance._record_cohort_validation
-                    # writes).
-                    "stats": cohort_stats
-                    or {"cohort": {"n": 12, "hits": 9}},
-                },
-                at=NOW,
-            )
-            registry.append_event(
-                "lesson_supported",
-                lesson_id=lesson_id,
-                payload={"validation_id": f"v-{lesson_id}"},
-                at=NOW,
+            # default fixture shape: slice_significance writer style
+            # (stats['cohort']); the domain_distiller writer shape
+            # (stats['aux']['cohort']) is exercised via cohort_stats.
+            registry.record_validation(
+                _validation_artifact(
+                    lesson_id, lesson, stats=cohort_stats
+                    or {"cohort": {"n": 12, "hits": 9}}
+                )
             )
     return root
 
@@ -245,6 +283,31 @@ def test_v1_envelope_flag_on_injects_lesson_block(tmp_path: Path) -> None:
     ref = provenance["lesson_refs"][0]
     assert ref["statement_sha256"] == lesson["statement_sha256"]
     assert ref["confidence"] == "cohort:12/9"
+
+
+def test_confidence_reads_domain_distiller_aux_cohort_shape(
+    tmp_path: Path,
+) -> None:
+    """R1-P1②: the domain_distiller writer shape
+    (stats['aux']['cohort']) reaches the confidence annotation too
+    — same REAL production write path (record_validation), only the
+    stats shape differs from the slice_significance writer."""
+    root = _registry(
+        tmp_path,
+        [("DI-aux", _domain_lesson("DI-aux"), True)],
+        cohort_stats={"aux": {"cohort": {"n": 15, "hits": 7}}},
+    )
+    wiring = retrieve_lesson_context(root, league="ger.1", now=NOW)
+    assert wiring["status"] == "ok"
+    assert wiring["lessons"][0]["confidence"] == {
+        "cohort_n": 15,
+        "cohort_hits": 7,
+    }
+    # the ledger ref serializes the same counts
+    provenance = lesson_ledger_provenance(
+        wiring, competition="Bundesliga", provider_present=True
+    )
+    assert provenance["lesson_refs"][0]["confidence"] == "cohort:15/7"
 
 
 def test_v1_envelope_lesson_block_is_market_blind(tmp_path: Path) -> None:
