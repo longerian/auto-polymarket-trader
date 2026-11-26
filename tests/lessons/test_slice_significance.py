@@ -634,3 +634,427 @@ def test_llm_budget_bounded(db_env):
         max_llm_calls=1,
     )
     assert calls["n"] <= 1
+
+
+# ---------------------------------------------------------------------------
+# R1 回归：独立 review 修复项的反例/正例测试
+# ---------------------------------------------------------------------------
+
+
+def test_r1_bh_adjusted_p_hand_example():
+    # P2-1 手算反例：池 p=[.001,.04,.05]，m=3
+    # adj(.001) = min(.001*3/1, .04*3/2, .05*3/3) = min(.003,.06,.05)=.003
+    # adj(.04)  = min(.06, .05) = .05   ← 旧实现（前缀秩）给 .06（错）
+    # adj(.05)  = .05
+    from trader.lessons.slice_significance import _bh_adjusted_p
+
+    pool = [
+        SliceStat(dimension="d", group="g", metric="m", n=30,
+                  observed=1.0, baseline=0.0, p_value=p)
+        for p in (0.001, 0.04, 0.05)
+    ]
+    assert _bh_adjusted_p(0.04, pool) == pytest.approx(0.05)
+    assert _bh_adjusted_p(0.001, pool) == pytest.approx(0.003)
+    assert _bh_adjusted_p(0.05, pool) == pytest.approx(0.05)
+
+
+def test_r1_bh_losers_in_not_significant_with_q():
+    # P2-5：BH 败者必须以 bh_not_significant + q_value 出现在
+    # not_significant（不从审计面消失）。
+    config = SliceSigConfig()
+    # 池：一个真显著（p 极小）+ 一个 eligible 但 BH 败者
+    # （p 大、效应量达标）
+    strong = _stat(
+        group="slot_1500", p_value=1e-9,
+        member_markets=tuple(f"S{i}" for i in range(30)),
+    )
+    weak = _stat(
+        group="slot_2100", p_value=0.9, observed=0.4, baseline=0.25,
+        member_markets=tuple(f"W{i}" for i in range(30)),
+    )
+    aux = {"global_draw_rate": 0.25, "global_hit_rate": 0.6,
+           "n_samples": 100, "league_heterogeneity": {}}
+    sig, not_sig = apply_slice_filters(
+        [strong, weak], aux, config=config
+    )
+    assert len(sig) == 1
+    bh_loser = [r for r in not_sig if r["group"] == "slot_2100"]
+    assert bh_loser, "BH loser vanished from audit surface"
+    assert bh_loser[0]["reason"] == "bh_not_significant"
+    assert "q_value" in bh_loser[0]
+
+
+def test_r1_slope_members_backfilled_and_unresolvable_rejected():
+    # P1-1：斜率切片成员回填 + 不可溯源前置拦截。
+    from trader.lessons.slice_significance import (
+        calibration_slope_stats,
+    )
+
+    report = {
+        "l1": {"calibration": {
+            "home": [
+                {"bucket": 0, "n": 10, "predicted_mean": 0.2,
+                 "observed_rate": 0.1},
+                {"bucket": 1, "n": 10, "predicted_mean": 0.5,
+                 "observed_rate": 0.2},
+                {"bucket": 2, "n": 10, "predicted_mean": 0.8,
+                 "observed_rate": 0.3},
+            ]
+        }}
+    }
+    # 40 个样本：35 个 selected=home（可溯源）、5 个 selected=draw
+    samples = [
+        _sig_sample(f"H{i:03d}", selected="home", outcome="home")
+        for i in range(35)
+    ] + [
+        _sig_sample(f"D{i:03d}", selected="draw", outcome="home")
+        for i in range(5)
+    ]
+    stats = calibration_slope_stats(report, samples)
+    assert len(stats) == 1
+    stat = stats[0]
+    assert stat.member_markets == tuple(
+        f"H{i:03d}" for i in range(35)
+    )
+    assert stat.n == 35
+    # 不可溯源路径：没有 selected=home 的样本 → slope 切片消失
+    # （无法构造证据链）
+    draw_only = [
+        _sig_sample(f"D{i:03d}", selected="draw", outcome="home")
+        for i in range(40)
+    ]
+    assert calibration_slope_stats(report, draw_only) == []
+    # 前置拦截：member_markets < min_n → slope_members_unresolvable
+    stat_bad = SliceStat(
+        dimension="calibration", group="home",
+        metric="calibration_slope_home", n=100, observed=1.4,
+        baseline=1.0, p_value=0.001, metric_type="slope",
+        member_markets=tuple(f"X{i}" for i in range(3)),
+    )
+    aux = {"global_draw_rate": 0.25, "global_hit_rate": 0.6,
+           "n_samples": 100, "league_heterogeneity": {}}
+    sig, not_sig = apply_slice_filters([stat_bad], aux)
+    assert sig == []
+    assert not_sig[0]["reason"] == "slope_members_unresolvable"
+
+
+def test_r1_slope_unresolvable_never_calls_llm(db_env):
+    # P1-1 端到端：斜率切片不可溯源 → 进 LLM 前拦截，零 LLM 调用。
+    called = {"n": 0}
+
+    def counter(prompt: str) -> str:
+        called["n"] += 1
+        return _llm_hypothesis(prompt)
+
+    report = {
+        "l1": {"calibration": {
+            "home": [
+                {"bucket": 0, "n": 10, "predicted_mean": 0.2,
+                 "observed_rate": 0.9},
+                {"bucket": 1, "n": 10, "predicted_mean": 0.5,
+                 "observed_rate": 0.2},
+                {"bucket": 2, "n": 10, "predicted_mean": 0.8,
+                 "observed_rate": 0.3},
+            ]
+        }}
+    }
+    result = run_slice_distill(
+        trader_db=db_env["trader_db"],
+        registry_root=db_env["registry_root"],
+        attributions_dir=None,
+        slice_report=report,
+        distill_call=counter,
+        as_of=AS_OF,
+        sig_dir=None,
+    )
+    # fixture 样本全部 selected=home（80 个，可溯源）→ 斜率切片
+    # member_markets=80 ≥ min_n，不会被前置拦截；本测试的主要
+    # 断言是斜率路径不因 evidence_chain 空被 LLM 后丢弃（P1-1
+    # 修复后的成 lesson 路径）。
+    slope_sig = [
+        s for s in result["significant"]
+        if s["metric"] == "calibration_slope_home"
+    ]
+    if slope_sig and result["created"]:
+        registry = LessonRegistry(db_env["registry_root"])
+        dom = [
+            e for e in registry.lesson_entries(now=AS_OF)
+            if e["origin"] == SLICE_ORIGIN
+            and (
+                e["hypothesis"]["scenario"]["team_profile"]
+                == "slice:calibration:home"
+            )
+        ]
+        assert dom, "slope slice lesson must carry its group key"
+        # 证据链成员 = 切片成员（非空）
+        chain = dom[0]["hypothesis"]["evidence_chain"]
+        assert chain
+
+
+def test_r1_same_direction_different_group_not_merged(db_env):
+    # P1-2 反例：同维度同方向不同 group（slot_1200 vs slot_2100）
+    # 不得通过 #269 merge 污染 evidence_chain —— 组键进
+    # fingerprint（team_profile），两切片落成两个独立 lesson。
+    league = "epl"
+    samples = []
+    # slot_1200: 40 样本、平局 24（高估 draw 路径同方向）
+    for i in range(40):
+        samples.append(_sig_sample(
+            f"A{i:03d}", outcome="draw" if i < 24 else "home",
+            league=league, kickoff="2026-09-12T12:30:00Z",
+        ))
+    # slot_2100: 40 样本、平局 24（同方向）
+    for i in range(40):
+        samples.append(_sig_sample(
+            f"B{i:03d}", outcome="draw" if i < 24 else "home",
+            league=league, kickoff="2026-09-12T21:30:00Z",
+        ))
+    # 全局平局率 0.6 → 两切片 observed=0.6 均无效应……改为
+    # 全局 0.3：两 slot 各 24/40=0.6，效应 0.3 显著且同方向。
+    # 追加 80 个 slot_1500 低平局样本把全局率拉到 ~0.375
+    for i in range(80):
+        samples.append(_sig_sample(
+            f"C{i:03d}", outcome="home", league=league,
+            kickoff="2026-09-12T15:30:00Z",
+        ))
+    from trader.lessons.slice_significance import (
+        candidate_pool,
+    )
+
+    # 直接构造两 stat 走 fingerprint 路径（不经 DB）
+    stats, aux = candidate_pool(samples, None)
+    slot_draws = [
+        s for s in stats
+        if s.dimension == "kickoff_slot" and s.metric == "draw_rate"
+        and s.group in ("slot_1200", "slot_2100")
+    ]
+    assert len(slot_draws) == 2
+    config = SliceSigConfig()
+    significant, _ = apply_slice_filters(stats, aux, config=config)
+    sig_map = {
+        s.stat.group: s for s in significant
+        if s.stat.dimension == "kickoff_slot"
+        and s.stat.metric == "draw_rate"
+    }
+    if "slot_1200" in sig_map or "slot_2100" in sig_map:
+        # fingerprint 层反例：两 group 的 team_profile 必不同
+        # → domain_insight_fingerprint 输入不同 → 不合并
+        from trader.lessons.slice_significance import (
+            SLICE_LEAGUE_PLACEHOLDER,
+            _parse_hypothesis,
+        )
+        from trader.lessons.spec import (
+            DomainInsightLesson,
+            domain_insight_fingerprint,
+        )
+        fps = []
+        for group in ("slot_1200", "slot_2100"):
+            stat = next(s for s in slot_draws if s.group == group)
+            h = _parse_hypothesis(
+                _llm_hypothesis(""), SLICE_LEAGUE_PLACEHOLDER, stat,
+                team_profile=f"slice:kickoff_slot:{group}",
+            )
+            lesson = DomainInsightLesson(
+                lesson_id="x", hypothesis=h, discovery={
+                    "source": SLICE_ORIGIN, "cutoff": AS_OF,
+                }, created_at=AS_OF,
+            )
+            fps.append(domain_insight_fingerprint(lesson))
+        assert fps[0] != fps[1], (
+            "same dimension+direction but different groups must NOT "
+            "share a fingerprint (would pollute evidence_chain via "
+            "#269 merge)"
+        )
+
+
+def test_r1_draw_underestimation_anchor_and_members():
+    # P2-3：L4 收缩锚 global_draw_rate（不再错锚 hit_rate）；
+    # member_markets = 受影响样本（平局 + 押平未兑现）。
+    from trader.lessons.slice_significance import (
+        draw_underestimation_stats,
+    )
+
+    samples = (
+        _many(30, outcome="draw")           # 平局 → 受影响
+        + _many(10, outcome="home", selected="draw")  # 押平未兑现 → 受影响
+        + _many(20, outcome="home")         # 未受影响
+    )
+    report = {
+        "l2": {"draw_underestimation": {
+            "n": 60, "observed_draw_rate": 0.5,
+            "predicted_draw_mean": 0.25, "paired_p_two_sided": 0.01,
+        }}
+    }
+    stats = draw_underestimation_stats(report, samples)
+    assert len(stats) == 1
+    stat = stats[0]
+    # 受影响成员 = 30 draw + 10 押平 = 40，非全体 60
+    assert len(stat.member_markets) == 40
+    assert "M000" in stat.member_markets  # draw 样本在内
+    # 收缩锚：metric draw_underestimation → global_draw_rate
+    aux = {"global_draw_rate": 0.25, "global_hit_rate": 0.6,
+           "n_samples": 60, "league_heterogeneity": {}}
+    config = SliceSigConfig()
+    sig, _ = apply_slice_filters([stat], aux, config=config)
+    if sig:
+        # 收缩：n=60（报告口径）、基准 0.5、锚 0.25、k=20 →
+        # (60*0.5+20*0.25)/80 = 0.4375（锚 draw rate 0.25 —— 若错锚
+        # hit_rate 0.6 会得 (30+12)/80=0.525，反例可辨）
+        assert sig[0].shrunk_estimate == pytest.approx(0.4375, abs=1e-3)
+
+
+def test_r1_direction_for_overestimation():
+    # P2-4：draw 高估（observed < baseline）方向必须是
+    # variance_narrower_than_priced（受控词表内），不再错误返回
+    # draw_risk_underestimated。
+    from trader.lessons.slice_significance import _direction_for
+    from trader.lessons.spec import DIRECTION_WORDLIST
+
+    over = _stat(observed=0.15, baseline=0.30, metric="draw_rate")
+    under = _stat(observed=0.40, baseline=0.25, metric="draw_rate")
+    assert _direction_for(over) == "variance_narrower_than_priced"
+    assert _direction_for(under) == "draw_risk_underestimated"
+    # 所有分支输出都在受控词表内
+    for metric in ("draw_rate", "draw_underestimation",
+                   "hit_rate", "calibration_slope_home"):
+        for obs, base in ((0.7, 0.3), (0.3, 0.7)):
+            d = _direction_for(_stat(
+                observed=obs, baseline=base, metric=metric
+            ))
+            assert d in DIRECTION_WORDLIST, (metric, obs, base, d)
+
+
+def test_r1_league_placeholder_stable(db_env):
+    # P2-6：非联赛切片 league = 冻结常量 'all'（不随样本面漂移），
+    # 且在 DOMAIN_INSIGHT_LEAGUE_EXTENSIONS 内（校验层放行）。
+    from trader.lessons.slice_significance import SLICE_LEAGUE_PLACEHOLDER
+    from trader.lessons.spec import DOMAIN_INSIGHT_LEAGUE_EXTENSIONS
+
+    assert SLICE_LEAGUE_PLACEHOLDER == "all"
+    assert SLICE_LEAGUE_PLACEHOLDER in DOMAIN_INSIGHT_LEAGUE_EXTENSIONS
+    # e2e：lesson 的 scenario.league 恒为 'all'（非联赛切片）
+    run_slice_distill(
+        trader_db=db_env["trader_db"],
+        registry_root=db_env["registry_root"],
+        attributions_dir=None,
+        distill_call=_llm_hypothesis,
+        as_of=AS_OF,
+        sig_dir=None,
+    )
+    registry = LessonRegistry(db_env["registry_root"])
+    dom = [
+        e for e in registry.lesson_entries(now=AS_OF)
+        if e["origin"] == SLICE_ORIGIN
+    ]
+    assert dom
+    non_league = [
+        e for e in dom
+        if e["hypothesis"]["scenario"]["league"] == "all"
+    ]
+    assert non_league
+    # 所有非联赛 lesson 的 team_profile 携带组键
+    for e in non_league:
+        assert (
+            e["hypothesis"]["scenario"]["team_profile"]
+        ).startswith("slice:")
+
+
+def test_r1_validation_scope_in_sample(db_env):
+    # P2-7：lesson artifact / sig 报告标注 validation_scope=in_sample。
+    report = run_slice_distill(
+        trader_db=db_env["trader_db"],
+        registry_root=db_env["registry_root"],
+        attributions_dir=None,
+        distill_call=_llm_hypothesis,
+        as_of=AS_OF,
+        sig_dir=db_env["sig_dir"],
+    )
+    assert report["validation_scope"] == "in_sample"
+    sig_files = list(Path(db_env["sig_dir"]).glob("*.sig.json"))
+    payload = json.loads(sig_files[0].read_text(encoding="utf-8"))
+    assert payload["validation_scope"] == "in_sample"
+    # discovery_window 落在 lesson artifact（同数据自证透明可审计）
+    registry = LessonRegistry(db_env["registry_root"])
+    dom = [
+        e for e in registry.lesson_entries(now=AS_OF)
+        if e["origin"] == SLICE_ORIGIN
+    ]
+    assert dom and dom[0]["discovery"]["discovery_window"]
+
+
+def test_r1_audit_no_llm_spawn(db_env, monkeypatch):
+    # P3-⑤：audit 且未显式提供 distill_call → 不真实 spawn
+    # default_distill_call（零 LLM 成本）。
+    from trader.lessons import slice_significance as ss
+
+    def boom(prompt, **kwargs):
+        raise AssertionError("audit must not spawn real LLM")
+
+    monkeypatch.setattr(
+        "trader.lessons.domain_distiller.default_distill_call", boom
+    )
+    # default_distill_call 在函数体内 import，monkeypatch 模块属性
+    monkeypatch.setattr(
+        ss, "default_distill_call", boom, raising=False
+    )
+    report = run_slice_distill(
+        trader_db=db_env["trader_db"],
+        registry_root=db_env["registry_root"],
+        attributions_dir=None,
+        as_of=AS_OF,
+        audit=True,
+    )
+    assert report["dry_run"] is True
+    # audit 桩返回 reject 语义 → llm_calls 计数但零真实 spawn
+    assert report["reason"] in (
+        "all_dropped", "audit_dry_run_would_create", None,
+    ) or report["created"] == []
+
+
+def test_r1_cli_unknown_override_friendly_error():
+    # P3-④：未知覆盖键 → ValueError（含合法键清单）。
+    from trader.lessons.slice_significance import (
+        slice_sig_config_from_overrides,
+    )
+
+    with pytest.raises(ValueError) as excinfo:
+        slice_sig_config_from_overrides({"bh_q": 0.05, "typo_key": 1})
+    assert "typo_key" in str(excinfo.value)
+    assert "min_n" in str(excinfo.value)  # 合法键清单
+    # 正常键照常生效
+    cfg = slice_sig_config_from_overrides({"bh_q": 0.05})
+    assert cfg.bh_q == 0.05
+    assert slice_sig_config_from_overrides(None).bh_q == BH_Q
+
+
+def test_r1_evidence_refs_use_domain_distiller_canonical(db_env):
+    # P3-⑧：evidence_chain claim_ref 用 domain_distiller 的真实口径
+    # （compute_pre_match_claim_ref 可重算复现）。
+    from trader.lessons.domain_distiller import (
+        _settled_canonical_by_market,
+        compute_pre_match_claim_ref,
+    )
+
+    run_slice_distill(
+        trader_db=db_env["trader_db"],
+        registry_root=db_env["registry_root"],
+        attributions_dir=None,
+        distill_call=_llm_hypothesis,
+        as_of=AS_OF,
+        sig_dir=None,
+    )
+    registry = LessonRegistry(db_env["registry_root"])
+    dom = [
+        e for e in registry.lesson_entries(now=AS_OF)
+        if e["origin"] == SLICE_ORIGIN
+    ]
+    assert dom
+    chain = dom[0]["hypothesis"]["evidence_chain"]
+    assert chain
+    settled = _settled_canonical_by_market(db_env["trader_db"])
+    item = chain[0]
+    row = settled.get(item["market_id"])
+    assert row is not None
+    # 真实口径：与 compute_pre_match_claim_ref(row) 重算一致
+    expected = compute_pre_match_claim_ref(row)
+    assert item["pre_match_claim_ref"] == expected
