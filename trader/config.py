@@ -457,6 +457,14 @@ class V1SShadowConfig(BaseModel):
     #: gate stays as the fail-closed backstop.
     model_ref: str | None = None
 
+    #: #551 PR-3: inject SUPPORTED domain lessons into this shadow
+    #: arm's T-24 research prompt (the BLIND arm stays lesson-free
+    #: while the v1.1.1 live arm injects, enabling the same-pitch
+    #: dual-arm contrast). Gated on the app-level master switch
+    #: ``domain_insight_injection``; the arm stays PIT-saturation
+    #: single-variable when either flag is OFF.
+    domain_insight_injection: bool = False
+
 
 class AppConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -474,6 +482,16 @@ class AppConfig(BaseModel):
     #: Default OFF; absent section = factory default (baseline
     #: configs keep loading unchanged).
     v1s_shadow: V1SShadowConfig = Field(default_factory=V1SShadowConfig)
+
+    #: #551 PR-3: master switch for SUPPORTED domain-lesson injection
+    #: into the T-24 research prompts of the v1.1.1 LIVE arm and the
+    #: V1S shadow arm (the V2 envelope assembly point is retired).
+    #: Top-level — NOT under ``[strategy_v2]`` — so
+    #: ``strategy_v2_config_revision`` (the live decision identity
+    #: hash) stays byte-for-byte unaffected by the injection
+    #: experiment. DEFAULT OFF: flipping it is an explicit operator
+    #: decision and the live prompt is byte-identical until then.
+    domain_insight_injection: bool = False
 
     risk: RiskConfig
     trading: TradingConfig

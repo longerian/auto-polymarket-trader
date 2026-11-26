@@ -1,13 +1,25 @@
-"""#253: market-blind lesson-context injection for V2 T-24 research.
+"""#253→#551 PR-3: market-blind lesson-context injection for the
+T-24 research prompts of the v1.1.1 LIVE arm and the V1S shadow
+arm.
 
 The lesson registry (#215, ``data/lesson-registry``) is the machine
-SSOT for the dual-loop self-evolution experience assets — but before
-this module those assets flowed ONLY into the V1 evolution path
-(``trader/evolution_evidence.py``). The V2 research delegation
-(T-24 market-blind prompt) consumed zero lessons.
+SSOT for the dual-loop self-evolution experience assets. Historically
+(#253) the projection wired into the V2 T-24 research envelope; the
+V2 envelope assembly point is RETIRED (#551 PR-3 — the v2 research
+contract generation is retired from the main chain) and this module
+now serves the assembly points that actually run:
 
-This module projects registry lessons into a STRICTLY WHITELISTED,
-market-blind context block for the V2 T-24 envelope:
+- the v1.1.1 live T-24 envelope
+  (``trader.k3_dispatch.build_t24_envelope``), gated on the
+  app-level ``domain_insight_injection`` master switch (default
+  OFF) — the live arm is the +lesson treatment arm;
+- the V1S shadow T-24 v2 envelope
+  (``trader.market_blind.build_t24_envelope_v2`` with
+  ``experiment_arm="v1s-shadow"``), gated on the same master
+  switch PLUS ``v1s_shadow.domain_insight_injection`` — the blind
+  control arm for the same-pitch dual-arm contrast (#551 §5).
+
+The projection contract is unchanged from #253/#302:
 
 - **field whitelist**: only non-price structural fields survive the
   projection (lesson_id / lesson_type / statement / league / metric /
@@ -15,6 +27,11 @@ market-blind context block for the V2 T-24 envelope:
   freshness_status / valid_until / reference_only). Everything else
   in a projection entry (validation stats with ledger economics,
   actionability payloads, negative interventions, ...) is dropped.
+  #551 PR-3 adds exactly two additive fields on domain lessons:
+  ``statement_sha256`` (content fingerprint, #420 anti-drift — the
+  ledger-side lesson_refs style) and ``confidence`` (cohort evidence
+  counts, carried alongside the statement per the #551 injection
+  contract).
 - **content scrub**: even whitelisted free text (``statement``) is
   regex-scanned for market-price vocabulary (q_mid / bid / ask /
   spread / odds / implied probability / ...). A statement that smells
@@ -80,6 +97,11 @@ DOMAIN_INSIGHT_LESSON_FIELDS: tuple[str, ...] = (
     "validated_at",
     "freshness_status",
     "valid_until",
+    # #551 PR-3: additive injection-contract fields (both
+    # metadata-grade — the fingerprint is a hash, the confidence is
+    # cohort evidence counts, neither is market material).
+    "statement_sha256",
+    "confidence",
 )
 
 #: Support statuses eligible for injection. ``refuted`` lessons are
@@ -93,6 +115,17 @@ INJECTABLE_SUPPORT_STATUSES: frozenset[str] = frozenset(
         SupportStatus.INCONCLUSIVE.value,
     }
 )
+
+#: #551 PR-3: injected-statement content fingerprint (metadata-only
+#: hash, not the text itself — mirrors the #420 V1L ledger-side
+#: ``lesson_refs`` discipline). Computed identically here and in
+#: the ledger provenance so any drift between the injected block and
+#: the stamped audit refs is visible as a hash mismatch.
+def _statement_sha256(statement: str) -> str:
+    return (
+        "sha256:"
+        + hashlib.sha256(statement.encode("utf-8")).hexdigest()
+    )
 
 #: Shared market-price vocabulary + scrub helper were extracted to
 #: ``trader/lessons/market_words.py`` (#302 PR-D1); re-exported here so
@@ -203,6 +236,13 @@ def _project_domain_insight(
     if not statement_is_market_blind(statement):
         return None
     supporting = entry.get("last_supporting_validation") or entry.get("last_validation")
+    # #551 PR-3: cohort evidence counts — the SUPPORTED judgement's
+    # own gate stats (n / hits from the supporting validation
+    # artifact), carried next to the statement so the producer sees
+    # the evidence weight behind each injected lesson. The
+    # statistical (non-domain) channel carries no such artifact and
+    # stays unchanged.
+    cohort = ((supporting or {}).get("stats") or {}).get("cohort") or {}
     projected: dict[str, Any] = {
         "lesson_id": entry.get("lesson_id"),
         "lesson_type": entry.get("lesson_type"),
@@ -215,6 +255,21 @@ def _project_domain_insight(
         "validated_at": (supporting or {}).get("completed_at"),
         "freshness_status": entry.get("freshness_status"),
         "valid_until": entry.get("valid_until"),
+        # #551 PR-3: content fingerprint (#420 anti-drift style) —
+        # deterministic over the injected statement, identical to the
+        # ledger-side lesson_refs stamp.
+        "statement_sha256": _statement_sha256(statement),
+        # #551 PR-3: confidence annotation — cohort evidence counts
+        # from the supporting validation (n / hits / rate). Metadata
+        # ONLY: counts, never prices or probabilities of any market.
+        "confidence": (
+            {
+                "cohort_n": int(cohort.get("n") or 0),
+                "cohort_hits": int(cohort.get("hits") or 0),
+            }
+            if cohort
+            else None
+        ),
         # 只有 SUPPORTED 走到这里——注入即 validated，非参考性。
         "reference_only": False,
     }
@@ -363,6 +418,19 @@ def retrieve_lesson_context(
         else:
             lesson_league = (hypothesis.get("population") or {}).get("league")
         lesson_league_key = resolve_league_query(lesson_league)
+        # #551 PR-3: the PR-2 multi-dimensional statistical lessons
+        # freeze their scenario league to the ALL-LEAGUES placeholder
+        # (``SLICE_LEAGUE_PLACEHOLDER == "all"``, slice_significance
+        # P2-6). The placeholder is a FROZEN domain-wide marker — it
+        # must match EVERY league query (the lesson is league-agnostic
+        # by construction), never be narrowed by the
+        # not-equal-to-canonical-code skip that genuine foreign
+        # leagues get. A real league (eng.1 / ger.1 / ...) still
+        # requires the exact canonical match; ``None`` keeps the
+        # strategy-wide semantics; anything else unmappable stays a
+        # clean skip.
+        if lesson_league_key is not None and str(lesson_league) == "all":
+            lesson_league_key = None
         if (
             lesson_league_key is not None
             and league_key is not None
@@ -455,29 +523,41 @@ def lesson_ledger_provenance(
         str(key): int(value) for key, value in excluded.items()
     }
     if status == "ok":
-        # #302 PR-D3: 注入发生时的决策证据——每条注入 lesson 记
-        # id/type/support（metadata ONLY，无 statement、无价格/
-        # 概率材料），镜像 #270 Phase A 的注入侧 provenance 模式。
-        provenance["lesson_refs"] = [
-            {
+        refs: list[dict[str, Any]] = []
+        for item in lessons:
+            ref: dict[str, Any] = {
                 "lesson_id": str(item.get("lesson_id")),
                 "lesson_type": str(item.get("lesson_type")),
                 "support_status": str(item.get("support_status")),
-                # #420 V1L 防漂移：注入 statement 的内容指纹
-                # （metadata-only 的哈希，不是 statement 本身——
-                # ledger 行仍不携带注入文本，指纹足以暴露任何
-                # 事后漂移/重写）。
-                "statement_sha256": (
-                    "sha256:"
-                    + hashlib.sha256(
-                        str(item.get("statement") or "").encode(
-                            "utf-8"
-                        )
-                    ).hexdigest()
-                ),
             }
-            for item in lessons
-        ]
+            # #551 PR-3: cohort confidence counts ride along
+            # (metadata ONLY). Ledger rows are string-typed
+            # (``lesson_refs: list[dict[str, str]]``), so the counts
+            # serialize as a canonical ``cohort:<n>/<hits>`` label —
+            # the injected block itself carries the structured dict;
+            # the ledger ref carries the same information compactly.
+            # Statistical-channel lessons carry no cohort artifact —
+            # the key is simply absent (byte-compatible with pre-
+            # PR-3 refs for the unchanged statistical channel).
+            conf = item.get("confidence")
+            if conf is not None:
+                ref["confidence"] = "cohort:{n}/{hits}".format(
+                    n=int(conf["cohort_n"]),
+                    hits=int(conf["cohort_hits"]),
+                )
+            # #420 V1L 防漂移：注入 statement 的内容指纹
+            # （metadata-only 的哈希，不是 statement 本身——
+            # ledger 行仍不携带注入文本，指纹足以暴露任何
+            # 事后漂移/重写）。#551 PR-3: the hash is the SAME
+            # deterministic function stamped on the injected
+            # block itself (``_statement_sha256``) — any drift
+            # between the envelope payload and the ledger ref
+            # is a visible hash mismatch.
+            ref["statement_sha256"] = _statement_sha256(
+                str(item.get("statement") or "")
+            )
+            refs.append(ref)
+        provenance["lesson_refs"] = refs
     # #420 V1L: the active hypothesis-carrier whitelist is stamped on
     # the row (ids ONLY) so treatment segmentation can prove WHICH
     # restraint produced the injected set.
@@ -490,16 +570,23 @@ def lesson_ledger_provenance(
 def attach_lesson_context(
     envelope: dict[str, Any], wiring: dict[str, Any] | None
 ) -> None:
-    """Attach the lesson wiring to a T-24 v2 envelope (in place).
+    """Attach the lesson wiring to a T-24 envelope (in place).
+
+    #551 PR-3: serves BOTH assembly points — the v1.1.1 live T-24
+    envelope (``trader.k3_dispatch.build_t24_envelope``) and the
+    V1S shadow v2 envelope (``build_t24_envelope_v2`` with
+    ``experiment_arm="v1s-shadow"``). The retired V2-main-chain
+    assembly wiring is removed; the attach contract is unchanged.
 
     ``wiring=None`` (flag OFF) leaves the envelope byte-identical to
-    the pre-#253 shape — zero prompt change while the flag is OFF.
+    the pre-lesson shape — zero prompt change while the flag is OFF.
     With wiring present:
 
     - ``lesson_context_status`` is always stamped (ok / unavailable),
       so audits can segment delegations with/without lessons;
     - on ``status == "ok"``: ``lesson_context`` carries the projected
-      whitelist block + the advisory note;
+      whitelist block (statement / statement_sha256 / confidence /
+      support_status per lesson) + the advisory note;
     - on unavailable: NO lesson block — the delegation proceeds
       exactly as before (fail-open).
     """
@@ -514,6 +601,70 @@ def attach_lesson_context(
         envelope["lesson_context_note"] = LESSON_CONTEXT_NOTE
 
 
+def dry_run_injection_audit(
+    registry_dir: str | Path | None,
+    *,
+    league: str | None,
+    scene: str | None = None,
+    now: str | None = None,
+    max_lessons: int = MAX_INJECTED_LESSONS,
+    lesson_id_whitelist: frozenset[str] | tuple[str, ...] | None = None,
+) -> dict[str, Any]:
+    """#551 PR-3: shadow-observation dry run of the injection wiring.
+
+    Assembles the FULL post-injection wiring — the same
+    :func:`retrieve_lesson_context` call, the same projection, the
+    same ledger-provenance stamp, plus an envelope-assembly proof —
+    WITHOUT dispatching anything to an LLM and without writing any
+    artifact. Modeled on the #420 pair-audit "would-inject" shape:
+
+    - ``wiring``: the exact wiring dict that WOULD attach (status /
+      lessons / excluded counters) — an empty registry degrades
+      cleanly to ``status="unavailable", reason=...`` exactly like
+      the live path (fail-open, zero mutation);
+    - ``provenance``: the exact ledger row provenance that WOULD be
+      stamped (lesson_refs with statement_sha256 / confidence);
+    - ``envelope_assembly``: a minimal in-memory envelope built and
+      attached through :func:`attach_lesson_context` then asserted
+      market-blind — proof that the full PIT hygiene chain passes
+      for the current registry state, BEFORE the flag ever goes ON.
+
+    Zero LLM, zero registry writes, zero file writes — read-only
+    over the registry. This is the evidence-accumulation mode for
+    the future ON decision (#551 §5: ON 前提 = shadow 观察一轮
+    prompt 组装与 PIT 校验通过).
+    """
+    wiring = retrieve_lesson_context(
+        registry_dir,
+        league=league,
+        scene=scene,
+        now=now,
+        max_lessons=max_lessons,
+        lesson_id_whitelist=lesson_id_whitelist,
+    )
+    provenance = lesson_ledger_provenance(
+        wiring,
+        competition=league,
+        provider_present=True,
+        unwired_reason="dry_run_wiring_executed",
+    )
+    # envelope-assembly proof: attach + market-blind assert on a
+    # throwaway skeleton — the same attach the v1/v1s builders run
+    # BEFORE their own assert (defense in depth).
+    envelope: dict[str, Any] = {"task_id": "injection-dry-run"}
+    attach_lesson_context(envelope, wiring)
+    from trader.market_blind import assert_market_blind
+
+    assert_market_blind(envelope)
+    return {
+        "schema": "lesson_injection_dry_run/1",
+        "wiring": wiring,
+        "provenance": provenance,
+        "envelope_keys": sorted(envelope),
+        "dry_run": True,
+    }
+
+
 __all__ = [
     "DOMAIN_INSIGHT_LESSON_FIELDS",
     "INJECTABLE_SUPPORT_STATUSES",
@@ -522,6 +673,7 @@ __all__ = [
     "MAX_INJECTED_LESSONS",
     "STATUS_UNAVAILABLE",
     "attach_lesson_context",
+    "dry_run_injection_audit",
     "lesson_ledger_provenance",
     "project_lesson_market_blind",
     "retrieve_lesson_context",

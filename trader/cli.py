@@ -519,6 +519,11 @@ def _v1s_shadow_phase(
     budget_guard: dict[str, Any],
     results_out: list[dict[str, Any]],
     dry_run: bool = False,
+    # #551 PR-3: optional lesson-wiring factory for the shadow arm
+    # (None — the default and the historical behavior — keeps the
+    # V1S arm BLIND: the dual-arm contrast needs the control arm
+    # lesson-free while the live arm injects).
+    lesson_context_provider_factory: Callable[[Any], Any] | None = None,
 ) -> None:
     """#427 V1S: dedicated SHADOW dispatch phase (prediction-only).
 
@@ -679,6 +684,14 @@ def _v1s_shadow_phase(
                     candidate, now
                 ),
                 experiment_arm=V1S_ARM_ID,
+                # #551 PR-3: lesson wiring gate — the BLIND control arm
+                # default; the caller passes the provider factory
+                # only when the master switch + v1s arm flag are ON.
+                lesson_context_provider=lesson_context_provider_factory(
+                    candidate
+                )
+                if lesson_context_provider_factory is not None
+                else None,
             )
         except Exception as exc:  # noqa: BLE001
             budget_guard.setdefault("v1s_shadow_errors", []).append(
@@ -2219,8 +2232,8 @@ class CodexTraderApp:
                 _v1s_reserve_cache.append(0.0)
                 return 0.0
             from trader.k3_dispatch import (
-                t24_capacity_estimate,
                 V1S_SHADOW_BUDGET_RESERVE_DELEGATIONS,
+                t24_capacity_estimate,
             )
             per_delegation, _src = t24_capacity_estimate(
                 self.runs_dir, run_id
@@ -2281,11 +2294,19 @@ class CodexTraderApp:
                 # experience loop). Same fail-open provider pattern as
                 # the feature snapshot.
                 lesson_context_provider=(
+                    # #551 PR-3: live V1 T-24 research prompt lesson
+                    # gate. Layered: the master switch must be ON and
+                    # the live v1.1.1 pipeline running (strategy_v2
+                    # disabled — the retired V2 envelope path is
+                    # skipped entirely) before any provider attaches.
                     _t24_lesson_context_provider(candidate, now)
-                    if getattr(
-                        self.config.strategy_v2,
-                        "lesson_context_in_research",
-                        False,
+                    if (
+                        getattr(
+                            self.config,
+                            "domain_insight_injection",
+                            False,
+                        )
+                        and not self.config.strategy_v2.enabled
                     )
                     else None
                 ),
@@ -2471,6 +2492,17 @@ class CodexTraderApp:
         # exception-isolated; prediction-only). The live loop and the
         # V1L frozen-research sharing above are untouched.
         v1s_cfg = getattr(self.config, "v1s_shadow", None)
+        # #551 PR-3: the V1S shadow-arm lesson gate — master switch ON
+        # AND the v1s arm-level flag ON (layered: the arm keeps its
+        # #427 PIT-saturation single variable unless BOTH flags go
+        # ON together; the arm stays BLIND otherwise, which is the
+        # control side of the dual-arm contrast).
+        v1s_lessons = (
+            getattr(self.config, "domain_insight_injection", False)
+            and v1s_cfg is not None
+            and v1s_cfg.enabled
+            and getattr(v1s_cfg, "domain_insight_injection", False)
+        )
         if v1s_cfg is not None and v1s_cfg.enabled:
             _v1s_shadow_phase(
                 enabled=True,
@@ -2503,6 +2535,13 @@ class CodexTraderApp:
                 budget_allows=budget_allows_new_delegation,
                 budget_guard=budget_guard,
                 results_out=v1s_shadow_results,
+                # #551 PR-3: lesson wiring factory ONLY when the layered
+                # gate is ON; None keeps the historical BLIND shadow.
+                lesson_context_provider_factory=(
+                    (lambda cand: _t24_lesson_context_provider(cand, now))
+                    if v1s_lessons
+                    else None
+                ),
             )
 
         def _result_row(key: str, record) -> dict[str, Any]:

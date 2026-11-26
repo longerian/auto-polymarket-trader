@@ -397,6 +397,16 @@ class SliceStat:
     metric_type: str = "frequency"  # frequency | slope
     heterogeneity_i2: float | None = None
     member_markets: tuple[str, ...] = ()
+    # #551 PR-3 (R2 P3 顺手项): explicit dual-caliber audit fields.
+    # ``evidence_n`` = the evidence-chain caliber (len(member_markets))
+    # whenever it DIFFERS from the statistical ``n`` (report caliber);
+    # None means the two calibers coincide (n == len(member_markets)).
+    # The draw_underestimation slice is the known divergent case: the
+    # paired test runs over ALL samples (n), while the evidence chain
+    # carries only the AFFECTED members (P2-3). Both calibers are
+    # recorded — never silently conflated.
+    evidence_n: int | None = None
+    evidence_n_note: str | None = None
 
 
 def _binom_two_sided(events: int, n: int, p0: float) -> float:
@@ -435,8 +445,20 @@ def draw_underestimation_stats(
     baseline = float(du["predicted_draw_mean"])
     p = float(du.get("paired_p_two_sided") or 1.0)
     members = draw_underestimation_members(samples, threshold=0.2)
+    fell_back = False
     if len(members) < 10:
         members = tuple(sorted(s.market_id for s in samples))
+        fell_back = True
+    # R2 P3 (#551 PR-3): dual calibers made EXPLICIT — the paired
+    # test's report caliber n (all samples) vs the evidence-chain
+    # caliber len(members). Recorded on the stat so every audit row
+    # (significant AND not_significant AND registry evidence chain)
+    # shows both; the fallback-to-all case notes it too.
+    evidence_note = (
+        "member_fallback_all_samples"
+        if fell_back
+        else "affected_members_subset_of_report_n"
+    )
     return [
         SliceStat(
             dimension="calibration",
@@ -449,6 +471,12 @@ def draw_underestimation_stats(
             events=round(observed * n),
             metric_type="frequency",
             member_markets=members,
+            evidence_n=(
+                len(members) if len(members) != n else None
+            ),
+            evidence_n_note=(
+                evidence_note if len(members) != n else None
+            ),
         )
     ]
 
@@ -693,7 +721,7 @@ class SignificantSlice:
     raw_p: float
 
     def summary(self) -> dict[str, Any]:
-        return {
+        out = {
             "dimension": self.stat.dimension,
             "group": self.stat.group,
             "metric": self.stat.metric,
@@ -711,6 +739,10 @@ class SignificantSlice:
                 else None
             ),
         }
+        if self.stat.evidence_n is not None:
+            out["evidence_n"] = self.stat.evidence_n
+            out["evidence_n_note"] = self.stat.evidence_n_note
+        return out
 
 
 @dataclass
@@ -924,6 +956,11 @@ def apply_slice_filters(
             "metric_type": stat.metric_type,
             "reason": reason,
         }
+        # #551 PR-3 (R2 P3): dual-caliber audit — evidence_n appears
+        # whenever the evidence chain diverges from the report n.
+        if stat.evidence_n is not None:
+            row["evidence_n"] = stat.evidence_n
+            row["evidence_n_note"] = stat.evidence_n_note
         row.update(extra)
         return row
 

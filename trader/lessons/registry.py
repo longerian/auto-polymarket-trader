@@ -595,6 +595,12 @@ class LessonRegistry:
                     "batch_id": event["payload"].get("batch_id"),
                     "q_value": event["payload"].get("q_value"),
                     "completed_at": event["at"],
+                    # #551 PR-3: additive — the cohort evidence counts
+                    # (n/hits) the SUPPORTED judgement itself recorded;
+                    # consumed by the injection-side confidence
+                    # annotation. Older events without ``stats`` keep
+                    # the exact pre-PR-3 projection shape.
+                    "stats": event["payload"].get("stats"),
                 }
                 # P1-3 (final review): the authoritative SUPPORTING ref
                 # is the last validation that actually ran data and
