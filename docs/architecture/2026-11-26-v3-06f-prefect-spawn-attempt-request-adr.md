@@ -35,8 +35,10 @@ ORIGINAL C4A result object — never a copy, clone, reconstruction, or
 serialization — is then passed directly into the existing real C4B1
 `SidecarSpawnAttemptRequestService.request_spawn_attempt` through one
 `RequestSidecarSpawnAttempt` built only from the fixed one-based unit
-ordinal (1, the single synthetic descriptor unit of the seeded scene),
-the request's attempt count and claim token, and one requested time.
+ordinal (1, selecting exactly one unit of the seeded scene's two-unit
+synthetic descriptor inventory — the real producer's fixed Judge
+A/Judge B packet pair), the request's attempt count and claim token,
+and one requested time.
 None of the following can cross Prefect parameters, results, or state
 payloads: the minted proof, the proof's private verifier capability,
 the `CompleteSidecarPrepareRequest`, the original completion object
@@ -77,7 +79,7 @@ keeps the request's instant.
 
 | Case | Authoritative V3 result |
 |---|---|
-| Success | Exactly one C4B1 immutable `REQUESTED` row for the one synthetic descriptor unit (one-based ordinal 1) on the genuine prefix-3+manifest baseline, strictly read back both by the executor and by the fresh independent strict reader (bounded read-only unit-id discovery plus one strict `get_spawn_attempt` decode in its own reopened store): durable attempt id and request fingerprint with both derived-key shapes, the exact intent/descriptor/unit binding (the sequence-3 checkpoint id/fingerprint and the descriptor the sequence-3 evidence entry itself carries), uniqueness (the reader's read-only spawn-attempt table count is exactly one), the fixed `requested` classification, and unchanged DomainJob/checkpoint/manifest/semantic facts — the continuation projection stays exactly the deterministic prefix-3 cell with no child `DomainJob` and no sequence-4 or later row ever created. |
+| Success | Exactly one C4B1 immutable `REQUESTED` row selecting exactly one unit (one-based ordinal 1) of the seeded scene's two-unit synthetic descriptor inventory on the genuine prefix-3+manifest baseline, strictly read back both by the executor and by the fresh independent strict reader (bounded read-only unit-id discovery plus one strict `get_spawn_attempt` decode in its own reopened store): durable attempt id and request fingerprint with both derived-key shapes, the exact intent/descriptor/unit binding (the sequence-3 checkpoint id/fingerprint and the descriptor the sequence-3 evidence entry itself carries, with the descriptor's durable two-unit inventory count and the selected one-based ordinal read back together — the request selects one unit of the inventory, never the whole inventory), uniqueness (the reader's read-only spawn-attempt table count is exactly one), the fixed `requested` classification, and unchanged DomainJob/checkpoint/manifest/semantic facts — the continuation projection stays exactly the deterministic prefix-3 cell with no child `DomainJob` and no sequence-4 or later row ever created. |
 | Existing C4B1 ownership/time fence at `requested_at == lease_until` | The same genuine C3B→C3C→C4A prefix-3+manifest baseline is first established and strictly observed (the sequence-2 C3C completion and sequence-3 C4A intent are the valid prerequisite writes made inside the same task process); the C4B1 request alone then rejects at the existing equality boundary (no grace window) with zero C4B1 writes — the fresh independent reader strictly reads back the unchanged three-row checkpoint prefix, the unchanged manifest, the fixed absent spawn-attempt observation, and a spawn-attempt table count of exactly zero; manifest, DomainJob, semantics, and the prefix-3 continuation projection stand unchanged as the C4B1 baseline. |
 
 ## Explicit exclusions

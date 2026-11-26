@@ -1725,12 +1725,13 @@ def _issue_spawn_intent_once(request: dict) -> tuple:
     )
 
 
-#: The one fixed one-based unit ordinal of the single spawn unit whose
+#: The one fixed one-based unit ordinal of the spawn unit whose
 #: ``REQUESTED`` fact the 06F boundary records: the seeded synthetic
 #: scene commits exactly one non-empty manifest whose ordered
-#: descriptor inventory is non-empty, and its first unit is the one
-#: unit this boundary durably selects (a zero-unit descriptor rejects
-#: at request construction before any port call).
+#: descriptor inventory holds exactly two units (the real producer's
+#: fixed Judge A/Judge B packet pair), and this boundary durably
+#: selects exactly one unit of that inventory — the first (a zero-unit
+#: descriptor rejects at request construction before any port call).
 _REQUEST_SPAWN_ATTEMPT_UNIT_ORDINAL = 1
 
 

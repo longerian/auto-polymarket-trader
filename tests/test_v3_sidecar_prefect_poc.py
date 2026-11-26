@@ -11839,11 +11839,12 @@ _V3_06F_ATTEMPT_ID_PREFIX = "drssar_"
 #: in-child shape checks of the selected-unit identifier.
 _V3_06F_UNIT_ID_PREFIX = "drssu_"
 
-#: The fixed one-based ordinal of the one synthetic descriptor unit
-#: whose REQUESTED fact the 06F boundary records (the seeded
-#: synthetic scene commits exactly one non-empty manifest, and the
-#: first unit of its ordered inventory is the single unit the request
-#: durably selects).
+#: The fixed one-based ordinal of the synthetic descriptor unit the
+#: 06F request durably selects: the seeded synthetic scene commits
+#: exactly one non-empty manifest whose ordered descriptor inventory
+#: holds exactly two units (the real producer's fixed Judge A/Judge B
+#: packet pair), and the request selects exactly one unit of that
+#: inventory — the first.
 _V3_06F_UNIT_ORDINAL = 1
 
 #: The frozen continuation-projection values of the durable prefix-3
@@ -21340,15 +21341,17 @@ def _run_v3_06a_typed_port_scenario(
         # C3C completion, and the one legal sequence-3 C4A spawn
         # intent, both prerequisite writes made inside the same task
         # process over the same genuine c3b proof — plus exactly ONE
-        # C4B1 immutable REQUESTED row for the single synthetic
-        # descriptor unit (one-based ordinal 1). The strictly observed
-        # durable request carries the fixed ``requested``
+        # C4B1 immutable REQUESTED row selecting exactly one unit
+        # (one-based ordinal 1) of the descriptor's two-unit inventory
+        # (the real producer's fixed Judge A/Judge B packet pair). The
+        # strictly observed durable request carries the fixed
+        # ``requested``
         # classification, the derived attempt id and request
         # fingerprint, and the scene-bound selected unit id with both
         # derived-key shapes, and binds exactly the durable
         # sequence-3 intent (checkpoint id and fingerprint), the
         # descriptor the sequence-3 evidence itself carries
-        # (id/fingerprint at evidence index 4, total unit count 1),
+        # (id/fingerprint at evidence index 4, total unit count 2),
         # the occurrence and its parent job, the attempt-one
         # authorization, and the request's fixed UTC instant. REQUESTED
         # stays precise: the row records only that the boundary
@@ -21483,7 +21486,11 @@ def _run_v3_06a_typed_port_scenario(
         assert spawn_attempt["descriptor_fingerprint"] == (
             spawn_evidence[4]["sha256"]
         )
-        assert spawn_attempt["descriptor_unit_count"] == 1
+        # The durable inventory count is the descriptor's full two-unit
+        # inventory; the request durably selects exactly one unit of
+        # it — the first — and the selected unit identity below binds
+        # that one unit.
+        assert spawn_attempt["descriptor_unit_count"] == 2
         assert spawn_attempt["unit_ordinal"] == _V3_06F_UNIT_ORDINAL
         assert spawn_attempt["authorized_attempt_count"] == 1
         assert spawn_attempt["requested_at"] == (
@@ -22429,8 +22436,9 @@ def _run_v3_06a_typed_port_scenario(
             # intent checkpoint id and fingerprint, the descriptor the
             # reader's own sequence-3 evidence entry carries, the
             # occurrence and its parent, the fixed one-based unit
-            # ordinal of the single synthetic descriptor unit, the
-            # attempt-one authorization, and the fixed request instant
+            # ordinal selecting exactly one unit of the descriptor's
+            # two-unit inventory, the attempt-one authorization, and
+            # the fixed request instant
             # — the whole fact strictly decoded in the reader's own
             # process, never trusted from the executor's payload.
             assert reader_spawn_attempt["present"] is True
@@ -22449,7 +22457,10 @@ def _run_v3_06a_typed_port_scenario(
             assert reader_spawn_attempt["descriptor_fingerprint"] == (
                 reader_spawn_evidence[4]["sha256"]
             )
-            assert reader_spawn_attempt["descriptor_unit_count"] == 1
+            # The reader independently decodes the same durable
+            # two-unit inventory count and the same one-unit selection
+            # (ordinal 1), never trusting the executor's payload.
+            assert reader_spawn_attempt["descriptor_unit_count"] == 2
             assert reader_spawn_attempt["unit_ordinal"] == (
                 _V3_06F_UNIT_ORDINAL
             )
@@ -23488,8 +23499,9 @@ def test_v3_06f_spawn_attempt_request_commits_one_requested_row(
     # prerequisite sequence-3 write over the exact original in-memory
     # completion object, and the exact original in-memory C4A result
     # object goes straight to the real c4b1
-    # ``SidecarSpawnAttemptRequestService.request_spawn_attempt`` for
-    # exactly one synthetic descriptor unit (one-based ordinal 1) —
+    # ``SidecarSpawnAttemptRequestService.request_spawn_attempt``
+    # selecting exactly one unit (one-based ordinal 1) of the
+    # descriptor's two-unit inventory —
     # the whole chain never crossing any Prefect parameter, result,
     # or state payload. The authoritative V3 result proven here:
     # exactly one C4B1 immutable REQUESTED row — strictly read back
