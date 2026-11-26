@@ -142,12 +142,30 @@ function dataTable(columns, rows, caption) {
   for (const row of rows) {
     const tableRow = node("tr");
     for (const column of columns) {
-      tableRow.append(node("td", { text: row[column.key] ?? "—" }));
+      const value = row[column.key];
+      // Cell values may be pre-built DOM nodes (badges, lamps, buttons, links)
+      // or plain strings/numbers; only non-node values go through textContent
+      // so structured cells keep their semantics (PR #557 P0-1).
+      const cell = node("td");
+      if (value instanceof Node) cell.append(value);
+      else cell.textContent = value === null || value === undefined ? "—" : String(value);
+      tableRow.append(cell);
     }
     body.append(tableRow);
   }
   table.append(body);
   return node("div", { className: "table-scroll", children: [table] });
+}
+
+const SAFE_URL_RE = /^https?:\/\//i;
+
+// source_url comes from research-run assessments persisted from operator
+// research material — treat it as semi-trusted input (PR #557 P2-3): only
+// http(s) URLs become links; anything else (javascript:, data:, malformed
+// text) degrades to plain source text.
+function safeLink(text, url) {
+  if (!url || !SAFE_URL_RE.test(url)) return text || "—";
+  return node("a", { text, attrs: { href: url, target: "_blank", rel: "noopener noreferrer" } });
 }
 
 function timeline(items, label = "运营时间线") {
@@ -1531,17 +1549,16 @@ function researchEvidenceTable(evidence) {
   }
   return dataTable(
     [
-      { label: "证据" },
-      { label: "来源" },
-      { label: "发布时间" },
-      { label: "支持方向" },
-      { label: "可靠性" },
+      { label: "证据", key: "claim" },
+      { label: "来源", key: "source" },
+      { label: "发布时间", key: "published" },
+      { label: "支持方向", key: "supports" },
+      { label: "可靠性", key: "reliability" },
     ],
     evidence.map((item) => ({
       claim: item.claim || "—",
-      source: item.source_url
-        ? node("a", { text: item.source_name || item.source_url, attrs: { href: item.source_url, target: "_blank", rel: "noopener noreferrer" } })
-        : item.source_name || "—",
+      // PR #557 P2-3: validate the protocol before trusting the href.
+      source: safeLink(item.source_name || item.source_url, item.source_url),
       published: item.published_at ? beijingTime(item.published_at) : "—",
       supports: item.supports ? OUTCOME_LABELS[item.supports] || item.supports : "—",
       reliability: item.reliability_note || "—",
@@ -1595,7 +1612,14 @@ async function renderResearch() {
     params.set("offset", String(researchPageState.offset));
     params.set("limit", String(researchPageState.limit));
     const data = await api(`/api/research?${params}`, activeRequest.signal);
-    updateOperationsStrip(data);
+    // Research page payload has no freshness field; deriving one from
+    // generated_at keeps the operations strip honest instead of “未知”
+    // (PR #557 P3-4).
+    updateOperationsStrip({
+      ...data,
+      freshness: "fresh",
+      next_automation_at: null,
+    });
     const rows = (data.markets || []).map((market) => ({
       lamp: qualityLamp((market.phases || [])[0] || {}),
       kickoff: market.kickoff_at ? beijingTime(market.kickoff_at) : "—",
@@ -1652,7 +1676,7 @@ async function renderResearch() {
       node("div", {
         className: "command-toolbar",
         children: [
-          node("p", { text: "红黄灯：● 红 = 无证据；◐ 黄 = 单一来源 / 低置信 / 特征快照失败。" }),
+          node("p", { text: "红黄灯：● 红 = 无证据；◐ 黄 = 单一来源 / 低置信 / 特征快照失败。日期按开球 UTC 日过滤（非北京时间口径）。" }),
           manualRefreshControl(() => renderResearch()),
         ],
       }),
@@ -1660,14 +1684,14 @@ async function renderResearch() {
       rows.length
         ? dataTable(
             [
-              { label: "质量" },
-              { label: "开球（北京时间）" },
-              { label: "联赛" },
-              { label: "对阵" },
-              { label: "赛果" },
-              { label: "T-24 预测（置信/证据）" },
-              { label: "T-2 预测（置信/证据）" },
-              { label: "操作" },
+              { label: "质量", key: "lamp" },
+              { label: "开球（北京时间）", key: "kickoff" },
+              { label: "联赛", key: "league" },
+              { label: "对阵", key: "title" },
+              { label: "赛果", key: "result" },
+              { label: "T-24 预测（置信/证据）", key: "t24" },
+              { label: "T-2 预测（置信/证据）", key: "t2" },
+              { label: "操作", key: "detail" },
             ],
             rows,
             "研究采集质量列表",
@@ -1776,7 +1800,8 @@ function renderPredictions() {
             entry ? `样本 ${entry.sample_count} · 命中 ${entry.hit_count}` : "无样本",
           );
         }),
-        metric("未结算", String(data.unresolved_count ?? 0), "等待赛果"),
+        metric("未结算（已预测）", String(data.unresolved_count ?? 0), "等待赛果"),
+        metric("无预测排序", String(data.no_prediction_count ?? 0), "未计入命中率"),
       ];
       app.replaceChildren(
         node("div", {
@@ -1787,11 +1812,11 @@ function renderPredictions() {
         (data.by_league || []).length
           ? dataTable(
               [
-                { label: "联赛" },
-                { label: "阶段" },
-                { label: "样本" },
-                { label: "命中" },
-                { label: "命中率" },
+                { label: "联赛", key: "league" },
+                { label: "阶段", key: "phase" },
+                { label: "样本", key: "sample" },
+                { label: "命中", key: "hit" },
+                { label: "命中率", key: "hitRate" },
               ],
               (data.by_league || []).map((item) => ({
                 league: item.league,
@@ -1806,20 +1831,28 @@ function renderPredictions() {
         rows.length
           ? dataTable(
               [
-                { label: "阶段" },
-                { label: "研究时间" },
-                { label: "联赛" },
-                { label: "场次" },
-                { label: "预测首位" },
-                { label: "实际结果" },
-                { label: "命中" },
+                { label: "阶段", key: "phase" },
+                { label: "研究时间", key: "created" },
+                { label: "联赛", key: "league" },
+                { label: "场次", key: "title" },
+                { label: "预测首位", key: "predicted" },
+                { label: "实际结果", key: "actual" },
+                { label: "命中", key: "hit" },
               ],
               rows,
               "预测 vs 结果明细表",
             )
           : emptyState("暂无预测记录", "研究记录保存后显示。", { code: "PREDICT / EMPTY" }),
+        data.total_runs > data.rows_returned
+          ? node("p", {
+              className: "ledger-note",
+              text: `明细表仅展示最近 ${data.rows_returned} 条（共 ${data.total_runs} 条去重后记录）；聚合指标按全量计算。`,
+            })
+          : null,
       );
-      scheduleRefresh(renderPredictions, 60_000);
+      // PR #557 P2-2: predictions payload is bounded now, but the data only
+      // changes after settlement; a slow 5-minute auto refresh is enough.
+      scheduleRefresh(renderPredictions, 300_000);
     })();
   } catch (error) {
     if (error.name === "AbortError") return;
