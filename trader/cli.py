@@ -4355,6 +4355,8 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
                 reports_dir=getattr(args, "reports_dir", None),
                 run_id=getattr(args, "run_id", None),
                 sig_dir=getattr(args, "sig_dir", None),
+                league=getattr(args, "league", None),
+                scene=getattr(args, "scene", None),
             )
         except (ValueError, OSError) as exc:
             print(f"{type(exc).__name__}: lessons command rejected", file=sys.stderr)
@@ -4950,7 +4952,7 @@ def _build_parser() -> argparse.ArgumentParser:
         choices=[
             "validate", "status", "render", "funnel", "scan-drift",
             "register", "emit-domain-insight", "slice-analyze",
-            "slice-distill",
+            "slice-distill", "injection-audit",
         ],
         default="status",
     )
@@ -5017,6 +5019,23 @@ def _build_parser() -> argparse.ArgumentParser:
         help=(
             "#551 PR-2: slice-distill significance report output "
             "directory; default = data/lesson-registry/slice-reports"
+        ),
+    )
+    lessons.add_argument(
+        "--league",
+        default=None,
+        help=(
+            "#551 injection-audit: league query for the dry-run lesson "
+            "wiring (e.g. eng.1 / ger.1); the candidate competition "
+            "league"
+        ),
+    )
+    lessons.add_argument(
+        "--scene",
+        default=None,
+        help=(
+            "#551 injection-audit: optional scene filter for domain "
+            "lesson matching"
         ),
     )
     subcommands.add_parser(

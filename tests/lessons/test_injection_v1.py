@@ -47,6 +47,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
 from trader.k3_dispatch import build_t24_envelope
 from trader.lessons.injection import (
     LESSON_CONTEXT_NOTE,
@@ -658,6 +660,55 @@ def test_draw_underestimation_fallback_caliber_recorded():
 
 
 # ── 7. V1S blind control: no lesson wiring without the factory ───────────
+
+
+def test_injection_audit_cli_action_reaches_real_path(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """R1-P2-2: ``python trader.py lessons injection-audit`` reaches
+    the dry-run audit — the operator entry point (previously zero
+    call sites repo-wide). Zero LLM, zero writes; JSON schema stamps
+    dry_run."""
+    from trader.cli import main
+
+    root = _registry(
+        tmp_path, [("DI-001", _domain_lesson("DI-001"), True)]
+    )
+    events_before = (root / "lesson-events.jsonl").read_bytes()
+    code = main(
+        [
+            "lessons", "injection-audit",
+            "--registry", str(root),
+            "--league", "ger.1",
+        ]
+    )
+    assert code == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["schema"] == "lesson_injection_dry_run/1"
+    assert out["dry_run"] is True
+    assert out["wiring"]["status"] == "ok"
+    # zero registry writes through the CLI path too
+    assert (root / "lesson-events.jsonl").read_bytes() == events_before
+
+
+def test_injection_audit_cli_empty_registry_degrades(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """空/缺失 registry：CLI 触达不报错（fail-open），退出码 0，
+    wiring 降级 unavailable —— 与 dry_run_injection_audit 契约一致。"""
+    from trader.cli import main
+
+    code = main(
+        [
+            "lessons", "injection-audit",
+            "--registry", str(tmp_path / "no-registry"),
+            "--league", "eng.1",
+        ]
+    )
+    assert code == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["wiring"]["status"] == "unavailable"
+    assert out["wiring"]["reason"] == "registry_missing"
 
 
 def test_v1s_blind_control_provenance_shape(tmp_path: Path) -> None:

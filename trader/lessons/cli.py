@@ -46,6 +46,8 @@ def run_lessons_command(
     reports_dir: str | None = None,
     run_id: str | None = None,
     sig_dir: str | None = None,
+    league: str | None = None,
+    scene: str | None = None,
 ) -> dict[str, Any]:
     ctx = ValidationContext(
         football_db=Path(football_db) if football_db else default_football_db(),
@@ -162,6 +164,24 @@ def run_lessons_command(
                 ).parent.parent
                 / "runs"
             ),
+        )
+    if action == "injection-audit":
+        # #551 PR-3 R1-P2-2: operator entry point for the dry-run
+        # injection audit — the shadow-observation mode (#551 §5:
+        # ON 前提 = shadow 观察一轮 prompt 组装与 PIT 校验通过).
+        # ZERO LLM calls, ZERO registry writes, ZERO file writes —
+        # read-only over the registry (fail-open: a missing/empty
+        # registry degrades to status=unavailable, never an error).
+        # The ``--audit`` flag is accepted for symmetry with the
+        # other lessons actions but is a no-op here (dry-run IS the
+        # only mode).
+        from trader.lessons.injection import dry_run_injection_audit
+
+        return dry_run_injection_audit(
+            registry_root,
+            league=league,
+            scene=scene,
+            now=now,
         )
     if action == "register":
         # P1-A (convergence review): the ONLY machine registration
