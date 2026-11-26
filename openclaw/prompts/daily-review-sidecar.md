@@ -3,6 +3,12 @@
 # Schedule: 30 21 * * * Asia/Shanghai（每天晚上 21:30 北京时间，core 21:00 后 30 分钟）
 # sessionTarget: isolated
 # Delivery: #evolve (discord:1536535757907566652)（零噪音规则：无事可报时最终响应为字面 NO_REPLY）
+
+⚠️ NO_REPLY 严格化（2026-11-26 OpenClaw 升级回归实证）：NO_REPLY 必须是
+**单独一行的唯一内容**——前后不得有任何备注、说明、括号、状态文字；
+升级后解析不再容忍「NO_REPLY+附加文字」，任何附加字符都会使整条回复
+被当作普通消息投递到频道（噪音根源）。无事可报就只回这七个字符。
+
 # Source of truth: 实际 cron message（此文件仅为灾备参考）
 #
 # ⚠️ Issue #226 方案 B（2026-09-16）：本 run 只执行 Step 5 / 5b 的
