@@ -268,6 +268,12 @@ class StrategyV2Config(BaseModel):
     # byte-identical until the flag is explicitly flipped). Lesson
     # retrieval/whitelisting is fail-open: a missing registry degrades
     # the delegation (no lesson block), it never blocks it.
+    # R1-P2-2: DEPRECATED dead knob — nothing in the live T-24 dispatch
+    # reads it anymore (#551 PR-3 rewired injection to
+    # strategy_v2.domain_insight_injection and the v1s arm flag).
+    # Kept as a parseable config surface so existing config.toml files
+    # and the #272 regime-C readiness tooling keep working; the live
+    # ON switch is the PR-3 flags, not this one.
     lesson_context_in_research: bool = False
     # #126 Phase D: the UTC instant research regime B became
     # effective (feature_snapshot_in_research flipped ON at/after
