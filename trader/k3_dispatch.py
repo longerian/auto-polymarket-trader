@@ -85,9 +85,10 @@ from trader.k3_route_proof import (
 )
 from trader.lessons.injection import (  # #253 wiring / #270 provenance
     STATUS_UNAVAILABLE,
+    attach_lesson_context,  # #551 PR-3: V1 envelope injection
     lesson_ledger_provenance,
 )
-from trader.market_blind import build_t24_envelope_v2
+from trader.market_blind import assert_market_blind, build_t24_envelope_v2
 from trader.provenance import (
     REPO_ROOT,
     file_sha256,
@@ -885,6 +886,7 @@ def build_t24_envelope(
     attempt: int = 1,
     dispatch_id: str | None = None,
     feature_snapshot: dict | None = None,
+    lesson_context: dict | None = None,
 ) -> tuple[str, Path]:
     """Deterministically render the Phase 1 envelope for one candidate.
 
@@ -973,6 +975,19 @@ def build_t24_envelope(
     # research INPUT (input_refs + feature block). ``None`` (flag OFF)
     # leaves the envelope byte-identical to the pre-wiring shape.
     attach_feature_snapshot(envelope, feature_snapshot)
+    # #551 PR-3: market-blind lesson-context wiring into the V1 (v1.1.1
+    # live) T-24 research prompt — the primary #551 injection target
+    # (the V2 main-chain assembly point is retired). ``None`` (flag
+    # OFF, the default) leaves the envelope byte-identical to the
+    # pre-PR-3 v1.1.1 shape. The v1 envelope itself is NOT
+    # market-blind-scanned whole (its producer contract still includes
+    # market_consistency on the OUTPUT side — the blindness contract
+    # applies to the INPUT side); the lesson block is scanned in
+    # isolation, exactly like the v2 builder's defense-in-depth.
+    lesson_envelope_probe: dict = {}
+    attach_lesson_context(lesson_envelope_probe, lesson_context)
+    assert_market_blind(lesson_envelope_probe)
+    attach_lesson_context(envelope, lesson_context)
     lines = [_ENVELOPE_HEADER, json.dumps(envelope, indent=2, sort_keys=True)]
     # Issue #112 R2 P0-2: the exact producer payload is DISPATCH-scoped
     # — the same stable task's later occurrence never overwrites the
@@ -1676,7 +1691,7 @@ def delegate_t24_candidate(
     if experiment_arm is not None and not contract_is_v2:
         raise ValueError(
             "experiment_arm requires the v2 research contract "
-            "(#420: the v1 envelope cannot carry lesson context)"
+            "(v1 contract has no experiment-arm identity slot)"
         )
     arm_subject = (
         f"{candidate.candidate_key}::{experiment_arm}"
@@ -1843,6 +1858,11 @@ def delegate_t24_candidate(
             model_ref=k3_ref,
             dispatch_id=dispatch_id,
             feature_snapshot=feature_snapshot_wiring,
+            # #551 PR-3: the v1 (v1.1.1 live) T-24 research prompt
+            # lesson block — the SAME wiring the v2 branch consumes
+            # (market-blind projection; flag OFF → None → byte-
+            # identical envelope).
+            lesson_context=lesson_context_wiring,
         )
 
     # 1. durable intent BEFORE dispatch (#96: no silent spawn skip).
