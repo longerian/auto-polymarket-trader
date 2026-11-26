@@ -482,24 +482,71 @@ def test_dry_run_audit_empty_registry_degrades_cleanly(
 
 
 def test_live_empty_registry_off_state_zero_impact(tmp_path: Path) -> None:
-    """真实数据面验证（0 SUPPORTED domain lessons）：flag ON 的
-    wiring 也降级为 unavailable → envelope 逐字节与 OFF 态一致
-    （fail-open —— 空注册表不是错误，是零注入）。"""
+    """R1-P2-1: two INDEPENDENT research dirs, built separately.
+
+    真实数据面验证（0 SUPPORTED domain lessons）：flag ON 的 wiring
+    降级为 unavailable。契约对齐（修正后）：OFF 态对同一输入逐字节
+    确定性（纯 OFF 态逐字节不变）；ON+空 registry 态与 OFF 态的差异
+    恰为一个 lesson_context_status:'unavailable' 盖章键（#253 既有
+    attach 语义，设计可接受）—— 除此之外逐字节相等。"""
     empty_root = tmp_path / "empty-registry"
     empty_root.mkdir()
     (empty_root / "lesson-events.jsonl").write_text("", encoding="utf-8")
     wiring = retrieve_lesson_context(empty_root, league="eng.1", now=NOW)
     assert wiring["status"] == "unavailable"
-    common = dict(
+    candidate = _candidate()
+    # independent research dirs — the envelope write of one build
+    # must not be the read source of the other (the old fixture
+    # reused ONE dir, so the comparison was trivially true)
+    _, off_path = build_t24_envelope(
         run_id="run-1",
         workflow_id="wf-1",
-        candidate=_candidate(),
-        research_dir=tmp_path / "research",
+        candidate=candidate,
+        research_dir=tmp_path / "research-off",
         time_budget_seconds=300,
+        lesson_context=None,
     )
-    _, off_path = build_t24_envelope(**common, lesson_context=None)
-    _, on_path = build_t24_envelope(**common, lesson_context=wiring)
-    assert off_path.read_bytes() == on_path.read_bytes()
+    _, on_path = build_t24_envelope(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=candidate,
+        research_dir=tmp_path / "research-on",
+        time_budget_seconds=300,
+        lesson_context=wiring,
+    )
+    off_json = json.loads(
+        off_path.read_text(encoding="utf-8").split("\n", 1)[1]
+    )
+    on_json = json.loads(
+        on_path.read_text(encoding="utf-8").split("\n", 1)[1]
+    )
+    # canonical render note: the envelope names its own output paths
+    # (forbidden_path/output_path under the research dir), so the
+    # off/on comparison strips those self-referencing path keys —
+    # they differ by construction (independent research dirs), not
+    # by lesson wiring.
+    for key in ("forbidden_path", "output_path"):
+        off_json.pop(key, None)
+        on_json.pop(key, None)
+    # ON+空 registry：唯一差异 = 一个 status 盖章键
+    assert on_json["lesson_context_status"] == "unavailable"
+    assert "lesson_context" not in on_json
+    assert "lesson_context_note" not in on_json
+    del on_json["lesson_context_status"]
+    assert off_json == on_json  # 除此之外逐字节等价（canonical json）
+    # 纯 OFF 态：同输入两次构建逐字节一致（回归锁；同 research_dir
+    # 的两次渲染与自引用路径无关，仅内容）
+    off_common = dict(
+        run_id="run-1",
+        workflow_id="wf-1",
+        candidate=candidate,
+        research_dir=tmp_path / "research-off-lock",
+        time_budget_seconds=300,
+        lesson_context=None,
+    )
+    _, off_lock_a = build_t24_envelope(**off_common)
+    _, off_lock_b = build_t24_envelope(**off_common)
+    assert off_lock_a.read_bytes() == off_lock_b.read_bytes()
 
 
 # ── 6. dual-caliber audit: draw_underestimation n vs member_markets ──────
