@@ -2496,11 +2496,12 @@ class CodexTraderApp:
         # AND the v1s arm-level flag ON (layered: the arm keeps its
         # #427 PIT-saturation single variable unless BOTH flags go
         # ON together; the arm stays BLIND otherwise, which is the
-        # control side of the dual-arm contrast).
+        # control side of the dual-arm contrast). The v1s_cfg.enabled
+        # term is redundant (the call site below is already inside an
+        # enabled v1s branch) but kept harmless for explicitness.
         v1s_lessons = (
             getattr(self.config, "domain_insight_injection", False)
             and v1s_cfg is not None
-            and v1s_cfg.enabled
             and getattr(v1s_cfg, "domain_insight_injection", False)
         )
         if v1s_cfg is not None and v1s_cfg.enabled:
