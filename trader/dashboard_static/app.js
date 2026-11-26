@@ -26,6 +26,18 @@ const routeCopy = {
     summary: "检查自动运行、对账状态与需要回到 Codex 处理的阻断。",
     endpoint: "/api/diagnostics",
   },
+  research: {
+    title: "研究采集质量",
+    kicker: "数据抽查 / RESEARCH QA",
+    summary: "按场次审查研究证据、来源与置信度，红黄灯标记质量问题。",
+    endpoint: "/api/research",
+  },
+  predictions: {
+    title: "预测 vs 结果",
+    kicker: "命中复盘 / PREDICTION REVIEW",
+    summary: "预测首位对照实际赛果，按阶段与联赛统计命中率。",
+    endpoint: "/api/predictions",
+  },
 };
 
 const freshnessCopy = {
@@ -1460,6 +1472,8 @@ const routes = {
   overview: renderOverview,
   performance: renderPerformance,
   diagnostics: renderDiagnostics,
+  research: renderResearch,
+  predictions: renderPredictions,
 };
 
 function activeRoute() {
@@ -1487,6 +1501,340 @@ window.setInterval(updateClock, 1_000);
 renderCurrentRoute();
 
 // Reusable, safe DOM primitives used by the page renderers added in later tasks.
+const OUTCOME_LABELS = { home: "主胜", draw: "平局", away: "客胜" };
+const CONFIDENCE_LABELS = { high: "高", medium: "中", low: "低" };
+const PHASE_LABELS = { T24: "T-24", T2: "T-2" };
+let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
+
+function qualityLamp(phase) {
+  const flags = [
+    [phase.zero_evidence, "无证据", "blocked"],
+    [phase.single_source, "单一来源", "review"],
+    [phase.low_confidence, "低置信", "review"],
+    [
+      phase.feature_snapshot_status && phase.feature_snapshot_status.startsWith("build_failed"),
+      "特征快照失败",
+      "review",
+    ],
+  ].filter(([active]) => active);
+  if (!flags.length) return node("span", { className: "quality-lamp", attrs: { "data-status": "ready" }, text: "●" });
+  return node("span", {
+    className: "quality-lamp quality-lamp--flagged",
+    attrs: { "data-status": flags.some(([, , level]) => level === "blocked") ? "blocked" : "review", title: flags.map(([, label]) => label).join(" / ") },
+    text: flags.some(([, , level]) => level === "blocked") ? "●" : "◐",
+  });
+}
+
+function researchEvidenceTable(evidence) {
+  if (!evidence || !evidence.length) {
+    return node("p", { className: "ledger-note", text: "该记录无证据条目。" });
+  }
+  return dataTable(
+    [
+      { label: "证据" },
+      { label: "来源" },
+      { label: "发布时间" },
+      { label: "支持方向" },
+      { label: "可靠性" },
+    ],
+    evidence.map((item) => ({
+      claim: item.claim || "—",
+      source: item.source_url
+        ? node("a", { text: item.source_name || item.source_url, attrs: { href: item.source_url, target: "_blank", rel: "noopener noreferrer" } })
+        : item.source_name || "—",
+      published: item.published_at ? beijingTime(item.published_at) : "—",
+      supports: item.supports ? OUTCOME_LABELS[item.supports] || item.supports : "—",
+      reliability: item.reliability_note || "—",
+    })),
+    "研究证据明细表",
+  );
+}
+
+function researchPhaseDetail(phase) {
+  const children = [
+    node("h3", {
+      text: `${PHASE_LABELS[phase.phase] || phase.phase} · ${beijingTime(phase.created_at)}`,
+    }),
+    node("p", {
+      className: "ledger-note",
+      text: `预测排序：${(phase.ranking || []).map((o) => OUTCOME_LABELS[o] || o).join(" > ") || "—"} · 置信度：${
+        phase.confidence ? (CONFIDENCE_LABELS[phase.confidence] || phase.confidence) : "—"
+      } · 证据 ${phase.evidence_count} 条${phase.market_consistency ? ` · 市场一致性 ${phase.market_consistency}` : ""}`,
+    }),
+  ];
+  if (phase.limitations && phase.limitations.length) {
+    children.push(node("ul", {
+      className: "research-limitations",
+      children: phase.limitations.map((text) => node("li", { text })),
+    }));
+  }
+  if (phase.feature_snapshot_status) {
+    children.push(node("p", {
+      className: "ledger-note",
+      text: `特征快照状态：${phase.feature_snapshot_status}`,
+    }));
+  }
+  children.push(researchEvidenceTable(phase.evidence));
+  return node("article", { className: "research-phase-detail section-block", children });
+}
+
+async function renderResearch() {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取研究采集质量",
+    "从本地只读账本加载研究记录、证据与质量标记。",
+    { code: "GET / RESEARCH" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const params = new URLSearchParams();
+    if (researchPageState.phase) params.set("phase", researchPageState.phase);
+    if (researchPageState.date) params.set("date", researchPageState.date);
+    params.set("offset", String(researchPageState.offset));
+    params.set("limit", String(researchPageState.limit));
+    const data = await api(`/api/research?${params}`, activeRequest.signal);
+    updateOperationsStrip(data);
+    const rows = (data.markets || []).map((market) => ({
+      lamp: qualityLamp((market.phases || [])[0] || {}),
+      kickoff: market.kickoff_at ? beijingTime(market.kickoff_at) : "—",
+      league: market.league,
+      title: market.title,
+      result: market.winning_outcome
+        ? `${OUTCOME_LABELS[market.winning_outcome] || market.winning_outcome}（${beijingTime(market.resolved_at)}）`
+        : "未结算",
+      t24: (market.phases || []).filter((p) => p.phase === "T24").map((p) =>
+        `${(p.ranking || []).map((o) => OUTCOME_LABELS[o] || o).join(">") || "—"}（${
+          p.confidence ? (CONFIDENCE_LABELS[p.confidence] || p.confidence) : "—"}/${p.evidence_count}条）`).join("；") || "—",
+      t2: (market.phases || []).filter((p) => p.phase === "T2").map((p) =>
+        `${(p.ranking || []).map((o) => OUTCOME_LABELS[o] || o).join(">") || "—"}（${
+          p.confidence ? (CONFIDENCE_LABELS[p.confidence] || p.confidence) : "—"}/${p.evidence_count}条）`).join("；") || "—",
+      detail: node("button", {
+        className: "command-action",
+        text: "详情",
+        attrs: {
+          type: "button",
+          "data-market-id": market.market_id,
+        },
+      }),
+    }));
+    const pager = node("div", {
+      className: "command-toolbar",
+      children: [
+        node("button", {
+          className: "command-action",
+          text: "上一页",
+          attrs: { type: "button", disabled: researchPageState.offset <= 0 ? "" : undefined },
+        }),
+        node("p", {
+          text: `第 ${researchPageState.offset / researchPageState.limit + 1} 页 / 共 ${
+            Math.max(1, Math.ceil(data.total_markets / researchPageState.limit))
+          } 页（${data.total_markets} 场）`,
+        }),
+        node("button", {
+          className: "command-action",
+          text: "下一页",
+          attrs: { type: "button", disabled: researchPageState.offset + researchPageState.limit >= data.total_markets ? "" : undefined },
+        }),
+      ],
+    });
+    const [prevButton, , nextButton] = [...pager.children];
+    prevButton.addEventListener("click", () => {
+      researchPageState.offset = Math.max(0, researchPageState.offset - researchPageState.limit);
+      renderResearch();
+    });
+    nextButton.addEventListener("click", () => {
+      researchPageState.offset += researchPageState.limit;
+      renderResearch();
+    });
+    app.replaceChildren(
+      node("div", {
+        className: "command-toolbar",
+        children: [
+          node("p", { text: "红黄灯：● 红 = 无证据；◐ 黄 = 单一来源 / 低置信 / 特征快照失败。" }),
+          manualRefreshControl(() => renderResearch()),
+        ],
+      }),
+      pager,
+      rows.length
+        ? dataTable(
+            [
+              { label: "质量" },
+              { label: "开球（北京时间）" },
+              { label: "联赛" },
+              { label: "对阵" },
+              { label: "赛果" },
+              { label: "T-24 预测（置信/证据）" },
+              { label: "T-2 预测（置信/证据）" },
+              { label: "操作" },
+            ],
+            rows,
+            "研究采集质量列表",
+          )
+        : emptyState("暂无研究记录", "无匹配场次。", { code: "RESEARCH / EMPTY" }),
+    );
+    for (const button of app.querySelectorAll("[data-market-id]")) {
+      button.addEventListener("click", () => renderResearchDetail(button.dataset.marketId));
+    }
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "研究数据暂时不可用",
+      "返回 Codex 检查本地账本；本页不会执行任何写操作。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+async function renderResearchDetail(marketId) {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取研究详情",
+    "加载该场次全部研究记录与证据原文。",
+    { code: "GET / RESEARCH DETAIL" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api(
+      `/api/research/${encodeURIComponent(marketId)}`,
+      activeRequest.signal,
+    );
+    const market = data.market;
+    const back = node("button", { className: "command-action", text: "← 返回列表", attrs: { type: "button" } });
+    back.addEventListener("click", () => renderResearch());
+    const summary = node("p", {
+      className: "ledger-note",
+      text: `${market.league} · ${market.title} · 开球 ${
+        market.kickoff_at ? beijingTime(market.kickoff_at) : "—"
+      } · 赛果 ${market.winning_outcome ? (OUTCOME_LABELS[market.winning_outcome] || market.winning_outcome) : "未结算"}`,
+    });
+    const detailBlocks = (data.assessments || []).map((row) => researchPhaseDetail({
+      ...row.assessment,
+      phase: row.phase,
+      created_at: row.created_at,
+    }));
+    if (!detailBlocks.length) detailBlocks.push(
+      node("p", { className: "ledger-note", text: "该场次没有研究记录。" })
+    );
+    app.replaceChildren(
+      node("div", { className: "command-toolbar", children: [back] }),
+      summary,
+      ...detailBlocks,
+    );
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    app.replaceChildren(emptyState(
+      "研究详情暂时不可用",
+      "返回 Codex 检查本地账本。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+function renderPredictions() {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取预测对照",
+    "从本地只读账本加载预测排序与实际赛果。",
+    { code: "GET / PREDICTIONS" },
+  ));
+
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    return (async () => {
+      const data = await api("/api/predictions", activeRequest.signal);
+      updateOperationsStrip(data);
+      const rows = (data.rows || []).map((row) => ({
+        phase: PHASE_LABELS[row.phase] || row.phase,
+        created: beijingTime(row.created_at),
+        league: row.league,
+        title: row.title,
+        predicted: row.predicted_top ? (OUTCOME_LABELS[row.predicted_top] || row.predicted_top) : "—",
+        actual: row.winning_outcome ? (OUTCOME_LABELS[row.winning_outcome] || row.winning_outcome) : "未结算",
+        hit: row.hit === null || row.hit === undefined
+          ? "—"
+          : statusBadge(row.hit ? "命中" : "未命中", row.hit ? "completed" : "blocked"),
+      }));
+      const phaseMetrics = [
+        metric("总样本（已结算）", String(data.sample_count ?? "—"), `命中 ${data.hit_count ?? "—"} 次`),
+        metric("总体命中率", percentage(data.hit_rate), data.sample_count < 30 ? "样本 <30，仅观察" : ""),
+        ...["T24", "T2"].map((phase) => {
+          const entry = (data.by_phase || []).find((item) => item.phase === phase);
+          return metric(
+            `${PHASE_LABELS[phase]} 命中率`,
+            entry ? percentage(entry.hit_rate) : "—",
+            entry ? `样本 ${entry.sample_count} · 命中 ${entry.hit_count}` : "无样本",
+          );
+        }),
+        metric("未结算", String(data.unresolved_count ?? 0), "等待赛果"),
+      ];
+      app.replaceChildren(
+        node("div", {
+          className: "command-toolbar",
+          children: [node("p", { text: "只读复盘：预测首位 vs 实际赛果。" }), manualRefreshControl(() => renderPredictions())],
+        }),
+        node("div", { className: "metric-grid", children: phaseMetrics }),
+        (data.by_league || []).length
+          ? dataTable(
+              [
+                { label: "联赛" },
+                { label: "阶段" },
+                { label: "样本" },
+                { label: "命中" },
+                { label: "命中率" },
+              ],
+              (data.by_league || []).map((item) => ({
+                league: item.league,
+                phase: PHASE_LABELS[item.phase] || item.phase,
+                sample: String(item.sample_count),
+                hit: String(item.hit_count),
+                hitRate: percentage(item.hit_rate),
+              })),
+              "按联赛分组命中率",
+            )
+          : emptyState("暂无联赛聚合", "结算后显示。", { code: "PREDICT / LEAGUE EMPTY" }),
+        rows.length
+          ? dataTable(
+              [
+                { label: "阶段" },
+                { label: "研究时间" },
+                { label: "联赛" },
+                { label: "场次" },
+                { label: "预测首位" },
+                { label: "实际结果" },
+                { label: "命中" },
+              ],
+              rows,
+              "预测 vs 结果明细表",
+            )
+          : emptyState("暂无预测记录", "研究记录保存后显示。", { code: "PREDICT / EMPTY" }),
+      );
+      scheduleRefresh(renderPredictions, 60_000);
+    })();
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "预测数据暂时不可用",
+      "返回 Codex 检查本地账本。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
 export {
   alertItem,
   api,

@@ -15,13 +15,23 @@ from trader.dashboard_models import (
     DiagnosticsView,
     DiagnosticView,
     EquityPoint,
+    EvidenceItemView,
     Freshness,
+    LeagueAccuracyView,
     MoneyMetric,
     OrderTimelineEvent,
     OrderTimelineView,
     OverviewView,
     PerformanceGroup,
     PerformanceView,
+    PhaseAccuracyView,
+    PredictionRowView,
+    PredictionsView,
+    ResearchDetailRowView,
+    ResearchDetailView,
+    ResearchMarketView,
+    ResearchPageView,
+    ResearchPhaseView,
     StrategyView,
     UpcomingMatchView,
     WorkflowView,
@@ -80,6 +90,9 @@ def _performance_sample_label(count: int) -> str:
     if count <= 100:
         return "30-100 preliminary"
     return ">100 parameter review allowed"
+
+
+_DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 
 class DashboardReadStore:
@@ -227,6 +240,295 @@ class DashboardReadStore:
             reconciliation=self._reconciliation(now),
             cash_reconciliation=self._cash_reconciliation(now),
             external_activity=self._external_activity(),
+        )
+
+    @staticmethod
+    def _parse_assessment(raw: str) -> dict[str, Any]:
+        return _safe_evidence(_object_json(raw))
+
+    def _research_market_row(self, row: sqlite3.Row) -> ResearchMarketView:
+        return ResearchMarketView(
+            market_id=str(row["market_id"]),
+            event_id=(
+                str(row["event_id"]) if row["event_id"] is not None else None
+            ),
+            league=str(row["league"]),
+            title=str(row["title"]),
+            kickoff_at=_optional_time(row["starts_at"]),
+            resolved_at=_optional_time(row["resolved_at"]),
+            winning_outcome=(
+                str(row["winning_outcome"])
+                if row["winning_outcome"] is not None
+                else None
+            ),
+            resolution_source=(
+                str(row["resolution_source"])
+                if row["resolution_source"] is not None
+                else None
+            ),
+        )
+
+    @staticmethod
+    def _phase_flags(assessment: dict[str, Any]) -> tuple[bool, bool, bool]:
+        evidence = _evidence_items(assessment.get("evidence"))
+        source_count = len({
+            str(item.get("source_name") or item.get("source_url") or "")
+            for item in evidence
+        } - {""})
+        confidence = assessment.get("confidence")
+        confidence_str = confidence if isinstance(confidence, str) else None
+        zero_evidence = not evidence
+        single_source = bool(evidence) and source_count <= 1
+        low_confidence = (
+            confidence_str is not None and confidence_str.lower() == "low"
+        )
+        return zero_evidence, single_source, low_confidence
+
+    def _phase_view(self, row: sqlite3.Row) -> ResearchPhaseView:
+        assessment = self._parse_assessment(row["assessment_json"])
+        ranking = _string_tuple(assessment.get("ranking"))
+        confidence = assessment.get("confidence")
+        confidence_str = confidence if isinstance(confidence, str) else None
+        market_consistency_raw = assessment.get("market_consistency")
+        market_consistency = market_consistency_raw if isinstance(
+            market_consistency_raw, str
+        ) else None
+        evidence = _evidence_items(assessment.get("evidence"))
+        source_count = len({
+            str(item.get("source_name") or item.get("source_url") or "")
+            for item in evidence
+        } - {""})
+        zero_evidence, single_source, low_confidence = self._phase_flags(
+            assessment
+        )
+        return ResearchPhaseView(
+            phase=str(row["phase"]),
+            research_id=str(row["id"]),
+            created_at=_parse_time(row["created_at"]),
+            ranking=ranking,
+            confidence=confidence_str,
+            market_consistency=market_consistency,
+            evidence_count=len(evidence),
+            evidence=tuple(
+                EvidenceItemView(
+                    claim=item["claim"],
+                    source_url=item["source_url"],
+                    source_name=item["source_name"],
+                    published_at=item["published_at"],
+                    supports=item["supports"],
+                    reliability_note=item["reliability_note"],
+                )
+                for item in evidence
+            ),
+            limitations=_string_tuple(assessment.get("limitations")),
+            feature_snapshot_status=_feature_snapshot_status(assessment),
+            zero_evidence=not evidence,
+            single_source=bool(evidence) and source_count <= 1,
+            low_confidence=confidence_str is not None
+            and confidence_str.lower() == "low",
+        )
+
+    def research_page(
+        self,
+        now: datetime,
+        *,
+        phase: str | None = None,
+        date: str | None = None,
+        offset: int = 0,
+        limit: int = 50,
+    ) -> ResearchPageView:
+        now = _utc(now)
+        filters: list[str] = []
+        params: list[object] = []
+        if phase is not None:
+            if phase not in ("T24", "T2"):
+                raise ValueError("phase filter must be T24 or T2")
+            filters.append(
+                "markets.market_id IN"
+                " (SELECT market_id FROM research_runs WHERE phase = ?)"
+            )
+            params.append(phase)
+        if date is not None:
+            if _DATE_RE.fullmatch(date) is None:
+                raise ValueError("date filter must be YYYY-MM-DD")
+            filters.append("substr(markets.starts_at, 1, 10) = ?")
+            params.append(date)
+        where_extra = (" AND " + " AND ".join(filters)) if filters else ""
+        base_query = (
+            "SELECT markets.market_id, markets.event_id, markets.league,"
+            " markets.title, markets.starts_at,"
+            " market_resolutions.resolved_at, market_resolutions.winning_outcome,"
+            " market_resolutions.source AS resolution_source"
+            " FROM markets"
+            " LEFT JOIN market_resolutions"
+            " ON market_resolutions.market_id = markets.market_id"
+            " WHERE markets.market_id IN (SELECT DISTINCT market_id FROM research_runs)"
+        )
+        count_query = (
+            "SELECT COUNT(*) AS n FROM markets"
+            " WHERE markets.market_id IN (SELECT DISTINCT market_id FROM research_runs)"
+            + where_extra
+        )
+        total = int(
+            self.conn.execute(count_query, tuple(params)).fetchone()["n"]
+        )
+        query = base_query + where_extra
+        query += " ORDER BY markets.starts_at DESC, markets.market_id LIMIT ? OFFSET ?"
+        rows = self.conn.execute(
+            query, tuple([*params, int(limit), int(offset)])
+        ).fetchall()
+        markets = []
+        for row in rows:
+            view = self._research_market_row(row)
+            phase_rows = self.conn.execute(
+                "SELECT id, phase, created_at, assessment_json"
+                " FROM research_runs WHERE market_id = ?"
+                " ORDER BY phase DESC, created_at",
+                (view.market_id,),
+            ).fetchall()
+            view = view.model_copy(
+                update={"phases": tuple(self._phase_view(r) for r in phase_rows)}
+            )
+            markets.append(view)
+        return ResearchPageView(
+            generated_at=now,
+            total_markets=total,
+            offset=int(offset),
+            limit=int(limit),
+            phase=phase,
+            date=date,
+            markets=tuple(markets),
+        )
+
+    def research_detail(
+        self, market_id: str, now: datetime
+    ) -> ResearchDetailView:
+        now = _utc(now)
+        row = self.conn.execute(
+            "SELECT markets.market_id, markets.event_id, markets.league,"
+            " markets.title, markets.starts_at,"
+            " market_resolutions.resolved_at, market_resolutions.winning_outcome,"
+            " market_resolutions.source AS resolution_source"
+            " FROM markets"
+            " LEFT JOIN market_resolutions"
+            " ON market_resolutions.market_id = markets.market_id"
+            " WHERE markets.market_id = ?",
+            (market_id,),
+        ).fetchone()
+        if row is None:
+            raise LookupError(f"market {market_id!r} does not exist")
+        view = self._research_market_row(row)
+        phase_rows = self.conn.execute(
+            "SELECT id, phase, created_at, assessment_json"
+            " FROM research_runs WHERE market_id = ?"
+            " ORDER BY phase DESC, created_at",
+            (market_id,),
+        ).fetchall()
+        view = view.model_copy(
+            update={"phases": tuple(self._phase_view(r) for r in phase_rows)}
+        )
+        assessments = tuple(
+            ResearchDetailRowView(
+                research_id=str(r["id"]),
+                phase=str(r["phase"]),
+                created_at=_parse_time(r["created_at"]),
+                assessment=self._parse_assessment(r["assessment_json"]),
+            )
+            for r in phase_rows
+        )
+        return ResearchDetailView(
+            generated_at=now, market=view, assessments=assessments
+        )
+
+    def _prediction_row(self, row: sqlite3.Row) -> PredictionRowView:
+        assessment = self._parse_assessment(row["assessment_json"])
+        ranking = _string_tuple(assessment.get("ranking"))
+        predicted_top = ranking[0] if ranking else None
+        winning = row["winning_outcome"]
+        winning_str = str(winning) if winning is not None else None
+        hit = (
+            None
+            if predicted_top is None or winning_str is None
+            else predicted_top.lower() == winning_str.lower()
+        )
+        return PredictionRowView(
+            market_id=str(row["market_id"]),
+            league=str(row["league"]),
+            title=str(row["title"]),
+            phase=str(row["phase"]),
+            research_id=str(row["id"]),
+            created_at=_parse_time(row["created_at"]),
+            predicted_top=predicted_top,
+            ranking=ranking,
+            resolved_at=_optional_time(row["resolved_at"]),
+            winning_outcome=winning_str,
+            hit=hit,
+        )
+
+    def predictions(self, now: datetime) -> PredictionsView:
+        now = _utc(now)
+        rows = self.conn.execute(
+            "SELECT research_runs.id, research_runs.market_id, research_runs.phase,"
+            " research_runs.created_at, research_runs.assessment_json,"
+            " markets.league, markets.title,"
+            " market_resolutions.resolved_at, market_resolutions.winning_outcome"
+            " FROM research_runs"
+            " JOIN markets ON markets.market_id = research_runs.market_id"
+            " LEFT JOIN market_resolutions"
+            " ON market_resolutions.market_id = research_runs.market_id"
+            " ORDER BY research_runs.created_at DESC, research_runs.id"
+        ).fetchall()
+        views = tuple(self._prediction_row(row) for row in rows)
+        resolved = [row for row in views if row.hit is not None]
+        unresolved_count = len(views) - len(resolved)
+
+        def _accuracy(
+            group: tuple[PredictionRowView, ...] | list[PredictionRowView],
+        ) -> tuple[int, int, float | None]:
+            samples = len(group)
+            hits = sum(1 for row in group if row.hit)
+            rate = hits / samples if samples else None
+            return samples, hits, rate
+
+        phase_groups: dict[str, list[PredictionRowView]] = {}
+        league_groups: dict[tuple[str, str], list[PredictionRowView]] = {}
+        for row in resolved:
+            phase_groups.setdefault(row.phase, []).append(row)
+            league_groups.setdefault((row.league, row.phase), []).append(row)
+        total_samples, total_hits, total_rate = _accuracy(resolved)
+        by_phase = tuple(
+            PhaseAccuracyView(
+                phase=phase,
+                sample_count=samples,
+                hit_count=hits,
+                hit_rate=rate,
+            )
+            for phase, (samples, hits, rate) in (
+                (phase, _accuracy(group))
+                for phase, group in sorted(phase_groups.items())
+            )
+        )
+        by_league = tuple(
+            LeagueAccuracyView(
+                league=league,
+                phase=phase,
+                sample_count=samples,
+                hit_count=hits,
+                hit_rate=rate,
+            )
+            for (league, phase), (samples, hits, rate) in (
+                (key, _accuracy(group)) for key, group in sorted(league_groups.items())
+            )
+        )
+        return PredictionsView(
+            generated_at=now,
+            sample_count=total_samples,
+            hit_count=total_hits,
+            hit_rate=total_rate,
+            unresolved_count=unresolved_count,
+            by_phase=by_phase,
+            by_league=by_league,
+            rows=views,
         )
 
     def workflow(self, workflow_id: str, now: datetime) -> WorkflowView:
@@ -1381,6 +1683,41 @@ def _optional_bool(value: object) -> bool | None:
 
 
 def _string_tuple(value: object) -> tuple[str, ...]:
+    if value is None:
+        return ()
+    if isinstance(value, str):
+        return (value,)
+    if isinstance(value, (list, tuple)):
+        return tuple(str(item) for item in value)
+    return ()
+
+
+def _evidence_items(value: object) -> tuple[dict[str, str | None], ...]:
     if not isinstance(value, (list, tuple)):
         return ()
-    return tuple(str(item) for item in value)
+    items: list[dict[str, str | None]] = []
+    for entry in value:
+        if not isinstance(entry, Mapping):
+            continue
+        item: dict[str, str | None] = {}
+        for key in (
+            "claim",
+            "source_url",
+            "source_name",
+            "published_at",
+            "supports",
+            "reliability_note",
+        ):
+            raw = entry.get(key)
+            item[key] = raw if isinstance(raw, str) else None
+        items.append(item)
+    return tuple(items)
+
+
+def _feature_snapshot_status(assessment: Mapping[str, Any]) -> str | None:
+    snapshot = assessment.get("feature_snapshot")
+    if isinstance(snapshot, Mapping):
+        status = snapshot.get("status")
+        if isinstance(status, str) and status:
+            return status
+    return None

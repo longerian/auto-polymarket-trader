@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import resources
 from pathlib import Path
 from typing import Any
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 from pydantic import BaseModel
 
@@ -19,6 +19,9 @@ from trader.dashboard_read import DashboardReadStore
 _LOGGER = logging.getLogger(__name__)
 _WORKFLOW_ROUTE = re.compile(r"^/api/workflows/([^/]+)$")
 _ORDER_TIMELINE_ROUTE = re.compile(r"^/api/orders/([^/]*)/timeline$")
+_RESEARCH_DETAIL_ROUTE = re.compile(r"^/api/research/([^/]+)$")
+_RESEARCH_PHASEES = frozenset({"T24", "T2"})
+_DATE_FILTER = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 _POSITIVE_ASCII_INTEGER = re.compile(r"[1-9][0-9]*")
 _STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
@@ -78,6 +81,27 @@ class DashboardHandler(BaseHTTPRequestHandler):
                         self.server.dashboard_clock()
                     ),
                 )
+            if path == "/api/research":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._research_page(),
+                )
+            if path == "/api/predictions":
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.predictions(
+                        self.server.dashboard_clock()
+                    ),
+                )
+            research_detail_match = _RESEARCH_DETAIL_ROUTE.fullmatch(path)
+            if research_detail_match:
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.research_detail(
+                        research_detail_match.group(1),
+                        self.server.dashboard_clock(),
+                    ),
+                )
             workflow_match = _WORKFLOW_ROUTE.fullmatch(path)
             if workflow_match:
                 return self._json(
@@ -129,6 +153,32 @@ class DashboardHandler(BaseHTTPRequestHandler):
             {"error": "method_not_allowed"},
             extra_headers={"Allow": "GET"},
             include_body=False,
+        )
+
+    def _research_page(self) -> dict[str, Any] | object:
+        query = urlsplit(self.path).query
+        params = parse_qs(query, keep_blank_values=True)
+        phase = params.get("phase", [None])[0]
+        date = params.get("date", [None])[0]
+        offset_raw = params.get("offset", ["0"])[0]
+        limit_raw = params.get("limit", ["50"])[0]
+        if phase is not None and phase not in _RESEARCH_PHASEES:
+            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_phase"})
+        if date is not None and _DATE_FILTER.fullmatch(date) is None:
+            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_date"})
+        try:
+            offset = int(offset_raw)
+            limit = int(limit_raw)
+        except ValueError:
+            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_paging"})
+        if offset < 0 or limit < 1 or limit > 200:
+            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_paging"})
+        return self.server.dashboard_store.research_page(
+            self.server.dashboard_clock(),
+            phase=phase,
+            date=date,
+            offset=offset,
+            limit=limit,
         )
 
     def _meta(self) -> dict[str, Any]:

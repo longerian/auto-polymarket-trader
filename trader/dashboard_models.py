@@ -73,6 +73,106 @@ class UpcomingMatchView(DashboardModel):
     strategies: tuple[StrategyView, ...] = ()
 
 
+class EvidenceItemView(DashboardModel):
+    claim: str | None = None
+    source_url: str | None = None
+    source_name: str | None = None
+    published_at: str | None = None
+    supports: str | None = None
+    reliability_note: str | None = None
+
+
+class ResearchPhaseView(DashboardModel):
+    phase: str
+    research_id: str
+    created_at: datetime
+    ranking: tuple[str, ...] = ()
+    confidence: str | None = None
+    market_consistency: str | None = None
+    evidence_count: int = 0
+    evidence: tuple[EvidenceItemView, ...] = ()
+    limitations: tuple[str, ...] = ()
+    feature_snapshot_status: str | None = None
+    zero_evidence: bool = False
+    single_source: bool = False
+    low_confidence: bool = False
+
+
+class ResearchMarketView(DashboardModel):
+    market_id: str
+    event_id: str | None = None
+    league: str
+    title: str
+    kickoff_at: datetime | None = None
+    resolved_at: datetime | None = None
+    winning_outcome: str | None = None
+    resolution_source: str | None = None
+    phases: tuple[ResearchPhaseView, ...] = ()
+
+
+class ResearchPageView(DashboardModel):
+    generated_at: datetime
+    total_markets: int
+    offset: int
+    limit: int
+    phase: str | None = None
+    date: str | None = None
+    markets: tuple[ResearchMarketView, ...] = ()
+
+
+class ResearchDetailRowView(DashboardModel):
+    research_id: str
+    phase: str
+    created_at: datetime
+    assessment: dict[str, Any]
+
+
+class ResearchDetailView(DashboardModel):
+    generated_at: datetime
+    market: ResearchMarketView
+    assessments: tuple[ResearchDetailRowView, ...] = ()
+
+
+class PredictionRowView(DashboardModel):
+    market_id: str
+    league: str
+    title: str
+    phase: str
+    research_id: str
+    created_at: datetime
+    predicted_top: str | None = None
+    ranking: tuple[str, ...] = ()
+    resolved_at: datetime | None = None
+    winning_outcome: str | None = None
+    hit: bool | None = None
+
+
+class PhaseAccuracyView(DashboardModel):
+    phase: str
+    sample_count: int = 0
+    hit_count: int = 0
+    hit_rate: float | None = None
+
+
+class LeagueAccuracyView(DashboardModel):
+    league: str
+    phase: str
+    sample_count: int = 0
+    hit_count: int = 0
+    hit_rate: float | None = None
+
+
+class PredictionsView(DashboardModel):
+    generated_at: datetime
+    sample_count: int = 0
+    hit_count: int = 0
+    hit_rate: float | None = None
+    unresolved_count: int = 0
+    by_phase: tuple[PhaseAccuracyView, ...] = ()
+    by_league: tuple[LeagueAccuracyView, ...] = ()
+    rows: tuple[PredictionRowView, ...] = ()
+
+
 class WorkflowView(DashboardModel):
     id: str
     source: str
