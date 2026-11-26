@@ -47,8 +47,11 @@
   due == 0 AND claimed == 0 AND 本次 session 从未处理过任何行
   → 本次 tick 的最终响应必须精确为字面：
   NO_REPLY
-  （就是字面 NO_REPLY 本身：不加 Markdown/反引号/标点/标题/解释/前后缀，
-  也绝不输出“本次 tick 静默结束”之类的说明文字——announce 会把任何
+  （就是字面 NO_REPLY 本身：单独一行、不加 Markdown/反引号/标点/标题/解释/前后缀，
+  也绝不输出“本次 tick 静默结束”“recovery-dispatch tick 空转例行通知
+  （重复，契约正常），无需动作。”之类的说明文字——OpenClaw 升级后
+  NO_REPLY 解析严格化：只要前后有任何其他文字，整条回复都会被当作
+  普通消息投递到频道（2026-11-26 复现实证）。announce 会把任何
   其他文字都投递成频道消息。NO_REPLY 是 Agent 最终响应协议
   （gateway 结构性抑制，delivered=false），不是 recovery-dispatch CLI
   的 stdout，不改变 CLI JSON 契约）
