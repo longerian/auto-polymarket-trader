@@ -407,6 +407,18 @@ class LessonRegistry:
                     "gate": artifact["gate"],
                     "batch_id": artifact.get("batch_id"),
                     "q_value": artifact["stats"].get("q_value"),
+                    # #551 PR-3 R1-P1: persist the validation
+                    # stats (cohort evidence counts / drift refs …)
+                    # so the injection-side confidence
+                    # annotation reads REAL producer data instead
+                    # of hand-written events. Additive: older
+                    # events without ``stats`` keep the exact
+                    # pre-PR-3 shape (``payload.get("stats")`` on
+                    # the read side). #215 note: this changes the
+                    # payload of NEWLY appended events only — the
+                    # hash chain recomputes per event at append
+                    # time, so existing history verifies unchanged.
+                    "stats": artifact.get("stats"),
                     # P1-A.4 (convergence review): record the machine
                     # reason so the projection can schedule
                     # retry/backoff (next_retry_at) for inconclusive /
