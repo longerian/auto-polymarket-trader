@@ -352,3 +352,417 @@ def test_static_path_traversal_is_not_served(running_dashboard, path):
     status, _, _ = _request(running_dashboard, "GET", path)
 
     assert status == 404
+
+
+def _research_database(tmp_path: Path) -> Path:
+    path = tmp_path / "trader-research.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES
+                ('market-r1', 'event-r1', 'epl', 'Alpha vs Beta',
+                 '2026-07-20T12:00:00Z', '90-minute result', 1, 0, '{}'),
+                ('market-r2', 'event-r2', 'ucl', 'Gamma vs Delta',
+                 '2026-07-21T12:00:00Z', '90-minute result', 1, 0, '{}'),
+                ('market-r3', 'event-r3', 'epl', 'Epsilon vs Zeta',
+                 '2026-07-22T12:00:00Z', '90-minute result', 1, 0, '{}');
+            """
+        )
+        assessments = {
+            "research-r1-t24": (
+                "market-r1",
+                "T24",
+                "2026-07-19T07:00:00Z",
+                {
+                    "ranking": ["home", "draw", "away"],
+                    "confidence": "high",
+                    "market_consistency": "aligned",
+                    "evidence": [
+                        {
+                            "claim": "home form strong",
+                            "source_url": "https://a.example/1",
+                            "source_name": "Example A",
+                            "published_at": "2026-07-18T10:00:00Z",
+                            "supports": "home",
+                            "reliability_note": "official stats",
+                        },
+                        {
+                            "claim": "away keeper injured",
+                            "source_url": "https://b.example/2",
+                            "source_name": "Example B",
+                            "published_at": "2026-07-18T11:00:00Z",
+                            "supports": "home",
+                            "reliability_note": "press report",
+                        },
+                    ],
+                    "limitations": ["no lineups"],
+                },
+            ),
+            "research-r1-t2": (
+                "market-r1",
+                "T2",
+                "2026-07-20T09:00:00Z",
+                {
+                    "ranking": ["draw", "home", "away"],
+                    "confidence": "low",
+                    "market_consistency": "aligned",
+                    "evidence": [
+                        {
+                            "claim": "odds drift",
+                            "source_url": "https://a.example/1",
+                            "source_name": "Example A",
+                            "published_at": "2026-07-20T08:00:00Z",
+                            "supports": "draw",
+                            "reliability_note": "odds aggregator",
+                        }
+                    ],
+                    "feature_snapshot": {
+                        "status": "build_failed:fixture_unresolved"
+                    },
+                },
+            ),
+            "research-r2-t24": (
+                "market-r2",
+                "T24",
+                "2026-07-20T07:00:00Z",
+                {
+                    "ranking": ["home", "draw", "away"],
+                    "confidence": "medium",
+                    "market_consistency": "aligned",
+                    "evidence": [],
+                },
+            ),
+            "research-r3-t2": (
+                "market-r3",
+                "T2",
+                "2026-07-21T09:00:00Z",
+                {
+                    "ranking": ["away", "draw", "home"],
+                    "confidence": "medium",
+                    "market_consistency": "aligned",
+                    "evidence": [
+                        {
+                            "claim": "neutral venue",
+                            "source_url": "https://c.example/3",
+                            "source_name": "Example C",
+                            "published_at": "2026-07-21T08:00:00Z",
+                            "supports": "away",
+                            "reliability_note": "official",
+                        }
+                    ],
+                },
+            ),
+        }
+        conn.executescript(
+            """
+            INSERT INTO market_resolutions(
+                market_id, resolved_at, winning_outcome, source, payload_json
+            ) VALUES
+                ('market-r1', '2026-07-20T14:00:00Z', 'home', 'official', '{}'),
+                ('market-r2', '2026-07-21T14:00:00Z', 'away', 'official', '{}');
+            """
+        )
+        conn.executemany(
+            "INSERT INTO research_runs("
+            " id, market_id, phase, created_at, assessment_json)"
+            " VALUES (?, ?, ?, ?, ?)",
+            [
+                (rid, market_id, phase, created_at, json.dumps(assessment))
+                for rid, (market_id, phase, created_at, assessment) in (
+                    (rid, values) for rid, values in assessments.items()
+                )
+            ],
+        )
+    storage.close()
+    return path
+
+
+@pytest.fixture
+def running_research_dashboard(tmp_path):
+    with _running(_research_database(tmp_path)) as server:
+        yield server
+
+
+def test_research_page_groups_markets_with_phase_views(running_research_dashboard):
+    status, _, body = _request(running_research_dashboard, "GET", "/api/research")
+    data = json.loads(body)
+
+    assert status == 200
+    assert data["total_markets"] == 3
+    assert [m["market_id"] for m in data["markets"]] == [
+        "market-r3",
+        "market-r2",
+        "market-r1",
+    ]
+    r1 = data["markets"][2]
+    assert r1["league"] == "epl"
+    assert r1["title"] == "Alpha vs Beta"
+    assert r1["winning_outcome"] == "home"
+    assert [p["phase"] for p in r1["phases"]] == ["T24", "T2"]
+    t24 = r1["phases"][0]
+    assert t24["ranking"] == ["home", "draw", "away"]
+    assert t24["confidence"] == "high"
+    assert t24["evidence_count"] == 2
+    # PR #557 P2-1: the paginated list view must not inline the evidence
+    # corpus — only counts/flags/summary fields.
+    assert t24["evidence"] == []
+    assert t24["zero_evidence"] is False
+    assert t24["single_source"] is False
+    assert t24["low_confidence"] is False
+    assert t24["limitations"] == ["no lineups"]
+    assert t24["feature_snapshot_status"] is None
+    t2 = r1["phases"][1]
+    assert t2["single_source"] is True
+    assert t2["low_confidence"] is True
+    assert t2["feature_snapshot_status"] == "build_failed:fixture_unresolved"
+
+
+def test_research_detail_inlines_full_evidence(running_research_dashboard):
+    status, _, body = _request(
+        running_research_dashboard, "GET", "/api/research/market-r1"
+    )
+    data = json.loads(body)
+
+    assert status == 200
+    # The single-market detail view keeps the full evidence payload.
+    t24 = data["market"]["phases"][0]
+    assert t24["evidence_count"] == 2
+    assert len(t24["evidence"]) == 2
+    assert t24["evidence"][0]["claim"] == "home form strong"
+
+
+def test_research_page_phase_and_date_filters(running_research_dashboard):
+    for query, expected in (
+        ("?phase=T2", 2),
+        ("?phase=T24", 2),
+        ("?date=2026-07-20", 1),
+        ("?phase=T24&date=2026-07-20", 1),
+    ):
+        status, _, body = _request(
+            running_research_dashboard, "GET", f"/api/research{query}"
+        )
+        assert status == 200
+        assert json.loads(body)["total_markets"] == expected
+
+    status, _, body = _request(
+        running_research_dashboard, "GET", "/api/research?offset=1&limit=1"
+    )
+    assert status == 200
+    data = json.loads(body)
+    assert data["offset"] == 1
+    assert data["limit"] == 1
+    assert [m["market_id"] for m in data["markets"]] == ["market-r2"]
+
+
+@pytest.mark.parametrize(
+    "query",
+    [
+        "?phase=T48",
+        "?date=not-a-date",
+        "?offset=-1",
+        "?limit=0",
+        "?limit=1000",
+        "?limit=abc",
+    ],
+)
+def test_research_page_rejects_invalid_query(running_research_dashboard, query):
+    status, _, body = _request(
+        running_research_dashboard, "GET", f"/api/research{query}"
+    )
+
+    assert status == 400
+    assert json.loads(body)["error"].startswith("invalid_")
+
+
+def test_research_detail_returns_full_assessments(running_research_dashboard):
+    status, _, body = _request(
+        running_research_dashboard, "GET", "/api/research/market-r1"
+    )
+    data = json.loads(body)
+
+    assert status == 200
+    assert data["market"]["market_id"] == "market-r1"
+    assert len(data["assessments"]) == 2
+    t24 = data["assessments"][0]
+    assert t24["research_id"] == "research-r1-t24"
+    assert t24["assessment"]["evidence"][0]["claim"] == "home form strong"
+    assert t24["assessment"]["evidence"][0]["source_name"] == "Example A"
+
+
+def test_research_detail_missing_market_returns_404(running_research_dashboard):
+    status, _, body = _request(
+        running_research_dashboard, "GET", "/api/research/missing-market"
+    )
+
+    assert status == 404
+    assert json.loads(body) == {"error": "not_found"}
+
+
+def test_predictions_join_hits_and_aggregates(running_research_dashboard):
+    status, _, body = _request(running_research_dashboard, "GET", "/api/predictions")
+    data = json.loads(body)
+
+    assert status == 200
+    assert data["sample_count"] == 3
+    assert data["hit_count"] == 1
+    assert data["hit_rate"] == pytest.approx(1 / 3)
+    assert data["unresolved_count"] == 1
+    by_phase = {entry["phase"]: entry for entry in data["by_phase"]}
+    assert by_phase["T24"]["sample_count"] == 2
+    assert by_phase["T24"]["hit_count"] == 1
+    assert by_phase["T2"]["sample_count"] == 1
+    assert by_phase["T2"]["hit_count"] == 0
+    leagues = {
+        (entry["league"], entry["phase"]): entry for entry in data["by_league"]
+    }
+    assert leagues[("epl", "T2")]["sample_count"] == 1
+    assert leagues[("epl", "T2")]["hit_count"] == 0
+    assert leagues[("ucl", "T24")]["hit_count"] == 0
+    rows = {row["research_id"]: row for row in data["rows"]}
+    assert rows["research-r1-t24"]["predicted_top"] == "home"
+    assert rows["research-r1-t24"]["winning_outcome"] == "home"
+    assert rows["research-r1-t24"]["hit"] is True
+    assert rows["research-r1-t2"]["hit"] is False
+    assert rows["research-r3-t2"]["hit"] is None
+
+
+def test_research_endpoints_reject_write_methods(running_research_dashboard):
+    for path in ("/api/research", "/api/predictions", "/api/research/market-r1"):
+        status, _, body = _request(running_research_dashboard, "POST", path)
+        assert status == 405
+        assert json.loads(body)["error"] == "method_not_allowed"
+
+
+def _dedup_database(tmp_path: Path) -> Path:
+    """market-99 with three T24 research runs (two older + one latest) whose
+    rankings differ so the dedup choice is observable, plus one resolved
+    outcome."""
+    path = tmp_path / "trader-dedup.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (
+                'market-99', 'event-99', 'epl', 'Old vs New',
+                '2026-07-20T12:00:00Z', '90-minute result', 1, 0, '{}'
+            );
+            INSERT INTO market_resolutions(
+                market_id, resolved_at, winning_outcome, source, payload_json
+            ) VALUES (
+                'market-99', '2026-07-20T14:00:00Z', 'away', 'official', '{}'
+            );
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES
+                ('research-older-1', 'market-99', 'T24',
+                 '2026-07-19T07:00:00Z',
+                 '{"ranking": ["draw", "home", "away"]}'),
+                ('research-older-2', 'market-99', 'T24',
+                 '2026-07-19T09:00:00Z',
+                 '{"ranking": ["home", "draw", "away"]}'),
+                ('research-latest', 'market-99', 'T24',
+                 '2026-07-19T11:00:00Z',
+                 '{"ranking": ["away", "draw", "home"]}'),
+                ('research-t2-nopred', 'market-99', 'T2',
+                 '2026-07-20T09:00:00Z',
+                 '{"confidence": "medium"}');
+            """
+        )
+    storage.close()
+    return path
+
+
+@pytest.fixture
+def running_dedup_dashboard(tmp_path):
+    with _running(_dedup_database(tmp_path)) as server:
+        yield server
+
+
+def test_predictions_dedups_same_market_phase_runs(running_dedup_dashboard):
+    """PR #557 P1-1: three T24 runs for the same market must contribute a
+    single accuracy sample, taken from the latest run."""
+    status, _, body = _request(running_dedup_dashboard, "GET", "/api/predictions")
+    data = json.loads(body)
+
+    assert status == 200
+    # One (market, phase) observation per phase — not one per run.
+    assert data["total_runs"] == 2
+    assert data["sample_count"] == 1
+    # The latest T24 run (research-latest) predicted "away" and "away" won.
+    assert data["hit_count"] == 1
+    assert data["hit_rate"] == pytest.approx(1.0)
+    assert data["unresolved_count"] == 0
+    # The T2 run has no ranking: counted separately, never in the rate.
+    assert data["no_prediction_count"] == 1
+    rows = {row["research_id"]: row for row in data["rows"]}
+    assert "research-older-1" not in rows
+    assert "research-older-2" not in rows
+    assert rows["research-latest"]["predicted_top"] == "away"
+    assert rows["research-latest"]["hit"] is True
+
+
+def test_predictions_rows_are_bounded(tmp_path):
+    """PR #557 P2-2: the detail table payload is capped while aggregates
+    stay full-population."""
+    import trader.dashboard_read as dashboard_read
+
+    path = tmp_path / "trader-rows.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (
+                'market-bulk', 'event-bulk', 'epl', 'Bulk',
+                '2026-07-20T12:00:00Z', '90-minute result', 1, 0, '{}'
+            );
+            """
+        )
+        conn.executemany(
+            "INSERT INTO markets("
+            " market_id, event_id, league, title, starts_at, rules,"
+            " rules_verified, neg_risk, payload_json)"
+            " VALUES (?, ?, 'epl', 'Bulk', '2026-07-20T12:00:00Z',"
+            " '90-minute result', 1, 0, '{}')",
+            [(f"market-{i}", f"event-{i}") for i in range(150)],
+        )
+        conn.executemany(
+            "INSERT INTO research_runs("
+            " id, market_id, phase, created_at, assessment_json)"
+            " VALUES (?, ?, ?, ?, ?)",
+            [
+                (
+                    f"research-{i}",
+                    f"market-{i}",
+                    "T24",
+                    f"2026-07-19T{10 + i // 60:02d}:{i % 60:02d}:00Z",
+                    '{"ranking": ["home", "draw", "away"]}',
+                )
+                for i in range(150)
+            ],
+        )
+    storage.close()
+    try:
+        original = dashboard_read.DashboardReadStore._PREDICTION_ROW_LIMIT
+        dashboard_read.DashboardReadStore._PREDICTION_ROW_LIMIT = 100
+        with _running(path) as server:
+            status, _, body = _request(server, "GET", "/api/predictions")
+        data = json.loads(body)
+        assert status == 200
+        assert data["total_runs"] == 150
+        assert data["rows_returned"] == 100
+        assert len(data["rows"]) == 100
+    finally:
+        dashboard_read.DashboardReadStore._PREDICTION_ROW_LIMIT = original

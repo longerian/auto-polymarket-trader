@@ -1684,3 +1684,41 @@ noscript {
     animation-iteration-count: 1 !important;
   }
 }
+
+.quality-lamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.quality-lamp[data-status="ready"] {
+  color: var(--ready);
+}
+
+.quality-lamp[data-status="review"] {
+  color: var(--review);
+}
+
+.quality-lamp[data-status="blocked"] {
+  color: var(--stop);
+}
+
+.research-phase-detail {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+.research-limitations {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--review);
+  font-size: 12px;
+  display: grid;
+  gap: 4px;
+}
