@@ -106,14 +106,14 @@ def run_lessons_command(
         from trader.lessons.domain_distiller import default_trader_db
         from trader.lessons.slice_significance import (
             DEFAULT_SLICE_SIG_DIR,
-            SliceSigConfig,
             run_slice_distill,
+            slice_sig_config_from_overrides,
         )
 
-        cfg = (
-            SliceSigConfig()
-            if not (slice_config or {}).get("overrides")
-            else SliceSigConfig(**(slice_config or {})["overrides"])
+        # P3-④（R1）：未知覆盖键 → ValueError 友好报错（含合法键
+        # 清单），不再让 dataclass TypeError 原样穿透。
+        cfg = slice_sig_config_from_overrides(
+            (slice_config or {}).get("overrides")
         )
         return run_slice_distill(
             trader_db=Path(trader_db or default_trader_db()),

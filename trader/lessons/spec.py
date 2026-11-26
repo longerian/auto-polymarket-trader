@@ -306,7 +306,12 @@ EVIDENCE_SOURCE_RELIABILITY_WORDLIST: frozenset[str] = frozenset(
 
 #: #302: league 须在 WAREHOUSE_LEAGUES 或显式扩展域内（默认空，
 #: 扩展须显式 bump 此常量，绝不静默放行仓库外联赛）。
-DOMAIN_INSIGHT_LEAGUE_EXTENSIONS: frozenset[str] = frozenset()
+#: #551 PR-2 R1（P2-6）：'all' = 统计切片线的全域占位（非联赛
+#: 切片的 scenario.league 冻结常量 —— 不是真实联赛；注入侧对
+#: 不可映射 league 宽检索，不误收窄）。
+DOMAIN_INSIGHT_LEAGUE_EXTENSIONS: frozenset[str] = frozenset(
+    {"all"}
+)
 
 #: #302 §4: 场景层 cohort 样本下限（统计类 30 → 域内 10，理由：
 #: 每条 evidence_chain 保留完整可审计链路，人工抽检可补统计强度）。

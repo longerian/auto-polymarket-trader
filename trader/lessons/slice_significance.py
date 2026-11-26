@@ -10,7 +10,11 @@ lesson registry / scenario_cohort gate（与定性线同池）。
 - 每切片最小 n ≥ 30（``SLICE_MIN_N``）；
 - 效应量门槛：频率类 |observed − baseline| ≥ 0.05；校准斜率
   偏离 1 ≥ 0.10（斜率类切片）；
-- BH 多重比较校正：**全切片池统一** FDR q = 0.10；
+- BH 多重比较校正：**全候选切片池**（所有候选切片 p 值都进
+  BH 池，含前置 n/效应量淘汰的切片 —— 池规模 = 候选总数，
+  契约 §2「全切片池统一」；前置淘汰不改变 BH 口径）；
+  未通过 BH 的 eligible 切片以 ``bh_not_significant``（含
+  q 值）落 ``not_significant`` 段，绝不从审计面消失；
 - **L4 收缩护栏**（issuecomment-7165863006）：小样本估计 =
   (n·slice + k·global)/(n + k)，k = 20 先验强度；收缩后仍显著
   才输出；
@@ -57,8 +61,15 @@ calibration_draw slope       斜率           同上
 - 产出 hypothesis 走既有 ``evaluate_scenario_cohort_gate`` /
   lesson registry（与定性线同池，SUPPORTED gate n≥10 /
   binomial q<0.05 由既有 gate 常量承载 —— #302 §4 领域内门）；
-- 幂等：切片 fingerprint = 维度 × 指标 × 阈值参数；同 fingerprint
-  的链尾已存在 → idempotent skip。
+- 幂等：实际幂等键 = ``domain_insight_fingerprint``（scenario
+  league+scene+team_profile × judgement.direction）。**切片组键
+  （dimension/group）显式进入 fingerprint 输入**：非联赛切片的
+  scenario.league 冻结为全域占位 ``'all'``（常量，下游注入侧
+  对不可映射 league 宽检索、不误收窄），scenario.team_profile
+  冻结为 ``slice:<dimension>:<group>``（schema 可选字段，进
+  fingerprint）→ 同维度同方向不同 group（如 slot_1200 vs
+  slot_2100）fingerprint 必不同，#269 merge 只发生在同 group
+  链内；阈值参数经 ``SliceSigConfig`` 已在切片选择层冻结。
 
 **fail-open**：筛选 / LLM / 校验任何失败不阻塞主链（运行级
 fail-open 返回 report + reason，绝不抛穿调用方）；LLM 失败**不落
@@ -128,10 +139,8 @@ DEFAULT_SLICE_SIG_DIR = (
 
 #: cohort gate 语义注记：#302 领域内门 n_min=10 / binomial
 #: p<0.05（rate≥0.65 SUPPORTED / <0.35 下尾 REFUTED）。
-COHORT_GATE_NOTE = (
-    "scenario_cohort gate n>=10, binom p<0.05 "
-    "(shared pool with qualitative line)"
-)
+#: P3-⑥（R1）：死导出，无任何调用方 —— 删除（语义已在
+#: docstring 与 gate 常量里承载）。
 
 #: 每显著结构的 LLM 调用上限（有界：超出的显著结构留待下轮
 #: 水位推进，绝不无限烧调用）。
@@ -150,6 +159,12 @@ DIMENSION_SCENE_TEMPLATES: dict[str, str] = {
 }
 
 #: kickoff 时间桶（本地 12/15/18/21 锚点，各自 ±2h）。
+#: P3-②（R1）：桶边界是交叠的滑动窗口（±2h 邻域），不是互斥
+#: 分桶 —— 13:00–14:59 的开球会同时落入 slot_1200 与 slot_1500
+#: 样本（样本重复计数，桶间非独立）。这是有意口径（每个锚点
+#: 独立代表一个「开球时段邻域」的统计，不做互斥归因），下游
+#: BH 池按切片独立处理；互斥分桶升级留给后续 PR（需冻结新
+#: 口径版本号）。
 KICKOFF_SLOTS: tuple[tuple[int, ...], ...] = (
     (10, 11, 12, 13, 14),
     (13, 14, 15, 16, 17),
@@ -159,6 +174,14 @@ KICKOFF_SLOTS: tuple[tuple[int, ...], ...] = (
 KICKOFF_SLOT_LABELS: tuple[str, ...] = (
     "slot_1200", "slot_1500", "slot_1800", "slot_2100",
 )
+
+#: 非联赛切片的全域 league 占位（P2-6）：冻结为常量而不是样本
+#: 量最大联赛 —— 避免数据面变化导致同切片幂等指纹漂移，也
+#: 避免下游按 league 检索时误收窄到某个具体联赛。注入侧对
+#: 不可映射 league 走宽检索（resolve_league_query 的 "不等于任
+#: 何 canonical code" 语义）→ 'all' 不会误匹配任何真实联赛的
+#: 检索，且 league=None 的联赛无关查询能检索到它。
+SLICE_LEAGUE_PLACEHOLDER = "all"
 
 
 @dataclass
@@ -250,7 +273,7 @@ def build_sig_samples(
                 decision_ts=str(row["decision_ts"]),
                 league=league,
                 kickoff=kickoff,
-                resolved_day=str(row["decision_ts"])[:10],
+                resolved_day=_decision_day(str(row["decision_ts"])),
                 selected=str(row["selected_outcome"]),
                 outcome=str(row["outcome"]),
                 selected_prob=float(
@@ -261,6 +284,40 @@ def build_sig_samples(
             )
         )
     return samples, warnings
+
+
+def slice_sig_config_from_overrides(
+    overrides: dict[str, Any] | None,
+) -> SliceSigConfig:
+    """P3-④（R1）：slice-distill 覆盖参数 → SliceSigConfig。
+
+    未知键 → ValueError（友好报错，含合法键清单），而不是
+    dataclass TypeError 原样穿透。
+    """
+    if not overrides:
+        return SliceSigConfig()
+    import dataclasses
+
+    known = {f.name for f in dataclasses.fields(SliceSigConfig)}
+    unknown = sorted(set(overrides) - known)
+    if unknown:
+        raise ValueError(
+            f"unknown slice-distill config override(s): {unknown}; "
+            f"allowed keys: {sorted(known)}"
+        )
+    return SliceSigConfig(**overrides)
+
+
+def _decision_day(ts: str) -> str:
+    """决策日分桶（YYYY-MM）。
+
+    P3-③（R1）：SigSample.resolved_day 字段名是历史遗留，实际
+    分桶语义自 PR-2 起就是**决策日**（decision_ts 的月度聚合）
+    —— season_stage 切片描述的是「按决策时点划分的赛季阶段」
+    而非结算日。保留字段名（schema 兼容），语义在此显式冻结：
+    修注释不改口径。
+    """
+    return ts[:7] if len(ts) >= 7 else "unknown"
 
 
 def _slot_of(kickoff: str | None) -> str:
@@ -278,7 +335,7 @@ def _slot_of(kickoff: str | None) -> str:
 
 
 def _stage_of(day: str) -> str:
-    """resolved_day → 赛季阶段桶（月度，YYYY-MM）。"""
+    """决策日 → 赛季阶段桶（月度，YYYY-MM；P3-③ 口径 = 决策日）。"""
     return day[:7] if len(day) >= 7 else "unknown"
 
 
@@ -354,26 +411,32 @@ def _binom_two_sided(events: int, n: int, p0: float) -> float:
 
 def draw_underestimation_stats(
     report: dict[str, Any],
-    *,
-    n_samples: int,
-    member_markets: tuple[str, ...] = (),
+    samples: list[SigSample],
 ) -> list[SliceStat]:
     """PR-1 平局低估检验 → 候选切片（全局单切片，维 dimension=calibration）。
 
     PR-1 ``draw_underestimation`` 给出预测 P(draw) 均值 vs 实际平局
     率的配对检验；显著低估（gap>0 且 p<0.05）在本层构造一个
     频率类切片：observed = 实际平局率，baseline = 预测均值
-    （事件的基准是模型自己给的概率）。n = 样本数。
+    （事件的基准是模型自己给的概率）。
+
+    P2-3（R1）：member_markets = 受影响切片成员 —— observed 与
+    baseline 偏差超阈（|1[draw] − p_draw_i| ≥ 0.2）的样本，而非
+    全体样本（全体会把未受影响的样本算进证据链）。样本不足
+    时回退全体（透明记录 n）。
     """
     du = (report.get("l2") or {}).get("draw_underestimation")
     if not du:
         return []
-    n = int(du.get("n") or n_samples)
+    n = int(du.get("n") or 0)
     if n <= 0:
         return []
     observed = float(du["observed_draw_rate"])
     baseline = float(du["predicted_draw_mean"])
     p = float(du.get("paired_p_two_sided") or 1.0)
+    members = draw_underestimation_members(samples, threshold=0.2)
+    if len(members) < 10:
+        members = tuple(sorted(s.market_id for s in samples))
     return [
         SliceStat(
             dimension="calibration",
@@ -385,9 +448,29 @@ def draw_underestimation_stats(
             p_value=p,
             events=round(observed * n),
             metric_type="frequency",
-            member_markets=member_markets,
+            member_markets=members,
         )
     ]
+
+
+def draw_underestimation_members(
+    samples: list[SigSample], *, threshold: float = 0.2
+) -> tuple[str, ...]:
+    """P2-3（R1）：受影响切片成员。
+
+    逐样本近似（SigSample 无逐样本 P(draw)）：受影响 =
+    实际平局（1[draw] − p_draw ≥ 1 − 0.8 = 0.2 恒成立，除非
+    模型预测平局率 >0.8）或模型押平（selected=draw）而未兑现
+    （p_draw ≈ selected_prob ≥ 0.2 时）。保守地不把其余样本算
+    进证据链。
+    """
+    members = []
+    for s in samples:
+        if s.outcome == "draw":
+            members.append(s.market_id)
+        elif s.selected == "draw" and s.selected_prob >= threshold:
+            members.append(s.market_id)
+    return tuple(sorted(members))
 
 
 def frequency_stats(
@@ -431,6 +514,7 @@ def frequency_stats(
 
 def calibration_slope_stats(
     report: dict[str, Any],
+    samples: list[SigSample],
 ) -> list[SliceStat]:
     """斜率类：从 PR-1 报告的校准曲线提取逐结局斜率。
 
@@ -438,6 +522,16 @@ def calibration_slope_stats(
     FLB 汇总斜率同法）；SE = sqrt(σ²·Σresid²/σ²_pred…) —— 采用
     近似：σ² = Σ n(obs − slope·pred)² / (m−1)，SE = σ/√Σ(n·pred²)。
     n = 参与分桶的样本数（频数和），m = 非空桶数。
+
+    P1-1（R1）：member_markets = 校准桶可溯源的成员市场 —— 每个样本
+    按其 P(outcome) 落入的校准桶（与 PR-1 同口径：左闭右开、末桶
+    右闭）；SigSample 只携带 selected_prob，因此成员重建仅对
+    ``selected == outcome`` 的样本精确（P(selected) 可直接定位桶），
+    其余样本记入 ``unresolved``（无法可靠定位桶 → 不进证据链，
+    也不计入 n —— 口径自洽：n = Σ桶频数仅由可溯源样本贡献）。
+    可溯源成员 < min_n 时整切片在进 LLM 前由
+    :func:`apply_slice_filters` 以 ``slope_members_unresolvable``
+    拒绝（零 LLM 成本，零重复烧）。
     """
     out: list[SliceStat] = []
     calib = (report.get("l1") or {}).get("calibration") or {}
@@ -461,6 +555,20 @@ def calibration_slope_stats(
             m += 1
         if sp2 <= 0 or n_total == 0 or m < 2:
             continue
+        # P1-1：成员回填 —— 可溯源 = selected == outcome 的样本
+        # （其 P(selected) 唯一确定校准桶）；不可溯源样本不进
+        # 证据链，n 同步收缩到可溯源口径，保持
+        # n == len(member_markets) 的审计自洽。
+        members = tuple(
+            sorted(
+                s.market_id
+                for s in samples
+                if s.selected == outcome
+            )
+        )
+        n_total = len(members)
+        if n_total == 0:
+            continue
         slope = sp / sp2
         sse = sum(n * (orate - slope * pm) ** 2 for pm, orate, n in pts)
         sigma2 = sse / max(m - 1, 1)
@@ -477,6 +585,7 @@ def calibration_slope_stats(
                 baseline=1.0,
                 p_value=p,
                 metric_type="slope",
+                member_markets=members,
             )
         )
     return out
@@ -624,6 +733,9 @@ class SliceSigReport:
     skipped: list[str] = field(default_factory=list)
     drops: list[dict[str, str]] = field(default_factory=list)
     reason: str | None = None
+    #: P2-7（R1）：验证面标注（in_sample：cohort gate 与切片估计
+    #: 共用同一样本面；holdout 待 PR-3，门控行为不变）。
+    validation_scope: str = "in_sample"
 
     def drop(self, key: str, reason: str) -> None:
         self.drops.append({"slice": key, "reason": reason})
@@ -649,6 +761,7 @@ class SliceSigReport:
             "skipped": list(self.skipped),
             "drops": list(self.drops),
             "reason": self.reason,
+            "validation_scope": self.validation_scope,
         }
 
 
@@ -726,14 +839,11 @@ def candidate_pool(
         )
     )
     if report is not None:
-        stats.extend(calibration_slope_stats(report))
+        stats.extend(calibration_slope_stats(report, samples))
         stats.extend(
             draw_underestimation_stats(
                 report,
-                n_samples=n_all,
-                member_markets=tuple(
-                    sorted(s.market_id for s in samples)
-                ),
+                samples,
             )
         )
     return stats, aux
@@ -758,40 +868,52 @@ def _effect_min(stat: SliceStat, config: SliceSigConfig) -> float:
     return config.freq_effect_min
 
 
+def _global_anchor_for(
+    stat: SliceStat, aux: dict[str, Any]
+) -> float | None:
+    """L4 收缩与效应判据的全局锚（P2-3，R1）。
+
+    频率类按 metric 显式锚定：draw_rate → global_draw_rate，
+    其余（hit_rate 等）→ global_hit_rate；斜率类 → 1.0。
+    draw_underestimation 切片（observed=实际平局率，baseline=预测
+    均值）收缩锚用 global_draw_rate（不再错锚 hit_rate）。
+    """
+    if stat.metric_type == "slope":
+        return 1.0
+    if stat.metric in ("draw_rate", "draw_underestimation"):
+        return aux.get("global_draw_rate")
+    return aux.get("global_hit_rate")
+
+
 def apply_slice_filters(
     stats: list[SliceStat],
     aux: dict[str, Any],
     *,
     config: SliceSigConfig | None = None,
 ) -> tuple[list[SignificantSlice], list[dict[str, Any]]]:
-    """§2 全套筛选：n → 效应量 → BH → L4 收缩 → （I² 门内）。
+    """§2 全套筛选：n/可溯源 → 效应量 → I² 门 → BH → L4 收缩。
 
     返回 (significant, not_significant)：不显著结构以可审计摘要
-    返回（调用方落盘，LLM 不可见）。联赛下钻仅当维度整体 I² >
-    i2_min 时才保留（否则联赛切片归 not_significant，reason
-    ``league_drilldown_blocked_low_i2`）。
+    返回（调用方落盘，LLM 不可见）。
+
+    - P1-1（R1）：斜率切片 member_markets 不可溯源（< min_n）→
+      进 LLM 前即拒，reason ``slope_members_unresolvable``（零
+      LLM 成本，无重复烧）；
+    - P2-2（R1）：BH 池 = **全候选切片**（所有候选的 p 值都进
+      池，含前置淘汰的切片 —— 契约 §2「全切片池统一」）；
+    - P2-5（R1）：BH 未通过的 eligible 切片以
+      ``bh_not_significant``（含 q 值）入 not_significant，绝不
+      从审计面消失；
+    - P3-①（R1）：I² 组池与 global 基准一致 —— 都用域内样本
+      （与频率切片同口径，见 candidate_pool 的 aux 生成）。
     """
     cfg = config or SliceSigConfig()
     eligible: list[SliceStat] = []
-    rejected: list[dict[str, Any]] = []
+    not_significant: list[dict[str, Any]] = []
     i2_map = aux.get("league_heterogeneity") or {}
 
-    for stat in stats:
-        reason = None
-        if stat.n < cfg.min_n:
-            reason = f"insufficient_n:{stat.n}<{cfg.min_n}"
-        else:
-            effect_min = _effect_min(stat, cfg)
-            raw_effect = abs(stat.observed - stat.baseline)
-            if raw_effect < effect_min:
-                reason = (
-                    f"effect_below_min:{raw_effect:.4f}<{effect_min}"
-                )
-        if reason is None and stat.dimension == "league":
-            i2 = i2_map.get("hit_rate" if stat.metric == "hit_rate" else "draw_rate")
-            if i2 is not None and i2 <= cfg.i2_min:
-                reason = f"league_drilldown_blocked_low_i2:{i2:.3f}"
-        entry = {
+    def _entry(stat: SliceStat, reason: str, **extra: Any) -> dict[str, Any]:
+        row = {
             "dimension": stat.dimension,
             "group": stat.group,
             "metric": stat.metric,
@@ -800,54 +922,72 @@ def apply_slice_filters(
             "baseline": round(stat.baseline, 6),
             "p_value": round(stat.p_value, 8),
             "metric_type": stat.metric_type,
-            "reason": reason or "below_bh_q",
+            "reason": reason,
         }
-        if reason is not None:
-            rejected.append(entry)
-        else:
-            stat.heterogeneity_i2 = (
-                i2_map.get(
-                    "hit_rate" if stat.metric == "hit_rate" else "draw_rate"
-                )
-                if stat.dimension == "league"
-                else None
-            )
-            eligible.append(entry)
-    # BH：全切片池统一 FDR —— 前置淘汰（n/效应量/I²）后 eligible
-    # 切片的 p 值成池做 step-up（淘汰切片的 p 值必然更大，不改变
-    # eligible 内的相对排序，池规模 = eligible 数）。
-    eligible_stats = [s for s in stats if s.n >= cfg.min_n]
-    if not eligible_stats:
-        return [], rejected
+        row.update(extra)
+        return row
+
+    # P2-2：BH 全池 —— 所有候选切片 p 值统一进池（前置淘汰不改
+    # BH 口径；淘汰切片的 p 值天然偏大，只可能让通过更难，
+    # 保守方向正确）。
     bh_flags = benjamini_hochberg(
-        [s.p_value for s in eligible_stats], q=cfg.bh_q
+        [s.p_value for s in stats], q=cfg.bh_q
     )
-    stat_pass = {id(s): f for s, f in zip(eligible_stats, bh_flags)}
-    significant: list[SignificantSlice] = []
-    # I² 门槛：联赛切片需要维度整体 I² > i2_min 才进入 BH 后段
-    eligible_i2_ok = [
-        s
-        for s in eligible_stats
-        if not (
-            s.dimension == "league"
-            and (
-                i2_map.get(
-                    "hit_rate" if s.metric == "hit_rate" else "draw_rate"
-                )
-                or 0
+    stat_pass = {id(s): f for s, f in zip(stats, bh_flags)}
+
+    for stat in stats:
+        reason: str | None = None
+        if stat.n < cfg.min_n:
+            reason = f"insufficient_n:{stat.n}<{cfg.min_n}"
+        elif (
+            stat.metric_type == "slope"
+            and len(stat.member_markets) < cfg.min_n
+        ):
+            # P1-1：斜率切片成员不可溯源 → 进 LLM 前置拦截
+            reason = "slope_members_unresolvable"
+        else:
+            effect_min = _effect_min(stat, cfg)
+            raw_effect = abs(stat.observed - stat.baseline)
+            if raw_effect < effect_min:
+                reason = f"effect_below_min:{raw_effect:.4f}<{effect_min}"
+        if reason is None and stat.dimension == "league":
+            i2 = i2_map.get(
+                "hit_rate" if stat.metric == "hit_rate" else "draw_rate"
             )
-            <= cfg.i2_min
-        )
-    ]
-    n_pass = 0
-    for stat in eligible_i2_ok:
-        if not stat_pass.get(id(stat)):
+            if i2 is not None and i2 <= cfg.i2_min:
+                reason = f"league_drilldown_blocked_low_i2:{i2:.3f}"
+        if reason is not None:
+            not_significant.append(_entry(stat, reason))
             continue
-        # L4 收缩：全局基准率
-        global_rate = aux.get(
-            "global_draw_rate" if stat.metric == "draw_rate" else "global_hit_rate"
+        if not stat_pass.get(id(stat)):
+            # P2-5：BH 败者显式入审计面（含 q 值）
+            not_significant.append(
+                _entry(
+                    stat,
+                    "bh_not_significant",
+                    q_value=round(
+                        _bh_adjusted_p(stat.p_value, stats), 8
+                    ),
+                )
+            )
+            continue
+        stat.heterogeneity_i2 = (
+            i2_map.get(
+                "hit_rate" if stat.metric == "hit_rate" else "draw_rate"
+            )
+            if stat.dimension == "league"
+            else None
         )
-        if global_rate is None:
+        eligible.append(stat)
+
+    significant: list[SignificantSlice] = []
+    for stat in eligible:
+        # L4 收缩：全局锚（P2-3 —— draw 系锚 global_draw_rate）
+        anchor = _global_anchor_for(stat, aux)
+        if anchor is None:
+            not_significant.append(
+                _entry(stat, "global_anchor_missing")
+            )
             continue
         if stat.metric_type == "slope":
             shrunk = shrinkage_estimate(
@@ -857,50 +997,55 @@ def apply_slice_filters(
         else:
             shrunk = shrinkage_estimate(
                 stat.n, stat.observed, global_n=aux.get("n_samples", stat.n),
-                global_estimate=global_rate, k=cfg.shrinkage_k,
+                global_estimate=anchor, k=cfg.shrinkage_k,
             )
         shrunk_effect = abs(
-            shrunk - (1.0 if stat.metric_type == "slope" else global_rate)
+            shrunk - (1.0 if stat.metric_type == "slope" else anchor)
         )
         if shrunk_effect < _effect_min(stat, cfg):
-            rejected.append(
-                {
-                    "dimension": stat.dimension,
-                    "group": stat.group,
-                    "metric": stat.metric,
-                    "n": stat.n,
-                    "observed": round(stat.observed, 6),
-                    "baseline": round(stat.baseline, 6),
-                    "p_value": round(stat.p_value, 8),
-                    "metric_type": stat.metric_type,
-                    "reason": "shrunk_below_min_after_l4",
-                    "shrunk_estimate": round(shrunk, 6),
-                }
+            not_significant.append(
+                _entry(
+                    stat,
+                    "shrunk_below_min_after_l4",
+                    shrunk_estimate=round(shrunk, 6),
+                )
             )
             continue
-        n_pass += 1
         significant.append(
             SignificantSlice(
                 stat=stat,
                 shrunk_estimate=shrunk,
                 shrunk_effect=shrunk_effect,
-                # q 值：BH-adjusted p（池上最小秩阈值）
-                q_value=_bh_adjusted_p(stat.p_value, eligible_stats),
+                # q 值：BH-adjusted p（标准后缀最小，见 _bh_adjusted_p）
+                q_value=_bh_adjusted_p(stat.p_value, stats),
                 raw_p=stat.p_value,
             )
         )
-    return significant, rejected
+    return significant, not_significant
 
 
 def _bh_adjusted_p(p: float, pool: list[SliceStat]) -> float:
-    """BH-adjusted p：p·m/rank（rank = 该 p 在池中的秩，同值保守）。"""
+    """BH-adjusted p（P2-1，R1）：标准后缀最小 adj。
+
+    adj(p(i)) = min_{j >= i} min(1, p(j)·m/j) —— 对排序后的池按
+    后缀取最小（保证单调性）。手算锚：池 p=[.001,.04,.05]，
+    m=3 → adj(.04) = min(.04·3/2, .05·3/3) = min(.06, .05) = .05。
+    同值取最早秩（保守）。
+    """
     ps = sorted(s.p_value for s in pool)
     m = len(ps)
+    if m == 0:
+        return 1.0
+    # 该 p 的秩：同值取最早（保守）
+    rank = 1
+    for i in range(m):
+        if ps[i] == p:
+            rank = i + 1
+            break
     adjusted = 1.0
-    for rank in range(m, 0, -1):
-        if ps[rank - 1] <= p:
-            adjusted = min(adjusted, ps[rank - 1] * m / rank)
-    return min(1.0, adjusted)
+    for j in range(rank, m + 1):
+        adjusted = min(adjusted, min(1.0, ps[j - 1] * m / j))
+    return adjusted
 
 
 # ---------------------------------------------------------------------------
@@ -947,8 +1092,24 @@ def representative_attribution_snippets(
 
 
 def _direction_for(stat: SliceStat) -> str:
-    """显著结构 → #302 direction（受控词表内，方向语义承载）。"""
+    """显著结构 → #302 direction（受控词表内，方向语义承载）。
+
+    P2-4（R1）：按 observed vs baseline 动态定向 —— draw_rate
+    高估（observed < baseline）时给 ``draw_risk_overestimated``
+    （词表外 → 校验层拒，与 validators 一致：fail-closed 扩词表
+    之外不臆造），映射为受控词表内的
+    ``variance_narrower_than_priced``（平局被高估 ≈ 结果分布被
+    收窄估计）；低估侧给 ``draw_risk_underestimated``。
+    """
     if stat.metric == "draw_rate":
+        return (
+            "draw_risk_underestimated"
+            if stat.observed > stat.baseline
+            else "variance_narrower_than_priced"
+        )
+    if stat.metric == "draw_underestimation":
+        # observed=实际平局率，baseline=预测均值：observed>baseline
+        # 即低估平局风险；反之模型高估平局 → 分布被收窄估计。
         return (
             "draw_risk_underestimated"
             if stat.observed > stat.baseline
@@ -974,11 +1135,15 @@ def build_slice_prompt(
     *,
     league: str | None,
     snippets: list[dict[str, Any]],
+    team_profile: str | None = None,
 ) -> str:
     """有界单次调用 prompt（市场盲：只有统计摘要 + 归因文本）。"""
     stat = sig.stat
     scene = DIMENSION_SCENE_TEMPLATES.get(stat.dimension, "derby")
     direction_hint = _direction_for(stat)
+    profile_line = (
+        f"team_profile: {team_profile}" if team_profile else ""
+    )
     snippet_lines = "\n".join(
         f"- [{sn['attribution_class']}] {sn['rationale']}" for sn in snippets
     ) or "(none available)"
@@ -1013,6 +1178,7 @@ def build_slice_prompt(
         "Frozen scenario fields (copy VERBATIM):",
         f"league: {league}",
         f"scene: {scene}",
+        profile_line,
         "",
         "Output STRICTLY one JSON object (no prose, no markdown "
         "fences) shaped as:",
@@ -1033,7 +1199,8 @@ def build_slice_prompt(
         "  },",
         '  "validation": {"method": "scenario_cohort", '
         f'"n_min": {DOMAIN_INSIGHT_N_MIN}, '
-        '"revalidate_every_days": 180}',
+        f'"revalidate_every_days": '
+        f'{(90 if team_profile else 180)}}}',
         "}",
         "",
         "Rules:",
@@ -1083,30 +1250,67 @@ SLICE_ORIGIN = "statistical_slice"
 _LESSON_ID_PREFIX = "sisl"
 
 
-def _evidence_items_for(stat: SliceStat) -> tuple[EvidenceChainItem, ...]:
+def _evidence_items_for(
+    stat: SliceStat,
+    settled_by_market: dict[str, dict[str, Any]] | None = None,
+) -> tuple[EvidenceChainItem, ...]:
     """切片成员市场的确定性证据链（mark/mark_data）。
 
-    - pre/post claim_ref：确定性哈希（成员市场 × 切片指标口径）；
-    - source_reliability：mark 命中归因文件 → professional_media，
-      否则 match_data（统计观测本身是数据侧证据）。
+    P3-⑧（R1）：claim_ref 哈希改用 domain_distiller 的真实口径 ——
+    ``compute_pre_match_claim_ref``（settled 行的 provenance）与
+    ``compute_post_match_claim_ref``（归因 artifact）；settled 行
+    不可得时退回内联确定性口径（切片成员 × 指标口径），保持
+    可审计可回溯（与 #302 对齐，审计可重算）。
     """
+    from trader.lessons.domain_distiller import (
+        compute_post_match_claim_ref,
+        compute_pre_match_claim_ref,
+    )
+
     items: list[EvidenceChainItem] = []
     for mid in stat.member_markets:
-        pre = {
-            "market_id": mid, "source": "settled_forecast_sample",
-            "decision_ts_ref": "trader.db:research_runs",
+        row = (settled_by_market or {}).get(mid)
+        attribution = {
+            "market_id": mid,
+            "attribution_class": "statistical_slice",
+            "post_match_evidence": [
+                {
+                    "post_match_claim": (
+                        f"slice {stat.dimension}/{stat.group}/"
+                        f"{stat.metric} member observation"
+                    ),
+                    "post_match_source_type": "match_data",
+                }
+            ],
         }
-        post = {
-            "market_id": mid, "source": "market_resolution",
-            "slice": f"{stat.dimension}/{stat.group}/{stat.metric}",
-        }
+        try:
+            if row is not None:
+                pre = compute_pre_match_claim_ref(row)
+                post = compute_post_match_claim_ref(attribution)
+            else:
+                raise KeyError(mid)
+        except (KeyError, TypeError):
+            pre_payload = {
+                "market_id": mid,
+                "source": "settled_forecast_sample",
+                "decision_ts_ref": "trader.db:research_runs",
+            }
+            post_payload = {
+                "market_id": mid,
+                "source": "market_resolution",
+                "slice": f"{stat.dimension}/{stat.group}/{stat.metric}",
+            }
+            pre = "sha256:" + sha256(
+                json.dumps(pre_payload, sort_keys=True).encode()
+            ).hexdigest()
+            post = "sha256:" + sha256(
+                json.dumps(post_payload, sort_keys=True).encode()
+            ).hexdigest()
         items.append(
             EvidenceChainItem(
                 market_id=mid,
-                pre_match_claim_ref="sha256:"
-                + sha256(json.dumps(pre, sort_keys=True).encode()).hexdigest(),
-                post_match_claim_ref="sha256:"
-                + sha256(json.dumps(post, sort_keys=True).encode()).hexdigest(),
+                pre_match_claim_ref=pre,
+                post_match_claim_ref=post,
                 source_reliability="match_data",
             )
         )
@@ -1188,7 +1392,9 @@ def run_slice_distill(
       缺省时只跑频率类；
     - ``--audit``：零写入（registry / watermark / significance
       落盘全跳过；drop 仍 journal —— 与 domain_distiller 的
-      P3-2 观测契约一致）；
+      P3-2 观测契约一致）；P3-⑤（R1）：audit 且未显式提供
+      distill_call 时跳过 default_distill_call 的真实 spawn
+      （零 LLM 成本，dry-run 仅审计筛选面）；
     - LLM 失败不落 watermark：同切片下次运行可重试（与
       domain_distiller 的 transient 语义一致 —— 这里没有归因
       文件级水位，幂等完全由 hypothesis fingerprint 承载）。
@@ -1272,8 +1478,19 @@ def _run_inner(
         _persist_sig_report(report, sig_dir, audit)
         return report.as_dict()
 
-    # §3 LLM 假设生成（有界）
-    call = distill_call or default_distill_call
+    # §3 LLM 假设生成（有界）；P3-⑤（R1）：audit 模式跳过
+    # default_distill_call 的真实 spawn（dry-run 零 LLM 成本）——
+    # 无显式 distill_call 且 audit 时用内联 no-op 桩（返回 reject
+    # 语义的空响应，记录 audit 拟调用数而不真烧 LLM）。
+    def _audit_reject(prompt: str) -> str:
+        return json.dumps({"reject": "audit_dry_run_no_llm"})
+
+    if distill_call is not None:
+        call = distill_call
+    elif audit:
+        call = _audit_reject
+    else:
+        call = default_distill_call
     registry = None if audit else LessonRegistry(Path(registry_root))
     reval_registry = registry or LessonRegistry(Path(registry_root))
 
@@ -1283,21 +1500,22 @@ def _run_inner(
             break
         stat = sig.stat
         key = f"{stat.dimension}/{stat.group}/{stat.metric}"
-        league = stat.group if stat.dimension == "league" else None
-        if league is None:
-            # 域内联赛默认（非联赛切片的 hypothesis 需要一个
-            # WAREHOUSE_LEAGUES 内的 league —— 取样本量最大的域内
-            # 联赛，无法确定时跳过该切片（fail-open））
-            by_league = _group_leagues(samples)
-            if not by_league:
-                report.drop(key, "no_domain_league_for_slice")
-                continue
-            league = max(by_league, key=lambda g: len(by_league[g]))
+        # P2-6（R1）：非联赛切片 league 冻结为全域占位常量
+        # （不再取样本量最大联赛 —— 避免数据面变化导致指纹漂移
+        # 与下游误收窄；注入侧对不可映射 league 宽检索）。
+        league = (
+            stat.group if stat.dimension == "league"
+            else SLICE_LEAGUE_PLACEHOLDER
+        )
+        # P1-2（R1）：切片组键进 fingerprint —— team_profile 冻结为
+        # slice:<dimension>:<group>，同维度同方向不同 group 永不合并。
+        team_profile = f"slice:{stat.dimension}:{stat.group}"
         snippets = representative_attribution_snippets(
             attributions_dir, stat
         )
         prompt = build_slice_prompt(
-            sig, league=league, snippets=snippets
+            sig, league=league, snippets=snippets,
+            team_profile=team_profile,
         )
         report.llm_calls += 1
         try:
@@ -1306,7 +1524,9 @@ def _run_inner(
             report.drop(key, f"llm_call_failed:{type(exc).__name__}")
             continue
 
-        parsed = _parse_hypothesis(raw, league, stat)
+        parsed = _parse_hypothesis(
+            raw, league, stat, team_profile=team_profile
+        )
         if parsed is None:
             report.drop(key, "llm_rejected_or_invalid")
             continue
@@ -1314,7 +1534,7 @@ def _run_inner(
         report.llm_proposals += 1
 
         # evidence_chain：切片成员（mark_data）∪ LLM 回传（同口径校验）
-        items = _evidence_items_for(stat)
+        items = _evidence_items_for(stat, settled_by_market)
         hypothesis = hypothesis.model_copy(
             update={"evidence_chain": items}
         )
@@ -1324,6 +1544,14 @@ def _run_inner(
             discovery={
                 "source": SLICE_ORIGIN,
                 "cutoff": as_of_iso,
+                # P2-7（R1）：同数据自证标注（Discovery 为 extra=forbid
+                # 冻结结构，标注入 source 尾注 + sig 报告）。
+                # in_sample：切片统计与 cohort gate 共用同一样本面
+                # （自证风险透明可审计）；holdout 验证留给 PR-3。
+                "discovery_window": (
+                    min((s.decision_ts for s in samples), default=as_of_iso),
+                    max((s.decision_ts for s in samples), default=as_of_iso),
+                ),
             },
             origin=SLICE_ORIGIN,
             created_at=as_of_iso,
@@ -1352,72 +1580,97 @@ def _run_inner(
             events = registry._load_events()
             tail = _existing_slice_chain_tail(events, fingerprint)
             if tail is not None:
-                merged_markets = {
-                    item["market_id"]
-                    for item in (tail.get("hypothesis") or {}).get(
-                        "evidence_chain"
-                    ) or []
-                }
-                new_markets = [
-                    m for m in stat.member_markets if m not in merged_markets
-                ]
-                if not new_markets:
-                    report.skipped.append(lesson_id)
-                    report.reason = "idempotent_no_new_markets"
-                    continue
-                # #269 语义：evidence 增长 → supersede 链延续
-                merged = list(
-                    (tail.get("hypothesis") or {}).get("evidence_chain") or []
-                )
-                known = {item["market_id"] for item in merged}
-                for item in _evidence_items_for(stat):
-                    if item.market_id not in known:
-                        merged.append(json.loads(item.model_dump_json()))
-                        known.add(item.market_id)
-                seq = 2
-                candidate = lesson
-                existing_ids = {
-                    e["payload"]["lesson"]["lesson_id"]
-                    for e in events
-                    if e["event_type"] == "lesson_created"
-                }
-                while candidate.lesson_id in existing_ids:
-                    candidate = lesson.model_copy(
-                        update={
-                            "lesson_id": (
-                                f"{_LESSON_ID_PREFIX}-{fingerprint[-12:]}-{seq}"
-                            )
-                        }
+                # P1-2（R1）：合并分支校验 group 一致 —— 链尾的
+                # team_profile（slice:<dimension>:<group>）必须与当前
+                # 切片一致；不一致说明同 fingerprint 的链是另一个
+                # group（理论上不可能：组键已进 fingerprint）→
+                # 不 merge，新建 lesson。
+                tail_profile = (
+                    (tail.get("hypothesis") or {}).get("scenario") or {}
+                ).get("team_profile")
+                if tail_profile != team_profile:
+                    registry.create_domain_insight_lesson(lesson)
+                    report.created.append(lesson_id)
+                    _record_cohort_validation(
+                        registry, lesson, settled_by_market, as_of_iso
                     )
-                    seq += 1
-                candidate = candidate.model_copy(
-                    update={
-                        "hypothesis": candidate.hypothesis.model_copy(
-                            update={
-                                "evidence_chain": tuple(
-                                    EvidenceChainItem.model_validate(item)
-                                    for item in merged
-                                )
-                            }
-                        ),
-                        "supersedes": tail["lesson_id"],
+                else:
+                    merged_markets = {
+                        item["market_id"]
+                        for item in (tail.get("hypothesis") or {}).get(
+                            "evidence_chain"
+                        ) or []
                     }
-                )
-                registry.create_domain_insight_lesson(candidate)
-                registry.supersede_lesson(
-                    tail["lesson_id"],
-                    superseded_by=candidate.lesson_id,
-                    reason="slice_evidence_growth",
-                    evidence={
-                        "fingerprint": fingerprint,
-                        "new_evidence_markets": len(new_markets),
-                    },
-                    at=as_of_iso,
-                )
-                report.created.append(candidate.lesson_id)
-                _record_cohort_validation(
-                    registry, candidate, settled_by_market, as_of_iso
-                )
+                    new_markets = [
+                        m for m in stat.member_markets
+                        if m not in merged_markets
+                    ]
+                    if not new_markets:
+                        report.skipped.append(lesson_id)
+                        report.reason = "idempotent_no_new_markets"
+                    else:
+                        # #269 语义：evidence 增长 → supersede 链延续
+                        merged = list(
+                            (tail.get("hypothesis") or {}).get(
+                                "evidence_chain"
+                            ) or []
+                        )
+                        known = {item["market_id"] for item in merged}
+                        for item in _evidence_items_for(
+                            stat, settled_by_market
+                        ):
+                            if item.market_id not in known:
+                                merged.append(
+                                    json.loads(item.model_dump_json())
+                                )
+                                known.add(item.market_id)
+                        seq = 2
+                        candidate = lesson
+                        existing_ids = {
+                            e["payload"]["lesson"]["lesson_id"]
+                            for e in events
+                            if e["event_type"] == "lesson_created"
+                        }
+                        while candidate.lesson_id in existing_ids:
+                            candidate = lesson.model_copy(
+                                update={
+                                    "lesson_id": (
+                                        f"{_LESSON_ID_PREFIX}-"
+                                        f"{fingerprint[-12:]}-{seq}"
+                                    )
+                                }
+                            )
+                            seq += 1
+                        candidate = candidate.model_copy(
+                            update={
+                                "hypothesis": candidate.hypothesis.model_copy(
+                                    update={
+                                        "evidence_chain": tuple(
+                                            EvidenceChainItem.model_validate(
+                                                item
+                                            )
+                                            for item in merged
+                                        )
+                                    }
+                                ),
+                                "supersedes": tail["lesson_id"],
+                            }
+                        )
+                        registry.create_domain_insight_lesson(candidate)
+                        registry.supersede_lesson(
+                            tail["lesson_id"],
+                            superseded_by=candidate.lesson_id,
+                            reason="slice_evidence_growth",
+                            evidence={
+                                "fingerprint": fingerprint,
+                                "new_evidence_markets": len(new_markets),
+                            },
+                            at=as_of_iso,
+                        )
+                        report.created.append(candidate.lesson_id)
+                        _record_cohort_validation(
+                            registry, candidate, settled_by_market, as_of_iso
+                        )
             else:
                 registry.create_domain_insight_lesson(lesson)
                 report.created.append(lesson_id)
@@ -1428,14 +1681,23 @@ def _run_inner(
     if report.reason is None and not report.created and not report.skipped:
         report.reason = "all_dropped"
     report.significant = [sig.summary() for sig in significant]
+    # P2-7（R1）：同数据自证标注 —— 切片统计与 cohort 验证共用同
+    # 一样本面（in_sample），门控行为不变；holdout 待 PR-3。
+    report.validation_scope = "in_sample"
     _persist_sig_report(report, sig_dir, audit)
     return report.as_dict()
 
 
 def _parse_hypothesis(
-    raw: str, league: str, stat: SliceStat
+    raw: str, league: str, stat: SliceStat,
+    *, team_profile: str | None = None,
 ) -> DomainInsightHypothesis | None:
-    """LLM raw → hypothesis（fail-closed per slice；reject → None）。"""
+    """LLM raw → hypothesis（fail-closed per slice；reject → None）。
+
+    P1-2（R1）：team_profile 冻结为 slice:<dimension>:<group> ——
+    切片组键进入 domain_insight_fingerprint 输入，同维度同方向
+    不同 group 永不合并。
+    """
     from trader.lessons.domain_distiller import _extract_json_block
 
     try:
@@ -1452,15 +1714,27 @@ def _parse_hypothesis(
         return None
     parsed["scenario"]["league"] = league
     parsed["scenario"]["scene"] = scene
+    parsed["scenario"]["team_profile"] = team_profile
     parsed["judgement"] = parsed.get("judgement") or {}
     if not isinstance(parsed["judgement"], dict):
         return None
     parsed["judgement"]["direction"] = direction
+    # P1-2（R1）：team_profile 非空 → 冻结时效锚 90 天
+    # （DOMAIN_INSIGHT_PROFILE_REVALIDATE_EVERY_DAYS，validators
+    # P2-2 白名单）
+    from trader.lessons.spec import (
+        DOMAIN_INSIGHT_PROFILE_REVALIDATE_EVERY_DAYS,
+    )
+
     parsed.setdefault(
         "validation",
         {"method": "scenario_cohort", "n_min": DOMAIN_INSIGHT_N_MIN,
          "revalidate_every_days": 180},
     )
+    if team_profile:
+        parsed["validation"]["revalidate_every_days"] = (
+            DOMAIN_INSIGHT_PROFILE_REVALIDATE_EVERY_DAYS
+        )
     try:
         return DomainInsightHypothesis.model_validate(parsed)
     except Exception:  # noqa: BLE001 — pydantic ValidationError
@@ -1503,7 +1777,6 @@ __all__ = [
     "MAX_ATTRIBUTION_SNIPPETS",
     "DIMENSION_SCENE_TEMPLATES",
     "DEFAULT_SLICE_SIG_DIR",
-    "COHORT_GATE_NOTE",
     "SliceSigConfig",
     "SigSample",
     "SliceStat",
