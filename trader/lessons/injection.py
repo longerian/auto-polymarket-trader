@@ -242,7 +242,18 @@ def _project_domain_insight(
     # the evidence weight behind each injected lesson. The
     # statistical (non-domain) channel carries no such artifact and
     # stays unchanged.
-    cohort = ((supporting or {}).get("stats") or {}).get("cohort") or {}
+    # R1-P1②: the two production writers disagree on shape —
+    # slice_significance._record_cohort_validation writes
+    # stats['cohort'], domain_distiller._cohort_gate_and_reasons
+    # writes stats['aux']['cohort']. Read BOTH shapes (direct key
+    # first, aux.cohort fallback) so every SUPPORTED judgement's
+    # own cohort counts reach the confidence annotation regardless
+    # of which writer recorded it. A missing/None hits cohort is
+    # still falsy → no confidence key (unchanged).
+    stats = (supporting or {}).get("stats") or {}
+    cohort = stats.get("cohort") or (stats.get("aux") or {}).get(
+        "cohort"
+    ) or {}
     projected: dict[str, Any] = {
         "lesson_id": entry.get("lesson_id"),
         "lesson_type": entry.get("lesson_type"),
