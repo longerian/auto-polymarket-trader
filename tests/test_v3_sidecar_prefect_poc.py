@@ -11782,6 +11782,83 @@ _V3_06E_PROJECTION_AFTER_SPAWN_INTENT = {
     "checkpoint_count": 3,
 }
 
+#: The frozen synthetic flow and sole-task name of the additive V3-06F
+#: spawn-attempt-request boundary — a distinct literal (never any
+#: earlier slice's name), mirroring the fixture module's own constant,
+#: so every earlier reader assertion stays exact.
+_V3_06F_FLOW_AND_TASK_NAME = (
+    "daily-review-sidecar-spawn-attempt-request"
+)
+
+#: The one importable V3-06F deployment entrypoint of the same single
+#: fixture module (the dedicated proof-gated spawn-attempt-request
+#: flow).
+_V3_06F_FLOW_ENTRYPOINT_ATTR = "v3_06f_request_spawn_attempt_flow"
+
+#: The additive V3-06F typed-port mode token of the test-owned request
+#: (the one-unit REQUESTED success row).
+_V3_06F_PORT_MODE = "request_spawn_attempt"
+
+#: The additive V3-06F lease-fence typed-port mode token of the
+#: test-owned request (the C4B1 zero-write fence rejection row; the
+#: port derives this row's requested time from the durable
+#: lease_until while both the preceding real C3C and C4A calls keep
+#: the request's valid leased instant).
+_V3_06F_FENCE_PORT_MODE = "request_spawn_attempt_lease_fence"
+
+#: The fixed REQUESTED classification literal of the frozen c4b1
+#: closed vocabulary (the one durable request state schema version 1
+#: authorizes; mirrored as a literal because no parent process
+#: imports the c4b1 module).
+_V3_06F_REQUESTED_STATE = "requested"
+
+#: The fixed exception class name of the one observed zero-write
+#: lease-fence rejection (the frozen c4b1 repository's own typed
+#: rejection class, mirrored as a literal for the same reason).
+_V3_06F_REJECTION_EXCEPTION_CLASS = "SidecarSpawnAttemptRejection"
+
+#: The fixed zero-write lease-fence rejection text the unchanged real
+#: c4b1 repository raises at the existing equality boundary — the
+#: frozen repository module's own fixed message, mirrored verbatim per
+#: the child programs' shared-literal discipline so the executor's
+#: bounded failure read compares one exact literal.
+_V3_06F_FENCE_REJECTION_TEXT = (
+    "the request requested_at must precede the parent job's "
+    "lease_until; equality at lease expiry cannot record"
+)
+
+#: The fixed opaque prefix of every derived spawn-attempt request id
+#: (the frozen c4b1 persistence contract's own literal, mirrored for
+#: the children's in-child shape checks; the id value itself stays
+#: exposed only as the non-secret durable request identifier it is).
+_V3_06F_ATTEMPT_ID_PREFIX = "drssar_"
+
+#: The fixed opaque prefix of every scene-bound c4a spawn-unit id (the
+#: frozen c4b1 persistence contract's own mirrored literal, identical
+#: to c4a's ``SIDECAR_SPAWN_UNIT_ID_PREFIX``), for the children's
+#: in-child shape checks of the selected-unit identifier.
+_V3_06F_UNIT_ID_PREFIX = "drssu_"
+
+#: The fixed one-based ordinal of the one synthetic descriptor unit
+#: whose REQUESTED fact the 06F boundary records (the seeded
+#: synthetic scene commits exactly one non-empty manifest, and the
+#: first unit of its ordered inventory is the single unit the request
+#: durably selects).
+_V3_06F_UNIT_ORDINAL = 1
+
+#: The frozen continuation-projection values of the durable prefix-3
+#: spawn-intent shape the 06F rows observe (identical to the 06E
+#: prefix-3 cell: both rows establish the same genuine committed
+#: sequence-3 baseline; no sequence-4 or later row ever exists in
+#: this slice).
+_V3_06F_PROJECTION_AFTER_SPAWN_INTENT = {
+    "action": "reconcile_or_prove_current_phase_effect",
+    "phase": "spawn",
+    "progress": "spawn_intent_committed",
+    "prerequisite": "none",
+    "checkpoint_count": 3,
+}
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -14147,6 +14224,8 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.application.sidecar_prepare_completion",
         # The one additive V3-06E module joins the same closed set too.
         "trader.application.sidecar_spawn_intent",
+        # The one additive V3-06F module joins the same closed set too.
+        "trader.application.sidecar_spawn_attempt_request",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14382,16 +14461,18 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     new_06d_modules = {"trader.application.sidecar_prepare_completion"}
     # The one additive V3-06E module joins the same closed set too.
     new_06e_modules = {"trader.application.sidecar_spawn_intent"}
+    # The one additive V3-06F module joins the same closed set too.
+    new_06f_modules = {"trader.application.sidecar_spawn_attempt_request"}
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
-    ) | new_06e_modules | {
+    ) | new_06e_modules | new_06f_modules | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
     }, sorted(trader_imports)
     # No trader import ever sits at module level: every one of the
-    # nine approved exact-module imports lives inside a function.
+    # ten approved exact-module imports lives inside a function.
     for node in tree.body:
         if isinstance(node, ast.Import):
             names = [alias.name for alias in node.names]
@@ -14555,14 +14636,14 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
     # The dedicated 06C flow: exactly one sole-task call, whose value
     # is the target of the flow's single assignment and the flow's
     # single return — the one bounded exposure channel of the fixed
-    # safe identifiers — and one of the fixture's exactly THREE
+    # safe identifiers — and one of the fixture's exactly FOUR
     # deliberate result-persistence opt-ins (the pinned runtime keeps
     # flow returns in memory by default): the additive 06D completion
-    # flow and the additive V3-06E spawn-intent flow persist their own
-    # fixed safe classification tuples through the same explicit
-    # rationale, so exactly these three flows' terminal states ever
-    # carry a persisted result the executor's single client read
-    # observes.
+    # flow, the additive V3-06E spawn-intent flow, and the additive
+    # V3-06F spawn-attempt-request flow persist their own fixed safe
+    # classification tuples through the same explicit rationale, so
+    # exactly these four flows' terminal states ever carry a persisted
+    # result the executor's single client read observes.
     flow_decorators = [
         node
         for node in tree.body
@@ -14600,6 +14681,11 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
         # result-persistence rationale (its own dedicated boundary
         # test pins its flow shape and safe tuple).
         "v3_06e_issue_spawn_intent_flow",
+        # The one additive V3-06F spawn-attempt-request flow joins the
+        # same closed persisting-flow set through the same explicit
+        # result-persistence rationale (its own dedicated boundary
+        # test below pins its flow shape and safe tuple).
+        "v3_06f_request_spawn_attempt_flow",
     ], persisting_flows
     flow_06c = functions["v3_06c_verify_prepare_effect_flow"]
     flow_task_calls = [
@@ -15633,6 +15719,481 @@ def test_v3_06e_fixture_boundary_is_frozen() -> None:
     ):
         assert _V3_06E_SPAWN_KEY_PREFIX in program
         assert _V3_06E_SPAWN_OPERATION_KEY_PREFIX in program
+
+
+def test_v3_06f_fixture_boundary_is_frozen() -> None:
+    # Static, runs everywhere (never imports the fixture module): the
+    # additive 06F proof-gated spawn-attempt-request boundary inside
+    # the one 06A fixture module stays frozen — the one new real
+    # module path (the c4b1 spawn-attempt-request module) joins the
+    # approved trader-import allowlist and nothing else, the dedicated
+    # 06F flow persists exactly its fixed safe classification/
+    # identifier tuple (the fixture's fourth deliberate
+    # result-persistence opt-in, the same explicit rationale as
+    # 06C/06D/06E) and calls its sole task exactly once returning
+    # exactly that task call, the sole task makes exactly one typed
+    # ``port.request_spawn_attempt`` call, the typed port method keeps
+    # the frozen 06A guard order before its one request-helper call
+    # and routes exactly the two 06F mode tokens to it, and the one
+    # request helper reconstructs only the named isolated store,
+    # constructs exactly one real c3b verifier, one real c3c service,
+    # one real c4a service, and one real c4b1 service, makes exactly
+    # one verify call over one ``VerifySidecarPrepareEffectRequest``,
+    # exactly one ``complete_prepare`` call whose single argument is
+    # one ``CompleteSidecarPrepareRequest`` construction, exactly one
+    # ``issue_spawn_intent`` call whose single argument is one
+    # ``IssueSidecarSpawnIntentRequest`` construction whose
+    # ``prepare_completion`` value is the bare original ``completion``
+    # object the c3c call returned, and exactly one
+    # ``request_spawn_attempt`` call whose single argument is one
+    # ``RequestSidecarSpawnAttempt`` construction whose
+    # ``spawn_intent_result`` value is the bare original ``result``
+    # object the c4a call returned and whose ``unit_ordinal`` value is
+    # the fixture's fixed one-based ordinal constant — never calling
+    # the repository's append, the producer, the assembler, the
+    # persistence service, any intent surface, the raw
+    # ``record_spawn_attempt``/``get_spawn_attempt`` repository ports,
+    # the module-private command mint, or any later provider/child
+    # surface itself. The helper's single derivation branch derives
+    # the C4B1 fence row's requested time from the strictly read
+    # durable ``baseline3.parent_job.lease_until`` (failing closed
+    # when the parent holds no lease) while both the preceding C3C and
+    # C4A calls always keep the request's parsed ``occurred_at`` — and
+    # its only return value is the fixed four-field safe tuple: the
+    # fixed ``requested`` classification plus the three minimum
+    # non-secret durable request identifiers (attempt id, request
+    # fingerprint, selected unit id). The audited children never open
+    # the c4b1 module (it runs only inside the flow-run process
+    # through this fixture), and both child programs mirror the fixed
+    # 06F literals their assertions rely on.
+    source = (
+        PROJECT_ROOT / _V3_06A_FIXTURE_RELATIVE_PATH
+    ).read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=_V3_06A_FIXTURE_RELATIVE_PATH)
+    functions = {
+        node.name: node
+        for node in ast.walk(tree)
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    # The frozen 06F surface literals.
+    assert '"daily-review-sidecar-spawn-attempt-request"' in source
+    assert (
+        'FIXTURE_06F_ENTRYPOINT_ATTR = '
+        '"v3_06f_request_spawn_attempt_flow"' in source
+    )
+    assert (
+        'PORT_MODE_REQUEST_SPAWN_ATTEMPT = "request_spawn_attempt"'
+        in source
+    )
+    assert '"request_spawn_attempt_lease_fence"' in source
+    assert "PORT_MODE_REQUEST_SPAWN_ATTEMPT" in ast.unparse(
+        functions["_load_request"]
+    )
+    # The fixed one-based unit ordinal constant of the single selected
+    # synthetic descriptor unit.
+    assert "_REQUEST_SPAWN_ATTEMPT_UNIT_ORDINAL = 1" in source
+    # The dedicated 06F flow: the fourth deliberate result-persistence
+    # opt-in persisting exactly the fixed safe classification/
+    # identifier tuple, exactly one sole-task call whose value is the
+    # target of the flow's single assignment and the flow's single
+    # return.
+    flow_06f_decorators = [
+        decorator
+        for decorator in functions[
+            "v3_06f_request_spawn_attempt_flow"
+        ].decorator_list
+        if isinstance(decorator, ast.Call)
+        and isinstance(decorator.func, ast.Attribute)
+        and decorator.func.attr == "flow"
+    ]
+    assert len(flow_06f_decorators) == 1, flow_06f_decorators
+    persist_keywords = [
+        keyword.value.value
+        for keyword in flow_06f_decorators[0].keywords
+        if keyword.arg == "persist_result"
+        and isinstance(keyword.value, ast.Constant)
+    ]
+    assert persist_keywords == [True], persist_keywords
+    flow_06f = functions["v3_06f_request_spawn_attempt_flow"]
+    flow_task_calls = [
+        node
+        for node in ast.walk(flow_06f)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "typed_sidecar_spawn_attempt_task"
+    ]
+    assert len(flow_task_calls) == 1, flow_task_calls
+    flow_returns = [
+        node for node in flow_06f.body if isinstance(node, ast.Return)
+    ]
+    assert len(flow_returns) == 1, flow_returns
+    assert isinstance(flow_returns[0].value, ast.Name), flow_returns
+    flow_task_assignments = [
+        node
+        for node in flow_06f.body
+        if isinstance(node, ast.Assign)
+        and node.value is flow_task_calls[0]
+    ]
+    assert len(flow_task_assignments) == 1, flow_task_assignments
+    assert [target.id for target in flow_task_assignments[0].targets] == [
+        flow_returns[0].value.id
+    ]
+    # The sole 06F task: exactly one ``port.request_spawn_attempt()``
+    # call on the injected port.
+    task_06f = functions["typed_sidecar_spawn_attempt_task"]
+    port_request_calls = [
+        node.lineno
+        for node in ast.walk(task_06f)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "request_spawn_attempt"
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "port"
+    ]
+    assert len(port_request_calls) == 1, port_request_calls
+    # The typed port method: the frozen 06A guard order (request load,
+    # genuine-Prefect-runtime proof) before the one request-helper
+    # call, with the exact two 06F mode tokens routing to it.
+    port_request = functions["request_spawn_attempt"]
+    load_calls = [
+        node.lineno
+        for node in ast.walk(port_request)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_load_request"
+    ]
+    guard_calls = [
+        node.lineno
+        for node in ast.walk(port_request)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_require_prefect_runtime_available"
+    ]
+    helper_calls = [
+        node.lineno
+        for node in ast.walk(port_request)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "_request_spawn_attempt_once"
+    ]
+    assert load_calls and guard_calls and helper_calls
+    assert max(load_calls) < min(helper_calls)
+    assert max(guard_calls) < min(helper_calls)
+    assert "PORT_MODE_REQUEST_SPAWN_ATTEMPT" in ast.unparse(port_request)
+    assert "PORT_MODE_REQUEST_SPAWN_ATTEMPT_LEASE_FENCE" in ast.unparse(
+        port_request
+    )
+    # The one request helper: exactly one store open of the proven
+    # request path, one real verifier construction, one verify call
+    # over one VerifySidecarPrepareEffectRequest, one real completion
+    # service construction and one complete_prepare call whose single
+    # argument is one CompleteSidecarPrepareRequest construction, one
+    # real issuance service construction and one issue_spawn_intent
+    # call whose single argument is one IssueSidecarSpawnIntentRequest
+    # construction, and one real request service construction and one
+    # request_spawn_attempt call whose single argument is one
+    # RequestSidecarSpawnAttempt construction — and none of the
+    # surfaces whose authority belongs to the services, the
+    # repository's raw request ports, the module-private command mint,
+    # or any later provider/child stage.
+    request_helper = functions["_request_spawn_attempt_once"]
+    store_opens = [
+        node.lineno
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "open"
+        and isinstance(node.func.value, ast.Name)
+        and node.func.value.id == "CandidateStore"
+    ]
+    assert len(store_opens) == 1, store_opens
+    verifier_constructions = [
+        node.lineno
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarPrepareEffectVerifier"
+    ]
+    assert len(verifier_constructions) == 1, verifier_constructions
+    verify_calls = [
+        node
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "verify_prepare_effect"
+    ]
+    assert len(verify_calls) == 1
+    verify_call = verify_calls[0]
+    assert isinstance(verify_call.func, ast.Attribute)
+    assert isinstance(verify_call.func.value, ast.Call)
+    assert isinstance(verify_call.func.value.func, ast.Name)
+    assert (
+        verify_call.func.value.func.id == "SidecarPrepareEffectVerifier"
+    )
+    assert len(verify_call.args) == 1
+    assert isinstance(verify_call.args[0], ast.Call)
+    assert isinstance(verify_call.args[0].func, ast.Name)
+    assert (
+        verify_call.args[0].func.id == "VerifySidecarPrepareEffectRequest"
+    )
+    completion_service_constructions = [
+        node.lineno
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarPrepareCompletionService"
+    ]
+    assert len(completion_service_constructions) == 1, (
+        completion_service_constructions
+    )
+    complete_calls = [
+        node
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "complete_prepare"
+    ]
+    assert len(complete_calls) == 1
+    complete_call = complete_calls[0]
+    assert len(complete_call.args) == 1
+    assert isinstance(complete_call.args[0], ast.Call)
+    assert isinstance(complete_call.args[0].func, ast.Name)
+    assert (
+        complete_call.args[0].func.id == "CompleteSidecarPrepareRequest"
+    )
+    issuance_service_constructions = [
+        node.lineno
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarSpawnIntentIssuanceService"
+    ]
+    assert len(issuance_service_constructions) == 1, (
+        issuance_service_constructions
+    )
+    issue_calls = [
+        node
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "issue_spawn_intent"
+    ]
+    assert len(issue_calls) == 1
+    issue_call = issue_calls[0]
+    assert len(issue_call.args) == 1
+    assert isinstance(issue_call.args[0], ast.Call)
+    assert isinstance(issue_call.args[0].func, ast.Name)
+    assert (
+        issue_call.args[0].func.id == "IssueSidecarSpawnIntentRequest"
+    )
+    issue_request_keywords = {
+        keyword.arg: keyword.value
+        for keyword in issue_call.args[0].keywords
+    }
+    assert set(issue_request_keywords) == {
+        "prepare_completion",
+        "expected_attempt_count",
+        "occurred_at",
+        "claim_token",
+    }, sorted(issue_request_keywords)
+    assert isinstance(
+        issue_request_keywords["prepare_completion"], ast.Name
+    )
+    assert issue_request_keywords["prepare_completion"].id == "completion"
+    completion_assignments = [
+        node
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Assign)
+        and node.value is complete_call
+    ]
+    assert len(completion_assignments) == 1, completion_assignments
+    assert [target.id for target in completion_assignments[0].targets] == [
+        "completion"
+    ]
+    request_service_constructions = [
+        node.lineno
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "SidecarSpawnAttemptRequestService"
+    ]
+    assert len(request_service_constructions) == 1, (
+        request_service_constructions
+    )
+    boundary_calls = [
+        node
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "request_spawn_attempt"
+    ]
+    assert len(boundary_calls) == 1
+    boundary_call = boundary_calls[0]
+    assert len(boundary_call.args) == 1
+    assert isinstance(boundary_call.args[0], ast.Call)
+    assert isinstance(boundary_call.args[0].func, ast.Name)
+    assert (
+        boundary_call.args[0].func.id == "RequestSidecarSpawnAttempt"
+    )
+    # The exact-original-C4A-result rule: the boundary request's
+    # ``spawn_intent_result`` value is the bare ``result`` name — the
+    # very object the one issue_spawn_intent call returned, assigned
+    # by the helper's own single assignment of that call — so no
+    # serialization, copy, reconstruction, or second object can stand
+    # between the c4a result and the c4b1 request; the unit ordinal is
+    # the fixture's fixed one-based constant.
+    boundary_request_keywords = {
+        keyword.arg: keyword.value
+        for keyword in boundary_call.args[0].keywords
+    }
+    assert set(boundary_request_keywords) == {
+        "spawn_intent_result",
+        "unit_ordinal",
+        "expected_attempt_count",
+        "requested_at",
+        "claim_token",
+    }, sorted(boundary_request_keywords)
+    assert isinstance(
+        boundary_request_keywords["spawn_intent_result"], ast.Name
+    )
+    assert (
+        boundary_request_keywords["spawn_intent_result"].id == "result"
+    )
+    assert ast.unparse(boundary_request_keywords["unit_ordinal"]) == (
+        "_REQUEST_SPAWN_ATTEMPT_UNIT_ORDINAL"
+    )
+    issue_assignments = [
+        node
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.Assign)
+        and node.value is issue_call
+    ]
+    assert len(issue_assignments) == 1, issue_assignments
+    assert [target.id for target in issue_assignments[0].targets] == [
+        "result"
+    ]
+    for banned_call in (
+        "append_checkpoint",
+        "produce_daily_review_prepare_facts",
+        "assemble_sidecar_prepare_manifest",
+        "SidecarPreparePersistenceService",
+        "persist_prepare",
+        "SidecarNextIntentIssuanceService",
+        "issue_next_intent",
+        "sidecar_spawn_completion",
+        "SidecarSpawnCompletion",
+        "record_spawn_attempt",
+        "get_spawn_attempt",
+        "_mint_spawn_attempt_command",
+        "begin_spawn_provider_attempt",
+        "sidecar_spawn_provider_outcome",
+        "sidecar_spawn_provider_reconciliation",
+        "sidecar_spawn_terminal_inventory",
+        "sidecar_child_claim_store",
+        "SidecarChildClaimStore",
+    ):
+        assert banned_call not in ast.unparse(request_helper), banned_call
+    # The helper's exact trader import set: the c3c completion module,
+    # the c3b proof module, the c4a spawn-intent module, the c4b1
+    # spawn-attempt-request module, and the real store module —
+    # nothing else.
+    helper_trader_imports = {
+        node.module
+        for node in ast.walk(request_helper)
+        if isinstance(node, ast.ImportFrom)
+        and (node.module or "").startswith("trader")
+    }
+    assert helper_trader_imports == {
+        "trader.application.sidecar_prepare_completion",
+        "trader.application.sidecar_prepare_effect_proof",
+        "trader.application.sidecar_spawn_attempt_request",
+        "trader.application.sidecar_spawn_intent",
+        "trader.persistence.store",
+    }, sorted(helper_trader_imports)
+    # The one derivation branch: the fence row's requested time is the
+    # strictly read durable lease_until of the prefix-3 baseline
+    # occurrence's parent job — never the request text — failing
+    # closed on an unleased parent, while both the preceding C3C and
+    # C4A calls always keep the request's parsed occurrence time. The
+    # helper's only port-mode conditional is this single branch: both
+    # modes otherwise share one unbranched code path.
+    helper_unparse = ast.unparse(request_helper)
+    assert (
+        helper_unparse.count("PORT_MODE_REQUEST_SPAWN_ATTEMPT_LEASE_FENCE")
+        == 1
+    ), "the request helper must carry exactly one fence branch"
+    assert (
+        "requested_at = occurred_at" in helper_unparse
+    ), "the success row must keep the request's parsed requested time"
+    assert (
+        "lease_until = baseline3.parent_job.lease_until" in helper_unparse
+    ), "the fence row must derive its requested time from the durable lease_until"
+    assert "if lease_until is None:" in helper_unparse, (
+        "the fence derivation must fail closed on an unleased parent"
+    )
+    assert "requested_at = lease_until" in helper_unparse
+    assert "occurred_at=occurred_at" in helper_unparse, (
+        "the C3C and C4A calls must keep the request's parsed "
+        "occurrence time directly"
+    )
+    # The helper's only return value: the fixed four-field safe
+    # classification/identifier tuple — the fixed ``requested``
+    # classification plus the attempt id, request fingerprint, and
+    # selected unit id of the one durable request — so neither the
+    # proof, the original completion object, the C4A result, the C4B1
+    # request, the persistence command, nor the full record crosses
+    # the port boundary.
+    helper_returns = [
+        node
+        for node in request_helper.body
+        if isinstance(node, ast.Return)
+    ]
+    assert len(helper_returns) == 1, helper_returns
+    return_value = helper_returns[0].value
+    assert isinstance(return_value, ast.Tuple), ast.unparse(return_value)
+    assert len(return_value.elts) == 4
+    assert [
+        ast.unparse(element) for element in return_value.elts
+    ] == [
+        "spawn_attempt.state",
+        "spawn_attempt.attempt_id",
+        "spawn_attempt.request_fingerprint",
+        "spawn_attempt.unit_id",
+    ], ast.unparse(return_value)
+    # The audited children never open the c4b1 module: the request
+    # service runs only inside the flow-run process through this
+    # fixture, so the exact module path stays refused by the 06A
+    # repository-open allowlist.
+    assert not _v3_06a_allowed_repo_open(
+        os.fspath(
+            PROJECT_ROOT
+            / "trader"
+            / "application"
+            / "sidecar_spawn_attempt_request.py"
+        )
+    )
+    # The two-way literal mirrors the executor child and both children
+    # rely on: the flow/task name and deployment entrypoint routing,
+    # the two mode tokens, the fixed REQUESTED classification the
+    # executor's bounded result read expects, the fixed rejection
+    # exception class of the zero-write fence row, and the attempt-id
+    # and unit-id prefixes behind the children's in-child shape
+    # booleans.
+    for literal in (
+        _V3_06F_FLOW_AND_TASK_NAME,
+        _V3_06F_FLOW_ENTRYPOINT_ATTR,
+        _V3_06F_PORT_MODE,
+        _V3_06F_FENCE_PORT_MODE,
+        _V3_06F_REJECTION_EXCEPTION_CLASS,
+    ):
+        assert literal in _V3_06A_EXECUTOR_CHILD_SOURCE, literal
+    assert 'attempt_state != "requested"' in _V3_06A_EXECUTOR_CHILD_SOURCE
+    for program in (
+        _V3_06A_EXECUTOR_CHILD_SOURCE,
+        _V3_06A_V3_READER_CHILD_SOURCE,
+    ):
+        assert _V3_06F_ATTEMPT_ID_PREFIX in program
+        assert _V3_06F_UNIT_ID_PREFIX in program
 
 
 def test_v3_06a_child_program_literals_stay_honest() -> None:
@@ -17295,6 +17856,8 @@ if mode not in (
     "complete-fence",
     "spawn-success",
     "spawn-fence",
+    "request-success",
+    "request-fence",
 ):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
@@ -17911,6 +18474,31 @@ _V3_06E_SPAWN_KEY_PREFIX = "drssik_"
 # process).
 _V3_06E_SPAWN_OPERATION_KEY_PREFIX = "drssop_"
 
+# The fixed zero-write lease-fence rejection text mirrored verbatim
+# from the frozen c4b1 repository's equality-boundary fixed message
+# (its only other use is the boolean equality below; the text is
+# compared, never stored, logged, or rendered; the c4b1 application
+# module itself runs only inside the flow-run process).
+_V3_06F_FENCE_REJECTION_TEXT = (
+    "the request requested_at must precede the parent job's "
+    "lease_until; equality at lease expiry cannot record"
+)
+
+# The fixed opaque prefix of every derived spawn-attempt request id
+# (the frozen c4b1 persistence contract's own literal, mirrored
+# verbatim per the child programs' shared-literal discipline) for the
+# in-child shape check below; unlike the checkpoint idempotency keys,
+# the attempt id is a non-secret durable request identifier the
+# executor's bounded result read observes by value and cross-checks
+# against the strict store reads.
+_V3_06F_ATTEMPT_ID_PREFIX = "drssar_"
+
+# The fixed opaque prefix of every scene-bound c4a spawn-unit id (the
+# frozen c4b1 persistence contract's own mirrored literal) for the
+# in-child shape check below; the selected unit id is a non-secret
+# durable request identifier the same bounded read observes by value.
+_V3_06F_UNIT_ID_PREFIX = "drssu_"
+
 
 def _open_v3_store():
     _install_v3_06a_namespace_stubs()
@@ -18003,15 +18591,18 @@ def _v3_setup_fixture():
             "complete-fence",
             "spawn-success",
             "spawn-fence",
+            "request-success",
+            "request-fence",
         ):
             # The additive V3-06B pre-schedule seed: once the RUNNING
             # job and occurrence exist, the persist-prepare, proof,
-            # completion, and spawn rows append exactly one prepare
-            # INTENT through the existing application service and the
-            # same synthetic constants the typed request later
-            # carries, so the persist, proof, completion, and spawn
-            # boundaries read their exact already existing sequence-1
-            # INTENT prefix. Every old mode skips this block untouched.
+            # completion, spawn, and request rows append exactly one
+            # prepare INTENT through the existing application service
+            # and the same synthetic constants the typed request later
+            # carries, so the persist, proof, completion, spawn, and
+            # request boundaries read their exact already existing
+            # sequence-1 INTENT prefix. Every old mode skips this
+            # block untouched.
             from trader.application.sidecar_intent_issuance import (
                 IssueSidecarNextIntentRequest,
                 SidecarNextIntentIssuanceService,
@@ -18041,21 +18632,23 @@ def _v3_setup_fixture():
                 "complete-fence",
                 "spawn-success",
                 "spawn-fence",
+                "request-success",
+                "request-fence",
             ):
                 # The additive V3-06C pre-schedule manifest seed: the
-                # proof, completion, and spawn rows additionally
-                # commit exactly one real c2b manifest BEFORE any
-                # Prefect run exists, through the same genuine
-                # producer/assembler/persistence-service chain the
-                # 06B flow-run path uses and the same deterministic
-                # synthetic capture the fixture mints — so the later
-                # proof's replay (every such row mints its proof over
-                # the identical bundle) reconstructs exactly this
-                # committed manifest (whose absence the controlled
-                # rejection row proves fail-closed). The bytes minted
-                # here are synthetic test fixture data bound to the
-                # exact durable scene; nothing here runs inside a
-                # Prefect context.
+                # proof, completion, spawn, and request rows
+                # additionally commit exactly one real c2b manifest
+                # BEFORE any Prefect run exists, through the same
+                # genuine producer/assembler/persistence-service chain
+                # the 06B flow-run path uses and the same
+                # deterministic synthetic capture the fixture mints —
+                # so the later proof's replay (every such row mints its
+                # proof over the identical bundle) reconstructs
+                # exactly this committed manifest (whose absence the
+                # controlled rejection row proves fail-closed). The
+                # bytes minted here are synthetic test fixture data
+                # bound to the exact durable scene; nothing here runs
+                # inside a Prefect context.
                 from trader.application.sidecar_prepare_assembler import (
                     DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
                     AssembleSidecarPrepareManifestRequest,
@@ -18173,6 +18766,75 @@ def _v3_setup_fixture():
         store.close()
 
 
+# The one bounded spawn-attempt selection window of this executor
+# (06F): set only by the success row's bounded result read — the
+# flow's one persisted safe tuple carries the selected unit id among
+# its three minimum non-secret durable request identifiers — and read
+# only by the strict spawn-attempt observation below. Every other mode
+# and every pre-run observation keeps it unset, so the observation
+# stays the fixed absent shape.
+_V3_SPAWN_ATTEMPT_UNIT_ID = None
+
+
+def _spawn_attempt_observation(repository):
+    # The strict one-row spawn-attempt observation (06F). Without a
+    # selected unit id — every earlier mode, the 06F fence row, and
+    # every pre-run observation — it stays the fixed absent shape;
+    # with one, the single strict ``get_spawn_attempt`` read fails
+    # closed on absence and exposes only fixed safe durable fields:
+    # the fixed ``requested`` classification, the attempt id, the
+    # request fingerprint, and the selected unit id (the three minimum
+    # non-secret durable request identifiers, with their in-child
+    # derived-key shape checks), plus the exact intent/descriptor/unit
+    # binding fields the parent's strict assertions cross-check
+    # against the durable checkpoint truth. No claim token, command,
+    # capability, payload text, or provider surface is ever exposed.
+    if _V3_SPAWN_ATTEMPT_UNIT_ID is None:
+        return {"present": False}
+    record = repository.get_spawn_attempt(
+        _V3_OCCURRENCE_ID, _V3_SPAWN_ATTEMPT_UNIT_ID
+    )
+    if record is None:
+        raise RuntimeError(
+            "the V3-06F selected spawn-attempt request row is absent "
+            "from the isolated store"
+        )
+    request = record.request
+    hex64 = set("0123456789abcdef")
+
+    def _derived_key_ok(key, prefix):
+        return (
+            type(key) is str
+            and key.startswith(prefix)
+            and len(key) == len(prefix) + 64
+            and set(key[len(prefix):]) <= hex64
+        )
+
+    return {
+        "present": True,
+        "state": request.state,
+        "attempt_id": request.attempt_id,
+        "request_fingerprint": request.request_fingerprint,
+        "unit_id": request.unit_id,
+        "attempt_id_shape_ok": _derived_key_ok(
+            request.attempt_id, _V3_06F_ATTEMPT_ID_PREFIX
+        ),
+        "unit_id_shape_ok": _derived_key_ok(
+            request.unit_id, _V3_06F_UNIT_ID_PREFIX
+        ),
+        "occurrence_id": request.occurrence_id,
+        "parent_job_id": request.parent_job_identity.job_id,
+        "intent_checkpoint_id": request.spawn_intent_checkpoint_id,
+        "intent_fingerprint": request.spawn_intent_fingerprint,
+        "descriptor_id": request.descriptor_id,
+        "descriptor_fingerprint": request.descriptor_fingerprint,
+        "descriptor_unit_count": request.descriptor_unit_count,
+        "unit_ordinal": request.unit_ordinal,
+        "authorized_attempt_count": request.authorized_attempt_count,
+        "requested_at": request.requested_at.isoformat(),
+    }
+
+
 def _v3_observe():
     _install_v3_06a_namespace_stubs()
     from trader.application.sidecar_intent_issuance import (
@@ -18194,6 +18856,9 @@ def _v3_observe():
         occurrence = store.sidecar_repository().get(_V3_OCCURRENCE_ID)
         manifest_record = store.sidecar_repository().get_prepare_manifest(
             _V3_OCCURRENCE_ID
+        )
+        spawn_attempt = _spawn_attempt_observation(
+            store.sidecar_repository()
         )
     finally:
         store.close()
@@ -18283,6 +18948,7 @@ def _v3_observe():
                 else manifest_record.manifest.manifest_fingerprint
             ),
         },
+        "spawn_attempt": spawn_attempt,
     }
 
 
@@ -18295,13 +18961,14 @@ def _write_request_file():
         # The two additive V3-06B persist-prepare mode rows carry
         # their own fixed port-mode tokens; every old mode keeps its
         # exact previous token pair below. The two additive V3-06D
-        # completion rows and the two additive V3-06E spawn rows carry
-        # their own tokens too, and ALL of them carry the same valid
-        # leased instant as occurred_at: the port's lease-fence branch
-        # derives that row's fence-target occurrence time from the
-        # strictly read durable lease_until instead of trusting this
-        # file, so the request text alone would have committed — the
-        # fence outcome proves the durable-lease derivation.
+        # completion rows, the two additive V3-06E spawn rows, and the
+        # two additive V3-06F request rows carry their own tokens too,
+        # and ALL of them carry the same valid leased instant as
+        # occurred_at: the port's lease-fence branch derives that row's
+        # fence-target time from the strictly read durable lease_until
+        # instead of trusting this file, so the request text alone
+        # would have committed — the fence outcome proves the
+        # durable-lease derivation.
         "port_mode": (
             "controlled_failure"
             if mode == "failure"
@@ -18323,6 +18990,10 @@ def _write_request_file():
             if mode == "spawn-success"
             else "issue_spawn_intent_lease_fence"
             if mode == "spawn-fence"
+            else "request_spawn_attempt"
+            if mode == "request-success"
+            else "request_spawn_attempt_lease_fence"
+            if mode == "request-fence"
             else "issue"
         ),
         "prefect_runtime": (
@@ -18394,6 +19065,14 @@ async def _main():
             # failure.
             "spawn-success",
             "spawn-fence",
+            # The 06F success row ends COMPLETED. The 06F fence row
+            # deliberately does NOT: the unchanged real c4b1 repository
+            # fence RAISES the typed SidecarSpawnAttemptRejection and
+            # the unchanged real c4b1 service propagates it (its only
+            # caught store category is SidecarStoreError), so the sole
+            # task and its flow terminate FAILED with no retry — the
+            # default branch below.
+            "request-success",
         )
         else "FAILED"
     )
@@ -18454,8 +19133,11 @@ async def _main():
             proof_mode = mode in ("proof-success", "proof-rejection")
             completion_mode = mode in ("complete-success", "complete-fence")
             spawn_mode = mode in ("spawn-success", "spawn-fence")
+            request_mode = mode in ("request-success", "request-fence")
             entrypoint_attr = (
-                "v3_06e_issue_spawn_intent_flow"
+                "v3_06f_request_spawn_attempt_flow"
+                if request_mode
+                else "v3_06e_issue_spawn_intent_flow"
                 if spawn_mode
                 else "v3_06d_complete_prepare_flow"
                 if completion_mode
@@ -18466,7 +19148,9 @@ async def _main():
                 else "v3_06a_typed_sidecar_flow"
             )
             fixture_flow_and_task_name = (
-                "daily-review-sidecar-spawn-intent"
+                "daily-review-sidecar-spawn-attempt-request"
+                if request_mode
+                else "daily-review-sidecar-spawn-intent"
                 if spawn_mode
                 else "daily-review-sidecar-prepare-completion"
                 if completion_mode
@@ -18501,7 +19185,9 @@ async def _main():
                         id=deployment_id,
                         flow_id=flow_id,
                         name=(
-                            "daily-review-sidecar-spawn-intent"
+                            "daily-review-sidecar-spawn-attempt-request"
+                            if request_mode
+                            else "daily-review-sidecar-spawn-intent"
                             if spawn_mode
                             else "daily-review-sidecar-prepare-completion"
                             if completion_mode
@@ -18724,7 +19410,9 @@ async def _main():
                 register_existing(
                     deployment_id,
                     (
-                        "daily-review-sidecar-spawn-intent"
+                        "daily-review-sidecar-spawn-attempt-request"
+                        if request_mode
+                        else "daily-review-sidecar-spawn-intent"
                         if spawn_mode
                         else "daily-review-sidecar-prepare-completion"
                         if completion_mode
@@ -19307,6 +19995,115 @@ async def _main():
                     "checkpoint_id": spawn_checkpoint_id,
                     "semantic_fingerprint": spawn_fingerprint,
                 }
+            if mode in ("request-success", "request-fence"):
+                # The one V3-06F operational observation window over
+                # the terminal flow-run state — the same held-loopback
+                # client read the earlier rows use. The success row
+                # resolves the flow's one persisted result — exactly
+                # the fixed four-field safe tuple the dedicated 06F
+                # flow persists: the fixed ``requested``
+                # classification plus the three minimum non-secret
+                # durable request identifiers (attempt id, request
+                # fingerprint, selected unit id) — records it, and
+                # selects the selected unit id for the strict
+                # spawn-attempt observation inside the post-run V3
+                # read below. The fence row resolves the terminal
+                # failure data and verifies the ONE fixed zero-write
+                # lease-fence rejection classification — the unchanged
+                # real c4b1 repository's own typed
+                # SidecarSpawnAttemptRejection carrying the frozen
+                # equality-boundary fixed text — observed ONLY as the
+                # fixed exception class name plus one boolean equality
+                # against the mirrored fixed literal. The exception
+                # object, its message, and any other state data never
+                # reach the payload or any log; the authoritative V3
+                # truth below stays the strict store reads, and any
+                # shape drift is a fixed-class stop.
+                from prefect.client.orchestration import get_client
+
+                with temporary_settings(
+                    {PREFECT_API_URL: runner_api_url}
+                ):
+                    async with get_client() as client:
+                        request_flow_run = await client.read_flow_run(
+                            uuid.UUID(
+                                payload["scheduled_run"]["flow_run_id"]
+                            )
+                        )
+                if mode == "request-success":
+                    request_result = await request_flow_run.state.result()
+                    if (
+                        type(request_result) is not tuple
+                        or len(request_result) != 4
+                        or any(
+                            type(request_item) is not str
+                            for request_item in request_result
+                        )
+                    ):
+                        raise RuntimeError(
+                            "the V3-06F request result is not the fixed "
+                            "safe four-field classification/identifier "
+                            "tuple"
+                        )
+                    (
+                        attempt_state,
+                        attempt_id,
+                        request_fingerprint,
+                        selected_unit_id,
+                    ) = request_result
+                    request_hex64 = set("0123456789abcdef")
+                    if (
+                        attempt_state != "requested"
+                        or not attempt_id.startswith(
+                            _V3_06F_ATTEMPT_ID_PREFIX
+                        )
+                        or len(attempt_id) != (
+                            len(_V3_06F_ATTEMPT_ID_PREFIX) + 64
+                        )
+                        or len(request_fingerprint) != 64
+                        or not set(request_fingerprint) <= request_hex64
+                        or not selected_unit_id.startswith(
+                            _V3_06F_UNIT_ID_PREFIX
+                        )
+                        or len(selected_unit_id) != (
+                            len(_V3_06F_UNIT_ID_PREFIX) + 64
+                        )
+                    ):
+                        raise RuntimeError(
+                            "a V3-06F durable request identifier "
+                            "carries an unexpected shape"
+                        )
+                    global _V3_SPAWN_ATTEMPT_UNIT_ID
+                    _V3_SPAWN_ATTEMPT_UNIT_ID = selected_unit_id
+                    payload["spawn_attempt_observation"] = {
+                        "state": attempt_state,
+                        "attempt_id": attempt_id,
+                        "request_fingerprint": request_fingerprint,
+                        "unit_id": selected_unit_id,
+                    }
+                else:
+                    rejection_result = (
+                        await request_flow_run.state.result(
+                            raise_on_failure=False
+                        )
+                    )
+                    if (
+                        type(rejection_result).__name__
+                        != "SidecarSpawnAttemptRejection"
+                        or str(rejection_result)
+                        != _V3_06F_FENCE_REJECTION_TEXT
+                    ):
+                        raise RuntimeError(
+                            "the V3-06F rejection classification is not "
+                            "the fixed zero-write lease-fence request "
+                            "rejection"
+                        )
+                    payload["request_rejection_observation"] = {
+                        "exception_class": (
+                            type(rejection_result).__name__
+                        ),
+                        "message_matches_fixed_text": True,
+                    }
             payload["v3_after"] = _v3_observe()
 
             _enter_stage("server-teardown")
@@ -19549,6 +20346,23 @@ _V3_06E_SPAWN_KEY_PREFIX = "drssik_"
 # module).
 _V3_06E_SPAWN_OPERATION_KEY_PREFIX = "drssop_"
 
+# The fixed opaque prefix of every derived spawn-attempt request id
+# (the frozen c4b1 persistence contract's own literal, mirrored
+# verbatim per the child programs' shared-literal discipline) for the
+# in-child shape boolean inside the strict spawn-attempt read below;
+# unlike the checkpoint idempotency keys, the attempt id is a
+# non-secret durable request identifier this independent reader
+# exposes by value and shape-checks in-child (this reader never
+# imports the c4b1 application module).
+_V3_06F_ATTEMPT_ID_PREFIX = "drssar_"
+
+# The fixed opaque prefix of every scene-bound c4a spawn-unit id (the
+# frozen c4b1 persistence contract's own mirrored literal) for the
+# same in-child shape boolean; the selected unit id is a non-secret
+# durable request identifier the same independent read exposes by
+# value and shape-checks in-child.
+_V3_06F_UNIT_ID_PREFIX = "drssu_"
+
 
 def _install_v3_06a_namespace_stubs():
     # The exact Codex-approved source loading (ADR section "Codex
@@ -19590,6 +20404,7 @@ def _table_counts():
                 "daily_review_sidecar_occurrences",
                 "daily_review_sidecar_checkpoints",
                 "daily_review_sidecar_prepare_manifests",
+                "daily_review_sidecar_spawn_attempt_requests",
             )
         }
     finally:
@@ -19625,16 +20440,109 @@ def _strict_read():
             and set(key[len(prefix):]) <= set("0123456789abcdef")
         )
 
+    # The one bounded spawn-attempt discovery read (06F): a read-only
+    # SQLite selection of only the selected-unit id column over the
+    # occurrence's request rows — the same direct read-only-URI
+    # discipline as the table counts above — deciding the single
+    # strict ``get_spawn_attempt`` key. More than one row for one
+    # occurrence fails closed here; global uniqueness is separately
+    # proven by the additive spawn-attempt table count.
+    spawn_attempt_connection = sqlite3.connect(
+        "file:" + str(v3_db_path) + "?mode=ro", uri=True
+    )
+    try:
+        spawn_attempt_unit_ids = [
+            row[0]
+            for row in spawn_attempt_connection.execute(
+                "select unit_id from "
+                "daily_review_sidecar_spawn_attempt_requests "
+                "where occurrence_id = ?",
+                (occurrence_id,),
+            ).fetchall()
+        ]
+    finally:
+        spawn_attempt_connection.close()
+    if len(spawn_attempt_unit_ids) > 1:
+        raise RuntimeError(
+            "the V3-06F strict reader found more than one "
+            "spawn-attempt request row for the occurrence"
+        )
     store = CandidateStore.open(v3_db_path)
     try:
         occurrence = store.sidecar_repository().get(occurrence_id)
         manifest = store.sidecar_repository().get_prepare_manifest(
             occurrence_id
         )
+        spawn_attempt = (
+            None
+            if not spawn_attempt_unit_ids
+            else store.sidecar_repository().get_spawn_attempt(
+                occurrence_id, spawn_attempt_unit_ids[0]
+            )
+        )
     finally:
         store.close()
     if occurrence is None:
         raise RuntimeError("the V3-06A isolated sidecar occurrence is absent")
+    if spawn_attempt_unit_ids and spawn_attempt is None:
+        raise RuntimeError(
+            "the V3-06F strict reader could not strictly decode the "
+            "one discovered spawn-attempt request row"
+        )
+    hex64 = set("0123456789abcdef")
+
+    def _derived_key_shape_ok(key, prefix):
+        return (
+            type(key) is str
+            and key.startswith(prefix)
+            and len(key) == len(prefix) + 64
+            and set(key[len(prefix):]) <= hex64
+        )
+
+    spawn_attempt_observation = (
+        {"present": False}
+        if spawn_attempt is None
+        else {
+            "present": True,
+            "state": spawn_attempt.request.state,
+            "attempt_id": spawn_attempt.request.attempt_id,
+            "request_fingerprint": (
+                spawn_attempt.request.request_fingerprint
+            ),
+            "unit_id": spawn_attempt.request.unit_id,
+            "attempt_id_shape_ok": _derived_key_shape_ok(
+                spawn_attempt.request.attempt_id,
+                _V3_06F_ATTEMPT_ID_PREFIX,
+            ),
+            "unit_id_shape_ok": _derived_key_shape_ok(
+                spawn_attempt.request.unit_id, _V3_06F_UNIT_ID_PREFIX
+            ),
+            "occurrence_id": spawn_attempt.request.occurrence_id,
+            "parent_job_id": (
+                spawn_attempt.request.parent_job_identity.job_id
+            ),
+            "intent_checkpoint_id": (
+                spawn_attempt.request.spawn_intent_checkpoint_id
+            ),
+            "intent_fingerprint": (
+                spawn_attempt.request.spawn_intent_fingerprint
+            ),
+            "descriptor_id": spawn_attempt.request.descriptor_id,
+            "descriptor_fingerprint": (
+                spawn_attempt.request.descriptor_fingerprint
+            ),
+            "descriptor_unit_count": (
+                spawn_attempt.request.descriptor_unit_count
+            ),
+            "unit_ordinal": spawn_attempt.request.unit_ordinal,
+            "authorized_attempt_count": (
+                spawn_attempt.request.authorized_attempt_count
+            ),
+            "requested_at": (
+                spawn_attempt.request.requested_at.isoformat()
+            ),
+        }
+    )
     projection = project_daily_review_sidecar_continuation(occurrence)
     parent = occurrence.parent_job
     return {
@@ -19710,6 +20618,7 @@ def _strict_read():
                 else None
             ),
         },
+        "spawn_attempt": spawn_attempt_observation,
         "continuation": {
             "action": projection.action.value,
             "phase": projection.phase.value,
@@ -20104,6 +21013,8 @@ def _run_v3_06a_typed_port_scenario(
         "complete-fence",
         "spawn-success",
         "spawn-fence",
+        "request-success",
+        "request-fence",
     ):
         assert v3_before["checkpoint_count"] == 0
         assert v3_before["checkpoints"] == []
@@ -20122,6 +21033,8 @@ def _run_v3_06a_typed_port_scenario(
             "complete-fence",
             "spawn-success",
             "spawn-fence",
+            "request-success",
+            "request-fence",
         ):
             # The additive V3-06C pre-schedule seed: the proof,
             # completion, and spawn rows start from the already-issued
@@ -20136,6 +21049,10 @@ def _run_v3_06a_typed_port_scenario(
             )
         else:
             assert v3_before["manifest"]["present"] is False
+    # No mode ever seeds a durable spawn-attempt request row: the
+    # pre-run strict spawn-attempt observation is the fixed absent
+    # shape everywhere (the 06F success row alone changes it below).
+    assert v3_before["spawn_attempt"] == {"present": False}
     assert v3_before["parent"] == _V3_06A_EXPECTED_V3_PARENT
     expect_intent = expected_terminal_state_type == (
         _V3_06A_TERMINAL_STATE_TYPE
@@ -20416,6 +21333,297 @@ def _run_v3_06a_typed_port_scenario(
         assert spawn_observation["semantic_fingerprint"] == (
             _V3_06E_ABSENT_IDENTIFIER
         )
+    elif mode == "request-success":
+        # The V3-06F spawn-attempt-request success row: the identical
+        # genuine prefix-3 baseline of the 06E success row — the
+        # unchanged sequence-1 intent row, the one legal sequence-2
+        # C3C completion, and the one legal sequence-3 C4A spawn
+        # intent, both prerequisite writes made inside the same task
+        # process over the same genuine c3b proof — plus exactly ONE
+        # C4B1 immutable REQUESTED row for the single synthetic
+        # descriptor unit (one-based ordinal 1). The strictly observed
+        # durable request carries the fixed ``requested``
+        # classification, the derived attempt id and request
+        # fingerprint, and the scene-bound selected unit id with both
+        # derived-key shapes, and binds exactly the durable
+        # sequence-3 intent (checkpoint id and fingerprint), the
+        # descriptor the sequence-3 evidence itself carries
+        # (id/fingerprint at evidence index 4, total unit count 1),
+        # the occurrence and its parent job, the attempt-one
+        # authorization, and the request's fixed UTC instant. REQUESTED
+        # stays precise: the row records only that the boundary
+        # durably selected and fenced the one unit for a later
+        # executor — no provider call, acceptance, rejection,
+        # retryability, or execution is asserted. Never a second
+        # request row, a child DomainJob, or a sequence-4 or later
+        # row: the continuation projection is exactly the deterministic
+        # prefix-3 cell, the DomainJob keeps its exact
+        # identity/attempt/lease facts (the global parent equality
+        # below), the semantic outcome stays absent (never GREEN), and
+        # the flow's only exposure — the fixed safe
+        # classification/identifier tuple — binds exactly the same
+        # durable request identifiers the strict store reads observe.
+        assert v3_after["checkpoint_count"] == 3
+        intent_row, completed_row, spawn_row = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert completed_row["predecessor_fingerprint"] == (
+            intent_row["semantic_fingerprint"]
+        )
+        assert completed_row["operation_key_shape_ok"] is True
+        assert completed_row["completion_key_shape_ok"] is True
+        assert completed_row["checkpoint_id"]
+        completed_evidence = completed_row["evidence"]
+        assert len(completed_evidence) == 3
+        assert completed_evidence[1] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert spawn_row["sequence"] == 3
+        assert spawn_row["phase"] == "spawn"
+        assert spawn_row["kind"] == "intent"
+        assert spawn_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert spawn_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert spawn_row["authorized_attempt_count"] == 1
+        assert spawn_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert spawn_row["predecessor_checkpoint_id"] == (
+            completed_row["checkpoint_id"]
+        )
+        assert spawn_row["predecessor_fingerprint"] == (
+            completed_row["semantic_fingerprint"]
+        )
+        assert spawn_row["operation_key_shape_ok"] is True
+        assert spawn_row["spawn_key_shape_ok"] is True
+        assert spawn_row["checkpoint_id"]
+        assert len(spawn_row["semantic_fingerprint"]) == 64
+        assert set(spawn_row["semantic_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        spawn_evidence = spawn_row["evidence"]
+        assert len(spawn_evidence) == 5
+        assert spawn_evidence[0] == {
+            "ref": completed_row["checkpoint_id"],
+            "sha256": completed_row["semantic_fingerprint"],
+        }
+        assert spawn_evidence[1] == completed_evidence[0]
+        assert spawn_evidence[2] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert spawn_evidence[3] == completed_evidence[2]
+        assert spawn_evidence[4]["ref"].startswith(
+            _V3_06E_DESCRIPTOR_ID_PREFIX
+        )
+        assert len(spawn_evidence[4]["ref"]) == (
+            len(_V3_06E_DESCRIPTOR_ID_PREFIX) + 64
+        )
+        assert len(spawn_evidence[4]["sha256"]) == 64
+        assert set(spawn_evidence[4]["sha256"]) <= set("0123456789abcdef")
+        assert v3_after["manifest"] == v3_before["manifest"]
+        assert v3_after["manifest"]["present"] is True
+        assert v3_after["continuation"] == _V3_06F_PROJECTION_AFTER_SPAWN_INTENT
+        spawn_attempt = v3_after["spawn_attempt"]
+        assert spawn_attempt["present"] is True
+        assert set(spawn_attempt) == {
+            "present",
+            "state",
+            "attempt_id",
+            "request_fingerprint",
+            "unit_id",
+            "attempt_id_shape_ok",
+            "unit_id_shape_ok",
+            "occurrence_id",
+            "parent_job_id",
+            "intent_checkpoint_id",
+            "intent_fingerprint",
+            "descriptor_id",
+            "descriptor_fingerprint",
+            "descriptor_unit_count",
+            "unit_ordinal",
+            "authorized_attempt_count",
+            "requested_at",
+        }
+        assert spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
+        assert spawn_attempt["attempt_id"].startswith(
+            _V3_06F_ATTEMPT_ID_PREFIX
+        )
+        assert len(spawn_attempt["attempt_id"]) == (
+            len(_V3_06F_ATTEMPT_ID_PREFIX) + 64
+        )
+        assert set(spawn_attempt["attempt_id"][
+            len(_V3_06F_ATTEMPT_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
+        assert spawn_attempt["attempt_id_shape_ok"] is True
+        assert len(spawn_attempt["request_fingerprint"]) == 64
+        assert set(spawn_attempt["request_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        assert spawn_attempt["unit_id"].startswith(_V3_06F_UNIT_ID_PREFIX)
+        assert len(spawn_attempt["unit_id"]) == (
+            len(_V3_06F_UNIT_ID_PREFIX) + 64
+        )
+        assert set(spawn_attempt["unit_id"][
+            len(_V3_06F_UNIT_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
+        assert spawn_attempt["unit_id_shape_ok"] is True
+        assert spawn_attempt["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert spawn_attempt["parent_job_id"] == _V3_06A_JOB_ID
+        assert spawn_attempt["intent_checkpoint_id"] == (
+            spawn_row["checkpoint_id"]
+        )
+        assert spawn_attempt["intent_fingerprint"] == (
+            spawn_row["semantic_fingerprint"]
+        )
+        assert spawn_attempt["descriptor_id"] == spawn_evidence[4]["ref"]
+        assert spawn_attempt["descriptor_fingerprint"] == (
+            spawn_evidence[4]["sha256"]
+        )
+        assert spawn_attempt["descriptor_unit_count"] == 1
+        assert spawn_attempt["unit_ordinal"] == _V3_06F_UNIT_ORDINAL
+        assert spawn_attempt["authorized_attempt_count"] == 1
+        assert spawn_attempt["requested_at"] == (
+            _V3_06A_OCCURRED_AT.isoformat()
+        )
+        spawn_attempt_observation = executor_payload[
+            "spawn_attempt_observation"
+        ]
+        assert set(spawn_attempt_observation) == {
+            "state",
+            "attempt_id",
+            "request_fingerprint",
+            "unit_id",
+        }
+        assert spawn_attempt_observation["state"] == (
+            spawn_attempt["state"]
+        )
+        assert spawn_attempt_observation["attempt_id"] == (
+            spawn_attempt["attempt_id"]
+        )
+        assert spawn_attempt_observation["request_fingerprint"] == (
+            spawn_attempt["request_fingerprint"]
+        )
+        assert spawn_attempt_observation["unit_id"] == (
+            spawn_attempt["unit_id"]
+        )
+    elif mode == "request-fence":
+        # The zero-write V3-06F C4B1 lease-fence row, with the
+        # distinction explicit: the durable chain ends at exactly
+        # THREE rows because the sequence-2 C3C completion and the
+        # sequence-3 C4A spawn intent are the genuine preceding writes
+        # the real services made INSIDE the same task process over the
+        # same genuine c3b proof — the C4B1 request itself made ZERO
+        # writes. The unchanged sequence-1 intent row, the legal C3C
+        # sequence-2 shape, the legal C4A sequence-3 shape (the exact
+        # predecessor pair, attempt-one authorization, both minted key
+        # shapes, and the fixed five-entry evidence whose descriptor
+        # entry the absent request would have had to bind), the one
+        # committed manifest identity, and the Kernel continuation
+        # projection — exactly the deterministic prefix-3 cell — all
+        # stand as the C4B1 baseline; the strict spawn-attempt
+        # observation is the fixed absent shape and the fresh strict
+        # reader independently proves the spawn-attempt table holds
+        # ZERO rows below. The port derived this row's requested time
+        # from the strictly read durable lease_until, so the unchanged
+        # real repository fence inside the unchanged real c4b1 service
+        # alone rejected at the existing equality boundary
+        # (``requested_at == lease_until``) with no grace window: the
+        # typed SidecarSpawnAttemptRejection propagated unchanged, and
+        # the sole task and its flow terminated FAILED with no retry.
+        # The flow's only failure-surface observation is the one fixed
+        # classification — the fixed exception class name plus the
+        # boolean fixed-text equality, never the exception object or
+        # message; Prefect FAILED is operational evidence only.
+        assert v3_after["checkpoint_count"] == 3
+        intent_row, completed_row, spawn_row = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert completed_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert completed_row["authorized_attempt_count"] == 1
+        assert completed_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert completed_row["predecessor_fingerprint"] == (
+            intent_row["semantic_fingerprint"]
+        )
+        assert completed_row["operation_key_shape_ok"] is True
+        assert completed_row["completion_key_shape_ok"] is True
+        assert completed_row["checkpoint_id"]
+        assert len(completed_row["semantic_fingerprint"]) == 64
+        assert set(completed_row["semantic_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        completed_evidence = completed_row["evidence"]
+        assert len(completed_evidence) == 3
+        assert completed_evidence[1] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert spawn_row["sequence"] == 3
+        assert spawn_row["phase"] == "spawn"
+        assert spawn_row["kind"] == "intent"
+        assert spawn_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert spawn_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert spawn_row["authorized_attempt_count"] == 1
+        assert spawn_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert spawn_row["predecessor_checkpoint_id"] == (
+            completed_row["checkpoint_id"]
+        )
+        assert spawn_row["predecessor_fingerprint"] == (
+            completed_row["semantic_fingerprint"]
+        )
+        assert spawn_row["operation_key_shape_ok"] is True
+        assert spawn_row["spawn_key_shape_ok"] is True
+        assert spawn_row["checkpoint_id"]
+        assert len(spawn_row["semantic_fingerprint"]) == 64
+        assert set(spawn_row["semantic_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        spawn_evidence = spawn_row["evidence"]
+        assert len(spawn_evidence) == 5
+        assert spawn_evidence[0] == {
+            "ref": completed_row["checkpoint_id"],
+            "sha256": completed_row["semantic_fingerprint"],
+        }
+        assert spawn_evidence[1] == completed_evidence[0]
+        assert spawn_evidence[2] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert spawn_evidence[3] == completed_evidence[2]
+        assert spawn_evidence[4]["ref"].startswith(
+            _V3_06E_DESCRIPTOR_ID_PREFIX
+        )
+        assert len(spawn_evidence[4]["ref"]) == (
+            len(_V3_06E_DESCRIPTOR_ID_PREFIX) + 64
+        )
+        assert len(spawn_evidence[4]["sha256"]) == 64
+        assert set(spawn_evidence[4]["sha256"]) <= set("0123456789abcdef")
+        assert v3_after["manifest"] == v3_before["manifest"]
+        assert v3_after["manifest"]["present"] is True
+        assert v3_after["continuation"] == _V3_06F_PROJECTION_AFTER_SPAWN_INTENT
+        assert v3_after["spawn_attempt"] == {"present": False}
+        request_rejection_observation = executor_payload[
+            "request_rejection_observation"
+        ]
+        assert set(request_rejection_observation) == {
+            "exception_class",
+            "message_matches_fixed_text",
+        }
+        assert request_rejection_observation["exception_class"] == (
+            _V3_06F_REJECTION_EXCEPTION_CLASS
+        )
+        assert request_rejection_observation[
+            "message_matches_fixed_text"
+        ] is True
     elif expect_intent:
         assert v3_after["checkpoint_count"] == 1
         (v3_row,) = v3_after["checkpoints"]
@@ -20581,6 +21789,11 @@ def _run_v3_06a_typed_port_scenario(
         assert v3_after["occurrence_digest"] == (
             v3_before["occurrence_digest"]
         )
+    if mode != "request-success":
+        # Only the 06F success row ever crosses the C4B1 request
+        # boundary: every other mode's post-run strict spawn-attempt
+        # observation stays the fixed absent shape.
+        assert v3_after["spawn_attempt"] == {"present": False}
     assert v3_after["parent"] == v3_before["parent"]
     assert v3_after["parent_digest"] == v3_before["parent_digest"]
     assert v3_after["parent"]["job_id"] == _V3_06A_JOB_ID
@@ -20605,6 +21818,16 @@ def _run_v3_06a_typed_port_scenario(
         # observation; every other mode's executor payload never
         # exposes one.
         assert "spawn_observation" not in executor_payload
+    if mode != "request-success":
+        # Only the 06F success row ever carries a spawn-attempt-surface
+        # observation; every other mode's executor payload never
+        # exposes one.
+        assert "spawn_attempt_observation" not in executor_payload
+    if mode != "request-fence":
+        # Only the 06F fence row ever carries the request-rejection
+        # observation; every other mode's executor payload never
+        # exposes one.
+        assert "request_rejection_observation" not in executor_payload
 
     # The fresh post-exit Prefect reader: the frozen 05F safe surface
     # over this row's operational store — identity, names, terminal
@@ -20618,7 +21841,9 @@ def _run_v3_06a_typed_port_scenario(
     assert prefect_reader_payload["socket_events"] == []
     assert prefect_reader_payload["credential_names_scrubbed"] == []
     expected_flow_task_name = (
-        _V3_06E_FLOW_AND_TASK_NAME
+        _V3_06F_FLOW_AND_TASK_NAME
+        if mode in ("request-success", "request-fence")
+        else _V3_06E_FLOW_AND_TASK_NAME
         if mode in ("spawn-success", "spawn-fence")
         else _V3_06D_FLOW_AND_TASK_NAME
         if mode in ("complete-success", "complete-fence")
@@ -20704,6 +21929,13 @@ def _run_v3_06a_typed_port_scenario(
     assert v3_reader_payload["checkpoints"] == v3_after["checkpoints"]
     assert v3_reader_payload["continuation"] == v3_after["continuation"]
     assert v3_reader_payload["manifest"] == v3_after["manifest"]
+    # The independent strict reader's own spawn-attempt observation —
+    # the bounded read-only unit-id discovery plus the one strict
+    # ``get_spawn_attempt`` decode inside its own reopened store —
+    # agrees with the executor's strict observation exactly: the fixed
+    # absent shape everywhere except the 06F success row's one
+    # full-shape REQUESTED fact.
+    assert v3_reader_payload["spawn_attempt"] == v3_after["spawn_attempt"]
     assert v3_reader_payload["second_read_identical"] is True
     assert v3_reader_payload["table_counts_before"] == (
         v3_reader_payload["table_counts_after"]
@@ -20728,9 +21960,19 @@ def _run_v3_06a_typed_port_scenario(
             "complete-fence",
             "spawn-success",
             "spawn-fence",
+            "request-success",
+            "request-fence",
         )
         else 0
     )
+    # The uniqueness proof of the one durable C4B1 request fact, from
+    # the independent fresh reader's own read-only table count: exactly
+    # one row on the 06F success row — including zero on the 06F fence
+    # row, the reader-side half of the C4B1 zero-write proof whose
+    # other half is the unchanged three-row checkpoint prefix above.
+    assert v3_reader_payload["table_counts_before"][
+        "daily_review_sidecar_spawn_attempt_requests"
+    ] == (1 if mode == "request-success" else 0)
     assert v3_reader_payload["socket_events"] == []
     assert v3_reader_payload["credential_names_scrubbed"] == []
     _v3_06a_assert_allowed_repo_opens(v3_reader_payload["repo_opens"])
@@ -21091,6 +22333,135 @@ def _run_v3_06a_typed_port_scenario(
         assert reader_completed_row["semantic_fingerprint"] == (
             v3_after["checkpoints"][1]["semantic_fingerprint"]
         )
+    elif mode in ("request-success", "request-fence"):
+        # The 06F rows' strict reader agrees on the exact three-row
+        # prefix — the unchanged sequence-1 intent row, the one legal
+        # C3C sequence-2 completion bound to it, and the one legal C4A
+        # sequence-3 (spawn, intent) row bound to that completion —
+        # with the same explicit distinction both rows carry: the
+        # sequence-2 and sequence-3 rows are the genuine preceding
+        # writes made inside the task process, and the C4B1 request
+        # boundary added no checkpoint on either row. On the success
+        # row the reader's own independent spawn-attempt observation —
+        # its bounded unit-id discovery plus its own strict
+        # ``get_spawn_attempt`` decode over its own reopened store —
+        # additionally binds the one REQUESTED row's intent binding
+        # and descriptor binding to exactly the reader's own sequence-3
+        # row and its own descriptor evidence entry.
+        (
+            reader_intent_row,
+            reader_completed_row,
+            reader_spawn_row,
+        ) = v3_reader_payload["checkpoints"]
+        assert reader_intent_row["sequence"] == 1
+        assert reader_intent_row["phase"] == "prepare"
+        assert reader_intent_row["kind"] == "intent"
+        assert reader_intent_row["checkpoint_id"] == (
+            v3_after["checkpoints"][0]["checkpoint_id"]
+        )
+        assert reader_intent_row["semantic_fingerprint"] == (
+            v3_after["checkpoints"][0]["semantic_fingerprint"]
+        )
+        assert reader_completed_row["sequence"] == 2
+        assert reader_completed_row["phase"] == "prepare"
+        assert reader_completed_row["kind"] == "completed"
+        assert reader_completed_row["predecessor_checkpoint_id"] == (
+            reader_intent_row["checkpoint_id"]
+        )
+        assert reader_completed_row["predecessor_fingerprint"] == (
+            reader_intent_row["semantic_fingerprint"]
+        )
+        assert reader_completed_row["operation_key_shape_ok"] is True
+        assert reader_completed_row["completion_key_shape_ok"] is True
+        assert reader_completed_row["checkpoint_id"] == (
+            v3_after["checkpoints"][1]["checkpoint_id"]
+        )
+        assert reader_completed_row["semantic_fingerprint"] == (
+            v3_after["checkpoints"][1]["semantic_fingerprint"]
+        )
+        assert reader_spawn_row["sequence"] == 3
+        assert reader_spawn_row["phase"] == "spawn"
+        assert reader_spawn_row["kind"] == "intent"
+        assert reader_spawn_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert reader_spawn_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert reader_spawn_row["authorized_attempt_count"] == 1
+        assert reader_spawn_row["occurred_at"] == (
+            _V3_06A_OCCURRED_AT.isoformat()
+        )
+        assert reader_spawn_row["predecessor_checkpoint_id"] == (
+            reader_completed_row["checkpoint_id"]
+        )
+        assert reader_spawn_row["predecessor_fingerprint"] == (
+            reader_completed_row["semantic_fingerprint"]
+        )
+        assert reader_spawn_row["operation_key_shape_ok"] is True
+        assert reader_spawn_row["spawn_key_shape_ok"] is True
+        assert reader_spawn_row["checkpoint_id"] == (
+            v3_after["checkpoints"][2]["checkpoint_id"]
+        )
+        assert reader_spawn_row["semantic_fingerprint"] == (
+            v3_after["checkpoints"][2]["semantic_fingerprint"]
+        )
+        reader_spawn_evidence = reader_spawn_row["evidence"]
+        assert len(reader_spawn_evidence) == 5
+        assert reader_spawn_evidence[0] == {
+            "ref": reader_completed_row["checkpoint_id"],
+            "sha256": reader_completed_row["semantic_fingerprint"],
+        }
+        assert reader_spawn_evidence[2] == {
+            "ref": v3_reader_payload["manifest"]["manifest_id"],
+            "sha256": v3_reader_payload["manifest"]["manifest_fingerprint"],
+        }
+        assert reader_spawn_evidence[4]["ref"].startswith(
+            _V3_06E_DESCRIPTOR_ID_PREFIX
+        )
+        assert len(reader_spawn_evidence[4]["ref"]) == (
+            len(_V3_06E_DESCRIPTOR_ID_PREFIX) + 64
+        )
+        assert len(reader_spawn_evidence[4]["sha256"]) == 64
+        assert set(reader_spawn_evidence[4]["sha256"]) <= set(
+            "0123456789abcdef"
+        )
+        reader_spawn_attempt = v3_reader_payload["spawn_attempt"]
+        if mode == "request-success":
+            # The success row's independent durable read-back: the one
+            # REQUESTED row binds exactly the reader's own sequence-3
+            # intent checkpoint id and fingerprint, the descriptor the
+            # reader's own sequence-3 evidence entry carries, the
+            # occurrence and its parent, the fixed one-based unit
+            # ordinal of the single synthetic descriptor unit, the
+            # attempt-one authorization, and the fixed request instant
+            # — the whole fact strictly decoded in the reader's own
+            # process, never trusted from the executor's payload.
+            assert reader_spawn_attempt["present"] is True
+            assert reader_spawn_attempt["state"] == (
+                _V3_06F_REQUESTED_STATE
+            )
+            assert reader_spawn_attempt["intent_checkpoint_id"] == (
+                reader_spawn_row["checkpoint_id"]
+            )
+            assert reader_spawn_attempt["intent_fingerprint"] == (
+                reader_spawn_row["semantic_fingerprint"]
+            )
+            assert reader_spawn_attempt["descriptor_id"] == (
+                reader_spawn_evidence[4]["ref"]
+            )
+            assert reader_spawn_attempt["descriptor_fingerprint"] == (
+                reader_spawn_evidence[4]["sha256"]
+            )
+            assert reader_spawn_attempt["descriptor_unit_count"] == 1
+            assert reader_spawn_attempt["unit_ordinal"] == (
+                _V3_06F_UNIT_ORDINAL
+            )
+            assert reader_spawn_attempt["authorized_attempt_count"] == 1
+            assert reader_spawn_attempt["requested_at"] == (
+                _V3_06A_OCCURRED_AT.isoformat()
+            )
+        else:
+            # The fence row's independent zero-write proof: no request
+            # row exists to read back, and no sequence-4 or later row
+            # was ever created.
+            assert reader_spawn_attempt == {"present": False}
     elif expect_intent or mode in ("persist-invalid", "proof-rejection"):
         (reader_row,) = v3_reader_payload["checkpoints"]
         assert reader_row["sequence"] == 1
@@ -22079,6 +23450,210 @@ def test_v3_06e_lease_fence_spawn_intent_rejects_zero_write_after_c3c_sequence2(
     executor_payload = scenario["executor"]
     assert executor_payload["request_mode"] == {
         "port_mode": _V3_06E_FENCE_PORT_MODE,
+        "prefect_runtime": "available",
+    }
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["manifest"]["present"] is True
+    assert v3_after["manifest"] == v3_before["manifest"]
+    assert v3_before["parent_digest"] == v3_after["parent_digest"]
+    assert v3_after["parent"]["attempt_count"] == 1
+    assert v3_after["parent"]["lease_until"] == (
+        _V3_06A_LEASE_UNTIL.isoformat()
+    )
+    assert v3_after["parent"]["status"] == "running"
+
+
+@requires_prefect_poc
+def test_v3_06f_spawn_attempt_request_commits_one_requested_row(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06F spawn-attempt-request success row: the identical
+    # bounded scheduled one-cycle path and pre-schedule seed of the
+    # 06E rows — one fresh temporary Prefect root/SQLite/profile/empty
+    # cwd plus one freshly initialized isolated V3 SQLite store
+    # carrying the valid sequence-1 (prepare, intent) row and exactly
+    # one real c2b-persisted manifest, one synthetic
+    # ``daily-review-sidecar-spawn-attempt-request``
+    # flow/deployment/schedule, and exactly one scheduled run
+    # materialized inside the bounded window and consumed by exactly
+    # one bounded ``Runner.start(run_once=True)`` cycle — with the
+    # typed request asking the injected proof-gated application port
+    # to request the spawn attempt: inside the one task's process the
+    # real c3b verifier mints the genuine proof, the real c3c
+    # ``complete_prepare`` makes the genuine prerequisite sequence-2
+    # write, the real c4a ``issue_spawn_intent`` makes the genuine
+    # prerequisite sequence-3 write over the exact original in-memory
+    # completion object, and the exact original in-memory C4A result
+    # object goes straight to the real c4b1
+    # ``SidecarSpawnAttemptRequestService.request_spawn_attempt`` for
+    # exactly one synthetic descriptor unit (one-based ordinal 1) —
+    # the whole chain never crossing any Prefect parameter, result,
+    # or state payload. The authoritative V3 result proven here:
+    # exactly one C4B1 immutable REQUESTED row — strictly read back
+    # both by the executor and by the fresh independent reader —
+    # carrying the durable attempt id and request fingerprint, the
+    # exact intent/descriptor/unit binding, the attempt-one
+    # authorization, and the fixed request instant; exactly three
+    # checkpoints (the two prerequisite writes plus nothing else);
+    # uniqueness (the reader's read-only table count is exactly one);
+    # the fixed REQUESTED classification (which asserts only that the
+    # boundary durably selected and fenced the one unit for a later
+    # executor — no provider call, acceptance, rejection,
+    # retryability, or execution); and the unchanged
+    # DomainJob/checkpoint/manifest/semantic facts — the Kernel
+    # continuation projection stays exactly the deterministic
+    # prefix-3 cell with NO child DomainJob, NO sequence-4 or later
+    # row, and the semantic outcome stays absent (never GREEN). The
+    # flow's only exposure is the fixed safe four-field
+    # classification/identifier tuple, and Prefect COMPLETED is
+    # operational evidence only.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06F Prefect spawn-attempt-request success is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-attempt-request-success-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="request-success",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": _V3_06F_PORT_MODE,
+        "prefect_runtime": "available",
+    }
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["manifest"]["present"] is True
+    assert v3_after["manifest"] == v3_before["manifest"]
+    assert v3_before["parent_digest"] == v3_after["parent_digest"]
+    assert v3_after["parent"]["attempt_count"] == 1
+    assert v3_after["parent"]["lease_until"] == (
+        _V3_06A_LEASE_UNTIL.isoformat()
+    )
+    assert v3_after["parent"]["status"] == "running"
+
+
+@requires_prefect_poc
+def test_v3_06f_lease_fence_spawn_attempt_request_rejects_zero_write_after_prefix3(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06F C4B1 lease-fence rejection row: the identical bounded
+    # scheduled one-cycle path and pre-schedule seed of the 06F success
+    # row, with the typed request carrying the one lease-fence mode.
+    # The port first establishes and strictly observes the same real
+    # prefix-3+manifest baseline via the real c3b verifier, exactly one
+    # real c3c ``complete_prepare`` call, and exactly one real c4a
+    # ``issue_spawn_intent`` call (both genuine prerequisite writes,
+    # made with the request's valid leased instant), then passes the
+    # exact original C4A result object — with the request's requested
+    # time derived from the strictly read durable ``lease_until`` of
+    # the parent job — to the unchanged real c4b1 service, whose
+    # unchanged real repository fence alone rejects at the existing
+    # equality boundary ``requested_at == lease_until`` (no grace
+    # window) with ZERO C4B1 writes. The authoritative V3 result
+    # proven here, with the distinction explicit: the durable chain
+    # ends at exactly THREE rows because the sequence-2 C3C completion
+    # and the sequence-3 C4A spawn intent are the valid prerequisite
+    # writes made inside the same task process — the C4B1 request
+    # itself made ZERO writes — so the fresh independent reader
+    # strictly reads back the unchanged three-row checkpoint prefix,
+    # the one committed manifest, the fixed absent spawn-attempt
+    # observation, and a spawn-attempt table count of exactly ZERO,
+    # and the DomainJob identity/attempt/lease facts stand unchanged.
+    # The typed SidecarSpawnAttemptRejection propagated unchanged
+    # through the unchanged real c4b1 service (its only caught store
+    # category is SidecarStoreError), so the sole task and its flow
+    # terminated FAILED with no retry — operational evidence only —
+    # and the flow's only failure-surface exposure is the fixed safe
+    # classification pair (the fixed exception class name plus the
+    # boolean fixed-text equality against the mirrored repository
+    # literal). No child DomainJob, no sequence-4 or later row, and no
+    # semantic outcome (never GREEN) exists anywhere in this row.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06F Prefect spawn-attempt-request lease fence is "
+            "Linux-only (requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-attempt-request-lease-fence-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="request-fence",
+            expected_terminal_state_type=(
+                _V3_06A_TERMINAL_FAILURE_STATE_TYPE
+            ),
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": _V3_06F_FENCE_PORT_MODE,
         "prefect_runtime": "available",
     }
     v3_before = executor_payload["v3_before"]
