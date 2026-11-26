@@ -4314,6 +4314,7 @@ def main(argv: list[str] | None = None, *, app: Any | None = None) -> int:
                 trader_db=getattr(args, "trader_db", None),
                 reports_dir=getattr(args, "reports_dir", None),
                 run_id=getattr(args, "run_id", None),
+                sig_dir=getattr(args, "sig_dir", None),
             )
         except (ValueError, OSError) as exc:
             print(f"{type(exc).__name__}: lessons command rejected", file=sys.stderr)
@@ -4909,6 +4910,7 @@ def _build_parser() -> argparse.ArgumentParser:
         choices=[
             "validate", "status", "render", "funnel", "scan-drift",
             "register", "emit-domain-insight", "slice-analyze",
+            "slice-distill",
         ],
         default="status",
     )
@@ -4967,6 +4969,14 @@ def _build_parser() -> argparse.ArgumentParser:
         help=(
             "#551 PR-1: slice-analyze report filename stem "
             "(<run-id>.json); default = as_of timestamp"
+        ),
+    )
+    lessons.add_argument(
+        "--sig-dir",
+        default=None,
+        help=(
+            "#551 PR-2: slice-distill significance report output "
+            "directory; default = data/lesson-registry/slice-reports"
         ),
     )
     subcommands.add_parser(

@@ -45,6 +45,7 @@ def run_lessons_command(
     slice_config: dict[str, Any] | None = None,
     reports_dir: str | None = None,
     run_id: str | None = None,
+    sig_dir: str | None = None,
 ) -> dict[str, Any]:
     ctx = ValidationContext(
         football_db=Path(football_db) if football_db else default_football_db(),
@@ -97,6 +98,38 @@ def run_lessons_command(
             raise ValueError(
                 f"slice-analyze transient trader.db read failure: {exc}"
             ) from exc
+    if action == "slice-distill":
+        # #551 PR-2: 显著性筛选 + LLM 假设生成 + cohort 接线。
+        # 消费 slice_analysis/1 指标（现场重算或既有报告）→ BH/
+        # L4 筛选 → 有界 LLM → domain registry。``--audit`` 零
+        # 写入（registry / sig 报告落盘全跳过）。
+        from trader.lessons.domain_distiller import default_trader_db
+        from trader.lessons.slice_significance import (
+            DEFAULT_SLICE_SIG_DIR,
+            run_slice_distill,
+            slice_sig_config_from_overrides,
+        )
+
+        # P3-④（R1）：未知覆盖键 → ValueError 友好报错（含合法键
+        # 清单），不再让 dataclass TypeError 原样穿透。
+        cfg = slice_sig_config_from_overrides(
+            (slice_config or {}).get("overrides")
+        )
+        return run_slice_distill(
+            trader_db=Path(trader_db or default_trader_db()),
+            registry_root=Path(registry_root),
+            attributions_dir=(
+                Path(attributions_dir)
+                if attributions_dir
+                else default_attributions_dir()
+            ),
+            as_of=now,
+            config=cfg,
+            audit=audit,
+            sig_dir=(
+                Path(sig_dir) if sig_dir else DEFAULT_SLICE_SIG_DIR
+            ),
+        )
     if action == "emit-domain-insight":
         # #302 PR-D2: bounded distill entry point for the (future,
         # user-adjudicated) 21:40 cron. ``--audit`` mirrors the full
