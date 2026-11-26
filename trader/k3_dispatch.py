@@ -1691,7 +1691,7 @@ def delegate_t24_candidate(
     if experiment_arm is not None and not contract_is_v2:
         raise ValueError(
             "experiment_arm requires the v2 research contract "
-            "(#420: the v1 envelope cannot carry lesson context)"
+            "(v1 contract has no experiment-arm identity slot)"
         )
     arm_subject = (
         f"{candidate.candidate_key}::{experiment_arm}"
