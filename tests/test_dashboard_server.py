@@ -508,6 +508,9 @@ def test_research_page_groups_markets_with_phase_views(running_research_dashboar
     assert t24["ranking"] == ["home", "draw", "away"]
     assert t24["confidence"] == "high"
     assert t24["evidence_count"] == 2
+    # PR #557 P2-1: the paginated list view must not inline the evidence
+    # corpus — only counts/flags/summary fields.
+    assert t24["evidence"] == []
     assert t24["zero_evidence"] is False
     assert t24["single_source"] is False
     assert t24["low_confidence"] is False
@@ -517,6 +520,20 @@ def test_research_page_groups_markets_with_phase_views(running_research_dashboar
     assert t2["single_source"] is True
     assert t2["low_confidence"] is True
     assert t2["feature_snapshot_status"] == "build_failed:fixture_unresolved"
+
+
+def test_research_detail_inlines_full_evidence(running_research_dashboard):
+    status, _, body = _request(
+        running_research_dashboard, "GET", "/api/research/market-r1"
+    )
+    data = json.loads(body)
+
+    assert status == 200
+    # The single-market detail view keeps the full evidence payload.
+    t24 = data["market"]["phases"][0]
+    assert t24["evidence_count"] == 2
+    assert len(t24["evidence"]) == 2
+    assert t24["evidence"][0]["claim"] == "home form strong"
 
 
 def test_research_page_phase_and_date_filters(running_research_dashboard):
@@ -619,3 +636,133 @@ def test_research_endpoints_reject_write_methods(running_research_dashboard):
         status, _, body = _request(running_research_dashboard, "POST", path)
         assert status == 405
         assert json.loads(body)["error"] == "method_not_allowed"
+
+
+def _dedup_database(tmp_path: Path) -> Path:
+    """market-99 with three T24 research runs (two older + one latest) whose
+    rankings differ so the dedup choice is observable, plus one resolved
+    outcome."""
+    path = tmp_path / "trader-dedup.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (
+                'market-99', 'event-99', 'epl', 'Old vs New',
+                '2026-07-20T12:00:00Z', '90-minute result', 1, 0, '{}'
+            );
+            INSERT INTO market_resolutions(
+                market_id, resolved_at, winning_outcome, source, payload_json
+            ) VALUES (
+                'market-99', '2026-07-20T14:00:00Z', 'away', 'official', '{}'
+            );
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES
+                ('research-older-1', 'market-99', 'T24',
+                 '2026-07-19T07:00:00Z',
+                 '{"ranking": ["draw", "home", "away"]}'),
+                ('research-older-2', 'market-99', 'T24',
+                 '2026-07-19T09:00:00Z',
+                 '{"ranking": ["home", "draw", "away"]}'),
+                ('research-latest', 'market-99', 'T24',
+                 '2026-07-19T11:00:00Z',
+                 '{"ranking": ["away", "draw", "home"]}'),
+                ('research-t2-nopred', 'market-99', 'T2',
+                 '2026-07-20T09:00:00Z',
+                 '{"confidence": "medium"}');
+            """
+        )
+    storage.close()
+    return path
+
+
+@pytest.fixture
+def running_dedup_dashboard(tmp_path):
+    with _running(_dedup_database(tmp_path)) as server:
+        yield server
+
+
+def test_predictions_dedups_same_market_phase_runs(running_dedup_dashboard):
+    """PR #557 P1-1: three T24 runs for the same market must contribute a
+    single accuracy sample, taken from the latest run."""
+    status, _, body = _request(running_dedup_dashboard, "GET", "/api/predictions")
+    data = json.loads(body)
+
+    assert status == 200
+    # One (market, phase) observation per phase — not one per run.
+    assert data["total_runs"] == 2
+    assert data["sample_count"] == 1
+    # The latest T24 run (research-latest) predicted "away" and "away" won.
+    assert data["hit_count"] == 1
+    assert data["hit_rate"] == pytest.approx(1.0)
+    assert data["unresolved_count"] == 0
+    # The T2 run has no ranking: counted separately, never in the rate.
+    assert data["no_prediction_count"] == 1
+    rows = {row["research_id"]: row for row in data["rows"]}
+    assert "research-older-1" not in rows
+    assert "research-older-2" not in rows
+    assert rows["research-latest"]["predicted_top"] == "away"
+    assert rows["research-latest"]["hit"] is True
+
+
+def test_predictions_rows_are_bounded(tmp_path):
+    """PR #557 P2-2: the detail table payload is capped while aggregates
+    stay full-population."""
+    import trader.dashboard_read as dashboard_read
+
+    path = tmp_path / "trader-rows.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES (
+                'market-bulk', 'event-bulk', 'epl', 'Bulk',
+                '2026-07-20T12:00:00Z', '90-minute result', 1, 0, '{}'
+            );
+            """
+        )
+        conn.executemany(
+            "INSERT INTO markets("
+            " market_id, event_id, league, title, starts_at, rules,"
+            " rules_verified, neg_risk, payload_json)"
+            " VALUES (?, ?, 'epl', 'Bulk', '2026-07-20T12:00:00Z',"
+            " '90-minute result', 1, 0, '{}')",
+            [(f"market-{i}", f"event-{i}") for i in range(150)],
+        )
+        conn.executemany(
+            "INSERT INTO research_runs("
+            " id, market_id, phase, created_at, assessment_json)"
+            " VALUES (?, ?, ?, ?, ?)",
+            [
+                (
+                    f"research-{i}",
+                    f"market-{i}",
+                    "T24",
+                    f"2026-07-19T{10 + i // 60:02d}:{i % 60:02d}:00Z",
+                    '{"ranking": ["home", "draw", "away"]}',
+                )
+                for i in range(150)
+            ],
+        )
+    storage.close()
+    try:
+        original = dashboard_read.DashboardReadStore._PREDICTION_ROW_LIMIT
+        dashboard_read.DashboardReadStore._PREDICTION_ROW_LIMIT = 100
+        with _running(path) as server:
+            status, _, body = _request(server, "GET", "/api/predictions")
+        data = json.loads(body)
+        assert status == 200
+        assert data["total_runs"] == 150
+        assert data["rows_returned"] == 100
+        assert len(data["rows"]) == 100
+    finally:
+        dashboard_read.DashboardReadStore._PREDICTION_ROW_LIMIT = original

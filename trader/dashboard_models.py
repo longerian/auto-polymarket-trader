@@ -90,6 +90,9 @@ class ResearchPhaseView(DashboardModel):
     confidence: str | None = None
     market_consistency: str | None = None
     evidence_count: int = 0
+    # Full evidence payload. Only populated for the single-market detail
+    # endpoint; the paginated list view keeps this empty so one page of 50
+    # markets does not inline the entire evidence corpus (PR #557 P2-1).
     evidence: tuple[EvidenceItemView, ...] = ()
     limitations: tuple[str, ...] = ()
     feature_snapshot_status: str | None = None
@@ -167,10 +170,20 @@ class PredictionsView(DashboardModel):
     sample_count: int = 0
     hit_count: int = 0
     hit_rate: float | None = None
+    # Unresolved with a recorded prediction (hit is not None because a
+    # ranking exists; the market has no winning outcome yet).
     unresolved_count: int = 0
+    # Research runs whose latest prediction carried no ranking at all, so
+    # no hit/no-hit sample exists (PR #557 P3-2: never mixed into rates).
+    no_prediction_count: int = 0
     by_phase: tuple[PhaseAccuracyView, ...] = ()
     by_league: tuple[LeagueAccuracyView, ...] = ()
+    # Aggregate metrics above are computed over ALL deduplicated runs; only
+    # the most recent ``rows`` (bounded) are returned for the detail table
+    # (PR #557 P2-2).
     rows: tuple[PredictionRowView, ...] = ()
+    total_runs: int = 0
+    rows_returned: int = 0
 
 
 class WorkflowView(DashboardModel):

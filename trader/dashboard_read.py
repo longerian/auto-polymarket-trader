@@ -268,23 +268,17 @@ class DashboardReadStore:
             ),
         )
 
-    @staticmethod
-    def _phase_flags(assessment: dict[str, Any]) -> tuple[bool, bool, bool]:
-        evidence = _evidence_items(assessment.get("evidence"))
-        source_count = len({
-            str(item.get("source_name") or item.get("source_url") or "")
-            for item in evidence
-        } - {""})
-        confidence = assessment.get("confidence")
-        confidence_str = confidence if isinstance(confidence, str) else None
-        zero_evidence = not evidence
-        single_source = bool(evidence) and source_count <= 1
-        low_confidence = (
-            confidence_str is not None and confidence_str.lower() == "low"
-        )
-        return zero_evidence, single_source, low_confidence
+    def _phase_view(
+        self, row: sqlite3.Row, *, include_evidence: bool = False
+    ) -> ResearchPhaseView:
+        """Project a research_run row into a phase view.
 
-    def _phase_view(self, row: sqlite3.Row) -> ResearchPhaseView:
+        Evidence payloads are only inlined for the single-market detail
+        endpoint (``include_evidence=True``); the paginated research list
+        keeps them out of the response so a 50-market page does not carry
+        the full evidence corpus (PR #557 P2-1). The same flags logic serves
+        both views — no duplicated quality-flag derivation (PR #557 P3-1).
+        """
         assessment = self._parse_assessment(row["assessment_json"])
         ranking = _string_tuple(assessment.get("ranking"))
         confidence = assessment.get("confidence")
@@ -298,9 +292,6 @@ class DashboardReadStore:
             str(item.get("source_name") or item.get("source_url") or "")
             for item in evidence
         } - {""})
-        zero_evidence, single_source, low_confidence = self._phase_flags(
-            assessment
-        )
         return ResearchPhaseView(
             phase=str(row["phase"]),
             research_id=str(row["id"]),
@@ -309,16 +300,20 @@ class DashboardReadStore:
             confidence=confidence_str,
             market_consistency=market_consistency,
             evidence_count=len(evidence),
-            evidence=tuple(
-                EvidenceItemView(
-                    claim=item["claim"],
-                    source_url=item["source_url"],
-                    source_name=item["source_name"],
-                    published_at=item["published_at"],
-                    supports=item["supports"],
-                    reliability_note=item["reliability_note"],
+            evidence=(
+                tuple(
+                    EvidenceItemView(
+                        claim=item["claim"],
+                        source_url=item["source_url"],
+                        source_name=item["source_name"],
+                        published_at=item["published_at"],
+                        supports=item["supports"],
+                        reliability_note=item["reliability_note"],
+                    )
+                    for item in evidence
                 )
-                for item in evidence
+                if include_evidence
+                else ()
             ),
             limitations=_string_tuple(assessment.get("limitations")),
             feature_snapshot_status=_feature_snapshot_status(assessment),
@@ -387,7 +382,11 @@ class DashboardReadStore:
                 (view.market_id,),
             ).fetchall()
             view = view.model_copy(
-                update={"phases": tuple(self._phase_view(r) for r in phase_rows)}
+                update={
+                    "phases": tuple(
+                        self._phase_view(r) for r in phase_rows
+                    )
+                }
             )
             markets.append(view)
         return ResearchPageView(
@@ -396,6 +395,10 @@ class DashboardReadStore:
             offset=int(offset),
             limit=int(limit),
             phase=phase,
+            # The date filter compares substr(starts_at, 1, 10) against a
+            # literal YYYY-MM-DD, i.e. the UTC calendar day of kickoff, not
+            # the Beijing-time day. Documented as UTC in API docs and the
+            # UI (PR #557 P3-3).
             date=date,
             markets=tuple(markets),
         )
@@ -425,7 +428,12 @@ class DashboardReadStore:
             (market_id,),
         ).fetchall()
         view = view.model_copy(
-            update={"phases": tuple(self._phase_view(r) for r in phase_rows)}
+            update={
+                "phases": tuple(
+                    self._phase_view(r, include_evidence=True)
+                    for r in phase_rows
+                )
+            }
         )
         assessments = tuple(
             ResearchDetailRowView(
@@ -465,8 +473,17 @@ class DashboardReadStore:
             hit=hit,
         )
 
+    _PREDICTION_ROW_LIMIT = 100
+
     def predictions(self, now: datetime) -> PredictionsView:
         now = _utc(now)
+        # NOTE(P3-5): one markets lookup per (market_id, phase) is a small
+        # bounded N+1 at the current data volume (hundreds of runs); left
+        # unfactored until the dataset outgrows it.
+        # Deduplicate per (market_id, phase): a market may have multiple
+        # research runs for the same phase (e.g. re-runs) and every older
+        # run must not count as an extra accuracy sample. The latest
+        # created_at wins (ties broken by higher row id) — PR #557 P1-1.
         rows = self.conn.execute(
             "SELECT research_runs.id, research_runs.market_id, research_runs.phase,"
             " research_runs.created_at, research_runs.assessment_json,"
@@ -476,11 +493,22 @@ class DashboardReadStore:
             " JOIN markets ON markets.market_id = research_runs.market_id"
             " LEFT JOIN market_resolutions"
             " ON market_resolutions.market_id = research_runs.market_id"
-            " ORDER BY research_runs.created_at DESC, research_runs.id"
+            " ORDER BY research_runs.created_at DESC, research_runs.id DESC"
         ).fetchall()
-        views = tuple(self._prediction_row(row) for row in rows)
+        seen: set[tuple[str, str]] = set()
+        latest_rows: list[sqlite3.Row] = []
+        for row in rows:
+            key = (str(row["market_id"]), str(row["phase"]))
+            if key in seen:
+                continue
+            seen.add(key)
+            latest_rows.append(row)
+        views = [self._prediction_row(row) for row in latest_rows]
         resolved = [row for row in views if row.hit is not None]
-        unresolved_count = len(views) - len(resolved)
+        no_prediction_count = sum(1 for row in views if row.hit is None)
+        unresolved_count = sum(
+            1 for row in views if row.hit is None and row.predicted_top is not None
+        )
 
         def _accuracy(
             group: tuple[PredictionRowView, ...] | list[PredictionRowView],
@@ -520,15 +548,21 @@ class DashboardReadStore:
                 (key, _accuracy(group)) for key, group in sorted(league_groups.items())
             )
         )
+        # Aggregates above use ALL deduplicated runs; only the most recent
+        # bounded slice becomes the detail table payload (PR #557 P2-2).
+        row_limit = self._PREDICTION_ROW_LIMIT
         return PredictionsView(
             generated_at=now,
             sample_count=total_samples,
             hit_count=total_hits,
             hit_rate=total_rate,
             unresolved_count=unresolved_count,
+            no_prediction_count=no_prediction_count,
             by_phase=by_phase,
             by_league=by_league,
-            rows=views,
+            rows=tuple(views[:row_limit]),
+            total_runs=len(views),
+            rows_returned=min(len(views), row_limit),
         )
 
     def workflow(self, workflow_id: str, now: datetime) -> WorkflowView:
