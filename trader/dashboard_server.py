@@ -282,6 +282,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     "pass_rate": card.pass_rate,
                     "case_count": card.case_count,
                     "failed_case_count": card.failed_case_count,
+                    "trace_count": card.trace_count,
+                    "supported_count": card.supported_count,
+                    "unsupported_count": card.unsupported_count,
                 }
                 for card in page.reports
             ],
@@ -332,6 +335,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             ],
             "total": page.total,
             "event_count": page.event_count,
+            "event_malformed_count": page.event_malformed_count,
             "validations": list(page.validations),
             "parameter_snapshot": dict(page.parameter_snapshot),
             "snapshot_source": page.snapshot_source,

@@ -55,6 +55,13 @@ class EvalReportCard:
     pass_rate: float | None
     case_count: int
     failed_case_count: int
+    # P2 fix: trajectory reports use a different schema (trace_count /
+    # supported_count / unsupported_count, no per-case 'cases' array), so
+    # keep those fields for the frontend to render honestly instead of a
+    # misleading "0 cases, all failed" card.
+    trace_count: int | None = None
+    supported_count: int | None = None
+    unsupported_count: int | None = None
 
 
 @dataclass(frozen=True)
@@ -101,6 +108,7 @@ class LessonsPage:
     lessons: tuple[LessonRow, ...]
     total: int
     event_count: int
+    event_malformed_count: int
     validations: tuple[dict[str, Any], ...]
     snapshot_keys: tuple[str, ...]
     parameter_snapshot: dict[str, str]
@@ -181,6 +189,11 @@ def _summarize(text: str | None, limit: int = 160) -> str:
 
 
 def _experiment_status(tracker: dict[str, Any], receipt: dict[str, Any]) -> str:
+    # Semantic note (P1 fix): the tracker's closed_at is the authoritative
+    # retirement signal and intentionally overrides whatever status the
+    # receipt still carries (receipts keep their creation-time status such
+    # as 'active_shadow' even after retirement). Only an open experiment
+    # defers to the receipt status.
     closed_at = _optional_str(tracker.get("closed_at"))
     if closed_at:
         return "retired"
@@ -285,7 +298,15 @@ def load_experiments(data_root: Path) -> ExperimentPage:
             if not experiment_id:
                 skipped.append(f"tracker missing experiment_id: {path.name}")
                 continue
-            fingerprint = experiment_id.removeprefix("exp-")
+            # P1 fix: receipt 'fingerprint' is the full 64-char sha256, and
+            # the tracker carries that same full fingerprint in its
+            # 'proposal_fingerprint' field. The legacy 16-char
+            # removeprefix('exp-') fallback only matches hand-made
+            # fixtures, not real receipts, so prefer the full fingerprint
+            # and fall back to the short form for older/fixture data.
+            fingerprint = _optional_str(doc.get("proposal_fingerprint")) or (
+                experiment_id.removeprefix("exp-")
+            )
             receipt = receipts_by_fingerprint.get(fingerprint, {})
             if not receipt and fingerprint not in receipts_by_fingerprint:
                 skipped.append(f"no receipt for experiment: {experiment_id}")
@@ -336,12 +357,20 @@ def _eval_card(report_id: str, doc: dict[str, Any]) -> EvalReportCard:
     for case in cases:
         if isinstance(case, dict) and case.get("passed") is False:
             failed += 1
+
+    def _count(field: str) -> int | None:
+        value = doc.get(field)
+        return value if isinstance(value, int) and not isinstance(value, bool) else None
+
     return EvalReportCard(
         report_id=report_id,
         passed=doc.get("passed") if isinstance(doc.get("passed"), bool) else None,
         pass_rate=pass_rate,
         case_count=len(cases),
         failed_case_count=failed,
+        trace_count=_count("trace_count"),
+        supported_count=_count("supported_count"),
+        unsupported_count=_count("unsupported_count"),
     )
 
 
@@ -361,12 +390,17 @@ def load_eval_reports(data_root: Path) -> EvalPage:
     cards: dict[str, EvalReportCard] = {}
     production_doc: dict[str, Any] | None = None
     production_report_id: str | None = None
-    seen: set[Path] = set()
+    # P3 fix: dedupe by report file name (stem), not by full Path. The two
+    # roots (data/eval-reports and data/apol-data-bak/eval-reports) are
+    # different absolute paths, so a Path-based 'seen' set never matched
+    # anything; the report id is the stem, so the first-seen copy of each
+    # report name wins (documented "同名取先见者" behavior).
+    seen: set[str] = set()
     for root in existing:
         for path in sorted(root.glob("*.json")):
-            if path in seen:
+            if path.stem in seen:
                 continue
-            seen.add(path)
+            seen.add(path.stem)
             doc = _load_json(path)
             if not isinstance(doc, dict):
                 skipped.append(f"malformed eval report: {path.name}")
@@ -482,16 +516,19 @@ def _load_validations(
 ) -> tuple[dict[str, Any], ...]:
     """Latest validation outcome per lesson from the validations/ tree."""
     validations_dir = registry / "validations"
-    results: list[dict[str, Any]] = []
+    # P3 fix: dedupe by lesson_id across directories — top-level L001/
+    # and batch groups (v2cal-*) can both hold records for the same lesson,
+    # and per-directory 'found' dicts previously let duplicates leak through
+    # when the same lesson appeared in more than one directory.
+    collected: dict[str, dict[str, Any]] = {}
     if not validations_dir.is_dir():
-        return tuple(results)
+        return tuple(collected.values())
     lesson_ids = {doc.get("lesson_id") for doc in lessons if isinstance(doc, dict)}
     for path in sorted(validations_dir.glob("*")):
         if not path.is_dir():
             continue
         # Directories are either lesson ids or batch groups (v2cal-*) holding
         # nested per-lesson files; collect the newest JSON per lesson id.
-        found: dict[str, dict[str, Any]] = {}
         for json_path in sorted(path.rglob("*.json")):
             doc = _load_json(json_path)
             if not isinstance(doc, dict):
@@ -500,27 +537,48 @@ def _load_validations(
             if not lesson_id or lesson_id not in lesson_ids:
                 continue
             completed_at = _optional_str(doc.get("completed_at")) or ""
-            latest = found.get(lesson_id)
+            latest = collected.get(lesson_id)
             if latest is None or completed_at > latest["completed_at"]:
-                found[lesson_id] = {
+                collected[lesson_id] = {
                     "lesson_id": lesson_id,
                     "completed_at": completed_at,
                     "gate": _optional_str(doc.get("gate")),
                     "batch_id": _optional_str(doc.get("batch_id")),
                 }
-        results.extend(found.values())
-    results.sort(key=lambda item: item["lesson_id"])
+    results = sorted(collected.values(), key=lambda item: item["lesson_id"])
     return tuple(results)
 
 
-def _count_jsonl_events(path: Path) -> int:
+@dataclass(frozen=True)
+class JsonlCount:
+    """P3 fix: event counting now validates each line as JSON. Malformed
+    lines are excluded from the event count and surfaced separately so a
+    corrupt tail does not silently inflate the total."""
+
+    events: int
+    malformed: int
+
+
+def _count_jsonl(path: Path) -> JsonlCount:
+    events = 0
+    malformed = 0
     try:
         if not path.is_file() or path.stat().st_size > _MAX_JSON_BYTES:
-            return 0
+            return JsonlCount(events=0, malformed=0)
         with path.open("rb") as handle:
-            return sum(1 for line in handle if line.strip())
+            for raw in handle:
+                text = raw.decode("utf-8", errors="replace").strip()
+                if not text:
+                    continue
+                try:
+                    json.loads(text)
+                except ValueError:
+                    malformed += 1
+                else:
+                    events += 1
     except OSError:
-        return 0
+        return JsonlCount(events=0, malformed=0)
+    return JsonlCount(events=events, malformed=malformed)
 
 
 def load_parameter_snapshot(repo_root: Path) -> dict[str, str]:
@@ -532,14 +590,33 @@ def load_parameter_snapshot(repo_root: Path) -> dict[str, str]:
     except (OSError, ValueError):
         return {}
     flat: dict[str, Any] = {}
+    strategy_parameters: dict[str, Any] = {}
     for section, values in doc.items():
         if isinstance(values, dict):
             for key, value in values.items():
                 if isinstance(value, (str, int, float, bool)):
                     flat[str(key)] = value
                     flat[f"{section}.{key}"] = value
+        elif isinstance(values, list):
+            # P2 fix: [[strategies]] is an array of inline tables; the
+            # single-level flatten above never reached inside them, which
+            # is why 8 of the 17 snapshot keys (minimum_top_probability
+            # etc., all strategy parameters) were missing.
+            for entry in values:
+                if not isinstance(entry, dict):
+                    continue
+                parameters = entry.get("parameters")
+                if not isinstance(parameters, dict):
+                    continue
+                if entry.get("lifecycle") == "live":
+                    strategy_parameters.update(parameters)
         elif isinstance(values, (str, int, float, bool)):
             flat[str(section)] = values
+    if strategy_parameters:
+        # Late-bind the live strategy parameters so they take precedence
+        # over any identically-named top-level key: the active strategy's
+        # own table is the authoritative source for those 8 keys.
+        flat.update(strategy_parameters)
     snapshot: dict[str, str] = {}
     for key in _PARAM_SNAPSHOT_KEYS:
         value = flat.get(key)
@@ -573,7 +650,9 @@ def load_lessons(data_root: Path, repo_root: Path) -> LessonsPage:
         skipped_note = f"lesson-registry not found under {data_root}"
     rows = tuple(_lesson_row(doc) for doc in lessons_raw)
     validations = _load_validations(registry, lessons_raw)
-    event_count = _count_jsonl_events(registry / "lesson-events.jsonl")
+    jsonl = _count_jsonl(registry / "lesson-events.jsonl")
+    event_count = jsonl.events
+    event_malformed = jsonl.malformed
     snapshot = load_parameter_snapshot(repo_root)
     if snapshot:
         source = "config.toml"
@@ -583,10 +662,17 @@ def load_lessons(data_root: Path, repo_root: Path) -> LessonsPage:
         note = f"config.toml 不可读（{repo_root}）；策略参数快照暂不可用。"
     if skipped_note:
         note = f"{skipped_note}；{note}"
+    if event_malformed:
+        malformed_note = (
+            f"lesson-events.jsonl 有 {event_malformed} 行损坏 JSON"
+            "（未计入事件数）；"
+        )
+        note = f"{malformed_note}{note}"
     return LessonsPage(
         lessons=rows,
         total=len(rows),
         event_count=event_count,
+        event_malformed_count=event_malformed,
         validations=validations,
         snapshot_keys=tuple(_PARAM_SNAPSHOT_KEYS),
         parameter_snapshot=snapshot,

@@ -1503,7 +1503,11 @@ noscript {
   }
 }
 
-@media (max-width: 768px) {
+/* P3 fix: narrow phones (max-width) AND short/landscape viewports
+   (max-height) now share the bottom-rail mobile layout, so the horizontal
+   overflow-x nav applies in both; previously a landscape phone hit only
+   the max-height rule and kept the clipped vertical rail. */
+@media (max-width: 768px), (max-height: 700px) {
   :root {
     --space-section: 48px;
   }

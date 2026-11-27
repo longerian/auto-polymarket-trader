@@ -77,11 +77,16 @@ def evolution_data_root(tmp_path: Path) -> Path:
     ):
         directory.mkdir(parents=True)
 
+    # Real-shape fixtures (P1 fix): receipts carry the full 64-char sha256
+    # fingerprint and trackers mirror it in 'proposal_fingerprint'.
     (tracker_dir / "exp-aaa111.json").write_text(
         json.dumps(
             {
                 "experiment_id": "exp-aaa111",
                 "proposal_id": "evo-test-001",
+                "proposal_fingerprint": (
+                    "aaa111" + "0123456789abcdef" * 3 + "5a" * 2
+                ),
                 "base_version": "1.1.1",
                 "created_at": "2026-09-12T14:04:26Z",
                 "hypothesis": "raise minimum entry probability to 0.45",
@@ -95,6 +100,9 @@ def evolution_data_root(tmp_path: Path) -> Path:
             {
                 "experiment_id": "exp-bbb222",
                 "proposal_id": "evo-test-002",
+                "proposal_fingerprint": (
+                    "bbb222" + "0123456789abcdef" * 3 + "5b" * 2
+                ),
                 "base_version": "1.1.1",
                 "created_at": "2026-10-01T13:08:02Z",
                 "closed_at": "2026-11-04T01:30:00Z",
@@ -107,7 +115,7 @@ def evolution_data_root(tmp_path: Path) -> Path:
     (receipts_dir / "aaa111_receipt.json").write_text(
         json.dumps(
             {
-                "fingerprint": "aaa111",
+                "fingerprint": "aaa111" + "0123456789abcdef" * 3 + "5a" * 2,
                 "proposal_id": "evo-test-001",
                 "created_at": "2026-09-12T14:04:26Z",
                 "status": "active_shadow",
@@ -124,7 +132,7 @@ def evolution_data_root(tmp_path: Path) -> Path:
     (receipts_dir / "bbb222_receipt.json").write_text(
         json.dumps(
             {
-                "fingerprint": "bbb222",
+                "fingerprint": "bbb222" + "0123456789abcdef" * 3 + "5b" * 2,
                 "proposal_id": "evo-test-002",
                 "created_at": "2026-10-01T13:08:02Z",
                 "status": "retired",
@@ -339,6 +347,240 @@ def test_new_endpoints_still_get_only(evolution_data_root, tmp_path, method):
             status, _, body = _request(server, method, endpoint)
             assert status == 405
             assert json.loads(body)["error"] == "method_not_allowed"
+
+
+def test_legacy_short_fingerprint_fallback(tmp_path):
+    """P1 regression: a tracker without proposal_fingerprint still matches a
+    legacy receipt whose fingerprint is only the 16-char short hash."""
+    db_path = _system_database(tmp_path)
+    data_root = tmp_path / "legacy"
+    tracker_dir = data_root / "evolution" / "experiments" / "tracker"
+    receipts_dir = data_root / "evolution" / "receipts"
+    tracker_dir.mkdir(parents=True)
+    receipts_dir.mkdir(parents=True)
+    (tracker_dir / "exp-abc123.json").write_text(
+        json.dumps(
+            {
+                "experiment_id": "exp-abc123",
+                "created_at": "2026-09-12T14:04:26Z",
+                "hypothesis": "legacy short-hash fixture",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (receipts_dir / "abc123.json").write_text(
+        json.dumps(
+            {
+                "fingerprint": "abc123",
+                "status": "active_shadow",
+                "base_strategy": {"version": "1.1.1"},
+                "shadow_strategy": {"version": "1.2.0"},
+                "parameter_diff": {"minimum_top_gap": {"from": "0.10", "to": "0.12"}},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = data_root
+        status, _, body = _request(server, "GET", "/api/experiments")
+    data = json.loads(body)
+    assert status == 200
+    assert data["skipped_sources"] == []
+    row = data["experiments"][0]
+    assert row["status"] == "active_shadow"
+    assert row["shadow_version"] == "1.2.0"
+    assert row["parameter_diff"]["minimum_top_gap"]["to"] == "0.12"
+
+
+def test_retired_tracker_overrides_active_receipt(tmp_path):
+    """P1 semantics: tracker closed_at (retired) wins over a receipt that
+    still says 'active_shadow' — receipts never flip their status back."""
+    db_path = _system_database(tmp_path)
+    data_root = tmp_path / "retired"
+    tracker_dir = data_root / "evolution" / "experiments" / "tracker"
+    receipts_dir = data_root / "evolution" / "receipts"
+    tracker_dir.mkdir(parents=True)
+    receipts_dir.mkdir(parents=True)
+    (tracker_dir / "exp-c1.json").write_text(
+        json.dumps(
+            {
+                "experiment_id": "exp-c1",
+                "proposal_fingerprint": "c1" * 32,
+                "created_at": "2026-10-01T13:08:02Z",
+                "closed_at": "2026-11-04T01:30:00Z",
+                "conclusion": "RETIRED_BY_USER",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (receipts_dir / "c1.json").write_text(
+        json.dumps(
+            {
+                "fingerprint": "c1" * 32,
+                "status": "active_shadow",
+                "base_strategy": {"version": "1.1.1"},
+            }
+        ),
+        encoding="utf-8",
+    )
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = data_root
+        status, _, body = _request(server, "GET", "/api/experiments")
+    data = json.loads(body)
+    assert status == 200
+    assert data["experiments"][0]["status"] == "retired"
+
+
+def test_parameter_snapshot_includes_live_strategy_keys(tmp_path):
+    """P2 regression: the 8 strategy-parameter keys come from the
+    [[strategies]] entry with lifecycle == 'live'."""
+    from trader.dashboard_evolution import load_parameter_snapshot
+
+    config = """
+[risk]
+per_match_fraction = "0.008"
+
+[trading]
+paper_trading = true
+active_strategy_key = "football_1x2_bounded_loss"
+
+[[strategies]]
+key = "football_1x2_bounded_loss"
+version = "1.1.1"
+lifecycle = "live"
+[strategies.parameters]
+max_loss_fraction = "0.20"
+minimum_top_probability = "0.42"
+minimum_top_gap = "0.10"
+strong_top_probability = "0.55"
+strong_top_gap = "0.15"
+standard_risk_multiplier = "0.50"
+strong_risk_multiplier = "1.00"
+minimum_evidence_sources = "2"
+
+[[strategies]]
+key = "football_1x2_bounded_loss"
+version = "1.2.0"
+lifecycle = "retired"
+[retired_params]
+minimum_top_probability = "0.45"
+"""
+    (tmp_path / "config.toml").write_text(config, encoding="utf-8")
+    snapshot = load_parameter_snapshot(tmp_path)
+    # 8 live-strategy keys present with the live values (0.42, not 0.45)
+    assert snapshot["minimum_top_probability"] == "0.42"
+    assert snapshot["minimum_top_gap"] == "0.10"
+    assert snapshot["max_loss_fraction"] == "0.20"
+    assert snapshot["strong_top_probability"] == "0.55"
+    assert snapshot["strong_top_gap"] == "0.15"
+    assert snapshot["standard_risk_multiplier"] == "0.50"
+    assert snapshot["strong_risk_multiplier"] == "1.00"
+    assert snapshot["minimum_evidence_sources"] == "2"
+    # top-level keys still resolved
+    assert snapshot["per_match_fraction"] == "0.008"
+    assert snapshot["paper_trading"] == "true"
+
+
+def test_eval_trajectory_report_schema(tmp_path):
+    """P2 regression: trajectory reports (trace_count/supported_count, no
+    cases array) are exposed with their real fields, not 0-cases failures."""
+    db_path = _system_database(tmp_path)
+    data_root = tmp_path / "traj"
+    eval_dir = data_root / "eval-reports"
+    eval_dir.mkdir(parents=True)
+    (eval_dir / "trajectory-latest.json").write_text(
+        json.dumps(
+            {
+                "trace_count": 47,
+                "supported_count": 15,
+                "unsupported_count": 32,
+                "passed": 7,
+                "failed": 8,
+            }
+        ),
+        encoding="utf-8",
+    )
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = data_root
+        status, _, body = _request(server, "GET", "/api/eval")
+    data = json.loads(body)
+    assert status == 200
+    card = {c["report_id"]: c for c in data["reports"]}["trajectory-latest"]
+    assert card["trace_count"] == 47
+    assert card["supported_count"] == 15
+    assert card["unsupported_count"] == 32
+
+
+def test_lesson_events_malformed_lines_excluded(evolution_data_root, tmp_path):
+    """P3 regression: malformed jsonl lines count into event_malformed_count,
+    not into event_count."""
+    registry = evolution_data_root / "lesson-registry"
+    with (registry / "lesson-events.jsonl").open("a", encoding="utf-8") as handle:
+        handle.write("{not valid json\n")
+    db_path = _system_database(tmp_path)
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = evolution_data_root
+        status, _, body = _request(server, "GET", "/api/lessons")
+    data = json.loads(body)
+    assert status == 200
+    assert data["event_count"] == 2
+    assert data["event_malformed_count"] == 1
+
+
+def test_validations_dedupe_across_directories(evolution_data_root, tmp_path):
+    """P3 regression: the same lesson validated in both a top-level dir and
+    a v2cal-* batch dir yields exactly one (newest) validation row."""
+    registry = evolution_data_root / "lesson-registry"
+    batch_dir = registry / "validations" / "v2cal-xyz"
+    batch_dir.mkdir(parents=True)
+    (batch_dir / "L001.json").write_text(
+        json.dumps(
+            {
+                "lesson_id": "L001",
+                "gate": "REJECTED",
+                "completed_at": "2026-11-20T10:00:00Z",
+                "batch_id": "v2cal-xyz",
+            }
+        ),
+        encoding="utf-8",
+    )
+    db_path = _system_database(tmp_path)
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = evolution_data_root
+        status, _, body = _request(server, "GET", "/api/lessons")
+    data = json.loads(body)
+    assert status == 200
+    rows = [v for v in data["validations"] if v["lesson_id"] == "L001"]
+    assert len(rows) == 1
+    assert rows[0]["gate"] == "REJECTED"
+    assert rows[0]["completed_at"] == "2026-11-20T10:00:00Z"
+
+
+def test_eval_reports_dedupe_by_name_across_roots(tmp_path):
+    """P3 regression: same report name in both roots yields one card
+    (first-seen copy wins)."""
+    db_path = _system_database(tmp_path)
+    data_root = tmp_path / "dupes"
+    primary = data_root / "eval-reports"
+    legacy = data_root / "apol-data-bak" / "eval-reports"
+    primary.mkdir(parents=True)
+    legacy.mkdir(parents=True)
+    (primary / "production-latest.json").write_text(
+        json.dumps({"passed": True, "pass_rate": 1.0, "cases": []}),
+        encoding="utf-8",
+    )
+    (legacy / "production-latest.json").write_text(
+        json.dumps({"passed": False, "pass_rate": 0.1, "cases": []}),
+        encoding="utf-8",
+    )
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = data_root
+        status, _, body = _request(server, "GET", "/api/eval")
+    data = json.loads(body)
+    assert status == 200
+    production = [c for c in data["reports"] if c["report_id"] == "production-latest"]
+    assert len(production) == 1
+    assert production[0]["pass_rate"] == 1.0
 
 
 def test_generated_at_uses_dashboard_clock(evolution_data_root, tmp_path):

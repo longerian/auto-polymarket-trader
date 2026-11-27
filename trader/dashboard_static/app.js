@@ -1540,14 +1540,21 @@ function experimentsTable(experiments) {
 }
 
 function evalCards(reports) {
-  return (reports || []).map((report) =>
-    metric(
+  return (reports || []).map((report) => {
+    // P2 fix: trajectory reports have no per-case 'cases' array (its schema
+    // is trace_count/supported_count/unsupported_count), so render those
+    // fields directly instead of a misleading "0 cases · 0 失败" card.
+    const isTrajectory = report.trace_count != null && report.case_count === 0;
+    const subline = isTrajectory
+      ? report.trace_count + " traces · " + report.supported_count + " supported · " + report.unsupported_count + " unsupported"
+      : report.case_count + " cases · " + report.failed_case_count + " 失败";
+    return metric(
       report.report_id,
-      report.pass_rate == null ? "—" : ((report.pass_rate * 100).toFixed(0) + "%"),
-      report.case_count + " cases · " + report.failed_case_count + " 失败",
+      isTrajectory ? (report.supported_count + "/" + report.trace_count) : (report.pass_rate == null ? "—" : ((report.pass_rate * 100).toFixed(0) + "%")),
+      subline,
       report.passed === true ? "ready" : report.passed === false ? "blocked" : "review",
-    ),
-  );
+    );
+  });
 }
 
 function failedCasesTable(cases) {
