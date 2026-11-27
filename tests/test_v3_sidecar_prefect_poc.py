@@ -14540,16 +14540,23 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     new_06e_modules = {"trader.application.sidecar_spawn_intent"}
     # The one additive V3-06F module joins the same closed set too.
     new_06f_modules = {"trader.application.sidecar_spawn_attempt_request"}
+    # The two additive V3-06G module paths join the same closed set
+    # too: the spawn-provider-outcome application module (the one-unit
+    # executor) and its persistence value-contract module.
+    new_06g_modules = {
+        "trader.application.sidecar_spawn_provider_outcome",
+        "trader.persistence.sidecar_spawn_provider_outcome",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
-    ) | new_06e_modules | new_06f_modules | {
+    ) | new_06e_modules | new_06f_modules | new_06g_modules | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
     }, sorted(trader_imports)
     # No trader import ever sits at module level: every one of the
-    # ten approved exact-module imports lives inside a function.
+    # twelve approved exact-module imports lives inside a function.
     for node in tree.body:
         if isinstance(node, ast.Import):
             names = [alias.name for alias in node.names]
@@ -14713,13 +14720,14 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
     # The dedicated 06C flow: exactly one sole-task call, whose value
     # is the target of the flow's single assignment and the flow's
     # single return — the one bounded exposure channel of the fixed
-    # safe identifiers — and one of the fixture's exactly FOUR
+    # safe identifiers — and one of the fixture's exactly FIVE
     # deliberate result-persistence opt-ins (the pinned runtime keeps
     # flow returns in memory by default): the additive 06D completion
-    # flow, the additive V3-06E spawn-intent flow, and the additive
-    # V3-06F spawn-attempt-request flow persist their own fixed safe
+    # flow, the additive V3-06E spawn-intent flow, the additive
+    # V3-06F spawn-attempt-request flow, and the additive V3-06G
+    # spawn-provider-outcome flow persist their own fixed safe
     # classification tuples through the same explicit rationale, so
-    # exactly these four flows' terminal states ever carry a persisted
+    # exactly these five flows' terminal states ever carry a persisted
     # result the executor's single client read observes.
     flow_decorators = [
         node
@@ -14763,6 +14771,12 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
         # result-persistence rationale (its own dedicated boundary
         # test below pins its flow shape and safe tuple).
         "v3_06f_request_spawn_attempt_flow",
+        # The one additive V3-06G spawn-provider-outcome flow joins
+        # the same closed persisting-flow set through the same
+        # explicit result-persistence rationale (its own dedicated
+        # test below proves its fixed safe five-field tuple and the
+        # one-authorization replay containment).
+        "v3_06g_spawn_provider_outcome_flow",
     ], persisting_flows
     flow_06c = functions["v3_06c_verify_prepare_effect_flow"]
     flow_task_calls = [
