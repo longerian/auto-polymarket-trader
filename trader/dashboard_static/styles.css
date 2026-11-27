@@ -1722,3 +1722,9 @@ noscript {
   display: grid;
   gap: 4px;
 }
+
+/* 系统运行（Issue #556 模块 6 P2）：模型降级链高亮 */
+.model-degraded {
+  color: var(--review);
+  font-weight: 600;
+}

@@ -38,6 +38,12 @@ const routeCopy = {
     summary: "预测首位对照实际赛果，按阶段与联赛统计命中率。",
     endpoint: "/api/predictions",
   },
+  system: {
+    title: "系统运行",
+    kicker: "透明化 / SYSTEM OPS",
+    summary: "自动化运行时间线、模型委派轨迹与 cron 定时任务全景。",
+    endpoint: "/api/automation",
+  },
 };
 
 const freshnessCopy = {
@@ -1492,6 +1498,7 @@ const routes = {
   diagnostics: renderDiagnostics,
   research: renderResearch,
   predictions: renderPredictions,
+  system: renderSystem,
 };
 
 function activeRoute() {
@@ -1880,3 +1887,391 @@ export {
   statusBadge,
   timeline,
 };
+
+// ---- 系统运行 (Issue #556 module 6 P2) ----
+
+let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
+let delegationsPageState = { offset: 0, limit: 50 };
+
+const AUTOMATION_STATUS_COPY = {
+  scheduled: "已排期",
+  running: "运行中",
+  completed: "已完成",
+  failed: "失败",
+  missed: "未执行(闭合)",
+};
+
+const AUTOMATION_STATUS_DATA = {
+  scheduled: "unknown",
+  running: "review",
+  completed: "completed",
+  failed: "blocked",
+  missed: "blocked",
+};
+
+const DELEGATION_STATUS_COPY = {
+  completed_valid: "有效完成",
+  completed_invalid: "完成(无效)",
+  failed_provider: "供应商失败",
+  timed_out: "超时",
+  spawned: "已派发",
+};
+
+function automationStatusBadge(status) {
+  return statusBadge(
+    AUTOMATION_STATUS_COPY[status] || status,
+    AUTOMATION_STATUS_DATA[status] || "unknown",
+  );
+}
+
+function delegationStatusBadge(status) {
+  return statusBadge(
+    DELEGATION_STATUS_COPY[status] || status,
+    status === "completed_valid" ? "completed" : (status === "spawned" ? "unknown" : "blocked"),
+  );
+}
+
+function elapsedText(seconds) {
+  if (seconds === null || seconds === undefined) return "—";
+  const numeric = Number(seconds);
+  if (!Number.isFinite(numeric)) return "—";
+  if (numeric < 60) return `${numeric.toFixed(0)} 秒`;
+  if (numeric < 3600) return `${(numeric / 60).toFixed(1)} 分`;
+  return `${(numeric / 3600).toFixed(1)} 时`;
+}
+
+function scopeSummary(scopeKey) {
+  if (!scopeKey) return "—";
+  return scopeKey.length > 48 ? `${scopeKey.slice(0, 48)}…` : scopeKey;
+}
+
+// 降级链高亮：requested 与 effective 不一致（或 fallback_used）时整格标黄，
+// 一眼看出 kimi→GLM 类降级。
+function modelPairCells(row) {
+  const degraded = Boolean(
+    row.fallback_used
+      || (row.requested_model && row.effective_model && row.requested_model !== row.effective_model),
+  );
+  const mark = degraded ? " ⚠" : "";
+  const requested = node("span", {
+    text: `${row.requested_model || "—"}${mark}`,
+  });
+  if (degraded) requested.className = "model-degraded";
+  const effective = node("span", {
+    text: row.effective_model || "—",
+  });
+  if (degraded) effective.className = "model-degraded";
+  return { requested, effective, degraded };
+}
+
+function fallbackDetail(row) {
+  if (!row.fallback_used) return "—";
+  const layer = row.fallback_layer || "unknown";
+  const reason = row.fallback_reason ? ` · ${row.fallback_reason}` : "";
+  return `${layer}${reason}`;
+}
+
+function pagerToolbar(state, total, limit, onPrev, onNext, label) {
+  const pager = node("div", {
+    className: "command-toolbar",
+    children: [
+      node("button", {
+        className: "command-action",
+        text: "上一页",
+        attrs: { type: "button", disabled: state.offset <= 0 ? "" : undefined },
+      }),
+      node("p", {
+        text: `第 ${Math.floor(state.offset / limit) + 1} 页 / 共 ${
+          Math.max(1, Math.ceil(total / limit))
+        } 页（${label} ${total} 条）`,
+      }),
+      node("button", {
+        className: "command-action",
+        text: "下一页",
+        attrs: { type: "button", disabled: state.offset + limit >= total ? "" : undefined },
+      }),
+    ],
+  });
+  const [prevButton, , nextButton] = [...pager.children];
+  prevButton.addEventListener("click", onPrev);
+  nextButton.addEventListener("click", onNext);
+  return pager;
+}
+
+async function renderSystem() {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取系统运行数据",
+    "加载自动化时间线、模型委派轨迹与 cron 清单（全部只读）。",
+    { code: "GET / SYSTEM" },
+  ));
+  await renderSystemAutomation();
+}
+
+async function renderSystemAutomation() {
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const params = new URLSearchParams();
+    if (systemPageState.kind) params.set("kind", systemPageState.kind);
+    if (systemPageState.status) params.set("status", systemPageState.status);
+    params.set("offset", String(systemPageState.offset));
+    params.set("limit", String(systemPageState.limit));
+    const data = await api(`/api/automation?${params}`, activeRequest.signal);
+    updateOperationsStrip({ ...data, freshness: "fresh", next_automation_at: null });
+
+    const [delegations, cron] = await Promise.all([
+      api("/api/delegations?limit=50", activeRequest.signal).catch(() => null),
+      api("/api/cron", activeRequest.signal).catch(() => null),
+    ]);
+
+    // --- 子区1：自动化运行时间线（含失败红标 + 过滤）---
+    const automationSection = node("section", {
+      className: "section-block",
+      children: [
+        sectionHeading("自动化运行时间线", "automation_runs 只读视图；missed = fail-closed 未执行。", { id: "system-automation-heading" }),
+        node("div", {
+          className: "command-toolbar",
+          children: [
+            node("select", {
+              attrs: { "aria-label": "按 kind 过滤" },
+              children: [
+                node("option", { text: "全部 kind", attrs: { value: "" } }),
+                node("option", { text: "base", attrs: { value: "base" } }),
+                node("option", { text: "t2", attrs: { value: "t2" } }),
+              ],
+            }),
+            node("select", {
+              attrs: { "aria-label": "按状态过滤" },
+              children: [
+                node("option", { text: "全部状态", attrs: { value: "" } }),
+                ...["completed", "failed", "missed", "running", "scheduled"].map((value) =>
+                  node("option", { text: AUTOMATION_STATUS_COPY[value], attrs: { value } })),
+              ],
+            }),
+            manualRefreshControl(() => renderSystemAutomation()),
+          ],
+        }),
+        pagerToolbar(
+          systemPageState,
+          data.total_runs,
+          systemPageState.limit,
+          () => {
+            systemPageState.offset = Math.max(0, systemPageState.offset - systemPageState.limit);
+            renderSystemAutomation();
+          },
+          () => {
+            systemPageState.offset += systemPageState.limit;
+            renderSystemAutomation();
+          },
+          "运行",
+        ),
+        (data.rows || []).length
+          ? dataTable(
+              [
+                { label: "状态", key: "statusBadge" },
+                { label: "kind", key: "kind" },
+                { label: "计划时间", key: "scheduled" },
+                { label: "开始", key: "started" },
+                { label: "完成", key: "completed" },
+                { label: "耗时", key: "elapsed" },
+                { label: "失败次数", key: "failures" },
+                { label: "scope 摘要", key: "scope" },
+              ],
+              (data.rows || []).map((row) => ({
+                statusBadge: automationStatusBadge(row.status),
+                kind: row.kind,
+                scheduled: beijingTime(row.scheduled_for),
+                started: row.started_at ? beijingTime(row.started_at) : "—",
+                completed: row.completed_at ? beijingTime(row.completed_at) : "—",
+                elapsed: elapsedText(row.elapsed_seconds),
+                failures: row.failure_count === 0 ? "0" : String(row.failure_count),
+                scope: scopeSummary(row.scope_key),
+              })),
+              "自动化运行时间线",
+            )
+          : emptyState("暂无自动化运行", "无匹配记录。", { code: "AUTOMATION / EMPTY" }),
+        (data.last_7_days || []).length
+          ? dataTable(
+              [
+                { label: "kind", key: "kind" },
+                { label: "近7天运行", key: "runs" },
+                { label: "完成", key: "completed" },
+                { label: "失败", key: "failed" },
+                { label: "fail-closed", key: "failClosed" },
+              ],
+              (data.last_7_days || []).map((item) => ({
+                kind: item.kind,
+                runs: String(item.window_runs),
+                completed: String(item.window_completed),
+                failed: String(item.window_failures),
+                failClosed: String(item.window_fail_closed),
+              })),
+              "按 kind 近 7 天聚合",
+            )
+          : null,
+      ],
+    });
+    const [kindSelect, statusSelect] = [...automationSection.querySelectorAll("select")];
+    kindSelect.value = systemPageState.kind;
+    statusSelect.value = systemPageState.status;
+    kindSelect.addEventListener("change", () => {
+      systemPageState.kind = kindSelect.value;
+      systemPageState.offset = 0;
+      renderSystemAutomation();
+    });
+    statusSelect.addEventListener("change", () => {
+      systemPageState.status = statusSelect.value;
+      systemPageState.offset = 0;
+      renderSystemAutomation();
+    });
+
+    const children = [automationSection];
+
+    // --- 子区2：模型委派轨迹 ---
+    if (delegations) {
+      const cards = node("div", {
+        className: "metric-grid",
+        children: [
+          metric("委派总数", String(delegations.total_delegations ?? 0), `${(delegations.sources || []).length} 个轨迹文件`),
+          metric("有效完成率", percentage(delegations.completed_valid_rate), `completed_valid ${delegations.completed_valid_count ?? 0} 条 · 分母含运行中`),
+          metric("降级次数", String(delegations.fallback_count ?? 0), "fallback_used=true"),
+          ...((delegations.by_status || []).slice(0, 3)).map((item) =>
+            metric(
+              `终态 · ${DELEGATION_STATUS_COPY[item.status] || item.status}`,
+              String(item.count),
+              "",
+            )),
+          ...((delegations.by_phase || []).slice(0, 3)).map((item) =>
+            metric(
+              `阶段 · ${item.phase}`,
+              String(item.count),
+              `有效完成率 ${percentage(item.completed_valid_rate)} · 降级 ${item.fallback_count}`,
+            )),
+        ],
+      });
+      const rows = (delegations.rows || []).map((row) => {
+        const cells = modelPairCells(row);
+        return {
+          status: delegationStatusBadge(row.status),
+          phase: row.phase,
+          started: row.started_at ? beijingTime(row.started_at) : "—",
+          requested: cells.requested,
+          effective: cells.effective,
+          fallback: fallbackDetail(row),
+          elapsed: elapsedText(row.elapsed_seconds),
+          validation: row.validation_result || "—",
+        };
+      });
+      children.push(node("section", {
+        className: "section-block",
+        children: [
+          sectionHeading("模型调用轨迹", "requested vs effective 模型对照；⚠ 标记降级链（如 kimi→GLM）。", { id: "system-delegations-heading" }),
+          cards,
+          (delegations.skipped_sources || []).length
+            ? node("p", {
+                className: "ledger-note",
+                text: `数据缺失：${(delegations.skipped_sources || []).join("；")}`,
+              })
+            : null,
+          rows.length
+            ? dataTable(
+                [
+                  { label: "终态", key: "status" },
+                  { label: "阶段", key: "phase" },
+                  { label: "开始时间", key: "started" },
+                  { label: "请求模型", key: "requested" },
+                  { label: "实际模型", key: "effective" },
+                  { label: "降级", key: "fallback" },
+                  { label: "耗时", key: "elapsed" },
+                  { label: "验证", key: "validation" },
+                ],
+                rows,
+                "模型调用轨迹表",
+              )
+            : emptyState("暂无委派记录", "delegations JSONL 为空或缺失。", { code: "DELEGATE / EMPTY" }),
+          (delegations.by_model_pair || []).length
+            ? dataTable(
+                [
+                  { label: "请求模型", key: "requested" },
+                  { label: "实际模型", key: "effective" },
+                  { label: "次数", key: "count" },
+                ],
+                (delegations.by_model_pair || []).map((item) => ({
+                  requested: item.requested_model,
+                  effective: item.effective_model,
+                  count: String(item.count),
+                })),
+                "模型对照聚合",
+              )
+            : null,
+        ],
+      }));
+    } else {
+      children.push(node("section", {
+        className: "section-block",
+        children: [
+          sectionHeading("模型调用轨迹", "", { id: "system-delegations-heading" }),
+          emptyState("委派数据暂时不可用", "delegations JSONL 读取失败。", { code: "DELEGATE / UNAVAILABLE", state: "error" }),
+        ],
+      }));
+    }
+
+    // --- 子区3：cron 定时任务全景 ---
+    if (cron) {
+      const missing = cron.source !== "ok";
+      children.push(node("section", {
+        className: "section-block",
+        children: [
+          sectionHeading("cron 定时任务全景", cron.note || "manifest 静态清单；上次/下次运行为网关运行态，待接线。", { id: "system-cron-heading" }),
+          missing
+            ? node("p", {
+                className: "ledger-note",
+                text: `数据缺失：${cron.note || "manifest 文件不存在"}`,
+              })
+            : null,
+          (cron.jobs || []).length
+            ? dataTable(
+                [
+                  { label: "名称", key: "name" },
+                  { label: "schedule", key: "expr" },
+                  { label: "时区", key: "tz" },
+                  { label: "投递频道", key: "channel" },
+                  { label: "投递目标", key: "target" },
+                  { label: "上次运行", key: "lastRun" },
+                  { label: "下次运行", key: "nextRun" },
+                  { label: "数据来源", key: "source" },
+                ],
+                (cron.jobs || []).map((job) => ({
+                  name: job.name,
+                  expr: job.schedule_expr || "—",
+                  tz: job.schedule_tz || "—",
+                  channel: job.delivery_channel || "—",
+                  target: job.delivery_target ? `${job.delivery_channel || "discord"}:${job.delivery_target}` : "—",
+                  lastRun: "网关运行时 · 待接线",
+                  nextRun: "网关运行时 · 待接线",
+                  source: "仓库 manifest（静态）",
+                })),
+                "cron 定时任务清单",
+              )
+            : emptyState("暂无 cron 清单", missing ? "manifest 文件缺失。" : "manifest 无 job 条目。", { code: "CRON / EMPTY" }),
+        ],
+      }));
+    }
+
+    app.replaceChildren(...children);
+    // 数据更新频率低（自动化事件/委派落盘均为分钟级以上），5 分钟刷新。
+    scheduleRefresh(renderSystem, 300_000);
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    dataFreshness.dataset.state = "unavailable";
+    dataFreshness.textContent = freshnessCopy.unavailable;
+    app.replaceChildren(emptyState(
+      "系统运行数据暂时不可用",
+      "返回 Codex 检查本地账本与数据文件；本页不会执行任何写操作。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}

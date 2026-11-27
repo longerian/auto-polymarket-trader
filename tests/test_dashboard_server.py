@@ -766,3 +766,513 @@ def test_predictions_rows_are_bounded(tmp_path):
         assert len(data["rows"]) == 100
     finally:
         dashboard_read.DashboardReadStore._PREDICTION_ROW_LIMIT = original
+
+
+# ---- Issue #556 module 6 P2: system operations ----
+
+
+def _system_database(tmp_path: Path) -> Path:
+    """automation_runs fixtures across kinds/statuses/elapsed windows."""
+    path = tmp_path / "trader-system.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.executescript(
+            """
+            INSERT INTO workflow_runs(
+                id, source, status, stage, daily_run_id, run_dir,
+                pending_action, consecutive_failures, last_error,
+                created_at, updated_at
+            ) VALUES (
+                'wf-sys', 'interactive', 'waiting', 'reporting',
+                'run-sys', 'runs/run-sys', 'none', 0, NULL,
+                '2026-07-18T00:00:00Z', '2026-07-18T00:05:00Z'
+            );
+            """
+        )
+        conn.executemany(
+            "INSERT INTO automation_runs("
+            " id, kind, workflow_id, scope_key, scheduled_for, started_at,"
+            " completed_at, status, finding_json, claimed_at,"
+            " lease_expires_at, claim_count, failure_count)"
+            " VALUES (?, ?, 'wf-sys', ?, ?, ?, ?, ?, '{}', NULL, NULL, 1, ?)",
+            [
+                # Recent (inside the 7-day window relative to NOW)
+                ("auto-recent-ok", "base", "scan", "2026-07-18T06:00:00Z",
+                 "2026-07-18T06:00:05Z", "2026-07-18T06:01:05Z", "completed", 0),
+                ("auto-recent-fail", "t2", "mkt-1", "2026-07-18T12:00:00Z",
+                 "2026-07-18T12:00:10Z", "2026-07-18T12:03:10Z", "failed", 2),
+                ("auto-recent-missed", "t2", "mkt-2", "2026-07-19T02:00:00Z",
+                 None, None, "missed", 1),
+                ("auto-recent-sched", "t2", "mkt-3", "2026-07-19T06:00:00Z",
+                 None, None, "scheduled", 0),
+                # Old (outside the window, still in the timeline)
+                ("auto-old-ok", "base", "scan", "2026-07-01T06:00:00Z",
+                 "2026-07-01T06:00:05Z", "2026-07-01T06:00:35Z", "completed", 0),
+            ],
+        )
+    storage.close()
+    return path
+
+
+def _delegation_tree(tmp_path: Path) -> Path:
+    data_root = tmp_path / "data"
+    (data_root / "evolution").mkdir(parents=True)
+    (data_root / "hindsight-gaps").mkdir(parents=True)
+    (data_root / "evolution" / "delegations.jsonl").write_text(
+        "\n".join(
+            [
+                json.dumps(
+                    {
+                        "task_id": "task-1",
+                        "phase": "evolution_review",
+                        "subject_id": "evo-1",
+                        "requested_model": "kimi/kimi-for-coding",
+                        "effective_model": "zai/glm-5.2",
+                        "status": "completed_valid",
+                        "fallback_used": True,
+                        "fallback_layer": "native_provider",
+                        "fallback_reason": "provider_error",
+                        "validation_result": "valid",
+                        "started_at": "2026-07-18T10:00:00Z",
+                        "elapsed_seconds": 120.0,
+                    }
+                ),
+                json.dumps(
+                    {
+                        "task_id": "task-2",
+                        "phase": "evolution_review",
+                        "subject_id": "evo-2",
+                        "requested_model": "kimi/kimi-for-coding",
+                        "effective_model": "kimi/kimi-for-coding",
+                        "status": "completed_valid",
+                        "fallback_used": False,
+                        "fallback_layer": "none",
+                        "started_at": "2026-07-17T09:00:00Z",
+                        "elapsed_seconds": 90.0,
+                    }
+                ),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    (data_root / "hindsight-gaps" / "delegations-2026-07-15.jsonl").write_text(
+        "\n".join(
+            [
+                json.dumps(
+                    {
+                        "task_id": "task-3",
+                        "phase": "hindsight_attribution",
+                        "subject_id": "mkt-9",
+                        "requested_model": "kimi/k3",
+                        "effective_model": "kimi/k3",
+                        "status": "timed_out",
+                        "fallback_used": False,
+                        "started_at": "2026-07-15T13:00:00Z",
+                        "elapsed_seconds": None,
+                    }
+                ),
+                "this line is not json and must be skipped",
+                "",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return data_root
+
+
+@pytest.fixture
+def running_system_dashboard(tmp_path):
+    db_path = _system_database(tmp_path)
+    data_root = _delegation_tree(tmp_path)
+    manifest = tmp_path / "cron-manifest.yaml"
+    manifest.write_text(
+        "\n".join(
+            [
+                "# test manifest",
+                '- name: "Test dispatcher lane A"',
+                '  id: "test-lane-a"',
+                "  schedule:",
+                "    kind: cron",
+                '    expr: "*/15 * * * *"',
+                "    tz: Asia/Shanghai",
+                "  sessionTarget: isolated",
+                "  delivery:",
+                "    mode: announce",
+                "    channel: discord",
+                '    to: "1234567890"',
+                "  deleteAfterRun: false",
+                "  timeoutSeconds: 900",
+                "  prompt_file: prompts/t2-dispatch.md",
+                "  failureAlert:",
+                "    after: 2",
+                "    channel: discord",
+                '    to: "1234567890"',
+                "    cooldownMs: 3600000",
+                '- name_template: "retired one-shot"',
+                "  schedule_template:",
+                "    kind: at",
+                '    at: "{match}"',
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = data_root
+        server.dashboard_store.cron_manifest_path = manifest
+        yield server
+
+
+def test_automation_page_timeline_and_aggregates(running_system_dashboard):
+    status, _, body = _request(running_system_dashboard, "GET", "/api/automation")
+    data = json.loads(body)
+
+    assert status == 200
+    assert data["total_runs"] == 5
+    rows = {row["id"]: row for row in data["rows"]}
+    # Newest first.
+    assert data["rows"][0]["id"] == "auto-recent-sched"
+    # Elapsed is derived from started/completed.
+    assert rows["auto-recent-ok"]["elapsed_seconds"] == 60.0
+    assert rows["auto-recent-fail"]["elapsed_seconds"] == 180.0
+    assert rows["auto-recent-missed"]["elapsed_seconds"] is None
+    assert rows["auto-recent-fail"]["failure_count"] == 2
+    assert rows["auto-recent-ok"]["scope_key"] == "scan"
+    # 7-day window (NOW = 2026-07-19T08:00:00Z): the 07-01 row is out.
+    aggregates = {entry["kind"]: entry for entry in data["last_7_days"]}
+    assert aggregates["t2"]["window_runs"] == 3
+    assert aggregates["t2"]["window_failures"] == 1
+    assert aggregates["t2"]["window_fail_closed"] == 1
+    assert aggregates["base"]["window_runs"] == 1
+    assert aggregates["base"]["window_completed"] == 1
+
+
+def test_automation_page_filters_and_paging(running_system_dashboard):
+    status, _, body = _request(
+        running_system_dashboard,
+        "GET",
+        "/api/automation?kind=t2&status=failed",
+    )
+    data = json.loads(body)
+    assert status == 200
+    assert data["total_runs"] == 1
+    assert data["rows"][0]["id"] == "auto-recent-fail"
+
+    status, _, body = _request(
+        running_system_dashboard, "GET", "/api/automation?limit=2&offset=2"
+    )
+    data = json.loads(body)
+    assert status == 200
+    assert data["offset"] == 2
+    assert len(data["rows"]) == 2
+    assert data["rows"][0]["id"] == "auto-recent-fail"
+
+    for query in ("kind=zzz", "status=exploded", "limit=0", "limit=201", "offset=-1"):
+        status, _, body = _request(
+            running_system_dashboard, "GET", f"/api/automation?{query}"
+        )
+        assert status == 400
+        assert json.loads(body)["error"] in {
+            "invalid_kind", "invalid_status", "invalid_paging"
+        }
+
+
+def test_delegations_page_aggregates_and_fallback(running_system_dashboard):
+    status, _, body = _request(running_system_dashboard, "GET", "/api/delegations")
+    data = json.loads(body)
+
+    assert status == 200
+    assert data["total_delegations"] == 3
+    # Malformed line skipped, file still a live source.
+    assert len(data["sources"]) == 2
+    assert data["skipped_sources"] == []
+    # Newst first: task-1 (07-18) before task-2 (07-17).
+    assert data["rows"][0]["task_id"] == "task-1"
+    assert data["rows"][0]["requested_model"] == "kimi/kimi-for-coding"
+    assert data["rows"][0]["effective_model"] == "zai/glm-5.2"
+    assert data["rows"][0]["fallback_used"] is True
+    assert data["rows"][0]["fallback_layer"] == "native_provider"
+    assert data["rows"][0]["elapsed_seconds"] == 120.0
+    # Aggregates.
+    assert data["completed_valid_count"] == 2
+    assert data["completed_valid_rate"] == pytest.approx(2 / 3)
+    assert data["fallback_count"] == 1
+    by_status = {entry["status"]: entry for entry in data["by_status"]}
+    assert by_status["timed_out"]["count"] == 1
+    by_phase = {entry["phase"]: entry for entry in data["by_phase"]}
+    assert by_phase["evolution_review"]["count"] == 2
+    assert by_phase["evolution_review"]["fallback_count"] == 1
+    assert by_phase["hindsight_attribution"]["count"] == 1
+    pairs = {
+        (entry["requested_model"], entry["effective_model"]): entry["count"]
+        for entry in data["by_model_pair"]
+    }
+    assert pairs[("kimi/kimi-for-coding", "zai/glm-5.2")] == 1
+    assert pairs[("kimi/kimi-for-coding", "kimi/kimi-for-coding")] == 1
+
+
+def test_delegations_page_paging(running_system_dashboard):
+    status, _, body = _request(
+        running_system_dashboard, "GET", "/api/delegations?limit=1&offset=1"
+    )
+    data = json.loads(body)
+    assert status == 200
+    assert data["total_delegations"] == 3
+    assert [row["task_id"] for row in data["rows"]] == ["task-2"]
+
+    status, _, body = _request(
+        running_system_dashboard, "GET", "/api/delegations?limit=0"
+    )
+    assert status == 400
+    assert json.loads(body)["error"] == "invalid_paging"
+
+
+def test_cron_manifest_renders_jobs_and_skips_retired(running_system_dashboard):
+    status, _, body = _request(running_system_dashboard, "GET", "/api/cron")
+    data = json.loads(body)
+
+    assert status == 200
+    assert data["source"] == "ok"
+    assert len(data["jobs"]) == 1
+    job = data["jobs"][0]
+    assert job["name"] == "Test dispatcher lane A"
+    assert job["job_id"] == "test-lane-a"
+    assert job["schedule_expr"] == "*/15 * * * *"
+    assert job["schedule_tz"] == "Asia/Shanghai"
+    assert job["delivery_channel"] == "discord"
+    assert job["delivery_target"] == "1234567890"
+    assert job["timeout_seconds"] == 900
+    assert job["prompt_file"] == "prompts/t2-dispatch.md"
+    assert job["failure_alert_after"] == 2
+    assert "gateway runtime" in (data["note"] or "")
+
+
+def test_cron_manifest_missing_reports_data_gap(tmp_path):
+    db_path = _system_database(tmp_path)
+    # No manifest at the default relative path in the tmp working dir.
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = tmp_path
+        server.dashboard_store.cron_manifest_path = tmp_path / "missing.yaml"
+        status, _, body = _request(server, "GET", "/api/cron")
+    data = json.loads(body)
+    assert status == 200
+    assert data["source"] == "missing"
+    assert data["jobs"] == []
+    assert "missing.yaml" in data["note"]
+
+
+def test_system_endpoints_reject_write_methods(running_system_dashboard):
+    for path in ("/api/automation", "/api/delegations", "/api/cron"):
+        status, _, body = _request(running_system_dashboard, "POST", path)
+        assert status == 405
+        assert json.loads(body)["error"] == "method_not_allowed"
+
+
+
+
+# ---- PR #558 adversarial review fixes ----
+
+
+def test_invalid_params_keep_connection_usable(running_system_dashboard):
+    """P2-2 regression: a 400 must not write a second response.
+
+    Keep-alive: after a bad-params request the same connection must still
+    serve a valid 200 - the old double-_json pattern polluted the stream
+    (BrokenPipe / 200-with-None follow-up).
+    """
+    import http.client
+
+    server = running_system_dashboard
+    connection = http.client.HTTPConnection(
+        server.server_address[0], server.server_address[1], timeout=2
+    )
+    try:
+        for path in (
+            "/api/automation?limit=999",
+            "/api/automation?kind=zzz",
+            "/api/delegations?limit=0",
+            "/api/delegations?offset=-1",
+        ):
+            connection.request("GET", path)
+            response = connection.getresponse()
+            body = response.read()
+            error = json.loads(body)["error"]
+            assert response.status == 400
+            assert error in {"invalid_paging", "invalid_kind"}
+        connection.request("GET", "/api/automation")
+        response = connection.getresponse()
+        body = response.read()
+        assert response.status == 200
+        assert json.loads(body)["total_runs"] == 5
+    finally:
+        connection.close()
+
+
+def test_delegations_truncated_tailed_read(tmp_path, monkeypatch):
+    """P2-1/P3-2: a file over _MAX_FILE_BYTES is tail-truncated."""
+    import trader.delegation_traces as traces
+
+    path = tmp_path / "delegations.jsonl"
+    # old records: long lines that cannot fit in a 200-byte tail
+    old_line = json.dumps(
+        {"task_id": "old-" + "x" * 300, "status": "completed_valid",
+         "started_at": "2026-07-01T00:00:00Z"}
+    )
+    tail_line = json.dumps(
+        {"task_id": "new-tail", "status": "completed_valid",
+         "started_at": "2026-07-18T00:00:00Z"}
+    )
+    path.write_text("\n".join([old_line] * 20 + [tail_line]) + "\n", encoding="utf-8")
+    monkeypatch.setattr(traces, "_MAX_FILE_BYTES", 200)
+    result = traces.parse_delegations_file(path)
+    assert result.truncated is True
+    assert [r["task_id"] for r in result.records] == ["new-tail"]
+    # a torn partial line at the head of the tail is dropped, not counted
+    assert result.malformed == 0
+
+
+def test_delegations_record_cap_counts_and_skips(tmp_path, monkeypatch):
+    """P3-2: hitting _MAX_RECORDS_PER_FILE stops parsing without crash."""
+    import trader.delegation_traces as traces
+
+    path = tmp_path / "delegations.jsonl"
+    path.write_text(
+        "\n".join(
+            json.dumps({"task_id": f"t-{i}", "status": "completed_valid"})
+            for i in range(10)
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(traces, "_MAX_RECORDS_PER_FILE", 3)
+    result = traces.parse_delegations_file(path)
+    assert len(result.records) == 3
+    assert [r["task_id"] for r in result.records] == ["t-0", "t-1", "t-2"]
+
+
+def test_delegations_bad_lines_counted_not_crashed(tmp_path):
+    """P3-2: non-JSON and non-dict lines are counted malformed, no crash."""
+    import trader.delegation_traces as traces
+
+    path = tmp_path / "delegations.jsonl"
+    path.write_text(
+        "\n".join(
+            [
+                "not json at all",
+                json.dumps([1, 2, 3]),
+                json.dumps({"task_id": "ok-1", "status": "completed_valid"}),
+                "   ",
+                "",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    result = traces.parse_delegations_file(path)
+    assert result.malformed == 2
+    assert [r["task_id"] for r in result.records] == ["ok-1"]
+
+
+def test_delegations_response_carries_denominator_note(running_system_dashboard):
+    """P3-3: the API response labels the completed_valid_rate denominator."""
+    status, _, body = _request(running_system_dashboard, "GET", "/api/delegations")
+    data = json.loads(body)
+    assert status == 200
+    note = data.get("completed_valid_rate_note") or ""
+    assert "total" in note
+    assert "skipped_lines" in data
+    assert "skipped_files" in data
+
+
+def test_delegations_parse_cache_reuses_until_mtime_change(
+    running_system_dashboard, tmp_path
+):
+    """P3-4: second call is served from cache; append invalidates it."""
+    store = running_system_dashboard.dashboard_store
+    path = store.delegation_data_root / "evolution" / "delegations.jsonl"
+
+    first = store._cached_parse(path)
+    assert len(first[0]) == 2
+    second = store._cached_parse(path)
+    assert second[0] is first[0]
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(
+            json.dumps(
+                {
+                    "task_id": "task-late",
+                    "status": "completed_valid",
+                    "started_at": "2026-07-19T07:00:00Z",
+                }
+            )
+            + "\n"
+        )
+    third = store._cached_parse(path)
+    assert third[0] is not first[0]
+    assert len(third[0]) == 3
+
+
+def test_delegations_stat_race_tolerated(tmp_path, monkeypatch):
+    """P3-1: a file vanishing between discover and parse is skipped, 200."""
+    db_path = _system_database(tmp_path)
+    data_root = tmp_path / "data"
+    (data_root / "evolution").mkdir(parents=True)
+    victim = data_root / "evolution" / "delegations.jsonl"
+    victim.write_text(
+        json.dumps({"task_id": "x", "status": "completed_valid"}) + "\n",
+        encoding="utf-8",
+    )
+    with _running(db_path) as server:
+        store = server.dashboard_store
+        store.delegation_data_root = data_root
+        original = store._cached_parse
+
+        def vanishing(path):
+            victim.unlink(missing_ok=True)
+            return original(path)
+
+        monkeypatch.setattr(store, "_cached_parse", vanishing)
+        status, _, body = _request(server, "GET", "/api/delegations")
+    data = json.loads(body)
+    assert status == 200
+    assert data["total_delegations"] == 0
+
+
+def test_cron_manifest_warns_on_unquoted_name(tmp_path, caplog):
+    """P3-5: an unparseable/unquoted job name logs a warning."""
+    import logging
+
+    from trader.cron_manifest import parse_cron_manifest
+
+    manifest = tmp_path / "cron-manifest.yaml"
+    manifest.write_text(
+        "\n".join(
+            [
+                "- name: unquoted job name",
+                '  id: "x"',
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    with caplog.at_level(logging.WARNING, logger="trader.cron_manifest"):
+        jobs = parse_cron_manifest(manifest)
+    assert jobs == ()
+    assert any("unparseable name" in message for message in caplog.messages)
+
+
+def test_delegations_with_no_data_root_reports_gap(tmp_path):
+    db_path = _system_database(tmp_path)
+    empty_root = tmp_path / "no-files"
+    empty_root.mkdir()
+    with _running(db_path) as server:
+        server.dashboard_store.delegation_data_root = empty_root
+        status, _, body = _request(server, "GET", "/api/delegations")
+    data = json.loads(body)
+    assert status == 200
+    assert data["total_delegations"] == 0
+    assert data["completed_valid_rate"] is None
+    assert data["skipped_sources"]
+    assert "no delegation" in data["skipped_sources"][0]
