@@ -61,6 +61,15 @@ KIMI_FOR_CODING_MODEL_REF = "kimi/kimi-for-coding"
 # Authoritative GLM fallback ref lives in openclaw/model-task-mapping.md
 # (do not guess a different string here; update both together).
 GLM_FALLBACK_MODEL_REF = "zai/glm-5.2"
+# Issue #561: the upstream GLM default tier drifted 5.2 -> 5.3
+# (2026-11-27 production: kimi-403 fallback receipts now resolve to
+# zai/glm-5.3). The whole GLM family is the sanctioned fallback
+# producer, so every current family member is trusted here; foreign
+# providers stay rejected by the normalization table guard.
+GLM_FAMILY_SANCTIONED_MODEL_REFS = (
+    "zai/glm-5.2",
+    "zai/glm-5.3",
+)
 SPECIALIST_AGENT_ID = "polymarket-specialist"
 # Kimi Coding Plan context ceiling (tokens). Ceiling, not target.
 K3_CONTEXT_LIMIT_TOKENS = 262144

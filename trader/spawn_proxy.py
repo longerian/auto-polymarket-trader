@@ -119,6 +119,10 @@ BRIDGE_MODEL_NORMALIZATION = {
     "kimi/k3": ("kimi", "k3"),
     "glm-5.2": ("zai", "glm-5.2"),
     "zai/glm-5.2": ("zai", "glm-5.2"),
+    # Issue #561: GLM default tier drift; family member trusted for
+    # format normalization (foreign providers still rejected below).
+    "glm-5.3": ("zai", "glm-5.3"),
+    "zai/glm-5.3": ("zai", "glm-5.3"),
 }
 
 
