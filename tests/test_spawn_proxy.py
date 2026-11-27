@@ -380,8 +380,11 @@ class TestIssue489IdentityNormalization:
         assert normalize_bridge_identity("", "glm-5.2") == ("zai", "glm-5.2")
 
     def test_unknown_identity_passthrough_not_sanctioned(self):
-        # format fix only: glm-5.3 passes through unchanged and still
-        # fails _trustworthy_identity downstream
+        # Issue #561 (2026-11-27): the GLM default tier drifted to
+        # glm-5.3 in production, so glm-5.3 is now a SANCTIONED family
+        # fallback member, not an unknown identity. The passthrough
+        # (no rewriting) is unchanged; trust flips to True. A genuinely
+        # foreign family member still fails closed (fake provider).
         assert normalize_bridge_identity("zai", "glm-5.3") == ("zai", "glm-5.3")
         from trader.k3_dispatch import _trustworthy_identity, SpawnOutcome as SO
         outcome = SO(
@@ -389,7 +392,13 @@ class TestIssue489IdentityNormalization:
             fallback_layer=FallbackLayer.NONE, fallback_reason=None,
             raw_trace=None,
         )
-        assert not _trustworthy_identity(outcome)
+        assert _trustworthy_identity(outcome)
+        fake = SO(
+            returncode=0, effective_model="fake/glm-5.4", fallback_used=False,
+            fallback_layer=FallbackLayer.NONE, fallback_reason=None,
+            raw_trace=None,
+        )
+        assert not _trustworthy_identity(fake)
 
     def test_normalized_variant_maps_to_sanctioned(self):
         from trader.k3_dispatch import _trustworthy_identity, SpawnOutcome as SO
@@ -563,3 +572,38 @@ def test_issue540_request_ref_sanctions_pinned_producer():
         raw_response=None,
     )
     assert not _trustworthy_identity(empty, request_model_ref=ds_ref)
+
+
+def test_issue561_glm53_family_sanctioned():
+    """Issue #561: the GLM default tier drifted to glm-5.3; family
+    members are trusted fallback producers, foreign providers not."""
+    from trader.k3_dispatch import _trustworthy_identity
+    from trader.spawn_proxy import SpawnOutcome, normalize_bridge_identity
+
+    glm53 = SpawnOutcome(
+        returncode=0,
+        effective_model="zai/glm-5.3",
+        fallback_used=False,
+        fallback_layer=None,
+        fallback_reason=None,
+        raw_trace={},
+        raw_response=None,
+    )
+    # family member trusted, with or without a request ref
+    assert _trustworthy_identity(glm53)
+    assert _trustworthy_identity(glm53, request_model_ref="kimi/kimi-for-coding")
+    # format normalization covers both spellings
+    assert normalize_bridge_identity("zai", "glm-5.3") == ("zai", "glm-5.3")
+    assert normalize_bridge_identity("", "glm-5.3") == ("zai", "glm-5.3")
+    # foreign provider on glm-5.3 stays untrusted (fail-closed)
+    assert normalize_bridge_identity("fake", "glm-5.3") == ("fake", "glm-5.3")
+    fake53 = SpawnOutcome(
+        returncode=0,
+        effective_model="fake/glm-5.3",
+        fallback_used=False,
+        fallback_layer=None,
+        fallback_reason=None,
+        raw_trace={},
+        raw_response=None,
+    )
+    assert not _trustworthy_identity(fake53)

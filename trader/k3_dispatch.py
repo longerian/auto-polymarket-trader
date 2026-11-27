@@ -55,6 +55,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from trader.delegation import (
+    GLM_FAMILY_SANCTIONED_MODEL_REFS,
     GLM_FALLBACK_MODEL_REF,
     K3_MODEL_REF,
     KIMI_FOR_CODING_MODEL_REF,
@@ -1038,6 +1039,9 @@ def _trustworthy_identity(
         KIMI_FOR_CODING_MODEL_REF,
         GLM_FALLBACK_MODEL_REF,
     }
+    # Issue #561: the GLM default tier drifted to glm-5.3; the whole
+    # GLM family is the sanctioned fallback producer.
+    sanctioned.update(GLM_FAMILY_SANCTIONED_MODEL_REFS)
     # Issue #540: the consumer loop knows the model THIS delegation
     # actually requested. A pinned non-K3 producer (e.g. the V1S
     # deepseek-v4-pro arm) is sanctioned exactly when the effective
