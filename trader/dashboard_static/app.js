@@ -2134,7 +2134,7 @@ async function renderSystemAutomation() {
         className: "metric-grid",
         children: [
           metric("委派总数", String(delegations.total_delegations ?? 0), `${(delegations.sources || []).length} 个轨迹文件`),
-          metric("有效完成率", percentage(delegations.completed_valid_rate), `completed_valid ${delegations.completed_valid_count ?? 0} 条`),
+          metric("有效完成率", percentage(delegations.completed_valid_rate), `completed_valid ${delegations.completed_valid_count ?? 0} 条 · 分母含运行中`),
           metric("降级次数", String(delegations.fallback_count ?? 0), "fallback_used=true"),
           ...((delegations.by_status || []).slice(0, 3)).map((item) =>
             metric(

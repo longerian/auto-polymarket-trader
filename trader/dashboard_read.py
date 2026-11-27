@@ -1,6 +1,7 @@
 import json
 import re
 import sqlite3
+import threading
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -121,6 +122,12 @@ class DashboardReadStore:
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
         self.conn.row_factory = sqlite3.Row
+        # P3-4: delegation parse cache keyed by (mtime_ns, size) per file.
+        # ThreadingHTTPServer serves concurrently, so guard with a lock.
+        self._delegation_cache: dict[
+            Path, tuple[tuple[int, int], tuple[dict[str, Any], ...], int, bool]
+        ] = {}
+        self._delegation_cache_lock = threading.Lock()
 
     @classmethod
     def open(cls, path: Path) -> Self:
@@ -593,13 +600,18 @@ class DashboardReadStore:
         files = discover_delegation_files(data_root) if data_root else ()
         sources: list[str] = []
         skipped: list[str] = []
+        skipped_files = 0
+        malformed_total = 0
         records: list[dict[str, Any]] = []
         for path in files:
-            parsed = parse_delegations_file(path)
-            if parsed:
-                sources.append(str(path))
-                records.extend(parsed)
-            elif path.stat().st_size == 0:
+            file_records, malformed, truncated = self._cached_parse(path)
+            malformed_total += malformed
+            records.extend(file_records)
+            if truncated:
+                skipped_files += 1
+            if malformed and not file_records:
+                skipped_files += 1
+            if file_records or (not malformed and not truncated):
                 sources.append(str(path))
             else:
                 skipped.append(str(path))
@@ -642,6 +654,12 @@ class DashboardReadStore:
             generated_at=now,
             sources=tuple(sources),
             skipped_sources=tuple(skipped),
+            skipped_files=skipped_files,
+            skipped_lines=malformed_total,
+            completed_valid_rate_note=(
+                "completed_valid / total delegations (including in-flight "
+                "running/pending records, not terminal-state only)"
+            ),
             total_delegations=total,
             offset=int(offset),
             limit=int(limit),
@@ -713,6 +731,32 @@ class DashboardReadStore:
                 None if elapsed is None else float(elapsed)
             ),
         )
+
+    def _cached_parse(
+        self, path: Path
+    ) -> tuple[tuple[dict[str, Any], ...], int, bool]:
+        """parse_delegations_file with an (mtime_ns, size) cache (P3-4).
+
+        The delegations endpoint is polled by the frontend on a refresh
+        cadence; reparsing multi-MB JSONL on every poll is wasted work.
+        Cache validity is keyed on stat (mtime_ns, size) so an appended
+        line invalidates it. Stat races (file vanishing mid-request) are
+        tolerated: treat OSError as a cold miss with an empty result.
+        """
+        try:
+            stat = path.stat()
+            key = (stat.st_mtime_ns, stat.st_size)
+        except OSError:
+            return (), 0, False
+        with self._delegation_cache_lock:
+            cached = self._delegation_cache.get(path)
+        if cached is not None and cached[0] == key:
+            return cached[1], cached[2], cached[3]
+        parsed = parse_delegations_file(path)
+        entry = (key, parsed.records, parsed.malformed, parsed.truncated)
+        with self._delegation_cache_lock:
+            self._delegation_cache[path] = entry
+        return parsed.records, parsed.malformed, parsed.truncated
 
     def _resolve_data_root(self) -> Path | None:
         if self.delegation_data_root is not None:

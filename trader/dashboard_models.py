@@ -395,6 +395,11 @@ class DelegationsView(DashboardModel):
     # Source list must stay honest when a file is unreadable/partial.
     sources: tuple[str, ...] = ()
     skipped_sources: tuple[str, ...] = ()
+    # P3 fixes: surface skip/parse-failure counts explicitly.
+    skipped_files: int = 0
+    skipped_lines: int = 0
+    # P3-3: the rate denominator includes non-terminal records.
+    completed_valid_rate_note: str | None = None
     total_delegations: int = 0
     offset: int
     limit: int

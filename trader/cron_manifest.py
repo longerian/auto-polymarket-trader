@@ -14,11 +14,14 @@ and anything unparseable is skipped rather than guessed.
 
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
 MANIFEST_RELATIVE_PATH = Path("openclaw/cron/cron-manifest.yaml")
+
+_LOGGER = logging.getLogger(__name__)
 
 _QUOTED = r'"([^"]*)"'
 _JOB_NAME = re.compile(r"^- name:\s+" + _QUOTED + r"\s*$")
@@ -71,7 +74,16 @@ def parse_cron_manifest(path: Path) -> tuple[CronJob, ...]:
         if line.startswith("- name:"):
             if current is not None:
                 jobs.append(_job(current))
-            current = {"name": _match(_JOB_NAME, line)}
+            name = _match(_JOB_NAME, line)
+            # P3-5: an unquoted or malformed name is dropped silently by
+            # the regex; that must be visible in logs, not a mystery.
+            if name is None:
+                _LOGGER.warning(
+                    "cron manifest job entry has unparseable name,"
+                    " job skipped: %r",
+                    line,
+                )
+            current = {"name": name}
             in_alert = False
             continue
         if line.startswith("- name_template:"):
@@ -114,7 +126,7 @@ def parse_cron_manifest(path: Path) -> tuple[CronJob, ...]:
                 current["timeout_seconds"] = int(timeout.group(1))
     if current is not None:
         jobs.append(_job(current))
-    return tuple(job for job in jobs if job.name)
+    return tuple(job for job in jobs if job.name and job.name != "unknown")
 
 
 def _match(pattern: re.Pattern[str], line: str) -> str | None:

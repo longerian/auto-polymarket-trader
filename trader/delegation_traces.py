@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import logging
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -55,7 +56,20 @@ def discover_delegation_files(data_root: Path) -> tuple[Path, ...]:
     return tuple(path for path in candidates if path.is_file())
 
 
-def parse_delegations_file(path: Path) -> tuple[dict[str, Any], ...]:
+@dataclass(frozen=True)
+class DelegationFileParse:
+    """Bounded parse result for one delegation JSONL file.
+
+    ``truncated`` is True when the file exceeded ``_MAX_FILE_BYTES`` and
+    only the tail (most recent lines) was read.
+    """
+
+    records: tuple[dict[str, Any], ...] = ()
+    malformed: int = 0
+    truncated: bool = False
+
+
+def parse_delegations_file(path: Path) -> DelegationFileParse:
     """Parse one JSONL delegation file into bounded record dicts.
 
     Unparseable lines are skipped with a warning log (never raised): the
@@ -63,15 +77,36 @@ def parse_delegations_file(path: Path) -> tuple[dict[str, Any], ...]:
     the whole system-operations view down.
     """
     path = Path(path)
+    text = ""
+    truncated = False
     try:
-        if path.stat().st_size > _MAX_FILE_BYTES:
+        size = path.stat().st_size
+        if size > _MAX_FILE_BYTES:
+            # P2-1: enforce the byte cap: read only the tail so the
+            # dashboard process never materializes an oversized file.
+            truncated = True
             _LOGGER.warning(
-                "delegations file too large, truncating read: %s", path
+                "delegations file too large (%d bytes), reading only the"
+                " last %d bytes: %s",
+                size,
+                _MAX_FILE_BYTES,
+                path,
             )
-        text = path.read_text(encoding="utf-8", errors="replace")
+            with path.open("rb") as handle:
+                handle.seek(size - _MAX_FILE_BYTES)
+                raw = handle.read(_MAX_FILE_BYTES)
+        else:
+            raw = path.read_bytes()
+        text = raw.decode("utf-8", errors="replace")
     except OSError as error:
         _LOGGER.warning("delegations file unreadable: %s (%s)", path, error)
-        return ()
+        return DelegationFileParse()
+    if truncated:
+        # The first line of a tail read is almost certainly a partial
+        # record; drop everything before the first newline instead of
+        # counting a torn line as malformed.
+        newline = text.find("\n")
+        text = text[newline + 1 :] if newline >= 0 else ""
     records: list[dict[str, Any]] = []
     malformed = 0
     for line in text.splitlines():
@@ -105,4 +140,6 @@ def parse_delegations_file(path: Path) -> tuple[dict[str, Any], ...]:
         _LOGGER.warning(
             "delegations file %s skipped %d malformed lines", path, malformed
         )
-    return tuple(records)
+    return DelegationFileParse(
+        records=tuple(records), malformed=malformed, truncated=truncated
+    )

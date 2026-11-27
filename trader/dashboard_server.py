@@ -86,10 +86,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     ),
                 )
             if path == "/api/research":
-                return self._json(
-                    HTTPStatus.OK,
-                    self._research_page(),
-                )
+                # P2-2: _research_page returns (status, payload) or raises
+                # ValueError; the single _json call happens here only.
+                return self._respond(self._research_page())
             if path == "/api/predictions":
                 return self._json(
                     HTTPStatus.OK,
@@ -98,15 +97,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     ),
                 )
             if path == "/api/automation":
-                return self._json(
-                    HTTPStatus.OK,
-                    self._automation_page(),
-                )
+                return self._respond(self._automation_page())
             if path == "/api/delegations":
-                return self._json(
-                    HTTPStatus.OK,
-                    self._delegations_page(),
-                )
+                return self._respond(self._delegations_page())
             if path == "/api/cron":
                 return self._json(
                     HTTPStatus.OK,
@@ -176,7 +169,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             include_body=False,
         )
 
-    def _research_page(self) -> dict[str, Any] | object:
+    def _research_page(self) -> tuple[HTTPStatus, dict[str, Any] | object]:
         query = urlsplit(self.path).query
         params = parse_qs(query, keep_blank_values=True)
         phase = params.get("phase", [None])[0]
@@ -184,17 +177,17 @@ class DashboardHandler(BaseHTTPRequestHandler):
         offset_raw = params.get("offset", ["0"])[0]
         limit_raw = params.get("limit", ["50"])[0]
         if phase is not None and phase not in _RESEARCH_PHASEES:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_phase"})
+            return HTTPStatus.BAD_REQUEST, {"error": "invalid_phase"}
         if date is not None and _DATE_FILTER.fullmatch(date) is None:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_date"})
+            return HTTPStatus.BAD_REQUEST, {"error": "invalid_date"}
         try:
             offset = int(offset_raw)
             limit = int(limit_raw)
         except ValueError:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_paging"})
+            return HTTPStatus.BAD_REQUEST, {"error": "invalid_paging"}
         if offset < 0 or limit < 1 or limit > 200:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_paging"})
-        return self.server.dashboard_store.research_page(
+            return HTTPStatus.BAD_REQUEST, {"error": "invalid_paging"}
+        return HTTPStatus.OK, self.server.dashboard_store.research_page(
             self.server.dashboard_clock(),
             phase=phase,
             date=date,
@@ -202,18 +195,18 @@ class DashboardHandler(BaseHTTPRequestHandler):
             limit=limit,
         )
 
-    def _automation_page(self) -> dict[str, Any] | object:
+    def _automation_page(self) -> tuple[HTTPStatus, dict[str, Any] | object]:
         params = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
         kind = params.get("kind", [None])[0]
         status = params.get("status", [None])[0]
         offset, limit, error = _parse_paging_params(params)
         if error is not None:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": error})
+            return HTTPStatus.BAD_REQUEST, {"error": error}
         if kind is not None and kind not in _AUTOMATION_KINDS:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_kind"})
+            return HTTPStatus.BAD_REQUEST, {"error": "invalid_kind"}
         if status is not None and status not in _AUTOMATION_STATUSES:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_status"})
-        return self.server.dashboard_store.automation_page(
+            return HTTPStatus.BAD_REQUEST, {"error": "invalid_status"}
+        return HTTPStatus.OK, self.server.dashboard_store.automation_page(
             self.server.dashboard_clock(),
             kind=kind,
             status=status,
@@ -221,12 +214,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
             limit=limit,
         )
 
-    def _delegations_page(self) -> dict[str, Any] | object:
+    def _delegations_page(self) -> tuple[HTTPStatus, dict[str, Any] | object]:
         params = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
         offset, limit, error = _parse_paging_params(params)
         if error is not None:
-            return self._json(HTTPStatus.BAD_REQUEST, {"error": error})
-        return self.server.dashboard_store.delegations_page(
+            return HTTPStatus.BAD_REQUEST, {"error": error}
+        return HTTPStatus.OK, self.server.dashboard_store.delegations_page(
             self.server.dashboard_clock(),
             offset=offset,
             limit=limit,
@@ -241,6 +234,18 @@ class DashboardHandler(BaseHTTPRequestHandler):
             "schema_version": row["schema_version"],
             "freshness": "fresh",
         }
+
+    def _respond(
+        self, outcome: tuple[HTTPStatus, dict[str, Any] | object]
+    ) -> None:
+        """Single-response dispatcher for page helpers (P2-2).
+
+        Helpers return (status, payload) instead of writing the response
+        themselves, so exactly one _json call happens per request and the
+        double-response/BrokenPipe pattern cannot recur.
+        """
+        status, payload = outcome
+        return self._json(status, payload)
 
     def _json(
         self,

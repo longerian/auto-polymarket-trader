@@ -1071,6 +1071,198 @@ def test_system_endpoints_reject_write_methods(running_system_dashboard):
         assert json.loads(body)["error"] == "method_not_allowed"
 
 
+
+
+# ---- PR #558 adversarial review fixes ----
+
+
+def test_invalid_params_keep_connection_usable(running_system_dashboard):
+    """P2-2 regression: a 400 must not write a second response.
+
+    Keep-alive: after a bad-params request the same connection must still
+    serve a valid 200 - the old double-_json pattern polluted the stream
+    (BrokenPipe / 200-with-None follow-up).
+    """
+    import http.client
+
+    server = running_system_dashboard
+    connection = http.client.HTTPConnection(
+        server.server_address[0], server.server_address[1], timeout=2
+    )
+    try:
+        for path in (
+            "/api/automation?limit=999",
+            "/api/automation?kind=zzz",
+            "/api/delegations?limit=0",
+            "/api/delegations?offset=-1",
+        ):
+            connection.request("GET", path)
+            response = connection.getresponse()
+            body = response.read()
+            error = json.loads(body)["error"]
+            assert response.status == 400
+            assert error in {"invalid_paging", "invalid_kind"}
+        connection.request("GET", "/api/automation")
+        response = connection.getresponse()
+        body = response.read()
+        assert response.status == 200
+        assert json.loads(body)["total_runs"] == 5
+    finally:
+        connection.close()
+
+
+def test_delegations_truncated_tailed_read(tmp_path, monkeypatch):
+    """P2-1/P3-2: a file over _MAX_FILE_BYTES is tail-truncated."""
+    import trader.delegation_traces as traces
+
+    path = tmp_path / "delegations.jsonl"
+    # old records: long lines that cannot fit in a 200-byte tail
+    old_line = json.dumps(
+        {"task_id": "old-" + "x" * 300, "status": "completed_valid",
+         "started_at": "2026-07-01T00:00:00Z"}
+    )
+    tail_line = json.dumps(
+        {"task_id": "new-tail", "status": "completed_valid",
+         "started_at": "2026-07-18T00:00:00Z"}
+    )
+    path.write_text("\n".join([old_line] * 20 + [tail_line]) + "\n", encoding="utf-8")
+    monkeypatch.setattr(traces, "_MAX_FILE_BYTES", 200)
+    result = traces.parse_delegations_file(path)
+    assert result.truncated is True
+    assert [r["task_id"] for r in result.records] == ["new-tail"]
+    # a torn partial line at the head of the tail is dropped, not counted
+    assert result.malformed == 0
+
+
+def test_delegations_record_cap_counts_and_skips(tmp_path, monkeypatch):
+    """P3-2: hitting _MAX_RECORDS_PER_FILE stops parsing without crash."""
+    import trader.delegation_traces as traces
+
+    path = tmp_path / "delegations.jsonl"
+    path.write_text(
+        "\n".join(
+            json.dumps({"task_id": f"t-{i}", "status": "completed_valid"})
+            for i in range(10)
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(traces, "_MAX_RECORDS_PER_FILE", 3)
+    result = traces.parse_delegations_file(path)
+    assert len(result.records) == 3
+    assert [r["task_id"] for r in result.records] == ["t-0", "t-1", "t-2"]
+
+
+def test_delegations_bad_lines_counted_not_crashed(tmp_path):
+    """P3-2: non-JSON and non-dict lines are counted malformed, no crash."""
+    import trader.delegation_traces as traces
+
+    path = tmp_path / "delegations.jsonl"
+    path.write_text(
+        "\n".join(
+            [
+                "not json at all",
+                json.dumps([1, 2, 3]),
+                json.dumps({"task_id": "ok-1", "status": "completed_valid"}),
+                "   ",
+                "",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    result = traces.parse_delegations_file(path)
+    assert result.malformed == 2
+    assert [r["task_id"] for r in result.records] == ["ok-1"]
+
+
+def test_delegations_response_carries_denominator_note(running_system_dashboard):
+    """P3-3: the API response labels the completed_valid_rate denominator."""
+    status, _, body = _request(running_system_dashboard, "GET", "/api/delegations")
+    data = json.loads(body)
+    assert status == 200
+    note = data.get("completed_valid_rate_note") or ""
+    assert "total" in note
+    assert "skipped_lines" in data
+    assert "skipped_files" in data
+
+
+def test_delegations_parse_cache_reuses_until_mtime_change(
+    running_system_dashboard, tmp_path
+):
+    """P3-4: second call is served from cache; append invalidates it."""
+    store = running_system_dashboard.dashboard_store
+    path = store.delegation_data_root / "evolution" / "delegations.jsonl"
+
+    first = store._cached_parse(path)
+    assert len(first[0]) == 2
+    second = store._cached_parse(path)
+    assert second[0] is first[0]
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(
+            json.dumps(
+                {
+                    "task_id": "task-late",
+                    "status": "completed_valid",
+                    "started_at": "2026-07-19T07:00:00Z",
+                }
+            )
+            + "\n"
+        )
+    third = store._cached_parse(path)
+    assert third[0] is not first[0]
+    assert len(third[0]) == 3
+
+
+def test_delegations_stat_race_tolerated(tmp_path, monkeypatch):
+    """P3-1: a file vanishing between discover and parse is skipped, 200."""
+    db_path = _system_database(tmp_path)
+    data_root = tmp_path / "data"
+    (data_root / "evolution").mkdir(parents=True)
+    victim = data_root / "evolution" / "delegations.jsonl"
+    victim.write_text(
+        json.dumps({"task_id": "x", "status": "completed_valid"}) + "\n",
+        encoding="utf-8",
+    )
+    with _running(db_path) as server:
+        store = server.dashboard_store
+        store.delegation_data_root = data_root
+        original = store._cached_parse
+
+        def vanishing(path):
+            victim.unlink(missing_ok=True)
+            return original(path)
+
+        monkeypatch.setattr(store, "_cached_parse", vanishing)
+        status, _, body = _request(server, "GET", "/api/delegations")
+    data = json.loads(body)
+    assert status == 200
+    assert data["total_delegations"] == 0
+
+
+def test_cron_manifest_warns_on_unquoted_name(tmp_path, caplog):
+    """P3-5: an unparseable/unquoted job name logs a warning."""
+    import logging
+
+    from trader.cron_manifest import parse_cron_manifest
+
+    manifest = tmp_path / "cron-manifest.yaml"
+    manifest.write_text(
+        "\n".join(
+            [
+                "- name: unquoted job name",
+                '  id: "x"',
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    with caplog.at_level(logging.WARNING, logger="trader.cron_manifest"):
+        jobs = parse_cron_manifest(manifest)
+    assert jobs == ()
+    assert any("unparseable name" in message for message in caplog.messages)
+
+
 def test_delegations_with_no_data_root_reports_gap(tmp_path):
     db_path = _system_database(tmp_path)
     empty_root = tmp_path / "no-files"
