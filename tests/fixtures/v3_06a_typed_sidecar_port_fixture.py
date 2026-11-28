@@ -2616,7 +2616,6 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         SidecarSpawnProviderExecutor,
     )
     from trader.application.sidecar_spawn_terminal_inventory import (
-        SidecarSpawnTerminalInventoryRejection,
         SidecarSpawnTerminalInventoryVerifier,
         VerifySidecarSpawnTerminalInventoryRequest,
     )
@@ -3015,8 +3014,13 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     spawn_intent_result=result,
                     proofs=(effect_proof,),
                 )
-            except SidecarSpawnTerminalInventoryRejection:
-                pass
+            except ValueError as error:
+                if str(error) != (
+                    "the supplied proofs are not exactly one genuine "
+                    "terminal proof per descriptor unit: missing, extra, "
+                    "or duplicate units reject the whole inventory"
+                ):
+                    raise
             else:
                 raise ValueError(
                     "the V3-06J C4C1 request accepted an incomplete "
@@ -3145,8 +3149,13 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     spawn_intent_result=result,
                     proofs=(effect_proof,),
                 )
-            except SidecarSpawnTerminalInventoryRejection:
-                pass
+            except ValueError as error:
+                if str(error) != (
+                    "the supplied proofs are not exactly one genuine "
+                    "terminal proof per descriptor unit: missing, extra, "
+                    "or duplicate units reject the whole inventory"
+                ):
+                    raise
             else:
                 raise ValueError(
                     "the V3-06J incomplete one-proof inventory was not "

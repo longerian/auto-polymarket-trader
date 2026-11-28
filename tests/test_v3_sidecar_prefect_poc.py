@@ -16440,6 +16440,16 @@ def test_v3_06a_child_program_literals_stay_honest() -> None:
     assert 'payload["stage"] = _stage' in _V3_06A_EXECUTOR_CHILD_SOURCE
     # Exact two-way mirror: the child's own stage allowlist tuple must
     # equal the parent-side literal tuple, so neither side can drift.
+    compile(
+        _V3_06A_EXECUTOR_CHILD_SOURCE,
+        filename="<v3-06a-executor>",
+        mode="exec",
+    )
+    compile(
+        _V3_06A_V3_READER_CHILD_SOURCE,
+        filename="<v3-06a-v3-reader>",
+        mode="exec",
+    )
     executor_tree = ast.parse(
         _V3_06A_EXECUTOR_CHILD_SOURCE, filename="<v3-06a-executor>"
     )
@@ -20465,6 +20475,7 @@ async def _main():
                             "carries an unexpected shape"
                         )
                     global _V3_SPAWN_ATTEMPT_UNIT_ID
+                    global _V3_PROVIDER_AUTHORIZATION_ID
                     _V3_SPAWN_ATTEMPT_UNIT_ID = selected_unit_id
                     payload["spawn_attempt_observation"] = {
                         "state": attempt_state,
@@ -20661,7 +20672,6 @@ async def _main():
                         "or proof classification carries an unexpected "
                         "shape"
                     )
-                global _V3_PROVIDER_AUTHORIZATION_ID
                 _V3_SPAWN_ATTEMPT_UNIT_ID = selected_unit_id
                 _V3_PROVIDER_AUTHORIZATION_ID = authorization_id
                 payload["provider_outcome_observation"] = {
@@ -21127,6 +21137,10 @@ _V3_06I_TERMINAL_ORIGINAL_PROOF_SOURCE = "terminal_original"
 _V3_06I_TERMINAL_RECONCILED_PROOF_SOURCE = "terminal_reconciled"
 _V3_06I_ACCEPTED_EFFECT_DISPOSITION = "accepted"
 _V3_06I_REJECTED_EFFECT_DISPOSITION = "rejected"
+
+# The fixed synthetic accepted handle mirrored for the strict reader's
+# terminal unit-to-outcome comparison; it is test data, not a credential.
+_V3_06G_EXTERNAL_HANDLE = "hermetic-fixture-spawn-handle"
 
 # The V3-06J safe result classification and inventory identity prefix.
 _V3_06J_REJECTED_UNITS = "rejected_units"
@@ -23331,6 +23345,29 @@ def _run_v3_06a_typed_port_scenario(
         assert provider_reconciliation_observation[
             "effect_disposition"
         ] == _V3_06I_REJECTED_EFFECT_DISPOSITION
+    elif mode == "provider-inventory":
+        # The complete 06J inventory preserves the same legal prefix-3
+        # checkpoint chain established by the 06H reconciliation path;
+        # the two-unit outcome facts are checked from the strict reader
+        # below.
+        assert v3_after["checkpoint_count"] == 3
+        intent_row, completed_row, spawn_row = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert spawn_row["sequence"] == 3
+        assert spawn_row["phase"] == "spawn"
+        assert spawn_row["kind"] == "intent"
+        assert spawn_row["predecessor_checkpoint_id"] == (
+            completed_row["checkpoint_id"]
+        )
+        assert v3_after["continuation"] == (
+            _V3_06G_PROJECTION_AFTER_SPAWN_INTENT
+        )
     elif expect_intent:
         assert v3_after["checkpoint_count"] == 1
         (v3_row,) = v3_after["checkpoints"]
@@ -24338,7 +24375,9 @@ def _run_v3_06a_typed_port_scenario(
         assert v3_after["checkpoint_count"] == 3
         assert v3_after["checkpoints"] == v3_reader_payload["checkpoints"]
         assert v3_after["continuation"]["checkpoint_count"] == 3
-        assert v3_after["provider_reconciliation"] == {"present": False}
+        assert v3_reader_payload["provider_reconciliation"] == {
+            "present": False
+        }
         summary = executor_payload["spawn_terminal_inventory_observation"]
         assert summary["classification"] == _V3_06J_REJECTED_UNITS
         assert summary["inventory_id"].startswith(
