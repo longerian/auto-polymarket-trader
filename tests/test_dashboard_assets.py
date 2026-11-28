@@ -42,7 +42,7 @@ def test_dashboard_shell_has_three_pages_and_accessible_landmarks():
     assert '<nav aria-label="主导航">' in html
     assert 'data-route="overview"' in html
     assert 'data-route="performance"' in html
-    assert 'data-route="diagnostics"' in html
+    assert 'data-route="system"' in html
     assert '<main id="app"' in html
     assert 'aria-label="Polymarket 运营台首页"' in html
 

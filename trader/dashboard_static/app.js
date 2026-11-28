@@ -2414,10 +2414,12 @@ function paperLifespanStrip(strategies, baselinePoints) {
         node("span", { className: "paper-lifespan-label", text: strategyLabel(s.strategy_key) + " v" + s.strategy_version }),
         node("div", {
           className: "paper-lifespan-track",
-          children: [node("div", {
-            className: "paper-lifespan-bar",
-            attrs: { style: "left:" + left.toFixed(1) + "%;width:" + width.toFixed(1) + "%" },
-          })],
+          children: (() => {
+            const bar = node("div", { className: "paper-lifespan-bar" });
+            bar.style.setProperty("left", left.toFixed(1) + "%");
+            bar.style.setProperty("width", width.toFixed(1) + "%");
+            return [bar];
+          })(),
         }),
         node("span", { className: "paper-lifespan-dates", text: pts[0].resolved_at.slice(0, 10) + " ~ " + pts[pts.length - 1].resolved_at.slice(0, 10) }),
       ],
@@ -3136,10 +3138,32 @@ async function renderSystemAutomation() {
     const data = await api(`/api/automation?${params}`, activeRequest.signal);
     updateOperationsStrip({ ...data, freshness: "fresh", next_automation_at: null });
 
-    const [delegations, cron] = await Promise.all([
+    const [delegations, cron, diagnosticsData] = await Promise.all([
       api("/api/delegations?limit=50", activeRequest.signal).catch(() => null),
       api("/api/cron", activeRequest.signal).catch(() => null),
+      api("/api/diagnostics", activeRequest.signal).catch(() => null),
     ]);
+
+    // --- 子区0：诊断与健康（原「诊断与恢复」页合并而来）---
+    const diagnosticsSection = diagnosticsData
+      ? node("section", {
+          className: "section-block",
+          children: [
+            sectionHeading("诊断与健康", "未解决阻断、最近恢复与健康检查（原「诊断与恢复」页合并）", { id: "system-diagnostics-heading" }),
+            node("div", {
+              className: "metric-grid",
+              children: [
+                metric("未解决阻断", String(diagnosticsData.open_items?.length ?? 0), "出事时这里非零"),
+                metric("最近恢复", String(diagnosticsData.recently_resolved?.length ?? 0), "已 resolve 的诊断"),
+                metric("健康检查", String(diagnosticsData.health?.length ?? 0), "对账与健康项"),
+              ],
+            }),
+            ...(diagnosticsData.open_items || []).slice(0, 5).map((item) =>
+              node("p", { className: "ledger-note", text: "⚠ " + (item.title || item.code || item.id) }),
+            ),
+          ],
+        })
+      : null;
 
     // --- 子区1：自动化运行时间线（含失败红标 + 过滤）---
     const automationSection = node("section", {
@@ -3242,7 +3266,7 @@ async function renderSystemAutomation() {
       renderSystemAutomation();
     });
 
-    const children = [automationSection];
+    const children = [diagnosticsSection, automationSection].filter(Boolean);
 
     // --- 子区2：模型委派轨迹 ---
     if (delegations) {

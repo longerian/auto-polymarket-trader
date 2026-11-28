@@ -1,7 +1,10 @@
 import json
+import logging
 import re
 import sqlite3
 import threading
+
+_LOGGER = logging.getLogger(__name__)
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -487,7 +490,18 @@ class DashboardReadStore:
         rows = self.conn.execute(
             "SELECT * FROM diagnostics ORDER BY last_seen_at DESC, id DESC"
         ).fetchall()
-        values = tuple(self._diagnostic(row, now) for row in rows)
+        # 行级防御：历史诊断行可能残留坏 JSON/naive 时间戳等数据质量问题，
+        # 单行降级跳过并告警，不再让一颗老鼠屎整页 503（出事时这页恰是最需要打开的）。
+        converted: list[DiagnosticView] = []
+        for row in rows:
+            try:
+                converted.append(self._diagnostic(row, now))
+            except (ValueError, TypeError, json.JSONDecodeError):
+                _LOGGER.warning(
+                    "dashboard diagnostics row unparseable, skipped: id=%s",
+                    dict(row).get("id") if hasattr(row, "keys") else "?",
+                )
+        values = tuple(converted)
         automation_rows = self.conn.execute(
             """
             SELECT id, kind, workflow_id, scheduled_for, started_at,
@@ -2355,7 +2369,12 @@ def _freshness(
 
 
 def _object_json(raw: str) -> dict[str, Any]:
-    value = json.loads(raw)
+    # 防御性解析：历史诊断行可能残留空/坏 JSON，单行降级为空 dict 并告警，不再整页 503
+    try:
+        value = json.loads(raw)
+    except (json.JSONDecodeError, TypeError, ValueError):
+        _LOGGER.warning("dashboard diagnostics row has invalid JSON payload, degraded to empty: %r", raw[:80] if raw else raw)
+        return {}
     return value if isinstance(value, dict) else {}
 
 
