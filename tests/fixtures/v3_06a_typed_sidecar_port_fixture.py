@@ -273,6 +273,81 @@ process. It is test-only per the frozen boundary ADR
   authorization granting the one provider invocation, and every
   replay returning the same durable outcome with zero provider
   calls;
+- the additive V3-06H ``spawn_provider_reconciliation`` port mode
+  adds exactly one typed application-port path behind the same
+  guards that runs the same genuine prefix-3 → C4B1 ``REQUESTED``
+  chain the 06F success row runs and then settles one bounded
+  one-unit reconciliation over the real existing C4B2 and C4B3A
+  contracts inside the same one open store: the port's
+  ``reconcile_spawn_provider_outcome`` method reconstructs only the
+  exact ``CandidateStore`` named in the same test-owned request
+  format, runs the genuine c3b verifier → c3c ``complete_prepare``
+  → c4a ``issue_spawn_intent`` → c4b1 ``request_spawn_attempt``
+  chain exactly as the 06G boundary does, strictly reads back the
+  exact durable ``REQUESTED`` record as the prefix-3 baseline, and
+  executes the same frozen ``ExecuteSidecarSpawnAttempt`` value —
+  built only from that exact durable record, the request's attempt
+  count, the request's parsed leased instant as the one dispatch
+  time, and the request's claim token — exactly once through the
+  existing real ``SidecarSpawnProviderExecutor`` over the same real
+  repository port with one pure in-memory fixed-response stub
+  provider whose one ``spawn`` return is one fixed synthetic
+  ``UNKNOWN`` ``SidecarSpawnProviderEvidence`` echoing the exact
+  request it receives at the request's own dispatch time with no
+  external handle, so the executor alone appends exactly one
+  immutable ``UNKNOWN`` outcome fact. The boundary then strictly
+  reads back the exact durable c4b2 authorization/outcome pair
+  through the repository's ``get_spawn_provider_attempt`` and
+  ``get_spawn_provider_outcome`` reads, mints the one
+  authority-bearing ``ReconcileSidecarSpawnOutcome`` only through
+  the real c4b3a module-private mint over exactly that durable
+  pair, and performs exactly one ``reconcile_one`` invocation of
+  the existing real ``SidecarSpawnProviderReconciliationService``
+  over the same open store's real repository port with one separate
+  pure in-memory reconcile-only fixed-response stub port: the
+  stub's immutable binding wraps the exact same c4b2 provider
+  binding, and its one ``reconcile`` return is one fixed synthetic
+  ``REJECTED`` ``SidecarSpawnProviderReconciliationEvidence``
+  echoing the exact canonical request it receives at that request's
+  own original outcome observation time with no external handle.
+  The reconcile-only stub port exposes no ``spawn`` method — no
+  second spawn attempt, retry, cancel, or any other provider
+  mutation exists anywhere in the reconciliation path — and the
+  port fails closed unless the reconciliation invoked the
+  reconcile-only stub exactly once, never invoked the spawn stub a
+  second time, the disposition is exactly the one appended
+  classification, the durable observation is exactly the rejected
+  state with no handle bound to the same authorization, and the
+  strict re-reads prove the unchanged prefix-3 facts: the same
+  checkpoint tuple observed before the provider execution (no
+  sequence-4 or later row), the unchanged committed manifest, the
+  unchanged durable ``REQUESTED`` record, the unchanged immutable
+  ``UNKNOWN`` outcome, and exactly the one appended observation row
+  as the whole bounded history. The minted proof, its private
+  verifier capability, the completion request, the original
+  completion object, the C4A request and result objects, the C4B1
+  request value, the exact C4B1 record, the
+  ``ExecuteSidecarSpawnAttempt`` value, the executor's private
+  command and grant capabilities, both stub ports, the typed
+  evidence values, the minted reconciliation request and its
+  one-object one-use capability, and the full records never cross
+  any Prefect parameter, result, or state payload. The path is
+  reached only through its own dedicated additive flow and sole
+  task (``v3_06h_spawn_provider_reconciliation_flow`` /
+  ``typed_sidecar_spawn_provider_reconciliation_task`` under the
+  frozen distinct name
+  ``daily-review-sidecar-spawn-provider-reconciliation``). The only
+  return value is one fixed five-field safe tuple — the disposition
+  classification, the durable observation state classification, and
+  the three minimum non-secret durable identifiers (attempt id,
+  authorization id, observation id) — persisted by the dedicated
+  06H flow through the same explicit ``persist_result=True``
+  rationale as the 06C/06D/06E/06F/06G flows. The path spawns no
+  work, creates no child ``DomainJob``, appends no sequence-4 or
+  later row, and proves no spawn effect: the rejected observation
+  is reconciliation truth about the same already-authorized
+  provider request, never evidence that a second spawn ran or that
+  any child executed;
 - the exact Codex-approved source loading (ADR section "Codex
   source-loading review"): namespace-package stubs are registered for
   all three forbidden package initializers — ``trader`` (whose
@@ -403,6 +478,19 @@ FIXTURE_06G_FLOW_AND_TASK_NAME = (
     "daily-review-sidecar-spawn-provider-outcome"
 )
 
+#: The one importable V3-06H deployment entrypoint of this fixture
+#: module: the dedicated proof-gated spawn-provider-reconciliation
+#: flow below, loaded from the same single fixture file.
+FIXTURE_06H_ENTRYPOINT_ATTR = "v3_06h_spawn_provider_reconciliation_flow"
+
+#: The frozen synthetic flow and sole-task name of the additive V3-06H
+#: spawn-provider-reconciliation boundary — a distinct literal (never
+#: any earlier slice's name), so every earlier reader assertion stays
+#: exact.
+FIXTURE_06H_FLOW_AND_TASK_NAME = (
+    "daily-review-sidecar-spawn-provider-reconciliation"
+)
+
 #: The one environment name carrying the absolute path of the
 #: test-owned typed request file (written by the test-owned executor
 #: inside the scenario's temporary state root; its values — the
@@ -448,6 +536,9 @@ PORT_MODE_REQUEST_SPAWN_ATTEMPT_LEASE_FENCE = (
     "request_spawn_attempt_lease_fence"
 )
 PORT_MODE_SPAWN_PROVIDER_OUTCOME = "spawn_provider_outcome"
+PORT_MODE_SPAWN_PROVIDER_RECONCILIATION = (
+    "spawn_provider_reconciliation"
+)
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
 
@@ -556,7 +647,15 @@ def _record_replay_stage_marker(marker: str) -> None:
 #: executor; whose own frozen import closure stays inside the c4b1/
 #: c4b2-persistence/jobs set) plus the exact real c4b2
 #: spawn-provider-outcome persistence value-contract module its fixed
-#: synthetic binding is built through. The
+#: synthetic binding is built through, and — for the additive V3-06H
+#: spawn-provider-reconciliation mode — the exact real c4b3a
+#: spawn-provider-reconciliation application module (the bounded
+#: one-unit service and its module-private request mint; whose own
+#: frozen import closure stays inside the c4b1/c4b2-persistence/
+#: c4b3a-persistence/persistence-errors set) plus the exact real
+#: c4b3a spawn-provider-reconciliation persistence value-contract
+#: module the reconcile-only stub's fixed synthetic reconciliation
+#: binding is built through. The
 #: three package initializers
 #: ``trader``/``trader.application``/``trader.persistence`` are replaced
 #: by namespace stubs (see ``_install_v3_06a_namespace_stubs``), every
@@ -575,6 +674,8 @@ ALLOWED_TRADER_IMPORT_MODULES = (
     "trader.application.sidecar_spawn_attempt_request",
     "trader.application.sidecar_spawn_provider_outcome",
     "trader.persistence.sidecar_spawn_provider_outcome",
+    "trader.application.sidecar_spawn_provider_reconciliation",
+    "trader.persistence.sidecar_spawn_provider_reconciliation",
 )
 
 #: The three package initializers whose execution this boundary forbids
@@ -765,6 +866,7 @@ def _load_request() -> dict:
         PORT_MODE_REQUEST_SPAWN_ATTEMPT,
         PORT_MODE_REQUEST_SPAWN_ATTEMPT_LEASE_FENCE,
         PORT_MODE_SPAWN_PROVIDER_OUTCOME,
+        PORT_MODE_SPAWN_PROVIDER_RECONCILIATION,
     ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
@@ -2607,6 +2709,657 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
     )
 
 
+class _V3_06HFixedUnknownResponseStubProvider(
+    _V3_06GFixedResponseStubProvider
+):
+    """The one narrow in-memory fixed UNKNOWN-response stub provider
+    (06H).
+
+    The exact 06G fixed-response stub provider — the inherited
+    constructor, fixed genuine ``SidecarSpawnProviderBinding``, and
+    in-memory invocation counter all stay unchanged — with exactly one
+    overridden fixed response: the one ``spawn`` method returns one
+    fixed synthetic ``UNKNOWN`` ``SidecarSpawnProviderEvidence``
+    echoing the exact provider request it receives back unchanged at
+    the request's own dispatch time with no external handle, so the
+    unchanged real C4B2 executor alone normalizes it into exactly one
+    immutable ``UNKNOWN/provider_unknown`` outcome fact. There is no
+    network, process, credential, filesystem, session, or any other
+    external IO anywhere in this class, and no second method, retry,
+    status lookup, cancel, or fallback. It is never serialized,
+    returned, or rendered outside the one task process that constructs
+    it.
+    """
+
+    __slots__ = ()
+
+    def spawn(self, request):
+        from trader.application.sidecar_spawn_provider_outcome import (
+            SidecarSpawnProviderDecision,
+            SidecarSpawnProviderEvidence,
+        )
+
+        self.spawn_calls += 1
+        return SidecarSpawnProviderEvidence(
+            request=request,
+            decision=SidecarSpawnProviderDecision.UNKNOWN,
+            observed_at=request.dispatch_at,
+        )
+
+
+class _V3_06HFixedRejectionReconcileStubPort:
+    """The one narrow in-memory reconcile-only fixed-response stub port
+    (06H).
+
+    Pure test-fixture wiring around the real c4b3a service: the
+    immutable ``binding`` property returns one fixed genuine
+    ``SidecarSpawnProviderReconciliationBinding`` value built through
+    the real c4b3a persistence module's single-sourced builder over
+    the exact same c4b2 provider binding the 06G/06H spawn stubs fix
+    (the service rejects any other binding before any query), and the
+    one ``reconcile`` method counts its own invocations in one
+    in-memory integer and returns one fixed synthetic ``REJECTED``
+    ``SidecarSpawnProviderReconciliationEvidence`` — the exact
+    canonical reconciliation request it received echoed back
+    unchanged, the one fixed rejected decision, and the request's own
+    original outcome observation time as the observation time, with
+    no external handle. The class deliberately exposes NO ``spawn``
+    method and no other method at all: reconciliation is read-only
+    provider lookup, and no second spawn attempt, retry, cancel, or
+    any other provider mutation can even be expressed through this
+    port. There is no network, process, credential, filesystem,
+    session, or any other external IO anywhere in this class. It is
+    never serialized, returned, or rendered outside the one task
+    process that constructs it.
+    """
+
+    __slots__ = ("_binding", "reconcile_calls")
+
+    def __init__(self) -> None:
+        from trader.persistence.sidecar_spawn_provider_outcome import (
+            build_sidecar_spawn_provider_binding,
+        )
+        from trader.persistence.sidecar_spawn_provider_reconciliation import (
+            build_sidecar_spawn_provider_reconciliation_binding,
+        )
+
+        self._binding = (
+            build_sidecar_spawn_provider_reconciliation_binding(
+                spawn_provider_binding=(
+                    build_sidecar_spawn_provider_binding(
+                        provider_id=(
+                            _SPAWN_PROVIDER_OUTCOME_PROVIDER_ID
+                        ),
+                        adapter_id=_SPAWN_PROVIDER_OUTCOME_ADAPTER_ID,
+                    )
+                ),
+            )
+        )
+        self.reconcile_calls = 0
+
+    @property
+    def binding(self):
+        return self._binding
+
+    def reconcile(self, request):
+        from trader.application.sidecar_spawn_provider_reconciliation import (
+            SidecarSpawnProviderReconciliationDecision,
+            SidecarSpawnProviderReconciliationEvidence,
+        )
+
+        self.reconcile_calls += 1
+        return SidecarSpawnProviderReconciliationEvidence(
+            request=request,
+            decision=(
+                SidecarSpawnProviderReconciliationDecision.REJECTED
+            ),
+            observed_at=request.original_observed_at,
+        )
+
+
+def _reconcile_spawn_provider_outcome_once(request: dict) -> tuple:
+    """The one proof-gated SPAWN provider-reconciliation boundary
+    (06H).
+
+    Installs the same three exact namespace-package stubs and proves
+    the requested isolated V3 store path lies outside the repository
+    checkout before reconstructing only the exact ``CandidateStore``
+    named in the test-owned request. Inside the one open store, while
+    the task is running and before the store closes, the complete
+    genuine prefix-3 → C4B1 ``REQUESTED`` chain the 06F success row
+    runs executes first with no Prefect serialization anywhere
+    between its steps — the real c3b verifier mints the genuine proof
+    over the same narrow read-only source, the real c3c
+    ``complete_prepare`` makes exactly one genuine sequence-2 write,
+    the strict baseline re-read observes the legal sequence-2 prefix,
+    the exact original in-memory completion object goes to the real
+    c4a ``issue_spawn_intent``, the strict prefix-3 re-read observes
+    the committed sequence-3 row, and the exact original C4A result
+    object goes straight to the real c4b1
+    ``request_spawn_attempt`` — and then the boundary strictly reads
+    back the exact durable ``REQUESTED`` record as the prefix-3
+    baseline, failing closed unless the strict ``get_spawn_attempt``
+    read equals the record the C4B1 call returned. That exact durable
+    record then goes straight into the existing real C4B2 executor —
+    the frozen ``ExecuteSidecarSpawnAttempt`` built only from the
+    durable record, the request's attempt count, the request's
+    parsed leased instant as the one dispatch time, and the request's
+    claim token, executed exactly once over the same open store's
+    real repository port with the one pure in-memory fixed
+    UNKNOWN-response stub provider, whose fresh pre-call
+    authorization invokes the stub exactly once and leaves the
+    executor alone appending exactly one immutable ``UNKNOWN``
+    outcome fact. The boundary then strictly reads back the exact
+    durable c4b2 authorization/outcome pair through the repository's
+    ``get_spawn_provider_attempt`` and ``get_spawn_provider_outcome``
+    reads, mints the one authority-bearing
+    ``ReconcileSidecarSpawnOutcome`` only through the real c4b3a
+    module-private mint over exactly that durable pair, and performs
+    exactly one ``reconcile_one`` invocation of the existing real
+    c4b3a ``SidecarSpawnProviderReconciliationService`` over the same
+    open store's real repository port with the one separate pure
+    in-memory reconcile-only fixed REJECTED/no-handle stub port. The
+    boundary fails closed on every drift: the reconciliation must
+    invoke the reconcile-only stub exactly once and never invoke the
+    spawn stub a second time — no spawn exists anywhere in the
+    reconciliation path — the disposition must be exactly the one
+    appended classification, the durable observation must be exactly
+    the rejected state with no handle bound to the same
+    authorization, and the strict re-reads must prove the unchanged
+    prefix-3 facts: the same checkpoint tuple observed before the
+    provider execution (no sequence-4 or later row), the unchanged
+    committed manifest, the unchanged durable ``REQUESTED`` record,
+    the unchanged immutable ``UNKNOWN`` outcome, and exactly the one
+    appended observation row as the whole bounded history. The
+    minted proof, its private verifier capability, the completion
+    request, the original completion object, the C4A request and
+    result objects, the C4B1 request value, the exact C4B1 record,
+    the one ``ExecuteSidecarSpawnAttempt`` value, the executor's
+    private command and grant capabilities, both stub ports, the
+    typed evidence values, the minted reconciliation request and its
+    one-object one-use capability, and the full records are never
+    serialized, copied, reconstructed, or returned: the only return
+    value is the fixed five-field safe tuple — the disposition
+    classification, the durable observation state classification,
+    and the three minimum non-secret durable identifiers (attempt
+    id, authorization id, observation id). The store handle is
+    closed on every path.
+    """
+
+    _install_v3_06a_namespace_stubs()
+    _require_store_path_outside_checkout(request)
+    from trader.application.sidecar_prepare_completion import (
+        CompleteSidecarPrepareRequest,
+        SidecarPrepareCompletionService,
+    )
+    from trader.application.sidecar_prepare_effect_proof import (
+        SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION,
+        SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION,
+        SidecarPrepareEffectVerifier,
+        SidecarPrepareEffectVerifierIdentity,
+        VerifySidecarPrepareEffectRequest,
+    )
+    from trader.application.sidecar_spawn_attempt_request import (
+        RequestSidecarSpawnAttempt,
+        SidecarSpawnAttemptRequestService,
+    )
+    from trader.application.sidecar_spawn_intent import (
+        IssueSidecarSpawnIntentRequest,
+        SidecarSpawnIntentIssuanceService,
+    )
+    from trader.application.sidecar_spawn_provider_outcome import (
+        ExecuteSidecarSpawnAttempt,
+        SidecarSpawnProviderExecutor,
+    )
+    from trader.application.sidecar_spawn_provider_reconciliation import (
+        SidecarSpawnProviderReconciliationDisposition,
+        SidecarSpawnProviderReconciliationService,
+        _mint_reconcile_sidecar_spawn_outcome,
+    )
+    from trader.persistence.sidecar_spawn_provider_outcome import (
+        SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE,
+    )
+    from trader.persistence.sidecar_spawn_provider_reconciliation import (
+        SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REJECTED_STATE,
+    )
+    from trader.persistence.store import CandidateStore
+
+    occurred_at = _parse_request_utc(request["occurred_at"])
+    store = CandidateStore.open(request["v3_store_path"])
+    try:
+        repository = store.sidecar_repository()
+        occurrence = repository.get(request["occurrence_id"])
+        if occurrence is None:
+            raise ValueError(
+                "the V3-06H typed-port request names an occurrence not "
+                "registered in the named store; the application port "
+                "fails closed"
+            ) from None
+        checkpoints = occurrence.checkpoints
+        if len(checkpoints) != 1:
+            raise ValueError(
+                "the V3-06H typed-port request names an occurrence "
+                "without the exact sequence-1 prepare intent prefix; "
+                "the application port fails closed"
+            ) from None
+        intent = checkpoints[0]
+        record = repository.get_prepare_manifest(request["occurrence_id"])
+        if record is None:
+            raise ValueError(
+                "the V3-06H typed-port request names an occurrence with "
+                "no committed prepare manifest; the application port "
+                "fails closed"
+            ) from None
+        # The genuine c3b verifier, exactly as in 06C/06D/06E/06F/06G:
+        # one real verifier construction over the same narrow 06C proof
+        # source, one verify call whose every field is an expectation
+        # copied from the durable reads above. The minted proof exists
+        # only in this task's memory from here on.
+        proof = SidecarPrepareEffectVerifier(
+            _V3_06CIsolatedPrepareEffectProofSource(
+                repository, request["occurrence_id"]
+            )
+        ).verify_prepare_effect(
+            VerifySidecarPrepareEffectRequest(
+                proof_contract_version=(
+                    SIDECAR_PREPARE_EFFECT_PROOF_CONTRACT_VERSION
+                ),
+                verifier_identity=(
+                    SidecarPrepareEffectVerifierIdentity.PREPARE_C3A_C2A_C1_REPLAY
+                ),
+                verifier_version=SIDECAR_PREPARE_REPLAY_VERIFIER_VERSION,
+                occurrence_id=occurrence.occurrence_id,
+                parent_job_identity=occurrence.parent_job.identity,
+                parent_job_fingerprint=occurrence.parent_job_fingerprint,
+                intent_checkpoint_id=intent.checkpoint_id,
+                intent_fingerprint=intent.semantic_fingerprint,
+                phase=intent.phase,
+                intent_idempotency_key=intent.idempotency_key,
+                operation_key=intent.operation_key,
+                evidence=intent.evidence,
+                expected_manifest_id=record.manifest.manifest_id,
+                expected_manifest_fingerprint=(
+                    record.manifest.manifest_fingerprint
+                ),
+            )
+        )
+        # The exact in-memory proof plus the ownership/time capability,
+        # straight to the existing real c3c service over the same open
+        # store's strict repository port — exactly one call, the
+        # genuine prerequisite sequence-2 PREPARE COMPLETED write. The
+        # returned completion object is the one original object.
+        completion = SidecarPrepareCompletionService(
+            repository
+        ).complete_prepare(
+            CompleteSidecarPrepareRequest(
+                proof=proof,
+                expected_attempt_count=request["expected_attempt_count"],
+                occurred_at=occurred_at,
+                claim_token=request["claim_token"],
+            )
+        )
+        completion_record = completion.checkpoint
+        if completion_record is None:
+            raise ValueError(
+                "the V3-06H typed-port prerequisite prepare completion "
+                "made no committed sequence-2 write; the application "
+                "port fails closed"
+            ) from None
+        baseline = repository.get(request["occurrence_id"])
+        if baseline is None:
+            raise ValueError(
+                "the V3-06H typed-port request names an occurrence not "
+                "registered in the named store; the application port "
+                "fails closed"
+            ) from None
+        baseline_checkpoints = baseline.checkpoints
+        if (
+            len(baseline_checkpoints) != 2
+            or baseline_checkpoints[1].sequence != 2
+            or baseline_checkpoints[1].phase != "prepare"
+            or baseline_checkpoints[1].kind != "completed"
+            or baseline_checkpoints[1].occurrence_id
+            != request["occurrence_id"]
+            or baseline_checkpoints[1].parent_job_id
+            != occurrence.parent_job.identity.job_id
+            or baseline_checkpoints[1].authorized_attempt_count
+            != request["expected_attempt_count"]
+            or baseline_checkpoints[1].occurred_at != occurred_at
+            or baseline_checkpoints[1].checkpoint_id
+            != completion_record.checkpoint_id
+            or baseline_checkpoints[1].semantic_fingerprint
+            != completion_record.semantic_fingerprint
+            or baseline_checkpoints[1].predecessor_checkpoint_id
+            != intent.checkpoint_id
+            or baseline_checkpoints[1].predecessor_fingerprint
+            != intent.semantic_fingerprint
+        ):
+            raise ValueError(
+                "the V3-06H typed-port observed durable state without "
+                "the exact legal sequence-2 completion baseline; the "
+                "application port fails closed"
+            ) from None
+        # The exact ORIGINAL completion object — no serialization,
+        # copy, or reconstruction — straight to the existing real c4a
+        # service over the same open store's strict repository port,
+        # keeping the request's valid leased instant: the genuine
+        # committed sequence-3 baseline is this boundary's
+        # prerequisite.
+        result = SidecarSpawnIntentIssuanceService(
+            repository
+        ).issue_spawn_intent(
+            IssueSidecarSpawnIntentRequest(
+                prepare_completion=completion,
+                expected_attempt_count=request["expected_attempt_count"],
+                occurred_at=occurred_at,
+                claim_token=request["claim_token"],
+            )
+        )
+        spawn_record = result.checkpoint
+        if spawn_record is None:
+            raise ValueError(
+                "the V3-06H typed-port prerequisite spawn intent made "
+                "no committed sequence-3 write; the application port "
+                "fails closed"
+            ) from None
+        # The strict prefix-3 baseline observation, exactly as in
+        # 06F/06G: one further strict repository read must observe the
+        # resulting legal sequence-3 checkpoint as the current durable
+        # prefix and the committed manifest must still equal the
+        # manifest record read before completion; never trusting the
+        # in-memory C4A result object alone. This exact checkpoint
+        # tuple is also the frozen prefix-3 fact the post-
+        # reconciliation strict re-read below must observe unchanged.
+        baseline3 = repository.get(request["occurrence_id"])
+        if baseline3 is None:
+            raise ValueError(
+                "the V3-06H typed-port request names an occurrence not "
+                "registered in the named store; the application port "
+                "fails closed"
+            ) from None
+        baseline3_checkpoints = baseline3.checkpoints
+        if (
+            len(baseline3_checkpoints) != 3
+            or baseline3_checkpoints[2].sequence != 3
+            or baseline3_checkpoints[2].phase != "spawn"
+            or baseline3_checkpoints[2].kind != "intent"
+            or baseline3_checkpoints[2].occurrence_id
+            != request["occurrence_id"]
+            or baseline3_checkpoints[2].parent_job_id
+            != occurrence.parent_job.identity.job_id
+            or baseline3_checkpoints[2].authorized_attempt_count
+            != request["expected_attempt_count"]
+            or baseline3_checkpoints[2].occurred_at != occurred_at
+            or baseline3_checkpoints[2].checkpoint_id
+            != spawn_record.checkpoint_id
+            or baseline3_checkpoints[2].semantic_fingerprint
+            != spawn_record.semantic_fingerprint
+            or baseline3_checkpoints[2].predecessor_checkpoint_id
+            != completion_record.checkpoint_id
+            or baseline3_checkpoints[2].predecessor_fingerprint
+            != completion_record.semantic_fingerprint
+        ):
+            raise ValueError(
+                "the V3-06H typed-port observed durable state without "
+                "the exact legal sequence-3 spawn-intent baseline; the "
+                "application port fails closed"
+            ) from None
+        baseline3_manifest = repository.get_prepare_manifest(
+            request["occurrence_id"]
+        )
+        if (
+            baseline3_manifest is None
+            or baseline3_manifest.manifest.manifest_id
+            != record.manifest.manifest_id
+            or baseline3_manifest.manifest.manifest_fingerprint
+            != record.manifest.manifest_fingerprint
+        ):
+            raise ValueError(
+                "the V3-06H typed-port observed a post-spawn committed "
+                "manifest differing from the manifest read before "
+                "completion; the application port fails closed"
+            ) from None
+        # The exact ORIGINAL C4A result object — no serialization,
+        # copy, or reconstruction — straight to the existing real c4b1
+        # service over the same open store's strict repository port,
+        # selecting the same fixed one-based unit of the descriptor's
+        # two-unit inventory with the request's valid leased instant.
+        attempt_record = SidecarSpawnAttemptRequestService(
+            repository
+        ).request_spawn_attempt(
+            RequestSidecarSpawnAttempt(
+                spawn_intent_result=result,
+                unit_ordinal=_REQUEST_SPAWN_ATTEMPT_UNIT_ORDINAL,
+                expected_attempt_count=request["expected_attempt_count"],
+                requested_at=occurred_at,
+                claim_token=request["claim_token"],
+            )
+        )
+        # The strict durable REQUESTED readback: the one strict
+        # repository read over the selected unit must return exactly the
+        # record the C4B1 call returned — the exact durable REQUESTED
+        # record is the prefix-3 baseline the executor below consumes,
+        # never the in-memory result object alone.
+        durable_spawn_attempt = repository.get_spawn_attempt(
+            request["occurrence_id"], attempt_record.request.unit_id
+        )
+        if (
+            durable_spawn_attempt is None
+            or durable_spawn_attempt != attempt_record
+        ):
+            raise ValueError(
+                "the V3-06H typed-port strictly read back a "
+                "spawn-attempt record that is not the exact durable "
+                "REQUESTED record the request boundary returned; the "
+                "application port fails closed"
+            ) from None
+        # The one frozen executor request, built only from the exact
+        # durable record, the request's attempt count, the request's
+        # parsed leased instant as the one dispatch time, and the
+        # request's claim token — exactly the 06G construction.
+        execute_request = ExecuteSidecarSpawnAttempt(
+            spawn_attempt_record=durable_spawn_attempt,
+            expected_attempt_count=request["expected_attempt_count"],
+            dispatch_at=occurred_at,
+            claim_token=request["claim_token"],
+        )
+        spawn_stub_provider = _V3_06HFixedUnknownResponseStubProvider()
+        executor = SidecarSpawnProviderExecutor(
+            repository, spawn_stub_provider
+        )
+        # The one C4B2 execution: the fresh pre-call authorization
+        # grants the one provider call, so the fixed UNKNOWN-response
+        # stub is invoked exactly once and the executor alone appends
+        # exactly one immutable UNKNOWN outcome fact from the one
+        # fixed synthetic unknown evidence.
+        unknown_outcome_record = executor.execute_one(execute_request)
+        if spawn_stub_provider.spawn_calls != 1:
+            raise ValueError(
+                "the V3-06H fresh authorization did not invoke the one "
+                "fixed UNKNOWN-response provider stub exactly once; "
+                "the application port fails closed"
+            ) from None
+        unknown_outcome = unknown_outcome_record.outcome
+        if (
+            unknown_outcome.state
+            != SIDECAR_SPAWN_PROVIDER_UNKNOWN_STATE
+            or unknown_outcome.external_handle is not None
+            or unknown_outcome.unknown_reason is None
+            or unknown_outcome.spawn_attempt_id
+            != durable_spawn_attempt.request.attempt_id
+            or unknown_outcome.unit_id
+            != durable_spawn_attempt.request.unit_id
+        ):
+            raise ValueError(
+                "the V3-06H durable provider outcome is not the one "
+                "unknown outcome bound to the same REQUESTED attempt "
+                "and unit; the application port fails closed"
+            ) from None
+        # The strict durable c4b2 pair readback: the two strict
+        # repository reads must return exactly the durable
+        # authorization and the exact immutable UNKNOWN outcome the
+        # executor appended — the durable pair the reconciliation
+        # request below is minted over, never the in-memory result
+        # object alone.
+        durable_authorization = repository.get_spawn_provider_attempt(
+            unknown_outcome.provider_idempotency_key
+        )
+        if durable_authorization is None:
+            raise ValueError(
+                "the V3-06H typed-port strictly read back no durable "
+                "spawn-provider authorization for the appended unknown "
+                "outcome; the application port fails closed"
+            ) from None
+        durable_outcome = repository.get_spawn_provider_outcome(
+            durable_authorization.authorization.authorization_id
+        )
+        if (
+            durable_outcome is None
+            or durable_outcome != unknown_outcome_record
+        ):
+            raise ValueError(
+                "the V3-06H typed-port strictly read back a provider "
+                "outcome that is not the exact durable unknown outcome "
+                "the executor appended; the application port fails "
+                "closed"
+            ) from None
+        # The one authority-bearing reconciliation request, minted only
+        # by the real c4b3a module-private mint over exactly that
+        # durable pair; the service below independently strict-reads
+        # both records again and requires exact equality.
+        reconcile_request = _mint_reconcile_sidecar_spawn_outcome(
+            attempt_record=durable_authorization,
+            outcome_record=durable_outcome,
+        )
+        reconcile_stub_port = _V3_06HFixedRejectionReconcileStubPort()
+        reconciliation = SidecarSpawnProviderReconciliationService(
+            repository, reconcile_stub_port
+        )
+        # The one bounded reconciliation invocation: the unchanged real
+        # service alone consumes the request's one query authorization,
+        # strict-reads the same durable pair, validates the injected
+        # reconciliation binding, reads the empty bounded history,
+        # performs exactly one read-only reconcile query through the
+        # separate in-memory stub port, and appends exactly one
+        # immutable rejected observation.
+        outcome_reconciliation = reconciliation.reconcile_one(
+            reconcile_request
+        )
+        if reconcile_stub_port.reconcile_calls != 1:
+            raise ValueError(
+                "the V3-06H bounded reconciliation did not invoke the "
+                "one fixed-response reconcile-only stub port exactly "
+                "once; the application port fails closed"
+            ) from None
+        if spawn_stub_provider.spawn_calls != 1:
+            raise ValueError(
+                "the V3-06H reconciliation invoked the spawn provider "
+                "stub again; no spawn exists anywhere in the "
+                "reconciliation path; the application port fails closed"
+            ) from None
+        if outcome_reconciliation.disposition is not (
+            SidecarSpawnProviderReconciliationDisposition.APPENDED
+        ):
+            raise ValueError(
+                "the V3-06H bounded reconciliation did not append its "
+                "one observation; the application port fails closed"
+            ) from None
+        observation = outcome_reconciliation.observation.observation
+        if (
+            observation.state
+            != SIDECAR_SPAWN_PROVIDER_RECONCILIATION_REJECTED_STATE
+            or observation.external_handle is not None
+            or observation.unknown_reason is not None
+            or observation.request.authorization_id
+            != durable_authorization.authorization.authorization_id
+        ):
+            raise ValueError(
+                "the V3-06H durable reconciliation observation is not "
+                "the one rejected observation bound to the same "
+                "authorization; the application port fails closed"
+            ) from None
+        # The strict unchanged-facts observation: the reconciliation
+        # appended exactly one observation row and changed nothing
+        # else — the prefix-3 checkpoint chain is exactly the same
+        # tuple observed before the provider execution (no sequence-4
+        # or later row exists), the committed manifest is unchanged,
+        # the durable REQUESTED record is unchanged, the immutable
+        # UNKNOWN outcome is unchanged, and the bounded observation
+        # history holds exactly the one appended record.
+        final_occurrence = repository.get(request["occurrence_id"])
+        if final_occurrence is None or (
+            final_occurrence.checkpoints != baseline3_checkpoints
+        ):
+            raise ValueError(
+                "the V3-06H reconciliation observed a changed prefix-3 "
+                "checkpoint chain; the application port fails closed"
+            ) from None
+        final_manifest = repository.get_prepare_manifest(
+            request["occurrence_id"]
+        )
+        if (
+            final_manifest is None
+            or final_manifest.manifest.manifest_id
+            != record.manifest.manifest_id
+            or final_manifest.manifest.manifest_fingerprint
+            != record.manifest.manifest_fingerprint
+        ):
+            raise ValueError(
+                "the V3-06H reconciliation observed a changed committed "
+                "manifest; the application port fails closed"
+            ) from None
+        final_spawn_attempt = repository.get_spawn_attempt(
+            request["occurrence_id"], durable_spawn_attempt.request.unit_id
+        )
+        if (
+            final_spawn_attempt is None
+            or final_spawn_attempt != attempt_record
+        ):
+            raise ValueError(
+                "the V3-06H reconciliation observed a changed durable "
+                "REQUESTED spawn-attempt record; the application port "
+                "fails closed"
+            ) from None
+        final_outcome = repository.get_spawn_provider_outcome(
+            durable_authorization.authorization.authorization_id
+        )
+        if (
+            final_outcome is None
+            or final_outcome != unknown_outcome_record
+        ):
+            raise ValueError(
+                "the V3-06H reconciliation observed a changed immutable "
+                "provider outcome; the application port fails closed"
+            ) from None
+        final_history = repository.list_spawn_provider_reconciliations(
+            durable_authorization.authorization.authorization_id
+        )
+        if final_history != (outcome_reconciliation.observation,):
+            raise ValueError(
+                "the V3-06H reconciliation observation history is not "
+                "exactly the one appended observation; the application "
+                "port fails closed"
+            ) from None
+        # Fixed successful boundary: the one bounded reconciliation
+        # invocation returned without raising and every strict drift
+        # check passed, before the finally cleanup below runs (the
+        # marker is written only here, never on its raise paths).
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_SERVICE_CALL_RETURN)
+    finally:
+        store.close()
+        # Fixed successful boundary: the store close returned inside
+        # this finally cleanup; the marker is written only after that
+        # close returned, never when it raises.
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
+    return (
+        outcome_reconciliation.disposition.value,
+        observation.state,
+        durable_spawn_attempt.request.attempt_id,
+        durable_authorization.authorization.authorization_id,
+        observation.observation_id,
+    )
+
+
 #: One flow-run process is allowed exactly one typed application-port
 #: invocation; the guard fails closed on any second invocation instead
 #: of letting an unbounded call pattern pass silently.
@@ -2822,6 +3575,42 @@ class V3_06ATypedSidecarIntentPort:
         if request["port_mode"] != PORT_MODE_SPAWN_PROVIDER_OUTCOME:
             raise V3_06AFixedApplicationPortFailure
         return _spawn_provider_outcome_once(request)
+
+    def reconcile_spawn_provider_outcome(self) -> tuple:
+        # The additive V3-06H typed application-port path: the same
+        # one-call process guard, genuine-Prefect-context proof, and
+        # fixed non-sensitive controlled failure, routed to the one
+        # proof-gated spawn-provider-reconciliation boundary that runs
+        # the same genuine prefix-3 → C4B1 REQUESTED chain the 06F
+        # success row runs, executes exactly one C4B2 executor pass
+        # over the fixed UNKNOWN-response in-memory stub provider to
+        # append the one durable UNKNOWN outcome fact, strictly reads
+        # back the exact durable c4b2 authorization/outcome pair, and
+        # performs exactly one real C4B3A ``reconcile_one`` invocation
+        # over the same open store's real repository port with the one
+        # separate in-memory reconcile-only fixed REJECTED/no-handle
+        # stub port — which exposes no spawn method, so no spawn
+        # exists anywhere in the reconciliation path. The only return
+        # value is the fixed five-field safe tuple: the disposition
+        # classification, the durable observation state
+        # classification, and the three minimum non-secret durable
+        # identifiers (attempt id, authorization id, observation id).
+        global _PORT_INVOCATIONS
+        _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY)
+        _PORT_INVOCATIONS += 1
+        if _PORT_INVOCATIONS > 1:
+            raise AssertionError(
+                "the V3-06A typed application port was invoked more than "
+                "once in one flow-run process"
+            )
+        request = _load_request()
+        _require_prefect_runtime_available(request)
+        if (
+            request["port_mode"]
+            != PORT_MODE_SPAWN_PROVIDER_RECONCILIATION
+        ):
+            raise V3_06AFixedApplicationPortFailure
+        return _reconcile_spawn_provider_outcome_once(request)
 
 
 @prefect.task(
@@ -3230,6 +4019,80 @@ def v3_06g_spawn_provider_outcome_flow() -> tuple:
     # function returns.
     _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN)
     return provider_outcome
+
+
+@prefect.task(
+    # The same pinned task-run-name discipline as the seven sole tasks
+    # above: the exact frozen distinct 06H literal pins the persisted
+    # task-run name with no generated suffix, so the 06H reader
+    # assertions stay exact.
+    name=FIXTURE_06H_FLOW_AND_TASK_NAME,
+    task_run_name=FIXTURE_06H_FLOW_AND_TASK_NAME,
+)
+def typed_sidecar_spawn_provider_reconciliation_task(
+    port: V3_06ATypedSidecarIntentPort,
+) -> tuple:
+    # The sole 06H task: one typed proof-gated spawn-provider-
+    # reconciliation application-port invocation whose only result is
+    # the fixed five-field safe tuple: the disposition classification,
+    # the durable observation state classification, and the three
+    # minimum non-secret durable identifiers (attempt id,
+    # authorization id, observation id). Terminal COMPLETED/FAILED
+    # states are operational evidence only and no semantic outcome is
+    # created, validated, promoted, or inferred; the one reconcile
+    # query is the hermetic in-memory reconcile-only stub's read-only
+    # lookup, no spawn exists anywhere in the reconciliation path, no
+    # child DomainJob is created, and no sequence-4 or later row
+    # exists anywhere in this path. The boundary's fixed fail-closed
+    # drift checks alone terminate the task FAILED with no retry.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_ENTRY)
+    outcome_reconciliation = port.reconcile_spawn_provider_outcome()
+    # Fixed success event: the port method returned without raising.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_SUCCESS_RETURN)
+    # Fixed successful boundary: the task function body completed
+    # after its port invocation and success marker; the marker is
+    # written immediately before the task function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_TASK_FUNCTION_RETURN)
+    return outcome_reconciliation
+
+
+@prefect.flow(
+    name=FIXTURE_06H_FLOW_AND_TASK_NAME,
+    # The sixth deliberate result-persistence opt-in of this fixture,
+    # with exactly the 06C/06D/06E/06F/06G rationale: the pinned
+    # runtime keeps flow returns in memory by default, so only this
+    # 06H flow persists its result — the fixed safe
+    # classification/identifier tuple — through the pinned result
+    # store beneath the run-owned PREFECT_HOME, which is the one
+    # bounded channel the executor's post-run client read observes.
+    # The minted proof, the completion, the C4A result, the C4B1
+    # record, the executor request, both stub ports, the typed
+    # evidence values, the minted reconciliation request and its
+    # one-use capability, and the full records are never persisted or
+    # read back; the 06A/06B flows keep the default and persist
+    # nothing.
+    persist_result=True,
+)
+def v3_06h_spawn_provider_reconciliation_flow() -> tuple:
+    # The dedicated additive 06H flow: no parameters, the same one
+    # typed test-owned port object injected into its sole task, the
+    # frozen distinct name so every earlier reader assertion stays
+    # exact, and the sole task's fixed safe classification tuple as
+    # the flow's own return value. The proof, the completion, the C4A
+    # result, the C4B1 record, the executor request, the stub ports,
+    # the evidence values, the reconciliation request, and the full
+    # records never leave the task's process memory: only the fixed
+    # safe tuple crosses the flow boundary — the one permitted
+    # bounded persisted result.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_ENTRY)
+    outcome_reconciliation = typed_sidecar_spawn_provider_reconciliation_task(
+        V3_06ATypedSidecarIntentPort()
+    )
+    # Fixed successful boundary: the sole task call returned in the
+    # flow; the marker is written immediately before the flow
+    # function returns.
+    _record_replay_stage_marker(_REPLAY_STAGE_MARKER_FLOW_FUNCTION_RETURN)
+    return outcome_reconciliation
 
 
 # Replay-only stage trace, fixed event: the fixture module finished
