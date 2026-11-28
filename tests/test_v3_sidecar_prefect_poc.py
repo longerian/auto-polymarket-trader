@@ -11978,6 +11978,32 @@ _V3_06H_UNKNOWN_REASON = "provider_unknown"
 #: executor's bounded result read observes by value.
 _V3_06H_OBSERVATION_ID_PREFIX = "drsspro_"
 
+#: The fixed terminal-original proof-source classification literal of
+#: the frozen c4b3b terminal proof-source vocabulary (mirrored as a
+#: literal because no parent process imports the c4b3b application
+#: module) — the sixth safe field of the 06G tuple: the immutable
+#: accepted original outcome itself is the terminal evidence.
+_V3_06I_TERMINAL_ORIGINAL_PROOF_SOURCE = "terminal_original"
+
+#: The fixed terminal-reconciled proof-source classification literal
+#: of the frozen c4b3b terminal proof-source vocabulary (mirrored as a
+#: literal like the 06G original source above) — the sixth safe field
+#: of the 06H tuple: the one terminal c4b3a observation that closed
+#: the retained original UNKNOWN outcome is the terminal evidence.
+_V3_06I_TERMINAL_RECONCILED_PROOF_SOURCE = "terminal_reconciled"
+
+#: The fixed accepted effect-disposition classification literal of the
+#: frozen c4b3b effect vocabulary (mirrored as a literal like the
+#: outcome states above) — the seventh safe field of the 06G tuple.
+_V3_06I_ACCEPTED_EFFECT_DISPOSITION = "accepted"
+
+#: The fixed rejected effect-disposition classification literal of the
+#: frozen c4b3b effect vocabulary (mirrored as a literal like the
+#: accepted disposition above) — the seventh safe field of the 06H
+#: tuple: the terminal proof that the exact provider request was
+#: rejected and carries no external handle.
+_V3_06I_REJECTED_EFFECT_DISPOSITION = "rejected"
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -14361,6 +14387,14 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         # reconciliation binding is built through.
         "trader.application.sidecar_spawn_provider_reconciliation",
         "trader.persistence.sidecar_spawn_provider_reconciliation",
+        # The one additive V3-06I module joins the same closed set too:
+        # the exact real c4b3b spawn-effect-proof application module
+        # (the one read-only terminal verifier whose 06G/06H
+        # terminal-proof steps call verify_spawn_effect over the
+        # strictly read durable c4b2 pair; its own frozen import
+        # closure stays inside the c4b2-persistence/c4b3a-persistence
+        # set already allowed above).
+        "trader.application.sidecar_spawn_effect_proof",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14613,18 +14647,23 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         "trader.application.sidecar_spawn_provider_reconciliation",
         "trader.persistence.sidecar_spawn_provider_reconciliation",
     }
+    # The one additive V3-06I module path joins the same closed set
+    # too: the spawn-effect-proof application module (the one
+    # read-only terminal verifier the 06G/06H terminal-proof steps
+    # call over the strictly read durable c4b2 pair).
+    new_06i_modules = {"trader.application.sidecar_spawn_effect_proof"}
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
     ) | new_06e_modules | new_06f_modules | new_06g_modules | (
         new_06h_modules
-    ) | {
+    ) | new_06i_modules | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
     }, sorted(trader_imports)
     # No trader import ever sits at module level: every one of the
-    # fourteen approved exact-module imports lives inside a function.
+    # fifteen approved exact-module imports lives inside a function.
     for node in tree.body:
         if isinstance(node, ast.Import):
             names = [alias.name for alias in node.names]
@@ -14843,13 +14882,13 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
         # The one additive V3-06G spawn-provider-outcome flow joins
         # the same closed persisting-flow set through the same
         # explicit result-persistence rationale (its own dedicated
-        # test below proves its fixed safe five-field tuple and the
+        # test below proves its fixed safe seven-field tuple and the
         # one-authorization replay containment).
         "v3_06g_spawn_provider_outcome_flow",
         # The one additive V3-06H spawn-provider-reconciliation flow
         # joins the same closed persisting-flow set through the same
         # explicit result-persistence rationale (its own dedicated
-        # test below proves its fixed safe five-field tuple and the
+        # test below proves its fixed safe seven-field tuple and the
         # one-reconcile-query no-second-spawn containment).
         "v3_06h_spawn_provider_reconciliation_flow",
     ], persisting_flows
@@ -18686,6 +18725,14 @@ _V3_06G_OUTCOME_ID_PREFIX = "drsspo_"
 # bounded read observes by value.
 _V3_06H_OBSERVATION_ID_PREFIX = "drsspro_"
 
+# The fixed, non-secret C4B3B classifications mirrored into this
+# independent strict-reader program. The reader observes only these
+# bounded result literals, never a proof or verifier capability.
+_V3_06I_TERMINAL_ORIGINAL_PROOF_SOURCE = "terminal_original"
+_V3_06I_TERMINAL_RECONCILED_PROOF_SOURCE = "terminal_reconciled"
+_V3_06I_ACCEPTED_EFFECT_DISPOSITION = "accepted"
+_V3_06I_REJECTED_EFFECT_DISPOSITION = "rejected"
+
 
 def _open_v3_store():
     _install_v3_06a_namespace_stubs()
@@ -20413,11 +20460,16 @@ async def _main():
                 # terminal flow-run state — the same held-loopback
                 # client read the earlier rows use. The row ends
                 # COMPLETED and the flow's one persisted result is
-                # exactly the fixed five-field safe tuple the dedicated
+                # exactly the fixed seven-field safe tuple the dedicated
                 # 06G flow persists: the durable outcome state
-                # classification, the fixed replay classification, and
-                # the three minimum non-secret durable identifiers
-                # (attempt id, selected unit id, authorization id). The
+                # classification, the fixed replay classification, the
+                # three minimum non-secret durable identifiers (attempt
+                # id, selected unit id, authorization id), and the fixed
+                # proof classification pair of the additive V3-06I
+                # read-only terminal-proof step (the closed terminal
+                # proof-source value plus the closed accepted/rejected
+                # effect disposition — never a proof object, verifier
+                # capability, or full record). The
                 # read records that tuple and selects the selected unit
                 # id and the authorization id for the two strict
                 # post-run observations below — the REQUESTED record
@@ -20440,7 +20492,7 @@ async def _main():
                 provider_result = await provider_flow_run.state.result()
                 if (
                     type(provider_result) is not tuple
-                    or len(provider_result) != 5
+                    or len(provider_result) != 7
                     or any(
                         type(provider_item) is not str
                         for provider_item in provider_result
@@ -20448,7 +20500,7 @@ async def _main():
                 ):
                     raise RuntimeError(
                         "the V3-06G provider-outcome result is not the "
-                        "fixed safe five-field classification/identifier "
+                        "fixed safe seven-field classification/identifier "
                         "tuple"
                     )
                 (
@@ -20457,10 +20509,16 @@ async def _main():
                     provider_attempt_id,
                     selected_unit_id,
                     authorization_id,
+                    proof_source_classification,
+                    effect_disposition_classification,
                 ) = provider_result
                 if (
                     outcome_state != "accepted"
                     or replay_classification != "replayed"
+                    or proof_source_classification
+                    != _V3_06I_TERMINAL_ORIGINAL_PROOF_SOURCE
+                    or effect_disposition_classification
+                    != _V3_06I_ACCEPTED_EFFECT_DISPOSITION
                     or not provider_attempt_id.startswith(
                         _V3_06F_ATTEMPT_ID_PREFIX
                     )
@@ -20482,7 +20540,8 @@ async def _main():
                 ):
                     raise RuntimeError(
                         "a V3-06G durable provider-outcome identifier "
-                        "carries an unexpected shape"
+                        "or proof classification carries an unexpected "
+                        "shape"
                     )
                 global _V3_PROVIDER_AUTHORIZATION_ID
                 _V3_SPAWN_ATTEMPT_UNIT_ID = selected_unit_id
@@ -20493,18 +20552,28 @@ async def _main():
                     "attempt_id": provider_attempt_id,
                     "unit_id": selected_unit_id,
                     "authorization_id": authorization_id,
+                    "proof_source": proof_source_classification,
+                    "effect_disposition": (
+                        effect_disposition_classification
+                    ),
                 }
             if mode == "provider-reconciliation":
                 # The one V3-06H operational observation window over
                 # the terminal flow-run state — the same held-loopback
                 # client read the earlier rows use. The row ends
                 # COMPLETED and the flow's one persisted result is
-                # exactly the fixed five-field safe tuple the
+                # exactly the fixed seven-field safe tuple the
                 # dedicated 06H flow persists: the disposition
                 # classification, the durable observation state
-                # classification, and the three minimum non-secret
+                # classification, the three minimum non-secret
                 # durable identifiers (attempt id, authorization id,
-                # observation id). The read records that tuple and
+                # observation id), and the fixed proof classification
+                # pair of the additive V3-06I read-only
+                # terminal-proof steps (the closed terminal
+                # proof-source value plus the closed accepted/rejected
+                # effect disposition — never a proof object, verifier
+                # capability, or full record). The read records that
+                # tuple and
                 # selects the authorization id for the strict post-run
                 # outcome observation below, while one bounded
                 # read-only unit-id discovery — the same discipline
@@ -20539,7 +20608,7 @@ async def _main():
                 )
                 if (
                     type(reconciliation_result) is not tuple
-                    or len(reconciliation_result) != 5
+                    or len(reconciliation_result) != 7
                     or any(
                         type(reconciliation_item) is not str
                         for reconciliation_item in reconciliation_result
@@ -20547,7 +20616,7 @@ async def _main():
                 ):
                     raise RuntimeError(
                         "the V3-06H provider-reconciliation result is "
-                        "not the fixed safe five-field "
+                        "not the fixed safe seven-field "
                         "classification/identifier tuple"
                     )
                 (
@@ -20556,10 +20625,16 @@ async def _main():
                     reconciliation_attempt_id,
                     authorization_id,
                     observation_id,
+                    proof_source_classification,
+                    effect_disposition_classification,
                 ) = reconciliation_result
                 if (
                     reconciliation_disposition != "appended"
                     or observation_state != "rejected"
+                    or proof_source_classification
+                    != _V3_06I_TERMINAL_RECONCILED_PROOF_SOURCE
+                    or effect_disposition_classification
+                    != _V3_06I_REJECTED_EFFECT_DISPOSITION
                     or not reconciliation_attempt_id.startswith(
                         _V3_06F_ATTEMPT_ID_PREFIX
                     )
@@ -20581,7 +20656,8 @@ async def _main():
                 ):
                     raise RuntimeError(
                         "a V3-06H durable provider-reconciliation "
-                        "identifier carries an unexpected shape"
+                        "identifier or proof classification carries an "
+                        "unexpected shape"
                     )
                 reconciliation_discovery_connection = sqlite3.connect(
                     "file:" + str(v3_db_path) + "?mode=ro", uri=True
@@ -20624,6 +20700,10 @@ async def _main():
                     "attempt_id": reconciliation_attempt_id,
                     "authorization_id": authorization_id,
                     "observation_id": observation_id,
+                    "proof_source": proof_source_classification,
+                    "effect_disposition": (
+                        effect_disposition_classification
+                    ),
                 }
             payload["v3_after"] = _v3_observe()
 
@@ -20905,6 +20985,14 @@ _V3_06G_OUTCOME_ID_PREFIX = "drsspo_"
 # shape-checks in-child (this reader never imports the c4b3a
 # application module).
 _V3_06H_OBSERVATION_ID_PREFIX = "drsspro_"
+
+# The fixed, non-secret C4B3B classifications mirrored into this
+# independent strict-reader program. The reader observes only these
+# bounded result literals, never a proof or verifier capability.
+_V3_06I_TERMINAL_ORIGINAL_PROOF_SOURCE = "terminal_original"
+_V3_06I_TERMINAL_RECONCILED_PROOF_SOURCE = "terminal_reconciled"
+_V3_06I_ACCEPTED_EFFECT_DISPOSITION = "accepted"
+_V3_06I_REJECTED_EFFECT_DISPOSITION = "rejected"
 
 # The fixed opaque prefix of every c4b3a canonical reconciliation
 # request id (the same frozen c4b3a persistence contract's own
@@ -22422,8 +22510,10 @@ def _run_v3_06a_typed_port_scenario(
         # contract is the one durable authorization granting the one
         # provider invocation and every replay returning the same
         # durable outcome. The flow's only exposure — the fixed safe
-        # five-field tuple — binds exactly the same durable
-        # identifiers the strict store reads observe, Prefect COMPLETED
+        # seven-field tuple — binds exactly the same durable
+        # identifiers the strict store reads observe plus the fixed
+        # proof classification pair of the additive V3-06I read-only
+        # terminal-proof step, Prefect COMPLETED
         # is operational evidence only, and the fresh independent
         # reader below re-proves both provider tables hold exactly one
         # row each.
@@ -22620,6 +22710,8 @@ def _run_v3_06a_typed_port_scenario(
             "attempt_id",
             "unit_id",
             "authorization_id",
+            "proof_source",
+            "effect_disposition",
         }
         assert provider_outcome_observation["state"] == (
             provider_outcome["state"]
@@ -22635,6 +22727,17 @@ def _run_v3_06a_typed_port_scenario(
         )
         assert provider_outcome_observation["authorization_id"] == (
             provider_outcome["authorization_id"]
+        )
+        # The additive V3-06I read-only terminal-proof classification:
+        # the accepted original outcome itself is the terminal
+        # evidence, and only the fixed closed classification pair —
+        # never a proof object, verifier capability, or full record —
+        # ever crosses the flow boundary.
+        assert provider_outcome_observation["proof_source"] == (
+            _V3_06I_TERMINAL_ORIGINAL_PROOF_SOURCE
+        )
+        assert provider_outcome_observation["effect_disposition"] == (
+            _V3_06I_ACCEPTED_EFFECT_DISPOSITION
         )
     elif mode == "provider-reconciliation":
         # The V3-06H spawn-provider-reconciliation row: the identical
@@ -22675,8 +22778,10 @@ def _run_v3_06a_typed_port_scenario(
         # deterministic prefix-3 cell and the parent keeps its exact
         # identity/attempt/lease facts (the global parent equality
         # below). The flow's only exposure — the fixed safe
-        # five-field tuple — binds exactly the durable identifiers
-        # the strict store reads observe, Prefect COMPLETED is
+        # seven-field tuple — binds exactly the durable identifiers
+        # the strict store reads observe plus the fixed proof
+        # classification pair of the additive V3-06I read-only
+        # terminal-proof steps, Prefect COMPLETED is
         # operational evidence only, and the fresh independent reader
         # below re-proves both provider tables hold exactly one row
         # each.
@@ -22871,6 +22976,8 @@ def _run_v3_06a_typed_port_scenario(
             "attempt_id",
             "authorization_id",
             "observation_id",
+            "proof_source",
+            "effect_disposition",
         }
         assert provider_reconciliation_observation["disposition"] == (
             _V3_06H_APPENDED_DISPOSITION
@@ -22893,6 +23000,18 @@ def _run_v3_06a_typed_port_scenario(
         assert set(provider_reconciliation_observation["observation_id"][
             len(_V3_06H_OBSERVATION_ID_PREFIX):
         ]) <= set("0123456789abcdef")
+        # The additive V3-06I read-only terminal-proof classification:
+        # the retained original UNKNOWN outcome closed by exactly the
+        # one terminal rejected c4b3a observation is the terminal
+        # evidence, and only the fixed closed classification pair —
+        # never a proof object, verifier capability, or full record —
+        # ever crosses the flow boundary.
+        assert provider_reconciliation_observation["proof_source"] == (
+            _V3_06I_TERMINAL_RECONCILED_PROOF_SOURCE
+        )
+        assert provider_reconciliation_observation[
+            "effect_disposition"
+        ] == _V3_06I_REJECTED_EFFECT_DISPOSITION
     elif expect_intent:
         assert v3_after["checkpoint_count"] == 1
         (v3_row,) = v3_after["checkpoints"]
@@ -24029,7 +24148,7 @@ def _run_v3_06a_typed_port_scenario(
         assert reader_provider_outcome["authorization_id_shape_ok"] is True
         assert reader_provider_outcome["outcome_id_shape_ok"] is True
         # The reader's own strict reconciliation observation — never
-        # the task summary's five safe fields alone: the immutable
+        # the task summary's seven safe fields alone: the immutable
         # rejected/no-handle semantics and the exact binding to the
         # same authorization, the original REQUESTED attempt, and the
         # canonical request/unit, with the observation id exactly the
@@ -25335,13 +25454,25 @@ def test_v3_06g_spawn_provider_outcome_accepts_once_replays_without_second_call(
     # nothing else); the unchanged DomainJob/manifest facts; the
     # continuation projection exactly the deterministic prefix-3 cell
     # with NO child DomainJob and NO sequence-4 or later row; and the
-    # semantic outcome absent (never GREEN). No external exactly-once
+    # semantic outcome absent (never GREEN). The additive V3-06I
+    # terminal-proof step then proves the settled terminal effect
+    # read-only in the same task process: exactly one real
+    # ``SidecarSpawnEffectVerifier.verify_spawn_effect`` call over the
+    # strictly read durable c4b2 authorization/outcome pair mints the
+    # one terminal original accepted proof through exactly the three
+    # strict reads, between value-equal strict read-only snapshots of
+    # the prefix-3/manifest/DomainJob/attempt/lease/projection/
+    # provider rows, with the stub still invoked exactly once — so no
+    # external exactly-once
     # effect is claimed: the honest cross-boundary contract is the one
     # durable authorization granting the one provider invocation. The
-    # flow's only exposure is the fixed safe five-field
+    # flow's only exposure is the fixed safe seven-field
     # classification/identifier tuple — the durable accepted state,
-    # the fixed replay classification, and the attempt id, selected
-    # unit id, and authorization id — and Prefect COMPLETED is
+    # the fixed replay classification, the attempt id, selected
+    # unit id, and authorization id, and the fixed proof
+    # classification pair (terminal original source plus accepted
+    # disposition; never a proof object, capability, or full record) —
+    # and Prefect COMPLETED is
     # operational evidence only.
     if sys.platform != "linux":
         pytest.skip(
@@ -25456,14 +25587,28 @@ def test_v3_06h_spawn_provider_reconciliation_rejects_once_without_second_spawn(
     # DomainJob/manifest facts; the continuation projection exactly
     # the deterministic prefix-3 cell with NO child DomainJob and NO
     # sequence-4 or later row; and the semantic outcome absent
-    # (never GREEN). No external exactly-once effect is claimed: the
-    # honest cross-boundary contract is the one durable authorization
-    # granting the one provider invocation plus the one durable
-    # rejected observation. The flow's only exposure is the fixed
-    # safe five-field classification/identifier tuple — the appended
-    # disposition, the durable rejected observation state, and the
-    # attempt id, authorization id, and observation id — and Prefect
-    # COMPLETED is operational evidence only.
+    # (never GREEN). The additive V3-06I terminal-proof steps bracket
+    # the one bounded reconciliation read-only in the same task
+    # process: the same real
+    # ``SidecarSpawnEffectVerifier.verify_spawn_effect`` call over the
+    # strictly read durable pair fails closed on the unresolved
+    # original UNKNOWN with an empty bounded history (the one fixed
+    # typed unresolved-terminal-truth rejection, between value-equal
+    # strict read-only snapshots proving the failed attempt wrote
+    # nothing), and after the appended observation the same single
+    # call over the retained original UNKNOWN pair and the exact
+    # one-row history mints the one terminal reconciled rejected
+    # proof, again between value-equal snapshots and with both stub
+    # counters unchanged. No external exactly-once effect is claimed:
+    # the honest cross-boundary contract is the one durable
+    # authorization granting the one provider invocation plus the one
+    # durable rejected observation. The flow's only exposure is the
+    # fixed safe seven-field classification/identifier tuple — the
+    # appended disposition, the durable rejected observation state,
+    # the attempt id, authorization id, and observation id, and the
+    # fixed proof classification pair (terminal reconciled source plus
+    # rejected disposition; never a proof object, capability, or full
+    # record) — and Prefect COMPLETED is operational evidence only.
     if sys.platform != "linux":
         pytest.skip(
             "V3-06H Prefect spawn-provider-reconciliation is Linux-only "

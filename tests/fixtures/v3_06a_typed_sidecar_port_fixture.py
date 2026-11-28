@@ -249,22 +249,45 @@ process. It is test-only per the frozen boundary ADR
   exactly once across both executions, the durable outcome is
   exactly the ``accepted`` state, both returned records are the
   exact same immutable outcome value, and that outcome binds exactly
-  the same ``REQUESTED`` attempt and unit. The minted proof, its
-  private verifier capability, the completion request, the original
+  the same ``REQUESTED`` attempt and unit. The additive V3-06I
+  terminal-proof step then proves the settled terminal effect
+  read-only in the same one task process: the boundary strictly
+  reads back the exact durable c4b2 authorization/outcome pair, and
+  exactly one existing read-only
+  ``SidecarSpawnEffectVerifier.verify_spawn_effect`` call over one
+  ``VerifySidecarSpawnEffectRequest`` built from exactly that strict
+  pair — through one narrow counting read source whose three reads
+  are the repository's existing strict c4b2 authorization read,
+  c4b2 outcome read, and bounded c4b3a history read, each performed
+  exactly once — mints the one genuine ``SidecarSpawnEffectProof``
+  from terminal original truth (the immutable accepted original
+  outcome with exactly empty history); strict read-only snapshots of
+  the unchanged prefix-3 checkpoint chain, the committed manifest,
+  the parent DomainJob, the unchanged REQUESTED spawn-attempt/lease
+  facts, the deterministic semantic continuation projection, and
+  the provider authorization/outcome/history rows prove value
+  equality across the proof call, the stub's invocation counter
+  stays exactly one, and no write, append, or provider call exists
+  anywhere in the step. The minted proof, its private verifier
+  capability, the completion request, the original
   completion object, the C4A request and result objects, the C4B1
   request value, the exact C4B1 record, the
   ``ExecuteSidecarSpawnAttempt`` value, the executor's private
   command and grant capabilities, the stub provider, the typed
-  evidence, and the full outcome records never cross any Prefect
+  evidence, the full outcome records, the verification request, and
+  the minted terminal proof never cross any Prefect
   parameter, result, or state payload. The path is reached only
   through its own dedicated additive flow and sole task
   (``v3_06g_spawn_provider_outcome_flow`` /
   ``typed_sidecar_spawn_provider_outcome_task`` under the frozen
   distinct name ``daily-review-sidecar-spawn-provider-outcome``).
-  The only return value is one fixed five-field safe tuple — the
+  The only return value is one fixed seven-field safe tuple — the
   durable outcome state classification, the fixed replay
-  classification, and the three minimum non-secret durable
-  identifiers (attempt id, selected unit id, authorization id) —
+  classification, the three minimum non-secret durable
+  identifiers (attempt id, selected unit id, authorization id), and
+  the fixed proof classification pair (the closed terminal
+  proof-source value plus the closed accepted/rejected effect
+  disposition) —
   persisted by the dedicated 06G flow through the same explicit
   ``persist_result=True`` rationale as the 06C/06D/06E/06F flows.
   The path spawns no work, creates no child ``DomainJob``, appends
@@ -323,24 +346,46 @@ process. It is test-only per the frozen boundary ADR
   sequence-4 or later row), the unchanged committed manifest, the
   unchanged durable ``REQUESTED`` record, the unchanged immutable
   ``UNKNOWN`` outcome, and exactly the one appended observation row
-  as the whole bounded history. The minted proof, its private
-  verifier capability, the completion request, the original
+  as the whole bounded history. The additive V3-06I terminal-proof
+  steps then bracket the one bounded reconciliation with two distinct
+  read-only verifier invocations: before it, the
+  ``SidecarSpawnEffectVerifier.verify_spawn_effect`` call over the
+  same strictly read durable pair — through the same narrow counting
+  read source performing exactly the three strict reads — fails
+  closed with the one fixed typed
+  ``SidecarSpawnEffectProofRejection`` of the unresolved terminal
+  truth, proving the original ``UNKNOWN`` outcome with an empty
+  bounded history mints nothing while value-equal strict read-only
+  snapshots prove the failed attempt wrote nothing and the spawn
+  stub counter stays exactly one; after it, a second verifier call
+  over the same retained original ``UNKNOWN`` pair
+  and the exact one-row bounded history mints the one genuine
+  ``SidecarSpawnEffectProof`` from terminal reconciled truth,
+  again between value-equal strict read-only snapshots and with
+  both stub counters unchanged, so the proof itself proves the
+  original outcome was retained ``UNKNOWN`` and closed by exactly
+  the one terminal rejected observation. The minted proof, its
+  private verifier capability, the completion request, the original
   completion object, the C4A request and result objects, the C4B1
   request value, the exact C4B1 record, the
   ``ExecuteSidecarSpawnAttempt`` value, the executor's private
   command and grant capabilities, both stub ports, the typed
   evidence values, the minted reconciliation request and its
-  one-object one-use capability, and the full records never cross
+  one-object one-use capability, the full records, the
+  verification request, and the minted terminal proof never cross
   any Prefect parameter, result, or state payload. The path is
   reached only through its own dedicated additive flow and sole
   task (``v3_06h_spawn_provider_reconciliation_flow`` /
   ``typed_sidecar_spawn_provider_reconciliation_task`` under the
   frozen distinct name
   ``daily-review-sidecar-spawn-provider-reconciliation``). The only
-  return value is one fixed five-field safe tuple — the disposition
-  classification, the durable observation state classification, and
-  the three minimum non-secret durable identifiers (attempt id,
-  authorization id, observation id) — persisted by the dedicated
+  return value is one fixed seven-field safe tuple — the disposition
+  classification, the durable observation state classification, the
+  three minimum non-secret durable identifiers (attempt id,
+  authorization id, observation id), and the fixed proof
+  classification pair (the closed terminal proof-source value plus
+  the closed accepted/rejected effect disposition) — persisted by
+  the dedicated
   06H flow through the same explicit ``persist_result=True``
   rationale as the 06C/06D/06E/06F/06G flows. The path spawns no
   work, creates no child ``DomainJob``, appends no sequence-4 or
@@ -655,7 +700,12 @@ def _record_replay_stage_marker(marker: str) -> None:
 #: c4b3a-persistence/persistence-errors set) plus the exact real
 #: c4b3a spawn-provider-reconciliation persistence value-contract
 #: module the reconcile-only stub's fixed synthetic reconciliation
-#: binding is built through. The
+#: binding is built through, and — for the additive V3-06I
+#: terminal-proof step of both the 06G and 06H boundaries — the
+#: exact real c4b3b spawn-effect-proof application module (the one
+#: read-only terminal verifier; whose own frozen import closure
+#: stays inside the c4b2-persistence/c4b3a-persistence set already
+#: allowed above). The
 #: three package initializers
 #: ``trader``/``trader.application``/``trader.persistence`` are replaced
 #: by namespace stubs (see ``_install_v3_06a_namespace_stubs``), every
@@ -676,6 +726,7 @@ ALLOWED_TRADER_IMPORT_MODULES = (
     "trader.persistence.sidecar_spawn_provider_outcome",
     "trader.application.sidecar_spawn_provider_reconciliation",
     "trader.persistence.sidecar_spawn_provider_reconciliation",
+    "trader.application.sidecar_spawn_effect_proof",
 )
 
 #: The three package initializers whose execution this boundary forbids
@@ -2322,6 +2373,102 @@ class _V3_06GFixedResponseStubProvider:
         )
 
 
+class _V3_06IIsolatedSpawnEffectProofSource:
+    """The one narrow read-only terminal spawn-effect proof source
+    (V3-06I).
+
+    Implements the frozen ``SidecarSpawnEffectProofReadSource`` protocol
+    over exactly the real strict ``DailyReviewSidecarRepository`` port
+    of the one isolated store the test-owned request names: the c4b2
+    authorization read, the c4b2 original outcome read, and the bounded
+    c4b3a observation history read are all REAL durable reads delegated
+    to the repository unchanged, each counted in one in-memory integer
+    so the 06G/06H boundaries prove the verifier performed exactly the
+    three strict reads and no additional call. There is no write, no
+    second store, no provider port, no clock, and no synthetic input
+    anywhere in this class: it is test fixture wiring around real
+    durable reads, never a production source and never a new
+    persistence authority, and it is never serialized, returned, or
+    rendered outside the one task process that constructs it.
+    """
+
+    __slots__ = (
+        "_repository",
+        "attempt_reads",
+        "outcome_reads",
+        "history_reads",
+    )
+
+    def __init__(self, repository) -> None:
+        self._repository = repository
+        self.attempt_reads = 0
+        self.outcome_reads = 0
+        self.history_reads = 0
+
+    def get_spawn_provider_attempt(self, provider_idempotency_key: str):
+        self.attempt_reads += 1
+        return self._repository.get_spawn_provider_attempt(
+            provider_idempotency_key
+        )
+
+    def get_spawn_provider_outcome(self, authorization_id: str):
+        self.outcome_reads += 1
+        return self._repository.get_spawn_provider_outcome(
+            authorization_id
+        )
+
+    def list_spawn_provider_reconciliations(self, authorization_id: str):
+        self.history_reads += 1
+        return self._repository.list_spawn_provider_reconciliations(
+            authorization_id
+        )
+
+
+def _v3_06i_readonly_snapshot(
+    repository,
+    occurrence_id,
+    unit_id,
+    provider_idempotency_key,
+    authorization_id,
+):
+    """One strict read-only durable snapshot of the complete V3-06I
+    terminal-proof scene.
+
+    The exact read set every V3-06I verifier call is bracketed with:
+    the occurrence's complete checkpoint prefix (the unchanged
+    prefix-3 chain), the parent DomainJob with its lease facts, the
+    committed prepare manifest, the unchanged durable REQUESTED
+    spawn-attempt record of the selected unit, the deterministic
+    semantic continuation projection derived from the strictly read
+    occurrence, and the complete provider
+    authorization/outcome/reconciliation-history rows. Every element
+    is one existing strict repository read or one existing pure
+    projection over its result — no write, append, provider call, or
+    second store exists anywhere in this helper — and every element
+    is one immutable value-comparable record, so equality of two
+    snapshots proves the bracketed call mutated nothing.
+    """
+
+    from trader.jobs import project_daily_review_sidecar_continuation
+
+    occurrence = repository.get(occurrence_id)
+    if occurrence is None:
+        raise ValueError(
+            "the V3-06I read-only snapshot found no registered "
+            "occurrence; the application port fails closed"
+        ) from None
+    return (
+        occurrence.checkpoints,
+        occurrence.parent_job,
+        repository.get_prepare_manifest(occurrence_id),
+        repository.get_spawn_attempt(occurrence_id, unit_id),
+        project_daily_review_sidecar_continuation(occurrence),
+        repository.get_spawn_provider_attempt(provider_idempotency_key),
+        repository.get_spawn_provider_outcome(authorization_id),
+        repository.list_spawn_provider_reconciliations(authorization_id),
+    )
+
+
 def _spawn_provider_outcome_once(request: dict) -> tuple:
     """The one proof-gated SPAWN provider-outcome boundary (06G).
 
@@ -2359,19 +2506,32 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
     again, never a second construction — and must return the same
     durable outcome with the stub invoked exactly once still and no
     second authorization or outcome added; the boundary fails closed
-    on every drift. The minted
+    on every drift. The additive V3-06I terminal-proof step then
+    strictly reads back the exact durable c4b2 authorization/outcome
+    pair and performs exactly one existing read-only
+    ``SidecarSpawnEffectVerifier.verify_spawn_effect`` call over one
+    ``VerifySidecarSpawnEffectRequest`` built from exactly that
+    strict pair, through the one narrow counting read source whose
+    three reads are each performed exactly once; the minted proof
+    must be exactly the terminal original accepted proof of this
+    durable scene, one strict read-only snapshot of the complete
+    scene taken before and after the call must compare equal, and
+    the stub's invocation counter must stay exactly one. The minted
     proof, its private verifier capability, the completion request,
     the original completion object and its one-object capability, the
     C4A request and result objects, the C4B1 request value, the exact
     C4B1 record, the one ``ExecuteSidecarSpawnAttempt`` value, the
     executor's private command and grant capabilities, the stub
-    provider, the typed evidence, and the full outcome records are
+    provider, the typed evidence, the full outcome records, the
+    verification request, and the minted terminal proof are
     never serialized, copied, reconstructed, or returned: the only
-    return value is the fixed five-field safe tuple — the durable
+    return value is the fixed seven-field safe tuple — the durable
     outcome state classification, the fixed replay classification,
-    and the three minimum non-secret durable identifiers (attempt id,
-    selected unit id, authorization id). The store handle is closed
-    on every path.
+    the three minimum non-secret durable identifiers (attempt id,
+    selected unit id, authorization id), and the fixed proof
+    classification pair (the closed terminal proof-source value plus
+    the closed accepted/rejected effect disposition). The store
+    handle is closed on every path.
     """
 
     _install_v3_06a_namespace_stubs()
@@ -2390,6 +2550,12 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
     from trader.application.sidecar_spawn_attempt_request import (
         RequestSidecarSpawnAttempt,
         SidecarSpawnAttemptRequestService,
+    )
+    from trader.application.sidecar_spawn_effect_proof import (
+        SidecarSpawnEffectDisposition,
+        SidecarSpawnEffectProofSource,
+        SidecarSpawnEffectVerifier,
+        VerifySidecarSpawnEffectRequest,
     )
     from trader.application.sidecar_spawn_intent import (
         IssueSidecarSpawnIntentRequest,
@@ -2689,7 +2855,100 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                 "immutable durable provider outcome; the application "
                 "port fails closed"
             ) from None
+        # The additive V3-06I terminal-proof step: the settled terminal
+        # effect proven read-only in this same task process. The two
+        # strict repository reads must return exactly the durable c4b2
+        # authorization and the exact immutable accepted outcome the two
+        # executor executions observed — the durable pair the one
+        # verification request below is built from, never the in-memory
+        # executor return alone.
+        durable_authorization = repository.get_spawn_provider_attempt(
+            first_outcome.provider_idempotency_key
+        )
+        if durable_authorization is None:
+            raise ValueError(
+                "the V3-06G typed-port strictly read back no durable "
+                "spawn-provider authorization for the accepted "
+                "outcome; the application port fails closed"
+            ) from None
+        durable_outcome = repository.get_spawn_provider_outcome(
+            durable_authorization.authorization.authorization_id
+        )
+        if durable_outcome is None or (
+            durable_outcome != first_outcome_record
+        ):
+            raise ValueError(
+                "the V3-06G typed-port strictly read back a provider "
+                "outcome that is not the exact durable accepted "
+                "outcome the executor appended; the application port "
+                "fails closed"
+            ) from None
+        # The one read-only terminal verification over exactly that
+        # strict durable pair, bracketed by value-equal strict
+        # read-only snapshots and separately counted from the stub
+        # provider's own counter above: the real verifier performs
+        # exactly the three strict reads and mints the one terminal
+        # original accepted proof of this durable scene.
+        proof_source = _V3_06IIsolatedSpawnEffectProofSource(repository)
+        snapshot_before = _v3_06i_readonly_snapshot(
+            repository,
+            request["occurrence_id"],
+            durable_spawn_attempt.request.unit_id,
+            first_outcome.provider_idempotency_key,
+            first_outcome.authorization_id,
+        )
+        effect_proof = SidecarSpawnEffectVerifier(
+            proof_source
+        ).verify_spawn_effect(
+            VerifySidecarSpawnEffectRequest(
+                attempt_record=durable_authorization,
+                outcome_record=durable_outcome,
+            )
+        )
+        if (
+            effect_proof.proof_source
+            is not SidecarSpawnEffectProofSource.TERMINAL_ORIGINAL
+            or effect_proof.effect_disposition
+            is not SidecarSpawnEffectDisposition.ACCEPTED
+        ):
+            raise ValueError(
+                "the V3-06I terminal spawn-effect proof is not the one "
+                "terminal original accepted proof of this durable "
+                "scene; the application port fails closed"
+            ) from None
+        if (
+            proof_source.attempt_reads,
+            proof_source.outcome_reads,
+            proof_source.history_reads,
+        ) != (1, 1, 1):
+            raise ValueError(
+                "the V3-06I terminal spawn-effect verification did not "
+                "perform exactly the three strict reads; the "
+                "application port fails closed"
+            ) from None
+        if (
+            _v3_06i_readonly_snapshot(
+                repository,
+                request["occurrence_id"],
+                durable_spawn_attempt.request.unit_id,
+                first_outcome.provider_idempotency_key,
+                first_outcome.authorization_id,
+            )
+            != snapshot_before
+        ):
+            raise ValueError(
+                "the V3-06I terminal spawn-effect proof changed any "
+                "strictly read durable fact; the application port "
+                "fails closed"
+            ) from None
+        if stub_provider.spawn_calls != 1:
+            raise ValueError(
+                "the V3-06I terminal spawn-effect proof invoked the "
+                "fixed-response provider stub; the application port "
+                "fails closed"
+            ) from None
         # Fixed successful boundary: the one second executor execution
+        # and the one read-only terminal-proof verification both
         # returned without raising, before the finally cleanup below
         # runs (the marker is written only here, never on its raise
         # paths).
@@ -2706,6 +2965,8 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         durable_spawn_attempt.request.attempt_id,
         durable_spawn_attempt.request.unit_id,
         first_outcome.authorization_id,
+        effect_proof.proof_source.value,
+        effect_proof.effect_disposition.value,
     )
 
 
@@ -2871,19 +3132,39 @@ def _reconcile_spawn_provider_outcome_once(request: dict) -> tuple:
     committed manifest, the unchanged durable ``REQUESTED`` record,
     the unchanged immutable ``UNKNOWN`` outcome, and exactly the one
     appended observation row as the whole bounded history. The
+    additive V3-06I terminal-proof steps bracket the one bounded
+    reconciliation with two distinct read-only verifier invocations:
+    before it, exactly one
+    ``SidecarSpawnEffectVerifier.verify_spawn_effect`` call over the
+    same strictly read durable pair — through the one narrow counting
+    read source performing exactly the three strict reads — must
+    fail closed with the one fixed typed unresolved-terminal-truth
+    rejection, proving the original ``UNKNOWN`` outcome with an
+    empty bounded history mints nothing while value-equal strict
+    read-only snapshots prove the failed attempt wrote nothing;
+    after it, a second verifier call over the same retained
+    original ``UNKNOWN`` pair and the exact one-row bounded history
+    mints the one terminal reconciled rejected proof, again between
+    value-equal strict read-only snapshots and with both stub
+    counters unchanged — so the minted proof itself proves the
+    original outcome was retained ``UNKNOWN`` and closed by exactly
+    the one terminal rejected observation. The
     minted proof, its private verifier capability, the completion
     request, the original completion object, the C4A request and
     result objects, the C4B1 request value, the exact C4B1 record,
     the one ``ExecuteSidecarSpawnAttempt`` value, the executor's
     private command and grant capabilities, both stub ports, the
     typed evidence values, the minted reconciliation request and its
-    one-object one-use capability, and the full records are never
+    one-object one-use capability, the full records, the
+    verification request, and the minted terminal proof are never
     serialized, copied, reconstructed, or returned: the only return
-    value is the fixed five-field safe tuple — the disposition
+    value is the fixed seven-field safe tuple — the disposition
     classification, the durable observation state classification,
-    and the three minimum non-secret durable identifiers (attempt
-    id, authorization id, observation id). The store handle is
-    closed on every path.
+    the three minimum non-secret durable identifiers (attempt
+    id, authorization id, observation id), and the fixed proof
+    classification pair (the closed terminal proof-source value plus
+    the closed accepted/rejected effect disposition). The store
+    handle is closed on every path.
     """
 
     _install_v3_06a_namespace_stubs()
@@ -2902,6 +3183,14 @@ def _reconcile_spawn_provider_outcome_once(request: dict) -> tuple:
     from trader.application.sidecar_spawn_attempt_request import (
         RequestSidecarSpawnAttempt,
         SidecarSpawnAttemptRequestService,
+    )
+    from trader.application.sidecar_spawn_effect_proof import (
+        SidecarSpawnEffectDisposition,
+        SidecarSpawnEffectProofRejection,
+        SidecarSpawnEffectProofSource,
+        SidecarSpawnEffectVerifier,
+        VerifySidecarSpawnEffectRequest,
+        _UNRESOLVED_TERMINAL_TRUTH_TEXT,
     )
     from trader.application.sidecar_spawn_intent import (
         IssueSidecarSpawnIntentRequest,
@@ -3223,6 +3512,75 @@ def _reconcile_spawn_provider_outcome_once(request: dict) -> tuple:
                 "the executor appended; the application port fails "
                 "closed"
             ) from None
+        # The additive V3-06I fail-closed terminal-proof attempt: with
+        # only the original UNKNOWN outcome and an empty bounded
+        # history, the same read-only verifier over the same strictly
+        # read durable pair must fail closed — terminal truth is
+        # absent, so no spawn effect is proven — and the failed
+        # attempt must write nothing and call nothing.
+        fail_closed_source = _V3_06IIsolatedSpawnEffectProofSource(
+            repository
+        )
+        snapshot_before_fail_closed = _v3_06i_readonly_snapshot(
+            repository,
+            request["occurrence_id"],
+            durable_spawn_attempt.request.unit_id,
+            unknown_outcome.provider_idempotency_key,
+            durable_authorization.authorization.authorization_id,
+        )
+        try:
+            SidecarSpawnEffectVerifier(
+                fail_closed_source
+            ).verify_spawn_effect(
+                VerifySidecarSpawnEffectRequest(
+                    attempt_record=durable_authorization,
+                    outcome_record=durable_outcome,
+                )
+            )
+        except SidecarSpawnEffectProofRejection as rejection:
+            if str(rejection) != _UNRESOLVED_TERMINAL_TRUTH_TEXT:
+                raise ValueError(
+                    "the V3-06I fail-closed terminal-proof attempt "
+                    "rejected for an unexpected category; the "
+                    "application port fails closed"
+                ) from None
+        else:
+            raise ValueError(
+                "the V3-06I unresolved original UNKNOWN outcome "
+                "unexpectedly minted a spawn-effect proof; the "
+                "application port fails closed"
+            ) from None
+        if (
+            fail_closed_source.attempt_reads,
+            fail_closed_source.outcome_reads,
+            fail_closed_source.history_reads,
+        ) != (1, 1, 1):
+            raise ValueError(
+                "the V3-06I fail-closed terminal-proof attempt did not "
+                "perform exactly the three strict reads; the "
+                "application port fails closed"
+            ) from None
+        if (
+            _v3_06i_readonly_snapshot(
+                repository,
+                request["occurrence_id"],
+                durable_spawn_attempt.request.unit_id,
+                unknown_outcome.provider_idempotency_key,
+                durable_authorization.authorization.authorization_id,
+            )
+            != snapshot_before_fail_closed
+        ):
+            raise ValueError(
+                "the V3-06I fail-closed terminal-proof attempt changed "
+                "any strictly read durable fact; the application port "
+                "fails closed"
+            ) from None
+        if spawn_stub_provider.spawn_calls != 1:
+            raise ValueError(
+                "the V3-06I fail-closed terminal-proof attempt invoked "
+                "the fixed UNKNOWN-response provider stub; the "
+                "application port fails closed"
+            ) from None
         # The one authority-bearing reconciliation request, minted only
         # by the real c4b3a module-private mint over exactly that
         # durable pair; the service below independently strict-reads
@@ -3340,10 +3698,82 @@ def _reconcile_spawn_provider_outcome_once(request: dict) -> tuple:
                 "exactly the one appended observation; the application "
                 "port fails closed"
             ) from None
+        # The additive V3-06I terminal-proof step: the same single
+        # read-only verifier call over the same retained original
+        # UNKNOWN durable pair now mints the one genuine terminal
+        # reconciled rejected proof from exactly the one-row bounded
+        # history the strict re-read above observed — the proof's own
+        # derivation requires the original outcome to still be the
+        # retained UNKNOWN closed by exactly one terminal observation,
+        # so the minted proof itself proves the original was retained
+        # and the appended C4B3A disposition closed it — bracketed by
+        # value-equal strict read-only snapshots and with both stub
+        # counters unchanged.
+        proof_source = _V3_06IIsolatedSpawnEffectProofSource(repository)
+        snapshot_before_proof = _v3_06i_readonly_snapshot(
+            repository,
+            request["occurrence_id"],
+            durable_spawn_attempt.request.unit_id,
+            unknown_outcome.provider_idempotency_key,
+            durable_authorization.authorization.authorization_id,
+        )
+        effect_proof = SidecarSpawnEffectVerifier(
+            proof_source
+        ).verify_spawn_effect(
+            VerifySidecarSpawnEffectRequest(
+                attempt_record=durable_authorization,
+                outcome_record=durable_outcome,
+            )
+        )
+        if (
+            effect_proof.proof_source
+            is not SidecarSpawnEffectProofSource.TERMINAL_RECONCILED
+            or effect_proof.effect_disposition
+            is not SidecarSpawnEffectDisposition.REJECTED
+        ):
+            raise ValueError(
+                "the V3-06I terminal spawn-effect proof is not the one "
+                "terminal reconciled rejected proof of this durable "
+                "scene; the application port fails closed"
+            ) from None
+        if (
+            proof_source.attempt_reads,
+            proof_source.outcome_reads,
+            proof_source.history_reads,
+        ) != (1, 1, 1):
+            raise ValueError(
+                "the V3-06I terminal spawn-effect verification did not "
+                "perform exactly the three strict reads; the "
+                "application port fails closed"
+            ) from None
+        if (
+            _v3_06i_readonly_snapshot(
+                repository,
+                request["occurrence_id"],
+                durable_spawn_attempt.request.unit_id,
+                unknown_outcome.provider_idempotency_key,
+                durable_authorization.authorization.authorization_id,
+            )
+            != snapshot_before_proof
+        ):
+            raise ValueError(
+                "the V3-06I terminal spawn-effect proof changed any "
+                "strictly read durable fact; the application port "
+                "fails closed"
+            ) from None
+        if (
+            spawn_stub_provider.spawn_calls != 1
+            or reconcile_stub_port.reconcile_calls != 1
+        ):
+            raise ValueError(
+                "the V3-06I terminal spawn-effect proof invoked either "
+                "stub port; the application port fails closed"
+            ) from None
         # Fixed successful boundary: the one bounded reconciliation
-        # invocation returned without raising and every strict drift
-        # check passed, before the finally cleanup below runs (the
-        # marker is written only here, never on its raise paths).
+        # invocation and the one read-only terminal-proof verification
+        # both returned without raising and every strict drift check
+        # passed, before the finally cleanup below runs (the marker is
+        # written only here, never on its raise paths).
         _record_replay_stage_marker(_REPLAY_STAGE_MARKER_SERVICE_CALL_RETURN)
     finally:
         store.close()
@@ -3357,6 +3787,8 @@ def _reconcile_spawn_provider_outcome_once(request: dict) -> tuple:
         durable_spawn_attempt.request.attempt_id,
         durable_authorization.authorization.authorization_id,
         observation.observation_id,
+        effect_proof.proof_source.value,
+        effect_proof.effect_disposition.value,
     )
 
 
@@ -3557,11 +3989,17 @@ class V3_06ATypedSidecarIntentPort:
         # invoking the stub exactly once and appending exactly one
         # immutable accepted outcome, the second execution is the
         # exact replay returning the same durable outcome with zero
-        # further provider calls, authorizations, or outcomes. The
-        # only return value is the fixed five-field safe tuple: the
+        # further provider calls, authorizations, or outcomes, and the
+        # additive V3-06I terminal-proof step then performs exactly one
+        # read-only ``verify_spawn_effect`` call over the strictly read
+        # durable c4b2 pair, between value-equal strict read-only
+        # snapshots. The
+        # only return value is the fixed seven-field safe tuple: the
         # durable outcome state classification, the fixed replay
-        # classification, and the three minimum non-secret durable
-        # identifiers (attempt id, selected unit id, authorization id).
+        # classification, the three minimum non-secret durable
+        # identifiers (attempt id, selected unit id, authorization id),
+        # and the fixed proof classification pair (terminal
+        # proof-source value plus accepted/rejected disposition).
         global _PORT_INVOCATIONS
         _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY)
         _PORT_INVOCATIONS += 1
@@ -3590,11 +4028,20 @@ class V3_06ATypedSidecarIntentPort:
         # over the same open store's real repository port with the one
         # separate in-memory reconcile-only fixed REJECTED/no-handle
         # stub port — which exposes no spawn method, so no spawn
-        # exists anywhere in the reconciliation path. The only return
-        # value is the fixed five-field safe tuple: the disposition
+        # exists anywhere in the reconciliation path — and the
+        # additive V3-06I terminal-proof steps bracket that one
+        # invocation: the same read-only ``verify_spawn_effect`` call
+        # fails closed on the unresolved original UNKNOWN before it
+        # and mints the one terminal reconciled proof from the
+        # retained UNKNOWN pair and the exact one-row history after
+        # it, each between value-equal strict read-only snapshots.
+        # The only return
+        # value is the fixed seven-field safe tuple: the disposition
         # classification, the durable observation state
-        # classification, and the three minimum non-secret durable
-        # identifiers (attempt id, authorization id, observation id).
+        # classification, the three minimum non-secret durable
+        # identifiers (attempt id, authorization id, observation id),
+        # and the fixed proof classification pair (terminal
+        # proof-source value plus accepted/rejected disposition).
         global _PORT_INVOCATIONS
         _record_replay_stage_marker(_REPLAY_STAGE_MARKER_PORT_METHOD_ENTRY)
         _PORT_INVOCATIONS += 1
@@ -3964,10 +4411,14 @@ def typed_sidecar_spawn_provider_outcome_task(
 ) -> tuple:
     # The sole 06G task: one typed proof-gated spawn-provider-outcome
     # application-port invocation whose only result is the fixed
-    # five-field safe tuple: the durable outcome state classification,
-    # the fixed replay classification, and the three minimum
+    # seven-field safe tuple: the durable outcome state classification,
+    # the fixed replay classification, the three minimum
     # non-secret durable identifiers (attempt id, selected unit id,
-    # authorization id). Terminal COMPLETED/FAILED states are
+    # authorization id), and the fixed proof classification pair of the
+    # additive V3-06I read-only terminal-proof step (terminal
+    # proof-source value plus accepted/rejected disposition — never a
+    # proof object, capability, or full record). Terminal
+    # COMPLETED/FAILED states are
     # operational evidence only and no semantic outcome is created,
     # validated, promoted, or inferred; the one provider call is the
     # hermetic in-memory stub's, no external spawn exists, no child
@@ -4034,10 +4485,14 @@ def typed_sidecar_spawn_provider_reconciliation_task(
 ) -> tuple:
     # The sole 06H task: one typed proof-gated spawn-provider-
     # reconciliation application-port invocation whose only result is
-    # the fixed five-field safe tuple: the disposition classification,
-    # the durable observation state classification, and the three
+    # the fixed seven-field safe tuple: the disposition classification,
+    # the durable observation state classification, the three
     # minimum non-secret durable identifiers (attempt id,
-    # authorization id, observation id). Terminal COMPLETED/FAILED
+    # authorization id, observation id), and the fixed proof
+    # classification pair of the additive V3-06I read-only
+    # terminal-proof steps (terminal proof-source value plus
+    # accepted/rejected disposition — never a proof object,
+    # capability, or full record). Terminal COMPLETED/FAILED
     # states are operational evidence only and no semantic outcome is
     # created, validated, promoted, or inferred; the one reconcile
     # query is the hermetic in-memory reconcile-only stub's read-only
