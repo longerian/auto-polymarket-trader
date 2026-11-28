@@ -7,6 +7,72 @@ const dataFreshness = document.querySelector("#data-freshness");
 const nextAutomation = document.querySelector("#next-automation");
 const navigation = [...document.querySelectorAll("[data-route]")];
 
+// 移动端侧边抽屉导航（i551 responsive UI）：顶栏汉堡按钮从左侧滑出 .rail，
+// 遮罩点击 / 选项点击 / Esc 均关闭；桌面宽度下抽屉控件隐藏，逻辑保持无害。
+const drawerToggle = document.querySelector("#drawer-toggle");
+const rail = document.querySelector("#rail");
+const navScrim = document.querySelector("#nav-scrim");
+const DESKTOP_QUERY = window.matchMedia("(min-width: 769px)");
+
+function openNavDrawer() {
+  if (!rail || !drawerToggle) return;
+  rail.classList.add("rail--open");
+  rail.setAttribute("aria-hidden", "false");
+  if (navScrim) navScrim.hidden = false;
+  drawerToggle.setAttribute("aria-expanded", "true");
+  drawerToggle.classList.add("drawer-toggle--active");
+  document.body.classList.add("nav-drawer-open");
+}
+
+function closeNavDrawer() {
+  if (!rail || !drawerToggle) return;
+  if (!rail.classList.contains("rail--open")) return;
+  rail.classList.remove("rail--open");
+  rail.setAttribute("aria-hidden", "true");
+  if (navScrim) navScrim.hidden = true;
+  drawerToggle.setAttribute("aria-expanded", "false");
+  drawerToggle.classList.remove("drawer-toggle--active");
+  document.body.classList.remove("nav-drawer-open");
+}
+
+function resetDrawerForDesktop() {
+  if (!rail || !drawerToggle) return;
+  rail.classList.remove("rail--open");
+  rail.setAttribute("aria-hidden", "false");
+  if (navScrim) navScrim.hidden = true;
+  drawerToggle.setAttribute("aria-expanded", "false");
+  drawerToggle.classList.remove("drawer-toggle--active");
+  document.body.classList.remove("nav-drawer-open");
+}
+
+if (drawerToggle) {
+  drawerToggle.addEventListener("click", () => {
+    if (drawerToggle.getAttribute("aria-expanded") === "true") closeNavDrawer();
+    else openNavDrawer();
+  });
+}
+
+if (navScrim) {
+  navScrim.addEventListener("click", closeNavDrawer);
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeNavDrawer();
+});
+
+if (DESKTOP_QUERY.addEventListener) {
+  DESKTOP_QUERY.addEventListener("change", (event) => {
+    // 回到桌面宽度时收起抽屉并复位 aria 状态；进入窄屏则恢复隐藏
+    if (event.matches) resetDrawerForDesktop();
+    else if (rail) rail.setAttribute("aria-hidden", "true");
+  });
+}
+
+// 初始状态：窄屏下抽屉关闭（rail 对辅助技术隐藏，直到展开）
+if (rail && !DESKTOP_QUERY.matches) {
+  rail.setAttribute("aria-hidden", "true");
+}
+
 const routeCopy = {
   overview: {
     title: "比赛日",
@@ -627,6 +693,8 @@ function setRouteHeader(route) {
       link.removeAttribute("aria-current");
     }
   }
+  // 路由切换视为一次导航选择：移动端抽屉自动收起
+  closeNavDrawer();
 }
 
 function svgElement(tag, attributes = {}) {
@@ -1774,6 +1842,11 @@ async function renderCurrentRoute({ moveFocus = false } = {}) {
 }
 
 window.addEventListener("hashchange", () => renderCurrentRoute({ moveFocus: true }));
+
+// 导航链接点击后（hashchange 之前）立即收起抽屉，手感与官网一致
+for (const link of navigation) {
+  link.addEventListener("click", () => closeNavDrawer());
+}
 updateClock();
 window.setInterval(updateClock, 1_000);
 renderCurrentRoute();

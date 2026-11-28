@@ -231,6 +231,97 @@ select {
   grid-column: 2;
 }
 
+/* ===== 移动端顶栏 + 侧边抽屉（i551 responsive UI，参照 Polymarket 官网模式） =====
+   桌面（>768px）默认隐藏；.nav-scrim 依赖 [hidden] 属性控制显隐。 */
+.app-topbar {
+  display: none;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.topbar-brand .brand-mark {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.topbar-brand__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbar-mark {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 auto;
+  color: var(--mute);
+  font-size: 11px;
+}
+
+.topbar-mark span {
+  color: var(--ready);
+}
+
+.drawer-toggle {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.drawer-toggle:hover {
+  background: var(--surface-card);
+}
+
+.drawer-toggle__bars,
+.drawer-toggle__bars::before,
+.drawer-toggle__bars::after {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: currentcolor;
+  content: "";
+}
+
+.drawer-toggle__bars::before {
+  top: -6px;
+}
+
+.drawer-toggle__bars::after {
+  top: 4px;
+}
+
+.nav-scrim {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  background: rgba(38, 38, 34, 0.45);
+}
+
+/* 抽屉内的品牌行：窄屏 drawer 模式下显示完整名称 */
+.brand-name {
+  display: none;
+}
+
 .operations-strip {
   display: grid;
   min-height: 52px;
@@ -381,9 +472,11 @@ select {
   grid-template-columns: repeat(4, minmax(130px, 1fr));
 }
 
+/* 统一卡片基线（i551 设计语言统一）：所有块级卡片共用同一 padding / 圆角 / 边框 / 背景 */
 .metric {
   min-width: 0;
   padding: var(--space-4) var(--space-4) var(--space-3);
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-md);
   background: var(--surface-card);
 }
@@ -471,8 +564,13 @@ select {
   font-weight: 600;
 }
 
-.data-table tbody tr:hover {
+/* 统一表格风格：表头弱化 + 斑马纹 + 行 hover */
+.data-table tbody tr:nth-child(even) {
   background: var(--surface-soft);
+}
+
+.data-table tbody tr:hover {
+  background: var(--secondary-bg);
 }
 
 .timeline {
@@ -867,7 +965,7 @@ select {
   position: relative;
   min-width: 0;
   padding: var(--space-4);
-  border: 1px solid transparent;
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-md);
   background: var(--surface-card);
 }
@@ -1003,6 +1101,7 @@ select {
 .chart-panel {
   min-width: 0;
   margin: 0;
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-md);
   background: var(--surface-card);
 }
@@ -1178,6 +1277,7 @@ select {
   align-content: space-between;
   gap: var(--space-3);
   padding: var(--space-4);
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-md);
   background: var(--surface-card);
 }
@@ -1249,6 +1349,7 @@ select {
 .incident-tape {
   position: relative;
   overflow: hidden;
+  border: 1px solid var(--hairline-soft);
   border-radius: var(--radius-md);
   background: var(--surface-card);
 }
@@ -1454,7 +1555,20 @@ noscript {
   }
 }
 
-@media (max-width: 980px) {
+/* ===== 平板（768–1024px）：rail 收窄为图标列（64px），内容网格降档 ===== */
+@media (max-width: 1024px) {
+  :root {
+    --rail-width: 64px;
+  }
+
+  .rail nav a {
+    min-height: 56px;
+  }
+
+  .nav-label {
+    font-size: 11px;
+  }
+
   .operations-strip {
     grid-template-columns: repeat(3, minmax(135px, 1fr));
   }
@@ -1503,58 +1617,114 @@ noscript {
   }
 }
 
-/* P3 fix: narrow phones (max-width) AND short/landscape viewports
-   (max-height) now share the bottom-rail mobile layout, so the horizontal
-   overflow-x nav applies in both; previously a landscape phone hit only
-   the max-height rule and kept the clipped vertical rail. */
-@media (max-width: 768px), (max-height: 700px) {
+/* ===== 手机（<=768px）：废弃底部导航，改为固定顶栏（汉堡按钮）+ 左侧滑出抽屉 ===== */
+@media (max-width: 768px) {
   :root {
     --space-section: 48px;
   }
 
   .app-shell {
     display: block;
-    padding-bottom: 64px;
+    padding-top: 56px;
+  }
+
+  .app-topbar {
+    position: fixed;
+    z-index: 40;
+    inset: 0 0 auto 0;
+    display: flex;
+    height: 56px;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-3) 0 var(--space-2);
+    border-bottom: 1px solid var(--hairline-soft);
+    background: var(--canvas);
+  }
+
+  .drawer-toggle {
+    display: grid;
   }
 
   .rail {
-    inset: auto 0 0;
-    width: auto;
-    height: 64px;
-    flex-direction: row;
-    border-top: 1px solid var(--hairline);
-    border-right: 0;
+    inset: 0 auto 0 0;
+    width: min(78vw, 264px);
+    flex-direction: column;
+    border-right: 1px solid var(--hairline-soft);
+    transform: translateX(-100%);
+    transition: transform 200ms ease;
+    visibility: hidden;
   }
 
-  .brand,
-  .read-only-mark {
-    display: none;
+  .rail--open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .brand {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0 var(--space-4);
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+
+  .brand-name {
+    display: block;
+    overflow: hidden;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .rail nav {
     width: 100%;
-    padding: 0;
-    /* P3: 8 entries no longer fit two 3-column rows cleanly on narrow
-       phones; a single scrollable row keeps every entry reachable. */
+    padding: var(--space-3);
+    gap: var(--space-1);
     grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(64px, 1fr);
-    gap: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
+    grid-auto-flow: row;
+    overflow-x: hidden;
+    overflow-y: auto;
     scrollbar-width: thin;
   }
 
   .rail nav a {
-    min-height: 63px;
-    border-radius: 0;
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    text-align: left;
   }
 
   .rail nav a::before {
-    inset: 0 0 auto;
-    width: auto;
-    height: 3px;
+    top: 8px;
+    bottom: 8px;
+    left: 0;
+    width: 3px;
+    height: auto;
     transform: none;
+  }
+
+  .nav-index {
+    flex: none;
+    font-size: 11px;
+  }
+
+  .nav-label {
+    font-size: 14px;
+    line-height: 1.25;
+  }
+
+  .read-only-mark {
+    margin: auto 0 var(--space-4);
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--hairline-soft);
+    font-size: 11px;
   }
 
   .workspace {
@@ -1581,6 +1751,10 @@ noscript {
     grid-template-columns: 1fr;
   }
 
+  .page-header h1 {
+    font-size: 32px;
+  }
+
   .page-summary {
     padding-left: 0;
     border-left: 0;
@@ -1598,6 +1772,10 @@ noscript {
     grid-template-columns: 1fr;
   }
 
+  .match-ledger__header h2 {
+    font-size: 26px;
+  }
+
   .match-ledger .timeline {
     grid-template-columns: 1fr;
   }
@@ -1606,9 +1784,17 @@ noscript {
     min-height: 70px;
   }
 
+  .empty-state h2 {
+    font-size: 26px;
+  }
+
+  body.nav-drawer-open {
+    overflow: hidden;
+  }
+
   noscript {
     left: var(--space-4);
-    bottom: 80px;
+    bottom: var(--space-4);
   }
 }
 
@@ -1767,11 +1953,15 @@ noscript {
   color: var(--stop);
 }
 
+/* P1 研究质量页：阶段明细从裸分隔线改为与全局一致的卡片容器 */
 .research-phase-detail {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--hairline-soft);
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
 }
 
 .research-limitations {

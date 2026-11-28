@@ -12,9 +12,24 @@
   <body>
     <a class="skip-link" href="#app">跳到主内容</a>
     <div class="app-shell">
-      <aside class="rail">
+      <header class="app-topbar">
+        <button id="drawer-toggle" class="drawer-toggle" type="button" aria-expanded="false" aria-controls="rail">
+          <span class="drawer-toggle__bars" aria-hidden="true"></span>
+          <span class="visually-hidden">打开导航菜单</span>
+        </button>
+        <a class="topbar-brand" href="#/overview" aria-label="Polymarket 运营台首页">
+          <span class="brand-mark" aria-hidden="true">PM</span>
+          <span class="topbar-brand__name">Polymarket 运营台</span>
+        </a>
+        <p class="topbar-mark"><span aria-hidden="true">●</span> 只读</p>
+      </header>
+
+      <div id="nav-scrim" class="nav-scrim" hidden></div>
+
+      <aside class="rail" id="rail">
         <a class="brand" href="#/overview" aria-label="Polymarket 运营台首页">
           <span class="brand-mark" aria-hidden="true">PM</span>
+          <span class="brand-name">Polymarket 运营台</span>
         </a>
         <nav aria-label="主导航">
           <a data-route="overview" href="#/overview">
