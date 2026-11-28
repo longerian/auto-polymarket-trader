@@ -14,6 +14,11 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 from pydantic import BaseModel
 
+from trader.dashboard_evolution import (
+    load_eval_reports,
+    load_experiments,
+    load_lessons,
+)
 from trader.dashboard_read import DashboardReadStore
 
 _LOGGER = logging.getLogger(__name__)
@@ -27,6 +32,7 @@ _AUTOMATION_STATUSES = frozenset(
 )
 _DATE_FILTER = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 _POSITIVE_ASCII_INTEGER = re.compile(r"[1-9][0-9]*")
+_REPO_ROOT = Path(__file__).resolve().parent.parent
 _STATIC_FILES = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
@@ -106,6 +112,21 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     self.server.dashboard_store.cron_manifest(
                         self.server.dashboard_clock()
                     ),
+                )
+            if path == "/api/experiments":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._experiments_page(),
+                )
+            if path == "/api/eval":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._eval_page(),
+                )
+            if path == "/api/lessons":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._lessons_page(),
                 )
             research_detail_match = _RESEARCH_DETAIL_ROUTE.fullmatch(path)
             if research_detail_match:
@@ -224,6 +245,110 @@ class DashboardHandler(BaseHTTPRequestHandler):
             offset=offset,
             limit=limit,
         )
+
+    def _experiments_page(self) -> dict[str, Any]:
+        page = load_experiments(self._data_root())
+        return {
+            "generated_at": self.server.dashboard_clock(),
+            "experiments": [
+                {
+                    "experiment_id": row.experiment_id,
+                    "proposal_id": row.proposal_id,
+                    "status": row.status,
+                    "created_at": row.created_at,
+                    "closed_at": row.closed_at,
+                    "base_version": row.base_version,
+                    "shadow_version": row.shadow_version,
+                    "summary": row.summary,
+                    "conclusion": row.conclusion,
+                    "parameter_diff": row.parameter_diff,
+                    "resolved_parameters": row.resolved_parameters,
+                    "checks": row.checks,
+                }
+                for row in page.experiments
+            ],
+            "proposals": list(page.proposals),
+            "skipped_sources": list(page.skipped_sources),
+        }
+
+    def _eval_page(self) -> dict[str, Any]:
+        page = load_eval_reports(self._data_root())
+        return {
+            "generated_at": self.server.dashboard_clock(),
+            "reports": [
+                {
+                    "report_id": card.report_id,
+                    "passed": card.passed,
+                    "pass_rate": card.pass_rate,
+                    "case_count": card.case_count,
+                    "failed_case_count": card.failed_case_count,
+                    "trace_count": card.trace_count,
+                    "supported_count": card.supported_count,
+                    "unsupported_count": card.unsupported_count,
+                }
+                for card in page.reports
+            ],
+            "production_report_id": page.production_report_id,
+            "production_failed_cases": [
+                {
+                    "case_id": case.case_id,
+                    "category": case.category,
+                    "reason": case.reason,
+                }
+                for case in page.production_failed_cases
+            ],
+            "skipped_sources": list(page.skipped_sources),
+        }
+
+    def _lessons_page(self) -> dict[str, Any]:
+        page = load_lessons(self._data_root(), _REPO_ROOT)
+        return {
+            "generated_at": self.server.dashboard_clock(),
+            "lessons": [
+                {
+                    "lesson_id": row.lesson_id,
+                    "statement": row.statement,
+                    "lesson_type": row.lesson_type,
+                    "origin": row.origin,
+                    "hypothesis": {
+                        "metric": row.metric,
+                        "direction": row.direction,
+                        "min_effect": row.min_effect,
+                        "n_min": row.n_min,
+                        "population_league": row.population_league,
+                        "probability_bucket": list(row.probability_bucket)
+                        if row.probability_bucket
+                        else None,
+                        "revalidate_every_days": row.revalidate_every_days,
+                    },
+                    "fingerprint": row.fingerprint,
+                    "freshness_status": row.freshness_status,
+                    "created_at": row.created_at,
+                    "expired": row.expired,
+                    "last_validation_gate": row.last_validation_gate,
+                    "last_validation_at": row.last_validation_at,
+                    "inconclusive_attempt_streak": row.inconclusive_attempt_streak,
+                    "next_retry_at": row.next_retry_at,
+                    "usable_as_evolution_evidence": row.usable_as_evolution_evidence,
+                }
+                for row in page.lessons
+            ],
+            "total": page.total,
+            "event_count": page.event_count,
+            "event_malformed_count": page.event_malformed_count,
+            "validations": list(page.validations),
+            "parameter_snapshot": dict(page.parameter_snapshot),
+            "snapshot_source": page.snapshot_source,
+            "snapshot_note": page.snapshot_note,
+        }
+
+    def _data_root(self) -> Path:
+        # Same resolution as the delegations endpoint (P2 pattern): the
+        # explicitly pointed data root, else the conventional data/ beside
+        # the database.
+        store = self.server.dashboard_store
+        root = store._resolve_data_root()
+        return Path(root) if root else Path("data")
 
     def _meta(self) -> dict[str, Any]:
         row = self.server.dashboard_store.conn.execute(

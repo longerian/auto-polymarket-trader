@@ -44,6 +44,18 @@ const routeCopy = {
     summary: "自动化运行时间线、模型委派轨迹与 cron 定时任务全景。",
     endpoint: "/api/automation",
   },
+  evolution: {
+    title: "实验与评测",
+    kicker: "进化复盘 / EVOLUTION & EVAL",
+    summary: "实验生命周期、参数 diff、eval 报告卡片与 production 失败用例。",
+    endpoint: "/api/experiments",
+  },
+  lessons: {
+    title: "经验沉淀",
+    kicker: "经验注册表 / LESSON REGISTRY",
+    summary: "lesson 假设参数、验证状态灯、新鲜度与策略参数快照。",
+    endpoint: "/api/lessons",
+  },
 };
 
 const freshnessCopy = {
@@ -1492,6 +1504,245 @@ async function renderDiagnostics() {
   }
 }
 
+
+// ---- P3 module 4: 实验与评测 ----
+
+function experimentStatusBadge(status) {
+  if (status === "retired") return statusBadge("已退役", "review");
+  if (status && status.startsWith("active")) return statusBadge(status, "ready");
+  return statusBadge(status || "未知", "unknown");
+}
+
+function experimentsTable(experiments) {
+  const columns = [
+    { label: "实验", key: "experiment_id" },
+    { label: "状态", key: "status" },
+    { label: "创建", key: "created_at" },
+    { label: "关闭", key: "closed_at" },
+    { label: "版本", key: "versions" },
+    { label: "参数 diff", key: "parameter_diff" },
+    { label: "摘要", key: "summary" },
+    { label: "结论", key: "conclusion" },
+  ];
+  const rows = (experiments || []).map((experiment) => ({
+    experiment_id: experiment.experiment_id,
+    status: experimentStatusBadge(experiment.status),
+    created_at: beijingTime(experiment.created_at),
+    closed_at: beijingTime(experiment.closed_at),
+    versions: (experiment.base_version || "—") + " → " + (experiment.shadow_version || "—"),
+    parameter_diff: Object.entries(experiment.parameter_diff || {})
+      .map(([key, diff]) => key + ": " + diff.from + "→" + diff.to)
+      .join("；") || "—",
+    summary: experiment.summary,
+    conclusion: experiment.conclusion || "—",
+  }));
+  return dataTable(columns, rows, "实验生命周期表");
+}
+
+function evalCards(reports) {
+  return (reports || []).map((report) => {
+    // P2 fix: trajectory reports have no per-case 'cases' array (its schema
+    // is trace_count/supported_count/unsupported_count), so render those
+    // fields directly instead of a misleading "0 cases · 0 失败" card.
+    const isTrajectory = report.trace_count != null && report.case_count === 0;
+    const subline = isTrajectory
+      ? report.trace_count + " traces · " + report.supported_count + " supported · " + report.unsupported_count + " unsupported"
+      : report.case_count + " cases · " + report.failed_case_count + " 失败";
+    return metric(
+      report.report_id,
+      isTrajectory ? (report.supported_count + "/" + report.trace_count) : (report.pass_rate == null ? "—" : ((report.pass_rate * 100).toFixed(0) + "%")),
+      subline,
+      report.passed === true ? "ready" : report.passed === false ? "blocked" : "review",
+    );
+  });
+}
+
+function failedCasesTable(cases) {
+  const columns = [
+    { label: "用例", key: "case_id" },
+    { label: "类别", key: "category" },
+    { label: "失败原因", key: "reason" },
+  ];
+  const rows = (cases || []).map((item) => ({
+    case_id: item.case_id,
+    category: item.category || "—",
+    reason: item.reason || "—",
+  }));
+  return dataTable(columns, rows, "production-latest 失败用例明细");
+}
+
+async function renderEvolution() {
+  app.setAttribute("aria-busy", "true");
+  try {
+    const [experimentsData, evalData] = await Promise.all([
+      api("/api/experiments", activeRequest.signal),
+      api("/api/eval", activeRequest.signal),
+    ]);
+    const sections = [];
+    sections.push(
+      sectionHeading("实验生命周期", "共 " + experimentsData.experiments.length + " 个实验 · 只读聚合 data/evolution"),
+      experimentsTable(experimentsData.experiments),
+    );
+    if (experimentsData.proposals && experimentsData.proposals.length) {
+      sections.push(
+        sectionHeading("进化提案", experimentsData.proposals.length + " 条 proposals"),
+        dataTable(
+          [
+            { label: "提案", key: "proposal_id" },
+            { label: "创建", key: "created_at" },
+            { label: "状态", key: "status" },
+            { label: "标题", key: "title" },
+          ],
+          experimentsData.proposals.map((proposal) => ({
+            proposal_id: proposal.proposal_id,
+            created_at: beijingTime(proposal.created_at),
+            status: proposal.status || "—",
+            title: proposal.title || "—",
+          })),
+          "进化提案列表",
+        ),
+      );
+    }
+    sections.push(
+      sectionHeading("评测报告", "data/eval-reports 各版本 pass_rate 与用例规模"),
+      node("div", { className: "metric-grid", children: evalCards(evalData.reports) }),
+    );
+    if (evalData.production_failed_cases && evalData.production_failed_cases.length) {
+      sections.push(
+        sectionHeading("production-latest 失败用例", evalData.production_failed_cases.length + " 个未通过用例"),
+        failedCasesTable(evalData.production_failed_cases),
+      );
+    } else {
+      sections.push(node("p", { className: "ledger-note", text: "production-latest 无失败用例（或报告缺失）。" }));
+    }
+    app.replaceChildren(
+      node("div", { className: "page-stack", children: sections }),
+    );
+    scheduleRefresh(renderEvolution, 60_000);
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    app.replaceChildren(emptyState(
+      "实验与评测数据暂时不可用",
+      "本页仅读取 data/evolution 与 data/eval-reports，不执行任何写操作。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+// ---- P3 module 5: 经验沉淀 ----
+
+function lessonLamp(lesson) {
+  if (lesson.expired) return statusBadge("已过期", "blocked");
+  if (lesson.last_validation_gate === "SUPPORTED") return statusBadge("已验证", "ready");
+  if (lesson.last_validation_gate === "REJECTED") return statusBadge("被否决", "blocked");
+  if (lesson.last_validation_gate === "INCONCLUSIVE") return statusBadge("无结论", "review");
+  return statusBadge("未验证", "unknown");
+}
+
+function lessonsTable(lessons) {
+  const columns = [
+    { label: "ID", key: "lesson_id" },
+    { label: "状态灯", key: "lamp" },
+    { label: "陈述", key: "statement" },
+    { label: "指标", key: "metric" },
+    { label: "方向", key: "direction" },
+    { label: "种群", key: "population" },
+    { label: "新鲜度", key: "freshness" },
+    { label: "创建", key: "created_at" },
+  ];
+  const rows = (lessons || []).map((lesson) => {
+    const hypothesis = lesson.hypothesis || {};
+    return {
+      lesson_id: lesson.lesson_id,
+      lamp: lessonLamp(lesson),
+      statement: lesson.statement,
+      metric: (hypothesis.metric || "—") + "（n≥" + (hypothesis.n_min ?? "—") + "，效应≥" + (hypothesis.min_effect ?? "—") + "）",
+      direction: hypothesis.direction || "—",
+      population: hypothesis.population_league
+        || (hypothesis.probability_bucket ? ("p∈[" + hypothesis.probability_bucket.join(", ") + "]") : "—"),
+      freshness: lesson.freshness_status || "—",
+      created_at: beijingTime(lesson.created_at),
+    };
+  });
+  return dataTable(columns, rows, "lesson 注册表");
+}
+
+function lessonDetails(lessons) {
+  return (lessons || []).map((lesson) => {
+    const hypothesis = lesson.hypothesis || {};
+    const lines = [
+      "fingerprint: " + (lesson.fingerprint || "—"),
+      "指标: " + (hypothesis.metric || "—") + " 方向: " + (hypothesis.direction || "—") + " n_min: " + (hypothesis.n_min ?? "—") + " min_effect: " + (hypothesis.min_effect ?? "—"),
+      "复验周期: 每 " + (hypothesis.revalidate_every_days ?? "—") + " 天 · 下次重试: " + beijingTime(lesson.next_retry_at),
+      "最近验证: " + (lesson.last_validation_gate || "—") + " @ " + beijingTime(lesson.last_validation_at) + "（无结论连击 " + (lesson.inconclusive_attempt_streak ?? "—") + "）",
+      "可作进化证据: " + (lesson.usable_as_evolution_evidence == null ? "—" : lesson.usable_as_evolution_evidence ? "是" : "否"),
+    ];
+    return node("details", {
+      className: "lesson-detail section-block",
+      children: [
+        node("summary", { text: lesson.lesson_id + " · " + lesson.statement }),
+        node("pre", { className: "ledger-note", text: lines.join("\n") }),
+      ],
+      attrs: { "aria-label": "lesson " + lesson.lesson_id + " 详情" },
+    });
+  });
+}
+
+function snapshotCard(snapshot, source, note) {
+  const entries = Object.entries(snapshot || {});
+  if (!entries.length) {
+    return node("p", { className: "ledger-note", text: "参数快照不可用：" + note });
+  }
+  return node("article", {
+    className: "section-block",
+    children: [
+      sectionHeading("策略参数快照", "来源：" + source + " · " + note),
+      dataTable(
+        [
+          { label: "参数", key: "name" },
+          { label: "当前值", key: "value" },
+        ],
+        entries.map(([name, value]) => ({ name, value })),
+        "config.toml 参数快照",
+      ),
+    ],
+  });
+}
+
+async function renderLessons() {
+  app.setAttribute("aria-busy", "true");
+  try {
+    const data = await api("/api/lessons", activeRequest.signal);
+    app.replaceChildren(
+      node("div", {
+        className: "page-stack",
+        children: [
+          sectionHeading(
+            "lesson 注册表",
+            "共 " + data.total + " 条 · 事件流 " + data.event_count + " 条 · 验证批次 " + data.validations.length + " 个",
+          ),
+          lessonsTable(data.lessons),
+          sectionHeading("lesson 详情", "fingerprint 与完整假设参数"),
+          ...lessonDetails(data.lessons),
+          snapshotCard(data.parameter_snapshot, data.snapshot_source, data.snapshot_note),
+        ],
+      }),
+    );
+    scheduleRefresh(renderLessons, 60_000);
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    app.replaceChildren(emptyState(
+      "经验沉淀数据暂时不可用",
+      "本页仅读取 data/lesson-registry 与 config.toml，不执行任何写操作。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
 const routes = {
   overview: renderOverview,
   performance: renderPerformance,
@@ -1499,6 +1750,8 @@ const routes = {
   research: renderResearch,
   predictions: renderPredictions,
   system: renderSystem,
+  evolution: renderEvolution,
+  lessons: renderLessons,
 };
 
 function activeRoute() {

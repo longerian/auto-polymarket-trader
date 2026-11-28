@@ -139,6 +139,25 @@ select {
   display: grid;
   padding: var(--space-2) var(--space-2);
   gap: var(--space-1);
+  /* P3 nav overflow fix: the fixed left rail previously clipped taller nav
+     lists on short/mobile-portrait viewports with no way to scroll. */
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hairline) transparent;
+  min-height: 0;
+}
+
+.rail nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.rail nav::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background: var(--hairline);
+}
+
+.rail nav::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .rail nav a {
@@ -1405,6 +1424,36 @@ noscript {
   color: var(--body);
 }
 
+@media (max-height: 700px) {
+  /* P3: compact the rail so all nav entries fit (or scroll) on short
+     viewports such as portrait phones. */
+  .brand {
+    min-height: 48px;
+  }
+
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .rail nav {
+    gap: 2px;
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .rail nav a {
+    min-height: 44px;
+    padding: var(--space-1) var(--space-1);
+    font-size: 12px;
+  }
+
+  .read-only-mark {
+    padding: var(--space-1);
+    font-size: 10px;
+  }
+}
+
 @media (max-width: 980px) {
   .operations-strip {
     grid-template-columns: repeat(3, minmax(135px, 1fr));
@@ -1454,7 +1503,11 @@ noscript {
   }
 }
 
-@media (max-width: 768px) {
+/* P3 fix: narrow phones (max-width) AND short/landscape viewports
+   (max-height) now share the bottom-rail mobile layout, so the horizontal
+   overflow-x nav applies in both; previously a landscape phone hit only
+   the max-height rule and kept the clipped vertical rail. */
+@media (max-width: 768px), (max-height: 700px) {
   :root {
     --space-section: 48px;
   }
@@ -1481,8 +1534,15 @@ noscript {
   .rail nav {
     width: 100%;
     padding: 0;
-    grid-template-columns: repeat(3, 1fr);
+    /* P3: 8 entries no longer fit two 3-column rows cleanly on narrow
+       phones; a single scrollable row keeps every entry reachable. */
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(64px, 1fr);
     gap: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
   }
 
   .rail nav a {
