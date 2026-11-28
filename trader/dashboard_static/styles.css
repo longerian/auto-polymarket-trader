@@ -2296,6 +2296,13 @@ noscript {
   color: var(--mute);
 }
 
+.paper-gate__explain {
+  margin: 2px 0 var(--space-1);
+  color: var(--mute);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .paper-gate__note {
   margin: 0;
   font-size: 12px;

@@ -407,6 +407,11 @@ function strategyLabel(key) {
   return strategyNameCopy[key] || key;
 }
 
+// 中英双标：宽处「中文（english_key）」，紧凑处直接 strategyLabel
+function strategyLabelFull(key) {
+  return strategyNameCopy[key] ? strategyNameCopy[key] + "（" + key + "）" : key;
+}
+
 const modeCopy = {
   conservative: "保守",
   balanced: "平衡",
@@ -2218,9 +2223,16 @@ function paperVersionBadge(strategy) {
   );
 }
 
+const paperGateExplain = {
+  brier: "研究概率的 Brier 分数要显著跑赢市场隐含概率——证明判断比市场准",
+  hit_vs_favorite: "扣费后 ROI 为正且跑赢「无脑买热门」基准——证明赚的是判断的钱",
+  calibration: "说 60% 把握的事实际发生率要接近 60%（偏差<5pp）——证明概率输出可信",
+};
+
 function paperGateCard(gate) {
   const children = [
     node("h3", { text: gate.label }),
+    node("p", { className: "paper-gate__explain", text: paperGateExplain[gate.gate_id] || "" }),
   ];
   if (gate.available) {
     children.push(
@@ -2380,7 +2392,7 @@ function paperCurvesSection(strategies, baselinePoints, baselineNote) {
     children: strategies.map((s) => {
       const chip = node("button", {
         className: "strategy-chip paper-strategy-chip",
-        text: `${s.strategy_key} v${s.strategy_version} · ${s.phase}`,
+        text: `${strategyLabel(s.strategy_key)} v${s.strategy_version} · ${s.phase}`,
         attrs: {
           type: "button",
           role: "tab",
@@ -2433,7 +2445,7 @@ function paperCurvesSection(strategies, baselinePoints, baselineNote) {
       chips,
       node("h3", {
         className: "paper-chart-title",
-        text: `${strategy.strategy_key} v${strategy.strategy_version} · ${strategy.mode} · ${strategy.phase}`,
+        text: `${strategyLabelFull(strategy.strategy_key)} v${strategy.strategy_version} · ${strategy.mode} · ${strategy.phase}`,
       }),
       node("div", {
         className: "chart-grid",
