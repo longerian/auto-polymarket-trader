@@ -2227,3 +2227,157 @@ noscript {
   flex-wrap: wrap;
   margin-bottom: var(--space-4);
 }
+
+/* ── i551 模拟盘 Tab：tabstrip、gate 卡、双口径曲线图例（全 token） ── */
+.perf-tabstrip {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-1);
+  background: var(--surface-card);
+  border-radius: var(--radius-full);
+  width: fit-content;
+  margin: 0 0 var(--space-4);
+}
+
+.perf-tabstrip .perf-tab {
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: var(--on-secondary);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: var(--radius-full);
+}
+
+.perf-tabstrip .perf-tab:hover {
+  background: var(--secondary-bg);
+}
+
+.perf-tabstrip .perf-tab:active {
+  background: var(--secondary-pressed);
+}
+
+.perf-tabstrip .perf-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--on-dark);
+}
+
+.paper-gate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.paper-gate {
+  background: var(--surface-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.paper-gate h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.paper-gate__value {
+  margin: 0 0 var(--space-1);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.paper-gate__value--na {
+  color: var(--mute);
+}
+
+.paper-gate__note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mute);
+}
+
+.paper-strategy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.paper-strategy-chip {
+  height: 36px;
+  padding: 0 14px;
+}
+
+.paper-chart-title {
+  margin: 0 0 var(--space-2);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.paper-chart-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+}
+
+.paper-chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.paper-chart-legend__swatch {
+  width: 16px;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--primary);
+}
+
+.paper-chart-legend__swatch[data-series="decision"] {
+  background: var(--primary);
+}
+
+.paper-chart-legend__swatch[data-series="pnl"] {
+  background: var(--ink-soft);
+}
+
+.paper-chart-legend__swatch[data-series="baseline"] {
+  background: var(--mute);
+}
+
+.paper-chart-line {
+  stroke: var(--primary);
+  stroke-width: 2;
+}
+
+.paper-chart-line[data-series="decision"] {
+  stroke: var(--primary);
+}
+
+.paper-chart-line[data-series="pnl"] {
+  stroke: var(--ink-soft);
+}
+
+.paper-chart-line--baseline {
+  stroke: var(--mute);
+  stroke-dasharray: 4 4;
+}
+
+@media (max-width: 768px) {
+  .paper-gate-grid {
+    grid-template-columns: 1fr;
+  }
+}

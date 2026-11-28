@@ -5,6 +5,7 @@ import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
+from decimal import Decimal
 from pathlib import Path
 
 import pytest
@@ -1276,3 +1277,225 @@ def test_delegations_with_no_data_root_reports_gap(tmp_path):
     assert data["completed_valid_rate"] is None
     assert data["skipped_sources"]
     assert "no delegation" in data["skipped_sources"][0]
+
+
+# ── i551 模拟盘表现（paper performance）路由与投影 ──────────────────
+
+
+def _paper_database(tmp_path: Path) -> Path:
+    """tmp sqlite fixture：canonical paper rows（SCOPE_PAPER 口径）。
+
+    两策略 × 多结算行：
+    - strat-a1 (bounded_loss v1.1.1, conservative, T24) 3 场：2 胜
+      1 负；per-share 收益 0.52 / 0.30 / -0.40，名义投入
+      0.48+0.70+0.40=1.58，累计决策收益 0.42 → 决策收益率
+      0.42/1.58 = 0.2658...
+    - strat-b2 (edge_sized v2.0.0, conservative, T24) 1 场：负
+      -0.25，名义投入 0.25。
+    strategy_results.realized_pnl 模拟盘行带已结算 USD 值。
+    market_snapshots 提供热门基准（favorite=home）覆盖。
+    """
+    path = tmp_path / "trader-paper.db"
+    storage = Storage.open(path)
+    storage.initialize()
+    with storage.transaction() as conn:
+        conn.executescript(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES
+                ('market-p1', 'event-p1', 'epl', 'Alpha vs Beta',
+                 '2026-07-20T12:00:00Z', '90-minute result', 1, 0, '{}'),
+                ('market-p2', 'event-p2', 'epl', 'Gamma vs Delta',
+                 '2026-07-21T12:00:00Z', '90-minute result', 1, 0, '{}'),
+                ('market-p3', 'event-p3', 'ucl', 'Epsilon vs Zeta',
+                 '2026-07-22T12:00:00Z', '90-minute result', 1, 0, '{}'),
+                ('market-p4', 'event-p4', 'ucl', 'Eta vs Theta',
+                 '2026-07-23T12:00:00Z', '90-minute result', 1, 0, '{}');
+
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES
+                ('research-p1', 'market-p1', 'T24',
+                 '2026-07-19T07:00:00Z', '{}'),
+                ('research-p2', 'market-p2', 'T24',
+                 '2026-07-19T08:00:00Z', '{}'),
+                ('research-p3', 'market-p3', 'T24',
+                 '2026-07-19T09:00:00Z', '{}'),
+                ('research-p4', 'market-p4', 'T24',
+                 '2026-07-19T10:00:00Z', '{}');
+
+            INSERT INTO strategy_definitions(
+                id, strategy_key, version, lifecycle,
+                payload_schema_version, parameters_json, code_revision,
+                created_at
+            ) VALUES
+                (11, 'football_1x2_bounded_loss', '1.1.1', 'live',
+                 2, '{}', 'test-rev-a', '2026-07-01T00:00:00Z'),
+                (12, 'football_1x2_edge_sized', '2.0.0', 'live',
+                 2, '{}', 'test-rev-b', '2026-07-01T00:00:00Z');
+
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json, strategy_definition_id,
+                decision_phase, definition_lifecycle, created_at
+            ) VALUES
+                ('strat-a1', 'research-p1', 'market-p1', 'conservative',
+                 0, 'executed', '2026-07-20T10:00:00Z',
+                 '{"covered_outcomes":["home"]}', 11, 'T24', 'live',
+                 '2026-07-19T07:05:00Z'),
+                ('strat-a2', 'research-p2', 'market-p2', 'conservative',
+                 0, 'executed', '2026-07-21T10:00:00Z',
+                 '{"covered_outcomes":["home"]}', 11, 'T24', 'live',
+                 '2026-07-19T08:05:00Z'),
+                ('strat-a3', 'research-p3', 'market-p3', 'conservative',
+                 0, 'executed', '2026-07-22T10:00:00Z',
+                 '{"covered_outcomes":["away"]}', 11, 'T24', 'live',
+                 '2026-07-19T09:05:00Z'),
+                ('strat-b1', 'research-p4', 'market-p4', 'conservative',
+                 0, 'executed', '2026-07-23T10:00:00Z',
+                 '{"covered_outcomes":["home"]}', 12, 'T24', 'live',
+                 '2026-07-19T10:05:00Z');
+
+            INSERT INTO strategy_results(
+                strategy_id, market_id, resolved_at, winning_outcome,
+                decision_hit, decision_return_per_share, execution_status,
+                realized_pnl, payload_json
+            ) VALUES
+                ('strat-a1', 'market-p1', '2026-07-20T14:00:00Z', 'home',
+                 1, '0.52', 'paper_settled', '3.60', '{}'),
+                ('strat-a2', 'market-p2', '2026-07-21T14:00:00Z', 'home',
+                 1, '0.30', 'paper_settled', '1.90', '{}'),
+                ('strat-a3', 'market-p3', '2026-07-22T14:00:00Z', 'home',
+                 0, '-0.40', 'paper_settled', '-2.40', '{}'),
+                ('strat-b1', 'market-p4', '2026-07-23T14:00:00Z', 'away',
+                 0, '-0.25', 'paper_settled', '-1.50', '{}');
+
+            INSERT INTO market_resolutions(
+                market_id, resolved_at, winning_outcome, source, payload_json
+            ) VALUES
+                ('market-p1', '2026-07-20T14:00:00Z', 'home', 'official', '{}'),
+                ('market-p2', '2026-07-21T14:00:00Z', 'home', 'official', '{}'),
+                ('market-p3', '2026-07-22T14:00:00Z', 'home', 'official', '{}'),
+                ('market-p4', '2026-07-23T14:00:00Z', 'away', 'official', '{}');
+
+            INSERT INTO market_snapshots(
+                market_id, captured_at, payload_json
+            ) VALUES
+                ('market-p1', '2026-07-20T13:00:00Z',
+                 '{"quotes":[{"outcome":"home","best_bid":"0.48","best_ask":"0.50"},{"outcome":"draw","best_bid":"0.20","best_ask":"0.22"},{"outcome":"away","best_bid":"0.30","best_ask":"0.32"}]}'),
+                ('market-p2', '2026-07-21T13:00:00Z',
+                 '{"quotes":[{"outcome":"home","best_bid":"0.70","best_ask":"0.72"},{"outcome":"draw","best_bid":"0.15","best_ask":"0.17"},{"outcome":"away","best_bid":"0.13","best_ask":"0.15"}]}'),
+                ('market-p3', '2026-07-22T13:00:00Z',
+                 '{"quotes":[{"outcome":"home","best_bid":"0.42","best_ask":"0.44"},{"outcome":"draw","best_bid":"0.26","best_ask":"0.28"},{"outcome":"away","best_bid":"0.28","best_ask":"0.30"}]}'),
+                ('market-p4', '2026-07-23T13:00:00Z',
+                 '{"quotes":[{"outcome":"home","best_bid":"0.25","best_ask":"0.27"},{"outcome":"draw","best_bid":"0.30","best_ask":"0.32"},{"outcome":"away","best_bid":"0.43","best_ask":"0.45"}]}');
+
+            INSERT INTO account_snapshots(
+                captured_at, cash, position_value, equity, open_risk
+            ) VALUES
+                ('2026-07-19T00:00:00Z', '1000.00', '0', '1000.00', '0');
+            """
+        )
+    storage.close()
+    return path
+
+
+PAPER_NOW = datetime(2026, 7, 24, 8, 0, tzinfo=UTC)
+
+
+@pytest.fixture
+def running_paper_dashboard(tmp_path):
+    with _running(_paper_database(tmp_path)) as server:
+        # 结算时间晚于通用 NOW（07-19）：模拟盘视角使用更晚的时钟
+        server.dashboard_clock = lambda: PAPER_NOW
+        yield server
+
+
+def test_paper_performance_route_groups_strategies(running_paper_dashboard):
+    status, _, body = _request(
+        running_paper_dashboard, "GET", "/api/performance/paper"
+    )
+    data = json.loads(body)
+
+    assert status == 200
+    assert data["generated_at"] == "2026-07-24T08:00:00Z"
+    strategies = data["strategies"]
+    assert len(strategies) == 2
+    by_key = {
+        (s["strategy_key"], s["strategy_version"]): s for s in strategies
+    }
+    bounded = by_key[("football_1x2_bounded_loss", "1.1.1")]
+    assert bounded["sample_count"] == 3
+    assert bounded["hit_count"] == 2
+    # 名义投入口径：0.52 → 1-0.52=0.48；0.30 → 0.70；-0.40 → 0.40
+    # 累计决策收益 0.42 / 名义投入 1.58
+    assert Decimal(bounded["decision_return"]) == Decimal("0.42")
+    assert abs(Decimal(bounded["decision_roi"]) - Decimal("0.42") / Decimal("1.58")) < Decimal("1e-30")  # noqa: E501
+    # 已结算 PnL：3.60 + 1.90 - 2.40 = 3.10；期初资金 1000
+    assert Decimal(bounded["settled_pnl"]) == Decimal("3.10")
+    assert abs(Decimal(bounded["capital_roi"]) - Decimal("3.10") / Decimal("1000")) < Decimal("1e-30")  # noqa: E501
+    assert len(bounded["points"]) == 3
+    assert bounded["points"][0]["market_id"] == "market-p1"
+    # 时间序列点按 resolved_at 升序
+    times = [p["resolved_at"] for p in bounded["points"]]
+    assert times == sorted(times)
+
+    edge = by_key[("football_1x2_edge_sized", "2.0.0")]
+    assert edge["sample_count"] == 1
+    assert Decimal(edge["decision_return"]) == Decimal("-0.25")
+    assert Decimal(edge["settled_pnl"]) == Decimal("-1.50")
+
+
+def test_paper_performance_gates_report_honest_unavailability(
+    running_paper_dashboard,
+):
+    status, _, body = _request(
+        running_paper_dashboard, "GET", "/api/performance/paper"
+    )
+    data = json.loads(body)
+
+    assert status == 200
+    gates = {g["gate_id"]: g for g in data["gates"]}
+    # Brier：fixture 没有 match_predictions 表数据 → 数据不足
+    assert gates["brier"]["available"] is False
+    assert gates["brier"]["value"] is None
+    # 命中率 vs 热门基准：有 market_snapshots 覆盖 → 可计算
+    assert gates["hit_vs_favorite"]["available"] is True
+    # 我方 2/4 = 0.5（a1/a2 命中，a3 选 away 未中、b1 选 home 未中）；
+    # 热门 favorite：p1/p2/p3 favorite=home 且 home 胜，p4
+    # favorite=away 且 away 胜 → 4/4 = 1.0
+    assert abs(Decimal(gates["hit_vs_favorite"]["value"]) - Decimal("0.5")) < Decimal("1e-30")  # noqa: E501
+    # 校准：概率分桶数据不存在 → 数据不足
+    assert gates["calibration"]["available"] is False
+
+
+def test_paper_performance_baseline_curve_present(running_paper_dashboard):
+    status, _, body = _request(
+        running_paper_dashboard, "GET", "/api/performance/paper"
+    )
+    data = json.loads(body)
+
+    assert status == 200
+    baseline = data["baseline_points"]
+    assert len(baseline) == 4
+    # favorite 命中累计：4 场热门全部命中
+    assert baseline[-1]["decision_return"] == "4"
+    assert abs(Decimal(baseline[-1]["decision_roi"]) - Decimal("1")) < Decimal("1e-30")
+    assert data["baseline_note"] is None
+
+
+def test_paper_performance_empty_database(running_dashboard):
+    status, _, body = _request(
+        running_dashboard, "GET", "/api/performance/paper"
+    )
+    data = json.loads(body)
+
+    assert status == 200
+    assert data["strategies"] == []
+    gates = {g["gate_id"]: g for g in data["gates"]}
+    assert gates["brier"]["available"] is False
+    assert gates["hit_vs_favorite"]["available"] is False
+    assert gates["calibration"]["available"] is False
+    assert data["baseline_points"] == []

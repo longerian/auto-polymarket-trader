@@ -1507,13 +1507,24 @@ async function renderPerformance() {
   try {
     const data = await api("/api/performance", activeRequest.signal);
     updateOperationsStrip(data);
+    let paperData = null;
+    if (paperTabState === "paper") {
+      try {
+        paperData = await fetchPaperData();
+      } catch (error) {
+        if (error.name === "AbortError") return;
+        paperData = null;
+      }
+    }
     app.replaceChildren(
       node("div", {
         className: "command-toolbar",
         children: [node("p", { text: "只读复盘；现金账本与策略评估使用不同口径。" })],
       }),
-      actualPerformance(data),
-      decisionPerformance(data.groups || []),
+      paperTabstrip(),
+      paperTabState === "paper" && paperData
+        ? renderPaperTab(paperData)
+        : renderLiveTab(data),
     );
     scheduleRefresh(renderPerformance, 30_000);
   } catch (error) {
@@ -2177,6 +2188,351 @@ async function renderLessons() {
   }
 }
 
+
+// ── i551 模拟盘 Tab：策略对比表 + 三 gate 卡 + 双口径曲线 ─────────────
+let paperSelected = null; // 当前选中的策略（null = 第一条）
+
+function ratioText(value) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? `${(numeric * 100).toFixed(1)}%` : "—";
+}
+
+function decimalText(value) {
+  const numeric = Number(value);
+  return Number.isFinite(numeric) ? numeric.toFixed(2) : "—";
+}
+
+function paperVersionBadge(strategy) {
+  return statusBadge(
+    `${strategy.strategy_key === "unknown" ? "未知" : strategy.strategy_key} v${strategy.strategy_version} · ${strategy.mode} · ${strategy.phase}`,
+    "live",
+  );
+}
+
+function paperGateCard(gate) {
+  const children = [
+    node("h3", { text: gate.label }),
+  ];
+  if (gate.available) {
+    children.push(
+      node("p", {
+        className: "paper-gate__value",
+        text: `我方 ${ratioText(gate.value)} vs 基准 ${ratioText(gate.reference)}`,
+      }),
+      node("p", { className: "paper-gate__note", text: gate.note }),
+    );
+  } else {
+    children.push(
+      node("p", { className: "paper-gate__value paper-gate__value--na", text: "数据不足" }),
+      node("p", { className: "paper-gate__note", text: gate.note }),
+    );
+  }
+  return node("article", {
+    className: "paper-gate",
+    attrs: { "data-gate": gate.gate_id, "data-available": gate.available ? "true" : "false" },
+    children,
+  });
+}
+
+function paperGatesSection(gates) {
+  return node("section", {
+    className: "paper-gates section-block",
+    attrs: { "aria-labelledby": "paper-gates-heading" },
+    children: [
+      sectionHeading("KPI 三 gate 对照", "Brier vs 市场隐含 · 扣费 ROI vs 热门基准 · 校准偏差（缺数据如实标注）", { id: "paper-gates-heading" }),
+      node("div", {
+        className: "paper-gate-grid",
+        children: gates.map(paperGateCard),
+      }),
+    ],
+  });
+}
+
+function paperStrategyTable(strategies) {
+  const rows = strategies.map((strategy) => ({
+    version: paperVersionBadge(strategy),
+    sample: String(strategy.sample_count),
+    hitRate: ratioText(strategy.hit_rate),
+    decisionRoi: ratioText(strategy.decision_roi),
+    settledPnl: decimalText(strategy.settled_pnl),
+    capitalRoi: ratioText(strategy.capital_roi),
+  }));
+  const columns = [
+    { key: "version", label: "策略 / 版本" },
+    { key: "sample", label: "样本数" },
+    { key: "hitRate", label: "命中率" },
+    { key: "decisionRoi", label: "累计决策收益率（名义投入口径）" },
+    { key: "settledPnl", label: "累计已结算 PnL（USD）" },
+    { key: "capitalRoi", label: "资金收益率（PnL / 期初资金）" },
+  ];
+  return node("section", {
+    className: "paper-strategies section-block",
+    attrs: { "aria-labelledby": "paper-strategies-heading" },
+    children: [
+      sectionHeading("策略对比", "每个策略/实验一行 —— SCOPE_PAPER canonical 口径（#92/#296 去重）", { id: "paper-strategies-heading" }),
+      strategies.length
+        ? dataTable(columns, rows, "模拟盘策略对比：版本、样本、命中率与双口径收益")
+        : emptyState("暂无模拟盘数据", "保存并结算 paper_settled 策略后，这里会显示策略对比。", { code: "PAPER / EMPTY" }),
+    ],
+  });
+}
+
+// 多条折线 SVG 图（纯前端、无依赖）。series: { label, values, axis }
+function paperLineChart(seriesList, { title, note }) {
+  const series = seriesList.filter((item) => item.values.length);
+  if (!series.length) return emptyState(`${title}暂无数据`, "模拟盘账本没有可绘制的观测值。", { code: "PAPER / EMPTY" });
+  const height = 220;
+  const width = 720;
+  const allValues = series.flatMap((item) => item.values);
+  const minimum = Math.min(...allValues);
+  const maximum = Math.max(...allValues);
+  const range = maximum - minimum || 1;
+  const maxPoints = Math.max(...series.map((item) => item.values.length));
+  const svg = svgElement("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": title });
+  svg.classList.add("chart-plot", "paper-chart-plot");
+  svg.append(
+    svgElement("line", { x1: 42, y1: 188, x2: 702, y2: 188, class: "chart-axis" }),
+    svgElement("line", { x1: 42, y1: 18, x2: 42, y2: 188, class: "chart-axis" }),
+  );
+  const maximumLabel = svgElement("text", { x: 42, y: 13, class: "chart-axis-label" });
+  maximumLabel.textContent = maximum.toFixed(2);
+  const minimumLabel = svgElement("text", { x: 42, y: 211, class: "chart-axis-label" });
+  minimumLabel.textContent = minimum.toFixed(2);
+  // x 轴首末时间标注（横轴时间）
+  const firstTime = series[0].times?.[0];
+  const lastTime = series[0].times?.[series[0].times.length - 1];
+  svg.append(maximumLabel, minimumLabel);
+  if (firstTime) {
+    const startLabel = svgElement("text", { x: 52, y: 205, class: "chart-axis-label" });
+    startLabel.textContent = beijingTime(firstTime).slice(0, 10);
+    const endLabel = svgElement("text", { x: 640, y: 205, class: "chart-axis-label" });
+    endLabel.textContent = lastTime ? beijingTime(lastTime).slice(0, 10) : "";
+    svg.append(startLabel, endLabel);
+  }
+  series.forEach((item, seriesIndex) => {
+    const points = item.values.map((value, index) => {
+      const x = 42 + (maxPoints === 1 ? 0 : (660 * index) / (maxPoints - 1));
+      const y = 188 - ((value - minimum) / range) * 150;
+      return { x, y };
+    });
+    const d = points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(" ");
+    const path = svgElement("path", {
+      d,
+      class: "chart-line paper-chart-line",
+      "data-series": item.kind || "strategy",
+      fill: "none",
+      "vector-effect": "non-scaling-stroke",
+    });
+    if (item.kind === "baseline") path.classList.add("paper-chart-line--baseline");
+    if (seriesIndex > 0) path.classList.add(`paper-chart-line--alt${seriesIndex}`);
+    svg.append(path);
+  });
+  const legend = node("ul", {
+    className: "paper-chart-legend",
+    attrs: { "aria-label": "图例" },
+    children: series.map((item) => node("li", {
+      children: [
+        node("span", {
+          className: "paper-chart-legend__swatch",
+          attrs: {
+            "aria-hidden": "true",
+            "data-series": item.kind || "strategy",
+            "data-alt": item.kind === "strategy" && seriesList.indexOf(item) > 0 ? String(seriesList.indexOf(item)) : null,
+          },
+        }),
+        node("span", { text: item.label }),
+      ],
+    })),
+  });
+  return node("figure", {
+    className: "chart-panel paper-chart-panel",
+    children: [
+      node("figcaption", {
+        children: [
+          node("strong", { text: title }),
+          node("span", { text: note }),
+        ],
+      }),
+      svg,
+      legend,
+    ],
+  });
+}
+
+function paperCurvesSection(strategies, baselinePoints, baselineNote) {
+  const strategy = paperSelected && strategies.some((s) => s.strategy_key === paperSelected.strategy_key && s.strategy_version === paperSelected.strategy_version && s.phase === paperSelected.phase)
+    ? paperSelected
+    : strategies[0] || null;
+  paperSelected = strategy;
+  // 策略切换 chips（filter-chip 样式）
+  const chips = node("div", {
+    className: "paper-strategy-chips",
+    attrs: { role: "tablist", "aria-label": "策略切换" },
+    children: strategies.map((s) => {
+      const chip = node("button", {
+        className: "strategy-chip paper-strategy-chip",
+        text: `${s.strategy_key} v${s.strategy_version} · ${s.phase}`,
+        attrs: {
+          type: "button",
+          role: "tab",
+          "aria-selected": strategy && s === strategy ? "true" : "false",
+        },
+      });
+      chip.addEventListener("click", () => {
+        paperSelected = s;
+        renderPerformancePaper();
+      });
+      return chip;
+    }),
+  });
+  if (!strategy) {
+    return node("section", {
+      className: "paper-curves section-block",
+      attrs: { "aria-labelledby": "paper-curves-heading" },
+      children: [
+        sectionHeading("双口径收益率曲线", "决策收益率（名义投入口径）与资金收益率（已结算 PnL USD）", { id: "paper-curves-heading" }),
+        emptyState("暂无策略曲线", "保存并结算 paper_settled 策略后，这里会显示双口径曲线。", { code: "PAPER / EMPTY" }),
+      ],
+    });
+  }
+  const times = strategy.points.map((p) => p.resolved_at);
+  const decisionSeries = {
+    label: "决策收益率（累计决策收益 / 名义投入）",
+    values: strategy.points.map((p) => Number(p.decision_roi)),
+    times,
+    kind: "decision",
+  };
+  const pnlSeries = {
+    label: "资金收益率（累计已结算 PnL USD）",
+    values: strategy.points.map((p) => Number(p.realized_pnl)),
+    times,
+    kind: "pnl",
+  };
+  const baselineSeries = baselinePoints.length
+    ? [{
+        label: "市场热门基准（累计命中率）",
+        values: baselinePoints.map((p) => Number(p.decision_roi)),
+        times: baselinePoints.map((p) => p.resolved_at),
+        kind: "baseline",
+      }]
+    : [];
+  return node("section", {
+    className: "paper-curves section-block",
+    attrs: { "aria-labelledby": "paper-curves-heading" },
+    children: [
+      sectionHeading("双口径收益率曲线", `口径 A：决策收益率 = 累计决策收益（decision_return_per_share 累计）/ 累计名义投入；口径 B：资金收益率 = 累计已结算 PnL（USD）。对照：市场热门基准。`, { id: "paper-curves-heading" }),
+      chips,
+      node("h3", {
+        className: "paper-chart-title",
+        text: `${strategy.strategy_key} v${strategy.strategy_version} · ${strategy.mode} · ${strategy.phase}`,
+      }),
+      node("div", {
+        className: "chart-grid",
+        children: [
+          paperLineChart([decisionSeries, ...baselineSeries], {
+            title: "决策收益率曲线（名义投入口径）",
+            note: `口径 A：累计决策收益 / 名义投入；${strategy.points.length} 个观测`,
+          }),
+          paperLineChart([pnlSeries], {
+            title: "资金收益率曲线（已结算 PnL USD）",
+            note: `口径 B：累计已结算 PnL（USD）；${strategy.points.filter((p) => Number(p.realized_pnl) !== 0).length || strategy.points.length} 个观测`,
+          }),
+        ],
+      }),
+      baselineNote ? node("p", { className: "ledger-note", text: baselineNote }) : null,
+    ].filter(Boolean),
+  });
+}
+
+function renderPaperTab(data) {
+  return node("div", {
+    className: "paper-tab",
+    attrs: { role: "tabpanel", id: "paper-panel", "aria-labelledby": "paper-tab" },
+    children: [
+      paperGatesSection(data.gates || []),
+      paperStrategyTable(data.strategies || []),
+      paperCurvesSection(data.strategies || [], data.baseline_points || [], data.baseline_note),
+      node("p", {
+        className: "ledger-note",
+        text: "模拟盘口径：SCOPE_PAPER canonical rows（paper_settled 最早结算行，#296 指纹变体去重）；决策收益率与资金收益率是两套不可相加的口径。",
+      }),
+    ],
+  });
+}
+
+function renderLiveTab(data) {
+  return node("div", {
+    className: "live-tab",
+    attrs: { role: "tabpanel", id: "live-panel", "aria-labelledby": "live-tab" },
+    children: [
+      actualPerformance(data),
+      decisionPerformance(data.groups || []),
+    ],
+  });
+}
+
+// 支持 ?tab=paper（search）与 #/performance?tab=paper（hash 内参数）两种深链
+const paperTabParam = new URLSearchParams(window.location.search).get("tab")
+  || new URLSearchParams(window.location.hash.split("?")[1] || "").get("tab");
+let paperTabState = paperTabParam === "paper" ? "paper" : "live"; // "live" | "paper"
+let paperDataCache = null;
+
+async function fetchPaperData() {
+  if (paperDataCache) return paperDataCache;
+  paperDataCache = await api("/api/performance/paper");
+  return paperDataCache;
+}
+
+function paperTabstrip() {
+  const liveTab = node("button", {
+    className: "filter-chip perf-tab",
+    text: "实盘",
+    attrs: {
+      type: "button",
+      role: "tab",
+      id: "live-tab",
+      "aria-selected": paperTabState === "live" ? "true" : "false",
+      "aria-controls": "live-panel",
+    },
+  });
+  const paperTab = node("button", {
+    className: "filter-chip perf-tab",
+    text: "模拟盘",
+    attrs: {
+      type: "button",
+      role: "tab",
+      id: "paper-tab",
+      "aria-selected": paperTabState === "paper" ? "true" : "false",
+      "aria-controls": "paper-panel",
+    },
+  });
+  liveTab.addEventListener("click", () => {
+    if (paperTabState === "live") return;
+    paperTabState = "live";
+    renderPerformance();
+  });
+  paperTab.addEventListener("click", () => {
+    if (paperTabState === "paper") return;
+    paperTabState = "paper";
+    renderPerformance();
+  });
+  return node("div", {
+    className: "perf-tabstrip",
+    attrs: { role: "tablist", "aria-label": "资产与表现视图切换" },
+    children: [liveTab, paperTab],
+  });
+}
+
+async function renderPerformancePaper() {
+  // 只重绘模拟盘面板（切策略 chip 时复用缓存的 paper 数据）
+  const panel = document.querySelector("#paper-panel");
+  if (!panel) return;
+  const data = await fetchPaperData();
+  const parent = panel.parentElement;
+  parent.replaceChild(renderPaperTab(data), panel);
+}
+
+
 const routes = {
   overview: renderOverview,
   performance: renderPerformance,
@@ -2189,7 +2545,7 @@ const routes = {
 };
 
 function activeRoute() {
-  const route = window.location.hash.replace(/^#\//, "");
+  const route = window.location.hash.replace(/^#\//, "").split("?")[0];
   return Object.hasOwn(routes, route) ? route : "overview";
 }
 

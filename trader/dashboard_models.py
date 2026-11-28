@@ -455,3 +455,59 @@ class CronManifestView(DashboardModel):
     manifest_path: str | None = None
     note: str | None = None
     jobs: tuple[CronJobView, ...] = ()
+
+
+class PaperPerformancePoint(DashboardModel):
+    """One time-series point on a paper strategy cumulative curve.
+
+    decision_return: cumulative decision return per share (nominal
+    stake口径 — 累计 decision_return_per_share).
+    decision_roi: cumulative decision return / cumulative nominal
+    stake, None while nominal stake is 0.
+    realized_pnl: cumulative settled paper PnL in USD.
+    """
+
+    resolved_at: datetime
+    market_id: str
+    decision_return: Decimal
+    decision_roi: Decimal | None
+    realized_pnl: Decimal
+    settled_count: int
+
+
+class PaperStrategyRow(DashboardModel):
+    """One strategy/experiment row in the paper comparison table."""
+
+    strategy_key: str
+    strategy_version: str
+    mode: str
+    phase: str
+    sample_count: int
+    hit_count: int
+    hit_rate: Decimal | None
+    decision_return: Decimal
+    decision_roi: Decimal | None
+    settled_pnl: Decimal
+    capital_roi: Decimal | None
+    points: tuple[PaperPerformancePoint, ...] = ()
+
+
+class PaperGateView(DashboardModel):
+    """KPI three-gate card: Brier vs market implied / net-of-fee ROI vs
+    favorite baseline / calibration deviation. available=False renders
+    as 「数据不足」 rather than a fabricated number."""
+
+    gate_id: str
+    label: str
+    note: str
+    available: bool
+    value: Decimal | None = None
+    reference: Decimal | None = None
+
+
+class PaperPerformanceView(DashboardModel):
+    generated_at: datetime
+    strategies: tuple[PaperStrategyRow, ...] = ()
+    gates: tuple[PaperGateView, ...] = ()
+    baseline_points: tuple[PaperPerformancePoint, ...] = ()
+    baseline_note: str | None = None

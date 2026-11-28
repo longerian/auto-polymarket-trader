@@ -34,6 +34,10 @@ from trader.dashboard_models import (
     OrderTimelineEvent,
     OrderTimelineView,
     OverviewView,
+    PaperGateView,
+    PaperPerformancePoint,
+    PaperPerformanceView,
+    PaperStrategyRow,
     PerformanceGroup,
     PerformanceView,
     PhaseAccuracyView,
@@ -56,9 +60,11 @@ from trader.delegation_traces import (
 )
 from trader.performance_query import (
     SCOPE_CASH,
+    SCOPE_PAPER,
     SCOPE_PHASE,
     canonical_result_rows,
 )
+from trader.reporting_baseline import baseline_rows
 
 _ACCOUNT_FRESH_FOR = timedelta(minutes=15)
 _WORKFLOW_FRESH_FOR = timedelta(minutes=15)
@@ -230,6 +236,251 @@ class DashboardReadStore:
             ),
             groups=self._performance_groups(now),
         )
+
+    def paper_performance(self, now: datetime) -> PaperPerformanceView:
+        """i551 模拟盘策略表现（issue #92/#296 SCOPE_PAPER 口径）。
+
+        按策略分组聚合（strategy_key + version + mode + phase）：
+        版本徽标、样本数、命中率、累计决策收益率（名义投入口径，
+        decision_return_per_share 累计 / 累计名义投入）、累计已结算
+        PnL（USD）、资金收益率（累计 PnL / 期初资金）。时间序列点
+        同时按组输出（双口径曲线数据源）。三 gate（Brier / 扣费
+        ROI / 校准）从 canonical rows 可得时如实计算，缺数据标
+        available=False（「数据不足」），不造数。
+        """
+        now = _utc(now)
+        rows = canonical_result_rows(
+            self.conn, scope=SCOPE_PAPER, resolved_to=_timestamp(now)
+        )
+        ordered = sorted(rows, key=lambda r: str(r["resolved_at"]))
+        grouped: dict[tuple[str, ...], dict[str, Any]] = {}
+        for row in ordered:
+            key = (
+                str(row["strategy_key"] or "unknown"),
+                str(row["strategy_version"] or "unknown"),
+                str(row["mode"]),
+                str(row["phase"]),
+            )
+            item = grouped.setdefault(
+                key,
+                {
+                    "points": [],
+                    "decision_return": Decimal("0"),
+                    "nominal": Decimal("0"),
+                    "hits": 0,
+                    "settled_pnl": Decimal("0"),
+                    "settled_count": 0,
+                },
+            )
+            ret = Decimal(str(row["decision_return_per_share"]))
+            item["decision_return"] += ret
+            # 名义投入：win → price = 1 - ret；loss → price = -ret
+            price = (Decimal("1") - ret) if ret > 0 else -ret
+            item["nominal"] += price
+            item["hits"] += int(bool(row["decision_hit"]))
+            if row["realized_pnl"] is not None:
+                item["settled_pnl"] += Decimal(str(row["realized_pnl"]))
+                item["settled_count"] += 1
+            item["points"].append(
+                (
+                    _parse_time(row["resolved_at"]),
+                    str(row["market_id"]),
+                    item["decision_return"],
+                    item["nominal"],
+                    item["settled_pnl"],
+                    item["settled_count"],
+                )
+            )
+        capital_row = self.conn.execute(
+            "SELECT equity FROM account_snapshots"
+            " ORDER BY captured_at ASC, id ASC LIMIT 1"
+        ).fetchone()
+        capital = (
+            Decimal(str(capital_row["equity"])) if capital_row else Decimal("0")
+        )
+        strategies: list[PaperStrategyRow] = []
+        for key, item in grouped.items():
+            nominal = item["nominal"]
+            decision_roi = (
+                (item["decision_return"] / nominal) if nominal > 0 else None
+            )
+            capital_roi = (
+                (item["settled_pnl"] / capital) if capital > 0 else None
+            )
+            strategies.append(
+                PaperStrategyRow(
+                    strategy_key=key[0],
+                    strategy_version=key[1],
+                    mode=key[2],
+                    phase=key[3],
+                    sample_count=len(item["points"]),
+                    hit_count=item["hits"],
+                    hit_rate=(
+                        Decimal(item["hits"]) / Decimal(len(item["points"]))
+                        if item["points"]
+                        else None
+                    ),
+                    decision_return=item["decision_return"],
+                    decision_roi=decision_roi,
+                    settled_pnl=item["settled_pnl"],
+                    capital_roi=capital_roi,
+                    points=tuple(
+                        PaperPerformancePoint(
+                            resolved_at=point[0],
+                            market_id=point[1],
+                            decision_return=point[2],
+                            decision_roi=(
+                                point[2] / point[3] if point[3] > 0 else None
+                            ),
+                            realized_pnl=point[4],
+                            settled_count=point[5],
+                        )
+                        for point in item["points"]
+                    ),
+                )
+            )
+        # 市场热门基准对照曲线（reporting_baseline 同口径）：按时间
+        # 累计 favorite 命中率，作为对照曲线叠加。
+        baseline: list[PaperPerformancePoint] = []
+        baseline_note = None
+        try:
+            base_rows = baseline_rows(self.conn)
+        except (sqlite3.Error, ValueError):
+            base_rows = ()
+            baseline_note = "热门基准数据不可用"
+        fav_hits = 0
+        fav_seen = 0
+        for base in base_rows:
+            if base.favorite_hit is None:
+                continue
+            fav_seen += 1
+            fav_hits += int(base.favorite_hit)
+            baseline.append(
+                PaperPerformancePoint(
+                    resolved_at=_parse_time(base.resolved_at),
+                    market_id=base.market_id,
+                    decision_return=Decimal(str(fav_hits)),
+                    decision_roi=(
+                        Decimal(fav_hits) / Decimal(fav_seen)
+                        if fav_seen
+                        else None
+                    ),
+                    realized_pnl=Decimal("0"),
+                    settled_count=fav_seen,
+                )
+            )
+        if base_rows and not baseline:
+            baseline_note = "热门基准覆盖率不足，对照曲线不可用"
+        gates = self._paper_gates(ordered, capital)
+        return PaperPerformanceView(
+            generated_at=now,
+            strategies=tuple(strategies),
+            gates=tuple(gates),
+            baseline_points=tuple(baseline),
+            baseline_note=baseline_note,
+        )
+
+    def _paper_gates(
+        self, rows: tuple[dict[str, Any], ...], capital: Decimal
+    ) -> tuple[PaperGateView, ...]:
+        """三 gate 对照卡：Brier vs 市场隐含 / 扣费 ROI vs 热门基准 /
+        校准偏差。
+
+        Brier / 校准需要概率型观测（p 与市场隐含 q 逐 outcome 对
+        齐）；match_predictions 表承载 brier_score /
+        market_brier_score（ledgers.py 写入），存在则取均值对照；
+        校准偏差需要概率分桶命中数据 —— 当前账本不落这些列，缺
+        数据时如实标 available=False，不造数。
+        """
+        gates: list[PaperGateView] = []
+        brier_row = None
+        try:
+            brier_row = self.conn.execute(
+                "SELECT COUNT(*) AS n, AVG(brier_score) AS brier,"
+                " AVG(market_brier_score) AS market_brier"
+                " FROM match_predictions"
+                " WHERE brier_score IS NOT NULL"
+                " AND market_brier_score IS NOT NULL"
+            ).fetchone()
+        except sqlite3.Error:
+            brier_row = None
+        if brier_row is not None and brier_row["n"]:
+            gates.append(
+                PaperGateView(
+                    gate_id="brier",
+                    label="Brier 分数 vs 市场隐含",
+                    note=f"match_predictions n={int(brier_row['n'])}，均值口径",
+                    available=True,
+                    value=Decimal(str(brier_row["brier"])),
+                    reference=Decimal(str(brier_row["market_brier"])),
+                )
+            )
+        else:
+            gates.append(
+                PaperGateView(
+                    gate_id="brier",
+                    label="Brier 分数 vs 市场隐含",
+                    note="账本缺少概率型观测（brier_score / market_brier_score）",
+                    available=False,
+                )
+            )
+        # Gate 2: 扣费 ROI 对照 —— 热门基准是命中率口径（非扣费
+        # ROI），同名对照：我方累计命中率 vs 热门命中率。
+        try:
+            base_rows = baseline_rows(self.conn)
+        except (sqlite3.Error, ValueError):
+            base_rows = ()
+        ours_hit = sum(1 for r in rows if bool(r["decision_hit"]))
+        if rows and base_rows:
+            covered = [b for b in base_rows if b.favorite_hit is not None]
+            if covered:
+                fav_hit = sum(1 for b in covered if b.favorite_hit)
+                fav_rate = Decimal(fav_hit) / Decimal(len(covered))
+                # 同名口径：纸面账本命中率（hits / sample_count）
+                gates.append(
+                    PaperGateView(
+                        gate_id="hit_vs_favorite",
+                        label="命中率 vs 热门基准",
+                        note=(
+                            "命中率口径对照（热门=结算时点市场概率最高"
+                            f" outcome）；覆盖 {len(covered)}/{len(base_rows)}；"
+                            "纸面账本口径（hits/sample_count）"
+                        ),
+                        available=True,
+                        value=Decimal(ours_hit) / Decimal(len(rows)),
+                        reference=fav_rate,
+                    )
+                )
+            else:
+                gates.append(
+                    PaperGateView(
+                        gate_id="hit_vs_favorite",
+                        label="命中率 vs 热门基准",
+                        note="热门基准无快照覆盖",
+                        available=False,
+                    )
+                )
+        else:
+            gates.append(
+                PaperGateView(
+                    gate_id="hit_vs_favorite",
+                    label="命中率 vs 热门基准",
+                    note="缺少热门基准（market_snapshots）数据",
+                    available=False,
+                )
+            )
+        # Gate 3: 校准偏差 —— 需要概率分桶命中统计（如 0.7 桶实测
+        # 命中率 0.7），当前账本没有每 outcome 概率观测列。
+        gates.append(
+            PaperGateView(
+                gate_id="calibration",
+                label="校准偏差",
+                note="缺少概率分桶观测（预测概率未随结算落库），数据不足",
+                available=False,
+            )
+        )
+        return tuple(gates)
+
 
     def diagnostics(self, now: datetime) -> DiagnosticsProjection:
         now = _utc(now)
