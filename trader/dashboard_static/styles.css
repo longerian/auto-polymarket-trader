@@ -1658,6 +1658,8 @@ noscript {
   .rail--open {
     transform: translateX(0);
     visibility: visible;
+    /* 抽屉层级必须高于遮罩(z-50)，否则真实触点落在遮罩上导致菜单项无法点击 */
+    z-index: 60;
   }
 
   .brand {
