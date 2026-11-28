@@ -16,6 +16,8 @@
   --secondary-bg: #e5e5e0;
   --surface-dark: #262622;
   --on-dark: #ffffff;
+  --on-dark-mute: rgba(255, 255, 255, 0.7);
+  --on-secondary: #000000;
   --focus-outer: #435ee5;
   --ready: #0f7a3d;
   --ready-pale: #c7f0da;
@@ -204,7 +206,7 @@ select {
 
 .nav-index {
   font-family: var(--font-data);
-  font-size: 10px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -218,7 +220,7 @@ select {
 .read-only-mark {
   margin: auto 0 var(--space-4);
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -266,7 +268,7 @@ select {
   gap: 6px;
   margin: 0 0 0 auto;
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .topbar-mark span {
@@ -314,7 +316,7 @@ select {
   position: fixed;
   z-index: 50;
   inset: 0;
-  background: rgba(38, 38, 34, 0.45);
+  background: rgba(0, 0, 0, 0.45);
 }
 
 /* 抽屉内的品牌行：窄屏 drawer 模式下显示完整名称 */
@@ -502,7 +504,7 @@ select {
   margin: var(--space-2) 0 0;
   color: var(--ash);
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .status-badge {
@@ -515,7 +517,7 @@ select {
   border-radius: var(--radius-full);
   background: var(--canvas);
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
 }
@@ -593,7 +595,7 @@ select {
 .timeline__time {
   color: var(--mute);
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -674,6 +676,47 @@ select {
   font-size: 12px;
 }
 
+/* i551：历史告警折叠区块（>7 天的陈旧告警默认收起） */
+.alert-history {
+  margin-top: var(--space-2);
+}
+
+.alert-history > summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--hairline-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: var(--mute);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  list-style: none;
+}
+
+.alert-history > summary::-webkit-details-marker {
+  display: none;
+}
+
+.alert-history[open] > summary {
+  color: var(--ink);
+}
+
+.alert-history > summary::before {
+  content: "▸";
+}
+
+.alert-history[open] > summary::before {
+  content: "▾";
+}
+
+.alert-list--historical {
+  margin-top: var(--space-2);
+}
+
 .empty-state {
   display: grid;
   min-height: min(48vh, 420px);
@@ -688,7 +731,7 @@ select {
   margin: 0 0 var(--space-3);
   color: var(--mute);
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -728,20 +771,27 @@ select {
 }
 
 .manual-refresh {
-  min-height: 44px;
+  /* i551 对齐 DESIGN.md components.button-*：button-md 14px/700；pill 用 radius-full；
+     高度 40px；secondary 底色 --secondary-bg 黑字（与按钮-pressed 一起构成状态组）。 */
+  min-height: 40px;
   padding: 6px 14px;
   border: 0;
   border-radius: var(--radius-full);
-  background: var(--surface-card);
-  color: var(--ink);
+  background: var(--secondary-bg);
+  color: var(--on-secondary, var(--ink));
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   transition: background-color 140ms ease;
 }
 
+.manual-refresh:disabled {
+  background: var(--surface-card);
+  color: var(--ash);
+}
+
 .manual-refresh:hover {
-  background: var(--secondary-bg);
+  background: var(--stone);
 }
 
 .account-strip {
@@ -768,7 +818,7 @@ select {
 .command-label {
   margin: 0 0 var(--space-1);
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -796,7 +846,7 @@ select {
   justify-items: end;
   gap: var(--space-1);
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .kickoff-lockup time {
@@ -851,11 +901,40 @@ select {
 }
 
 .command-action {
+  /* i551：command-action 同时承担「大号下一步行动文本」与「分页/详情按钮」两种角色。
+     文本角色保留 display 风格，按钮角色由 .command-action[type="button"] 走 DESIGN.md
+     button-md 规范（14px/700、radius-md、40px 高、secondary 底色）。 */
   color: var(--ink);
   font-size: clamp(18px, 2vw, 24px);
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.15;
+}
+
+button.command-action {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--secondary-bg);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  transition: background-color 140ms ease;
+}
+
+button.command-action:hover {
+  background: var(--stone);
+}
+
+button.command-action:disabled {
+  background: var(--surface-card);
+  color: var(--ash);
+  cursor: not-allowed;
 }
 
 .next-action-band[data-status="blocked"] .command-action,
@@ -868,7 +947,7 @@ select {
   margin: 0;
   color: var(--ash);
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -897,7 +976,7 @@ select {
 }
 
 .match-ledger .timeline__time {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .match-ledger__table {
@@ -1036,7 +1115,7 @@ select {
 
 .strategy-cell__figures dt {
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .strategy-cell__figures dd {
@@ -1051,7 +1130,7 @@ select {
 .strategy-cell__note {
   margin-top: var(--space-3);
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .strategy-cell__snapshot {
@@ -1060,7 +1139,7 @@ select {
   border-top: 1px solid var(--hairline-soft);
   color: var(--mute);
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1123,7 +1202,7 @@ select {
 
 .chart-panel figcaption span {
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .chart-plot {
@@ -1141,7 +1220,7 @@ select {
 .chart-axis-label {
   fill: var(--mute);
   font-family: var(--font-data);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .chart-line {
@@ -1168,7 +1247,7 @@ select {
   padding: var(--space-2) var(--space-2);
   color: var(--mute);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .chart-table-fallback .data-table {
@@ -1214,7 +1293,7 @@ select {
 .trade-distribution__list time,
 .trade-distribution__list strong {
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1312,7 +1391,7 @@ select {
 .health-row__detail {
   margin-top: var(--space-1);
   color: var(--body);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .health-row__state {
@@ -1327,14 +1406,14 @@ select {
 .incident-tape__meta {
   color: var(--mute);
   font-family: var(--font-data);
-  font-size: 10px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
 .health-row__freshness {
   margin-left: auto;
   font-family: var(--font-data);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .reconciliation-table .data-table {
@@ -1433,7 +1512,7 @@ select {
 
 .identifier-list dt {
   color: var(--mute);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .identifier-list dd code {
@@ -1441,7 +1520,7 @@ select {
   overflow-wrap: anywhere;
   color: var(--ink);
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 12px;
   user-select: all;
 }
 
@@ -1452,14 +1531,14 @@ select {
   overflow: auto;
   border-radius: var(--radius-md);
   background: var(--surface-dark);
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--on-dark-mute, rgba(255, 255, 255, 0.82));
   white-space: pre-wrap;
   word-break: break-word;
 }
 
 .evidence-code code {
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 12px;
   user-select: text;
 }
 
@@ -1494,7 +1573,7 @@ select {
   padding: var(--space-2) 0;
   color: var(--mute);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .event-evidence .evidence-code {
@@ -1551,7 +1630,7 @@ noscript {
 
   .read-only-mark {
     padding: var(--space-1);
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 
@@ -1566,7 +1645,7 @@ noscript {
   }
 
   .nav-label {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .operations-strip {
@@ -1714,7 +1793,7 @@ noscript {
 
   .nav-index {
     flex: none;
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .nav-label {
@@ -1726,7 +1805,7 @@ noscript {
     margin: auto 0 var(--space-4);
     padding: var(--space-2) 0;
     border-top: 1px solid var(--hairline-soft);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .workspace {
@@ -1806,12 +1885,12 @@ noscript {
   }
 
   .strip-label {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .strip-value,
   #beijing-clock {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .page-header,

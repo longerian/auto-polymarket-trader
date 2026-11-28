@@ -89,7 +89,7 @@ const routeCopy = {
   diagnostics: {
     title: "诊断与恢复",
     kicker: "运行健康 / SYSTEM HEALTH",
-    summary: "检查自动运行、对账状态与需要回到 Codex 处理的阻断。",
+    summary: "检查自动运行、对账状态与需要人工处理的阻断。",
     endpoint: "/api/diagnostics",
   },
   research: {
@@ -133,6 +133,8 @@ const freshnessCopy = {
 
 let activeRequest = null;
 let refreshTimer = null;
+// i551：overview 载入的完整 workflow 列表，供告警卡片关联上下文（只读展示）。
+let overviewWorkflows = [];
 
 async function api(path, signal) {
   const response = await fetch(path, { method: "GET", cache: "no-store", signal });
@@ -276,6 +278,22 @@ function timeline(items, label = "运营时间线") {
   return list;
 }
 
+// i551 展示层中性化：后端 message 若含 Codex 措辞，渲染时替换为中性文案（不修改后端数据）。
+const CODEX_MESSAGE_REPLACEMENTS = [
+  [/只能在 Codex 对话中/g, "需要在批准频道中"],
+  [/在 Codex 对话中/g, "在批准频道中"],
+  [/Codex 对话/g, "批准频道"],
+  [/Codex/g, "批准频道"],
+];
+
+function neutralizeAlertMessage(message) {
+  let text = String(message || "");
+  for (const [pattern, replacement] of CODEX_MESSAGE_REPLACEMENTS) {
+    text = text.replace(pattern, replacement);
+  }
+  return text;
+}
+
 function alertItem(title, detail, severity = "review") {
   return node("article", {
     className: "alert",
@@ -288,6 +306,54 @@ function alertItem(title, detail, severity = "review") {
       ],
     })],
   });
+}
+
+// i551 告警上下文：workflow 型告警通过 scope_id 关联 workflow 列表，
+// 补出「阶段 + 日期」上下文（workflow 未与单场比赛绑定，不冒充单场关联）。
+function workflowAlertContext(alert, workflows) {
+  const workflow = (workflows || []).find((item) => item.id === alert.scope_id);
+  if (!workflow) return null;
+  const date = workflow.updated_at ? beijingTime(workflow.updated_at) : null;
+  const stage = stageCopy[workflow.stage] || workflow.stage;
+  return { stage, date };
+}
+
+const RECENT_ALERT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
+function alertTimestamp(item) {
+  if (!item.updated_at) return 0;
+  const time = new Date(item.updated_at).valueOf();
+  return Number.isNaN(time) ? 0 : time;
+}
+
+function alertWithWorkflowContext(item, workflows) {
+  if (item.scope_type !== "workflow") {
+    return { ...item, message: neutralizeAlertMessage(item.message) };
+  }
+  const context = workflowAlertContext(item, workflows);
+  const suffix = context
+    ? [context.stage, context.date].filter(Boolean).join(" · ")
+    : "流程 " + String(item.scope_id || "未知");
+  return {
+    ...item,
+    message: [neutralizeAlertMessage(item.message), suffix].filter(Boolean).join(" — "),
+  };
+}
+
+// i551 僵尸告警折叠：超过 7 天的告警默认折叠为「历史告警（N 条）」可展开区块。
+function alertListItems(alerts, workflows) {
+  const recent = [];
+  const historical = [];
+  const now = Date.now();
+  for (const item of alerts) {
+    const enriched = alertWithWorkflowContext(item, workflows);
+    if (alertTimestamp(item) && now - alertTimestamp(item) > RECENT_ALERT_WINDOW_MS) {
+      historical.push(enriched);
+    } else {
+      recent.push(enriched);
+    }
+  }
+  return { recent, historical };
 }
 
 function emptyState(title, detail, options = {}) {
@@ -316,7 +382,7 @@ const stageCopy = {
   awaiting_t2_research: "等待 T-2 复核",
   t2_finalized: "T-2 复核完成",
   preflight_ready: "只读预检完成",
-  awaiting_trade_approval: "需要在 Codex 中批准",
+  awaiting_trade_approval: "等待交易批准（Discord 频道）",
   executing: "执行中",
   monitoring: "订单监控",
   reporting: "生成报告",
@@ -324,11 +390,11 @@ const stageCopy = {
 };
 
 const actionCopy = {
-  research_t24: "返回 Codex 完成 T-24 研究",
+  research_t24: "等待系统完成 T-24 研究",
   wait_t2: "等待 T-2 复核窗口",
-  research_t2: "返回 Codex 完成 T-2 复核",
-  approve_trade: "需要在 Codex 中批准",
-  investigate: "返回 Codex 查看阻断原因",
+  research_t2: "等待系统完成 T-2 复核",
+  approve_trade: "在 Discord 频道批准交易",
+  investigate: "查看阻断详情（诊断页）",
   none: "无需操作",
 };
 
@@ -500,9 +566,37 @@ function matchTimeline(matches) {
 }
 
 function actionRail(alerts, nextAutomationAt, workflow) {
-  const railAlerts = alerts.length
-    ? alerts
+  // i551：workflow 告警补比赛/阶段上下文；>7 天的陈旧告警折叠为历史区块。
+  const groups = alertListItems(alerts, overviewWorkflows);
+  const railAlerts = groups.recent.length
+    ? groups.recent
     : [{ title: "当前没有阻断", message: "继续等待自动扫描或下一研究窗口。", severity: "info" }];
+  const children = [
+    node("div", {
+      className: "alert-list",
+      children: railAlerts.map((item) => alertItem(
+        item.title,
+        item.message,
+        item.severity === "blocker" ? "blocker" : item.severity,
+      )),
+    }),
+  ];
+  if (groups.historical.length) {
+    children.push(node("details", {
+      className: "alert-history",
+      children: [
+        node("summary", { text: `历史告警（${groups.historical.length} 条）` }),
+        node("div", {
+          className: "alert-list alert-list--historical",
+          children: groups.historical.map((item) => alertItem(
+            item.title,
+            item.message,
+            item.severity === "blocker" ? "blocker" : item.severity,
+          )),
+        }),
+      ],
+    }));
+  }
   return node("aside", {
     className: "action-rail section-block",
     attrs: { "aria-labelledby": "alerts-heading" },
@@ -518,14 +612,7 @@ function actionRail(alerts, nextAutomationAt, workflow) {
               : "基础巡检每 6 小时 · 暂无比赛专属运行",
             { id: "alerts-heading" },
           ),
-          node("div", {
-            className: "alert-list",
-            children: railAlerts.map((item) => alertItem(
-              item.title,
-              item.message,
-              item.severity === "blocker" ? "blocker" : item.severity,
-            )),
-          }),
+          ...children,
         ],
       }),
     ],
@@ -1073,7 +1160,7 @@ async function renderRoutePlaceholder(route) {
     dataFreshness.textContent = freshnessCopy.unavailable;
     app.replaceChildren(emptyState(
       "本地数据暂时不可用",
-      "可返回 Codex 对话查看服务或 SQLite 诊断；本页不会尝试修复。",
+      "可在诊断页查看服务或 SQLite 诊断；本页不会尝试修复。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {
@@ -1095,12 +1182,13 @@ async function renderOverview() {
     const data = await api("/api/overview", activeRequest.signal);
     updateOperationsStrip(data);
     const workflow = data.workflows?.[0] || null;
+    overviewWorkflows = data.workflows || [];
     const refresh = manualRefreshControl(() => renderOverview());
     const page = [
       node("div", {
         className: "command-toolbar",
         children: [
-          node("p", { text: "本页只读；批准与交易仍需返回 Codex。" }),
+          node("p", { text: "本页只读；批准与交易在 Discord 频道进行。" }),
           refresh,
         ],
       }),
@@ -1120,7 +1208,7 @@ async function renderOverview() {
     dataFreshness.textContent = freshnessCopy.unavailable;
     app.replaceChildren(emptyState(
       "本地数据暂时不可用",
-      "返回 Codex 查看服务或 SQLite 诊断；本页不会尝试修复。",
+      "在诊断页查看服务或 SQLite 诊断；本页不会尝试修复。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {
@@ -1156,7 +1244,7 @@ async function renderPerformance() {
     dataFreshness.textContent = freshnessCopy.unavailable;
     app.replaceChildren(emptyState(
       "资产数据暂时不可用",
-      "返回 Codex 检查本地账本；本页不会用 0 填补缺失结果。",
+      "请稍后重试或检查本地账本；本页不会用 0 填补缺失结果。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {
@@ -1404,8 +1492,8 @@ function incidentItem(item, timelines) {
               node("p", {
                 className: "incident-tape__approval",
                 text: item.approval_required
-                  ? "涉及远端操作时必须重新确认；返回 Codex 对话处理"
-                  : "无需在本页操作；返回 Codex 对话处理",
+                  ? "涉及远端操作时必须重新确认；请通过批准渠道处理"
+                  : "无需在本页操作；请通过批准渠道处理",
               }),
               node("dl", {
                 className: "identifier-list",
@@ -1547,7 +1635,7 @@ async function renderDiagnostics() {
     app.replaceChildren(
       node("div", {
         className: "command-toolbar",
-        children: [node("p", { text: "只读证据台 · 所有远端操作均返回 Codex 对话处理" })],
+        children: [node("p", { text: "只读证据台 · 所有远端操作均通过批准渠道处理" })],
       }),
       healthMatrix(data.health || []),
       automationHistory(data.automation_runs || []),
@@ -1564,7 +1652,7 @@ async function renderDiagnostics() {
     dataFreshness.textContent = freshnessCopy.unavailable;
     app.replaceChildren(emptyState(
       "诊断数据暂时不可用",
-      "返回 Codex 对话处理；本页不会执行任何远端写操作。",
+      "请通过批准渠道处理；本页不会执行任何远端写操作。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {
@@ -2040,7 +2128,7 @@ async function renderResearch() {
     dataFreshness.textContent = freshnessCopy.unavailable;
     app.replaceChildren(emptyState(
       "研究数据暂时不可用",
-      "返回 Codex 检查本地账本；本页不会执行任何写操作。",
+      "请稍后重试或检查本地账本；本页不会执行任何写操作。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {
@@ -2089,7 +2177,7 @@ async function renderResearchDetail(marketId) {
     if (error.name === "AbortError") return;
     app.replaceChildren(emptyState(
       "研究详情暂时不可用",
-      "返回 Codex 检查本地账本。",
+      "请稍后重试或检查本地账本。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {
@@ -2193,7 +2281,7 @@ function renderPredictions() {
     dataFreshness.textContent = freshnessCopy.unavailable;
     app.replaceChildren(emptyState(
       "预测数据暂时不可用",
-      "返回 Codex 检查本地账本。",
+      "请稍后重试或检查本地账本。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {
@@ -2594,7 +2682,7 @@ async function renderSystemAutomation() {
     dataFreshness.textContent = freshnessCopy.unavailable;
     app.replaceChildren(emptyState(
       "系统运行数据暂时不可用",
-      "返回 Codex 检查本地账本与数据文件；本页不会执行任何写操作。",
+      "请稍后重试或检查本地账本与数据文件；本页不会执行任何写操作。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {
