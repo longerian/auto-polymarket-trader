@@ -84,6 +84,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
                         self.server.dashboard_clock()
                     ),
                 )
+            if path == "/api/performance/paper":
+                return self._json(
+                    HTTPStatus.OK,
+                    self.server.dashboard_store.paper_performance(
+                        self.server.dashboard_clock()
+                    ),
+                )
             if path == "/api/diagnostics":
                 return self._json(
                     HTTPStatus.OK,
