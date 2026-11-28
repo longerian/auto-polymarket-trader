@@ -800,7 +800,7 @@ function systemActivityPanel(data, workflow) {
 async function renderMatchDetail(marketId) {
   // i551：卡片点击 → 比赛详情，复用研究详情渲染（模块2）；
   // 顶部追加该场策略/实验徽标，实验徽标可点跳 #/evolution。
-  await renderResearchDetail(marketId);
+  await renderResearchDetail(marketId, () => renderOverview());
   try {
     const data = await api("/api/overview");
     const match = (data.upcoming_matches || []).find(
@@ -2410,7 +2410,7 @@ async function renderResearch() {
   }
 }
 
-async function renderResearchDetail(marketId) {
+async function renderResearchDetail(marketId, backRoute = null) {
   app.setAttribute("aria-busy", "true");
   app.replaceChildren(emptyState(
     "正在读取研究详情",
@@ -2427,7 +2427,7 @@ async function renderResearchDetail(marketId) {
     );
     const market = data.market;
     const back = node("button", { className: "command-action", text: "← 返回列表", attrs: { type: "button" } });
-    back.addEventListener("click", () => renderResearch());
+    back.addEventListener("click", () => { if (backRoute) { backRoute(); } else { renderResearch(); } });
     const summary = node("p", {
       className: "ledger-note",
       text: `${market.league} · ${market.title} · 开球 ${
