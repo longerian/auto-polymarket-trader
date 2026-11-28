@@ -2380,6 +2380,44 @@ function paperLineChart(seriesList, { title, note }) {
   });
 }
 
+// 策略存活区间条：共享时间轴上每策略一条起止横线，短命实验一眼读出存活期
+function paperLifespanStrip(strategies, baselinePoints) {
+  const allTimes = [];
+  strategies.forEach((s) => (s.points || []).forEach((p) => allTimes.push(new Date(p.resolved_at).getTime())));
+  (baselinePoints || []).forEach((p) => allTimes.push(new Date(p.resolved_at).getTime()));
+  if (!allTimes.length) return null;
+  const minT = Math.min(...allTimes);
+  const maxT = Math.max(...allTimes);
+  const span = maxT - minT || 1;
+  const rows = strategies.map((s) => {
+    const pts = s.points || [];
+    if (!pts.length) return null;
+    const first = new Date(pts[0].resolved_at).getTime();
+    const last = new Date(pts[pts.length - 1].resolved_at).getTime();
+    const left = ((first - minT) / span) * 100;
+    const width = Math.max(((last - first) / span) * 100, 1.5);
+    return node("div", {
+      className: "paper-lifespan-row",
+      children: [
+        node("span", { className: "paper-lifespan-label", text: strategyLabel(s.strategy_key) + " v" + s.strategy_version }),
+        node("div", {
+          className: "paper-lifespan-track",
+          children: [node("div", {
+            className: "paper-lifespan-bar",
+            attrs: { style: "left:" + left.toFixed(1) + "%;width:" + width.toFixed(1) + "%" },
+          })],
+        }),
+        node("span", { className: "paper-lifespan-dates", text: pts[0].resolved_at.slice(0, 10) + " ~ " + pts[pts.length - 1].resolved_at.slice(0, 10) }),
+      ],
+    });
+  }).filter(Boolean);
+  if (!rows.length) return null;
+  return node("div", { className: "paper-lifespan", children: [
+    node("p", { className: "paper-lifespan-title", text: "策略存活区间（横轴为全量时间窗，非系统上线日对齐）" }),
+    ...rows,
+  ] });
+}
+
 function paperCurvesSection(strategies, baselinePoints, baselineNote) {
   const strategy = paperSelected && strategies.some((s) => s.strategy_key === paperSelected.strategy_key && s.strategy_version === paperSelected.strategy_version && s.phase === paperSelected.phase)
     ? paperSelected
@@ -2460,6 +2498,7 @@ function paperCurvesSection(strategies, baselinePoints, baselineNote) {
           }),
         ],
       }),
+      paperLifespanStrip(strategies, baselinePoints),
       baselineNote ? node("p", { className: "ledger-note", text: baselineNote }) : null,
     ].filter(Boolean),
   });
