@@ -1233,3 +1233,191 @@ def test_prepared_pending_submit_hash_is_not_presented_as_submitted(tmp_path):
         assert "submitted" not in {event.kind for event in view.events}
     finally:
         store.close()
+
+
+# ---- i551 比赛视角首页 ----
+
+
+def _seed_matchday_fixture(
+    tmp_path,
+    *,
+    assessment_t2: dict | None,
+    with_t24: bool,
+    with_strategy_results: bool,
+):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        if with_t24:
+            writable.execute(
+                "INSERT INTO research_runs("
+                " id, market_id, phase, created_at, assessment_json)"
+                " VALUES ('r-t24', 'm-final', 'T24',"
+                " '2026-07-18T08:00:00Z', ?)",
+                (
+                    json.dumps(
+                        {"ranking": ["home", "draw", "away"], "confidence": "medium"}
+                    ),
+                ),
+            )
+        if assessment_t2 is not None:
+            writable.execute(
+                "INSERT INTO research_runs("
+                " id, market_id, phase, created_at, assessment_json)"
+                " VALUES ('r-t2', 'm-final', 'T2', '2026-07-19T07:55:00Z', ?)",
+                (json.dumps(assessment_t2),),
+            )
+        writable.execute(
+            "INSERT INTO strategies("
+            " id, research_id, market_id, mode, status, valid_until, payload_json,"
+            " decision_phase, definition_lifecycle, created_at)"
+            " VALUES ('s-expr-1', 'r-t2', 'm-final', 'conservative', 'candidate',"
+            " '2026-07-20T17:00:00Z', '{}', 'T2', 'paper', '2026-07-19T07:56:00Z')"
+        )
+        if with_strategy_results:
+            writable.execute(
+                "INSERT INTO strategy_results("
+                " strategy_id, market_id, resolved_at, winning_outcome,"
+                " decision_hit, decision_return_per_share,"
+                " execution_status, payload_json)"
+                " VALUES ('s-expr-1', 'm-final', '2026-07-20T21:00:00Z', 'home',"
+                " 1, '0.25', 'not_executed', '{}')"
+            )
+        writable.commit()
+    finally:
+        writable.close()
+    return path
+
+
+def test_overview_matchday_research_status_two_phases(tmp_path):
+    path = _seed_matchday_fixture(
+        tmp_path,
+        assessment_t2={"ranking": ["draw", "home", "away"], "confidence": "low"},
+        with_t24=True,
+        with_strategy_results=False,
+    )
+    store = DashboardReadStore.open(path)
+    try:
+        match = store.overview(NOW).upcoming_matches[0]
+        assert match.market_id == "m-final"
+        assert match.research is not None
+        assert match.research.t24_done is True
+        assert match.research.t2_done is True
+        # 最新（created_at 最新）是 T2 记录
+        assert match.research.predicted_top == "draw"
+        assert match.research.predicted_confidence == "low"
+        assert match.research.predicted_phase == "T2"
+    finally:
+        store.close()
+
+
+def test_overview_matchday_research_missing_marks_missing(tmp_path):
+    # m-later 无任何研究记录：t24/t2 均未完成、预测缺失。
+    path = _seed_matchday_fixture(
+        tmp_path, assessment_t2=None, with_t24=False, with_strategy_results=False
+    )
+    store = DashboardReadStore.open(path)
+    try:
+        match = store.overview(NOW).upcoming_matches[1]
+        assert match.market_id == "m-later"
+        assert match.research is not None
+        assert match.research.t24_done is False
+        assert match.research.t2_done is False
+        assert match.research.predicted_top is None
+        assert match.research.predicted_confidence is None
+    finally:
+        store.close()
+
+
+def test_overview_matchday_strategy_badges_link_strategy_results(tmp_path):
+    path = _seed_matchday_fixture(
+        tmp_path,
+        assessment_t2={"ranking": ["home"], "confidence": "high"},
+        with_t24=True,
+        with_strategy_results=True,
+    )
+    store = DashboardReadStore.open(path)
+    try:
+        match = store.overview(NOW).upcoming_matches[0]
+        assert [badge.strategy_id for badge in match.strategy_badges] == ["s-expr-1"]
+        badge = match.strategy_badges[0]
+        assert badge.mode == "conservative"
+        assert badge.decision_phase == "T2"
+        assert badge.is_experiment is True  # paper lifecycle
+    finally:
+        store.close()
+
+
+def test_overview_matchday_strategy_badges_empty_without_results(tmp_path):
+    # 没有 strategy_results 行的策略不产生徽标（distinct market_id 关联）。
+    path = _seed_matchday_fixture(
+        tmp_path,
+        assessment_t2={"ranking": ["home"], "confidence": "high"},
+        with_t24=False,
+        with_strategy_results=False,
+    )
+    store = DashboardReadStore.open(path)
+    try:
+        match = store.overview(NOW).upcoming_matches[0]
+        assert match.strategy_badges == ()
+    finally:
+        store.close()
+
+
+def test_overview_system_status_green_when_all_completed(tmp_path):
+    # 基础 fixture：24h 内 auto-1 scheduled（未失败）、auto-t2-1 completed、
+    # workflow waiting → green。
+    path = _seeded_operations_database(tmp_path)
+    store = DashboardReadStore.open(path)
+    try:
+        assert store.overview(NOW).system_status == "green"
+    finally:
+        store.close()
+
+
+def test_overview_system_status_red_on_failed_automation(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.execute(
+            "INSERT INTO automation_runs("
+            " id, kind, workflow_id, scope_key, scheduled_for, status, finding_json)"
+            " VALUES ('auto-fail', 'base', 'wf-1', 'slot-fail',"
+            " '2026-07-19T07:00:00Z', 'failed', '{}')"
+        )
+        writable.execute(
+            "INSERT INTO automation_runs("
+            " id, kind, workflow_id, scope_key, scheduled_for, status, finding_json)"
+            " VALUES ('auto-fail-2', 'base', 'wf-1', 'slot-fail-2',"
+            " '2026-07-19T07:30:00Z', 'failed', '{}')"
+        )
+        writable.commit()
+    finally:
+        writable.close()
+    store = DashboardReadStore.open(path)
+    try:
+        # 2 failed / (1 scheduled + 1 completed + 2 failed) >= 40% → red
+        assert store.overview(NOW).system_status == "red"
+    finally:
+        store.close()
+
+
+def test_overview_system_status_yellow_on_single_failure(tmp_path):
+    path = _seeded_operations_database(tmp_path)
+    writable = sqlite3.connect(path)
+    try:
+        writable.execute(
+            "INSERT INTO automation_runs("
+            " id, kind, workflow_id, scope_key, scheduled_for, status, finding_json)"
+            " VALUES ('auto-miss', 'base', 'wf-1', 'slot-miss',"
+            " '2026-07-19T07:10:00Z', 'missed', '{}')"
+        )
+        writable.commit()
+    finally:
+        writable.close()
+    store = DashboardReadStore.open(path)
+    try:
+        # 1 missed / 4 runs < 40%，但有失败 → yellow
+        assert store.overview(NOW).system_status == "yellow"
+    finally:
+        store.close()

@@ -1,0 +1,25 @@
+server ready 200
+{
+ "total": 17,
+ "failed": 0,
+ "failures": [
+  "PASS header shows 今日比赛 3 场",
+  "PASS header countdown mentions next kickoff",
+  "PASS status lamp state present",
+  "PASS three match cards",
+  "PASS card1 T-24 done, T-2 not",
+  "PASS card1 prediction home/high",
+  "PASS card2 both phases done",
+  "PASS card2 latest prediction draw/low",
+  "PASS card2 strategy chip (experiment)",
+  "PASS card3 no-research red missing marker",
+  "PASS card3 red stop state",
+  "PASS card2 no red markers",
+  "PASS system activity collapsed by default",
+  "PASS system summary one-line text",
+  "PASS detail shows match research",
+  "PASS detail has strategy badge chips",
+  "PASS experiment chip jumps to #/evolution"
+ ]
+}
+e2e exit 0
