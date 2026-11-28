@@ -296,6 +296,49 @@ process. It is test-only per the frozen boundary ADR
   authorization granting the one provider invocation, and every
   replay returning the same durable outcome with zero provider
   calls;
+- the additive V3-06K ``spawn_completion`` port modes add exactly one
+  typed application-port path each behind the same guards that reuses
+  the genuine prefix-3 → C4B1 → C4B2 → C4B3B → C4C1 chain and then
+  invokes the existing real C4C2
+  ``SidecarSpawnCompletionService.complete_spawn`` once inside the
+  same one open store: the ``spawn_completion`` row derives the
+  second legal C4B1 request from the same exact in-memory committed
+  C4A result (one-based ordinal 2), executes exactly one bounded C4B2
+  authorization over one further pure in-memory fixed-response stub
+  provider whose single ``spawn`` return echoes the request with the
+  one fixed DISTINCT second synthetic ``ACCEPTED`` external handle,
+  mints the second genuine V3-06I terminal proof, and verifies the
+  complete two-unit all-accepted C4C1 inventory; the
+  ``spawn_completion_rejected`` row reuses the exact V3-06J mixed
+  accepted/rejected inventory chain unchanged (the fixed accepted
+  handle on unit one, the fixed rejected no-handle response on unit
+  two). Both rows then hand the exact ORIGINAL inventory value plus
+  the caller's current ownership/time capability — the real parent
+  job's attempt count, the request's valid leased instant, and the
+  request's claim token — straight to the existing real C4C2 service
+  through one narrow counting port whose five reads and one append
+  all delegate to the real repository writer unchanged: the accepted
+  row proves exactly one sequence-4 SPAWN ``COMPLETED`` append (the
+  exact bounded port sequence of two occurrence reads, the per-unit
+  attempt/outcome/history triples, and one append), one fresh strict
+  readback observing the four-row prefix whose complete record equals
+  the committed result's record, the current deterministic prefix-4
+  projection, and the exact same-request prefix-4 replay the frozen
+  C4C2 contract specifies returning the same committed record with
+  zero appends and zero provider calls; the rejected row proves the
+  closed ``rejected_units_blocked`` zero-write disposition with zero
+  port IO, the unchanged prefix-3 chain, the unchanged parent
+  job/attempt/lease facts, and the accepted unit's durable outcome
+  and handle exactly as committed — the rejected path is never a
+  success and never makes the descriptor effect-free. The minted
+  proofs, the inventory, the completion request, the full C4C2 result
+  object, and its one-object capability never cross any Prefect
+  parameter, result, or state payload; both rows are reached through
+  the existing dedicated 06G flow and sole task, and the only return
+  value is one fixed four-field safe tuple — the C4C2 typed
+  disposition value, the committed sequence-4 checkpoint id and
+  semantic fingerprint (the two fixed absent literals for the
+  zero-write blocker), and the gated inventory id;
 - the additive V3-06H ``spawn_provider_reconciliation`` port mode
   adds exactly one typed application-port path behind the same
   guards that runs the same genuine prefix-3 → C4B1 ``REQUESTED``
@@ -585,6 +628,8 @@ PORT_MODE_SPAWN_TERMINAL_INVENTORY = "spawn_terminal_inventory"
 PORT_MODE_SPAWN_PROVIDER_RECONCILIATION = (
     "spawn_provider_reconciliation"
 )
+PORT_MODE_SPAWN_COMPLETION = "spawn_completion"
+PORT_MODE_SPAWN_COMPLETION_REJECTED = "spawn_completion_rejected"
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
 
@@ -920,6 +965,8 @@ def _load_request() -> dict:
         PORT_MODE_SPAWN_PROVIDER_OUTCOME,
         PORT_MODE_SPAWN_TERMINAL_INVENTORY,
         PORT_MODE_SPAWN_PROVIDER_RECONCILIATION,
+        PORT_MODE_SPAWN_COMPLETION,
+        PORT_MODE_SPAWN_COMPLETION_REJECTED,
     ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
@@ -1153,6 +1200,7 @@ def _persist_prepare_once(request: dict) -> str:
     _install_v3_06a_namespace_stubs()
     _require_store_path_outside_checkout(request)
     from hashlib import sha256
+
     from trader.application.sidecar_prepare_assembler import (
         DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
         AssembleSidecarPrepareManifestRequest,
@@ -2317,6 +2365,17 @@ _SPAWN_PROVIDER_OUTCOME_ADAPTER_ID = "hermetic-fixture-adapter"
 #: request or store values).
 _SPAWN_PROVIDER_OUTCOME_EXTERNAL_HANDLE = "hermetic-fixture-spawn-handle"
 
+#: The one fixed DISTINCT second synthetic external handle the 06K
+#: accepted-row's ordinal-2 stub provider's single ACCEPTED evidence
+#: carries: unit one keeps the 06G handle above, so the two-unit
+#: all-accepted inventory proves two genuinely distinct fixed handles.
+_SPAWN_COMPLETION_SECOND_EXTERNAL_HANDLE = "hermetic-fixture-spawn-handle-two"
+
+#: The fixed absent-identifier literals of the 06K zero-write
+#: rejected-units blocker row's safe tuple (the 06D/06E zero-write
+#: discipline): no committed sequence-4 record exists to name.
+SPAWN_COMPLETION_ABSENT_IDENTIFIER = ""
+
 #: The fixed replay classification literal of the 06G safe tuple: the
 #: second executor execution returned the already durable outcome
 #: through the existing replay containment with zero provider calls.
@@ -2393,6 +2452,39 @@ class _V3_06JFixedRejectedResponseStubProvider(
             request=request,
             decision=SidecarSpawnProviderDecision.REJECTED,
             observed_at=request.dispatch_at,
+        )
+
+
+class _V3_06KFixedAcceptedResponseStubProvider(
+    _V3_06GFixedResponseStubProvider
+):
+    """The one in-memory fixed second ACCEPTED C4B2 response (06K).
+
+    Identical pure hermetic wiring to the 06G stub — the same fixed
+    genuine provider binding, one in-memory invocation counter, the
+    exact provider request echoed back unchanged, the request's own
+    dispatch time as the observation time — with the single
+    difference being the one fixed DISTINCT second synthetic external
+    handle, so the two-unit all-accepted inventory of the 06K
+    completion row carries two genuinely distinct fixed handles. No
+    network, process, credential, filesystem, or other external IO
+    exists anywhere in this class.
+    """
+
+    __slots__ = ()
+
+    def spawn(self, request):
+        from trader.application.sidecar_spawn_provider_outcome import (
+            SidecarSpawnProviderDecision,
+            SidecarSpawnProviderEvidence,
+        )
+
+        self.spawn_calls += 1
+        return SidecarSpawnProviderEvidence(
+            request=request,
+            decision=SidecarSpawnProviderDecision.ACCEPTED,
+            observed_at=request.dispatch_at,
+            external_handle=_SPAWN_COMPLETION_SECOND_EXTERNAL_HANDLE,
         )
 
 
@@ -2475,6 +2567,62 @@ class _V3_06JCountingTerminalInventorySource:
         return self._repository.list_spawn_provider_reconciliations(
             authorization_id
         )
+
+
+class _V3_06KCountingSpawnCompletionSource:
+    """Count the real C4C2 port surface: five reads and one append.
+
+    Implements the frozen ``SidecarSpawnCompletionPort`` protocol over
+    exactly the real strict ``DailyReviewSidecarRepository`` port of
+    the one isolated store the test-owned request names: the strict
+    occurrence read, the three strict c4b2/c4b3a reads the unchanged
+    c4b3b verifier consumes, and the one transactional
+    ``append_checkpoint`` write are all REAL durable repository
+    operations delegated unchanged, each counted in one in-memory
+    list/integer so the 06K boundary proves the real completion
+    service performed exactly its bounded strict-read/append sequence
+    — and, on the rejected row, zero calls of any kind — through the
+    existing repository writer alone. There is no second store, no
+    provider port, no clock, and no synthetic input anywhere in this
+    class: it is test fixture wiring around real durable reads and the
+    one existing repository writer, never a production source and
+    never a new persistence authority, and it is never serialized,
+    returned, or rendered outside the one task process that constructs
+    it.
+    """
+
+    __slots__ = ("_repository", "append_calls", "calls")
+
+    def __init__(self, repository) -> None:
+        self._repository = repository
+        self.append_calls = 0
+        self.calls = []
+
+    def get(self, occurrence_id):
+        self.calls.append("occurrence")
+        return self._repository.get(occurrence_id)
+
+    def get_spawn_provider_attempt(self, provider_idempotency_key):
+        self.calls.append("attempt")
+        return self._repository.get_spawn_provider_attempt(
+            provider_idempotency_key
+        )
+
+    def get_spawn_provider_outcome(self, authorization_id):
+        self.calls.append("outcome")
+        return self._repository.get_spawn_provider_outcome(
+            authorization_id
+        )
+
+    def list_spawn_provider_reconciliations(self, authorization_id):
+        self.calls.append("history")
+        return self._repository.list_spawn_provider_reconciliations(
+            authorization_id
+        )
+
+    def append_checkpoint(self, command):
+        self.append_calls += 1
+        return self._repository.append_checkpoint(command)
 
 
 def _v3_06i_readonly_snapshot(
@@ -2581,7 +2729,12 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
     06G/06H modes return their frozen safe tuples; V3-06J returns only
     a fixed six-string summary (classification, inventory ID, and the
     two unit/authorization ID pairs), never a proof, capability, or
-    full record. The store handle is closed on every path.
+    full record; V3-06K returns only a fixed four-string summary (the
+    C4C2 disposition value, the committed sequence-4 checkpoint id and
+    semantic fingerprint or the two fixed absent literals for the
+    zero-write rejected-units blocker, and the gated inventory id),
+    never a proof, capability, or full record. The store handle is
+    closed on every path.
     """
 
     _install_v3_06a_namespace_stubs()
@@ -2601,6 +2754,11 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         RequestSidecarSpawnAttempt,
         SidecarSpawnAttemptRequestService,
     )
+    from trader.application.sidecar_spawn_completion import (
+        CompleteSidecarSpawnRequest,
+        SidecarSpawnCompletionDisposition,
+        SidecarSpawnCompletionService,
+    )
     from trader.application.sidecar_spawn_effect_proof import (
         SidecarSpawnEffectDisposition,
         SidecarSpawnEffectProofSource,
@@ -2616,6 +2774,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         SidecarSpawnProviderExecutor,
     )
     from trader.application.sidecar_spawn_terminal_inventory import (
+        SidecarSpawnTerminalInventoryClassification,
         SidecarSpawnTerminalInventoryVerifier,
         VerifySidecarSpawnTerminalInventoryRequest,
     )
@@ -3004,6 +3163,10 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         terminal_inventory_id = None
         terminal_inventory_unit_ids = None
         terminal_inventory_authorization_ids = None
+        spawn_completion_disposition = None
+        spawn_completion_checkpoint_id = None
+        spawn_completion_fingerprint = None
+        spawn_completion_inventory_id = None
         if request["port_mode"] == PORT_MODE_SPAWN_TERMINAL_INVENTORY:
             # The first genuine ordinal-1 C4B3B proof above must not
             # satisfy C4C1 by count. The exact request constructor is
@@ -3255,6 +3418,479 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                 durable_authorization.authorization.authorization_id,
                 second_authorization.authorization.authorization_id,
             )
+        if request["port_mode"] in (
+            PORT_MODE_SPAWN_COMPLETION,
+            PORT_MODE_SPAWN_COMPLETION_REJECTED,
+        ):
+            # The additive V3-06K completion rows: derive the second
+            # legal C4B1 request from the same exact in-memory
+            # committed C4A result (its one-based ordinal-2 unit),
+            # execute exactly one bounded C4B2 authorization over one
+            # further hermetic fixed-response in-memory stub — the
+            # accepted row's stub echoing the one fixed DISTINCT second
+            # synthetic external handle, the rejected row's reusing the
+            # exact fixed REJECTED/no-handle response the 06J inventory
+            # row uses — mint the second genuine V3-06I terminal proof,
+            # and verify the complete two-unit C4C1 inventory exactly
+            # as the 06J row does, all before the one genuine C4C2
+            # invocation below. Only the existing bounded C4B2 executor
+            # and the pure in-memory stubs run here.
+            second_attempt_record = SidecarSpawnAttemptRequestService(
+                repository
+            ).request_spawn_attempt(
+                RequestSidecarSpawnAttempt(
+                    spawn_intent_result=result,
+                    unit_ordinal=2,
+                    expected_attempt_count=request[
+                        "expected_attempt_count"
+                    ],
+                    requested_at=occurred_at,
+                    claim_token=request["claim_token"],
+                )
+            )
+            durable_second_attempt = repository.get_spawn_attempt(
+                request["occurrence_id"],
+                second_attempt_record.request.unit_id,
+            )
+            if (
+                durable_second_attempt is None
+                or durable_second_attempt != second_attempt_record
+                or durable_second_attempt.request.unit_ordinal != 2
+                or durable_second_attempt.request.descriptor_id
+                != result.descriptor.descriptor_id
+            ):
+                raise ValueError(
+                    "the V3-06K second C4B1 request is not the exact "
+                    "durable ordinal-2 record of the same C4A descriptor"
+                ) from None
+            second_execute_request = ExecuteSidecarSpawnAttempt(
+                spawn_attempt_record=durable_second_attempt,
+                expected_attempt_count=request["expected_attempt_count"],
+                dispatch_at=occurred_at,
+                claim_token=request["claim_token"],
+            )
+            expected_second_state = (
+                SIDECAR_SPAWN_PROVIDER_ACCEPTED_STATE
+                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                else "rejected"
+            )
+            expected_second_handle = (
+                _SPAWN_COMPLETION_SECOND_EXTERNAL_HANDLE
+                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                else None
+            )
+            expected_second_disposition = (
+                SidecarSpawnEffectDisposition.ACCEPTED
+                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                else SidecarSpawnEffectDisposition.REJECTED
+            )
+            expected_classification = (
+                SidecarSpawnTerminalInventoryClassification.ALL_ACCEPTED
+                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                else SidecarSpawnTerminalInventoryClassification.REJECTED_UNITS
+            )
+            expected_completion_disposition = (
+                SidecarSpawnCompletionDisposition.COMMITTED
+                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                else SidecarSpawnCompletionDisposition.REJECTED_UNITS_BLOCKED
+            )
+            second_stub = (
+                _V3_06KFixedAcceptedResponseStubProvider()
+                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                else _V3_06JFixedRejectedResponseStubProvider()
+            )
+            second_executor = SidecarSpawnProviderExecutor(
+                repository, second_stub
+            )
+            second_outcome_record = second_executor.execute_one(
+                second_execute_request
+            )
+            if second_stub.spawn_calls != 1:
+                raise ValueError(
+                    "the V3-06K ordinal-2 C4B2 authorization did not "
+                    "invoke exactly one fixed response"
+                ) from None
+            second_outcome = second_outcome_record.outcome
+            if (
+                second_outcome.state != expected_second_state
+                or second_outcome.external_handle != expected_second_handle
+                or second_outcome.unknown_reason is not None
+                or second_outcome.spawn_attempt_id
+                != durable_second_attempt.request.attempt_id
+                or second_outcome.unit_id
+                != durable_second_attempt.request.unit_id
+            ):
+                raise ValueError(
+                    "the V3-06K ordinal-2 outcome is not the exact "
+                    "expected fixed-response result"
+                ) from None
+            second_authorization = repository.get_spawn_provider_attempt(
+                second_outcome.provider_idempotency_key
+            )
+            if second_authorization is None:
+                raise ValueError(
+                    "the V3-06K ordinal-2 authorization is absent"
+                ) from None
+            durable_second_outcome = repository.get_spawn_provider_outcome(
+                second_authorization.authorization.authorization_id
+            )
+            if durable_second_outcome != second_outcome_record:
+                raise ValueError(
+                    "the V3-06K ordinal-2 terminal outcome differs from "
+                    "its strict durable read"
+                ) from None
+            second_proof_source = _V3_06IIsolatedSpawnEffectProofSource(
+                repository
+            )
+            second_effect_proof = SidecarSpawnEffectVerifier(
+                second_proof_source
+            ).verify_spawn_effect(
+                VerifySidecarSpawnEffectRequest(
+                    attempt_record=second_authorization,
+                    outcome_record=durable_second_outcome,
+                )
+            )
+            if (
+                second_effect_proof.proof_source
+                is not SidecarSpawnEffectProofSource.TERMINAL_ORIGINAL
+                or second_effect_proof.effect_disposition
+                is not expected_second_disposition
+                or (
+                    second_proof_source.attempt_reads,
+                    second_proof_source.outcome_reads,
+                    second_proof_source.history_reads,
+                )
+                != (1, 1, 1)
+                or second_stub.spawn_calls != 1
+            ):
+                raise ValueError(
+                    "the V3-06K ordinal-2 terminal proof is not the "
+                    "one bounded original proof of its fixed response"
+                ) from None
+            # C4C1 itself receives the exact same original C4A result
+            # and both genuine proofs; its narrow counting source
+            # exposes only its four existing strict reads.
+            inventory_source = _V3_06JCountingTerminalInventorySource(
+                repository
+            )
+            inventory_verifier = SidecarSpawnTerminalInventoryVerifier(
+                inventory_source
+            )
+            inventory_before = (
+                _v3_06i_readonly_snapshot(
+                    repository,
+                    request["occurrence_id"],
+                    durable_spawn_attempt.request.unit_id,
+                    first_outcome.provider_idempotency_key,
+                    first_outcome.authorization_id,
+                ),
+                _v3_06i_readonly_snapshot(
+                    repository,
+                    request["occurrence_id"],
+                    durable_second_attempt.request.unit_id,
+                    second_outcome.provider_idempotency_key,
+                    second_outcome.authorization_id,
+                ),
+            )
+            inventory = inventory_verifier.verify_spawn_terminal_inventory(
+                VerifySidecarSpawnTerminalInventoryRequest(
+                    spawn_intent_result=result,
+                    proofs=(effect_proof, second_effect_proof),
+                )
+            )
+            expected_inventory_reads = [
+                "occurrence",
+                "attempt",
+                "outcome",
+                "history",
+                "attempt",
+                "outcome",
+                "history",
+            ]
+            if inventory_source.calls != expected_inventory_reads:
+                raise ValueError(
+                    "the V3-06K C4C1 verifier exceeded its exact "
+                    "bounded strict-read sequence"
+                ) from None
+            if (
+                inventory.classification is not expected_classification
+                or inventory.spawn_intent_result is not result
+                or len(inventory.proofs) != 2
+                or inventory.proofs[0] != effect_proof
+                or inventory.proofs[1] != second_effect_proof
+                or inventory.proofs[0].effect_disposition
+                is not SidecarSpawnEffectDisposition.ACCEPTED
+                or inventory.proofs[1].effect_disposition
+                is not expected_second_disposition
+                or inventory.proofs[0].outcome_record.outcome.external_handle
+                != _SPAWN_PROVIDER_OUTCOME_EXTERNAL_HANDLE
+                or inventory.proofs[1].outcome_record.outcome.external_handle
+                != expected_second_handle
+            ):
+                raise ValueError(
+                    "the V3-06K C4C1 inventory did not preserve the "
+                    "exact unit-to-proof mapping"
+                ) from None
+            inventory_after = (
+                _v3_06i_readonly_snapshot(
+                    repository,
+                    request["occurrence_id"],
+                    durable_spawn_attempt.request.unit_id,
+                    first_outcome.provider_idempotency_key,
+                    first_outcome.authorization_id,
+                ),
+                _v3_06i_readonly_snapshot(
+                    repository,
+                    request["occurrence_id"],
+                    durable_second_attempt.request.unit_id,
+                    second_outcome.provider_idempotency_key,
+                    second_outcome.authorization_id,
+                ),
+            )
+            if inventory_after != inventory_before:
+                raise ValueError(
+                    "the V3-06K C4C1 verification changed a durable "
+                    "terminal fact"
+                ) from None
+            if stub_provider.spawn_calls != 1 or second_stub.spawn_calls != 1:
+                raise ValueError(
+                    "the V3-06K read-only proof stage made an additional "
+                    "provider call"
+                ) from None
+            # The one genuine C4C2 invocation: the exact ORIGINAL
+            # inventory value plus the caller's current ownership/time
+            # capability — the real parent job's attempt count, the
+            # request's valid leased instant, and the request's claim
+            # token — through one narrow counting port whose every call
+            # delegates to the real repository writer unchanged.
+            completion_source = _V3_06KCountingSpawnCompletionSource(
+                repository
+            )
+            completion_request = CompleteSidecarSpawnRequest(
+                inventory=inventory,
+                expected_attempt_count=request["expected_attempt_count"],
+                occurred_at=occurred_at,
+                claim_token=request["claim_token"],
+            )
+            completion_result = SidecarSpawnCompletionService(
+                completion_source
+            ).complete_spawn(completion_request)
+            if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION:
+                completion_record = completion_result.checkpoint
+                if (
+                    completion_result.disposition
+                    is not expected_completion_disposition
+                    or completion_record is None
+                    or completion_result.inventory is not inventory
+                    or completion_result.occurrence_id
+                    != request["occurrence_id"]
+                    or completion_record.sequence != 4
+                    or completion_record.phase != "spawn"
+                    or completion_record.kind != "completed"
+                    or completion_record.occurrence_id
+                    != request["occurrence_id"]
+                    or completion_record.parent_job_id
+                    != occurrence.parent_job.identity.job_id
+                    or completion_record.predecessor_checkpoint_id
+                    != spawn_record.checkpoint_id
+                    or completion_record.predecessor_fingerprint
+                    != spawn_record.semantic_fingerprint
+                    or completion_record.operation_key
+                    != spawn_record.operation_key
+                    or completion_record.authorized_attempt_count
+                    != request["expected_attempt_count"]
+                    or completion_record.occurred_at != occurred_at
+                ):
+                    raise ValueError(
+                        "the V3-06K spawn completion is not the one "
+                        "committed sequence-4 record of this "
+                        "inventory's occurrence"
+                    ) from None
+                expected_completion_reads = [
+                    "occurrence",
+                    "attempt",
+                    "outcome",
+                    "history",
+                    "attempt",
+                    "outcome",
+                    "history",
+                    "occurrence",
+                ]
+                if (
+                    completion_source.calls != expected_completion_reads
+                    or completion_source.append_calls != 1
+                ):
+                    raise ValueError(
+                        "the V3-06K completion service exceeded its "
+                        "exact bounded port sequence"
+                    ) from None
+                # The independent in-task strict readback: one fresh
+                # strict repository read must observe exactly the
+                # four-row prefix whose complete sequence-4 record
+                # equals the committed result's record — recorded
+                # metadata included — under the current deterministic
+                # projection of that prefix.
+                completion_readback = repository.get(
+                    request["occurrence_id"]
+                )
+                if completion_readback is None:
+                    raise ValueError(
+                        "the V3-06K completion readback is absent"
+                    ) from None
+                if (
+                    len(completion_readback.checkpoints) != 4
+                    or completion_readback.checkpoints[3] != completion_record
+                ):
+                    raise ValueError(
+                        "the V3-06K strict readback did not observe "
+                        "exactly the one committed sequence-4 record"
+                    ) from None
+                from trader.jobs import (
+                    project_daily_review_sidecar_continuation,
+                )
+
+                completion_projection = (
+                    project_daily_review_sidecar_continuation(
+                        completion_readback
+                    )
+                )
+                if (
+                    completion_projection.progress != "spawn_completed"
+                    or completion_projection.action
+                    != "append_exact_next_phase_intent"
+                    or completion_projection.phase != "collect"
+                    or completion_projection.operational_prerequisite
+                    != "none"
+                    or completion_projection.checkpoint_count != 4
+                ):
+                    raise ValueError(
+                        "the V3-06K current projection is not the "
+                        "deterministic prefix-4 cell"
+                    ) from None
+                # The exact prefix-4 replay the frozen C4C2 contract
+                # specifies: the identical request value — the same
+                # original inventory object, attempt count, leased
+                # instant, and claim token — through one further
+                # counting port. The service re-proves the durable
+                # evidence and confirms the current head while
+                # authorizing no second append, no provider call, and
+                # no new durable row of any kind.
+                replay_source = _V3_06KCountingSpawnCompletionSource(
+                    repository
+                )
+                replay_result = SidecarSpawnCompletionService(
+                    replay_source
+                ).complete_spawn(completion_request)
+                if (
+                    replay_result.disposition
+                    is not expected_completion_disposition
+                    or replay_result.inventory is not inventory
+                    or replay_result.occurrence_id
+                    != request["occurrence_id"]
+                    or replay_result.checkpoint != completion_record
+                ):
+                    raise ValueError(
+                        "the V3-06K exact replay did not return the "
+                        "same committed completion"
+                    ) from None
+                if (
+                    replay_source.calls != expected_completion_reads
+                    or replay_source.append_calls != 0
+                ):
+                    raise ValueError(
+                        "the V3-06K exact replay exceeded its bounded "
+                        "read-only port sequence"
+                    ) from None
+                replay_readback = repository.get(request["occurrence_id"])
+                if (
+                    replay_readback is None
+                    or len(replay_readback.checkpoints) != 4
+                    or replay_readback.checkpoints[3] != completion_record
+                ):
+                    raise ValueError(
+                        "the V3-06K exact replay added or changed any "
+                        "durable record"
+                    ) from None
+                if (
+                    stub_provider.spawn_calls != 1
+                    or second_stub.spawn_calls != 1
+                ):
+                    raise ValueError(
+                        "the V3-06K exact replay performed a provider "
+                        "call"
+                    ) from None
+                spawn_completion_disposition = (
+                    completion_result.disposition.value
+                )
+                spawn_completion_checkpoint_id = (
+                    completion_record.checkpoint_id
+                )
+                spawn_completion_fingerprint = (
+                    completion_record.semantic_fingerprint
+                )
+            else:
+                # The closed zero-write rejected-units blocker: the
+                # unchanged real C4C2 policy alone decides before any
+                # port IO, so the counting port must show no read and
+                # no append of any completion record, while the
+                # durable prefix-3 chain, the parent job/attempt/lease
+                # facts, and the accepted unit's durable outcome and
+                # handle stay exactly as committed. The rejected path
+                # is never a success and never makes the descriptor
+                # effect-free.
+                if (
+                    completion_result.disposition
+                    is not expected_completion_disposition
+                    or completion_result.checkpoint is not None
+                    or completion_result.inventory is not inventory
+                    or completion_result.occurrence_id
+                    != request["occurrence_id"]
+                ):
+                    raise ValueError(
+                        "the V3-06K rejected-units completion is not "
+                        "the closed zero-write blocker over the "
+                        "original mixed inventory"
+                    ) from None
+                if completion_source.calls or completion_source.append_calls:
+                    raise ValueError(
+                        "the V3-06K rejected-units completion performed "
+                        "port IO"
+                    ) from None
+                blocked_readback = repository.get(request["occurrence_id"])
+                if (
+                    blocked_readback is None
+                    or len(blocked_readback.checkpoints) != 3
+                    or blocked_readback.parent_job != occurrence.parent_job
+                    or blocked_readback.parent_job_fingerprint
+                    != occurrence.parent_job_fingerprint
+                ):
+                    raise ValueError(
+                        "the V3-06K rejected-units completion changed "
+                        "the prefix-3 chain or the parent "
+                        "job/attempt/lease facts"
+                    ) from None
+                blocked_accepted_outcome = (
+                    repository.get_spawn_provider_outcome(
+                        durable_authorization.authorization.authorization_id
+                    )
+                )
+                if blocked_accepted_outcome != first_outcome_record:
+                    raise ValueError(
+                        "the V3-06K rejected-units completion changed "
+                        "the accepted unit's durable outcome"
+                    ) from None
+                if (
+                    stub_provider.spawn_calls != 1
+                    or second_stub.spawn_calls != 1
+                ):
+                    raise ValueError(
+                        "the V3-06K rejected-units completion performed "
+                        "a provider call"
+                    ) from None
+                spawn_completion_disposition = (
+                    completion_result.disposition.value
+                )
+            spawn_completion_inventory_id = inventory.inventory_id
         # Fixed successful boundary: the one second executor execution
         # and the one read-only terminal-proof verification both
         # returned without raising, before the finally cleanup below
@@ -3275,6 +3911,21 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             terminal_inventory_authorization_ids[0],
             terminal_inventory_unit_ids[1],
             terminal_inventory_authorization_ids[1],
+        )
+    if spawn_completion_disposition is not None:
+        return (
+            spawn_completion_disposition,
+            (
+                spawn_completion_checkpoint_id
+                if spawn_completion_checkpoint_id is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            (
+                spawn_completion_fingerprint
+                if spawn_completion_fingerprint is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            spawn_completion_inventory_id,
         )
     return (
         first_outcome.state,
@@ -3502,12 +4153,12 @@ def _reconcile_spawn_provider_outcome_once(request: dict) -> tuple:
         SidecarSpawnAttemptRequestService,
     )
     from trader.application.sidecar_spawn_effect_proof import (
+        _UNRESOLVED_TERMINAL_TRUTH_TEXT,
         SidecarSpawnEffectDisposition,
         SidecarSpawnEffectProofRejection,
         SidecarSpawnEffectProofSource,
         SidecarSpawnEffectVerifier,
         VerifySidecarSpawnEffectRequest,
-        _UNRESOLVED_TERMINAL_TRUTH_TEXT,
     )
     from trader.application.sidecar_spawn_intent import (
         IssueSidecarSpawnIntentRequest,
@@ -4310,7 +4961,22 @@ class V3_06ATypedSidecarIntentPort:
         # additive V3-06I terminal-proof step then performs exactly one
         # read-only ``verify_spawn_effect`` call over the strictly read
         # durable c4b2 pair, between value-equal strict read-only
-        # snapshots. The
+        # snapshots. The additive V3-06K completion modes route to the
+        # same boundary: the ``spawn_completion`` row extends that
+        # chain to the complete two-unit all-accepted C4C1 inventory —
+        # one further bounded C4B2 authorization over a second
+        # hermetic fixed-response in-memory stub carrying the one fixed
+        # DISTINCT second synthetic external handle — and then invokes
+        # the existing real C4C2 ``complete_spawn`` exactly once (plus
+        # its exact same-request prefix-4 replay) over one narrow
+        # counting port delegating every call to the real repository
+        # writer, proving exactly one committed sequence-4 SPAWN
+        # COMPLETED record, the strict readback, the current prefix-4
+        # projection, and the zero-append zero-provider-call replay;
+        # the ``spawn_completion_rejected`` row reuses the exact 06J
+        # mixed inventory and proves the closed zero-write
+        # ``rejected_units_blocked`` disposition with zero port IO and
+        # the unchanged prefix-3/parent/accepted-outcome facts. The
         # only return value is the fixed seven-field safe tuple: the
         # durable outcome state classification, the fixed replay
         # classification, the three minimum non-secret durable
@@ -4330,6 +4996,8 @@ class V3_06ATypedSidecarIntentPort:
         if request["port_mode"] not in (
             PORT_MODE_SPAWN_PROVIDER_OUTCOME,
             PORT_MODE_SPAWN_TERMINAL_INVENTORY,
+            PORT_MODE_SPAWN_COMPLETION,
+            PORT_MODE_SPAWN_COMPLETION_REJECTED,
         ):
             raise V3_06AFixedApplicationPortFailure
         return _spawn_provider_outcome_once(request)
