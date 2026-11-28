@@ -2322,6 +2322,13 @@ noscript {
   padding: 0 14px;
 }
 
+.paper-strategy-chip[aria-selected="true"] {
+  border-color: var(--primary);
+  background: var(--ink);
+  color: var(--canvas);
+  font-weight: 700;
+}
+
 .paper-chart-title {
   margin: 0 0 var(--space-2);
   font-size: 16px;

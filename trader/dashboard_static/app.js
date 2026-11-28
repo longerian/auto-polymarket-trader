@@ -2309,6 +2309,18 @@ function paperLineChart(seriesList, { title, note }) {
   const maximum = Math.max(...allValues);
   const range = maximum - minimum || 1;
   const maxPoints = Math.max(...series.map((item) => item.values.length));
+  // 时间轴对齐：全序列共享时间窗，按 resolved_at 映射 x（而非各序列按索引拉伸）
+  const allTimes = series.flatMap((item) => (item.times || []).map((t) => new Date(t).getTime()).filter(Number.isFinite));
+  const minT = allTimes.length ? Math.min(...allTimes) : null;
+  const maxT = allTimes.length ? Math.max(...allTimes) : null;
+  const timeSpan = maxT !== null && maxT - minT > 0 ? maxT - minT : null;
+  const xForIndex = (item, index) => {
+    if (timeSpan !== null && item.times && item.times[index]) {
+      const t = new Date(item.times[index]).getTime();
+      if (Number.isFinite(t)) return 42 + ((t - minT) / timeSpan) * 660;
+    }
+    return 42 + (maxPoints === 1 ? 0 : (660 * index) / (maxPoints - 1));
+  };
   const svg = svgElement("svg", { viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": title });
   svg.classList.add("chart-plot", "paper-chart-plot");
   svg.append(
@@ -2320,8 +2332,8 @@ function paperLineChart(seriesList, { title, note }) {
   const minimumLabel = svgElement("text", { x: 42, y: 211, class: "chart-axis-label" });
   minimumLabel.textContent = minimum.toFixed(2);
   // x 轴首末时间标注（横轴时间）
-  const firstTime = series[0].times?.[0];
-  const lastTime = series[0].times?.[series[0].times.length - 1];
+  const firstTime = minT !== null ? new Date(minT).toISOString() : series[0].times?.[0];
+  const lastTime = maxT !== null ? new Date(maxT).toISOString() : series[0].times?.[series[0].times.length - 1];
   svg.append(maximumLabel, minimumLabel);
   if (firstTime) {
     const startLabel = svgElement("text", { x: 52, y: 205, class: "chart-axis-label" });
@@ -2332,7 +2344,7 @@ function paperLineChart(seriesList, { title, note }) {
   }
   series.forEach((item, seriesIndex) => {
     const points = item.values.map((value, index) => {
-      const x = 42 + (maxPoints === 1 ? 0 : (660 * index) / (maxPoints - 1));
+      const x = xForIndex(item, index);
       const y = 188 - ((value - minimum) / range) * 150;
       return { x, y };
     });
