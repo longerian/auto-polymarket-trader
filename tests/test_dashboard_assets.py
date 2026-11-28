@@ -134,7 +134,7 @@ def test_overview_renderer_exposes_decision_first_states_and_get_only_refresh():
         "function actionRail",
         "等待 T-24 研究",
         "等待 T-2 复核",
-        "需要在 Codex 中批准",
+        "等待交易批准（Discord 频道）",
         "暂无符合条件的比赛",
         "账户快照不可用",
         "行情已过期",
@@ -226,7 +226,8 @@ def test_dashboard_follows_design_system_spacing_type_and_touch_targets():
     assert "--space-section: 32px" in styles
     assert "margin-top: var(--space-section)" in section_rule
     assert "margin-top: 0" in action_heading_rule
-    assert "min-height: 44px" in refresh_rule
+    # i551: 对齐 DESIGN.md button 高度 40px（原 44px 触控目标断言）
+    assert "min-height: 40px" in refresh_rule
     assert "min-height: 44px" in chart_summary_rule
     assert "min-height: 44px" in evidence_summary_rule
     assert "min-width: 0" in strip_value_rule
@@ -386,7 +387,7 @@ def test_diagnostics_renderer_is_read_only_and_exposes_durable_evidence():
         "data.reconciliation",
         "data.cash_reconciliation",
         'api(`/api/orders/${encodeURIComponent(orderId)}/timeline`',
-        "返回 Codex 对话处理",
+        "通过批准渠道处理",
         "approval_required",
         "recommendation",
         "30_000",
