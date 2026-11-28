@@ -11929,6 +11929,55 @@ _V3_06G_PROJECTION_AFTER_SPAWN_INTENT = {
     "checkpoint_count": 3,
 }
 
+#: The frozen synthetic flow and sole-task name of the additive V3-06H
+#: spawn-provider-reconciliation boundary — a distinct literal (never
+#: any earlier slice's name), mirroring the fixture module's own
+#: constant, so every earlier reader assertion stays exact.
+_V3_06H_FLOW_AND_TASK_NAME = (
+    "daily-review-sidecar-spawn-provider-reconciliation"
+)
+
+#: The one importable V3-06H deployment entrypoint of the same single
+#: fixture module (the dedicated proof-gated
+#: spawn-provider-reconciliation flow).
+_V3_06H_FLOW_ENTRYPOINT_ATTR = (
+    "v3_06h_spawn_provider_reconciliation_flow"
+)
+
+#: The additive V3-06H typed-port mode token of the test-owned request
+#: (the one fresh-authorization UNKNOWN-execution plus one bounded
+#: reconciliation row).
+_V3_06H_PORT_MODE = "spawn_provider_reconciliation"
+
+#: The fixed appended disposition classification literal of the frozen
+#: c4b3a disposition vocabulary (mirrored as a literal because no
+#: parent process imports the c4b3a application module) — the first
+#: safe field of the 06H tuple.
+_V3_06H_APPENDED_DISPOSITION = "appended"
+
+#: The fixed rejected state classification literal of the frozen c4b3a
+#: observation-state vocabulary (mirrored as a literal because no
+#: parent process imports the c4b3a persistence module) — the second
+#: safe field of the 06H tuple.
+_V3_06H_OBSERVATION_REJECTED_STATE = "rejected"
+
+#: The fixed unknown classification literal of the frozen c4b2
+#: outcome-state vocabulary this row's one executor pass appends
+#: (mirrored as a literal like the 06G accepted state above).
+_V3_06H_UNKNOWN_OUTCOME_STATE = "unknown"
+
+#: The fixed unknown-reason classification literal the unchanged real
+#: c4b2 executor normalizes the one fixed synthetic UNKNOWN stub
+#: evidence into (mirrored as a literal for the strict outcome read).
+_V3_06H_UNKNOWN_REASON = "provider_unknown"
+
+#: The fixed opaque prefix of every c4b3a spawn-provider
+#: reconciliation observation id (the frozen c4b3a persistence
+#: contract's own literal, mirrored for the children's in-child shape
+#: checks); the observation id is a non-secret durable identifier the
+#: executor's bounded result read observes by value.
+_V3_06H_OBSERVATION_ID_PREFIX = "drsspro_"
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -14303,6 +14352,15 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         # fixed synthetic binding is built through.
         "trader.application.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_provider_outcome",
+        # The two additive V3-06H modules join the same closed set
+        # too: the exact real c4b3a spawn-provider-reconciliation
+        # application module (the bounded one-unit service and its
+        # module-private request mint) and the exact real c4b3a
+        # spawn-provider-reconciliation persistence value-contract
+        # module the reconcile-only stub's fixed synthetic
+        # reconciliation binding is built through.
+        "trader.application.sidecar_spawn_provider_reconciliation",
+        "trader.persistence.sidecar_spawn_provider_reconciliation",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14547,16 +14605,26 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         "trader.application.sidecar_spawn_provider_outcome",
         "trader.persistence.sidecar_spawn_provider_outcome",
     }
+    # The two additive V3-06H module paths join the same closed set
+    # too: the spawn-provider-reconciliation application module (the
+    # bounded one-unit service and its module-private request mint)
+    # and its persistence value-contract module.
+    new_06h_modules = {
+        "trader.application.sidecar_spawn_provider_reconciliation",
+        "trader.persistence.sidecar_spawn_provider_reconciliation",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
-    ) | new_06e_modules | new_06f_modules | new_06g_modules | {
+    ) | new_06e_modules | new_06f_modules | new_06g_modules | (
+        new_06h_modules
+    ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
     }, sorted(trader_imports)
     # No trader import ever sits at module level: every one of the
-    # twelve approved exact-module imports lives inside a function.
+    # fourteen approved exact-module imports lives inside a function.
     for node in tree.body:
         if isinstance(node, ast.Import):
             names = [alias.name for alias in node.names]
@@ -14720,14 +14788,15 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
     # The dedicated 06C flow: exactly one sole-task call, whose value
     # is the target of the flow's single assignment and the flow's
     # single return — the one bounded exposure channel of the fixed
-    # safe identifiers — and one of the fixture's exactly FIVE
+    # safe identifiers — and one of the fixture's exactly SIX
     # deliberate result-persistence opt-ins (the pinned runtime keeps
     # flow returns in memory by default): the additive 06D completion
     # flow, the additive V3-06E spawn-intent flow, the additive
-    # V3-06F spawn-attempt-request flow, and the additive V3-06G
-    # spawn-provider-outcome flow persist their own fixed safe
+    # V3-06F spawn-attempt-request flow, the additive V3-06G
+    # spawn-provider-outcome flow, and the additive V3-06H
+    # spawn-provider-reconciliation flow persist their own fixed safe
     # classification tuples through the same explicit rationale, so
-    # exactly these five flows' terminal states ever carry a persisted
+    # exactly these six flows' terminal states ever carry a persisted
     # result the executor's single client read observes.
     flow_decorators = [
         node
@@ -14777,6 +14846,12 @@ def test_v3_06c_fixture_boundary_is_frozen() -> None:
         # test below proves its fixed safe five-field tuple and the
         # one-authorization replay containment).
         "v3_06g_spawn_provider_outcome_flow",
+        # The one additive V3-06H spawn-provider-reconciliation flow
+        # joins the same closed persisting-flow set through the same
+        # explicit result-persistence rationale (its own dedicated
+        # test below proves its fixed safe five-field tuple and the
+        # one-reconcile-query no-second-spawn containment).
+        "v3_06h_spawn_provider_reconciliation_flow",
     ], persisting_flows
     flow_06c = functions["v3_06c_verify_prepare_effect_flow"]
     flow_task_calls = [
@@ -17950,6 +18025,7 @@ if mode not in (
     "request-success",
     "request-fence",
     "provider-outcome",
+    "provider-reconciliation",
 ):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
@@ -18603,6 +18679,13 @@ _V3_06G_AUTHORIZATION_ID_PREFIX = "drsspaa_"
 # in-child shape check of the strictly decoded outcome row below.
 _V3_06G_OUTCOME_ID_PREFIX = "drsspo_"
 
+# The fixed opaque prefix of every c4b3a spawn-provider reconciliation
+# observation id (the frozen c4b3a persistence contract's own mirrored
+# literal) for the in-child shape check of the 06H bounded result read
+# below; the observation id is a non-secret durable identifier that
+# bounded read observes by value.
+_V3_06H_OBSERVATION_ID_PREFIX = "drsspro_"
+
 
 def _open_v3_store():
     _install_v3_06a_namespace_stubs()
@@ -18698,6 +18781,7 @@ def _v3_setup_fixture():
             "request-success",
             "request-fence",
             "provider-outcome",
+            "provider-reconciliation",
         ):
             # The additive V3-06B pre-schedule seed: once the RUNNING
             # job and occurrence exist, the persist-prepare, proof,
@@ -18740,6 +18824,7 @@ def _v3_setup_fixture():
                 "request-success",
                 "request-fence",
                 "provider-outcome",
+                "provider-reconciliation",
             ):
                 # The additive V3-06C pre-schedule manifest seed: the
                 # proof, completion, spawn, and request rows
@@ -19146,15 +19231,16 @@ def _write_request_file():
         # their own fixed port-mode tokens; every old mode keeps its
         # exact previous token pair below. The two additive V3-06D
         # completion rows, the two additive V3-06E spawn rows, the two
-        # additive V3-06F request rows, and the one additive V3-06G
-        # provider-outcome row carry their own tokens too, and ALL of
-        # them carry the same valid leased instant as occurred_at: the
-        # port's lease-fence branch derives that row's fence-target
-        # time from the strictly read durable lease_until instead of
-        # trusting this file, so the request text alone would have
-        # committed — the fence outcome proves the durable-lease
-        # derivation, and the 06G row reuses the same valid leased
-        # instant as its one dispatch time.
+        # additive V3-06F request rows, the one additive V3-06G
+        # provider-outcome row, and the one additive V3-06H
+        # provider-reconciliation row carry their own tokens too, and
+        # ALL of them carry the same valid leased instant as
+        # occurred_at: the port's lease-fence branch derives that
+        # row's fence-target time from the strictly read durable
+        # lease_until instead of trusting this file, so the request
+        # text alone would have committed — the fence outcome proves
+        # the durable-lease derivation, and the 06G/06H rows reuse
+        # the same valid leased instant as their one dispatch time.
         "port_mode": (
             "controlled_failure"
             if mode == "failure"
@@ -19182,6 +19268,8 @@ def _write_request_file():
             if mode == "request-fence"
             else "spawn_provider_outcome"
             if mode == "provider-outcome"
+            else "spawn_provider_reconciliation"
+            if mode == "provider-reconciliation"
             else "issue"
         ),
         "prefect_runtime": (
@@ -19265,6 +19353,12 @@ async def _main():
             # returned the same durable accepted outcome through the
             # port, and every fixed fail-closed drift check passed.
             "provider-outcome",
+            # The one 06H row ends COMPLETED: the single executor
+            # execution appended the one immutable UNKNOWN outcome,
+            # the single bounded reconciliation appended the one
+            # immutable rejected observation, and every fixed
+            # fail-closed drift check passed.
+            "provider-reconciliation",
         )
         else "FAILED"
     )
@@ -19327,8 +19421,11 @@ async def _main():
             spawn_mode = mode in ("spawn-success", "spawn-fence")
             request_mode = mode in ("request-success", "request-fence")
             provider_mode = mode == "provider-outcome"
+            reconciliation_mode = mode == "provider-reconciliation"
             entrypoint_attr = (
-                "v3_06g_spawn_provider_outcome_flow"
+                "v3_06h_spawn_provider_reconciliation_flow"
+                if reconciliation_mode
+                else "v3_06g_spawn_provider_outcome_flow"
                 if provider_mode
                 else "v3_06f_request_spawn_attempt_flow"
                 if request_mode
@@ -19343,7 +19440,9 @@ async def _main():
                 else "v3_06a_typed_sidecar_flow"
             )
             fixture_flow_and_task_name = (
-                "daily-review-sidecar-spawn-provider-outcome"
+                "daily-review-sidecar-spawn-provider-reconciliation"
+                if reconciliation_mode
+                else "daily-review-sidecar-spawn-provider-outcome"
                 if provider_mode
                 else "daily-review-sidecar-spawn-attempt-request"
                 if request_mode
@@ -19382,7 +19481,9 @@ async def _main():
                         id=deployment_id,
                         flow_id=flow_id,
                         name=(
-                            "daily-review-sidecar-spawn-provider-outcome"
+                            "daily-review-sidecar-spawn-provider-reconciliation"
+                            if reconciliation_mode
+                            else "daily-review-sidecar-spawn-provider-outcome"
                             if provider_mode
                             else "daily-review-sidecar-spawn-attempt-request"
                             if request_mode
@@ -19609,7 +19710,9 @@ async def _main():
                 register_existing(
                     deployment_id,
                     (
-                        "daily-review-sidecar-spawn-provider-outcome"
+                        "daily-review-sidecar-spawn-provider-reconciliation"
+                        if reconciliation_mode
+                        else "daily-review-sidecar-spawn-provider-outcome"
                         if provider_mode
                         else "daily-review-sidecar-spawn-attempt-request"
                         if request_mode
@@ -20391,6 +20494,137 @@ async def _main():
                     "unit_id": selected_unit_id,
                     "authorization_id": authorization_id,
                 }
+            if mode == "provider-reconciliation":
+                # The one V3-06H operational observation window over
+                # the terminal flow-run state — the same held-loopback
+                # client read the earlier rows use. The row ends
+                # COMPLETED and the flow's one persisted result is
+                # exactly the fixed five-field safe tuple the
+                # dedicated 06H flow persists: the disposition
+                # classification, the durable observation state
+                # classification, and the three minimum non-secret
+                # durable identifiers (attempt id, authorization id,
+                # observation id). The read records that tuple and
+                # selects the authorization id for the strict post-run
+                # outcome observation below, while one bounded
+                # read-only unit-id discovery — the same discipline
+                # the independent fresh reader uses — selects the
+                # selected unit id for the strict post-run
+                # spawn-attempt observation (the 06H safe tuple
+                # deliberately carries no unit id, so the discovery
+                # first binds the one row it finds to the tuple's
+                # attempt id before anything is selected). Any shape
+                # drift is a fixed-class stop; nothing else about
+                # either stub port, the typed evidence values, the
+                # executor request, the minted reconciliation request
+                # and its one-use capability, or the full records is
+                # ever observed, rendered, or carried.
+                from prefect.client.orchestration import get_client
+
+                with temporary_settings(
+                    {PREFECT_API_URL: runner_api_url}
+                ):
+                    async with get_client() as client:
+                        reconciliation_flow_run = (
+                            await client.read_flow_run(
+                                uuid.UUID(
+                                    payload["scheduled_run"][
+                                        "flow_run_id"
+                                    ]
+                                )
+                            )
+                        )
+                reconciliation_result = (
+                    await reconciliation_flow_run.state.result()
+                )
+                if (
+                    type(reconciliation_result) is not tuple
+                    or len(reconciliation_result) != 5
+                    or any(
+                        type(reconciliation_item) is not str
+                        for reconciliation_item in reconciliation_result
+                    )
+                ):
+                    raise RuntimeError(
+                        "the V3-06H provider-reconciliation result is "
+                        "not the fixed safe five-field "
+                        "classification/identifier tuple"
+                    )
+                (
+                    reconciliation_disposition,
+                    observation_state,
+                    reconciliation_attempt_id,
+                    authorization_id,
+                    observation_id,
+                ) = reconciliation_result
+                if (
+                    reconciliation_disposition != "appended"
+                    or observation_state != "rejected"
+                    or not reconciliation_attempt_id.startswith(
+                        _V3_06F_ATTEMPT_ID_PREFIX
+                    )
+                    or len(reconciliation_attempt_id) != (
+                        len(_V3_06F_ATTEMPT_ID_PREFIX) + 64
+                    )
+                    or not authorization_id.startswith(
+                        _V3_06G_AUTHORIZATION_ID_PREFIX
+                    )
+                    or len(authorization_id) != (
+                        len(_V3_06G_AUTHORIZATION_ID_PREFIX) + 64
+                    )
+                    or not observation_id.startswith(
+                        _V3_06H_OBSERVATION_ID_PREFIX
+                    )
+                    or len(observation_id) != (
+                        len(_V3_06H_OBSERVATION_ID_PREFIX) + 64
+                    )
+                ):
+                    raise RuntimeError(
+                        "a V3-06H durable provider-reconciliation "
+                        "identifier carries an unexpected shape"
+                    )
+                reconciliation_discovery_connection = sqlite3.connect(
+                    "file:" + str(v3_db_path) + "?mode=ro", uri=True
+                )
+                try:
+                    reconciliation_discovery_rows = [
+                        (row[0], row[1])
+                        for row in (
+                            reconciliation_discovery_connection.execute(
+                                "select unit_id, attempt_id from "
+                                "daily_review_sidecar_spawn_attempt"
+                                "_requests where occurrence_id = ?",
+                                (_V3_OCCURRENCE_ID,),
+                            ).fetchall()
+                        )
+                    ]
+                finally:
+                    reconciliation_discovery_connection.close()
+                if (
+                    len(reconciliation_discovery_rows) != 1
+                    or reconciliation_discovery_rows[0][1]
+                    != reconciliation_attempt_id
+                ):
+                    raise RuntimeError(
+                        "the V3-06H bounded discovery did not find the "
+                        "one REQUESTED spawn-attempt row bound to the "
+                        "safe tuple's attempt id"
+                    )
+                # Both selection globals are already declared global
+                # for this whole function by the earlier 06F/06G
+                # windows; each is only ever set by the one bounded
+                # result read of its own row's mode window.
+                _V3_SPAWN_ATTEMPT_UNIT_ID = (
+                    reconciliation_discovery_rows[0][0]
+                )
+                _V3_PROVIDER_AUTHORIZATION_ID = authorization_id
+                payload["provider_reconciliation_observation"] = {
+                    "disposition": reconciliation_disposition,
+                    "observation_state": observation_state,
+                    "attempt_id": reconciliation_attempt_id,
+                    "authorization_id": authorization_id,
+                    "observation_id": observation_id,
+                }
             payload["v3_after"] = _v3_observe()
 
             _enter_stage("server-teardown")
@@ -20663,6 +20897,22 @@ _V3_06G_AUTHORIZATION_ID_PREFIX = "drsspaa_"
 # below (this reader never imports the c4b2 application module).
 _V3_06G_OUTCOME_ID_PREFIX = "drsspo_"
 
+# The fixed opaque prefix of every c4b3a spawn-provider reconciliation
+# observation id (the frozen c4b3a persistence contract's own mirrored
+# literal) for the in-child shape boolean of the strictly decoded
+# reconciliation observation below; the observation id is a non-secret
+# durable identifier this independent reader exposes by value and
+# shape-checks in-child (this reader never imports the c4b3a
+# application module).
+_V3_06H_OBSERVATION_ID_PREFIX = "drsspro_"
+
+# The fixed opaque prefix of every c4b3a canonical reconciliation
+# request id (the same frozen c4b3a persistence contract's own
+# mirrored literal) for the same in-child shape boolean; the canonical
+# request id is a non-secret durable request identifier the same
+# independent read exposes by value and shape-checks in-child.
+_V3_06H_REQUEST_ID_PREFIX = "drssprr_"
+
 
 def _install_v3_06a_namespace_stubs():
     # The exact Codex-approved source loading (ADR section "Codex
@@ -20823,6 +21073,37 @@ def _strict_read():
                 provider_authorization_ids[0]
             )
         )
+        # The bounded reconciliation-observation history read (06H):
+        # the repository's own bounded read-only
+        # ``list_spawn_provider_reconciliations`` over the exact
+        # discovered authorization — the empty history everywhere no
+        # reconciliation ran (never absence-as-corruption: an absent
+        # authorization and the 06G terminal accepted outcome both
+        # legitimately hold no row), while more than one row for one
+        # authorization fails closed here; the repository's own frozen
+        # history-row bound fails closed inside. The one discovered
+        # row's observation id alone decides the single strict
+        # ``get_spawn_provider_reconciliation`` decode below.
+        reconciliation_history = (
+            ()
+            if not provider_authorization_ids
+            else store.sidecar_repository().list_spawn_provider_reconciliations(
+                provider_authorization_ids[0]
+            )
+        )
+        if len(reconciliation_history) > 1:
+            raise RuntimeError(
+                "the V3-06H strict reader found more than one "
+                "spawn-provider reconciliation observation row for the "
+                "authorization"
+            )
+        reconciliation_record = (
+            None
+            if not reconciliation_history
+            else store.sidecar_repository().get_spawn_provider_reconciliation(
+                reconciliation_history[0].observation.observation_id
+            )
+        )
     finally:
         store.close()
     if occurrence is None:
@@ -20836,6 +21117,12 @@ def _strict_read():
         raise RuntimeError(
             "the V3-06G strict reader could not strictly decode the "
             "one discovered authorized provider outcome row"
+        )
+    if reconciliation_history and reconciliation_record is None:
+        raise RuntimeError(
+            "the V3-06H strict reader could not strictly decode the "
+            "one discovered spawn-provider reconciliation observation "
+            "row"
         )
     hex64 = set("0123456789abcdef")
 
@@ -20937,6 +21224,68 @@ def _strict_read():
             ),
         }
     )
+
+    reconciliation_observation = (
+        None
+        if reconciliation_record is None
+        else reconciliation_record.observation
+    )
+    # The strict one-row spawn-provider reconciliation observation
+    # (06H): without a discovered authorization — every other mode and
+    # the 06G terminal accepted outcome — it stays the fixed absent
+    # shape; with exactly one discovered history row, the single
+    # strict ``get_spawn_provider_reconciliation`` read fails closed
+    # on absence above and exposes only fixed safe durable fields: the
+    # immutable rejected state with no unknown reason and no external
+    # handle, the same authorization, REQUESTED attempt, and selected
+    # unit ids the strict spawn-attempt and provider-outcome
+    # observations carry, the canonical reconciliation request id, the
+    # observation identity with its in-child derived-key shape check,
+    # and the provider observation time. No command, capability,
+    # provider request content, payload text, or idempotency key is
+    # ever exposed.
+    provider_reconciliation_observation = (
+        {"present": False}
+        if reconciliation_observation is None
+        else {
+            "present": True,
+            "state": reconciliation_observation.state,
+            "unknown_reason": (
+                None
+                if reconciliation_observation.unknown_reason is None
+                else reconciliation_observation.unknown_reason.value
+            ),
+            "external_handle": (
+                reconciliation_observation.external_handle
+            ),
+            "authorization_id": (
+                reconciliation_observation.request.authorization_id
+            ),
+            "observation_id": (
+                reconciliation_observation.observation_id
+            ),
+            "request_id": (
+                reconciliation_observation.request.request_id
+            ),
+            "spawn_attempt_id": (
+                reconciliation_observation.request.spawn_attempt_id
+            ),
+            "unit_id": (
+                reconciliation_observation.request.unit_id
+            ),
+            "provider_observed_at": (
+                reconciliation_observation.provider_observed_at.isoformat()
+            ),
+            "observation_id_shape_ok": _derived_key_shape_ok(
+                reconciliation_observation.observation_id,
+                _V3_06H_OBSERVATION_ID_PREFIX,
+            ),
+            "request_id_shape_ok": _derived_key_shape_ok(
+                reconciliation_observation.request.request_id,
+                _V3_06H_REQUEST_ID_PREFIX,
+            ),
+        }
+    )
     projection = project_daily_review_sidecar_continuation(occurrence)
     parent = occurrence.parent_job
     return {
@@ -21014,6 +21363,9 @@ def _strict_read():
         },
         "spawn_attempt": spawn_attempt_observation,
         "provider_outcome": provider_outcome_observation,
+        "provider_reconciliation": (
+            provider_reconciliation_observation
+        ),
         "continuation": {
             "action": projection.action.value,
             "phase": projection.phase.value,
@@ -21411,6 +21763,7 @@ def _run_v3_06a_typed_port_scenario(
         "request-success",
         "request-fence",
         "provider-outcome",
+        "provider-reconciliation",
     ):
         assert v3_before["checkpoint_count"] == 0
         assert v3_before["checkpoints"] == []
@@ -21432,6 +21785,7 @@ def _run_v3_06a_typed_port_scenario(
             "request-success",
             "request-fence",
             "provider-outcome",
+            "provider-reconciliation",
         ):
             # The additive V3-06C pre-schedule seed: the proof,
             # completion, and spawn rows start from the already-issued
@@ -22282,6 +22636,263 @@ def _run_v3_06a_typed_port_scenario(
         assert provider_outcome_observation["authorization_id"] == (
             provider_outcome["authorization_id"]
         )
+    elif mode == "provider-reconciliation":
+        # The V3-06H spawn-provider-reconciliation row: the identical
+        # genuine prefix-3+REQUESTED baseline of the 06F success and
+        # 06G rows — the unchanged sequence-1 intent row, the one
+        # legal sequence-2 C3C completion, the one legal sequence-3
+        # C4A spawn intent, and the one C4B1 immutable REQUESTED row
+        # selecting exactly one unit (one-based ordinal 1) of the
+        # descriptor's two-unit inventory, all established inside the
+        # same task process — plus exactly ONE C4B2 spawn-provider
+        # authorization and ONE immutable UNKNOWN outcome fact bound
+        # to that exact REQUESTED attempt and unit, and exactly ONE
+        # C4B3A reconciliation observation appended by the one real
+        # ``reconcile_one`` invocation. The single executor
+        # execution held the fresh pre-call authorization and invoked
+        # the one hermetic in-memory fixed UNKNOWN-response stub
+        # provider exactly once — no network, process, credential, or
+        # filesystem IO anywhere — and the unchanged real C4B2
+        # executor alone normalized the one fixed synthetic UNKNOWN
+        # evidence into the one immutable UNKNOWN/provider_unknown
+        # outcome with no external handle; the one bounded
+        # reconciliation then invoked the separate hermetic
+        # in-memory reconcile-only fixed REJECTED/no-handle stub port
+        # exactly once — that port exposes no spawn method at all, so
+        # no second spawn can even be expressed in the reconciliation
+        # path — and the unchanged real C4B3A service alone appended
+        # the one immutable rejected observation. The strict
+        # observations prove the durable outcome carries exactly the
+        # fixed unknown classification with the fixed provider_unknown
+        # reason and no external handle, the one fixed synthetic
+        # provider binding (the provider and adapter identities plus
+        # the domain-separated binding fingerprint), the exact
+        # REQUESTED attempt id and selected unit id, and both
+        # derived-key identity shapes. Never a second manifest,
+        # request, authorization, or outcome, never a fourth
+        # checkpoint or a sequence-4 or later row, and never a child
+        # DomainJob: the continuation projection stays exactly the
+        # deterministic prefix-3 cell and the parent keeps its exact
+        # identity/attempt/lease facts (the global parent equality
+        # below). The flow's only exposure — the fixed safe
+        # five-field tuple — binds exactly the durable identifiers
+        # the strict store reads observe, Prefect COMPLETED is
+        # operational evidence only, and the fresh independent reader
+        # below re-proves both provider tables hold exactly one row
+        # each.
+        assert v3_after["checkpoint_count"] == 3
+        intent_row, completed_row, spawn_row = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert completed_row["predecessor_fingerprint"] == (
+            intent_row["semantic_fingerprint"]
+        )
+        assert completed_row["operation_key_shape_ok"] is True
+        assert completed_row["completion_key_shape_ok"] is True
+        assert completed_row["checkpoint_id"]
+        completed_evidence = completed_row["evidence"]
+        assert len(completed_evidence) == 3
+        assert completed_evidence[1] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert spawn_row["sequence"] == 3
+        assert spawn_row["phase"] == "spawn"
+        assert spawn_row["kind"] == "intent"
+        assert spawn_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert spawn_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert spawn_row["authorized_attempt_count"] == 1
+        assert spawn_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert spawn_row["predecessor_checkpoint_id"] == (
+            completed_row["checkpoint_id"]
+        )
+        assert spawn_row["predecessor_fingerprint"] == (
+            completed_row["semantic_fingerprint"]
+        )
+        assert spawn_row["operation_key_shape_ok"] is True
+        assert spawn_row["spawn_key_shape_ok"] is True
+        assert spawn_row["checkpoint_id"]
+        assert len(spawn_row["semantic_fingerprint"]) == 64
+        assert set(spawn_row["semantic_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        spawn_evidence = spawn_row["evidence"]
+        assert len(spawn_evidence) == 5
+        assert spawn_evidence[0] == {
+            "ref": completed_row["checkpoint_id"],
+            "sha256": completed_row["semantic_fingerprint"],
+        }
+        assert spawn_evidence[1] == completed_evidence[0]
+        assert spawn_evidence[2] == {
+            "ref": v3_after["manifest"]["manifest_id"],
+            "sha256": v3_after["manifest"]["manifest_fingerprint"],
+        }
+        assert spawn_evidence[3] == completed_evidence[2]
+        assert spawn_evidence[4]["ref"].startswith(
+            _V3_06E_DESCRIPTOR_ID_PREFIX
+        )
+        assert len(spawn_evidence[4]["ref"]) == (
+            len(_V3_06E_DESCRIPTOR_ID_PREFIX) + 64
+        )
+        assert len(spawn_evidence[4]["sha256"]) == 64
+        assert set(spawn_evidence[4]["sha256"]) <= set("0123456789abcdef")
+        assert v3_after["manifest"] == v3_before["manifest"]
+        assert v3_after["manifest"]["present"] is True
+        assert v3_after["continuation"] == (
+            _V3_06G_PROJECTION_AFTER_SPAWN_INTENT
+        )
+        spawn_attempt = v3_after["spawn_attempt"]
+        assert spawn_attempt["present"] is True
+        assert set(spawn_attempt) == {
+            "present",
+            "state",
+            "attempt_id",
+            "request_fingerprint",
+            "unit_id",
+            "attempt_id_shape_ok",
+            "unit_id_shape_ok",
+            "occurrence_id",
+            "parent_job_id",
+            "intent_checkpoint_id",
+            "intent_fingerprint",
+            "descriptor_id",
+            "descriptor_fingerprint",
+            "descriptor_unit_count",
+            "unit_ordinal",
+            "authorized_attempt_count",
+            "requested_at",
+        }
+        assert spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
+        assert spawn_attempt["attempt_id"].startswith(
+            _V3_06F_ATTEMPT_ID_PREFIX
+        )
+        assert len(spawn_attempt["attempt_id"]) == (
+            len(_V3_06F_ATTEMPT_ID_PREFIX) + 64
+        )
+        assert set(spawn_attempt["attempt_id"][
+            len(_V3_06F_ATTEMPT_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
+        assert spawn_attempt["attempt_id_shape_ok"] is True
+        assert len(spawn_attempt["request_fingerprint"]) == 64
+        assert set(spawn_attempt["request_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        assert spawn_attempt["unit_id"].startswith(_V3_06F_UNIT_ID_PREFIX)
+        assert len(spawn_attempt["unit_id"]) == (
+            len(_V3_06F_UNIT_ID_PREFIX) + 64
+        )
+        assert set(spawn_attempt["unit_id"][
+            len(_V3_06F_UNIT_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
+        assert spawn_attempt["unit_id_shape_ok"] is True
+        assert spawn_attempt["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert spawn_attempt["parent_job_id"] == _V3_06A_JOB_ID
+        assert spawn_attempt["intent_checkpoint_id"] == (
+            spawn_row["checkpoint_id"]
+        )
+        assert spawn_attempt["intent_fingerprint"] == (
+            spawn_row["semantic_fingerprint"]
+        )
+        assert spawn_attempt["descriptor_id"] == spawn_evidence[4]["ref"]
+        assert spawn_attempt["descriptor_fingerprint"] == (
+            spawn_evidence[4]["sha256"]
+        )
+        assert spawn_attempt["descriptor_unit_count"] == 2
+        assert spawn_attempt["unit_ordinal"] == _V3_06F_UNIT_ORDINAL
+        assert spawn_attempt["authorized_attempt_count"] == 1
+        assert spawn_attempt["requested_at"] == (
+            _V3_06A_OCCURRED_AT.isoformat()
+        )
+        provider_outcome = v3_after["provider_outcome"]
+        assert provider_outcome["present"] is True
+        assert set(provider_outcome) == {
+            "present",
+            "state",
+            "unknown_reason",
+            "external_handle",
+            "authorization_id",
+            "outcome_id",
+            "spawn_attempt_id",
+            "unit_id",
+            "observed_at",
+            "provider_id",
+            "adapter_id",
+            "binding_fingerprint",
+            "authorization_id_shape_ok",
+            "outcome_id_shape_ok",
+        }
+        assert provider_outcome["state"] == _V3_06H_UNKNOWN_OUTCOME_STATE
+        assert provider_outcome["unknown_reason"] == _V3_06H_UNKNOWN_REASON
+        assert provider_outcome["external_handle"] is None
+        assert provider_outcome["spawn_attempt_id"] == (
+            spawn_attempt["attempt_id"]
+        )
+        assert provider_outcome["unit_id"] == spawn_attempt["unit_id"]
+        assert provider_outcome["observed_at"] == (
+            _V3_06A_OCCURRED_AT.isoformat()
+        )
+        assert provider_outcome["provider_id"] == _V3_06G_PROVIDER_ID
+        assert provider_outcome["adapter_id"] == _V3_06G_ADAPTER_ID
+        assert len(provider_outcome["binding_fingerprint"]) == 64
+        assert set(provider_outcome["binding_fingerprint"]) <= set(
+            "0123456789abcdef"
+        )
+        assert provider_outcome["authorization_id"].startswith(
+            _V3_06G_AUTHORIZATION_ID_PREFIX
+        )
+        assert len(provider_outcome["authorization_id"]) == (
+            len(_V3_06G_AUTHORIZATION_ID_PREFIX) + 64
+        )
+        assert set(provider_outcome["authorization_id"][
+            len(_V3_06G_AUTHORIZATION_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
+        assert provider_outcome["authorization_id_shape_ok"] is True
+        assert provider_outcome["outcome_id"].startswith(
+            _V3_06G_OUTCOME_ID_PREFIX
+        )
+        assert len(provider_outcome["outcome_id"]) == (
+            len(_V3_06G_OUTCOME_ID_PREFIX) + 64
+        )
+        assert set(provider_outcome["outcome_id"][
+            len(_V3_06G_OUTCOME_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
+        assert provider_outcome["outcome_id_shape_ok"] is True
+        provider_reconciliation_observation = executor_payload[
+            "provider_reconciliation_observation"
+        ]
+        assert set(provider_reconciliation_observation) == {
+            "disposition",
+            "observation_state",
+            "attempt_id",
+            "authorization_id",
+            "observation_id",
+        }
+        assert provider_reconciliation_observation["disposition"] == (
+            _V3_06H_APPENDED_DISPOSITION
+        )
+        assert provider_reconciliation_observation[
+            "observation_state"
+        ] == _V3_06H_OBSERVATION_REJECTED_STATE
+        assert provider_reconciliation_observation["attempt_id"] == (
+            spawn_attempt["attempt_id"]
+        )
+        assert provider_reconciliation_observation["authorization_id"] == (
+            provider_outcome["authorization_id"]
+        )
+        assert provider_reconciliation_observation["observation_id"].startswith(
+            _V3_06H_OBSERVATION_ID_PREFIX
+        )
+        assert len(provider_reconciliation_observation["observation_id"]) == (
+            len(_V3_06H_OBSERVATION_ID_PREFIX) + 64
+        )
+        assert set(provider_reconciliation_observation["observation_id"][
+            len(_V3_06H_OBSERVATION_ID_PREFIX):
+        ]) <= set("0123456789abcdef")
     elif expect_intent:
         assert v3_after["checkpoint_count"] == 1
         (v3_row,) = v3_after["checkpoints"]
@@ -22447,15 +23058,20 @@ def _run_v3_06a_typed_port_scenario(
         assert v3_after["occurrence_digest"] == (
             v3_before["occurrence_digest"]
         )
-    if mode not in ("request-success", "provider-outcome"):
-        # Only the 06F success row and the 06G row ever cross the C4B1
-        # request boundary: every other mode's post-run strict
-        # spawn-attempt observation stays the fixed absent shape.
+    if mode not in (
+        "request-success",
+        "provider-outcome",
+        "provider-reconciliation",
+    ):
+        # Only the 06F success row, the 06G row, and the 06H row ever
+        # cross the C4B1 request boundary: every other mode's post-run
+        # strict spawn-attempt observation stays the fixed absent
+        # shape.
         assert v3_after["spawn_attempt"] == {"present": False}
-    if mode != "provider-outcome":
-        # Only the 06G row ever crosses the C4B2 spawn-provider
-        # boundary: every other mode's post-run strict provider-outcome
-        # observation stays the fixed absent shape.
+    if mode not in ("provider-outcome", "provider-reconciliation"):
+        # Only the 06G row and the 06H row ever cross the C4B2
+        # spawn-provider boundary: every other mode's post-run strict
+        # provider-outcome observation stays the fixed absent shape.
         assert v3_after["provider_outcome"] == {"present": False}
     assert v3_after["parent"] == v3_before["parent"]
     assert v3_after["parent_digest"] == v3_before["parent_digest"]
@@ -22496,6 +23112,13 @@ def _run_v3_06a_typed_port_scenario(
         # observation; every other mode's executor payload never
         # exposes one.
         assert "provider_outcome_observation" not in executor_payload
+    if mode != "provider-reconciliation":
+        # Only the 06H row ever carries the
+        # provider-reconciliation-surface observation; every other
+        # mode's executor payload never exposes one.
+        assert (
+            "provider_reconciliation_observation" not in executor_payload
+        )
 
     # The fresh post-exit Prefect reader: the frozen 05F safe surface
     # over this row's operational store — identity, names, terminal
@@ -22509,7 +23132,9 @@ def _run_v3_06a_typed_port_scenario(
     assert prefect_reader_payload["socket_events"] == []
     assert prefect_reader_payload["credential_names_scrubbed"] == []
     expected_flow_task_name = (
-        _V3_06G_FLOW_AND_TASK_NAME
+        _V3_06H_FLOW_AND_TASK_NAME
+        if mode == "provider-reconciliation"
+        else _V3_06G_FLOW_AND_TASK_NAME
         if mode == "provider-outcome"
         else _V3_06F_FLOW_AND_TASK_NAME
         if mode in ("request-success", "request-fence")
@@ -22615,6 +23240,19 @@ def _run_v3_06a_typed_port_scenario(
     assert v3_reader_payload["provider_outcome"] == (
         v3_after["provider_outcome"]
     )
+    # The independent strict reader's own provider-reconciliation
+    # observation — the bounded read-only
+    # ``list_spawn_provider_reconciliations`` history read for the
+    # exact discovered authorization plus the one strict
+    # ``get_spawn_provider_reconciliation`` decode inside its own
+    # reopened store — stays the fixed absent shape everywhere except
+    # the 06H row: the 06G row's accepted outcome is already terminal
+    # provider evidence no query ever reconciles, so even that
+    # authorization's bounded history is empty.
+    if mode != "provider-reconciliation":
+        assert v3_reader_payload["provider_reconciliation"] == {
+            "present": False
+        }
     assert v3_reader_payload["second_read_identical"] is True
     assert v3_reader_payload["table_counts_before"] == (
         v3_reader_payload["table_counts_after"]
@@ -22642,31 +23280,49 @@ def _run_v3_06a_typed_port_scenario(
             "request-success",
             "request-fence",
             "provider-outcome",
+            "provider-reconciliation",
         )
         else 0
     )
     # The uniqueness proof of the one durable C4B1 request fact, from
     # the independent fresh reader's own read-only table count: exactly
-    # one row on the 06F success row and on the 06G row (which runs the
-    # same genuine C4B1 request chain) — including zero on the 06F
-    # fence row, the reader-side half of the C4B1 zero-write proof
-    # whose other half is the unchanged three-row checkpoint prefix
-    # above.
+    # one row on the 06F success row, the 06G row, and the 06H row
+    # (which run the same genuine C4B1 request chain) — including zero
+    # on the 06F fence row, the reader-side half of the C4B1 zero-write
+    # proof whose other half is the unchanged three-row checkpoint
+    # prefix above.
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_spawn_attempt_requests"
-    ] == (1 if mode in ("request-success", "provider-outcome") else 0)
+    ] == (
+        1
+        if mode in (
+            "request-success",
+            "provider-outcome",
+            "provider-reconciliation",
+        )
+        else 0
+    )
     # The uniqueness proof of the one durable C4B2 authorization and the
     # one immutable outcome bound to it, from the independent fresh
     # reader's own read-only table counts: exactly one row in each
-    # provider table on the 06G row alone — the fresh authorization and
-    # its outcome each committed exactly once, and the exact replay
-    # added neither — and exactly zero everywhere else.
+    # provider table on the 06G row and the 06H row alone — the fresh
+    # authorization and its outcome each committed exactly once (the
+    # 06G exact replay added neither, and the 06H single execution
+    # performed no second one) — and exactly zero everywhere else.
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_spawn_provider_attempts"
-    ] == (1 if mode == "provider-outcome" else 0)
+    ] == (
+        1
+        if mode in ("provider-outcome", "provider-reconciliation")
+        else 0
+    )
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_spawn_provider_outcomes"
-    ] == (1 if mode == "provider-outcome" else 0)
+    ] == (
+        1
+        if mode in ("provider-outcome", "provider-reconciliation")
+        else 0
+    )
     # The direct no-child DomainJob proof of the accepted V3-06G
     # contract (and the same fact of every other row of this scenario
     # family), from the independent fresh reader's own read-only table
@@ -23264,6 +23920,164 @@ def _run_v3_06a_typed_port_scenario(
         assert reader_provider_outcome["adapter_id"] == _V3_06G_ADAPTER_ID
         assert reader_provider_outcome["authorization_id_shape_ok"] is True
         assert reader_provider_outcome["outcome_id_shape_ok"] is True
+    elif mode == "provider-reconciliation":
+        # The 06H row's strict reader agrees on the exact three-row
+        # prefix exactly as the 06F/06G rows' reader does — the
+        # unchanged sequence-1 intent row, the one legal C3C
+        # sequence-2 completion bound to it, and the one legal C4A
+        # sequence-3 (spawn, intent) row bound to that completion —
+        # and then independently re-proves the same new durable facts
+        # strictly in its own reopened store, never trusting the
+        # executor's payload: the one REQUESTED row's intent and
+        # descriptor bindings equal the reader's own sequence-3 row
+        # and its own descriptor evidence entry, and the one
+        # authorized provider outcome — selected by the reader's own
+        # bounded read-only authorization-id discovery plus its own
+        # strict ``get_spawn_provider_outcome`` decode — binds
+        # exactly the same REQUESTED attempt id and selected unit id,
+        # carries the fixed unknown classification with the fixed
+        # provider_unknown reason and no external handle, was
+        # observed at the fixed request instant, and names exactly
+        # the fixed synthetic provider and adapter identities — and
+        # the one rejected reconciliation observation, discovered by
+        # the reader's own bounded
+        # ``list_spawn_provider_reconciliations`` history read for
+        # that exact authorization (exactly one row) and
+        # strict-decoded through its own
+        # ``get_spawn_provider_reconciliation`` read, is exactly the
+        # immutable rejected state with no unknown reason and no
+        # external handle, was observed at the same fixed instant,
+        # and binds exactly the same authorization, the same
+        # REQUESTED attempt id and selected unit id, the canonical
+        # reconciliation request id, and the exact observation id the
+        # flow's safe summary carried. No sequence-4 or later row
+        # was ever created.
+        (
+            reader_intent_row,
+            reader_completed_row,
+            reader_spawn_row,
+        ) = v3_reader_payload["checkpoints"]
+        assert reader_intent_row["sequence"] == 1
+        assert reader_intent_row["phase"] == "prepare"
+        assert reader_intent_row["kind"] == "intent"
+        assert reader_intent_row["checkpoint_id"] == (
+            v3_after["checkpoints"][0]["checkpoint_id"]
+        )
+        assert reader_completed_row["sequence"] == 2
+        assert reader_completed_row["phase"] == "prepare"
+        assert reader_completed_row["kind"] == "completed"
+        assert reader_completed_row["predecessor_checkpoint_id"] == (
+            reader_intent_row["checkpoint_id"]
+        )
+        assert reader_spawn_row["sequence"] == 3
+        assert reader_spawn_row["phase"] == "spawn"
+        assert reader_spawn_row["kind"] == "intent"
+        assert reader_spawn_row["predecessor_checkpoint_id"] == (
+            reader_completed_row["checkpoint_id"]
+        )
+        assert reader_spawn_row["checkpoint_id"] == (
+            v3_after["checkpoints"][2]["checkpoint_id"]
+        )
+        reader_spawn_evidence = reader_spawn_row["evidence"]
+        assert len(reader_spawn_evidence) == 5
+        assert reader_spawn_evidence[4]["ref"].startswith(
+            _V3_06E_DESCRIPTOR_ID_PREFIX
+        )
+        reader_spawn_attempt = v3_reader_payload["spawn_attempt"]
+        assert reader_spawn_attempt["present"] is True
+        assert reader_spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
+        assert reader_spawn_attempt["intent_checkpoint_id"] == (
+            reader_spawn_row["checkpoint_id"]
+        )
+        assert reader_spawn_attempt["intent_fingerprint"] == (
+            reader_spawn_row["semantic_fingerprint"]
+        )
+        assert reader_spawn_attempt["descriptor_id"] == (
+            reader_spawn_evidence[4]["ref"]
+        )
+        assert reader_spawn_attempt["descriptor_fingerprint"] == (
+            reader_spawn_evidence[4]["sha256"]
+        )
+        assert reader_spawn_attempt["descriptor_unit_count"] == 2
+        assert reader_spawn_attempt["unit_ordinal"] == _V3_06F_UNIT_ORDINAL
+        assert reader_spawn_attempt["authorized_attempt_count"] == 1
+        assert reader_spawn_attempt["requested_at"] == (
+            _V3_06A_OCCURRED_AT.isoformat()
+        )
+        reader_provider_outcome = v3_reader_payload["provider_outcome"]
+        assert reader_provider_outcome["present"] is True
+        assert reader_provider_outcome["state"] == (
+            _V3_06H_UNKNOWN_OUTCOME_STATE
+        )
+        assert reader_provider_outcome["unknown_reason"] == (
+            _V3_06H_UNKNOWN_REASON
+        )
+        assert reader_provider_outcome["external_handle"] is None
+        assert reader_provider_outcome["spawn_attempt_id"] == (
+            reader_spawn_attempt["attempt_id"]
+        )
+        assert reader_provider_outcome["unit_id"] == (
+            reader_spawn_attempt["unit_id"]
+        )
+        assert reader_provider_outcome["observed_at"] == (
+            _V3_06A_OCCURRED_AT.isoformat()
+        )
+        assert reader_provider_outcome["provider_id"] == (
+            _V3_06G_PROVIDER_ID
+        )
+        assert reader_provider_outcome["adapter_id"] == _V3_06G_ADAPTER_ID
+        assert reader_provider_outcome["authorization_id_shape_ok"] is True
+        assert reader_provider_outcome["outcome_id_shape_ok"] is True
+        # The reader's own strict reconciliation observation — never
+        # the task summary's five safe fields alone: the immutable
+        # rejected/no-handle semantics and the exact binding to the
+        # same authorization, the original REQUESTED attempt, and the
+        # canonical request/unit, with the observation id exactly the
+        # one the flow's safe summary carried.
+        reader_provider_reconciliation = (
+            v3_reader_payload["provider_reconciliation"]
+        )
+        assert set(reader_provider_reconciliation) == {
+            "present",
+            "state",
+            "unknown_reason",
+            "external_handle",
+            "authorization_id",
+            "observation_id",
+            "request_id",
+            "spawn_attempt_id",
+            "unit_id",
+            "provider_observed_at",
+            "observation_id_shape_ok",
+            "request_id_shape_ok",
+        }
+        assert reader_provider_reconciliation["present"] is True
+        assert reader_provider_reconciliation["state"] == (
+            _V3_06H_OBSERVATION_REJECTED_STATE
+        )
+        assert reader_provider_reconciliation["unknown_reason"] is None
+        assert reader_provider_reconciliation["external_handle"] is None
+        assert reader_provider_reconciliation["authorization_id"] == (
+            reader_provider_outcome["authorization_id"]
+        )
+        assert reader_provider_reconciliation["observation_id"] == (
+            executor_payload["provider_reconciliation_observation"][
+                "observation_id"
+            ]
+        )
+        assert reader_provider_reconciliation["spawn_attempt_id"] == (
+            reader_spawn_attempt["attempt_id"]
+        )
+        assert reader_provider_reconciliation["unit_id"] == (
+            reader_spawn_attempt["unit_id"]
+        )
+        assert reader_provider_reconciliation[
+            "provider_observed_at"
+        ] == _V3_06A_OCCURRED_AT.isoformat()
+        assert reader_provider_reconciliation[
+            "observation_id_shape_ok"
+        ] is True
+        assert reader_provider_reconciliation["request_id_shape_ok"] is True
     elif expect_intent or mode in ("persist-invalid", "proof-rejection"):
         (reader_row,) = v3_reader_payload["checkpoints"]
         assert reader_row["sequence"] == 1
@@ -24574,6 +25388,127 @@ def test_v3_06g_spawn_provider_outcome_accepts_once_replays_without_second_call(
     executor_payload = scenario["executor"]
     assert executor_payload["request_mode"] == {
         "port_mode": _V3_06G_PORT_MODE,
+        "prefect_runtime": "available",
+    }
+    v3_before = executor_payload["v3_before"]
+    v3_after = executor_payload["v3_after"]
+    assert v3_before["manifest"]["present"] is True
+    assert v3_after["manifest"] == v3_before["manifest"]
+    assert v3_before["parent_digest"] == v3_after["parent_digest"]
+    assert v3_after["parent"]["attempt_count"] == 1
+    assert v3_after["parent"]["lease_until"] == (
+        _V3_06A_LEASE_UNTIL.isoformat()
+    )
+    assert v3_after["parent"]["status"] == "running"
+
+
+@requires_prefect_poc
+def test_v3_06h_spawn_provider_reconciliation_rejects_once_without_second_spawn(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The V3-06H spawn-provider-reconciliation row: the identical
+    # bounded scheduled one-cycle path and pre-schedule seed of the
+    # 06F/06G rows — one fresh temporary Prefect root/SQLite/profile/
+    # empty cwd plus one freshly initialized isolated V3 SQLite store
+    # carrying the valid sequence-1 (prepare, intent) row and exactly
+    # one real c2b-persisted manifest, one synthetic
+    # ``daily-review-sidecar-spawn-provider-reconciliation``
+    # flow/deployment/schedule, and exactly one scheduled run
+    # materialized inside the bounded window and consumed by exactly
+    # one bounded ``Runner.start(run_once=True)`` cycle — with the
+    # typed request asking the injected proof-gated application port
+    # to reconcile one provider outcome: inside the one task's
+    # process the real c3b verifier mints the genuine proof, the real
+    # c3c ``complete_prepare`` and c4a ``issue_spawn_intent`` make the
+    # genuine prerequisite sequence-2 and sequence-3 writes, the real
+    # c4b1 ``request_spawn_attempt`` records the one immutable
+    # REQUESTED row selecting exactly one unit (one-based ordinal 1)
+    # of the descriptor's two-unit inventory, the port strictly reads
+    # that exact durable record back as the prefix-3 baseline, and the
+    # exact same frozen ``ExecuteSidecarSpawnAttempt`` value — built
+    # only from that durable record, the attempt count, the request's
+    # valid leased instant as the one dispatch time, and the claim
+    # token — executes ONCE in-process through the existing real
+    # ``SidecarSpawnProviderExecutor`` over the same open store's real
+    # repository port with the one pure in-memory fixed UNKNOWN-
+    # response stub provider (no network, process, credential,
+    # filesystem, or other external IO anywhere in either stub). The
+    # whole chain never crosses any Prefect parameter, result, or
+    # state payload. The authoritative V3 result proven here: the one
+    # execution — the fresh pre-call authorization — invokes the stub
+    # exactly once and the unchanged real executor alone appends
+    # exactly ONE immutable UNKNOWN/provider_unknown outcome fact with
+    # no external handle; the boundary strictly reads that durable
+    # authorization/outcome pair back, mints the one authority-bearing
+    # ``ReconcileSidecarSpawnOutcome`` only through the real c4b3a
+    # module-private mint, and performs exactly one real
+    # ``reconcile_one`` invocation with the one separate in-memory
+    # reconcile-only fixed REJECTED/no-handle stub port — which
+    # exposes no spawn method, so no second spawn can even be
+    # expressed anywhere in the reconciliation path — appending
+    # exactly ONE immutable rejected observation as the whole bounded
+    # history (the fresh independent strict reader's read-only
+    # provider table counts prove exactly one authorization row and
+    # exactly one outcome row); exactly three checkpoints (nothing
+    # appended past the committed sequence-3 baseline); the unchanged
+    # DomainJob/manifest facts; the continuation projection exactly
+    # the deterministic prefix-3 cell with NO child DomainJob and NO
+    # sequence-4 or later row; and the semantic outcome absent
+    # (never GREEN). No external exactly-once effect is claimed: the
+    # honest cross-boundary contract is the one durable authorization
+    # granting the one provider invocation plus the one durable
+    # rejected observation. The flow's only exposure is the fixed
+    # safe five-field classification/identifier tuple — the appended
+    # disposition, the durable rejected observation state, and the
+    # attempt id, authorization id, and observation id — and Prefect
+    # COMPLETED is operational evidence only.
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06H Prefect spawn-provider-reconciliation is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-provider-reconciliation-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode="provider-reconciliation",
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+        # A false root_released flag means an exact owned process could
+        # not be proven reaped: the scenario has already failed with
+        # fixed PID/state facts, and this temporary root is
+        # deliberately preserved as evidence instead of being removed
+        # while possibly still in use.
+    executor_payload = scenario["executor"]
+    assert executor_payload["request_mode"] == {
+        "port_mode": _V3_06H_PORT_MODE,
         "prefect_runtime": "available",
     }
     v3_before = executor_payload["v3_before"]
