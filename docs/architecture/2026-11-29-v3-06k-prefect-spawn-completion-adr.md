@@ -11,8 +11,9 @@ independent-reader regression — no production module, C4C2 contract, V2
 surface, or CI/runner setting changes. Two new port modes reuse the real
 C4A/C4B1/C4B2/C4B3B/C4C1 chain inside the existing dedicated 06G flow and
 its sole task, then invoke the real C4C2 `complete_spawn` once through one
-narrow counting port whose five reads and one append all delegate to the
-existing repository writer:
+narrow counting port whose eight successful-path reads (two occurrence
+reads plus attempt/outcome/history reads for each of two units) and one
+append all delegate to the existing repository writer:
 
 - `spawn_completion` derives the second legal C4B1 request from the same
   in-memory committed C4A result, executes exactly one further bounded C4B2

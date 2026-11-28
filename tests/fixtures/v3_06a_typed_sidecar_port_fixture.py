@@ -316,8 +316,10 @@ process. It is test-only per the frozen boundary ADR
   the caller's current ownership/time capability — the real parent
   job's attempt count, the request's valid leased instant, and the
   request's claim token — straight to the existing real C4C2 service
-  through one narrow counting port whose five reads and one append
-  all delegate to the real repository writer unchanged: the accepted
+  through one narrow counting port whose eight successful-path reads
+  (two occurrence reads plus attempt/outcome/history reads for each of
+  two units) and one append all delegate to the real repository writer
+  unchanged: the accepted
   row proves exactly one sequence-4 SPAWN ``COMPLETED`` append (the
   exact bounded port sequence of two occurrence reads, the per-unit
   attempt/outcome/history triples, and one append), one fresh strict
@@ -2570,13 +2572,14 @@ class _V3_06JCountingTerminalInventorySource:
 
 
 class _V3_06KCountingSpawnCompletionSource:
-    """Count the real C4C2 port surface: five reads and one append.
+    """Count the C4C2 port calls: eight reads and one append on success.
 
     Implements the frozen ``SidecarSpawnCompletionPort`` protocol over
     exactly the real strict ``DailyReviewSidecarRepository`` port of
     the one isolated store the test-owned request names: the strict
     occurrence read, the three strict c4b2/c4b3a reads the unchanged
-    c4b3b verifier consumes, and the one transactional
+    c4b3b verifier consumes for each of two canonical units, the final
+    occurrence read, and the one transactional
     ``append_checkpoint`` write are all REAL durable repository
     operations delegated unchanged, each counted in one in-memory
     list/integer so the 06K boundary proves the real completion
