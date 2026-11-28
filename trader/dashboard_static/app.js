@@ -565,6 +565,280 @@ function matchTimeline(matches) {
   });
 }
 
+// Reusable, safe DOM primitives used by the page renderers added in later tasks.
+const OUTCOME_LABELS = { home: "主胜", draw: "平局", away: "客胜" };
+const CONFIDENCE_LABELS = { high: "高", medium: "中", low: "低" };
+const PHASE_LABELS = { T24: "T-24", T2: "T-2" };
+
+// ---- i551 比赛视角首页 ----
+
+const SYSTEM_STATUS_COPY = {
+  green: { label: "系统正常", state: "ready" },
+  yellow: { label: "系统关注", state: "review" },
+  red: { label: "系统异常", state: "stop" },
+  unknown: { label: "系统未知", state: "unknown" },
+};
+
+function matchdayHeader(matches, systemStatus) {
+  // 今日比赛按北京时间开球日聚合；下一场取最近 kickoff 倒计时。
+  const next = matches[0] || null;
+  const count = matches.length;
+  const status = SYSTEM_STATUS_COPY[systemStatus] || SYSTEM_STATUS_COPY.unknown;
+  const countdown = next
+    ? `下一场开球 ${beijingTime(next.kickoff_at)}`
+    : "暂无待开球比赛";
+  const children = [
+    node("div", {
+      children: [
+        node("p", { className: "command-label", text: "比赛日" }),
+        node("h1", { className: "matchday-title", text: `今日比赛 ${count} 场` }),
+        node("p", { className: "matchday-countdown", text: countdown }),
+      ],
+    }),
+    node("div", {
+      className: "matchday-status",
+      attrs: { "data-status": status.state },
+      children: [
+        node("span", { className: "matchday-status__dot", text: "●", attrs: { "aria-hidden": "true" } }),
+        node("span", { className: "matchday-status__label", text: status.label }),
+      ],
+    }),
+  ];
+  return node("header", {
+    className: "matchday-header section-block",
+    attrs: { "aria-labelledby": "matchday-heading" },
+    children: [
+      node("h2", {
+        className: "visually-hidden",
+        text: "比赛日概览",
+        attrs: { id: "matchday-heading" },
+      }),
+      ...children,
+    ],
+  });
+}
+
+function matchPhaseBadge(phase, done) {
+  return statusBadge(
+    done ? `${phase} 已完成` : `${phase} 未开始`,
+    done ? "ready" : "stop",
+  );
+}
+
+function matchResearchRow(research) {
+  // 无 research 或两阶段全无记录 → 红色「研究缺失」。
+  const noResearch = !research || (!research.t24_done && !research.t2_done);
+  if (noResearch) {
+    return node("p", {
+      className: "match-card__research-missing",
+      text: "研究缺失",
+      attrs: { "data-state": "stop" },
+    });
+  }
+  const t24 = matchPhaseBadge("T-24", research.t24_done);
+  const t2 = matchPhaseBadge("T-2", research.t2_done);
+  return node("div", {
+    className: "match-card__research",
+    attrs: { "data-state": "ready" },
+    children: [t24, t2],
+  });
+}
+
+function matchPrediction(research) {
+  if (!research || !research.predicted_top) {
+    return node("p", {
+      className: "match-card__prediction match-card__prediction--missing",
+      text: "预测缺失",
+      attrs: { "data-state": "stop" },
+    });
+  }
+  const outcome = OUTCOME_LABELS[research.predicted_top] || research.predicted_top;
+  const confidence = CONFIDENCE_LABELS[research.predicted_confidence]
+    || research.predicted_confidence || "未知";
+  const phase = PHASE_LABELS[research.predicted_phase] || research.predicted_phase || "";
+  return node("p", {
+    className: "match-card__prediction",
+    attrs: { "data-state": "ready" },
+    text: `${phase} 预测：${outcome} · 置信${confidence}`,
+  });
+}
+
+function matchStrategyBadges(badges) {
+  if (!badges?.length) {
+    return node("p", {
+      className: "match-card__strategies match-card__strategies--empty",
+      text: "无策略/实验",
+    });
+  }
+  return node("div", {
+    className: "match-card__strategies",
+    children: badges.map((badge) => node("span", {
+      className: "strategy-chip",
+      text: modeCopy[badge.mode] ? `${modeCopy[badge.mode]}${badge.decision_phase ? " " + PHASE_LABELS[badge.decision_phase] : ""}${badge.is_experiment ? " 实验" : ""}` : badge.label || badge.mode,
+      attrs: {
+        "data-mode": badge.mode,
+        "data-experiment": badge.is_experiment ? "true" : "false",
+      },
+    })),
+  });
+}
+
+function matchdayCards(matches) {
+  if (!matches.length) {
+    return emptyState(
+      "暂无符合条件的比赛",
+      "当前扫描范围内没有已验证的 90 分钟胜平负盘口。下一次自动扫描后这里会更新。",
+      { code: "MATCH / EMPTY" },
+    );
+  }
+  return node("section", {
+    className: "matchday-list section-block",
+    attrs: { "aria-labelledby": "matchday-list-heading" },
+    children: [
+      node("h2", {
+        className: "visually-hidden",
+        text: "比赛卡片列表",
+        attrs: { id: "matchday-list-heading" },
+      }),
+      node("div", {
+        className: "matchday-cards",
+        children: matches.map((match) => node("article", {
+          className: "match-card",
+          attrs: {
+            "data-match-card": match.market_id,
+            tabindex: "0",
+            role: "button",
+            "aria-label": `查看 ${match.title} 比赛详情`,
+          },
+          children: [
+            node("header", {
+              className: "match-card__header",
+              children: [
+                node("div", {
+                  children: [
+                    node("p", { className: "match-card__league", text: match.league }),
+                    node("h3", { className: "match-card__title", text: match.title }),
+                  ],
+                }),
+                node("div", {
+                  className: "match-card__kickoff",
+                  children: [
+                    node("span", { className: "command-label", text: "开球倒计时" }),
+                    node("time", {
+                      text: beijingTime(match.kickoff_at),
+                      attrs: { datetime: match.kickoff_at },
+                    }),
+                  ],
+                }),
+              ],
+            }),
+            matchResearchRow(match.research),
+            matchPrediction(match.research),
+            matchStrategyBadges(match.strategy_badges),
+            node("p", {
+              className: "match-card__hint",
+              text: "点击查看研究详情",
+            }),
+          ],
+        })),
+      }),
+    ],
+  });
+}
+
+function systemActivityPanel(data, workflow) {
+  // i551：系统动态折叠条——现有 workflow 状态 + 告警 + 行动收编为
+  // 默认收起的 <details>，一行摘要供快速扫视。
+  const alerts = data.alerts || [];
+  const groups = alertListItems(alerts, overviewWorkflows);
+  const blockerCount = alerts.filter((item) => item.severity === "blocker").length;
+  const workflowNote = workflow
+    ? `${stageCopy[workflow.stage] || workflow.stage} · ${beijingTime(workflow.updated_at)}`
+    : "尚无工作流";
+  const summaryText = `系统动态 · ${workflowNote} · 告警 ${alerts.length} 条（阻断 ${blockerCount}）`;
+  const children = [
+    workflowCommand(workflow),
+    node("div", {
+      className: "alert-list",
+      children: (groups.recent.length ? groups.recent : [{
+        title: "当前没有阻断",
+        message: "继续等待自动扫描或下一研究窗口。",
+        severity: "info",
+      }]).map((item) => alertItem(
+        item.title,
+        item.message,
+        item.severity === "blocker" ? "blocker" : item.severity,
+      )),
+    }),
+  ];
+  if (groups.historical.length) {
+    children.push(node("details", {
+      className: "alert-history",
+      children: [
+        node("summary", { text: `历史告警（${groups.historical.length} 条）` }),
+        node("div", {
+          className: "alert-list alert-list--historical",
+          children: groups.historical.map((item) => alertItem(
+            item.title,
+            item.message,
+            item.severity === "blocker" ? "blocker" : item.severity,
+          )),
+        }),
+      ],
+    }));
+  }
+  return node("details", {
+    className: "system-activity section-block",
+    attrs: { "aria-labelledby": "system-activity-heading" },
+    children: [
+      node("summary", { text: summaryText, attrs: { id: "system-activity-heading" } }),
+      ...children,
+    ],
+  });
+}
+
+async function renderMatchDetail(marketId) {
+  // i551：卡片点击 → 比赛详情，复用研究详情渲染（模块2）；
+  // 顶部追加该场策略/实验徽标，实验徽标可点跳 #/evolution。
+  await renderResearchDetail(marketId);
+  try {
+    const data = await api("/api/overview");
+    const match = (data.upcoming_matches || []).find(
+      (item) => item.market_id === marketId,
+    );
+    const badges = match?.strategy_badges || [];
+    if (!badges.length) return;
+    const toolbar = app.querySelector(".command-toolbar");
+    if (!toolbar) return;
+    const badgeRow = node("div", {
+      className: "match-detail-badges",
+      children: badges.map((badge) => {
+        const chip = node("button", {
+          className: "strategy-chip strategy-chip--link",
+          text: (modeCopy[badge.mode] || badge.mode)
+            + (badge.decision_phase ? " " + (PHASE_LABELS[badge.decision_phase] || badge.decision_phase) : "")
+            + (badge.is_experiment ? " 实验" : ""),
+          attrs: {
+            type: "button",
+            "data-mode": badge.mode,
+            "data-experiment": badge.is_experiment ? "true" : "false",
+            title: badge.strategy_id,
+          },
+        });
+        if (badge.is_experiment) {
+          chip.addEventListener("click", () => {
+            window.location.hash = "#/evolution";
+          });
+        }
+        return chip;
+      }),
+    });
+    toolbar.after(badgeRow);
+  } catch {
+    // 徽标为增强信息，失败不阻塞详情。
+  }
+}
+
 function actionRail(alerts, nextAutomationAt, workflow) {
   // i551：workflow 告警补比赛/阶段上下文；>7 天的陈旧告警折叠为历史区块。
   const groups = alertListItems(alerts, overviewWorkflows);
@@ -1184,6 +1458,10 @@ async function renderOverview() {
     const workflow = data.workflows?.[0] || null;
     overviewWorkflows = data.workflows || [];
     const refresh = manualRefreshControl(() => renderOverview());
+    // i551 比赛视角首页：页头（今日 N 场 + 下一场倒计时 + 系统状态灯）
+    // → 比赛卡片列表 → 系统动态折叠条。原 matchTimeline/策略对比
+    // 保留为卡片点击后的比赛详情入口；本页只读。
+    const matches = data.upcoming_matches || [];
     const page = [
       node("div", {
         className: "command-toolbar",
@@ -1192,15 +1470,15 @@ async function renderOverview() {
           refresh,
         ],
       }),
-      commandGrid(
-        matchTimeline(data.upcoming_matches || []),
-        actionRail(data.alerts || [], data.next_automation_at, workflow),
-      ),
+      matchdayHeader(matches, data.system_status),
+      matchdayCards(matches),
+      systemActivityPanel(data, workflow),
       accountStrip(data.account),
     ];
-    const comparison = strategyComparison(data.upcoming_matches || []);
-    if (comparison) page.push(comparison);
     app.replaceChildren(...page);
+    for (const card of app.querySelectorAll("[data-match-card]")) {
+      card.addEventListener("click", () => renderMatchDetail(card.dataset.matchCard));
+    }
     scheduleRefresh(renderOverview, 30_000);
   } catch (error) {
     if (error.name === "AbortError") return;
@@ -1939,10 +2217,6 @@ updateClock();
 window.setInterval(updateClock, 1_000);
 renderCurrentRoute();
 
-// Reusable, safe DOM primitives used by the page renderers added in later tasks.
-const OUTCOME_LABELS = { home: "主胜", draw: "平局", away: "客胜" };
-const CONFIDENCE_LABELS = { high: "高", medium: "中", low: "低" };
-const PHASE_LABELS = { T24: "T-24", T2: "T-2" };
 let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
 
 function qualityLamp(phase) {

@@ -203,10 +203,16 @@ def test_overview_command_area_uses_wide_compact_workflow_layout():
     assert "min-height: clamp(220px, 30vh, 320px)" in compact_empty_rule
     assert 'className: "next-action-band__meta"' in script
     assert 'className: "action-rail__alerts"' in script
+    # i551 比赛视角首页：卡片列表 + 系统动态折叠条替代 commandGrid 双栏。
+    # 原 commandGrid 顺序断言随旧版布局移除；新结构由
+    # test_overview_matchday 断言覆盖。
     overview_segment = script.split("async function renderOverview()", 1)[1].split(
         "async function renderPerformance()", 1
     )[0]
-    assert overview_segment.index("commandGrid(") < overview_segment.index(
+    assert overview_segment.index("matchdayHeader(") < overview_segment.index(
+        "accountStrip(data.account)"
+    )
+    assert overview_segment.index("matchdayCards(") < overview_segment.index(
         "accountStrip(data.account)"
     )
 
@@ -257,11 +263,14 @@ def test_overview_keeps_global_workflow_separate_and_labels_sections():
 
     assert "全局最近工作流 · 未与比赛绑定" in script
     assert "matchTimeline(data.upcoming_matches || [], workflow)" not in script
-    assert "actionRail(data.alerts || [], data.next_automation_at, workflow)" in script
-    assert '"aria-labelledby": "alerts-heading"' in script
-    assert '"aria-labelledby": "strategy-heading"' in script
-    assert 'id: "alerts-heading"' in script
-    assert 'id: "strategy-heading"' in script
+    # i551: workflow/alerts collapsed into systemActivityPanel details
+    assert (
+        "actionRail(data.alerts || [], data.next_automation_at, workflow)"
+        not in script
+    )
+    assert "systemActivityPanel(data, workflow)" in script
+    assert '"aria-labelledby": "system-activity-heading"' in script
+    assert 'id: "system-activity-heading"' in script
     assert 'nextRun ? beijingTime(nextRun) : "每 6 小时"' in script
     assert "基础巡检每 6 小时 · 暂无比赛专属运行" in script
     assert "尚未安排自动运行" not in script

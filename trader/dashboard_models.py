@@ -62,6 +62,27 @@ class StrategyView(DashboardModel):
     blockers: tuple[str, ...] = ()
 
 
+class ResearchStatusView(DashboardModel):
+    """Matchday card research status: two phases + latest prediction."""
+
+    t24_done: bool = False
+    t2_done: bool = False
+    predicted_top: str | None = None
+    predicted_confidence: str | None = None
+    predicted_phase: str | None = None
+
+
+class StrategyBadgeView(DashboardModel):
+    """Matchday card strategy/experiment badge (distinct strategy arm)."""
+
+    strategy_id: str
+    mode: str
+    status: str
+    decision_phase: str | None = None
+    is_experiment: bool = False
+    label: str = ""
+
+
 class UpcomingMatchView(DashboardModel):
     market_id: str
     event_id: str
@@ -71,6 +92,8 @@ class UpcomingMatchView(DashboardModel):
     quote_as_of: datetime | None
     freshness: Freshness
     strategies: tuple[StrategyView, ...] = ()
+    research: ResearchStatusView | None = None
+    strategy_badges: tuple[StrategyBadgeView, ...] = ()
 
 
 class EvidenceItemView(DashboardModel):
@@ -216,6 +239,7 @@ class OverviewView(DashboardModel):
     workflows: tuple[WorkflowView, ...]
     alerts: tuple[AlertView, ...]
     next_automation_at: datetime | None
+    system_status: str = "unknown"
 
 
 class EquityPoint(DashboardModel):

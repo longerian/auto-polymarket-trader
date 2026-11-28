@@ -44,6 +44,8 @@ from trader.dashboard_models import (
     ResearchMarketView,
     ResearchPageView,
     ResearchPhaseView,
+    ResearchStatusView,
+    StrategyBadgeView,
     StrategyView,
     UpcomingMatchView,
     WorkflowView,
@@ -175,6 +177,7 @@ class DashboardReadStore:
             next_automation_at=(
                 None if next_run is None else _parse_time(next_run["scheduled_for"])
             ),
+            system_status=self._system_status(now),
         )
 
     def performance(self, now: datetime) -> PerformanceView:
@@ -1161,9 +1164,137 @@ class DashboardReadStore:
                     )
                 ),
                 strategies=self._strategies(str(row["market_id"]), now),
+                research=self._match_research_status(str(row["market_id"])),
+                strategy_badges=self._strategy_badges(str(row["market_id"])),
             )
             for row in rows
         )
+
+    def _match_research_status(self, market_id: str) -> ResearchStatusView:
+        """i551 matchday: two-phase research completion + latest ranking.
+
+        SELECT-only projection over research_runs; the latest assessment
+        (newest created_at, tie-break by id) supplies predicted_top and
+        confidence. Same-source logic as the research module (no re-derivation
+        of quality flags here — this is card-level status only).
+        """
+        rows = self.conn.execute(
+            """
+            SELECT id, phase, created_at, assessment_json
+            FROM research_runs WHERE market_id = ?
+            ORDER BY created_at DESC, id DESC
+            """,
+            (market_id,),
+        ).fetchall()
+        phases = {str(row["phase"]) for row in rows}
+        latest = rows[0] if rows else None
+        predicted_top: str | None = None
+        predicted_confidence: str | None = None
+        predicted_phase: str | None = None
+        if latest is not None:
+            assessment = _safe_evidence(_object_json(latest["assessment_json"]))
+            ranking = _string_tuple(assessment.get("ranking"))
+            confidence = assessment.get("confidence")
+            predicted_top = ranking[0] if ranking else None
+            predicted_confidence = (
+                confidence if isinstance(confidence, str) else None
+            )
+            predicted_phase = str(latest["phase"])
+        return ResearchStatusView(
+            t24_done="T24" in phases,
+            t2_done="T2" in phases,
+            predicted_top=predicted_top,
+            predicted_confidence=predicted_confidence,
+            predicted_phase=predicted_phase,
+        )
+
+    def _strategy_badges(self, market_id: str) -> tuple[StrategyBadgeView, ...]:
+        """i551 matchday: distinct strategy arms per market with badges.
+
+        strategy_results links market_id -> distinct strategy_id; each arm is
+        parsed for version/mode from the strategies row (created_at desc so a
+        market with multiple arm generations keeps the newest row per id).
+        SELECT-only, read-only.
+        """
+        rows = self.conn.execute(
+            """
+            SELECT s.id, s.market_id, s.mode, s.status, s.decision_phase,
+                   s.created_at, s.definition_lifecycle
+            FROM strategies s
+            WHERE s.market_id = ?
+              AND EXISTS (
+                SELECT 1 FROM strategy_results sr
+                WHERE sr.strategy_id = s.id AND sr.market_id = s.market_id
+              )
+            ORDER BY s.created_at DESC, s.id DESC
+            """,
+            (market_id,),
+        ).fetchall()
+        badges = []
+        for row in rows:
+            strategy_id = str(row["id"])
+            mode = str(row["mode"])
+            decision_phase = (
+                str(row["decision_phase"])
+                if row["decision_phase"] is not None
+                else None
+            )
+            lifecycle = (
+                str(row["definition_lifecycle"])
+                if row["definition_lifecycle"] is not None
+                else None
+            )
+            is_experiment = lifecycle == "paper" or lifecycle == "shadow"
+            label_parts = [mode]
+            if decision_phase:
+                label_parts.append(decision_phase)
+            if lifecycle and lifecycle != "live":
+                label_parts.append(lifecycle)
+            badges.append(
+                StrategyBadgeView(
+                    strategy_id=strategy_id,
+                    mode=mode,
+                    status=str(row["status"]),
+                    decision_phase=decision_phase,
+                    is_experiment=is_experiment,
+                    label=" · ".join(label_parts),
+                )
+            )
+        return tuple(badges)
+
+    def _system_status(self, now: datetime) -> str:
+        """i551 matchday: green/yellow/red lamp from last-24h automation runs.
+
+        Simple deterministic rule: no runs -> unknown; >=40% failed/missed or
+        any workflow in failed/blocked state -> red; any failed/missed ->
+        yellow; otherwise green.
+        """
+        window_start = _timestamp(now - timedelta(hours=24))
+        rows = self.conn.execute(
+            """
+            SELECT status FROM automation_runs WHERE scheduled_for >= ?
+            """,
+            (window_start,),
+        ).fetchall()
+        statuses = [str(row["status"]) for row in rows]
+        failed_or_missed = sum(
+            1 for status in statuses if status in {"failed", "missed"}
+        )
+        workflow_rows = self.conn.execute(
+            "SELECT status FROM workflow_runs"
+        ).fetchall()
+        workflow_blocked = any(
+            str(row["status"]) in {"failed", "blocked"} for row in workflow_rows
+        )
+        if not statuses and not workflow_rows:
+            return "unknown"
+        if workflow_blocked or (statuses and failed_or_missed * 2 >= len(statuses)):
+            return "red"
+        if failed_or_missed:
+            return "yellow"
+        if not statuses and workflow_rows:
+            return "yellow"
+        return "green"
 
     def _strategies(
         self, market_id: str, now: datetime

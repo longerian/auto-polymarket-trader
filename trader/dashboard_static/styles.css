@@ -2059,3 +2059,171 @@ noscript {
   color: var(--review);
   font-weight: 600;
 }
+
+/* ---- i551 比赛视角首页 ---- */
+
+.matchday-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.matchday-title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  margin: var(--space-1) 0;
+}
+
+.matchday-countdown {
+  color: var(--mute);
+}
+
+.matchday-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-full);
+}
+
+.matchday-status__dot {
+  font-size: 14px;
+}
+
+.matchday-status[data-status="ready"] .matchday-status__dot { color: var(--ready); }
+.matchday-status[data-status="review"] .matchday-status__dot { color: var(--review); }
+.matchday-status[data-status="stop"] .matchday-status__dot { color: var(--stop); }
+.matchday-status[data-status="unknown"] .matchday-status__dot { color: var(--ash); }
+
+.matchday-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.match-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--surface-card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.match-card:hover,
+.match-card:focus-visible {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.match-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.match-card__league {
+  color: var(--mute);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.match-card__title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  margin: var(--space-1) 0 0;
+}
+
+.match-card__kickoff {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.match-card__kickoff time {
+  font-weight: 600;
+}
+
+.match-card__research {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.match-card__research-missing,
+.match-card__prediction--missing {
+  color: var(--stop);
+  font-weight: 600;
+  margin: 0;
+}
+
+.match-card__prediction {
+  margin: 0;
+}
+
+.match-card__strategies {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.match-card__strategies--empty {
+  color: var(--ash);
+}
+
+.strategy-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  background: var(--secondary-bg);
+  color: var(--on-secondary);
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.strategy-chip[data-experiment="true"] {
+  background: var(--review-pale);
+  color: var(--review);
+}
+
+.strategy-chip--link {
+  cursor: pointer;
+}
+
+.match-card__hint {
+  color: var(--ash);
+  font-size: 12px;
+  margin: 0;
+}
+
+.system-activity > summary {
+  cursor: pointer;
+  padding: var(--space-3) 0;
+  font-weight: 600;
+  color: var(--body);
+}
+
+.system-activity[open] > summary {
+  border-bottom: 1px solid var(--hairline-soft);
+  margin-bottom: var(--space-4);
+}
+
+.match-detail-badges {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
