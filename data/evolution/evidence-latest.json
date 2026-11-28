@@ -87,7 +87,7 @@
         ],
         "researchbench_metrics": {
           "error_count": 0,
-          "generated_at": "2026-11-24T14:00:22.800346+00:00",
+          "generated_at": "2026-11-25T14:00:29.412175+00:00",
           "pending_judge_cases": 20,
           "review_count": 425,
           "silver_count": 178,
@@ -112,7 +112,7 @@
       "shadow_version": "1.4.0",
       "status": "hold",
       "strategy_key": "football_1x2_bounded_loss",
-      "updated_at": "2026-11-24T14:00:25.696945+00:00"
+      "updated_at": "2026-11-25T14:00:52.514686+00:00"
     }
   ],
   "config_summary": {
@@ -153,17 +153,17 @@
     "hindsight_patterns_is_new": true,
     "last_proposal_timestamp": "2026-11-08T14:10:20.742237+00:00",
     "min_new_samples_required": 30,
-    "new_samples_since_last": 0,
+    "new_samples_since_last": 5,
     "recommendation": "active_shadow_exists_no_new_proposal",
     "repeating_pattern_fingerprint": null,
     "repeating_patterns_detected": [],
     "repeating_patterns_is_new": false,
     "researchbench_fingerprint": "8bfdc32147d3fc5e312afecfd29ccfa2fcf1bd8de850bf4c4caf4cff185a0665",
     "researchbench_is_new": true,
-    "resolved_sample_count": 684,
+    "resolved_sample_count": 689,
     "sufficient_evidence": false,
     "trigger_reason": [
-      "only 0 new resolved samples since last proposal (need \u226530)"
+      "only 5 new resolved samples since last proposal (need \u226530)"
     ],
     "trigger_sources": []
   },
@@ -1357,7 +1357,7 @@
         },
         "researchbench_metrics": {
           "error_count": 0,
-          "generated_at": "2026-11-24T14:00:22.800346+00:00",
+          "generated_at": "2026-11-25T14:00:29.412175+00:00",
           "pending_judge_cases": 20,
           "review_count": 425,
           "silver_count": 178,
@@ -4505,7 +4505,7 @@
     ],
     "silver_provenance": "data/research-bench/silver"
   },
-  "resolved_sample_count": 684,
+  "resolved_sample_count": 689,
   "skipped_inactive_experiments": [],
   "strategy_keys": [
     "football_1x2_bounded_loss"
@@ -4543,8 +4543,8 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.612573,
-      "hits": 419,
+      "hit_rate": 0.612482,
+      "hits": 422,
       "league_breakdown": {
         "bra": 28,
         "bun": 71,
@@ -4555,11 +4555,11 @@
         "mex": 19,
         "mls": 34,
         "sea": 92,
-        "ucl": 81,
+        "ucl": 86,
         "uel": 93
       },
       "lifecycle": "live",
-      "samples": 684,
+      "samples": 689,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0.0,
       "total_pnl": 0.0,
@@ -4606,12 +4606,16 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.0,
-      "hits": 0,
-      "samples": 0,
+      "hit_rate": 0.6,
+      "hits": 3,
+      "league_breakdown": {
+        "ucl": 5
+      },
+      "lifecycle": "shadow",
+      "samples": 5,
       "strategy_key": "football_1x2_bounded_loss",
-      "total_cost": 0.0,
-      "total_pnl": 0.0,
+      "total_cost": 0,
+      "total_pnl": 0,
       "version": "1.4.0"
     }
   ],
