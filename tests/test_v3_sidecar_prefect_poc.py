@@ -11949,11 +11949,11 @@ _V3_06H_FLOW_ENTRYPOINT_ATTR = (
 #: reconciliation row).
 _V3_06H_PORT_MODE = "spawn_provider_reconciliation"
 
-#: The fixed rejected disposition classification literal of the frozen
+#: The fixed appended disposition classification literal of the frozen
 #: c4b3a disposition vocabulary (mirrored as a literal because no
 #: parent process imports the c4b3a application module) — the first
 #: safe field of the 06H tuple.
-_V3_06H_REJECTED_DISPOSITION = "rejected"
+_V3_06H_APPENDED_DISPOSITION = "appended"
 
 #: The fixed rejected state classification literal of the frozen c4b3a
 #: observation-state vocabulary (mirrored as a literal because no
@@ -20558,7 +20558,7 @@ async def _main():
                     observation_id,
                 ) = reconciliation_result
                 if (
-                    reconciliation_disposition != "rejected"
+                    reconciliation_disposition != "appended"
                     or observation_state != "rejected"
                     or not reconciliation_attempt_id.startswith(
                         _V3_06F_ATTEMPT_ID_PREFIX
@@ -22873,7 +22873,7 @@ def _run_v3_06a_typed_port_scenario(
             "observation_id",
         }
         assert provider_reconciliation_observation["disposition"] == (
-            _V3_06H_REJECTED_DISPOSITION
+            _V3_06H_APPENDED_DISPOSITION
         )
         assert provider_reconciliation_observation[
             "observation_state"
@@ -25460,7 +25460,7 @@ def test_v3_06h_spawn_provider_reconciliation_rejects_once_without_second_spawn(
     # honest cross-boundary contract is the one durable authorization
     # granting the one provider invocation plus the one durable
     # rejected observation. The flow's only exposure is the fixed
-    # safe five-field classification/identifier tuple — the rejected
+    # safe five-field classification/identifier tuple — the appended
     # disposition, the durable rejected observation state, and the
     # attempt id, authorization id, and observation id — and Prefect
     # COMPLETED is operational evidence only.
