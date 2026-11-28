@@ -398,6 +398,15 @@ const actionCopy = {
   none: "无需操作",
 };
 
+const strategyNameCopy = {
+  football_1x2_bounded_loss: "足球胜平负·有界亏损（主策略）",
+  football_1x2_edge_sized: "足球胜平负·边际仓位",
+};
+
+function strategyLabel(key) {
+  return strategyNameCopy[key] || key;
+}
+
 const modeCopy = {
   conservative: "保守",
   balanced: "平衡",
@@ -2204,7 +2213,7 @@ function decimalText(value) {
 
 function paperVersionBadge(strategy) {
   return statusBadge(
-    `${strategy.strategy_key === "unknown" ? "未知" : strategy.strategy_key} v${strategy.strategy_version} · ${strategy.mode} · ${strategy.phase}`,
+    `${strategy.strategy_key === "unknown" ? "未知" : strategyLabel(strategy.strategy_key)} v${strategy.strategy_version} · ${strategy.mode} · ${strategy.phase}`,
     "live",
   );
 }
