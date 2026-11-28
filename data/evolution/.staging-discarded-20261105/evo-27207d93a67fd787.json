@@ -1,0 +1,29 @@
+{
+  "snapshot_id": "evo-27207d93a67fd787",
+  "synthesis": {
+    "persistent_patterns": [
+      {
+        "description": "Standard tier (top_probability 0.42-0.55) remains weaker than strong tier (>=0.55): live 1.1.1 window paired eval (200 pairs, 2026-10-08..2026-11-02) standard 62.7% hit vs strong 71.2%; this is the same pattern that underpinned promoted proposal evo-20261104-001 (minimum_top_probability 0.42->0.45)."
+      },
+      {
+        "description": "Bundesliga is the only persistently negative league in the live window: bun 27 paired samples, 48.1% hit rate, -3.79 cumulative return, 4.62 drawdown (vs epl 57.9%, fl1 77.3%, lal 77.8%, sea 70.3%, ucl 67.7%, uel 73.0%)."
+      },
+      {
+        "description": "Retired v1.3.0 shadow (minimum_top_gap 0.10->0.12) produced delta=0.0 on every paired metric over 200 pairs (hit rate, returns, drawdown identical to baseline), i.e. the gap change altered no actual decisions; retired with 68.6% over 207 samples."
+      },
+      {
+        "description": "Strong tier concentrates drawdown risk: strong-tier max drawdown 4.91 (125 samples) vs standard 1.81 (75 samples) in the live window, despite higher hit rate (71.2% vs 62.7%); T2 horizon drawdown 5.47 vs T24 1.42, with T24 hit rate 80.6%."
+      }
+    ],
+    "known_confounders": [
+      "The standard-vs-strong tier gap is fully explained by the promoted evo-20261104-001 fingerprint (minimum_top_probability 0.42->0.45); re-proposing it would be a duplicate fingerprint per ledger resume_decision=duplicate_fingerprint_no_new_shadow.",
+      "Bundesliga weakness overlaps the low-confidence-band issue (lesson #2/#8 lineage) and is measured on only 27 paired samples; no validated lesson distinct from L005 covers a league-specific parameter.",
+      "v1.3.0 delta=0 result means minimum_top_gap 0.12 was a no-op in practice; evidence about gap thresholds is uninformative, not negative.",
+      "Paired windows are league-composition dependent (UCL/UEL heavy in Oct window); tier/league subgroup differences may reflect calendar mix rather than stable parameter effects.",
+      "No active shadow exists, so any new parameter direction (e.g. strong_risk_multiplier or minimum_top_gap changes) has zero counterfactual support in this snapshot.",
+      "Shadow realized PnL is never fabricated; return caliber is PIT-derived, not market-execution evidence (L005 provenance constraint)."
+    ],
+    "expected_effect": "No falsifiable parameter change distinct from the promoted evo-20261104-001 fingerprint is supported by this snapshot. The only actionable pattern (weak standard tier / Bundesliga low-confidence losses) maps exactly onto minimum_top_probability 0.42->0.45, which is already promoted and pending shadow validation; emitting it again would be a duplicate. Every other observed pattern either has a no-op counterfactual (minimum_top_gap), insufficient or confounded samples (league-specific thresholds, risk multipliers), or lacks a validated lesson basis. Expected effect of a null proposal: no new shadow spawned; evidence accumulates against the already-promoted 0.45 shadow test."
+  },
+  "proposal": null
+}

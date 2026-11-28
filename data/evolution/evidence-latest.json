@@ -2,273 +2,117 @@
   "active_experiments": [
     {
       "base_version": "1.1.1",
-      "created_at": "2026-10-01T13:08:02.199040+00:00",
-      "experiment_id": "exp-69ec057dae14a186",
-      "falsification": "Reject if paired decision cumulative return regresses vs baseline 1.1.1 over the required shadow sample window (>=30 new paired samples), or paired hit rate drops more than 2pp.",
-      "hypothesis": "Raising minimum_top_gap from 0.10 to 0.12 filters ambiguous near-coinflip markets (the dense 0.42-0.55 leading-probability band where misses concentrate, incl. weekend draw-heavy batches: lessons #2/#8/#12), reducing false-positive entries without materially cutting high-edge volume.",
+      "created_at": "2026-11-08T14:10:20.741601+00:00",
+      "experiment_id": "exp-18ab9e8544e19e45",
+      "falsification": "shadow \u7d2f\u8ba1 \u226530 \u4e2a resolved \u6837\u672c\u540e\uff1a\u547d\u4e2d\u7387\u76f8\u5bf9\u540c\u671f live v1.1.1 \u57fa\u7ebf\u63d0\u5347 <3pp \u6216\u53cd\u800c\u4e0b\u964d\uff1b\u6216\u5165\u573a\u6837\u672c\u6570\u8f83\u57fa\u7ebf\u6536\u7f29 >50% \u5bfc\u81f4\u7edf\u8ba1\u529f\u6548\u4e0d\u8db3\u2014\u2014\u4efb\u4e00\u6761\u4ef6\u6210\u7acb\u5373\u8bc1\u4f2a\u8be5\u5047\u8bbe\u5e76 retire \u8be5 shadow\u3002",
+      "hypothesis": "\u6301\u7eed\u6a21\u5f0f\uff1a232 \u4e2a\u65b0 resolved \u6837\u672c\u7a97\u53e3\u5185\uff0c\u4e24\u4e2a\u72ec\u7acb shadow \u5b9e\u9a8c\u5747\u663e\u793a\u6536\u7d27\u4e2d\u4f4e\u5e26\u5165\u573a\u8fc7\u6ee4\u63d0\u5347\u547d\u4e2d\u7387\u2014\u2014v1.2.0\uff08minimum_top_probability 0.42\u21920.45\uff0c112 \u6837\u672c\uff09hit_rate 63.4%\uff0cv1.3.0\uff08minimum_top_gap 0.10\u21920.12\uff0c207 \u6837\u672c\uff09hit_rate 68.6%\uff0c\u5747\u9ad8\u4e8e live v1.1.1 \u540c\u671f\u57fa\u7ebf 61.1-61.3%\u3002\u56e0\u679c\u5047\u8bbe\uff1a0.42-0.55 \u4e2d\u4f4e\u6982\u7387\u5e26\u53e0\u52a0\u4e0a\u4e0b\u6982\u7387\u5dee <0.12 \u7684\u6bd4\u8d5b\uff0c\u8bc1\u636e\u533a\u5206\u5ea6\u4e0d\u8db3\uff0c\u6a21\u578b\u5728\u8be5\u533a\u95f4\u7684\u9884\u6d4b\u53ef\u9760\u6027\u7cfb\u7edf\u6027\u504f\u4f4e\uff1b\u540c\u65f6\u5c0f\u5e45\u63d0\u9ad8\u6700\u4f4e\u9009\u9879\u6982\u7387\u4e0e\u6700\u4f4e\u9009\u9879\u5dee\u8ddd\u53ef\u8fc7\u6ee4\u6389\u533a\u5206\u5ea6\u6700\u5dee\u7684\u5165\u573a\uff0c\u4e14\u4e24\u9608\u503c\u4f5c\u7528\u4e8e\u540c\u4e00\u5165\u573a\u51b3\u7b56\u8def\u5f84\u3001\u7d27\u8026\u5408\u3002\u9884\u671f\u6548\u679c\uff1ashadow \u547d\u4e2d\u7387\u8f83 live \u57fa\u7ebf\u63d0\u5347 \u22653pp\uff08\u76ee\u6807\u533a\u95f4 65-68%\uff09\uff0c\u4ee3\u4ef7\u4e3a\u5165\u573a\u8986\u76d6\u7387\u4e0b\u964d\u3002\u5f53\u524d\u65e0 active shadow\uff08active_shadow_count=0\uff09\uff0c\u672c\u53d8\u66f4\u672a\u88ab\u4efb\u4f55\u73b0\u5b58\u5b9e\u9a8c\u8986\u76d6\uff08\u5355\u4e00\u9608\u503c\u7248\u672c\u5747\u5df2\u9000\u4f11\u4e14\u5176\u7cbe\u786e\u6307\u7eb9\u4e0d\u53ef\u590d\u7528\uff09\u3002",
       "last_evaluation": {
-        "baseline_eval": null,
-        "candidate_eval": null,
+        "baseline_eval": {
+          "false_veto_rate": null,
+          "pass_rate": 1.0,
+          "passed": true,
+          "strategy_key": "football_1x2_bounded_loss",
+          "version": "1.1.1",
+          "veto_precision": null,
+          "veto_recall": null
+        },
+        "candidate_eval": {
+          "false_veto_rate": null,
+          "pass_rate": 1.0,
+          "passed": true,
+          "strategy_key": "football_1x2_bounded_loss",
+          "version": "1.4.0",
+          "veto_precision": null,
+          "veto_recall": null
+        },
         "checks": {
-          "baseline_eval_present": false,
-          "baseline_eval_provenance": false,
-          "candidate_eval_hard_pass": false,
-          "candidate_eval_present": false,
-          "candidate_eval_provenance": false,
-          "confidence_tier": true,
+          "baseline_eval_present": true,
+          "baseline_eval_provenance": true,
+          "candidate_eval_hard_pass": true,
+          "candidate_eval_present": true,
+          "candidate_eval_provenance": true,
+          "confidence_tier": false,
           "coverage_evidence_available": false,
+          "eval_pass_rate_non_regression": true,
           "lineage_integrity": true,
           "paired_cumulative_return_non_regression": true,
           "paired_drawdown_non_regression": true,
           "paired_hit_rate_non_regression": true,
-          "paired_sample_size": true,
-          "return_caliber_complete": true
+          "paired_sample_size": false,
+          "return_caliber_complete": false
         },
-        "confidence_tier": "low_confidence",
+        "confidence_tier": "insufficient",
         "evidence_gaps": [
-          "candidate_eval_missing",
-          "baseline_eval_missing",
           "researchbench_metrics_unavailable",
           "clv_status: unavailable/not_authoritative",
+          "paired_sample_count_insufficient",
           "coverage_metric_unavailable: authoritative recommendation/decision source not persisted",
-          "researchbench_vetobench_unavailable"
+          "candidate_eval_bound",
+          "baseline_eval_bound",
+          "researchbench_bound"
         ],
         "mutation_performed": false,
         "outcome": "HOLD",
         "overall": {
-          "baseline_cumulative_return": 2.49,
-          "baseline_hit_rate": 0.695652,
-          "baseline_max_drawdown": 3.36,
-          "baseline_mean_return": 0.05413,
-          "baseline_median_return": 0.315,
-          "caliber_coverage": 1.0,
+          "baseline_cumulative_return": 0.0,
+          "baseline_hit_rate": 0.0,
+          "baseline_max_drawdown": 0.0,
+          "baseline_mean_return": null,
+          "baseline_median_return": null,
+          "caliber_coverage": null,
           "caliber_invalid": 0,
           "caliber_invalid_reasons": [],
-          "caliber_total": 46,
-          "caliber_valid": 46,
+          "caliber_total": 0,
+          "caliber_valid": 0,
           "coverage_rate": null,
           "delta_cumulative_return": 0.0,
           "delta_hit_rate": 0.0,
           "delta_max_drawdown": 0.0,
-          "delta_mean_return": 0.0,
-          "delta_median_return": 0.0,
-          "metrics_status": "ok",
+          "delta_mean_return": null,
+          "delta_median_return": null,
+          "metrics_status": "unavailable",
           "no_trade_rate": null,
-          "sample_count": 46,
-          "shadow_cumulative_return": 2.49,
-          "shadow_hit_rate": 0.695652,
-          "shadow_max_drawdown": 3.36,
-          "shadow_mean_return": 0.05413,
-          "shadow_median_return": 0.315
+          "sample_count": 0,
+          "shadow_cumulative_return": 0.0,
+          "shadow_hit_rate": 0.0,
+          "shadow_max_drawdown": 0.0,
+          "shadow_mean_return": null,
+          "shadow_median_return": null
         },
-        "pair_count": 46,
+        "pair_count": 0,
         "reasons": [
-          "candidate_eval_present",
-          "baseline_eval_present",
-          "candidate_eval_provenance",
-          "baseline_eval_provenance",
-          "candidate_eval_hard_pass"
+          "paired_sample_size",
+          "confidence_tier",
+          "return_caliber_complete"
         ],
-        "researchbench_metrics": null,
-        "subgroup_leagues": {
-          "bun": {
-            "baseline_cumulative_return": -1.56,
-            "baseline_hit_rate": 0.5,
-            "baseline_max_drawdown": 3.67,
-            "baseline_mean_return": -0.156,
-            "baseline_median_return": -0.15,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 10,
-            "caliber_valid": 10,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 10,
-            "shadow_cumulative_return": -1.56,
-            "shadow_hit_rate": 0.5,
-            "shadow_max_drawdown": 3.67,
-            "shadow_mean_return": -0.156,
-            "shadow_median_return": -0.15
-          },
-          "epl": {
-            "baseline_cumulative_return": -0.65,
-            "baseline_hit_rate": 0.4,
-            "baseline_max_drawdown": 1.04,
-            "baseline_mean_return": -0.13,
-            "baseline_median_return": -0.46,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 5,
-            "caliber_valid": 5,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 5,
-            "shadow_cumulative_return": -0.65,
-            "shadow_hit_rate": 0.4,
-            "shadow_max_drawdown": 1.04,
-            "shadow_mean_return": -0.13,
-            "shadow_median_return": -0.46
-          },
-          "fl1": {
-            "baseline_cumulative_return": 1.15,
-            "baseline_hit_rate": 0.777778,
-            "baseline_max_drawdown": 1.06,
-            "baseline_mean_return": 0.127778,
-            "baseline_median_return": 0.32,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 9,
-            "caliber_valid": 9,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 9,
-            "shadow_cumulative_return": 1.15,
-            "shadow_hit_rate": 0.777778,
-            "shadow_max_drawdown": 1.06,
-            "shadow_mean_return": 0.127778,
-            "shadow_median_return": 0.32
-          },
-          "lal": {
-            "baseline_cumulative_return": 2.31,
-            "baseline_hit_rate": 1.0,
-            "baseline_max_drawdown": 0.0,
-            "baseline_mean_return": 0.28875,
-            "baseline_median_return": 0.31,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 8,
-            "caliber_valid": 8,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 8,
-            "shadow_cumulative_return": 2.31,
-            "shadow_hit_rate": 1.0,
-            "shadow_max_drawdown": 0.0,
-            "shadow_mean_return": 0.28875,
-            "shadow_median_return": 0.31
-          },
-          "sea": {
-            "baseline_cumulative_return": 1.24,
-            "baseline_hit_rate": 0.714286,
-            "baseline_max_drawdown": 1.15,
-            "baseline_mean_return": 0.088571,
-            "baseline_median_return": 0.345,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 14,
-            "caliber_valid": 14,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 14,
-            "shadow_cumulative_return": 1.24,
-            "shadow_hit_rate": 0.714286,
-            "shadow_max_drawdown": 1.15,
-            "shadow_mean_return": 0.088571,
-            "shadow_median_return": 0.345
-          }
+        "researchbench_metrics": {
+          "error_count": 0,
+          "generated_at": "2026-11-24T14:00:22.800346+00:00",
+          "pending_judge_cases": 20,
+          "review_count": 425,
+          "silver_count": 178,
+          "strategy_key": "football_1x2_bounded_loss",
+          "version": "1.4.0"
         },
-        "subgroup_t2": {
-          "baseline_cumulative_return": 1.78,
-          "baseline_hit_rate": 0.677419,
-          "baseline_max_drawdown": 1.94,
-          "baseline_mean_return": 0.057419,
-          "baseline_median_return": 0.32,
-          "caliber_coverage": 1.0,
-          "caliber_invalid": 0,
-          "caliber_invalid_reasons": [],
-          "caliber_total": 31,
-          "caliber_valid": 31,
-          "coverage_rate": null,
-          "delta_cumulative_return": 0.0,
-          "delta_hit_rate": 0.0,
-          "delta_max_drawdown": 0.0,
-          "delta_mean_return": 0.0,
-          "delta_median_return": 0.0,
-          "metrics_status": "ok",
-          "no_trade_rate": null,
-          "sample_count": 31,
-          "shadow_cumulative_return": 1.78,
-          "shadow_hit_rate": 0.677419,
-          "shadow_max_drawdown": 1.94,
-          "shadow_mean_return": 0.057419,
-          "shadow_median_return": 0.32
-        },
-        "subgroup_t24": {
-          "baseline_cumulative_return": 0.71,
-          "baseline_hit_rate": 0.733333,
-          "baseline_max_drawdown": 1.42,
-          "baseline_mean_return": 0.047333,
-          "baseline_median_return": 0.28,
-          "caliber_coverage": 1.0,
-          "caliber_invalid": 0,
-          "caliber_invalid_reasons": [],
-          "caliber_total": 15,
-          "caliber_valid": 15,
-          "coverage_rate": null,
-          "delta_cumulative_return": 0.0,
-          "delta_hit_rate": 0.0,
-          "delta_max_drawdown": 0.0,
-          "delta_mean_return": 0.0,
-          "delta_median_return": 0.0,
-          "metrics_status": "ok",
-          "no_trade_rate": null,
-          "sample_count": 15,
-          "shadow_cumulative_return": 0.71,
-          "shadow_hit_rate": 0.733333,
-          "shadow_max_drawdown": 1.42,
-          "shadow_mean_return": 0.047333,
-          "shadow_median_return": 0.28
-        }
+        "subgroup_leagues": {},
+        "subgroup_t2": null,
+        "subgroup_t24": null
       },
-      "last_evaluation_hash": "0d9616c91b79cd5d978ba8f231d3ac4d64443d1522abaca6f7541f36da559d8a",
+      "last_evaluation_hash": "f4564785ff97db8cff4db31aa0fc575822d926ff45a362111b1c15f3bf357d25",
       "last_notification": null,
       "last_notified_hash": null,
-      "paired_samples": 46,
+      "paired_samples": 0,
       "parameter_changes": {
-        "minimum_top_gap": "0.12"
+        "minimum_top_gap": "0.12",
+        "minimum_top_probability": "0.45"
       },
-      "proposal_fingerprint": "69ec057dae14a186f22ee5c417764fd1ac683d6b668f1760a8ec47b10b2a02e5",
-      "proposal_id": "evo-20261001-001",
-      "sample_tier": "low_confidence",
-      "shadow_version": "1.3.0",
+      "proposal_fingerprint": "18ab9e8544e19e45bf2055bc59ab3a5af080851ae33a3dc8438ff443f893675d",
+      "proposal_id": "evo-20261108-001",
+      "sample_tier": "insufficient",
+      "shadow_version": "1.4.0",
       "status": "hold",
       "strategy_key": "football_1x2_bounded_loss",
-      "updated_at": "2026-10-13T14:22:42.694304+00:00"
+      "updated_at": "2026-11-24T14:00:25.696945+00:00"
     }
   ],
   "config_summary": {
@@ -289,59 +133,66 @@
       {
         "key": "football_1x2_bounded_loss",
         "lifecycle": "shadow",
-        "version": "1.3.0"
+        "version": "1.4.0"
       }
     ]
   },
   "eval_results": [],
   "evolution_review": {
     "active_shadow_count": 1,
-    "eval_failure_fingerprint": "41f7c5eff679a5df7caf718af531e3aef2188abd6e2f9e16d56714d5d2745cd8",
+    "eval_failure_fingerprint": "4a12a1f01daccb2f8e023617541d8ff96cf3711198c17d4d9a34635af06c447e",
     "eval_failures_detected": [
       {
         "name": "production_latest",
-        "pass_rate": 0.9,
+        "pass_rate": 0.8,
         "version": "unknown"
       }
     ],
     "eval_failures_is_new": true,
-    "hindsight_pattern_fingerprint": "354fe33543e3acabff7a8f4acdf2e9e489fa72da6eedb077a4983bdc18a62bc4",
+    "hindsight_pattern_fingerprint": "0a6c3ef364b7f4f04ef586bcbea0d3d4b6ea7c42b6e603bb898b96ce1ec60b75",
     "hindsight_patterns_is_new": true,
-    "last_proposal_timestamp": "2026-10-01T13:08:02.199276+00:00",
+    "last_proposal_timestamp": "2026-11-08T14:10:20.742237+00:00",
     "min_new_samples_required": 30,
-    "new_samples_since_last": 57,
+    "new_samples_since_last": 0,
     "recommendation": "active_shadow_exists_no_new_proposal",
     "repeating_pattern_fingerprint": null,
     "repeating_patterns_detected": [],
     "repeating_patterns_is_new": false,
-    "researchbench_fingerprint": "a7765d771dd12c344e26b7b9f1e138d35ae2441422a92b722dd7cd88005a8628",
+    "researchbench_fingerprint": "8bfdc32147d3fc5e312afecfd29ccfa2fcf1bd8de850bf4c4caf4cff185a0665",
     "researchbench_is_new": true,
-    "resolved_sample_count": 494,
+    "resolved_sample_count": 684,
     "sufficient_evidence": false,
     "trigger_reason": [
-      "57 new resolved samples since last similar proposal (need \u226530)"
+      "only 0 new resolved samples since last proposal (need \u226530)"
     ],
     "trigger_sources": []
   },
   "hindsight_patterns": {
-    "attribution_count": 19,
+    "attribution_count": 60,
     "available": true,
     "provenance": "data/hindsight-gaps/attributions",
     "signal_category_breakdown": {
       "\u672a\u67e5": {
-        "count": 8,
-        "distinct_markets": 5,
+        "count": 22,
+        "distinct_markets": 12,
         "first_decision_cutoff_at": "2026-09-12T12:24:00+00:00",
-        "last_decision_cutoff_at": "2026-09-20T12:14:44+00:00",
+        "last_decision_cutoff_at": "2026-11-05T00:12:58.354077+00:00",
         "leagues": {
-          "unknown": 8
+          "unknown": 22
         },
         "market_ids": [
           "3989310",
           "4319487",
           "4319505",
           "4323343",
-          "4323357"
+          "4323357",
+          "5057123",
+          "5436896",
+          "5852322",
+          "6018718",
+          "6060389",
+          "6060674",
+          "6090801"
         ]
       },
       "\u88ab\u6df9\u6ca1": {
@@ -361,7 +212,7 @@
     "win_loss_correlation": {
       "\u672a\u67e5": {
         "loss_markets": 0,
-        "unknown_outcome_markets": 5,
+        "unknown_outcome_markets": 12,
         "win_markets": 0
       },
       "\u88ab\u6df9\u6ca1": {
@@ -393,54 +244,25 @@
         "queued": []
       },
       "validate_due": {
-        "backoff_deferred": [
-          {
-            "lesson_id": "L001",
-            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
-            "streak": 3
-          },
-          {
-            "lesson_id": "L002",
-            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
-            "streak": 3
-          },
-          {
-            "lesson_id": "L003",
-            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
-            "streak": 3
-          },
-          {
-            "lesson_id": "L004",
-            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
-            "streak": 3
-          },
-          {
-            "lesson_id": "L006",
-            "next_retry_at": "2026-11-01T13:06:10.055386+00:00",
-            "streak": 3
-          },
-          {
-            "lesson_id": "v2cal-31e3dba8c886",
-            "next_retry_at": "2026-10-18T13:07:46.178698+00:00",
-            "streak": 1
-          },
-          {
-            "lesson_id": "v2cal-3b5b1ad45518",
-            "next_retry_at": "2026-10-18T13:07:46.178698+00:00",
-            "streak": 1
-          }
+        "backoff_deferred": [],
+        "due": [
+          "L001",
+          "L002",
+          "L003",
+          "L004",
+          "L006",
+          "v2cal-3b5b1ad45518",
+          "v2cal-73e7aaf92d15"
         ],
-        "due": [],
-        "ok": true,
-        "results": [],
-        "validated": 0
+        "error": "RegistryError: validation artifact data/lesson-registry/validations/L001/V004.json already exists (immutable evidence, fail-closed)",
+        "ok": true
       }
     }
   },
   "lessons_learned": {
     "available": true,
     "path": "memory/patterns/lessons-learned.md",
-    "summary": "# Lessons Learned \u2014 Polymarket Trader\n\n> \u7edf\u8ba1\u6570\u636e\u6765\u6e90\uff1aperformance-summary CLI canonical projection\uff08trader/performance_query.py\uff09\uff0c\u975e AI \u4f30\u7b97\u3002\n> \u6700\u8fd1\u66f4\u65b0\uff1a2026-10-14 21:1x \u5317\u4eac\u65f6\u95f4\uff0821:00 run\uff1acanonical 323 \u5e02\u573a/190 \u547d\u4e2d 58.8%\uff1b\u4eca\u65e5\u6b27\u51a0 MD \u6279 9 \u5e02\u573a 6 \u4e2d 3 \u9519\uff1bhindsight drain 3\uff1a5009006 \u6d88\u8d39\uff08execution_of_known_risk\uff09\u30015009117/5009062 promote exit 4 schema \u8fdd\u89c4\u7559 pending\uff1bpending 11\uff09\n\n## \u26a0\ufe0f \u6570\u636e\u6e90\u91cd\u5927\u4e8b\u4ef6\uff082026-08-29 \u8bb0\u5f55\uff09\n\n- **live DB\uff08data/trader.db\uff09\u4e8e 2026-08-28 21:45 \u88ab\u91cd\u7f6e**\uff08`data/apol-data-bak/`\uff0c\u542b `data-aside-112` \u5907\u4efd\u76ee\u5f55\uff09\uff1a\u5f53\u524d live \u5e93 strategy_results \u4ec5 1 \u6761\uff088/28 AC Milan \u4e3b\u80dc \u2705\uff09\n- **\u5b8c\u6574\u5386\u53f2\u4fdd\u7559\u5728** `data/apol-data-bak/data-aside-112/trader.db`\uff08266 \u6761 / 138 \u4e2d\uff0cresolved_at \u2264 2026-08-27T23:09Z\uff09\n- \u672c\u6587\u4ef6\u5386\u53f2\u7edf\u8ba1\uff08\u4e0b\u8868\"\u91cd\u7f6e\u524d\u5feb\u7167\"\u5217\uff09\u6765\u81ea\u8be5\u5907\u4efd\u5e93\u7684\u805a\u5408\u67e5\u8be2\uff1blive \u5217\u4e3a\u91cd\u7f6e\u540e\u771f\u5b9e\u503c\n- **\u5f85\u529e**\uff1a\u786e\u8ba4\u91cd\u7f6e\u610f\u56fe\uff08issue \u5f52\u6863 or \u4e8b\u6545\uff09\uff1beval-traces / research-bench \u72b6\u6001\u76ee\u5f55\u540c\u6279\u88ab\u6e05\u7a7a\uff0c\u5df2\u4ece\u5907\u4efd\u6062\u590d adjudication-state.json\n\n## \ud83d\udcc8 \u80dc\u7387\u8ffd\u8e2a\uff08canonical projection\uff09\n\n| \u6307\u6807 | \u91cd\u7f6e\u524d\u5feb\u7167\uff08apol-data-bak \u5e93\uff09 | live DB\uff08canonical projection\uff09 |\n|---|---|---|\n| \u7d2f\u8ba1\u7b56\u7565\u7ed3\u679c | 266 \u6761 | 323 distinct markets\uff08T2 237 / T24 86\uff09 |\n| \u7d2f\u8ba1\u547d\u4e2d | 138 \u6761 | 190 |\n| \u7b56\u7565\u7ea7\u80dc\u7387 | 51.9% | 58.8% |\n| \u6bd4\u8d5b\u7ea7\u80dc\u7387 | 52.5% | 58.8% |\n| paper_settled | 23 \u6761\uff08-$10.32\uff09 | 264 \u7b14\uff08+34.20 USD\uff0cexecuted_cost 1574.46\uff1b\u53e6\u6392\u9664 8 \u7b14\u91cd\u590d\u7ed3\u7b97 -5.04\uff09 |\n\n**live canonical \u5206\u8054\u8d5b\u8981\u70b9\uff08performance-summary 2026-10-14 canonical live 1.1.1 \u53e3\u5f84 T2+T24 \u5408\u5e76\uff09\uff1a**\n- \u5f3a\u52bf\uff1aucl 44 \u6837\u672c 32 \u4e2d\uff0872.7%\uff0c\u672c\u6279 +9 \u81ea 74.3% \u56de\u843d\uff0c\u4ecd >70%\uff09\uff1bkor 4/3\uff08\u5c0f\u6837\u672c\uff09\n- \u4e2d\u6e38\u504f\u5f3a\uff1alal 85 \u6837\u672c 59 \u4e2d\uff0869.4%\uff09\uff1bsea 65 \u6837\u672c 45 \u4e2d\uff0869.2%\uff09\uff1buel 43 \u6837\u672c 26 \u4e2d\uff0860.5%\uff09\uff1bfl1 57 \u6837\u672c 34 \u4e2d\uff0859.6%\uff09\uff1bbun 50 \u6837\u672c 29 \u4e2d\uff0858.0%\uff09\n- \u4e2d\u6e38\uff1a\u2014\n- \u504f\u5f31\uff1a**epl 65 \u6837\u672c 31 \u4e2d\uff0847.7%\uff09**\uff1bmls 34 \u6837\u672c 16 \u4e2d\uff0847.1%\uff09\uff1bmex 19 \u6837\u672c 9 \u4e2d\uff0847.4%\uff09\uff1bbra 28 \u6837\u672c 10 \u4e2d\uff0835.7%\uff09\n\n**\u8fd1 3 \u65e5\u65f6\u95f4\u5206\u5e03**\uff08resolved_at\uff0cUTC\uff09\uff1a\n- 2026-10-11~13\uff1a\u89c1\u5bf9\u5e94\u65e5\u62a5\uff0810/12 \u5468\u65e5\u6279 7/10\u300110/13 \u665a\u6279 1/2\uff09\n- 2026-10-14\uff1a\u7ed3\u7b97 10/13 \u6b27\u51a0 MD \u6279 9 \u5e02\u573a 6 \u4e2d 3 \u9519\uff08Galatasaray/Villarreal/Leipzig/Atl\u00e9tico/Arsenal \u2705\uff1bSabah-Slavia 0.52 \u274c\u3001Inter-Brugge 0.79 \u274c\u3001Viking-Bayern 0.88 \u274c\uff09\n- \u5f85 resolve\uff1a4182985\uff089/15 \u9057\u7559\uff0c\u7b2c 29 \u5929\uff09\u30015184018\u30015158638\uff08edge-sized-v2\uff09\u53ca 10/14 \u65b0\u5355 13 \u7b14\n\n**\u76ee\u6807**: \u4e09\u95e8\u79d1\u5b66\u76ee\u6807\uff08\u8dd1\u8d62\u5e02\u573a\u70ed\u95e8\u57fa\u51c6 / \u8d39\u540e\u671f\u671b\u4e3a\u6b63 / \u6821\u51c6\uff09+ 70% \u53c2\u8003\u7ebf\uff1blive canonical \u5f53\u524d 58.8%\uff0c\u5dee\u8ddd -11.2pp\uff1b**vs \u5e02\u573a\u70ed\u95e8\u57fa\u51c6 58.8%\uff0c\u8d85\u989d 0.0pp**\n\n---\n\n## \ud83d\udd11 \u89c2\u5bdf\u6027\u6559\u8bad (Observational Lessons)\n\n> \u26a0\ufe0f **\u4ee5\u4e0b\u4e3a\u89c2\u5bdf\u6027\u8bb0\u5f55\uff0c\u975e\u751f\u4ea7\u89c4\u5219\u3002\u4efb\u4f55\u7b56\u7565\u53d8\u66f4\u5fc5\u987b\u901a\u8fc7 shadow/paper \u2192 eval \u2192 \u4eba\u5de5\u5ba1\u6279\u6d41\u7a0b\u3002DO NOT APPLY TO LIVE.**\n\n### 1. \u5df4\u7532\u5e73\u5c40\u662f\u7cfb\u7edf\u6027\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- \u5df4\u7532\u6574\u4f53\u5e73\u5c40\u7387\u7ea6 33%\uff08\u5c0f\u6837\u672c\u89c2\u5bdf\uff09\uff1b\u4e2d\u6e38vs\u4e2d\u4e0b\u6e38\u5bf9\u51b3\u5c24\u5176\u5bb9\u6613\u5e73\u5c40\n- **\u89c2\u5bdf\u5047\u8bbe**: \u5f53\u53cc\u65b9\u8d5b\u5b63\u5e73\u5c40\u7387\u5747 >30% \u65f6\uff0c\u53ef\u80fd\u9700\u8981\u63d0\u9ad8\u5165\u573a\u95e8\u69db\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 1.5 \u6b27\u51a0\u6dd8\u6c70\u8d5b\u5e73\u5c40\u98ce\u9669\uff08\u89c2\u5bdf\uff1b2026-09-09 \u4fee\u6b63\uff09\n- \u4e24\u56de\u5408\u5236\u6dd8\u6c70\u8d5b\u5e73\u5c40/\u51b7\u95e8\u6982\u7387\u663e\u8457\u9ad8\u4e8e\u8054\u8d5b\uff08Lyon \u6b21\u56de\u5408\u4e3b\u8d1f Fenerbah\u00e7e \u7b49\uff09\n- **\u4fee\u6b63**\uff1a\u6b27\u51a0\u8054\u8d5b\u9636\u6bb5\uff08\u5355\u573a Swiss \u6a21\u578b\uff09\u6837\u672c 72.7%\uff0c8/27 \u9644\u52a0\u8d5b\u51b7\u95e8\u671f\u4e3b\u8981\u6765\u81ea\u4e24\u56de\u5408\u5236\uff1b0.43 \u95e8\u69db\u89c2\u5bdf\u671f\u7ee7\u7eed\n\n### 2. \u4f4e\u6982\u7387\u533a\u95f4\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- 0.45 \u533a\u95f4\u7684\u9884\u6d4b\u53ef\u9760\u6027\u5b58\u7591\uff1b**\u89c2\u5bdf\u5047\u8bbe**: 0.50 \u4ee5\u4e0b\u6982\u7387\u53ef\u80fd\u4e0d\u9002\u5408\u5165\u573a\uff08\u5f85\u66f4\u5927\u6837\u672c\u9a8c\u8bc1\uff09\n- 9/5 \u6279\u6b21\uff1aNewcastle 0.46 \u274c\u3001Fiorentina 0.42 \u274c\u3001Fulham 0.44 \u274c\u3001Nice 0.46 \u274c\uff1b9/11 Union Berlin 0.43 \u274c\uff1b9/12 \u6279\u6b21 0.42-0.55 \u5e26\u5bc6\u96c6 miss\uff1b9/13 \u53cd\u4f8b\uff1aLevante-Barcelona 0.84 \u2705\u3001Real Sociedad-Atl\u00e9tico 0.45 \u2705\n- **9/21 \u6279\u8bc1\u636e**\uff1a\u4e2d\u4f4e\u5e26\u5bc6\u96c6 miss \u518d\u73b0\u2014\u2014Fiorentina-Napoli 0.44 \u274c\u3001Nice-Lille 0.44 \u274c\u3001Fulham-Man Utd 0.49 \u274c\u3001Schalke-Elversberg 0.50 \u274c\u3001Frosinone-Como 0.65 \u274c\u3001Paderborn-Hoffenheim 0.57 \u274c\uff1b\u547d\u4e2d\u4fa7 Bournemouth-Liverpool 0.43 \u2705\u3001Getafe 0.48 \u2705 \u8bf4\u660e\u4ecd\u5c5e\"\u4e2d\u5e26+\u5bf9\u624b\u8d28\u91cf\"\u7ec4\u5408\u95ee\u9898\u800c\u975e\u5355\u7eaf\u6982\u7387\u5e26\n- **2026-10-13 \u8bc1\u636e**\uff1aCoventry-Newcastle pick away 0.46 \u274c\uff08\u4f4e\u5e26\u5ba2\u80dc\u518d miss\uff09\uff1b\u8be5\u89c2\u5bdf\u5df2\u4f5c\u4e3a hypothesis \u4f9d\u636e\u8fdb\u5165 shadow v1.3.0\uff08minimum_top_gap 0.10\u21920.12\uff09\n- **2026-10-14 \u8bc1\u636e**\uff1aSabah-Slavia pick away 0.52 \u274c\uff08\u6b27\u6218\u4e2d\u4f4e\u5e26\u5ba2\u80dc miss \u518d +1\uff09\n\n### 3. K\u8054\u8d5b\u89c2\u5bdf\u671f\n- \u7194\u65ad\u5df2\u89e3\u9664\uff088/26\uff09\uff1bcanonical 4 \u6837\u672c 3 \u4e2d\uff0875.0%\uff09\uff0c\u5c0f\u6837\u672c\uff0c\u7ef4\u6301 0.45 \u9ad8\u95e8\u69db\u89c2\u5bdf\n\n### 4. \u9ad8\u6982\u7387\u533a\u95f4\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- 0.60+ \u533a\u95f4\u5c0f\u6837\u672c\u53ef\u9760\uff0c\u4f46\u6b27\u6218/\u8c6a\u95e8\u9ad8\u6982\u7387\u2260\u786e\u5b9a\u6027\uff08\u7ea2\u661f 0.81 \u274c\u3001PSG \u5e73\u96f7\u6069 \u274c\u3001Chelsea home 0.81 \u274c\uff09\n- 9/13 \u53cd\u4f8b\uff1aBayern away 0.85 \u2705\u3001Man City \u5fb7\u6bd4\u5ba2\u80dc \u2705\u3001Barcelona \u5ba2\u80dc \u2705\n- **10/13 hindsight \u8bc1\u636e\uff085009049 Augsburg-Bayern 2-2\uff09**\uff1a0.84 away \u9ad8\u6982\u7387 miss\u2014\u2014\u5fb7\u7532\u5386\u53f2\u6700\u5feb\u8fdb\u7403\uff088.4 \u79d2 Neuer \u5f00\u7403\u5931\u8bef\uff09+ VAR \u8d8a\u4f4d\u53d6\u6d88\u6273\u5e73 + Kane \u4e2d\u6963\uff0c\u7eaf\u6bd4\u8d5b\u65b9\u5dee\uff0c\u65e0\u8d5b\u524d\u53ef\u77e5\u4fe1\u53f7\n- **10/14 \u65b0\u8bc1\u636e\uff08\u53cc miss\uff09**\uff1aInter-Brugge 0.79 home \u274c\uff08\u5ba2\u80dc\u7206\u51b7\uff09+ Viking-Bayern 0.88 away \u274c\uff08\u5e73\u5c40\uff0cBayern \u8fde\u7eed\u7b2c\u4e8c\u573a draw miss\uff09\u2014\u2014\u9ad8\u6982\u7387 miss \u672c\u6279\u96c6\u4e2d\u51fa\u73b0\uff0c\u5f85 3a drain \u5b9a\u5206\u7c7b\uff1b**Bayern \u6b27\u6218 MD \u5468\u8f6e\u6362/\u8d5b\u7a0b\u62e5\u585e\u5e94\u4f5c\u4e3a T-2 lineup \u5fc5\u67e5\u9879\u52a0\u6743\u6838\u5bf9**\uff08\u4e0e #7 \u4ea4\u53c9\uff09\n- \u8c6a\u95e8\u8f6e\u6362\u5e45\u5ea6\uff08\u5468\u4e2d\u6b27\u6218\u540e\uff09\u4ecd\u662f T-2 lineup \u786e\u8ba4\u65f6\u7684\u5fc5\u67e5\u9879\uff089/12 Liverpool 0-0 \u6559\u8bad\uff09\n\n### 5. MLS \u4e2d\u6e38\u5bf9\u51b3\u5e73\u5c40/\u51b7\u95e8\u9ad8\u53d1\uff08\u89c2\u5bdf\uff09\n- \u5e73\u5c40\u4ecd\u662f\u6700\u5927\u6740\u624b\uff1b**\u89c2\u5bdf\u5047\u8bbe**: \u53cc\u65b9\u79ef\u5206\u5dee\u8ddd<10\u5206\u4e14\u5747\u5904\u5b63\u540e\u8d5b\u8fb9\u7f18\u65f6\u63d0\u9ad8\u95e8\u69db\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 6. \u4e3b\u573a\u9b54\u5492 vs \u5ba2\u573a\u72b6\u6001\u70ed\u5ea6\u51b2\u7a81\uff08\u89c2\u5bdf\uff09\n- **\u89c2\u5bdf\u5047\u8bbe**: research \u6a21\u677f\u589e\u52a0\"\u5386\u53f2\u4ea4\u950b\u4e3b\u573a\u4e0d\u8d25\"\u4fe1\u53f7\u6743\u91cd\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 7. \u591a\u7ebf\u4f5c\u6218\u8f6e\u6362\u4e0d\u786e\u5b9a\u6027\uff08\u89c2\u5bdf\uff09\n- **\u89c2\u5bdf\u5047\u8bbe**: \u5bc6\u96c6\u8d5b\u7a0b\uff08<3\u5929\u4f11\u606f\uff09\u573a\u666f\u964d\u4f4e confidence\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n- 9/5 \u8bc1\u636e\uff1aSchalke 0-0 Bayern\uff1b9/12 \u8bc1\u636e\uff1aLiverpool 0-0 Fulham\uff1b9/13 \u5bf9\u7167\uff1aAtalanta \u6b27\u6218\u62e5\u585e \u2192 1-2 Cagliari\n- **10/13 \u5bf9\u7167**\uff1a"
+    "summary": "# Lessons Learned \u2014 Polymarket Trader\n\n> \u7edf\u8ba1\u6570\u636e\u6765\u6e90\uff1aperformance-summary CLI canonical projection\uff08trader/performance_query.py\uff09\uff0c\u975e AI \u4f30\u7b97\u3002\n> **\u6bcf\u65e5\u7edf\u8ba1\u6d3b\u8d26\u672c\u5df2\u5206\u79bb\u5230 `memory/patterns/lesson-stats.md`\uff08issue #425 \u65b9\u6848 B\uff09**\uff1a\u6700\u8fd1\u66f4\u65b0\u884c\u3001\u7d2f\u8ba1\u7edf\u8ba1\u8868\u3001\u5206\u8054\u8d5b\u8981\u70b9\u3001\u6bcf\u65e5\u7ed3\u7b97\u660e\u7ec6\u3001\u4e09\u95e8\u76ee\u6807\u5dee\u8ddd\u3001\u9489\u4f4f\u5c0f\u8282\u7684\u6bcf\u65e5\u8bc1\u636e feed \u5747\u5728\u8be5\u6587\u4ef6\u7ef4\u62a4\uff0c\u672c\u6587\u4ef6\u4e0d\u53c2\u4e0e\u6bcf\u65e5\u7edf\u8ba1\u66f4\u65b0\u3002\n\n## \u26a0\ufe0f \u6570\u636e\u6e90\u91cd\u5927\u4e8b\u4ef6\uff082026-08-29 \u8bb0\u5f55\uff09\n\n- **live DB\uff08data/trader.db\uff09\u4e8e 2026-08-28 21:45 \u88ab\u91cd\u7f6e**\uff08`data/apol-data-bak/`\uff0c\u542b `data-aside-112` \u5907\u4efd\u76ee\u5f55\uff09\uff1a\u5f53\u524d live \u5e93 strategy_results \u4ec5 1 \u6761\uff088/28 AC Milan \u4e3b\u80dc \u2705\uff09\n- **\u5b8c\u6574\u5386\u53f2\u4fdd\u7559\u5728** `data/apol-data-bak/data-aside-112/trader.db`\uff08266 \u6761 / 138 \u4e2d\uff0cresolved_at \u2264 2026-08-27T23:09Z\uff09\n- \u5386\u53f2\u7edf\u8ba1\uff08lesson-stats.md \u80dc\u7387\u8ffd\u8e2a\u8868\"\u91cd\u7f6e\u524d\u5feb\u7167\"\u5217\uff09\u6765\u81ea\u8be5\u5907\u4efd\u5e93\u7684\u805a\u5408\u67e5\u8be2\uff1blive \u5217\u4e3a\u91cd\u7f6e\u540e\u771f\u5b9e\u503c\n- **\u5f85\u529e**\uff1a\u786e\u8ba4\u91cd\u7f6e\u610f\u56fe\uff08issue \u5f52\u6863 or \u4e8b\u6545\uff09\uff1beval-traces / research-bench \u72b6\u6001\u76ee\u5f55\u540c\u6279\u88ab\u6e05\u7a7a\uff0c\u5df2\u4ece\u5907\u4efd\u6062\u590d adjudication-state.json\n\n\ud83d\udcc8 \u80dc\u7387\u8ffd\u8e2a / \u5206\u8054\u8d5b\u8981\u70b9 / \u6bcf\u65e5\u7ed3\u7b97\u660e\u7ec6 / \u4e09\u95e8\u76ee\u6807\u5dee\u8ddd\uff1a\u89c1 `memory/patterns/lesson-stats.md`\uff08\u6bcf\u65e5\u6d3b\u8d26\u672c\uff0c\u4e0d\u53c2\u4e0e lineage pin\uff09\u3002\n\n---\n\n## \ud83d\udd11 \u89c2\u5bdf\u6027\u6559\u8bad (Observational Lessons)\n\n> \u26a0\ufe0f **\u4ee5\u4e0b\u4e3a\u89c2\u5bdf\u6027\u8bb0\u5f55\uff0c\u975e\u751f\u4ea7\u89c4\u5219\u3002\u4efb\u4f55\u7b56\u7565\u53d8\u66f4\u5fc5\u987b\u901a\u8fc7 shadow/paper \u2192 eval \u2192 \u4eba\u5de5\u5ba1\u6279\u6d41\u7a0b\u3002DO NOT APPLY TO LIVE.**\n\n### 1. \u5df4\u7532\u5e73\u5c40\u662f\u7cfb\u7edf\u6027\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- \u5df4\u7532\u6574\u4f53\u5e73\u5c40\u7387\u7ea6 33%\uff08\u5c0f\u6837\u672c\u89c2\u5bdf\uff09\uff1b\u4e2d\u6e38vs\u4e2d\u4e0b\u6e38\u5bf9\u51b3\u5c24\u5176\u5bb9\u6613\u5e73\u5c40\n- **\u89c2\u5bdf\u5047\u8bbe**: \u5f53\u53cc\u65b9\u8d5b\u5b63\u5e73\u5c40\u7387\u5747 >30% \u65f6\uff0c\u53ef\u80fd\u9700\u8981\u63d0\u9ad8\u5165\u573a\u95e8\u69db\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 1.5 \u6b27\u51a0\u6dd8\u6c70\u8d5b\u5e73\u5c40\u98ce\u9669\uff08\u89c2\u5bdf\uff1b2026-09-09 \u4fee\u6b63\uff09\n- \u4e24\u56de\u5408\u5236\u6dd8\u6c70\u8d5b\u5e73\u5c40/\u51b7\u95e8\u6982\u7387\u663e\u8457\u9ad8\u4e8e\u8054\u8d5b\uff08Lyon \u6b21\u56de\u5408\u4e3b\u8d1f Fenerbah\u00e7e \u7b49\uff09\n- **\u4fee\u6b63**\uff1a\u6b27\u51a0\u8054\u8d5b\u9636\u6bb5\uff08\u5355\u573a Swiss \u6a21\u578b\uff09\u6837\u672c 60 \u573a 70.0%\uff0c8/27 \u9644\u52a0\u8d5b\u51b7\u95e8\u671f\u4e3b\u8981\u6765\u81ea\u4e24\u56de\u5408\u5236\uff1b0.43 \u95e8\u69db\u89c2\u5bdf\u671f\u7ee7\u7eed\n\n### 2. \u4f4e\u6982\u7387\u533a\u95f4\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- 0.45 \u533a\u95f4\u7684\u9884\u6d4b\u53ef\u9760\u6027\u5b58\u7591\uff1b**\u89c2\u5bdf\u5047\u8bbe**: 0.50 \u4ee5\u4e0b\u6982\u7387\u53ef\u80fd\u4e0d\u9002\u5408\u5165\u573a\uff08\u5f85\u66f4\u5927\u6837\u672c\u9a8c\u8bc1\uff09\n- 9/5 \u6279\u6b21\uff1aNewcastle 0.46 \u274c\u3001Fiorentina 0.42 \u274c\u3001Fulham 0.44 \u274c\u3001Nice 0.46 \u274c\uff1b9/11 Union Berlin 0.43 \u274c\uff1b9/12 \u6279\u6b21 0.42-0.55 \u5e26\u5bc6\u96c6 miss\uff1b9/13 \u53cd\u4f8b\uff1aLevante-Barcelona 0.84 \u2705\u3001Real Sociedad-Atl\u00e9tico 0.45 \u2705\n- **9/21 \u6279\u8bc1\u636e**\uff1a\u4e2d\u4f4e\u5e26\u5bc6\u96c6 miss \u518d\u73b0\u2014\u2014Fiorentina-Napoli 0.44 \u274c\u3001Nice-Lille 0.44 \u274c\u3001Fulham-Man Utd 0.49 \u274c\u3001Schalke-Elversberg 0.50 \u274c\u3001Frosinone-Como 0.65 \u274c\u3001Paderborn-Hoffenheim 0.57 \u274c\uff1b\u547d\u4e2d\u4fa7 Bournemouth-Liverpool 0.43 \u2705\u3001Getafe 0.48 \u2705 \u8bf4\u660e\u4ecd\u5c5e\"\u4e2d\u5e26+\u5bf9\u624b\u8d28\u91cf\"\u7ec4\u5408\u95ee\u9898\u800c\u975e\u5355\u7eaf\u6982\u7387\u5e26\n- **\u5df2\u88c1\u5b9a\uff082026-10-01\uff09**\uff1a\u8be5\u89c2\u5bdf\u4f5c\u4e3a hypothesis \u4f9d\u636e\u8fdb\u5165 shadow v1.3.0\uff08minimum_top_gap 0.10\u21920.12\uff09\uff1b\u6b64\u540e\u6bcf\u65e5\u5e26\u65e5\u671f\u8bc1\u636e\u4e00\u5f8b\u8bb0\u5165 lesson-stats.md \u7684 #2 feed\uff08#425 \u5206\u79bb\uff09\uff0c\u672c\u8282\u4e0d\u518d\u8ffd\u52a0\n\n### 3. K\u8054\u8d5b\u89c2\u5bdf\u671f\n- \u7194\u65ad\u5df2\u89e3\u9664\uff088/26\uff09\uff1bcanonical 4 \u6837\u672c 3 \u4e2d\uff0875.0%\uff09\uff0c\u5c0f\u6837\u672c\uff0c\u7ef4\u6301 0.45 \u9ad8\u95e8\u69db\u89c2\u5bdf\n\n### 4. \u9ad8\u6982\u7387\u533a\u95f4\u98ce\u9669\uff08\u89c2\u5bdf\uff09\n- 0.60+ \u533a\u95f4\u5c0f\u6837\u672c\u53ef\u9760\uff0c\u4f46\u6b27\u6218/\u8c6a\u95e8\u9ad8\u6982\u7387\u2260\u786e\u5b9a\u6027\uff08\u7ea2\u661f 0.81 \u274c\u3001PSG \u5e73\u96f7\u6069 \u274c\u3001Chelsea home 0.81 \u274c\uff09\n- 9/13 \u53cd\u4f8b\uff1aBayern away 0.85 \u2705\u3001Man City \u5fb7\u6bd4\u5ba2\u80dc \u2705\u3001Barcelona \u5ba2\u80dc \u2705\n- **10/13 hindsight \u8bc1\u636e\uff085009049 Augsburg-Bayern 2-2\uff09**\uff1a0.84 away \u9ad8\u6982\u7387 miss\u2014\u2014\u5fb7\u7532\u5386\u53f2\u6700\u5feb\u8fdb\u7403\uff088.4 \u79d2 Neuer \u5f00\u7403\u5931\u8bef\uff09+ VAR \u8d8a\u4f4d\u53d6\u6d88\u6273\u5e73 + Kane \u4e2d\u6963\uff0c\u7eaf\u6bd4\u8d5b\u65b9\u5dee\uff0c\u65e0\u8d5b\u524d\u53ef\u77e5\u4fe1\u53f7\n- **10/14 \u8bc1\u636e\uff08\u53cc miss\uff0c\u5df2 drain\uff09**\uff1aInter-Brugge 0.79 home \u274c\uff08\u5ba2\u80dc\u7206\u51b7\uff09+ Viking-Bayern 0.88 away \u274c\uff08\u5e73\u5c40\uff09\u2014\u2014**Bayern \u6b27\u6218 MD \u5468\u8f6e\u6362/\u8d5b\u7a0b\u62e5\u585e\u5e94\u4f5c\u4e3a T-2 lineup \u5fc5\u67e5\u9879\u52a0\u6743\u6838\u5bf9**\uff08\u4e0e #7 \u4ea4\u53c9\uff09\n- **10/21 \u8bc1\u636e\uff08\u5df2 drain\uff09**\uff1aPorto-PSV 0.65 home \u274c\uff080-1 \u5ba2\u80dc\uff0cTil 57'\uff1bcontrary_case \u5df2\u5217 PSV \u5ba2\u80dc\u8def\u5f84\uff09\u2014\u2014\u4e2d\u5e26\u6b27\u6218 miss \u5f52 match_variance\n- **10/24 \u8bc1\u636e\uff08\u5df2 drain\uff09**\uff1aStuttgart-Gladbach 0.73 home \u274c\uff082-3 \u5ba2\u80dc\uff09\u2014\u2014\u5f52\u56e0 execution_of_known_risk\uff1acontrary_case \u5df2\u5217\u4f24\u505c\uff08Zagadou/Al-Dakhil \u7b49 5 \u4f24\uff09+ \u5468\u4e2d\u6b27\u51a0\u62e5\u585e + \u5bf9\u624b\u540c\u7ea7\uff1b\u9ad8\u5e26 miss \u4f46\u5c5e\"\u5df2\u77e5\u98ce\u9669\u4e0b\u6ce8\"\uff0c\u652f\u6301\"\u9ad8\u5e26\u2260\u786e\u5b9a\u6027\u3001\u6b27\u6218\u5468\u540e\u5fc5\u67e5\u8f6e\u6362/\u4f24\u505c\"\u7ed3\u8bba\n- \u8c6a\u95e8\u8f6e\u6362\u5e45\u5ea6\uff08\u5468\u4e2d\u6b27\u6218\u540e\uff09\u4ecd\u662f T-2 lineup \u786e\u8ba4\u65f6\u7684\u5fc5\u67e5\u9879\uff089/12 Liverpool 0-0 \u6559\u8bad\uff09\n\n### 5. MLS \u4e2d\u6e38\u5bf9\u51b3\u5e73\u5c40/\u51b7\u95e8\u9ad8\u53d1\uff08\u89c2\u5bdf\uff09\n- \u5e73\u5c40\u4ecd\u662f\u6700\u5927\u6740\u624b\uff1b**\u89c2\u5bdf\u5047\u8bbe**: \u53cc\u65b9\u79ef\u5206\u5dee\u8ddd<10\u5206\u4e14\u5747\u5904\u5b63\u540e\u8d5b\u8fb9\u7f18\u65f6\u63d0\u9ad8\u95e8\u69db\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 6. \u4e3b\u573a\u9b54\u5492 vs \u5ba2\u573a\u72b6\u6001\u70ed\u5ea6\u51b2\u7a81\uff08\u89c2\u5bdf\uff09\n- **\u89c2\u5bdf\u5047\u8bbe**: research \u6a21\u677f\u589e\u52a0\"\u5386\u53f2\u4ea4\u950b\u4e3b\u573a\u4e0d\u8d25\"\u4fe1\u53f7\u6743\u91cd\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 7. \u591a\u7ebf\u4f5c\u6218\u8f6e\u6362\u4e0d\u786e\u5b9a\u6027\uff08\u89c2\u5bdf\uff09\n- **\u89c2\u5bdf\u5047\u8bbe**: \u5bc6\u96c6\u8d5b\u7a0b\uff08<3\u5929\u4f11\u606f\uff09\u573a\u666f\u964d\u4f4e confidence\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n- 9/5 \u8bc1\u636e\uff1aSchalke 0-0 Bayern\uff1b9/12 \u8bc1\u636e\uff1aLiverpool 0-0 Fulham\uff1b9/13 \u5bf9\u7167\uff1aAtalanta \u6b27\u6218\u62e5\u585e \u2192 1-2 Cagliari\n- **10/13 \u5bf9\u7167**\uff1aAtalanta-Venezia \u4e3b\u80dc \u2705\uff1b**10/14 \u53cd\u8bc1**\uff1aViking-Bayern 0.88 \u274c\uff08\u62dc\u4ec1\u5468\u4e2d\u6b27\u6218 MD \u540e\u8054\u8d5b\u5ba2\u5e73\u5f31\u65c5\uff09\u2014\u2014\u6b27\u6218 MD \u5468\u540e\u7684\u8054\u8d5b\u8c6a\u95e8\u5ba2\u573a\u662f\u9ad8\u5371\u573a\u666f\n- **10/24 \u518d\u8bc1**\uff1aStuttgart 0.73 \u274c\uff08\u5468\u4e2d\u6b27\u51a0\u5bf9\u9a6c\u7ade\u540e\u8054\u8d5b\u8f93\u7403\uff09\u2014\u2014\u6b27\u6218\u5468\u540e\u8054\u8d5b\u573a\u6b21\u7684\u62e5\u585e/\u4f24\u505c\u56e0\u5b50\u6301\u7eed\u6709\u6548\n\n### 8. \u4e94\u4e94\u5f00\u6bd4\u8d5b\u5e94\u8df3\u8fc7\uff08\u89c2\u5bdf\uff09\n- **\u89c2\u5bdf\u5047\u8bbe**: \u6982\u7387<0.52 \u4e14 confidence=low \u573a\u666f\u81ea\u52a8 veto\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n- **\u5df2\u88c1\u5b9a\uff082026-10-01\uff09**\uff1a\u4e0e #2 \u540c\u6e90\u8fdb\u5165 v1.3.0 shadow \u7684 hypothesis \u53c2\u8003\uff1b\u6b64\u540e\u6bcf\u65e5\u5e26\u65e5\u671f\u8bc1\u636e\u4e00\u5f8b\u8bb0\u5165 lesson-stats.md \u7684 #8 feed\uff08#425 \u5206\u79bb\uff09\uff0c\u672c\u8282\u4e0d\u518d\u8ffd\u52a0\n\n### 9. \u6267\u884c\u4ecd\u662f\u74f6\u9888\n- paper \u7d2f\u8ba1 369 \u7b14 +69.24 USD\uff0810/31 canonical\uff0c\u672c\u6279 -5.9569 \u9ad8\u5e26\u7206\u51b7\uff09\uff1b10/29-10/31 \u4e09\u65e5 -0.64/+0/-5.96\uff0c\u56db\u65e5\u8fde\u4e8f\u540e 10/28 +9.85 \u53cd\u5f39\u518d\u56de\u843d\n\n### 10. \u6b27\u6d32\u4e3b\u6d41\u8054\u8d5b\u5f00\u5b63\u5f3a\u52bf\uff08\u89c2\u5bdf\uff0c2026-08-26 \u65b0\u589e\uff1b2026-09-11 \u518d\u4fee\u6b63\uff1b2026-10-20 \u66f4\u65b0\uff09\n- epl \u6837\u672c 72 \u573a\u80dc\u7387 51.4%\uff0810/24 \u672c\u6279 Ipswich \u274c +1 +0\uff09\uff1b\u6761\u76ee\u7ef4\u6301 0.45 \u89c2\u5bdf\u671f\n- **\u89c2\u5bdf\u5047\u8bbe**: \u5f00\u5b63\u524d 4-6 \u8f6e\u5bf9 epl 0.55 \u4ee5\u4e0b leading probability \u8c28\u614e\uff08\u5f85 shadow \u9a8c\u8bc1\uff09\n\n### 11. \u26a0\ufe0f \u6570\u636e\u57fa\u7840\u8bbe\u65bd\u98ce\u9669\uff082026-08-29 \u65b0\u589e\uff09\n- live DB \u91cd\u7f6e\u5bfc\u81f4\u7edf\u8ba1\u57fa\u51c6\u6e05\u96f6\uff1a\u6240\u6709\"\u6837\u672c\u22655\"\u7c7b\u8c03\u4f18\u89c4\u5219\u5728 live \u5e93\u6682\u65f6\u5168\u90e8\u65e0\u6cd5\u89e6\u53d1\n- **\u6559\u8bad**: \u91cd\u5927\u6570\u636e\u64cd\u4f5c\uff08reset/migration\uff09\u5e94\u9884\u5148\u901a\u77e5\u590d\u76d8 cron \u5e76\u7ea6\u5b9a\u7edf\u8ba1\u53e3\u5f84\u5207\u6362\u65e5\uff0c\u907f\u514d\u8bef\u8bfb\u6837\u672c=1 \u7684\u80dc\u7387\n\n### 12. \u5468\u672b\u5927\u6279\u91cf\u7ed3\u7b97\u7684\u5e73\u5c40\u96c6\u4e2d\u98ce\u9669\uff082026-09-06 \u65b0\u589e\uff1b2026-09-13 \u5f3a\u8bc1\u636e"
   },
   "materializer_receipts": [
     {
@@ -474,6 +296,44 @@
         "key": "football_1x2_bounded_loss",
         "lifecycle": "shadow",
         "version": "1.2.0"
+      },
+      "status": "active_shadow"
+    },
+    {
+      "base_strategy": {
+        "key": "football_1x2_bounded_loss",
+        "lifecycle": "live",
+        "version": "1.1.1"
+      },
+      "code_revision": "sha256:a014ab2821cfa01ef20dce775b7bcdfe1122f710d398f67bd0ba65231b2b573c",
+      "created_at": "2026-11-08T14:10:20.739674+00:00",
+      "fingerprint": "18ab9e8544e19e45bf2055bc59ab3a5af080851ae33a3dc8438ff443f893675d",
+      "implementation_generation": "bounded_loss_market_consensus_v1_1",
+      "parameter_diff": {
+        "minimum_top_gap": {
+          "from": "0.10",
+          "to": "0.12"
+        },
+        "minimum_top_probability": {
+          "from": "0.42",
+          "to": "0.45"
+        }
+      },
+      "proposal_id": "evo-20261108-001",
+      "resolved_parameters": {
+        "max_loss_fraction": "0.20",
+        "minimum_evidence_sources": "2",
+        "minimum_top_gap": "0.12",
+        "minimum_top_probability": "0.45",
+        "standard_risk_multiplier": "0.50",
+        "strong_risk_multiplier": "1.00",
+        "strong_top_gap": "0.15",
+        "strong_top_probability": "0.55"
+      },
+      "shadow_strategy": {
+        "key": "football_1x2_bounded_loss",
+        "lifecycle": "shadow",
+        "version": "1.4.0"
       },
       "status": "active_shadow"
     },
@@ -1403,6 +1263,213 @@
     },
     {
       "evidence_bundle": {
+        "baseline_eval": {
+          "false_veto_rate": null,
+          "pass_rate": 1.0,
+          "passed": true,
+          "strategy_key": "football_1x2_bounded_loss",
+          "version": "1.1.1",
+          "veto_precision": null,
+          "veto_recall": null
+        },
+        "baseline_strategy_version": "1.1.1",
+        "candidate_eval": {
+          "false_veto_rate": null,
+          "pass_rate": 1.0,
+          "passed": true,
+          "strategy_key": "football_1x2_bounded_loss",
+          "version": "1.4.0",
+          "veto_precision": null,
+          "veto_recall": null
+        },
+        "candidate_strategy_version": "1.4.0",
+        "clv_status": "unavailable/not_authoritative",
+        "evidence_gaps": [
+          "researchbench_metrics_unavailable",
+          "clv_status: unavailable/not_authoritative",
+          "paired_sample_count_insufficient",
+          "coverage_metric_unavailable: authoritative recommendation/decision source not persisted",
+          "candidate_eval_bound",
+          "baseline_eval_bound",
+          "researchbench_bound"
+        ],
+        "mutation_performed": false,
+        "pair_count": 0,
+        "pair_keys": [],
+        "paired_metrics": {
+          "actual_execution": {
+            "baseline_executed_samples": 0,
+            "baseline_roi": null,
+            "baseline_total_cost": 0.0,
+            "baseline_total_pnl": 0.0,
+            "cost_available": true,
+            "note": "Shadow realized PnL is never fabricated. Only baseline (live) execution metrics are reported."
+          },
+          "baseline_version": "1.1.1",
+          "candidate_version": "1.4.0",
+          "confidence_tier": "insufficient",
+          "evidence_gaps": [
+            "researchbench_metrics_unavailable",
+            "clv_status: unavailable/not_authoritative",
+            "paired_sample_count_insufficient",
+            "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+          ],
+          "lineage_integrity_ok": true,
+          "mutation_performed": false,
+          "overall": {
+            "baseline_cumulative_return": 0.0,
+            "baseline_hit_rate": 0.0,
+            "baseline_max_drawdown": 0.0,
+            "baseline_mean_return": null,
+            "baseline_median_return": null,
+            "caliber_coverage": null,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 0,
+            "caliber_valid": 0,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": null,
+            "delta_median_return": null,
+            "metrics_status": "unavailable",
+            "no_trade_rate": null,
+            "sample_count": 0,
+            "shadow_cumulative_return": 0.0,
+            "shadow_hit_rate": 0.0,
+            "shadow_max_drawdown": 0.0,
+            "shadow_mean_return": null,
+            "shadow_median_return": null
+          },
+          "pair_count": 0,
+          "pair_keys": [],
+          "sample_window_end": null,
+          "sample_window_start": null,
+          "strategy_key": "football_1x2_bounded_loss",
+          "subgroup_leagues": {},
+          "subgroup_standard": null,
+          "subgroup_strong": null,
+          "subgroup_t2": null,
+          "subgroup_t24": null,
+          "unpaired_baseline_count": 839,
+          "unpaired_shadow_count": 0
+        },
+        "researchbench_metrics": {
+          "error_count": 0,
+          "generated_at": "2026-11-24T14:00:22.800346+00:00",
+          "pending_judge_cases": 20,
+          "review_count": 425,
+          "silver_count": 178,
+          "strategy_key": "football_1x2_bounded_loss",
+          "version": "1.4.0"
+        }
+      },
+      "promotion_gate": {
+        "baseline_eval": {
+          "false_veto_rate": null,
+          "pass_rate": 1.0,
+          "passed": true,
+          "strategy_key": "football_1x2_bounded_loss",
+          "version": "1.1.1",
+          "veto_precision": null,
+          "veto_recall": null
+        },
+        "candidate_eval": {
+          "false_veto_rate": null,
+          "pass_rate": 1.0,
+          "passed": true,
+          "strategy_key": "football_1x2_bounded_loss",
+          "version": "1.4.0",
+          "veto_precision": null,
+          "veto_recall": null
+        },
+        "checks": {
+          "baseline_eval_present": true,
+          "baseline_eval_provenance": true,
+          "candidate_eval_hard_pass": true,
+          "candidate_eval_present": true,
+          "candidate_eval_provenance": true,
+          "confidence_tier": false,
+          "coverage_evidence_available": false,
+          "eval_pass_rate_non_regression": true,
+          "lineage_integrity": true,
+          "paired_cumulative_return_non_regression": true,
+          "paired_drawdown_non_regression": true,
+          "paired_hit_rate_non_regression": true,
+          "paired_sample_size": false,
+          "return_caliber_complete": false
+        },
+        "mutation_performed": false,
+        "outcome": "HOLD",
+        "paired_evaluation": {
+          "actual_execution": {
+            "baseline_executed_samples": 0,
+            "baseline_roi": null,
+            "baseline_total_cost": 0.0,
+            "baseline_total_pnl": 0.0,
+            "cost_available": true,
+            "note": "Shadow realized PnL is never fabricated. Only baseline (live) execution metrics are reported."
+          },
+          "baseline_version": "1.1.1",
+          "candidate_version": "1.4.0",
+          "confidence_tier": "insufficient",
+          "evidence_gaps": [
+            "researchbench_metrics_unavailable",
+            "clv_status: unavailable/not_authoritative",
+            "paired_sample_count_insufficient",
+            "coverage_metric_unavailable: authoritative recommendation/decision source not persisted"
+          ],
+          "lineage_integrity_ok": true,
+          "mutation_performed": false,
+          "overall": {
+            "baseline_cumulative_return": 0.0,
+            "baseline_hit_rate": 0.0,
+            "baseline_max_drawdown": 0.0,
+            "baseline_mean_return": null,
+            "baseline_median_return": null,
+            "caliber_coverage": null,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 0,
+            "caliber_valid": 0,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": null,
+            "delta_median_return": null,
+            "metrics_status": "unavailable",
+            "no_trade_rate": null,
+            "sample_count": 0,
+            "shadow_cumulative_return": 0.0,
+            "shadow_hit_rate": 0.0,
+            "shadow_max_drawdown": 0.0,
+            "shadow_mean_return": null,
+            "shadow_median_return": null
+          },
+          "pair_count": 0,
+          "pair_keys": [],
+          "sample_window_end": null,
+          "sample_window_start": null,
+          "strategy_key": "football_1x2_bounded_loss",
+          "subgroup_leagues": {},
+          "subgroup_standard": null,
+          "subgroup_strong": null,
+          "subgroup_t2": null,
+          "subgroup_t24": null,
+          "unpaired_baseline_count": 839,
+          "unpaired_shadow_count": 0
+        },
+        "reasons": [
+          "paired_sample_size",
+          "confidence_tier",
+          "return_caliber_complete"
+        ]
+      }
+    },
+    {
+      "evidence_bundle": {
         "baseline_eval": null,
         "baseline_strategy_version": "1.1.1",
         "candidate_eval": null,
@@ -1417,7 +1484,7 @@
           "researchbench_vetobench_unavailable"
         ],
         "mutation_performed": false,
-        "pair_count": 46,
+        "pair_count": 55,
         "pair_keys": [
           "football_1x2_bounded_loss:4970385:T24:daily-20261008T000405Z-m001:101591",
           "football_1x2_bounded_loss:4970385:T2:daily-20261008T000405Z-m001-t2-f3f34de33857:101626",
@@ -1464,7 +1531,16 @@
           "football_1x2_bounded_loss:5065315:T2:daily-20261010T000328Z-m014-t2-a985bcae5727:101727",
           "football_1x2_bounded_loss:5098083:T24:daily-20261011T120037Z-m001:101718",
           "football_1x2_bounded_loss:5098083:T2:daily-20261011T120037Z-m001-t2-5d9adac5e5ab:101757",
-          "football_1x2_bounded_loss:5114397:T2:daily-20261011T120037Z-m003-t2-908a0a18a663:101759"
+          "football_1x2_bounded_loss:5114397:T2:daily-20261011T120037Z-m003-t2-908a0a18a663:101759",
+          "football_1x2_bounded_loss:5134409:T2:daily-20261012T000510Z-m002-t2-668a13873b5a:101779",
+          "football_1x2_bounded_loss:5158608:T24:daily-20261012T000510Z-m007-t24-638a684ed127:101741",
+          "football_1x2_bounded_loss:5158608:T2:daily-20261012T000510Z-m007-t2-2ec667242e5b:101785",
+          "football_1x2_bounded_loss:5158613:T2:daily-20261012T000510Z-m003-t2-a3cc9b961cca:101784",
+          "football_1x2_bounded_loss:5158616:T2:daily-20261012T000510Z-m009-t2-c642163592b4:101786",
+          "football_1x2_bounded_loss:5158620:T2:daily-20261012T000510Z-m005-t2-e9b6ee9e87fd:101781",
+          "football_1x2_bounded_loss:5158624:T2:daily-20261012T000510Z-m006-t2-1db02c50063f:101782",
+          "football_1x2_bounded_loss:5158627:T2:daily-20261012T000510Z-m008-t2-e8085d8f803d:101787",
+          "football_1x2_bounded_loss:5158631:T2:daily-20261012T000510Z-m004-t2-df3927cc8938:101783"
         ],
         "paired_metrics": {
           "actual_execution": {
@@ -1488,16 +1564,16 @@
           "lineage_integrity_ok": true,
           "mutation_performed": false,
           "overall": {
-            "baseline_cumulative_return": 2.49,
-            "baseline_hit_rate": 0.695652,
+            "baseline_cumulative_return": 2.52,
+            "baseline_hit_rate": 0.690909,
             "baseline_max_drawdown": 3.36,
-            "baseline_mean_return": 0.05413,
-            "baseline_median_return": 0.315,
+            "baseline_mean_return": 0.045818,
+            "baseline_median_return": 0.31,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
-            "caliber_total": 46,
-            "caliber_valid": 46,
+            "caliber_total": 55,
+            "caliber_valid": 55,
             "coverage_rate": null,
             "delta_cumulative_return": 0.0,
             "delta_hit_rate": 0.0,
@@ -1506,14 +1582,14 @@
             "delta_median_return": 0.0,
             "metrics_status": "ok",
             "no_trade_rate": null,
-            "sample_count": 46,
-            "shadow_cumulative_return": 2.49,
-            "shadow_hit_rate": 0.695652,
+            "sample_count": 55,
+            "shadow_cumulative_return": 2.52,
+            "shadow_hit_rate": 0.690909,
             "shadow_max_drawdown": 3.36,
-            "shadow_mean_return": 0.05413,
-            "shadow_median_return": 0.315
+            "shadow_mean_return": 0.045818,
+            "shadow_median_return": 0.31
           },
-          "pair_count": 46,
+          "pair_count": 55,
           "pair_keys": [
             "football_1x2_bounded_loss:4970385:T24:daily-20261008T000405Z-m001:101591",
             "football_1x2_bounded_loss:4970385:T2:daily-20261008T000405Z-m001-t2-f3f34de33857:101626",
@@ -1560,9 +1636,18 @@
             "football_1x2_bounded_loss:5065315:T2:daily-20261010T000328Z-m014-t2-a985bcae5727:101727",
             "football_1x2_bounded_loss:5098083:T24:daily-20261011T120037Z-m001:101718",
             "football_1x2_bounded_loss:5098083:T2:daily-20261011T120037Z-m001-t2-5d9adac5e5ab:101757",
-            "football_1x2_bounded_loss:5114397:T2:daily-20261011T120037Z-m003-t2-908a0a18a663:101759"
+            "football_1x2_bounded_loss:5114397:T2:daily-20261011T120037Z-m003-t2-908a0a18a663:101759",
+            "football_1x2_bounded_loss:5134409:T2:daily-20261012T000510Z-m002-t2-668a13873b5a:101779",
+            "football_1x2_bounded_loss:5158608:T24:daily-20261012T000510Z-m007-t24-638a684ed127:101741",
+            "football_1x2_bounded_loss:5158608:T2:daily-20261012T000510Z-m007-t2-2ec667242e5b:101785",
+            "football_1x2_bounded_loss:5158613:T2:daily-20261012T000510Z-m003-t2-a3cc9b961cca:101784",
+            "football_1x2_bounded_loss:5158616:T2:daily-20261012T000510Z-m009-t2-c642163592b4:101786",
+            "football_1x2_bounded_loss:5158620:T2:daily-20261012T000510Z-m005-t2-e9b6ee9e87fd:101781",
+            "football_1x2_bounded_loss:5158624:T2:daily-20261012T000510Z-m006-t2-1db02c50063f:101782",
+            "football_1x2_bounded_loss:5158627:T2:daily-20261012T000510Z-m008-t2-e8085d8f803d:101787",
+            "football_1x2_bounded_loss:5158631:T2:daily-20261012T000510Z-m004-t2-df3927cc8938:101783"
           ],
-          "sample_window_end": "2026-10-12T21:12:17Z",
+          "sample_window_end": "2026-10-13T22:13:12Z",
           "sample_window_start": "2026-10-08T00:19:11.205234Z",
           "strategy_key": "football_1x2_bounded_loss",
           "subgroup_leagues": {
@@ -1695,92 +1780,40 @@
               "shadow_max_drawdown": 1.15,
               "shadow_mean_return": 0.088571,
               "shadow_median_return": 0.345
+            },
+            "ucl": {
+              "baseline_cumulative_return": 0.03,
+              "baseline_hit_rate": 0.666667,
+              "baseline_max_drawdown": 1.31,
+              "baseline_mean_return": 0.003333,
+              "baseline_median_return": 0.22,
+              "caliber_coverage": 1.0,
+              "caliber_invalid": 0,
+              "caliber_invalid_reasons": [],
+              "caliber_total": 9,
+              "caliber_valid": 9,
+              "coverage_rate": null,
+              "delta_cumulative_return": 0.0,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.0,
+              "delta_mean_return": 0.0,
+              "delta_median_return": 0.0,
+              "metrics_status": "ok",
+              "no_trade_rate": null,
+              "sample_count": 9,
+              "shadow_cumulative_return": 0.03,
+              "shadow_hit_rate": 0.666667,
+              "shadow_max_drawdown": 1.31,
+              "shadow_mean_return": 0.003333,
+              "shadow_median_return": 0.22
             }
           },
           "subgroup_standard": {
-            "baseline_cumulative_return": 1.07,
-            "baseline_hit_rate": 0.583333,
-            "baseline_max_drawdown": 0.53,
-            "baseline_mean_return": 0.089167,
-            "baseline_median_return": 0.475,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 12,
-            "caliber_valid": 12,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 12,
-            "shadow_cumulative_return": 1.07,
-            "shadow_hit_rate": 0.583333,
-            "shadow_max_drawdown": 0.53,
-            "shadow_mean_return": 0.089167,
-            "shadow_median_return": 0.475
-          },
-          "subgroup_strong": {
-            "baseline_cumulative_return": 1.42,
-            "baseline_hit_rate": 0.735294,
-            "baseline_max_drawdown": 3.36,
-            "baseline_mean_return": 0.041765,
-            "baseline_median_return": 0.295,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 34,
-            "caliber_valid": 34,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 34,
-            "shadow_cumulative_return": 1.42,
-            "shadow_hit_rate": 0.735294,
-            "shadow_max_drawdown": 3.36,
-            "shadow_mean_return": 0.041765,
-            "shadow_median_return": 0.295
-          },
-          "subgroup_t2": {
-            "baseline_cumulative_return": 1.78,
-            "baseline_hit_rate": 0.677419,
-            "baseline_max_drawdown": 1.94,
-            "baseline_mean_return": 0.057419,
-            "baseline_median_return": 0.32,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 31,
-            "caliber_valid": 31,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 31,
-            "shadow_cumulative_return": 1.78,
-            "shadow_hit_rate": 0.677419,
-            "shadow_max_drawdown": 1.94,
-            "shadow_mean_return": 0.057419,
-            "shadow_median_return": 0.32
-          },
-          "subgroup_t24": {
-            "baseline_cumulative_return": 0.71,
-            "baseline_hit_rate": 0.733333,
-            "baseline_max_drawdown": 1.42,
-            "baseline_mean_return": 0.047333,
-            "baseline_median_return": 0.28,
+            "baseline_cumulative_return": 1.57,
+            "baseline_hit_rate": 0.6,
+            "baseline_max_drawdown": 0.99,
+            "baseline_mean_return": 0.104667,
+            "baseline_median_return": 0.48,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
@@ -1795,11 +1828,89 @@
             "metrics_status": "ok",
             "no_trade_rate": null,
             "sample_count": 15,
-            "shadow_cumulative_return": 0.71,
-            "shadow_hit_rate": 0.733333,
+            "shadow_cumulative_return": 1.57,
+            "shadow_hit_rate": 0.6,
+            "shadow_max_drawdown": 0.99,
+            "shadow_mean_return": 0.104667,
+            "shadow_median_return": 0.48
+          },
+          "subgroup_strong": {
+            "baseline_cumulative_return": 0.95,
+            "baseline_hit_rate": 0.725,
+            "baseline_max_drawdown": 3.36,
+            "baseline_mean_return": 0.02375,
+            "baseline_median_return": 0.275,
+            "caliber_coverage": 1.0,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 40,
+            "caliber_valid": 40,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "metrics_status": "ok",
+            "no_trade_rate": null,
+            "sample_count": 40,
+            "shadow_cumulative_return": 0.95,
+            "shadow_hit_rate": 0.725,
+            "shadow_max_drawdown": 3.36,
+            "shadow_mean_return": 0.02375,
+            "shadow_median_return": 0.275
+          },
+          "subgroup_t2": {
+            "baseline_cumulative_return": 1.37,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 2.03,
+            "baseline_mean_return": 0.035128,
+            "baseline_median_return": 0.31,
+            "caliber_coverage": 1.0,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 39,
+            "caliber_valid": 39,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "metrics_status": "ok",
+            "no_trade_rate": null,
+            "sample_count": 39,
+            "shadow_cumulative_return": 1.37,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 2.03,
+            "shadow_mean_return": 0.035128,
+            "shadow_median_return": 0.31
+          },
+          "subgroup_t24": {
+            "baseline_cumulative_return": 1.15,
+            "baseline_hit_rate": 0.75,
+            "baseline_max_drawdown": 1.42,
+            "baseline_mean_return": 0.071875,
+            "baseline_median_return": 0.3,
+            "caliber_coverage": 1.0,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 16,
+            "caliber_valid": 16,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "metrics_status": "ok",
+            "no_trade_rate": null,
+            "sample_count": 16,
+            "shadow_cumulative_return": 1.15,
+            "shadow_hit_rate": 0.75,
             "shadow_max_drawdown": 1.42,
-            "shadow_mean_return": 0.047333,
-            "shadow_median_return": 0.28
+            "shadow_mean_return": 0.071875,
+            "shadow_median_return": 0.3
           },
           "unpaired_baseline_count": 587,
           "unpaired_shadow_count": 0
@@ -1848,16 +1959,16 @@
           "lineage_integrity_ok": true,
           "mutation_performed": false,
           "overall": {
-            "baseline_cumulative_return": 2.49,
-            "baseline_hit_rate": 0.695652,
+            "baseline_cumulative_return": 2.52,
+            "baseline_hit_rate": 0.690909,
             "baseline_max_drawdown": 3.36,
-            "baseline_mean_return": 0.05413,
-            "baseline_median_return": 0.315,
+            "baseline_mean_return": 0.045818,
+            "baseline_median_return": 0.31,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
-            "caliber_total": 46,
-            "caliber_valid": 46,
+            "caliber_total": 55,
+            "caliber_valid": 55,
             "coverage_rate": null,
             "delta_cumulative_return": 0.0,
             "delta_hit_rate": 0.0,
@@ -1866,14 +1977,14 @@
             "delta_median_return": 0.0,
             "metrics_status": "ok",
             "no_trade_rate": null,
-            "sample_count": 46,
-            "shadow_cumulative_return": 2.49,
-            "shadow_hit_rate": 0.695652,
+            "sample_count": 55,
+            "shadow_cumulative_return": 2.52,
+            "shadow_hit_rate": 0.690909,
             "shadow_max_drawdown": 3.36,
-            "shadow_mean_return": 0.05413,
-            "shadow_median_return": 0.315
+            "shadow_mean_return": 0.045818,
+            "shadow_median_return": 0.31
           },
-          "pair_count": 46,
+          "pair_count": 55,
           "pair_keys": [
             "football_1x2_bounded_loss:4970385:T24:daily-20261008T000405Z-m001:101591",
             "football_1x2_bounded_loss:4970385:T2:daily-20261008T000405Z-m001-t2-f3f34de33857:101626",
@@ -1920,9 +2031,18 @@
             "football_1x2_bounded_loss:5065315:T2:daily-20261010T000328Z-m014-t2-a985bcae5727:101727",
             "football_1x2_bounded_loss:5098083:T24:daily-20261011T120037Z-m001:101718",
             "football_1x2_bounded_loss:5098083:T2:daily-20261011T120037Z-m001-t2-5d9adac5e5ab:101757",
-            "football_1x2_bounded_loss:5114397:T2:daily-20261011T120037Z-m003-t2-908a0a18a663:101759"
+            "football_1x2_bounded_loss:5114397:T2:daily-20261011T120037Z-m003-t2-908a0a18a663:101759",
+            "football_1x2_bounded_loss:5134409:T2:daily-20261012T000510Z-m002-t2-668a13873b5a:101779",
+            "football_1x2_bounded_loss:5158608:T24:daily-20261012T000510Z-m007-t24-638a684ed127:101741",
+            "football_1x2_bounded_loss:5158608:T2:daily-20261012T000510Z-m007-t2-2ec667242e5b:101785",
+            "football_1x2_bounded_loss:5158613:T2:daily-20261012T000510Z-m003-t2-a3cc9b961cca:101784",
+            "football_1x2_bounded_loss:5158616:T2:daily-20261012T000510Z-m009-t2-c642163592b4:101786",
+            "football_1x2_bounded_loss:5158620:T2:daily-20261012T000510Z-m005-t2-e9b6ee9e87fd:101781",
+            "football_1x2_bounded_loss:5158624:T2:daily-20261012T000510Z-m006-t2-1db02c50063f:101782",
+            "football_1x2_bounded_loss:5158627:T2:daily-20261012T000510Z-m008-t2-e8085d8f803d:101787",
+            "football_1x2_bounded_loss:5158631:T2:daily-20261012T000510Z-m004-t2-df3927cc8938:101783"
           ],
-          "sample_window_end": "2026-10-12T21:12:17Z",
+          "sample_window_end": "2026-10-13T22:13:12Z",
           "sample_window_start": "2026-10-08T00:19:11.205234Z",
           "strategy_key": "football_1x2_bounded_loss",
           "subgroup_leagues": {
@@ -2055,92 +2175,40 @@
               "shadow_max_drawdown": 1.15,
               "shadow_mean_return": 0.088571,
               "shadow_median_return": 0.345
+            },
+            "ucl": {
+              "baseline_cumulative_return": 0.03,
+              "baseline_hit_rate": 0.666667,
+              "baseline_max_drawdown": 1.31,
+              "baseline_mean_return": 0.003333,
+              "baseline_median_return": 0.22,
+              "caliber_coverage": 1.0,
+              "caliber_invalid": 0,
+              "caliber_invalid_reasons": [],
+              "caliber_total": 9,
+              "caliber_valid": 9,
+              "coverage_rate": null,
+              "delta_cumulative_return": 0.0,
+              "delta_hit_rate": 0.0,
+              "delta_max_drawdown": 0.0,
+              "delta_mean_return": 0.0,
+              "delta_median_return": 0.0,
+              "metrics_status": "ok",
+              "no_trade_rate": null,
+              "sample_count": 9,
+              "shadow_cumulative_return": 0.03,
+              "shadow_hit_rate": 0.666667,
+              "shadow_max_drawdown": 1.31,
+              "shadow_mean_return": 0.003333,
+              "shadow_median_return": 0.22
             }
           },
           "subgroup_standard": {
-            "baseline_cumulative_return": 1.07,
-            "baseline_hit_rate": 0.583333,
-            "baseline_max_drawdown": 0.53,
-            "baseline_mean_return": 0.089167,
-            "baseline_median_return": 0.475,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 12,
-            "caliber_valid": 12,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 12,
-            "shadow_cumulative_return": 1.07,
-            "shadow_hit_rate": 0.583333,
-            "shadow_max_drawdown": 0.53,
-            "shadow_mean_return": 0.089167,
-            "shadow_median_return": 0.475
-          },
-          "subgroup_strong": {
-            "baseline_cumulative_return": 1.42,
-            "baseline_hit_rate": 0.735294,
-            "baseline_max_drawdown": 3.36,
-            "baseline_mean_return": 0.041765,
-            "baseline_median_return": 0.295,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 34,
-            "caliber_valid": 34,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 34,
-            "shadow_cumulative_return": 1.42,
-            "shadow_hit_rate": 0.735294,
-            "shadow_max_drawdown": 3.36,
-            "shadow_mean_return": 0.041765,
-            "shadow_median_return": 0.295
-          },
-          "subgroup_t2": {
-            "baseline_cumulative_return": 1.78,
-            "baseline_hit_rate": 0.677419,
-            "baseline_max_drawdown": 1.94,
-            "baseline_mean_return": 0.057419,
-            "baseline_median_return": 0.32,
-            "caliber_coverage": 1.0,
-            "caliber_invalid": 0,
-            "caliber_invalid_reasons": [],
-            "caliber_total": 31,
-            "caliber_valid": 31,
-            "coverage_rate": null,
-            "delta_cumulative_return": 0.0,
-            "delta_hit_rate": 0.0,
-            "delta_max_drawdown": 0.0,
-            "delta_mean_return": 0.0,
-            "delta_median_return": 0.0,
-            "metrics_status": "ok",
-            "no_trade_rate": null,
-            "sample_count": 31,
-            "shadow_cumulative_return": 1.78,
-            "shadow_hit_rate": 0.677419,
-            "shadow_max_drawdown": 1.94,
-            "shadow_mean_return": 0.057419,
-            "shadow_median_return": 0.32
-          },
-          "subgroup_t24": {
-            "baseline_cumulative_return": 0.71,
-            "baseline_hit_rate": 0.733333,
-            "baseline_max_drawdown": 1.42,
-            "baseline_mean_return": 0.047333,
-            "baseline_median_return": 0.28,
+            "baseline_cumulative_return": 1.57,
+            "baseline_hit_rate": 0.6,
+            "baseline_max_drawdown": 0.99,
+            "baseline_mean_return": 0.104667,
+            "baseline_median_return": 0.48,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
@@ -2155,11 +2223,89 @@
             "metrics_status": "ok",
             "no_trade_rate": null,
             "sample_count": 15,
-            "shadow_cumulative_return": 0.71,
-            "shadow_hit_rate": 0.733333,
+            "shadow_cumulative_return": 1.57,
+            "shadow_hit_rate": 0.6,
+            "shadow_max_drawdown": 0.99,
+            "shadow_mean_return": 0.104667,
+            "shadow_median_return": 0.48
+          },
+          "subgroup_strong": {
+            "baseline_cumulative_return": 0.95,
+            "baseline_hit_rate": 0.725,
+            "baseline_max_drawdown": 3.36,
+            "baseline_mean_return": 0.02375,
+            "baseline_median_return": 0.275,
+            "caliber_coverage": 1.0,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 40,
+            "caliber_valid": 40,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "metrics_status": "ok",
+            "no_trade_rate": null,
+            "sample_count": 40,
+            "shadow_cumulative_return": 0.95,
+            "shadow_hit_rate": 0.725,
+            "shadow_max_drawdown": 3.36,
+            "shadow_mean_return": 0.02375,
+            "shadow_median_return": 0.275
+          },
+          "subgroup_t2": {
+            "baseline_cumulative_return": 1.37,
+            "baseline_hit_rate": 0.666667,
+            "baseline_max_drawdown": 2.03,
+            "baseline_mean_return": 0.035128,
+            "baseline_median_return": 0.31,
+            "caliber_coverage": 1.0,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 39,
+            "caliber_valid": 39,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "metrics_status": "ok",
+            "no_trade_rate": null,
+            "sample_count": 39,
+            "shadow_cumulative_return": 1.37,
+            "shadow_hit_rate": 0.666667,
+            "shadow_max_drawdown": 2.03,
+            "shadow_mean_return": 0.035128,
+            "shadow_median_return": 0.31
+          },
+          "subgroup_t24": {
+            "baseline_cumulative_return": 1.15,
+            "baseline_hit_rate": 0.75,
+            "baseline_max_drawdown": 1.42,
+            "baseline_mean_return": 0.071875,
+            "baseline_median_return": 0.3,
+            "caliber_coverage": 1.0,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 16,
+            "caliber_valid": 16,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "metrics_status": "ok",
+            "no_trade_rate": null,
+            "sample_count": 16,
+            "shadow_cumulative_return": 1.15,
+            "shadow_hit_rate": 0.75,
             "shadow_max_drawdown": 1.42,
-            "shadow_mean_return": 0.047333,
-            "shadow_median_return": 0.28
+            "shadow_mean_return": 0.071875,
+            "shadow_median_return": 0.3
           },
           "unpaired_baseline_count": 587,
           "unpaired_shadow_count": 0
@@ -2182,7 +2328,7 @@
       },
       "cases": [
         {
-          "case_id": "production:wf-20261014T120113Z-2898f8e173c3",
+          "case_id": "production:wf-20261124T000013Z-d8d858b40c63",
           "category": "production",
           "checks": [
             {
@@ -2192,9 +2338,9 @@
               "required": true
             },
             {
-              "message": "t2_runs=18, completed=0, scheduled=18, running=0; pending T2 execution (not overdue)",
+              "message": "t2_runs=18, completed=0, scheduled=18, running=0; pending T2 is OVERDUE (exceeded grace period)",
               "name": "fact:automation.t2_has_success",
-              "passed": true,
+              "passed": false,
               "required": true
             },
             {
@@ -2237,200 +2383,14 @@
               "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
               "name": "fact:automation.t2_failed",
               "passed": true,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261013T000352Z-352cfb9e46bf",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=9, completed=0, scheduled=9, running=0; pending T2 execution (not overdue)",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": true,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261012T000510Z-e0e6fb43699d",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=9, completed=9, scheduled=0, running=0, failed=0, missed=0",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": true,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261011T120037Z-f58cc9904dcd",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=4, completed=3, scheduled=0, running=0, failed=1, missed=0",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=1; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": false,
-              "required": true
-            },
-            {
-              "message": "actual=1; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": false,
-              "required": false
-            },
-            {
-              "message": "actual=1; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": false,
               "required": false
             }
           ],
           "passed": false,
-          "score": 0.8333
+          "score": 0.8571
         },
         {
-          "case_id": "production:wf-20261012T120101Z-3ae263dd869a",
+          "case_id": "production:wf-20261122T000035Z-a1342470616f",
           "category": "production",
           "checks": [
             {
@@ -2440,133 +2400,15 @@
               "required": false
             },
             {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": true,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261010T000328Z-d383c90453e1",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=17, completed=17, scheduled=0, running=0, failed=0, missed=0",
+              "message": "t2_runs=19, completed=0, scheduled=19, running=0; pending T2 is OVERDUE (exceeded grace period)",
               "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": true,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261009T000502Z-cc4607ee025b",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=22, completed=19, scheduled=0, running=0, failed=0, missed=3",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=3; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
               "passed": false,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
               "required": true
             },
             {
@@ -2610,7 +2452,7 @@
           "score": 0.8333
         },
         {
-          "case_id": "production:wf-20261008T120115Z-5f62b490f9f1",
+          "case_id": "production:wf-20261120T000034Z-72fe8c2359cd",
           "category": "production",
           "checks": [
             {
@@ -2620,9 +2462,9 @@
               "required": false
             },
             {
-              "message": "t2_runs=2, completed=2, scheduled=0, running=0, failed=0, missed=0",
+              "message": "t2_runs=26, completed=0, scheduled=26, running=0; pending T2 is OVERDUE (exceeded grace period)",
               "name": "fact:automation.t2_has_success",
-              "passed": true,
+              "passed": false,
               "required": true
             },
             {
@@ -2668,11 +2510,11 @@
               "required": false
             }
           ],
-          "passed": true,
-          "score": 1.0
+          "passed": false,
+          "score": 0.8333
         },
         {
-          "case_id": "production:wf-20261008T000405Z-c3229fe476f0",
+          "case_id": "production:wf-20261119T000013Z-30cab2681a15",
           "category": "production",
           "checks": [
             {
@@ -2682,9 +2524,9 @@
               "required": false
             },
             {
-              "message": "t2_runs=3, completed=3, scheduled=0, running=0, failed=0, missed=0",
+              "message": "t2_runs=3, completed=0, scheduled=3, running=0; pending T2 is OVERDUE (exceeded grace period)",
               "name": "fact:automation.t2_has_success",
-              "passed": true,
+              "passed": false,
               "required": true
             },
             {
@@ -2730,11 +2572,11 @@
               "required": false
             }
           ],
-          "passed": true,
-          "score": 1.0
+          "passed": false,
+          "score": 0.8333
         },
         {
-          "case_id": "production:wf-20261007T120038Z-c37aa614edce",
+          "case_id": "production:wf-20261118T120027Z-32dbdadaa6d4",
           "category": "production",
           "checks": [
             {
@@ -2790,7 +2632,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261007T000356Z-ce2741e55d51",
+          "case_id": "production:wf-20261118T000054Z-0546a8361170",
           "category": "production",
           "checks": [
             {
@@ -2846,7 +2688,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261006T120044Z-72a3694c3391",
+          "case_id": "production:wf-20261117T120031Z-8bd7919b25f1",
           "category": "production",
           "checks": [
             {
@@ -2902,7 +2744,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261006T000327Z-08083d416a89",
+          "case_id": "production:wf-20261117T000012Z-8f1f31718a06",
           "category": "production",
           "checks": [
             {
@@ -2958,7 +2800,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261005T120053Z-8423608ab824",
+          "case_id": "production:wf-20261116T120039Z-1d0915d62eb0",
           "category": "production",
           "checks": [
             {
@@ -3014,7 +2856,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261005T000529Z-825bd40448b1",
+          "case_id": "production:wf-20261116T000021Z-26af6b398bf2",
           "category": "production",
           "checks": [
             {
@@ -3070,7 +2912,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261004T120051Z-33074c98c967",
+          "case_id": "production:wf-20261115T120028Z-ff30633b3ceb",
           "category": "production",
           "checks": [
             {
@@ -3126,7 +2968,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261004T000237Z-7eedb33354c4",
+          "case_id": "production:wf-20261115T000030Z-0077fa31b0b8",
           "category": "production",
           "checks": [
             {
@@ -3182,7 +3024,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261003T120102Z-533bedd2b6cf",
+          "case_id": "production:wf-20261114T120024Z-d36a4fd30a15",
           "category": "production",
           "checks": [
             {
@@ -3238,7 +3080,7 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261003T000530Z-bb3d7e6f2a33",
+          "case_id": "production:wf-20261114T000016Z-49e953a3ec3a",
           "category": "production",
           "checks": [
             {
@@ -3294,7 +3136,287 @@
           "score": 1.0
         },
         {
-          "case_id": "production:wf-20261002T120129Z-ddd5b24ab112",
+          "case_id": "production:wf-20261113T120016Z-9969ebc8f0f9",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261113T000018Z-2a7e3db9bd92",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261112T120016Z-4933c020392d",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261112T000013Z-6d00cdc84cee",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261111T120018Z-5e6e441b4b2a",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261111T000033Z-06a8fea011c4",
           "category": "production",
           "checks": [
             {
@@ -3350,7 +3472,7 @@
           "score": 1.0
         }
       ],
-      "pass_rate": 0.9,
+      "pass_rate": 0.8,
       "passed": false
     }
   },
@@ -3362,22 +3484,22 @@
     "pending_content_hash": "e7e1cd7e9ee92ab0",
     "pending_judge_cases": 20,
     "pending_provenance": "data/research-bench/pending-judge-cases.json",
-    "review_count": 79,
+    "review_count": 119,
     "review_items": [
       {
-        "content_hash": "38c8d9c55a0f4dad",
+        "content_hash": "0818eba01bf9ccac",
         "id": "daily-20260828T000518Z-m017_v1"
       },
       {
-        "content_hash": "a17bfd6d6f779ca7",
+        "content_hash": "6031f3faf8df1c5a",
         "id": "daily-20260828T144244Z-m017-t24-47ae7827b44b_v1"
       },
       {
-        "content_hash": "d99d831e2b005d0c",
+        "content_hash": "c2bdfd3ed75b8aa0",
         "id": "daily-20260828T144244Z-m017_v1"
       },
       {
-        "content_hash": "82eb99edfc70b48e",
+        "content_hash": "2e2a966e7b77605f",
         "id": "daily-20260828T144244Z-m022-t2-8111ec816302_v1"
       },
       {
@@ -3389,23 +3511,23 @@
         "id": "daily-20260828T144244Z-m024-t24-d651210adef2_v1"
       },
       {
-        "content_hash": "377d44cf375f7797",
+        "content_hash": "3cad07b5b2ad2401",
         "id": "daily-20260828T144244Z-m029-t2-8efbdfdf92de_v1"
       },
       {
-        "content_hash": "2b2eef7b3ed73b1e",
+        "content_hash": "f8cc703cb9f85119",
         "id": "daily-20260828T144244Z-m032-t2-11b893198122_v1"
       },
       {
-        "content_hash": "b8345a84a1482aab",
+        "content_hash": "eb1d7fe3793015a6",
         "id": "daily-20260828T144244Z-m033-t2-a0eef446c248_v1"
       },
       {
-        "content_hash": "12d2b909d0899386",
+        "content_hash": "d42a673068ba2499",
         "id": "daily-20260828T144244Z-m033-t24-e8e177364cfa_v1"
       },
       {
-        "content_hash": "7b92bf9367e89816",
+        "content_hash": "6c01577e4ee735ac",
         "id": "daily-20260829T000519Z-m001-t2-7e966fcb8985_v1"
       },
       {
@@ -3433,27 +3555,27 @@
         "id": "daily-20260829T000519Z-m009_v1"
       },
       {
-        "content_hash": "e51fe59c5f6b5e06",
+        "content_hash": "67ef4c04671030ff",
         "id": "daily-20260830T000603Z-m001_v1"
       },
       {
-        "content_hash": "3588d40484aab5ef",
+        "content_hash": "f87b09b8ff5a860d",
         "id": "daily-20260902T000527Z-m001-t2-3223dc44afd6_v1"
       },
       {
-        "content_hash": "aac8adffbd679ff0",
+        "content_hash": "b54e3a8a704951ff",
         "id": "daily-20260902T000527Z-m001_v1"
       },
       {
-        "content_hash": "1985cf7f16dbf4c9",
+        "content_hash": "2f5cce25307b28c3",
         "id": "daily-20260903T000536Z-m002_v1"
       },
       {
-        "content_hash": "c80badbd9378567b",
+        "content_hash": "60df2c05450441b6",
         "id": "daily-20260903T000536Z-m004_v1"
       },
       {
-        "content_hash": "422bd6dd07fe7207",
+        "content_hash": "83410685724086af",
         "id": "daily-20260903T000536Z-m006_v1"
       },
       {
@@ -3461,7 +3583,7 @@
         "id": "daily-20260904T120149Z-m002_v1"
       },
       {
-        "content_hash": "c6df9fe4064b86e5",
+        "content_hash": "1816f71651c6373a",
         "id": "daily-20260904T120149Z-m008-t24-5e7b95136b14_v1"
       },
       {
@@ -3469,15 +3591,15 @@
         "id": "daily-20260904T120149Z-m013-t24-2094f991323b_v1"
       },
       {
-        "content_hash": "cea62a5429c1bba8",
+        "content_hash": "04dfde053a9b6d69",
         "id": "daily-20260904T120149Z-m016-t2-8ffbcd71b4b3_v1"
       },
       {
-        "content_hash": "38fd6dd3241c68ac",
+        "content_hash": "5f03591ac070358d",
         "id": "daily-20260904T120149Z-m016-t24-5e7b95136b14_v1"
       },
       {
-        "content_hash": "ed1a0f2720a9dfd0",
+        "content_hash": "ca1241a77bbdecd1",
         "id": "daily-20260904T120149Z-m017-t2-6040737d450d_v1"
       },
       {
@@ -3485,11 +3607,11 @@
         "id": "daily-20260904T120149Z-m019-t24-5e7b95136b14_v1"
       },
       {
-        "content_hash": "1a45c09c999643e6",
+        "content_hash": "62688d3958469420",
         "id": "daily-20260904T120149Z-m020-t2-f13c3baaa177_v1"
       },
       {
-        "content_hash": "c1d8445ddd8056a3",
+        "content_hash": "e7e05a9b4c42923a",
         "id": "daily-20260904T120149Z-m020-t24-2094f991323b_v1"
       },
       {
@@ -3497,47 +3619,47 @@
         "id": "daily-20260904T120149Z-m020-t24-5e7b95136b14_v1"
       },
       {
-        "content_hash": "70407365a8a35795",
+        "content_hash": "f053604000347e28",
         "id": "daily-20260904T120149Z-m021_v1"
       },
       {
-        "content_hash": "eaea3551ed381fa3",
+        "content_hash": "7339b67347af7449",
         "id": "daily-20260906T000458Z-m001-t2-c3b094b60ad4_v1"
       },
       {
-        "content_hash": "472f1966ea9f1e75",
+        "content_hash": "29aa3349e6eb0e33",
         "id": "daily-20260906T000458Z-m001_v1"
       },
       {
-        "content_hash": "07e5b6cc566b38ac",
+        "content_hash": "efbdb999584d336b",
         "id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61_v1"
       },
       {
-        "content_hash": "354f69ddb7f90786",
+        "content_hash": "7d0b17f38832e967",
         "id": "daily-20260906T000458Z-m008-t24-139ac12f8fe2_v1"
       },
       {
-        "content_hash": "12f000649778b3e7",
+        "content_hash": "bf53d6e0e3274516",
         "id": "daily-20260906T000458Z-m008-t24-bee46c335bed_v1"
       },
       {
-        "content_hash": "4c23e5c3bee23bbd",
+        "content_hash": "3b559855977030b6",
         "id": "daily-20260906T000458Z-m008_v1"
       },
       {
-        "content_hash": "e0f11b25d9e27c1f",
+        "content_hash": "d4cd9875dc5eb780",
         "id": "daily-20260906T000458Z-m010_v1"
       },
       {
-        "content_hash": "f6ee6e1b00182975",
+        "content_hash": "e58c133d58c09837",
         "id": "daily-20260906T000458Z-m013_v1"
       },
       {
-        "content_hash": "e1d9f033998a3594",
+        "content_hash": "7eaa0114418f772a",
         "id": "daily-20260906T000458Z-m014-t2-13b8a29f765e_v1"
       },
       {
-        "content_hash": "a0aacf64ad51c95d",
+        "content_hash": "fa23235dd8e9612a",
         "id": "daily-20260906T000458Z-m016_v1"
       },
       {
@@ -3549,23 +3671,23 @@
         "id": "daily-20260907T000302Z-m006_v1"
       },
       {
-        "content_hash": "3c4c9aad8fd13d31",
+        "content_hash": "1cbd9a94a6fa4249",
         "id": "daily-20260908T000601Z-m002_v1"
       },
       {
-        "content_hash": "5b4d07f131856230",
+        "content_hash": "eb2366364c669865",
         "id": "daily-20260909T000505Z-m002-t2-02a09879e4b1_v1"
       },
       {
-        "content_hash": "095938638ed36359",
+        "content_hash": "5d4c9f4dfc8981a1",
         "id": "daily-20260911T000548Z-m002-t24-0b33a73f69c8_v1"
       },
       {
-        "content_hash": "e027fe59ac49201f",
+        "content_hash": "b91facaa5da6f6a0",
         "id": "daily-20260911T000548Z-m008-t24-0b33a73f69c8_v1"
       },
       {
-        "content_hash": "2bafdfe1ae60d274",
+        "content_hash": "2e299bf228c6028f",
         "id": "daily-20260911T000548Z-m010-t24-0b33a73f69c8_v1"
       },
       {
@@ -3573,15 +3695,15 @@
         "id": "daily-20260911T000548Z-m011_v1"
       },
       {
-        "content_hash": "17e1a61d8af3d2dd",
+        "content_hash": "61d7b0ac10aca3f8",
         "id": "daily-20260911T000548Z-m012-t24-0b33a73f69c8_v1"
       },
       {
-        "content_hash": "8dabbef641832ce5",
+        "content_hash": "ec03dafa86db194f",
         "id": "daily-20260911T000548Z-m023-t24-0b33a73f69c8_v1"
       },
       {
-        "content_hash": "c9404325d8652dba",
+        "content_hash": "efcbf5b004af6fe9",
         "id": "daily-20260911T000548Z-m023_v1"
       },
       {
@@ -3589,11 +3711,11 @@
         "id": "daily-20260911T000548Z-m024-t24-0b33a73f69c8_v1"
       },
       {
-        "content_hash": "f04b1476170db04c",
+        "content_hash": "8e152cd657d24648",
         "id": "daily-20260911T000548Z-m024_v1"
       },
       {
-        "content_hash": "d82592f604f52630",
+        "content_hash": "1446bbb509a3b619",
         "id": "daily-20260912T120522Z-m002-t24-9f07e162b3dd_v1"
       },
       {
@@ -3601,55 +3723,187 @@
         "id": "daily-20260912T120522Z-m003_v1"
       },
       {
-        "content_hash": "6d4753d205c7d6ab",
+        "content_hash": "228a84e09bfd8d03",
         "id": "daily-20260912T120522Z-m005-t24-9f07e162b3dd_v1"
       },
       {
-        "content_hash": "7c64b2979a5993a7",
+        "content_hash": "76b2db85088156ed",
         "id": "daily-20260912T120522Z-m005_v1"
       },
       {
-        "content_hash": "4d3d971338537e29",
+        "content_hash": "bc800f770aac2765",
         "id": "daily-20260912T120522Z-m006-t24-9f07e162b3dd_v1"
       },
       {
-        "content_hash": "723571eac4fb64e8",
+        "content_hash": "397962d4fba78c2f",
         "id": "daily-20260912T120522Z-m006_v1"
       },
       {
-        "content_hash": "69e8e401fab9ce34",
+        "content_hash": "728eb1c1698e741b",
         "id": "daily-20260912T120522Z-m009-t24-93c4cf19488c_v1"
       },
       {
-        "content_hash": "c5bad241b8089cb9",
+        "content_hash": "4f69e04e9bf1e850",
         "id": "daily-20260912T120522Z-m012_v1"
       },
       {
-        "content_hash": "9e803573ac987cbe",
+        "content_hash": "4608cee2c2b9c76b",
         "id": "daily-20260912T120522Z-m013_v1"
       },
       {
-        "content_hash": "a7166b414a59c2ea",
+        "content_hash": "245f929451f2667f",
         "id": "daily-20260912T120522Z-m014-t2-26e327ca0115_v1"
       },
       {
-        "content_hash": "923ac186a06676eb",
+        "content_hash": "3511dcd1cd3b22b9",
         "id": "daily-20260913T120153Z-m001_v1"
       },
       {
-        "content_hash": "f1ba18df68f4f346",
+        "content_hash": "575ef12664b05bc7",
         "id": "daily-20260913T120153Z-m002_v1"
       },
       {
-        "content_hash": "69a2e2ef7b81384f",
+        "content_hash": "5a261d1b16969542",
         "id": "daily-20260913T120153Z-m003_v1"
       },
       {
-        "content_hash": "d08bd525350748f9",
+        "content_hash": "a4e4725eebf5d737",
+        "id": "daily-20260914T000407Z-m001_v1"
+      },
+      {
+        "content_hash": "1820242ca9ffaea9",
+        "id": "daily-20260915T000150Z-m001_v1"
+      },
+      {
+        "content_hash": "a7bf52819e712a42",
+        "id": "daily-20260915T000150Z-m002_v1"
+      },
+      {
+        "content_hash": "b8c8fde1a9c4a248",
+        "id": "daily-20260915T000150Z-m003_v1"
+      },
+      {
+        "content_hash": "937d4121e9883807",
+        "id": "daily-20260915T000150Z-m005-t2-d181a647cc19_v1"
+      },
+      {
+        "content_hash": "18b2fdd05ddb1d2a",
+        "id": "daily-20260915T000150Z-m007_v1"
+      },
+      {
+        "content_hash": "8b284fc7dd2c0cf5",
+        "id": "daily-20260915T000150Z-m008_v1"
+      },
+      {
+        "content_hash": "686255898f787850",
+        "id": "daily-20260915T000150Z-m009_v1"
+      },
+      {
+        "content_hash": "048efb37cc61ec8d",
+        "id": "daily-20260915T000150Z-m010-t2-f111f8fdf4f5_v1"
+      },
+      {
+        "content_hash": "20f63becbddd95fe",
+        "id": "daily-20260915T000150Z-m011-t2-af059efbeb70_v1"
+      },
+      {
+        "content_hash": "371504dc2fb725f1",
+        "id": "daily-20260915T000150Z-m011_v1"
+      },
+      {
+        "content_hash": "797512dc56f515f1",
+        "id": "daily-20260915T000150Z-m013_v1"
+      },
+      {
+        "content_hash": "cc878454ee2031de",
+        "id": "daily-20260916T000325Z-m001_v1"
+      },
+      {
+        "content_hash": "10d19bc5c5ff1fc7",
+        "id": "daily-20260916T000325Z-m003_v1"
+      },
+      {
+        "content_hash": "8a78e94aca0635f3",
+        "id": "daily-20260916T000325Z-m004-t24-e92d7bc1da32_v1"
+      },
+      {
+        "content_hash": "c4d95f75939fee02",
+        "id": "daily-20260916T000325Z-m005_v1"
+      },
+      {
+        "content_hash": "49af0d2a8a94181e",
+        "id": "daily-20260916T000325Z-m006_v1"
+      },
+      {
+        "content_hash": "af4ba43b4b0af7f7",
+        "id": "daily-20260916T000325Z-m008_v1"
+      },
+      {
+        "content_hash": "66956c54c6a90e02",
+        "id": "daily-20260916T000325Z-m009_v1"
+      },
+      {
+        "content_hash": "feb12c5b1d82e05c",
+        "id": "daily-20260916T000325Z-m011_v1"
+      },
+      {
+        "content_hash": "8942644136afbe63",
+        "id": "daily-20260917T000347Z-m001_v1"
+      },
+      {
+        "content_hash": "0979c3089fffedfd",
+        "id": "daily-20260917T000347Z-m005_v1"
+      },
+      {
+        "content_hash": "08a07cce237c4355",
+        "id": "daily-20260917T120056Z-m001_v1"
+      },
+      {
+        "content_hash": "0b6c4ee57c89c632",
+        "id": "daily-20260918T000408Z-m003-t2-5a39c1d1b504_v1"
+      },
+      {
+        "content_hash": "680ee6194053bcd1",
+        "id": "daily-20260918T000408Z-m007-t24-c729e91898a5_v1"
+      },
+      {
+        "content_hash": "e9d3c0edd1138d8d",
+        "id": "daily-20260918T000408Z-m008_v1"
+      },
+      {
+        "content_hash": "49a914dbbf5add14",
+        "id": "daily-20260918T000408Z-m009-t2-470f610c6c8b_v1"
+      },
+      {
+        "content_hash": "8bb71846690e5211",
+        "id": "daily-20260918T000408Z-m009-t24-c729e91898a5_v1"
+      },
+      {
+        "content_hash": "4b273d31895eaf5f",
+        "id": "daily-20260918T000408Z-m010_v1"
+      },
+      {
+        "content_hash": "9f80758e77768e49",
+        "id": "daily-20260918T000408Z-m014_v1"
+      },
+      {
+        "content_hash": "474cd5f9b86cf898",
+        "id": "daily-20260918T000408Z-m015_v1"
+      },
+      {
+        "content_hash": "20ff1494fff90fe5",
+        "id": "daily-20260918T000408Z-m019-t24-c729e91898a5_v1"
+      },
+      {
+        "content_hash": "3893dd52278ef733",
+        "id": "daily-20260918T000408Z-m019_v1"
+      },
+      {
+        "content_hash": "b97bec6e5508730f",
         "id": "edge-sized-v2:20260830T000603Z:3688206_v1"
       },
       {
-        "content_hash": "ff34e7be37656945",
+        "content_hash": "f99905ce8462e005",
         "id": "edge-sized-v2:20260903T000536Z:3772660_v1"
       },
       {
@@ -3657,7 +3911,7 @@
         "id": "edge-sized-v2:20260903T000536Z:3772744_v1"
       },
       {
-        "content_hash": "3bb0ce59911ee91b",
+        "content_hash": "2d8fad5decef76e0",
         "id": "edge-sized-v2:20260908T000601Z:3977532_v1"
       },
       {
@@ -3665,24 +3919,52 @@
         "id": "edge-sized-v2:20260908T000601Z:3977536_v1"
       },
       {
-        "content_hash": "799ec5d5399308e2",
+        "content_hash": "9cfaae74f128eee1",
         "id": "edge-sized-v2:20260911T000548Z:3989338_v1"
       },
       {
-        "content_hash": "a4bd4758adad1c89",
+        "content_hash": "76683bbc727b78cd",
         "id": "edge-sized-v2:20260912T120522Z:4016659_v1"
       },
       {
-        "content_hash": "05eb5bbce12b3b09",
+        "content_hash": "c080c699f01d310d",
         "id": "edge-sized-v2:20260913T120153Z:4046412_v1"
       },
       {
-        "content_hash": "3eb0ee8e03b8d702",
+        "content_hash": "53e409849769ed67",
         "id": "edge-sized-v2:20260913T120153Z:4053133_v1"
+      },
+      {
+        "content_hash": "bb6873c55846e129",
+        "id": "edge-sized-v2:20260915T000150Z:4192762_v1"
+      },
+      {
+        "content_hash": "ea55fb63923d850f",
+        "id": "edge-sized-v2:20260915T000150Z:4192765_v1"
+      },
+      {
+        "content_hash": "5d826b265ae9b748",
+        "id": "edge-sized-v2:20260915T000150Z:4192768_v1"
+      },
+      {
+        "content_hash": "2a811e83c0d33a4e",
+        "id": "edge-sized-v2:20260916T000325Z:4192793_v1"
+      },
+      {
+        "content_hash": "011ff06410149dd7",
+        "id": "edge-sized-v2:20260916T000325Z:4223138_v1"
+      },
+      {
+        "content_hash": "3e81a63e6ace457d",
+        "id": "edge-sized-v2:20260916T000325Z:4223178_v1"
+      },
+      {
+        "content_hash": "805d7de86f8e2bf4",
+        "id": "edge-sized-v2:20260917T000347Z:4237382_v1"
       }
     ],
     "review_provenance": "data/research-bench/review",
-    "silver_count": 114,
+    "silver_count": 134,
     "silver_items": [
       {
         "content_hash": "620ce1480a43ba6a",
@@ -4139,11 +4421,91 @@
       {
         "content_hash": "ffaf11a2f0336a5a",
         "id": "daily-20260912T120522Z-m013-t2-56888df05433_v1"
+      },
+      {
+        "content_hash": "38bf39d6de1a6ef4",
+        "id": "daily-20260913T120153Z-m001-t2-8e69c12164ee_v1"
+      },
+      {
+        "content_hash": "12de39e0e5ed18d0",
+        "id": "daily-20260914T000407Z-m002-t2-60811b1761c4_v1"
+      },
+      {
+        "content_hash": "480a659325b12c30",
+        "id": "daily-20260914T000407Z-m002_v1"
+      },
+      {
+        "content_hash": "6cb506863dfb2f87",
+        "id": "daily-20260914T000407Z-m003-t2-193c748917ce_v1"
+      },
+      {
+        "content_hash": "e107e36b57666ede",
+        "id": "daily-20260914T000407Z-m003_v1"
+      },
+      {
+        "content_hash": "4211dc65d1b5396b",
+        "id": "daily-20260915T000150Z-m006-t2-adcb6b4195e8_v1"
+      },
+      {
+        "content_hash": "76e630ad9daef08d",
+        "id": "daily-20260915T000150Z-m006_v1"
+      },
+      {
+        "content_hash": "aa6f45e1b1f81de2",
+        "id": "daily-20260915T000150Z-m010_v1"
+      },
+      {
+        "content_hash": "4eb432dbef6a78d4",
+        "id": "daily-20260915T000150Z-m012-t2-805d5c6db294_v1"
+      },
+      {
+        "content_hash": "b836756cc6865ed1",
+        "id": "daily-20260915T000150Z-m012_v1"
+      },
+      {
+        "content_hash": "22bcbdfe47771aa1",
+        "id": "daily-20260915T000150Z-m013-t2-11daa1496fc5_v1"
+      },
+      {
+        "content_hash": "b8f127f1be93ff22",
+        "id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d_v1"
+      },
+      {
+        "content_hash": "b757eb28b3db17a3",
+        "id": "daily-20260916T000325Z-m002-t24-e92d7bc1da32_v1"
+      },
+      {
+        "content_hash": "fae360ef7fac278b",
+        "id": "daily-20260916T000325Z-m004_v1"
+      },
+      {
+        "content_hash": "031fa2fd03a02f0e",
+        "id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4_v1"
+      },
+      {
+        "content_hash": "620b6cfad39c5d28",
+        "id": "daily-20260917T000347Z-m002_v1"
+      },
+      {
+        "content_hash": "e11c79eee3bc339b",
+        "id": "daily-20260918T000408Z-m007-t2-437d3fd8a221_v1"
+      },
+      {
+        "content_hash": "681fee8a26971f4e",
+        "id": "daily-20260918T000408Z-m007_v1"
+      },
+      {
+        "content_hash": "c4553ea277ef7759",
+        "id": "daily-20260918T000408Z-m009_v1"
+      },
+      {
+        "content_hash": "4b82d82a06a05c3e",
+        "id": "daily-20260918T000408Z-m021_v1"
       }
     ],
     "silver_provenance": "data/research-bench/silver"
   },
-  "resolved_sample_count": 494,
+  "resolved_sample_count": 684,
   "skipped_inactive_experiments": [],
   "strategy_keys": [
     "football_1x2_bounded_loss"
@@ -4181,23 +4543,23 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.595142,
-      "hits": 294,
+      "hit_rate": 0.612573,
+      "hits": 419,
       "league_breakdown": {
         "bra": 28,
-        "bun": 50,
-        "epl": 65,
-        "fl1": 57,
+        "bun": 71,
+        "epl": 82,
+        "fl1": 73,
         "kor": 4,
-        "lal": 85,
+        "lal": 107,
         "mex": 19,
         "mls": 34,
-        "sea": 65,
-        "ucl": 44,
-        "uel": 43
+        "sea": 92,
+        "ucl": 81,
+        "uel": 93
       },
       "lifecycle": "live",
-      "samples": 494,
+      "samples": 684,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0.0,
       "total_pnl": 0.0,
@@ -4205,18 +4567,18 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.63964,
+      "hit_rate": 0.633929,
       "hits": 71,
       "league_breakdown": {
         "bun": 10,
         "epl": 16,
         "fl1": 12,
-        "lal": 32,
+        "lal": 33,
         "sea": 13,
         "uel": 28
       },
       "lifecycle": "retired",
-      "samples": 111,
+      "samples": 112,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0,
       "total_pnl": 0,
@@ -4224,22 +4586,33 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.690909,
-      "hits": 38,
+      "hit_rate": 0.68599,
+      "hits": 142,
       "league_breakdown": {
-        "bun": 10,
-        "epl": 5,
-        "fl1": 9,
-        "lal": 8,
-        "sea": 14,
-        "ucl": 9
+        "bun": 27,
+        "epl": 19,
+        "fl1": 22,
+        "lal": 27,
+        "sea": 37,
+        "ucl": 38,
+        "uel": 37
       },
-      "lifecycle": "shadow",
-      "samples": 55,
+      "lifecycle": "retired",
+      "samples": 207,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0,
       "total_pnl": 0,
       "version": "1.3.0"
+    },
+    {
+      "executed_samples": 0,
+      "hit_rate": 0.0,
+      "hits": 0,
+      "samples": 0,
+      "strategy_key": "football_1x2_bounded_loss",
+      "total_cost": 0.0,
+      "total_pnl": 0.0,
+      "version": "1.4.0"
     }
   ],
   "validated_lessons": {

@@ -1,0 +1,32 @@
+{
+  "snapshot_id": "evo-2a637a90050cb83e",
+  "synthesis": {
+    "persistent_patterns": [
+      {
+        "description": "League hit-rate dispersion: v1.1.1 live 650 samples show significant league dispersion — lal 66.7% (105 samples), fl1 69.0% (71 samples), sea 75.0% (88 samples), uel 58.8% (80 samples), epl 60.8% (79 samples), bun 62.7% (67 samples). However, no league has ≥100 samples, so league-specific rules are not allowed."
+      },
+      {
+        "description": "Standard vs strong tier gap: v1.3.0 paired evaluation (200 samples) shows standard tier hit-rate 62.7% (75 samples) vs strong tier 71.2% (125 samples). The strong tier (top_probability ≥0.55 AND top_gap ≥0.15) outperforms standard by ~8.5pp, but strong tier max_drawdown is 4.91 vs standard 1.81, indicating higher variance."
+      },
+      {
+        "description": "T24 vs T2 phase gap: v1.3.0 paired evaluation shows T24 hit-rate 80.6% (31 samples) vs T2 65.7% (169 samples). T24 outperforms T2 by ~15pp, but T24 sample count is only 31, below the 100-sample threshold for phase-specific rules."
+      },
+      {
+        "description": "v1.3.0 shadow (minimum_top_gap 0.10→0.12) was retired at 68.6% hit-rate over 207 samples, slightly above live v1.1.1's 61.2% over 650 samples. However, the paired evaluation shows delta_hit_rate = 0.0, meaning the gap change did not produce a statistically significant improvement in paired samples."
+      },
+      {
+        "description": "Previous v1.2.0 shadow (minimum_top_probability 0.42→0.45) was retired at 63.4% over 112 samples, also showing no significant delta over baseline in paired evaluation (delta_hit_rate = 0.0)."
+      }
+    ],
+    "known_confounders": [
+      "League sample sizes are uneven (4 to 105); no league reaches the 100-sample threshold for league-specific rules.",
+      "T24 sample count (31) is too small for phase-specific conclusions.",
+      "Shadow evaluations lack candidate_eval and baseline_eval provenance, limiting confidence in paired metrics.",
+      "Production eval pass rate is 0.55, indicating operational issues that may confound strategy performance measurements.",
+      "The 2026-08-29 live DB reset created a statistical baseline discontinuity; pre-reset and post-reset samples may not be directly comparable.",
+      "Paper trading PnL (+83.04 USD over 381 orders) is not directly comparable to shadow hit-rate metrics."
+    ],
+    "expected_effect": "No parameter change is expected to produce a statistically significant improvement based on current evidence. Both previous shadow experiments (v1.2.0 and v1.3.0) failed to show significant paired deltas despite slightly higher raw hit-rates. The strong tier's higher hit-rate is already captured by existing parameters, and the T24 phase advantage cannot be exploited with only 31 samples."
+  },
+  "proposal": null
+}

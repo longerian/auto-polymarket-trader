@@ -1,16 +1,16 @@
 {
   "last_proposals": {
     "football_1x2_bounded_loss": {
-      "fingerprint": "69ec057dae14a186f22ee5c417764fd1ac683d6b668f1760a8ec47b10b2a02e5",
-      "hypothesis_hash": "b024bfb974e4df31b16b3f4559520bb57c97a86cd5290e8342fb6b2627f119a6",
-      "proposal_id": "evo-20261001-001",
-      "resolved_sample_count_at_proposal": 437,
+      "fingerprint": "18ab9e8544e19e45bf2055bc59ab3a5af080851ae33a3dc8438ff443f893675d",
+      "hypothesis_hash": "a76f2a5bcd3f70c6c53e33d626a9dfa90de8eb755c78a918852ca50653969b64",
+      "proposal_id": "evo-20261108-001",
+      "resolved_sample_count_at_proposal": 684,
       "strategy_key": "football_1x2_bounded_loss",
-      "timestamp": "2026-10-01T13:08:02.199276+00:00"
+      "timestamp": "2026-11-08T14:10:20.742237+00:00"
     }
   },
   "last_total_resolved": {
-    "football_1x2_bounded_loss": 437
+    "football_1x2_bounded_loss": 684
   },
   "seen_artifacts": {
     "eval_failure:2561a11f90bfb866ac917b672f953c97f60affeef462929adcec06a23d8b3754": "2026-10-01T13:08:02.199892+00:00",

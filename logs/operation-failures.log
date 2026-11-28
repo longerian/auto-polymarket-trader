@@ -9400,3 +9400,498 @@ For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/St
 
 2026-10-13T13:40:06.654812+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5009049", "reason": "league_outside_domain_or_unavailable"}
 2026-10-14T13:40:07.961568+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5009006", "reason": "league_outside_domain_or_unavailable"}
+2026-11-08T13:40:05.205466+00:00 domain_insight_drop {"as_of": "2026-11-08T13:40:05.204470+00:00", "event": "domain_insight_state_migrated", "freed_markets": 7, "from_outcome": "dropped_permanent:resolved_but_no_v2_sample"}
+2026-11-08T13:40:05.375365+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6163449", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.375732+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6163400", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.376009+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6091103", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.376305+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6091005", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.376687+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6090801", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.376918+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6090956", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.377336+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6060674", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.377700+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6060389", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.378033+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6061110", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.378354+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6018914", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.378733+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "6018718", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.379020+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5950785", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.379310+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5852322", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.379562+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5797216", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.379846+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5534599", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.380226+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5533895", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.380512+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5479421", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.380812+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5438075", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.381100+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5437975", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.381392+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5438222", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.381694+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5263867", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.381978+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5436698", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.382270+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "4182985", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.382649+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5436896", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.382956+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5409777", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.383244+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5409388", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.383526+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5409629", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.383739+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5383472", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.384119+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5263920", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.384413+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5263902", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.384742+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5258760", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.385113+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5226620", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.385411+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5211969", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.385710+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5187240", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.386000+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5114397", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.386285+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5065336", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.388029+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5057134", "reason": "league_outside_domain_or_unavailable"}
+2026-11-08T13:40:05.388384+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5057123", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.388708+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5009024", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.389003+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5009062", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.389296+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "5009117", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.389651+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "4323343", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.390030+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "4323357", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.390302+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "3989324", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.390692+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "4019518", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.391083+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "3989310", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.391396+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "3989288", "reason": "resolved_but_no_forecast_sample"}
+2026-11-08T13:40:05.391735+00:00 domain_insight_drop {"event": "domain_insight_drop", "market_id": "3989267", "reason": "resolved_but_no_forecast_sample"}
+2026-11-10T00:00:45.090187+00:00 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4332, in main
+    result = _dispatch(args, app)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4979, in _dispatch
+    return app.sync()
+           ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 3758, in sync
+    summary = service.sync(now)
+              ^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 557, in sync
+    account = self._account_state(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 1443, in _account_state
+    account = dict(account_state())
+                   ^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 234, in account_state
+    positions = self._data_api_positions(data_wallet)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 338, in _data_api_positions
+    positions = _json_get(
+                ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 545, in _json_get
+    response.raise_for_status()
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+
+2026-11-19T12:45:51.781648+00:00 ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/http_proxy.py", line 316, in handle_request
+    stream = stream.start_tls(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 376, in start_tls
+    return self._stream.start_tls(ssl_context, server_hostname, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 154, in start_tls
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4332, in main
+    result = _dispatch(args, app)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4979, in _dispatch
+    return app.sync()
+           ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 3758, in sync
+    summary = service.sync(now)
+              ^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 557, in sync
+    account = self._account_state(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 1443, in _account_state
+    account = dict(account_state())
+                   ^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 234, in account_state
+    positions = self._data_api_positions(data_wallet)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 338, in _data_api_positions
+    positions = _json_get(
+                ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 543, in _json_get
+    response = http_client.get(url, params=params, follow_redirects=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1053, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+
+2026-11-19T12:46:06.583818+00:00 ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/http_proxy.py", line 316, in handle_request
+    stream = stream.start_tls(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 376, in start_tls
+    return self._stream.start_tls(ssl_context, server_hostname, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 154, in start_tls
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4332, in main
+    result = _dispatch(args, app)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4979, in _dispatch
+    return app.sync()
+           ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 3758, in sync
+    summary = service.sync(now)
+              ^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 557, in sync
+    account = self._account_state(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 1443, in _account_state
+    account = dict(account_state())
+                   ^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 234, in account_state
+    positions = self._data_api_positions(data_wallet)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 338, in _data_api_positions
+    positions = _json_get(
+                ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 543, in _json_get
+    response = http_client.get(url, params=params, follow_redirects=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1053, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+
+2026-11-20T12:38:15.205098+00:00 ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/http_proxy.py", line 316, in handle_request
+    stream = stream.start_tls(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/http11.py", line 376, in start_tls
+    return self._stream.start_tls(ssl_context, server_hostname, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 154, in start_tls
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4332, in main
+    result = _dispatch(args, app)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4979, in _dispatch
+    return app.sync()
+           ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 3758, in sync
+    summary = service.sync(now)
+              ^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 557, in sync
+    account = self._account_state(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 1443, in _account_state
+    account = dict(account_state())
+                   ^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 234, in account_state
+    positions = self._data_api_positions(data_wallet)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 338, in _data_api_positions
+    positions = _json_get(
+                ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 543, in _json_get
+    response = http_client.get(url, params=params, follow_redirects=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1053, in get
+    return self.request(
+           ^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+
+2026-11-25T01:36:16.201802+00:00 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4389, in main
+    result = _dispatch(args, app)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 5036, in _dispatch
+    return app.sync()
+           ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 3815, in sync
+    summary = service.sync(now)
+              ^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 557, in sync
+    account = self._account_state(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 1443, in _account_state
+    account = dict(account_state())
+                   ^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 234, in account_state
+    positions = self._data_api_positions(data_wallet)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 338, in _data_api_positions
+    positions = _json_get(
+                ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 545, in _json_get
+    response.raise_for_status()
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+
+2026-11-25T18:03:36.489236+00:00 PolyApiException: PolyApiException[status_code=None, error_message=Request exception!]
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/socks_proxy.py", line 295, in handle_request
+    raise exc
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_sync/socks_proxy.py", line 266, in handle_request
+    stream = stream.start_tls(**kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_backends/sync.py", line 154, in start_tls
+    with map_exceptions(exc_map):
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/py_clob_client_v2/http_helpers/helpers.py", line 63, in request
+    resp = _http_client.request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ConnectError: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4399, in main
+    result = _dispatch(args, app)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4998, in _dispatch
+    return app.daily_run(
+           ^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 1243, in daily_run
+    payload = self._operations_payload(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 3695, in _operations_payload
+    snapshot = self._approval_service().prepare_snapshot(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/approvals.py", line 127, in prepare_snapshot
+    snapshot = self._build_snapshot(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/approvals.py", line 267, in _build_snapshot
+    preflight = self.execution.preflight_strategy(strategy_id, now)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 980, in preflight_strategy
+    account = self.preflight_live(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 900, in preflight_live
+    sync = self.sync(now)
+           ^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 548, in sync
+    open_orders = self.live.open_orders()
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 170, in open_orders
+    self._with_derived_api_creds_retry(
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 459, in _with_derived_api_creds_retry
+    return operation()
+           ^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 171, in <lambda>
+    lambda: _call_first(self.sdk, "get_open_orders", "get_orders")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 517, in _call_first
+    return method()
+           ^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/py_clob_client_v2/client.py", line 555, in get_open_orders
+    response = self._get(f"{self.host}{ORDERS}", headers=headers, params=p)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/py_clob_client_v2/client.py", line 219, in _get
+    return get(endpoint, headers=headers, params=params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/py_clob_client_v2/http_helpers/helpers.py", line 93, in get
+    return request(endpoint, GET, headers, data, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/py_clob_client_v2/http_helpers/helpers.py", line 90, in request
+    raise PolyApiException(error_msg="Request exception!")
+py_clob_client_v2.exceptions.PolyApiException: PolyApiException[status_code=None, error_message=Request exception!]
+
+2026-11-28T00:34:15.185650+00:00 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4440, in main
+    result = _dispatch(args, app)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 5148, in _dispatch
+    return app.sync()
+           ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 3861, in sync
+    summary = service.sync(now)
+              ^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 557, in sync
+    account = self._account_state(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 1443, in _account_state
+    account = dict(account_state())
+                   ^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 234, in account_state
+    positions = self._data_api_positions(data_wallet)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 338, in _data_api_positions
+    positions = _json_get(
+                ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 545, in _json_get
+    response.raise_for_status()
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+

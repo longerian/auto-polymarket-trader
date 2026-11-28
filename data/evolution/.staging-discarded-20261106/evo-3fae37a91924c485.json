@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "evo-3fae37a91924c485",
+  "synthesis": {
+    "persistent_patterns": [
+      {
+        "description": "Parameter inertness of minimum_top_gap: retired shadow v1.3.0 (0.10->0.12) produced 207 paired samples with delta=0 across all paired metrics (hit_rate, cumulative_return, drawdown), confirming the gap threshold does not bind on the current sample distribution; re-tuning it is not a falsifiable change."
+      },
+      {
+        "description": "Threshold raise of minimum_top_probability to 0.45 (v1.2.0, 111 pairs) changed trade selection but not hit rate (delta_hit_rate=0.0); its cumulative-return delta is a coverage/sizing artifact, and the identical change (evo-20261104-001) was idempotently rejected as a duplicate fingerprint — this direction is dead."
+      },
+      {
+        "description": "Hindsight attribution corpus (54 attributions) contains zero resolved win/loss outcomes: 19 '未查' across 11 markets and 4 '被淹没' across 2 markets, all with unknown_outcome — it yields no outcome-correlated, falsifiable signal for entry-rule changes."
+      },
+      {
+        "description": "The new eval failure (production_latest pass_rate 0.5) is driven entirely by automation reliability checks (fact:automation.t2_missed > 0 on production workflows), not by strategy selection quality; fixing it would require execution/scheduler config changes, which are out of scope for a strategy proposal."
+      }
+    ],
+    "known_confounders": [
+      "clv_status unavailable/not_authoritative; shadow realized PnL never fabricated — return deltas between live and shadow are not execution-comparable",
+      "candidate_eval and baseline_eval both missing for every paired evaluation; researchbench metrics unavailable; coverage metric not persisted",
+      "live DB reset on 2026-08-28 means cumulative cross-window statistics mix pre-reset backup and post-reset live data",
+      "v1.2.0 sample window (2026-09-12..09-20) vs v1.3.0 window (2026-10-08..11-02) are non-overlapping calendar periods with different league mixes"
+    ],
+    "expected_effect": "No proposal: consistent with prior K3 runs on 2026-11-02/03/05, the snapshot shows (a) both threshold-perturbation hypotheses already tested to inert/retired conclusions with duplicate-fingerprint rejection blocking repetition, (b) hindsight corpus has no resolved outcomes to support any new entry-rule hypothesis, (c) remaining failures are automation-reliability issues outside strategy scope, and (d) V2 bounded evolution (#181) forbids new architecture/strategy keys. Only validated lesson L005 is a PIT provenance invariant (role: proposal_evidence_eligibility_only), not a performance hypothesis. Forcing a proposal here would be unfalsifiable or a dead duplicate."
+  },
+  "proposal": null
+}

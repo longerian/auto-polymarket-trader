@@ -1,0 +1,28 @@
+{
+  "snapshot_id": "evo-bf0b3d3fba927c5f",
+  "task_id": "evo-bf0b3d3fba927c5f-a1",
+  "synthesis": {
+    "persistent_patterns": [
+      {
+        "description": "Entry-threshold tightening does not improve hit rate: shadow v1.2.0 (minimum_top_probability 0.42->0.45) over 111 paired samples showed delta_hit_rate = 0.0 versus live 1.1.1 (both 0.6396), while shadow cumulative return collapsed to 0.09 vs baseline 31.05 with worse max drawdown (2.68 vs 1.12). Gate HOLD; strategy retired."
+      },
+      {
+        "description": "minimum_top_gap 0.10->0.12 (shadow v1.3.0) was inert across 200 paired samples: all deltas (hit_rate, cumulative_return, drawdown, mean/median return) exactly 0.0 and caliber coverage 200/200, meaning the raised gap threshold never changed any decision in the observed probability distribution. Gate HOLD (missing evals); strategy retired."
+      },
+      {
+        "description": "Live football_1x2_bounded_loss 1.1.1 remains the sole earner: 656 resolved samples at 61.4% hit rate, with returns concentrated in the strong subgroup (v1.3.0 window: strong 125 samples 0.712 hit / standard 75 samples 0.627 hit; v1.2.0 window: strong 0.705 vs standard 0.485)."
+      }
+    ],
+    "known_confounders": [
+      "No candidate_eval/baseline_eval artifacts for either shadow (evidence_gaps: candidate_eval_missing, baseline_eval_missing, researchbench_metrics_unavailable, clv_status unavailable/not_authoritative, coverage_metric_unavailable) — paired metrics are the only quantitative evidence.",
+      "League coverage is uneven and Bundesliga regression (hit 0.481, n=27, v1.3.0 window) is far below the >=100-sample bar required for league-specific rules; confounded by midweek European fixture congestion per observational lessons.",
+      "Hindsight attribution signal categories (未查 n=15, 被淹没 n=4 across 11 markets) correlate exclusively with unknown_outcome markets (win_markets=0, loss_markets=0) — no directional win/loss signal; leagues unknown.",
+      "The two shadow windows (2026-09-12..09-20 and 2026-10-08..11-02) do not overlap; regime/season drift between windows is uncontrolled.",
+      "598 unpaired baseline samples in the v1.3.0 pairing are excluded from paired metrics; selection into pairs may bias subgroup figures."
+    ],
+    "expected_effect": "No proposal: the only cross-sample pattern is that tightening entry filters (probability or gap) either leaves hit rate unchanged while degrading return capture (v1.2.0) or never binds at all (v1.3.0). No loosening direction has been tested, no repeating pattern was machine-detected (repeating_patterns_detected = []), and the sole league-level anomaly (bun, n=27) is underpowered. A new parameter proposal would be unfalsifiable-by-evidence churn; the correct next action is evidence accumulation (eval artifacts, judge pending cases) rather than a parameter change."
+  },
+  "proposal": null,
+  "proposal_rationale": "Evidence does not support a falsifiable strategy-change hypothesis at this time: both retired shadows demonstrate null-to-negative effect of the only tested directions, repeating_patterns_detected is empty, hindsight attributions carry no win/loss correlation, and the league regression is below the >=100 sample requirement. validated_lessons contains only L005 (process_invariant, role proposal_evidence_eligibility_only, V001) which is not hypothesis-bearing; lesson_refs is therefore empty rather than copied.",
+  "source": "k3-evolution-specialist"
+}
