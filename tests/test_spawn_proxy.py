@@ -365,6 +365,77 @@ class TestIssue489SessionKeyReceipt:
         assert outcome.returncode == 0
 
 
+class TestIssue496TraceModelNormalization:
+    """Issue #496: gateway executionTrace winnerModel may already be
+    fully qualified (contains "/"). _trace_model must not double-prefix."""
+
+    def test_fully_qualified_winner_model_not_double_prefixed(self):
+        from trader.k3_dispatch import _trace_model
+        effective, fallback_used, layer = _trace_model({
+            "winnerProvider": "kimi",
+            "winnerModel": "kimi/kimi-for-coding",
+            "fallbackUsed": True,
+        })
+        assert effective == "kimi/kimi-for-coding"
+        assert fallback_used is True
+        assert layer is FallbackLayer.NATIVE_PROVIDER
+
+    def test_fully_qualified_glm_winner_model(self):
+        from trader.k3_dispatch import _trace_model
+        effective, _, _ = _trace_model({
+            "winnerProvider": "zai",
+            "winnerModel": "zai/glm-5.2",
+            "fallbackUsed": True,
+        })
+        assert effective == "zai/glm-5.2"
+
+    def test_bare_winner_model_keeps_provider_prefix(self):
+        from trader.k3_dispatch import _trace_model
+        effective, fallback_used, layer = _trace_model({
+            "winnerProvider": "kimi",
+            "winnerModel": "kimi-for-coding",
+            "fallbackUsed": False,
+        })
+        assert effective == "kimi/kimi-for-coding"
+        assert fallback_used is False
+        assert layer is FallbackLayer.NONE
+
+    def test_qualified_winner_passes_identity_check(self):
+        # End-to-end regression for the production crash: the normalized
+        # effective_model must now be sanctioned, not triple-segment.
+        from trader.k3_dispatch import (
+            _trace_model,
+            _trustworthy_identity,
+        )
+        from trader.k3_dispatch import SpawnOutcome as SO
+        effective, fallback_used, layer = _trace_model({
+            "winnerProvider": "kimi",
+            "winnerModel": "kimi/kimi-for-coding",
+            "fallbackUsed": True,
+        })
+        outcome = SO(
+            returncode=0, effective_model=effective,
+            fallback_used=fallback_used, fallback_layer=layer,
+            fallback_reason=None, raw_trace=None,
+        )
+        assert _trustworthy_identity(outcome)
+
+    def test_missing_provider_uses_model_as_is(self):
+        from trader.k3_dispatch import _trace_model
+        effective, _, _ = _trace_model({
+            "winnerProvider": "",
+            "winnerModel": "kimi/kimi-for-coding",
+        })
+        assert effective == "kimi/kimi-for-coding"
+
+    def test_non_dict_trace_returns_empty(self):
+        from trader.k3_dispatch import _trace_model
+        effective, fallback_used, layer = _trace_model(None)
+        assert effective == ""
+        assert fallback_used is False
+        assert layer is FallbackLayer.NONE
+
+
 class TestIssue489IdentityNormalization:
     def test_bare_model_gets_provider_prefix(self):
         assert normalize_bridge_identity("", "kimi-for-coding") == (
