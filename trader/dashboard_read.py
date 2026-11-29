@@ -152,6 +152,8 @@ class DashboardReadStore:
         )
         conn.row_factory = sqlite3.Row
         conn.execute("PRAGMA query_only = ON")
+        # 写库方（cron/dispatcher/backfill）持有写锁时读请求短暂等待而不是立刻 503
+        conn.execute("PRAGMA busy_timeout = 5000")
         conn.execute("PRAGMA foreign_keys = ON")
         return cls(conn)
 
