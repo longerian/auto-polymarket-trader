@@ -404,10 +404,10 @@ class TestIssue496TraceModelNormalization:
         # End-to-end regression for the production crash: the normalized
         # effective_model must now be sanctioned, not triple-segment.
         from trader.k3_dispatch import (
+            SpawnOutcome as SO,
             _trace_model,
             _trustworthy_identity,
         )
-        from trader.k3_dispatch import SpawnOutcome as SO
         effective, fallback_used, layer = _trace_model({
             "winnerProvider": "kimi",
             "winnerModel": "kimi/kimi-for-coding",
