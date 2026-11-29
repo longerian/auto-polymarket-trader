@@ -12107,6 +12107,8 @@ _V3_06L_SCENARIO_MODE = "provider-completion-projection"
 _V3_06L_REJECTED_SCENARIO_MODE = (
     "provider-completion-projection-rejected"
 )
+_V3_06M_SCENARIO_MODE = "provider-completion-envelope-policy"
+_V3_06M_REJECTED_SCENARIO_MODE = "provider-completion-envelope-policy-rejected"
 
 # The fixed projected classification literal of the 06L safe tuple's
 # fifth field on the accepted row (mirroring the fixture module's own
@@ -12135,6 +12137,16 @@ _V3_06L_PROJECTION_OBSERVATION_KEYS = {
     "first_spec_id",
     "second_spec_id",
 }
+
+_V3_06M_DERIVED = "derived"
+_V3_06M_REJECTED = "rejected"
+_V3_06M_POLICY_OBSERVATION_KEYS = {
+    "policy_classification",
+    "first_child_job_id",
+    "second_child_job_id",
+    "policy_fingerprint",
+}
+_V3_06M_CHILD_JOB_ID_PREFIX = "drscjj_"
 
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
@@ -14125,6 +14137,7 @@ _V3_06A_CLAIMED_AT = datetime(2026, 11, 2, 12, 5, tzinfo=UTC)
 _V3_06A_OCCURRED_AT = datetime(2026, 11, 2, 12, 10, tzinfo=UTC)
 _V3_06A_LEASE_UNTIL = datetime(2026, 11, 2, 13, 0, tzinfo=UTC)
 _V3_06A_DEADLINE_AT = datetime(2026, 11, 2, 16, 0, tzinfo=UTC)
+_V3_06M_DEADLINE_AT = datetime(2099, 12, 31, 0, 0, tzinfo=UTC)
 
 #: The frozen continuation-projection values of the two durable shapes
 #: this boundary observes (V3 typed projection values only).
@@ -14540,6 +14553,9 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         # the exact real c4d1 prospective child-job-spec projector the
         # 06L rows call over the genuine in-process C4C2 results.
         "trader.application.sidecar_child_job_spec",
+        # The additive V3-06M pure policy, called only inside its two
+        # fixture-only loopback Prefect modes.
+        "trader.application.sidecar_child_envelope_policy",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14809,13 +14825,15 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     # child-job-spec projector both 06L rows call over the genuine
     # in-process C4C2 results.
     new_06l_modules = {"trader.application.sidecar_child_job_spec"}
+    # The one additive V3-06M module is the existing pure d4c1 policy.
+    new_06m_modules = {"trader.application.sidecar_child_envelope_policy"}
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
     ) | new_06e_modules | new_06f_modules | new_06g_modules | (
         new_06h_modules
     ) | new_06i_modules | new_06j_modules | new_06k_modules | (
-        new_06l_modules
+        new_06l_modules | new_06m_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
@@ -18257,7 +18275,9 @@ if mode not in (
     "provider-completion",
     "provider-completion-rejected",
     "provider-completion-projection",
+    "provider-completion-envelope-policy",
     "provider-completion-projection-rejected",
+    "provider-completion-envelope-policy-rejected",
 ):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
@@ -18825,6 +18845,7 @@ _V3_CLAIMED_AT = datetime(2026, 11, 2, 12, 5, tzinfo=UTC)
 _V3_OCCURRED_AT = datetime(2026, 11, 2, 12, 10, tzinfo=UTC)
 _V3_LEASE_UNTIL = datetime(2026, 11, 2, 13, 0, tzinfo=UTC)
 _V3_DEADLINE_AT = datetime(2026, 11, 2, 16, 0, tzinfo=UTC)
+_V3_06M_DEADLINE_AT = datetime(2099, 12, 31, 0, 0, tzinfo=UTC)
 
 # The additive V3-06C pre-schedule manifest-seed literals: the exact
 # mirrors of the fixture module's frozen synthetic mint identities
@@ -18949,6 +18970,9 @@ _V3_06K_EXTERNAL_HANDLE_TWO = "hermetic-fixture-spawn-handle-two"
 _V3_06L_PROJECTED = "projected"
 _V3_06L_NOT_PROJECTED = "not_projected"
 _V3_06L_SPEC_ID_PREFIX = "drscjs_"
+_V3_06M_DERIVED = "derived"
+_V3_06M_REJECTED = "rejected"
+_V3_06M_CHILD_JOB_ID_PREFIX = "drscjj_"
 
 # The fixed opaque prefix of every derived sidecar checkpoint id (the
 # frozen checkpoint identity contract's own literal, mirrored for the
@@ -19007,7 +19031,14 @@ def _v3_setup_fixture():
             ),
             status=JobStatus.SCHEDULED,
             scheduled_at=_V3_SCHEDULED_AT,
-            deadline_at=_V3_DEADLINE_AT,
+            deadline_at=(
+                _V3_06M_DEADLINE_AT
+                if mode in (
+                    "provider-completion-envelope-policy",
+                    "provider-completion-envelope-policy-rejected",
+                )
+                else _V3_DEADLINE_AT
+            ),
             attempt_count=0,
             max_attempts=3,
             input_ref=_V3_INPUT_REF,
@@ -19056,7 +19087,9 @@ def _v3_setup_fixture():
             "provider-completion",
             "provider-completion-rejected",
             "provider-completion-projection",
+            "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
+            "provider-completion-envelope-policy-rejected",
         ):
             # The additive V3-06B pre-schedule seed: once the RUNNING
             # job and occurrence exist, the persist-prepare, proof,
@@ -19104,7 +19137,9 @@ def _v3_setup_fixture():
                 "provider-completion",
                 "provider-completion-rejected",
                 "provider-completion-projection",
+                "provider-completion-envelope-policy",
                 "provider-completion-projection-rejected",
+                "provider-completion-envelope-policy-rejected",
             ):
                 # The additive V3-06C pre-schedule manifest seed: the
                 # proof, completion, spawn, and request rows
@@ -19563,6 +19598,10 @@ def _write_request_file():
             if mode == "provider-completion-projection"
             else "spawn_completion_projection_rejected"
             if mode == "provider-completion-projection-rejected"
+            else "spawn_completion_envelope_policy"
+            if mode == "provider-completion-envelope-policy"
+            else "spawn_completion_envelope_policy_rejected"
+            if mode == "provider-completion-envelope-policy-rejected"
             else "issue"
         ),
         "prefect_runtime": (
@@ -19666,7 +19705,9 @@ async def _main():
             # its one fail-closed typed projection rejection — never a
             # raised failure.
             "provider-completion-projection",
+            "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
+            "provider-completion-envelope-policy-rejected",
             # The one 06H row ends COMPLETED: the single executor
             # execution appended the one immutable UNKNOWN outcome,
             # the single bounded reconciliation appended the one
@@ -19740,7 +19781,9 @@ async def _main():
                 "provider-completion",
                 "provider-completion-rejected",
                 "provider-completion-projection",
+                "provider-completion-envelope-policy",
                 "provider-completion-projection-rejected",
+                "provider-completion-envelope-policy-rejected",
             )
             reconciliation_mode = mode == "provider-reconciliation"
             entrypoint_attr = (
@@ -20992,7 +21035,9 @@ async def _main():
                     }
             if mode in (
                 "provider-completion-projection",
+                "provider-completion-envelope-policy",
                 "provider-completion-projection-rejected",
+                "provider-completion-envelope-policy-rejected",
             ):
                 # The one V3-06L operational observation window over
                 # the terminal flow-run state — the same held-loopback
@@ -21036,9 +21081,13 @@ async def _main():
                 projection_result = (
                     await projection_flow_run.state.result()
                 )
+                policy_result_mode = mode in (
+                    "provider-completion-envelope-policy",
+                    "provider-completion-envelope-policy-rejected",
+                )
                 if (
                     type(projection_result) is not tuple
-                    or len(projection_result) != 7
+                    or len(projection_result) != (8 if policy_result_mode else 7)
                     or any(
                         type(projection_item) is not str
                         for projection_item in projection_result
@@ -21048,18 +21097,40 @@ async def _main():
                         "the V3-06L Prefect result is not its fixed "
                         "seven-field safe projection summary"
                     )
-                (
-                    completion_disposition,
-                    completion_checkpoint_id,
-                    completion_fingerprint,
-                    completion_inventory_id,
-                    projection_classification,
-                    first_spec_id,
-                    second_spec_id,
-                ) = projection_result
+                if policy_result_mode:
+                    (
+                        completion_disposition,
+                        completion_checkpoint_id,
+                        completion_fingerprint,
+                        completion_inventory_id,
+                        policy_classification,
+                        first_child_job_id,
+                        second_child_job_id,
+                        policy_fingerprint,
+                    ) = projection_result
+                    projection_classification = None
+                    first_spec_id = None
+                    second_spec_id = None
+                else:
+                    (
+                        completion_disposition,
+                        completion_checkpoint_id,
+                        completion_fingerprint,
+                        completion_inventory_id,
+                        projection_classification,
+                        first_spec_id,
+                        second_spec_id,
+                    ) = projection_result
+                    policy_classification = None
+                    first_child_job_id = None
+                    second_child_job_id = None
+                    policy_fingerprint = None
                 hex64 = set("0123456789abcdef")
                 projection_accepted = (
-                    mode == "provider-completion-projection"
+                    mode in (
+                        "provider-completion-projection",
+                        "provider-completion-envelope-policy",
+                    )
                 )
                 expected_completion_disposition = (
                     _V3_06K_COMMITTED_DISPOSITION
@@ -21074,8 +21145,11 @@ async def _main():
                 if (
                     completion_disposition
                     != expected_completion_disposition
-                    or projection_classification
+                    or (
+                        not policy_result_mode
+                        and projection_classification
                     != expected_projection_classification
+                    )
                     or not completion_inventory_id.startswith(
                         _V3_06J_INVENTORY_ID_PREFIX
                     )
@@ -21107,25 +21181,61 @@ async def _main():
                         ) <= hex64
                         or len(completion_fingerprint) != 64
                         or not set(completion_fingerprint) <= hex64
-                        or not first_spec_id.startswith(
-                            _V3_06L_SPEC_ID_PREFIX
+                        or (
+                            policy_result_mode
+                            and (
+                                policy_classification != _V3_06M_DERIVED
+                                or not first_child_job_id.startswith(
+                                    _V3_06M_CHILD_JOB_ID_PREFIX
+                                )
+                                or len(first_child_job_id)
+                                != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
+                                or not set(
+                                    first_child_job_id[
+                                        len(_V3_06M_CHILD_JOB_ID_PREFIX):
+                                    ]
+                                ) <= hex64
+                                or not second_child_job_id.startswith(
+                                    _V3_06M_CHILD_JOB_ID_PREFIX
+                                )
+                                or len(second_child_job_id)
+                                != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
+                                or not set(
+                                    second_child_job_id[
+                                        len(_V3_06M_CHILD_JOB_ID_PREFIX):
+                                    ]
+                                ) <= hex64
+                                or first_child_job_id == second_child_job_id
+                                or len(policy_fingerprint) != 64
+                                or not set(policy_fingerprint) <= hex64
+                            )
                         )
-                        or len(first_spec_id) != (
-                            len(_V3_06L_SPEC_ID_PREFIX) + 64
+                        or (
+                            not policy_result_mode
+                            and (
+                                not first_spec_id.startswith(
+                                    _V3_06L_SPEC_ID_PREFIX
                         )
+                                or len(first_spec_id)
+                                != len(_V3_06L_SPEC_ID_PREFIX) + 64
                         or not set(
-                            first_spec_id[len(_V3_06L_SPEC_ID_PREFIX):]
+                                    first_spec_id[
+                                        len(_V3_06L_SPEC_ID_PREFIX):
+                                    ]
                         ) <= hex64
                         or not second_spec_id.startswith(
                             _V3_06L_SPEC_ID_PREFIX
                         )
-                        or len(second_spec_id) != (
-                            len(_V3_06L_SPEC_ID_PREFIX) + 64
-                        )
+                                or len(second_spec_id)
+                                != len(_V3_06L_SPEC_ID_PREFIX) + 64
                         or not set(
-                            second_spec_id[len(_V3_06L_SPEC_ID_PREFIX):]
+                                    second_spec_id[
+                                        len(_V3_06L_SPEC_ID_PREFIX):
+                                    ]
                         ) <= hex64
                         or first_spec_id == second_spec_id
+                            )
+                        )
                     ):
                         raise RuntimeError(
                             "a V3-06L committed or projected identifier "
@@ -21134,8 +21244,19 @@ async def _main():
                 elif (
                     completion_checkpoint_id != ""
                     or completion_fingerprint != ""
-                    or first_spec_id != ""
-                    or second_spec_id != ""
+                    or (
+                        policy_result_mode
+                        and (
+                            policy_classification != _V3_06M_REJECTED
+                            or first_child_job_id != ""
+                            or second_child_job_id != ""
+                            or policy_fingerprint != ""
+                        )
+                    )
+                    or (
+                        not policy_result_mode
+                        and (first_spec_id != "" or second_spec_id != "")
+                    )
                 ):
                     raise RuntimeError(
                         "the V3-06L zero-write blocker carries an "
@@ -21195,12 +21316,23 @@ async def _main():
                         completion_discovery_rows[1][2]
                     ),
                 }
-                payload["spawn_completion_projection_observation"] = {
-                    "projection_classification": projection_classification,
-                    "first_spec_id": first_spec_id,
-                    "second_spec_id": second_spec_id,
-                }
-                if mode == "provider-completion-projection-rejected":
+                if policy_result_mode:
+                    payload["spawn_completion_envelope_policy_observation"] = {
+                        "policy_classification": policy_classification,
+                        "first_child_job_id": first_child_job_id,
+                        "second_child_job_id": second_child_job_id,
+                        "policy_fingerprint": policy_fingerprint,
+                    }
+                else:
+                    payload["spawn_completion_projection_observation"] = {
+                        "projection_classification": projection_classification,
+                        "first_spec_id": first_spec_id,
+                        "second_spec_id": second_spec_id,
+                    }
+                if mode in (
+                    "provider-completion-projection-rejected",
+                    "provider-completion-envelope-policy-rejected",
+                ):
                     payload["spawn_terminal_inventory_observation"] = {
                         "classification": _V3_06J_REJECTED_UNITS,
                         "inventory_id": completion_inventory_id,
@@ -22790,6 +22922,10 @@ _V3_06A_EXPECTED_V3_PARENT = {
     "input_ref": _V3_06A_INPUT_REF,
     "input_hash": _V3_06A_INPUT_HASH,
 }
+_V3_06M_EXPECTED_V3_PARENT = {
+    **_V3_06A_EXPECTED_V3_PARENT,
+    "deadline_at": _V3_06M_DEADLINE_AT.isoformat(),
+}
 
 
 def _v3_06a_expected_prefect_counts(cycles: int) -> dict:
@@ -23148,7 +23284,9 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion",
         "provider-completion-rejected",
         "provider-completion-projection",
+        "provider-completion-envelope-policy",
         "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
     ):
         assert v3_before["checkpoint_count"] == 0
         assert v3_before["checkpoints"] == []
@@ -23175,7 +23313,9 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion",
             "provider-completion-rejected",
             "provider-completion-projection",
+            "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
+            "provider-completion-envelope-policy-rejected",
         ):
             # The additive V3-06C pre-schedule seed: the proof,
             # completion, and spawn rows start from the already-issued
@@ -23199,7 +23339,12 @@ def _run_v3_06a_typed_port_scenario(
     # observation is the fixed absent shape everywhere (the 06G and
     # 06J rows change it below).
     assert v3_before["provider_outcome"] == {"present": False}
-    assert v3_before["parent"] == _V3_06A_EXPECTED_V3_PARENT
+    expected_v3_parent = (
+        _V3_06M_EXPECTED_V3_PARENT
+        if mode in (_V3_06M_SCENARIO_MODE, _V3_06M_REJECTED_SCENARIO_MODE)
+        else _V3_06A_EXPECTED_V3_PARENT
+    )
+    assert v3_before["parent"] == expected_v3_parent
     expect_intent = expected_terminal_state_type == (
         _V3_06A_TERMINAL_STATE_TYPE
     )
@@ -24546,7 +24691,10 @@ def _run_v3_06a_typed_port_scenario(
         assert provider_outcome["authorization_id"] == (
             blocked_summary["first_authorization_id"]
         )
-    elif mode == "provider-completion-projection":
+    elif mode in (
+        "provider-completion-projection",
+        "provider-completion-envelope-policy",
+    ):
         # The V3-06L accepted projection row: the identical V3-06K
         # accepted durable truth — the unchanged prefix-3 chain, both
         # C4B1 REQUESTED rows, both C4B2 accepted outcomes with the
@@ -24622,24 +24770,42 @@ def _run_v3_06a_typed_port_scenario(
         assert v3_after["continuation"] == (
             _V3_06K_PROJECTION_AFTER_SPAWN_COMPLETION
         )
-        projection_summary = executor_payload[
-            "spawn_completion_projection_observation"
-        ]
-        assert set(projection_summary) == (
-            _V3_06L_PROJECTION_OBSERVATION_KEYS
-        )
-        assert projection_summary["projection_classification"] == (
-            _V3_06L_PROJECTED
-        )
-        first_spec_id = projection_summary["first_spec_id"]
-        second_spec_id = projection_summary["second_spec_id"]
-        for spec_id in (first_spec_id, second_spec_id):
-            assert spec_id.startswith(_V3_06L_SPEC_ID_PREFIX)
-            assert len(spec_id) == len(_V3_06L_SPEC_ID_PREFIX) + 64
-            assert set(spec_id[len(_V3_06L_SPEC_ID_PREFIX):]) <= set(
+        if mode == "provider-completion-envelope-policy":
+            policy_observation = executor_payload[
+                "spawn_completion_envelope_policy_observation"
+            ]
+            assert set(policy_observation) == (_V3_06M_POLICY_OBSERVATION_KEYS)
+            assert policy_observation["policy_classification"] == (_V3_06M_DERIVED)
+            first_child_job_id = policy_observation["first_child_job_id"]
+            second_child_job_id = policy_observation["second_child_job_id"]
+            for child_job_id in (first_child_job_id, second_child_job_id):
+                assert child_job_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
+                assert len(child_job_id) == (len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64)
+                assert set(child_job_id[len(_V3_06M_CHILD_JOB_ID_PREFIX) :]) <= set(
+                    "0123456789abcdef"
+                )
+            assert first_child_job_id != second_child_job_id
+            assert len(policy_observation["policy_fingerprint"]) == 64
+            assert set(policy_observation["policy_fingerprint"]) <= set(
                 "0123456789abcdef"
             )
-        assert first_spec_id != second_spec_id
+        else:
+            projection_summary = executor_payload[
+                "spawn_completion_projection_observation"
+            ]
+            assert set(projection_summary) == (_V3_06L_PROJECTION_OBSERVATION_KEYS)
+            assert projection_summary["projection_classification"] == (
+                _V3_06L_PROJECTED
+            )
+            first_spec_id = projection_summary["first_spec_id"]
+            second_spec_id = projection_summary["second_spec_id"]
+            for spec_id in (first_spec_id, second_spec_id):
+                assert spec_id.startswith(_V3_06L_SPEC_ID_PREFIX)
+                assert len(spec_id) == len(_V3_06L_SPEC_ID_PREFIX) + 64
+                assert set(spec_id[len(_V3_06L_SPEC_ID_PREFIX) :]) <= set(
+                    "0123456789abcdef"
+                )
+            assert first_spec_id != second_spec_id
         spawn_attempt = v3_after["spawn_attempt"]
         assert spawn_attempt["present"] is True
         assert spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
@@ -24658,7 +24824,10 @@ def _run_v3_06a_typed_port_scenario(
         assert provider_outcome["authorization_id"] == (
             completion_summary["first_authorization_id"]
         )
-    elif mode == "provider-completion-projection-rejected":
+    elif mode in (
+        "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
+    ):
         # The V3-06L rejected projection row: the identical V3-06K
         # rejected durable truth — the exact mixed inventory stopped
         # at the legal prefix-3 chain with no sequence-4 or later row,
@@ -24703,21 +24872,35 @@ def _run_v3_06a_typed_port_scenario(
         assert blocked_summary["semantic_fingerprint"] == (
             _V3_06K_ABSENT_IDENTIFIER
         )
-        projection_summary = executor_payload[
-            "spawn_completion_projection_observation"
+        if mode == "provider-completion-envelope-policy-rejected":
+            policy_observation = executor_payload[
+                "spawn_completion_envelope_policy_observation"
         ]
-        assert set(projection_summary) == (
-            _V3_06L_PROJECTION_OBSERVATION_KEYS
+            assert set(policy_observation) == (_V3_06M_POLICY_OBSERVATION_KEYS)
+            assert policy_observation["policy_classification"] == (_V3_06M_REJECTED)
+            assert policy_observation["first_child_job_id"] == (
+                _V3_06K_ABSENT_IDENTIFIER
         )
-        assert projection_summary["projection_classification"] == (
-            _V3_06L_NOT_PROJECTED
-        )
-        assert projection_summary["first_spec_id"] == (
-            _V3_06K_ABSENT_IDENTIFIER
-        )
-        assert projection_summary["second_spec_id"] == (
-            _V3_06K_ABSENT_IDENTIFIER
-        )
+            assert policy_observation["second_child_job_id"] == (
+                _V3_06K_ABSENT_IDENTIFIER
+            )
+            assert policy_observation["policy_fingerprint"] == (
+                _V3_06K_ABSENT_IDENTIFIER
+            )
+        else:
+            projection_summary = executor_payload[
+                "spawn_completion_projection_observation"
+            ]
+            assert set(projection_summary) == (_V3_06L_PROJECTION_OBSERVATION_KEYS)
+            assert projection_summary["projection_classification"] == (
+                _V3_06L_NOT_PROJECTED
+            )
+            assert projection_summary["first_spec_id"] == (
+                _V3_06K_ABSENT_IDENTIFIER
+            )
+            assert projection_summary["second_spec_id"] == (
+                _V3_06K_ABSENT_IDENTIFIER
+            )
         spawn_attempt = v3_after["spawn_attempt"]
         assert spawn_attempt["present"] is True
         assert spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
@@ -24906,7 +25089,9 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion",
         "provider-completion-rejected",
         "provider-completion-projection",
+        "provider-completion-envelope-policy",
         "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
     ):
         # The 06F success, 06G, 06H, 06J, 06K, and 06L rows cross the
         # C4B1 request boundary: every other mode's post-run
@@ -24920,7 +25105,9 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion",
         "provider-completion-rejected",
         "provider-completion-projection",
+        "provider-completion-envelope-policy",
         "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
     ):
         # The 06G, 06H, 06J, 06K, and 06L rows cross the C4B2
         # spawn-provider boundary: every other mode's post-run strict
@@ -24976,6 +25163,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-inventory",
         "provider-completion-rejected",
         "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
     ):
         # Only the 06J row and the two rejected completion rows (which
         # reuse the exact mixed inventory) ever carry the
@@ -24986,7 +25174,9 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion",
         "provider-completion-rejected",
         "provider-completion-projection",
+        "provider-completion-envelope-policy",
         "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
     ):
         # Only the 06K/06L completion rows ever carry the
         # completion-surface observation; every other mode's executor
@@ -25002,6 +25192,11 @@ def _run_v3_06a_typed_port_scenario(
         assert (
             "spawn_completion_projection_observation" not in executor_payload
         )
+    if mode not in (
+        "provider-completion-envelope-policy",
+        "provider-completion-envelope-policy-rejected",
+    ):
+        assert "spawn_completion_envelope_policy_observation" not in executor_payload
 
     # The fresh post-exit Prefect reader: the frozen 05F safe surface
     # over this row's operational store — identity, names, terminal
@@ -25018,13 +25213,16 @@ def _run_v3_06a_typed_port_scenario(
         _V3_06H_FLOW_AND_TASK_NAME
         if mode == "provider-reconciliation"
         else _V3_06G_FLOW_AND_TASK_NAME
-        if mode in (
+        if mode
+        in (
             "provider-outcome",
             "provider-inventory",
             "provider-completion",
             "provider-completion-rejected",
             "provider-completion-projection",
+            "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
+            "provider-completion-envelope-policy-rejected",
         )
         else _V3_06F_FLOW_AND_TASK_NAME
         if mode in ("request-success", "request-fence")
@@ -25137,6 +25335,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-inventory",
         "provider-completion-rejected",
         "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
     ):
         # The 06J row and the two rejected completion rows (which reuse
         # the exact mixed inventory) both drive the independent strict
@@ -25197,7 +25396,11 @@ def _run_v3_06a_typed_port_scenario(
     # everywhere except the two 06K rows and the two 06L projection
     # rows, whose durable scenes are identical to the 06K rows'.
     completion_reader_observation = v3_reader_payload["spawn_completion"]
-    if mode in ("provider-completion", "provider-completion-projection"):
+    if mode in (
+        "provider-completion",
+        "provider-completion-projection",
+        "provider-completion-envelope-policy",
+    ):
         completion_summary = executor_payload[
             "spawn_completion_observation"
         ]
@@ -25267,21 +25470,28 @@ def _run_v3_06a_typed_port_scenario(
                 len(_V3_06F_ATTEMPT_ID_PREFIX) + 64
             )
         if mode == "provider-completion-projection":
-            # The 06L accepted row's projection summary classifies the
-            # very durable truth this reader just verified strictly:
-            # the projected specifications bind this exact committed
-            # sequence-4 checkpoint, and the reader's own table counts
-            # below prove projecting added no job, binding, or
-            # sequence-5 row.
+            # The projected specifications bind this exact committed
+            # sequence-4 checkpoint; the strict counts below prove no
+            # child job, binding, or sequence-5 row was added.
             projection_summary = executor_payload[
                 "spawn_completion_projection_observation"
             ]
             assert projection_summary["projection_classification"] == (
                 _V3_06L_PROJECTED
             )
+        elif mode == "provider-completion-envelope-policy":
+            policy_summary = executor_payload[
+                "spawn_completion_envelope_policy_observation"
+            ]
+            assert policy_summary["policy_classification"] == _V3_06M_DERIVED
+            assert (
+                policy_summary["first_child_job_id"]
+                != (policy_summary["second_child_job_id"])
+            )
     elif mode in (
         "provider-completion-rejected",
         "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
     ):
         blocked_summary = executor_payload["spawn_completion_observation"]
         assert completion_reader_observation["present"] is True
@@ -25331,6 +25541,14 @@ def _run_v3_06a_typed_port_scenario(
             assert projection_summary["second_spec_id"] == (
                 _V3_06K_ABSENT_IDENTIFIER
             )
+        elif mode == "provider-completion-envelope-policy-rejected":
+            policy_summary = executor_payload[
+                "spawn_completion_envelope_policy_observation"
+            ]
+            assert policy_summary["policy_classification"] == _V3_06M_REJECTED
+            assert policy_summary["first_child_job_id"] == (_V3_06K_ABSENT_IDENTIFIER)
+            assert policy_summary["second_child_job_id"] == (_V3_06K_ABSENT_IDENTIFIER)
+            assert policy_summary["policy_fingerprint"] == (_V3_06K_ABSENT_IDENTIFIER)
     else:
         assert completion_reader_observation == {"present": False}
     # The independent strict reader's own provider-reconciliation
@@ -25361,7 +25579,8 @@ def _run_v3_06a_typed_port_scenario(
         "daily_review_sidecar_prepare_manifests"
     ] == (
         1
-        if mode in (
+        if mode
+        in (
             "persist-success",
             "persist-replay",
             "proof-success",
@@ -25378,7 +25597,9 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion",
             "provider-completion-rejected",
             "provider-completion-projection",
+            "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
+            "provider-completion-envelope-policy-rejected",
         )
         else 0
     )
@@ -25393,12 +25614,15 @@ def _run_v3_06a_typed_port_scenario(
         "daily_review_sidecar_spawn_attempt_requests"
     ] == (
         2
-        if mode in (
+        if mode
+        in (
             "provider-inventory",
             "provider-completion",
             "provider-completion-rejected",
             "provider-completion-projection",
+            "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
+            "provider-completion-envelope-policy-rejected",
         )
         else 1
         if mode in (
@@ -25422,12 +25646,15 @@ def _run_v3_06a_typed_port_scenario(
         "daily_review_sidecar_spawn_provider_attempts"
     ] == (
         2
-        if mode in (
+        if mode
+        in (
             "provider-inventory",
             "provider-completion",
             "provider-completion-rejected",
             "provider-completion-projection",
+            "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
+            "provider-completion-envelope-policy-rejected",
         )
         else 1
         if mode in ("provider-outcome", "provider-reconciliation")
@@ -25437,12 +25664,15 @@ def _run_v3_06a_typed_port_scenario(
         "daily_review_sidecar_spawn_provider_outcomes"
     ] == (
         2
-        if mode in (
+        if mode
+        in (
             "provider-inventory",
             "provider-completion",
             "provider-completion-rejected",
             "provider-completion-projection",
+            "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
+            "provider-completion-envelope-policy-rejected",
         )
         else 1
         if mode in ("provider-outcome", "provider-reconciliation")
@@ -25605,7 +25835,7 @@ def _run_v3_06a_typed_port_scenario(
     # completion — so nothing the former in-process facade read
     # checked is lost. This module's 06A section holds no
     # parent-process ``trader.persistence`` import of any kind.
-    assert v3_reader_payload["parent"] == _V3_06A_EXPECTED_V3_PARENT
+    assert v3_reader_payload["parent"] == expected_v3_parent
     if mode == "complete-success":
         # The 06D success row's strict reader agrees on the exact
         # two-row prefix: the unchanged sequence-1 intent row (the
@@ -25980,7 +26210,11 @@ def _run_v3_06a_typed_port_scenario(
         assert summary["rejected_authorization_id"] == (
             inventory_reader_observation["units"][1]["authorization_id"]
         )
-    elif mode in ("provider-completion", "provider-completion-projection"):
+    elif mode in (
+        "provider-completion",
+        "provider-completion-projection",
+        "provider-completion-envelope-policy",
+    ):
         # The 06K accepted row's — and the 06L accepted projection
         # row's identical — strict reader agrees on the exact four-row
         # prefix: the unchanged sequence-1 intent row, the
@@ -26031,6 +26265,7 @@ def _run_v3_06a_typed_port_scenario(
     elif mode in (
         "provider-completion-rejected",
         "provider-completion-projection-rejected",
+        "provider-completion-envelope-policy-rejected",
     ):
         # The 06K rejected row's — and the 06L rejected projection
         # row's identical — strict reader agrees on the exact
@@ -27961,6 +28196,56 @@ def test_v3_06l_mixed_inventory_projection_rejects_fail_closed(
             v3_db_path=v3_db_path,
             cleanup_proof=cleanup_proof,
             mode=_V3_06L_REJECTED_SCENARIO_MODE,
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+
+
+@requires_prefect_poc
+def test_v3_06m_spawn_completion_derives_two_child_envelopes(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    """The genuine C4C2 source and replay derive two pure d4c1 candidates.
+
+    Only fixed classifications, the two synthetic child job ids, and the
+    policy fingerprint cross the Prefect result boundary. The policy's
+    full proof and candidate evidence remain in the task process, while
+    a typed rejection of a mismatched immutable parent leaves the genuine
+    parent and sequence-4 source unchanged for the independent strict reader.
+    """
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06M Prefect child envelope policy is Linux-only "
+            "(requires sys.platform == 'linux'; got " + repr(sys.platform) + ")"
+        )
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-completion-envelope-policy-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode=_V3_06M_SCENARIO_MODE,
             expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
             cycles=1,
             expected_engine_processes=1,
