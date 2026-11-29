@@ -65,7 +65,16 @@ from trader.spawn_proxy import (  # noqa: E402
 DEFAULT_AGENT_ID = "polymarket-specialist"
 #: Same grace the dispatcher grants (BRIDGE_GRACE_SECONDS) plus a small
 #: collector margin so agents_wait never gives up before the dispatcher.
-WAIT_MARGIN_SECONDS = 90
+#: Issue #581 P2: import the dispatcher-side constant instead of a
+#: drifting literal so the two windows can never diverge again (the
+#: 60s-vs-90s drift was the T-24 timeout misclassification root
+#: cause). KEEPING 90 as an explicit floor preserves the original
+#: #503 margin even if the dispatcher grace is ever lowered.
+try:  # import cycle safety: spawn_proxy imports k3_dispatch lazily only
+    from trader.spawn_proxy import BRIDGE_GRACE_SECONDS as _GRACE
+except Exception:  # pragma: no cover - defensive
+    _GRACE = 150
+WAIT_MARGIN_SECONDS = max(90, _GRACE)
 
 
 def _spawn_bridge_root(run_id, explicit_root=None):
