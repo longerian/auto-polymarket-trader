@@ -19,6 +19,7 @@ from trader.dashboard_evolution import (
     load_experiments,
     load_lessons,
 )
+from trader.dashboard_judge import load_judge_page
 from trader.dashboard_read import DashboardReadStore
 
 _LOGGER = logging.getLogger(__name__)
@@ -135,6 +136,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     HTTPStatus.OK,
                     self._lessons_page(),
                 )
+            if path == "/api/judge":
+                return self._json(HTTPStatus.OK, self._judge_page())
             research_detail_match = _RESEARCH_DETAIL_ROUTE.fullmatch(path)
             if research_detail_match:
                 return self._json(
@@ -356,6 +359,66 @@ class DashboardHandler(BaseHTTPRequestHandler):
         store = self.server.dashboard_store
         root = store._resolve_data_root()
         return Path(root) if root else Path("data")
+
+    def _judge_page(self) -> dict[str, Any]:
+        # Issue #551: read-only dual-judge aggregation. bench root lives
+        # under the resolved data root; attributions mirror under
+        # memory/data-assets/hindsight-gaps when the data/ copy is absent
+        # (production layout keeps the mirror as the durable copy).
+        data_root = self._data_root()
+        bench_root = data_root / "research-bench"
+        attributions = data_root / "hindsight-gaps" / "attributions"
+        if not attributions.is_dir():
+            mirror = (
+                _REPO_ROOT / "memory" / "data-assets"
+                / "hindsight-gaps" / "attributions"
+            )
+            if mirror.is_dir():
+                attributions = mirror
+        page = load_judge_page(
+            bench_root,
+            conn=self.server.dashboard_store.conn,
+            attributions_dir=attributions,
+            now_iso=self.server.dashboard_clock().isoformat(),
+        )
+
+        def _verdict(v: object) -> dict[str, Any] | None:
+            if v is None:
+                return None
+            return {
+                "judge_id": v.judge_id,
+                "label": v.label,
+                "confidence": v.confidence,
+                "rationale": v.rationale,
+            }
+
+        return {
+            "generated_at": self.server.dashboard_clock(),
+            "total_markets": page.total_markets,
+            "consistent_count": page.consistent_count,
+            "disagreement_count": page.disagreement_count,
+            "unadjudicated_human_review_count": (
+                page.unadjudicated_human_review_count
+            ),
+            "warnings": list(page.warnings),
+            "sources": dict(page.sources),
+            "markets": [
+                {
+                    "market_id": row.market_id,
+                    "status": row.status,
+                    "label": row.label,
+                    "judge_a": _verdict(row.judge_a),
+                    "judge_b": _verdict(row.judge_b),
+                    "human_review": row.human_review,
+                    "adjudicated": row.adjudicated,
+                    "adjudication_note": row.adjudication_note,
+                    "attribution_class": row.attribution_class,
+                    "attributed_at": row.attributed_at,
+                    "case_count": row.case_count,
+                }
+                for row in page.rows
+            ],
+        }
 
     def _meta(self) -> dict[str, Any]:
         row = self.server.dashboard_store.conn.execute(

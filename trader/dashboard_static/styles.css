@@ -2034,6 +2034,26 @@ noscript {
   color: var(--stop);
 }
 
+/* Issue #551: 裁判评判灯 — 未评判灰 / 待人工裁决突出提示 */
+.quality-lamp[data-status="unjudged"] {
+  color: var(--ash);
+}
+
+.judge-pending-note {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--review);
+  border-radius: var(--radius-md);
+  background: var(--review-pale);
+  color: var(--review);
+  font-weight: 600;
+}
+
+.judge-block {
+  display: grid;
+  gap: var(--space-2);
+}
+
 /* P1 研究质量页：阶段明细从裸分隔线改为与全局一致的卡片容器 */
 .research-phase-detail {
   display: grid;

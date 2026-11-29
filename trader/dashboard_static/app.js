@@ -98,6 +98,12 @@ const routeCopy = {
     summary: "按场次审查研究证据、来源与置信度，红黄灯标记质量问题。",
     endpoint: "/api/research",
   },
+  researchDetail: {
+    title: "研究采集质量",
+    kicker: "数据抽查 / RESEARCH QA",
+    summary: "按场次审查研究证据、来源与置信度，红黄灯标记质量问题。",
+    endpoint: "/api/research",
+  },
   predictions: {
     title: "预测 vs 结果",
     kicker: "命中复盘 / PREDICTION REVIEW",
@@ -132,6 +138,9 @@ const freshnessCopy = {
 };
 
 let activeRequest = null;
+// #551 judge：声明提前避免 TDZ（renderCurrentRoute 启动调用早于原声明位置）
+let judgeIndexCache = { at: 0, byMarket: null };
+let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
 let refreshTimer = null;
 // i551：overview 载入的完整 workflow 列表，供告警卡片关联上下文（只读展示）。
 let overviewWorkflows = [];
@@ -2615,6 +2624,7 @@ const routes = {
   performance: renderPerformance,
   diagnostics: renderDiagnostics,
   research: renderResearch,
+  researchDetail: renderResearchDetailRoute,
   predictions: renderPredictions,
   system: renderSystem,
   evolution: renderEvolution,
@@ -2623,7 +2633,21 @@ const routes = {
 
 function activeRoute() {
   const route = window.location.hash.replace(/^#\//, "").split("?")[0];
-  return Object.hasOwn(routes, route) ? route : "overview";
+  if (Object.hasOwn(routes, route)) return route;
+  // #551 judge E2E：#/research/<market_id> 直达研究详情（列表按钮与深链同路径）
+  if (route.startsWith("research/")) return "researchDetail";
+  return "overview";
+}
+
+async function renderResearchDetailRoute() {
+  const marketId = decodeURIComponent(
+    window.location.hash.replace(/^#\//, "").split("?")[0].slice("research/".length),
+  );
+  if (!marketId) {
+    renderResearch();
+    return;
+  }
+  await renderResearchDetail(marketId);
 }
 
 async function renderCurrentRoute({ moveFocus = false } = {}) {
@@ -2632,8 +2656,11 @@ async function renderCurrentRoute({ moveFocus = false } = {}) {
     window.clearTimeout(refreshTimer);
     refreshTimer = null;
   }
-  if (window.location.hash !== `#/${route}`) {
-    window.history.replaceState(null, "", `#/${route}`);
+  const targetHash = route === "researchDetail"
+    ? window.location.hash
+    : `#/${route}`;
+  if (window.location.hash !== targetHash) {
+    window.history.replaceState(null, "", targetHash);
   }
   setRouteHeader(route);
   await routes[route]();
@@ -2650,7 +2677,6 @@ updateClock();
 window.setInterval(updateClock, 1_000);
 renderCurrentRoute();
 
-let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
 
 function qualityLamp(phase) {
   const flags = [
@@ -2740,6 +2766,13 @@ async function renderResearch() {
     params.set("offset", String(researchPageState.offset));
     params.set("limit", String(researchPageState.limit));
     const data = await api(`/api/research?${params}`, activeRequest.signal);
+    // Issue #551: 并行拉取裁判评判索引；失败不阻塞研究列表。
+    let judgeByMarket = null;
+    try {
+      judgeByMarket = await loadJudgeIndex(activeRequest.signal);
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
     // Research page payload has no freshness field; deriving one from
     // generated_at keeps the operations strip honest instead of “未知”
     // (PR #557 P3-4).
@@ -2750,6 +2783,7 @@ async function renderResearch() {
     });
     const rows = (data.markets || []).map((market) => ({
       lamp: qualityLamp((market.phases || [])[0] || {}),
+      judge: judgeLamp(judgeByMarket ? judgeByMarket.get(String(market.market_id)) : null),
       kickoff: market.kickoff_at ? beijingTime(market.kickoff_at) : "—",
       league: market.league,
       title: market.title,
@@ -2804,7 +2838,7 @@ async function renderResearch() {
       node("div", {
         className: "command-toolbar",
         children: [
-          node("p", { text: "红黄灯：● 红 = 无证据；◐ 黄 = 单一来源 / 低置信 / 特征快照失败。日期按开球 UTC 日过滤（非北京时间口径）。" }),
+          node("p", { text: "红黄灯：● 红 = 无证据；◐ 黄 = 单一来源 / 低置信 / 特征快照失败。裁判灯：● 绿 = 双判一致；◐ 黄 = 双判分歧/单判；— 灰 = 未评判。日期按开球 UTC 日过滤（非北京时间口径）。" }),
           manualRefreshControl(() => renderResearch()),
         ],
       }),
@@ -2813,6 +2847,7 @@ async function renderResearch() {
         ? dataTable(
             [
               { label: "质量", key: "lamp" },
+              { label: "裁判", key: "judge" },
               { label: "开球（北京时间）", key: "kickoff" },
               { label: "联赛", key: "league" },
               { label: "对阵", key: "title" },
@@ -2843,6 +2878,119 @@ async function renderResearch() {
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// Issue #551: 裁判评判（Dual-Judge）渲染
+// ---------------------------------------------------------------------------
+
+
+function judgeLamp(judge) {
+  if (!judge) {
+    return node("span", {
+      className: "quality-lamp",
+      attrs: { "data-status": "unjudged", "data-judge": "none", title: "未评判" },
+      text: "—",
+    });
+  }
+  if (judge.status === "disagreement") {
+    return node("span", {
+      className: "quality-lamp",
+      attrs: {
+        "data-status": "review",
+        "data-judge": "disagreement",
+        title: "双判分歧" + (judge.human_review && !judge.adjudicated ? " · 待人工裁决" : ""),
+      },
+      text: "◐",
+    });
+  }
+  if (judge.status === "single_judge") {
+    return node("span", {
+      className: "quality-lamp",
+      attrs: { "data-status": "review", "data-judge": "single", title: "单判（缺一方）" },
+      text: "◐",
+    });
+  }
+  return node("span", {
+    className: "quality-lamp",
+    attrs: {
+      "data-status": "ready",
+      "data-judge": "consistent",
+      title: "双判一致 " + (judge.label ? judge.label : ""),
+    },
+    text: "●",
+  });
+}
+
+async function loadJudgeIndex(signal) {
+  // 5 分钟内复用同一份 /api/judge 结果；列表页+详情页共享。
+  if (judgeIndexCache.byMarket && Date.now() - judgeIndexCache.at < 300000) {
+    return judgeIndexCache.byMarket;
+  }
+  const data = await api("/api/judge", signal);
+  const byMarket = new Map();
+  for (const row of data.markets || []) byMarket.set(String(row.market_id), row);
+  judgeIndexCache = { at: Date.now(), byMarket };
+  return byMarket;
+}
+
+function judgeVerdictLine(prefix, verdict) {
+  const label = verdict && verdict.label ? verdict.label : "—";
+  const confidence =
+    verdict && verdict.confidence !== null && verdict.confidence !== undefined
+      ? Number(verdict.confidence).toFixed(2)
+      : "—";
+  const rationale = verdict && verdict.rationale ? verdict.rationale : "";
+  return node("p", {
+    className: "ledger-note",
+    text: prefix + "：" + label + "（置信 " + confidence + "）" + (rationale ? " — " + rationale : ""),
+  });
+}
+
+function judgeDetailBlock(judge) {
+  if (!judge) {
+    return node("article", {
+      className: "section-block judge-block",
+      children: [
+        node("h3", { text: "裁判评判" }),
+        node("p", { className: "ledger-note", text: "该场次暂无裁判评判记录（未进入 Dual-Judge 流程）。" }),
+      ],
+    });
+  }
+  const children = [
+    node("h3", { text: "裁判评判" }),
+    node("p", {
+      className: "ledger-note",
+      text:
+        (judge.status === "consistent" ? "双判一致" : judge.status === "disagreement" ? "双判分歧" : "单判") +
+        (judge.label ? " · " + judge.label : "") +
+        " · 评判案例 " + String(judge.case_count || 1) + " 个" +
+        (judge.attribution_class ? " · 事后归因：" + judge.attribution_class : "") +
+        (judge.attributed_at ? "（" + beijingTime(judge.attributed_at) + "）" : ""),
+    }),
+  ];
+  if (judge.status === "disagreement") {
+    children.push(judgeVerdictLine("judge-a", judge.judge_a));
+    children.push(judgeVerdictLine("judge-b", judge.judge_b));
+  } else {
+    children.push(judgeVerdictLine("judge-a", judge.judge_a));
+    if (judge.judge_b) children.push(judgeVerdictLine("judge-b", judge.judge_b));
+  }
+  if (judge.human_review) {
+    children.push(
+      judge.adjudicated
+        ? node("p", {
+            className: "ledger-note",
+            text: "人工裁决：已完成" + (judge.adjudication_note ? " — " + judge.adjudication_note : ""),
+          })
+        : node("p", {
+            className: "judge-pending-note",
+            text: "🧑⚖️ 待人工裁决：双判分歧或低置信案例已升级 human-review，等待人工裁定。",
+          }),
+    );
+  }
+  return node("article", { className: "section-block judge-block", children });
+}
+
 async function renderResearchDetail(marketId, backRoute = null) {
   app.setAttribute("aria-busy", "true");
   app.replaceChildren(emptyState(
@@ -2858,6 +3006,14 @@ async function renderResearchDetail(marketId, backRoute = null) {
       `/api/research/${encodeURIComponent(marketId)}`,
       activeRequest.signal,
     );
+    // Issue #551: 裁判评判索引；失败时降级为“暂无记录”。
+    let judgeRow = null;
+    try {
+      const judgeByMarket = await loadJudgeIndex(activeRequest.signal);
+      judgeRow = judgeByMarket ? judgeByMarket.get(String(marketId)) : null;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
     const market = data.market;
     const back = node("button", { className: "command-action", text: "← 返回列表", attrs: { type: "button" } });
     back.addEventListener("click", () => { if (backRoute) { backRoute(); } else { renderResearch(); } });
@@ -2875,6 +3031,7 @@ async function renderResearchDetail(marketId, backRoute = null) {
     if (!detailBlocks.length) detailBlocks.push(
       node("p", { className: "ledger-note", text: "该场次没有研究记录。" })
     );
+    detailBlocks.unshift(judgeDetailBlock(judgeRow));
     app.replaceChildren(
       node("div", { className: "command-toolbar", children: [back] }),
       summary,
