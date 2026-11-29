@@ -679,6 +679,9 @@ PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED = (
 PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION = (
     "spawn_completion_input_publication"
 )
+PORT_MODE_SPAWN_COMPLETION_CHILD_REGISTRATION = (
+    "spawn_completion_child_registration"
+)
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
 
@@ -1035,6 +1038,7 @@ def _load_request() -> dict:
         PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
         PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
         PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
+        PORT_MODE_SPAWN_COMPLETION_CHILD_REGISTRATION,
     ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
@@ -2505,6 +2509,9 @@ _SPAWN_COMPLETION_INPUT_PUBLICATION_INVALID_ORDINAL = 3
 _SPAWN_COMPLETION_INPUT_PUBLICATION_ROOT_NAME = (
     "v3-06n-child-input-root"
 )
+_SPAWN_COMPLETION_CHILD_REGISTRATION_ROOT_NAME = (
+    "v3-06o-child-input-root"
+)
 
 #: The fixed ordinal-argument rejection text mirrored verbatim from
 #: the frozen d4b1 module's ordinal fixed message (the shared-literal
@@ -3339,6 +3346,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         envelope_policy_second_job_id = None
         envelope_policy_fingerprint = None
         input_publication_classification = None
+        child_registration_observation = None
         if request["port_mode"] == PORT_MODE_SPAWN_TERMINAL_INVENTORY:
             # The first genuine ordinal-1 C4B3B proof above must not
             # satisfy C4C1 by count. The exact request constructor is
@@ -3598,6 +3606,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
             PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
             PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
+            PORT_MODE_SPAWN_COMPLETION_CHILD_REGISTRATION,
         ):
             # The two additive V3-06L projection rows reuse this exact
             # V3-06K chain unchanged — the same second C4B1 request,
@@ -3613,6 +3622,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                 PORT_MODE_SPAWN_COMPLETION_PROJECTION,
                 PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
                 PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
+                PORT_MODE_SPAWN_COMPLETION_CHILD_REGISTRATION,
             )
             # The additive V3-06K completion rows: derive the second
             # legal C4B1 request from the same exact in-memory
@@ -4085,7 +4095,10 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             spawn_completion_inventory_id = inventory.inventory_id
             if (
                 request["port_mode"]
-                == PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION
+                in (
+                    PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
+                    PORT_MODE_SPAWN_COMPLETION_CHILD_REGISTRATION,
+                )
             ):
                 # The additive V3-06N publication step: the exact same
                 # in-process genuine current-parent-fenced sequence-4
@@ -4132,9 +4145,11 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     SidecarChildInputContentReadRejection,
                 )
 
-                publication_root = (
-                    Path(request["v3_store_path"]).parent
-                    / _SPAWN_COMPLETION_INPUT_PUBLICATION_ROOT_NAME
+                publication_root = Path(request["v3_store_path"]).parent / (
+                    _SPAWN_COMPLETION_CHILD_REGISTRATION_ROOT_NAME
+                    if request["port_mode"]
+                    == PORT_MODE_SPAWN_COMPLETION_CHILD_REGISTRATION
+                    else _SPAWN_COMPLETION_INPUT_PUBLICATION_ROOT_NAME
                 )
                 if publication_root.exists():
                     raise ValueError(
@@ -4641,6 +4656,211 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         "source-bound child candidate's explicit "
                         "unverified label over this exact content"
                     ) from None
+                if (
+                    request["port_mode"]
+                    == PORT_MODE_SPAWN_COMPLETION_CHILD_REGISTRATION
+                ):
+                    # V3-06O first exercises D4C2 against exactly one
+                    # published ordinal. The genuine entry must reject
+                    # the absent sibling's committed input proof before
+                    # any jobs/bindings change.
+                    from trader.application.sidecar_child_envelope_policy import (
+                        derive_sidecar_child_envelope_policy,
+                    )
+                    from trader.application.sidecar_child_registration import (
+                        SidecarChildRegistrationAuthorization,
+                        register_sidecar_child_jobs,
+                    )
+                    from trader.persistence.errors import (
+                        SidecarChildInputPublicationReadRejection,
+                    )
+                    from trader.persistence.sidecar_child_input_publication_read import (  # noqa: E501
+                        _VERIFICATION_CONFLICT_TEXT,
+                    )
+                    from trader.persistence.sidecar_child_registration_store import (
+                        SidecarChildRegistrationDisposition,
+                    )
+
+                    authorization = SidecarChildRegistrationAuthorization(
+                        claim_token=request["claim_token"],
+                        expected_attempt_count=request["expected_attempt_count"],
+                        occurred_at=_parse_request_utc(request["occurred_at"]),
+                    )
+
+                    def _registration_counts():
+                        return (
+                            store.conn.execute(
+                                "SELECT count(*) FROM jobs"
+                            ).fetchone()[0],
+                            store.conn.execute(
+                                "SELECT count(*) FROM job_transition_events"
+                            ).fetchone()[0],
+                            store.conn.execute(
+                                "SELECT count(*) FROM "
+                                "daily_review_sidecar_child_job_bindings"
+                            ).fetchone()[0],
+                        )
+
+                    counts_before_partial = _registration_counts()
+                    partial_policy = derive_sidecar_child_envelope_policy(
+                        completion_result, occurrence.parent_job
+                    )
+                    try:
+                        register_sidecar_child_jobs(
+                            store,
+                            publication_root,
+                            completion_result,
+                            occurrence.parent_job,
+                            partial_policy,
+                            authorization=authorization,
+                        )
+                    except SidecarChildInputPublicationReadRejection as error:
+                        if (
+                            str(error) != _VERIFICATION_CONFLICT_TEXT
+                            or error.__cause__ is not None
+                            or error.__context__ is not None
+                            or not error.__suppress_context__
+                        ):
+                            raise ValueError(
+                                "the V3-06O missing-sibling rejection was "
+                                "not the fixed typed value-free outcome"
+                            ) from None
+                    else:
+                        raise ValueError(
+                            "the V3-06O partial input batch unexpectedly "
+                            "registered child jobs"
+                        ) from None
+                    if (
+                        _registration_counts() != counts_before_partial
+                        or counts_before_partial[0] != 1
+                        or counts_before_partial[2] != 0
+                    ):
+                        raise ValueError(
+                            "the V3-06O missing-sibling rejection changed "
+                            "the initial jobs/events/bindings state"
+                        ) from None
+
+                    # Publish the exact missing ordinal through the
+                    # existing D4B2B2B boundary, then use the real D4C2
+                    # seam for one atomic full-batch registration and
+                    # one exact same-request replay.
+                    second_publication = publish_sidecar_child_input_content(
+                        publication_root,
+                        completion_result,
+                        other_ordinal,
+                    )
+                    if second_publication is not (
+                        SidecarChildInputPublicationDisposition.COMMITTED
+                    ):
+                        raise ValueError(
+                            "the V3-06O sibling input did not commit"
+                        ) from None
+                    if (
+                        resolve_sidecar_child_input_content(
+                            publication_root,
+                            completion_result,
+                            other_ordinal,
+                            other_content.ref,
+                        ) != other_content
+                        or verify_sidecar_child_input_content_root(
+                            publication_root
+                        ) != root_identity
+                    ):
+                        raise ValueError(
+                            "the V3-06O full input batch failed strict "
+                            "resolution or root verification"
+                        ) from None
+                    registration_policy = derive_sidecar_child_envelope_policy(
+                        completion_result, occurrence.parent_job
+                    )
+                    registration = register_sidecar_child_jobs(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        authorization=authorization,
+                    )
+                    full_counts = _registration_counts()
+                    if (
+                        registration.disposition
+                        is not SidecarChildRegistrationDisposition.REGISTERED
+                        or registration.occurrence_id
+                        != registration_policy.occurrence_id
+                        or len(registration.children) != 2
+                        or len(registration.rows) != 2
+                        or full_counts[0] != 3
+                        or full_counts[2] != 2
+                    ):
+                        raise ValueError(
+                            "the V3-06O D4C2 call did not persist exactly "
+                            "the complete two-child batch"
+                        ) from None
+                    for ordinal, (candidate, child, row) in enumerate(
+                        zip(
+                            registration_policy.candidates,
+                            registration.children,
+                            registration.rows,
+                        ),
+                        start=1,
+                    ):
+                        if (
+                            row["unit_ordinal"] != ordinal
+                            or child.identity.job_id != candidate.child_job_id
+                            or child.status.value != "scheduled"
+                            or child.attempt_count != 0
+                            or child.max_attempts != 3
+                            or child.input_ref != candidate.input_ref
+                            or child.input_hash != candidate.input_hash
+                            or row["child_job_snapshot"]
+                            != candidate.snapshot_payload.payload
+                            or row["child_job_fingerprint"]
+                            != candidate.snapshot_payload.sha256
+                            or row["registered_at"] != registration.registered_at
+                            or row["source_checkpoint_sequence"] != 4
+                            or row["source_checkpoint_id"]
+                            != completion_record.checkpoint_id
+                            or row["parent_job_id"]
+                            != occurrence.parent_job.identity.job_id
+                        ):
+                            raise ValueError(
+                                "the V3-06O persisted registration differs "
+                                "from its ordered immutable candidate batch"
+                            ) from None
+                        if store.job_repository().get(child.identity.job_id) != child:
+                            raise ValueError(
+                                "the V3-06O persisted child job differs "
+                                "from its exact initial snapshot"
+                            ) from None
+                    replayed_registration = register_sidecar_child_jobs(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        authorization=authorization,
+                    )
+                    if (
+                        replayed_registration.disposition
+                        is not SidecarChildRegistrationDisposition.EXACT_REPLAY
+                        or replayed_registration.registered_at
+                        != registration.registered_at
+                        or replayed_registration.children != registration.children
+                        or replayed_registration.rows != registration.rows
+                        or _registration_counts()
+                        != (3, counts_before_partial[1], 2)
+                    ):
+                        raise ValueError(
+                            "the V3-06O exact replay changed durable identity, "
+                            "registration time, or the complete batch"
+                        ) from None
+                    child_registration_observation = (
+                        "registered",
+                        "exact_replay",
+                        registration.children[0].identity.job_id,
+                        registration.children[1].identity.job_id,
+                    )
+
                 # The zero-effect proof over the durable V3 store: the
                 # publication steps added no port call through either
                 # C4C2 counting source, no provider call, and no
@@ -5191,6 +5411,24 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         # this finally cleanup; the marker is written only after that
         # close returned, never when it raises.
         _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
+    if child_registration_observation is not None:
+        return (
+            spawn_completion_disposition,
+            (
+                spawn_completion_checkpoint_id
+                if spawn_completion_checkpoint_id is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            (
+                spawn_completion_fingerprint
+                if spawn_completion_fingerprint is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            spawn_completion_inventory_id,
+            input_publication_classification,
+            _SPAWN_COMPLETION_INPUT_PUBLICATION_ORDINAL,
+            *child_registration_observation,
+        )
     if input_publication_classification is not None:
         # The additive V3-06N row: the 06K four-field summary plus the
         # one fixed publication classification and the preselected
@@ -6380,6 +6618,7 @@ class V3_06ATypedSidecarIntentPort:
             PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
             PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
             PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
+            PORT_MODE_SPAWN_COMPLETION_CHILD_REGISTRATION,
         ):
             raise V3_06AFixedApplicationPortFailure
         return _spawn_provider_outcome_once(request)

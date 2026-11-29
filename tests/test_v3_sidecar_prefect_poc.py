@@ -12158,6 +12158,7 @@ _V3_06M_CHILD_JOB_ID_PREFIX = "drscjj_"
 # invalid built-in integer ordinal proven zero-write.
 _V3_06N_PORT_MODE = "spawn_completion_input_publication"
 _V3_06N_SCENARIO_MODE = "provider-completion-input-publication"
+_V3_06O_SCENARIO_MODE = "provider-completion-child-registration"
 
 # The fixed publication classification literal of the 06N safe
 # tuple's fifth field (mirroring the fixture module's own constant):
@@ -14320,6 +14321,12 @@ def _v3_06a_allowed_repo_open(path: str) -> bool:
         "sidecar_prepare_persistence",
         "sidecar_prepare_effect_proof",
         "sidecar_spawn_terminal_inventory",
+        "sidecar_child_registration",
+        "sidecar_child_envelope_policy",
+        "sidecar_child_binding_evidence",
+        "sidecar_child_input_content",
+        "sidecar_child_input_content_root",
+        "sidecar_child_input_publication",
     ):
         if relative == os.path.join(
             application_root, allowed_application_module + ".py"
@@ -14418,6 +14425,24 @@ def test_v3_06a_repo_open_allowlist_is_exact() -> None:
         # the jobs/producer/assembler set already allowed above).
         os.path.join(
             "trader", "application", "sidecar_prepare_effect_proof.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_child_registration.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_child_envelope_policy.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_child_binding_evidence.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_child_input_content.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_child_input_content_root.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_child_input_publication.py"
         ),
         os.path.join(
             "trader",
@@ -14585,6 +14610,10 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         # The additive V3-06M pure policy, called only inside its two
         # fixture-only loopback Prefect modes.
         "trader.application.sidecar_child_envelope_policy",
+        "trader.application.sidecar_child_registration",
+        "trader.persistence.sidecar_child_registration_store",
+        "trader.persistence.errors",
+        "trader.persistence.sidecar_child_input_publication_read",
         # The five additive V3-06N modules, called only inside its one
         # fixture-only loopback Prefect mode: the d3b whole-batch
         # source-payload encoder, the d4b1 child-input content
@@ -14868,6 +14897,12 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     new_06l_modules = {"trader.application.sidecar_child_job_spec"}
     # The one additive V3-06M module is the existing pure d4c1 policy.
     new_06m_modules = {"trader.application.sidecar_child_envelope_policy"}
+    new_06o_modules = {
+        "trader.application.sidecar_child_registration",
+        "trader.persistence.sidecar_child_registration_store",
+        "trader.persistence.errors",
+        "trader.persistence.sidecar_child_input_publication_read",
+    }
     # The five additive V3-06N modules are the d3b source-payload
     # encoder, the d4b1 content deriver/resolver, the d4b2b1 private
     # content-root initializer/verifier, the d4b2b2b publication entry,
@@ -14885,7 +14920,7 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     ) | new_06e_modules | new_06f_modules | new_06g_modules | (
         new_06h_modules
     ) | new_06i_modules | new_06j_modules | new_06k_modules | (
-        new_06l_modules | new_06m_modules | new_06n_modules
+        new_06l_modules | new_06m_modules | new_06n_modules | new_06o_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
@@ -18332,6 +18367,7 @@ if mode not in (
     "provider-completion-projection-rejected",
     "provider-completion-envelope-policy-rejected",
     "provider-completion-input-publication",
+    "provider-completion-child-registration",
 ):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
@@ -19099,6 +19135,7 @@ def _v3_setup_fixture():
                     "provider-completion-envelope-policy",
                     "provider-completion-envelope-policy-rejected",
                     "provider-completion-input-publication",
+                    "provider-completion-child-registration",
                 )
                 else _V3_DEADLINE_AT
             ),
@@ -19154,6 +19191,7 @@ def _v3_setup_fixture():
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
             "provider-completion-input-publication",
+            "provider-completion-child-registration",
         ):
             # The additive V3-06B pre-schedule seed: once the RUNNING
             # job and occurrence exist, the persist-prepare, proof,
@@ -19205,6 +19243,7 @@ def _v3_setup_fixture():
                 "provider-completion-projection-rejected",
                 "provider-completion-envelope-policy-rejected",
                 "provider-completion-input-publication",
+                "provider-completion-child-registration",
             ):
                 # The additive V3-06C pre-schedule manifest seed: the
                 # proof, completion, spawn, and request rows
@@ -19667,6 +19706,8 @@ def _write_request_file():
             if mode == "provider-completion-envelope-policy"
             else "spawn_completion_envelope_policy_rejected"
             if mode == "provider-completion-envelope-policy-rejected"
+            else "spawn_completion_child_registration"
+            if mode == "provider-completion-child-registration"
             else "spawn_completion_input_publication"
             if mode == "provider-completion-input-publication"
             else "issue"
@@ -19780,6 +19821,7 @@ async def _main():
             # fixed fail-closed drift check returned through the port
             # as typed values, never raised failures.
             "provider-completion-input-publication",
+            "provider-completion-child-registration",
             # The one 06H row ends COMPLETED: the single executor
             # execution appended the one immutable UNKNOWN outcome,
             # the single bounded reconciliation appended the one
@@ -19857,6 +19899,7 @@ async def _main():
                 "provider-completion-projection-rejected",
                 "provider-completion-envelope-policy-rejected",
                 "provider-completion-input-publication",
+                "provider-completion-child-registration",
             )
             reconciliation_mode = mode == "provider-reconciliation"
             entrypoint_attr = (
@@ -21422,8 +21465,11 @@ async def _main():
                             completion_discovery_rows[1][2]
                         ),
                     }
-            if mode == "provider-completion-input-publication":
-                # The one V3-06N operational observation window over
+            if mode in (
+                "provider-completion-input-publication",
+                "provider-completion-child-registration",
+            ):
+                # The one V3-06N/06O operational observation window over
                 # the terminal flow-run state — the same held-loopback
                 # client read the earlier rows use. The row ends
                 # COMPLETED and the flow's one persisted result is
@@ -21463,18 +21509,30 @@ async def _main():
                 publication_result = (
                     await publication_flow_run.state.result()
                 )
+                expected_result_length = (
+                    10
+                    if mode == "provider-completion-child-registration"
+                    else 6
+                )
                 if (
                     type(publication_result) is not tuple
-                    or len(publication_result) != 6
+                    or len(publication_result) != expected_result_length
                     or any(
                         type(publication_item) is not str
                         for publication_item in publication_result[:5]
                     )
                     or type(publication_result[5]) is not int
+                    or (
+                        mode == "provider-completion-child-registration"
+                        and any(
+                            type(publication_item) is not str
+                            for publication_item in publication_result[6:]
+                        )
+                    )
                 ):
                     raise RuntimeError(
-                        "the V3-06N Prefect result is not its fixed "
-                        "six-field safe publication summary"
+                        "the V3-06N/06O Prefect result is not its fixed "
+                        "bounded publication/registration summary"
                     )
                 (
                     completion_disposition,
@@ -21483,7 +21541,7 @@ async def _main():
                     completion_inventory_id,
                     publication_classification,
                     publication_unit_ordinal,
-                ) = publication_result
+                ) = publication_result[:6]
                 hex64 = set("0123456789abcdef")
                 if (
                     completion_disposition
@@ -21583,6 +21641,38 @@ async def _main():
                     ),
                     "unit_ordinal": publication_unit_ordinal,
                 }
+                if mode == "provider-completion-child-registration":
+                    (
+                        registration_classification,
+                        replay_classification,
+                        first_child_id,
+                        second_child_id,
+                    ) = publication_result[6:]
+                    if (
+                        registration_classification != "registered"
+                        or replay_classification != "exact_replay"
+                        or not first_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
+                        or not second_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
+                        or len(first_child_id) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
+                        or len(second_child_id) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
+                        or first_child_id == second_child_id
+                        or not set(
+                            first_child_id[len(_V3_06M_CHILD_JOB_ID_PREFIX):]
+                        ) <= hex64
+                        or not set(
+                            second_child_id[len(_V3_06M_CHILD_JOB_ID_PREFIX):]
+                        ) <= hex64
+                    ):
+                        raise RuntimeError(
+                            "the V3-06O Prefect result carries an invalid "
+                            "fixed registration classification or child identity"
+                        )
+                    payload["spawn_completion_child_registration_observation"] = {
+                        "registration_classification": registration_classification,
+                        "replay_classification": replay_classification,
+                        "first_child_job_id": first_child_id,
+                        "second_child_job_id": second_child_id,
+                    }
             if mode == "provider-outcome":
                 # The one V3-06G operational observation window over the
                 # terminal flow-run state — the same held-loopback
@@ -23522,6 +23612,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
         "provider-completion-input-publication",
+        "provider-completion-child-registration",
     ):
         assert v3_before["checkpoint_count"] == 0
         assert v3_before["checkpoints"] == []
@@ -23552,6 +23643,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
             "provider-completion-input-publication",
+            "provider-completion-child-registration",
         ):
             # The additive V3-06C pre-schedule seed: the proof,
             # completion, and spawn rows start from the already-issued
@@ -23581,6 +23673,7 @@ def _run_v3_06a_typed_port_scenario(
             _V3_06M_SCENARIO_MODE,
             _V3_06M_REJECTED_SCENARIO_MODE,
             _V3_06N_SCENARIO_MODE,
+            _V3_06O_SCENARIO_MODE,
         )
         else _V3_06A_EXPECTED_V3_PARENT
     )
@@ -25064,8 +25157,8 @@ def _run_v3_06a_typed_port_scenario(
         assert provider_outcome["authorization_id"] == (
             completion_summary["first_authorization_id"]
         )
-    elif mode == _V3_06N_SCENARIO_MODE:
-        # The V3-06N publication row: the identical V3-06K accepted
+    elif mode in (_V3_06N_SCENARIO_MODE, _V3_06O_SCENARIO_MODE):
+        # The V3-06N/06O publication row: the identical V3-06K accepted
         # durable truth — the unchanged prefix-3 chain, both C4B1
         # REQUESTED rows, both C4B2 accepted outcomes with the two
         # distinct fixed synthetic handles, the one genuine C4C2
@@ -25156,6 +25249,25 @@ def _run_v3_06a_typed_port_scenario(
         assert publication_summary["unit_ordinal"] == (
             _V3_06N_UNIT_ORDINAL
         )
+        if mode == _V3_06O_SCENARIO_MODE:
+            registration_summary = executor_payload[
+                "spawn_completion_child_registration_observation"
+            ]
+            assert set(registration_summary) == {
+                "registration_classification",
+                "replay_classification",
+                "first_child_job_id",
+                "second_child_job_id",
+            }
+            assert registration_summary["registration_classification"] == (
+                "registered"
+            )
+            assert registration_summary["replay_classification"] == (
+                "exact_replay"
+            )
+            assert registration_summary["first_child_job_id"] != (
+                registration_summary["second_child_job_id"]
+            )
         assert type(publication_summary["unit_ordinal"]) is int
         spawn_attempt = v3_after["spawn_attempt"]
         assert spawn_attempt["present"] is True
@@ -25444,6 +25556,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
         "provider-completion-input-publication",
+        "provider-completion-child-registration",
     ):
         # The 06F success, 06G, 06H, 06J, 06K, and 06L rows cross the
         # C4B1 request boundary: every other mode's post-run
@@ -25461,6 +25574,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
         "provider-completion-input-publication",
+        "provider-completion-child-registration",
     ):
         # The 06G, 06H, 06J, 06K, and 06L rows cross the C4B2
         # spawn-provider boundary: every other mode's post-run strict
@@ -25531,6 +25645,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
         "provider-completion-input-publication",
+        "provider-completion-child-registration",
     ):
         # Only the 06K/06L completion rows ever carry the
         # completion-surface observation; every other mode's executor
@@ -25551,12 +25666,17 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-envelope-policy-rejected",
     ):
         assert "spawn_completion_envelope_policy_observation" not in executor_payload
-    if mode != _V3_06N_SCENARIO_MODE:
-        # Only the 06N publication row ever carries the
+    if mode not in (_V3_06N_SCENARIO_MODE, _V3_06O_SCENARIO_MODE):
+        # Only 06N/06O publication rows ever carry the
         # publication-surface observation; every other mode's executor
         # payload never exposes one.
         assert (
             "spawn_completion_input_publication_observation"
+            not in executor_payload
+        )
+    if mode != _V3_06O_SCENARIO_MODE:
+        assert (
+            "spawn_completion_child_registration_observation"
             not in executor_payload
         )
 
@@ -25586,6 +25706,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
             "provider-completion-input-publication",
+            "provider-completion-child-registration",
         )
         else _V3_06F_FLOW_AND_TASK_NAME
         if mode in ("request-success", "request-fence")
@@ -25764,6 +25885,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-projection",
         "provider-completion-envelope-policy",
         "provider-completion-input-publication",
+        "provider-completion-child-registration",
     ):
         completion_summary = executor_payload[
             "spawn_completion_observation"
@@ -25852,7 +25974,7 @@ def _run_v3_06a_typed_port_scenario(
                 policy_summary["first_child_job_id"]
                 != (policy_summary["second_child_job_id"])
             )
-        elif mode == _V3_06N_SCENARIO_MODE:
+        elif mode in (_V3_06N_SCENARIO_MODE, _V3_06O_SCENARIO_MODE):
             # The publication summary classifies this exact committed
             # sequence-4 checkpoint's first unit as the one published
             # ordinal; the reader's own strict decode above plus the
@@ -25868,6 +25990,19 @@ def _run_v3_06a_typed_port_scenario(
             assert publication_summary["unit_ordinal"] == (
                 _V3_06N_UNIT_ORDINAL
             )
+            if mode == _V3_06O_SCENARIO_MODE:
+                registration_summary = executor_payload[
+                    "spawn_completion_child_registration_observation"
+                ]
+                assert registration_summary["registration_classification"] == (
+                    "registered"
+                )
+                assert registration_summary["replay_classification"] == (
+                    "exact_replay"
+                )
+                assert registration_summary["first_child_job_id"] != (
+                    registration_summary["second_child_job_id"]
+                )
     elif mode in (
         "provider-completion-rejected",
         "provider-completion-projection-rejected",
@@ -25948,7 +26083,9 @@ def _run_v3_06a_typed_port_scenario(
     assert v3_reader_payload["table_counts_before"] == (
         v3_reader_payload["table_counts_after"]
     )
-    assert v3_reader_payload["table_counts_before"]["jobs"] == 1
+    assert v3_reader_payload["table_counts_before"]["jobs"] == (
+        3 if mode == _V3_06O_SCENARIO_MODE else 1
+    )
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_occurrences"
     ] == 1
@@ -25981,6 +26118,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
             "provider-completion-input-publication",
+            "provider-completion-child-registration",
         )
         else 0
     )
@@ -26005,6 +26143,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
             "provider-completion-input-publication",
+            "provider-completion-child-registration",
         )
         else 1
         if mode in (
@@ -26038,6 +26177,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
             "provider-completion-input-publication",
+            "provider-completion-child-registration",
         )
         else 1
         if mode in ("provider-outcome", "provider-reconciliation")
@@ -26057,6 +26197,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
             "provider-completion-input-publication",
+            "provider-completion-child-registration",
         )
         else 1
         if mode in ("provider-outcome", "provider-reconciliation")
@@ -26078,7 +26219,7 @@ def _run_v3_06a_typed_port_scenario(
     # the publication registered no child job or binding here either.
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_child_job_bindings"
-    ] == 0
+    ] == (2 if mode == _V3_06O_SCENARIO_MODE else 0)
     assert v3_reader_payload["socket_events"] == []
     assert v3_reader_payload["credential_names_scrubbed"] == []
     _v3_06a_assert_allowed_repo_opens(v3_reader_payload["repo_opens"])
@@ -26603,6 +26744,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-projection",
         "provider-completion-envelope-policy",
         "provider-completion-input-publication",
+        "provider-completion-child-registration",
     ):
         # The 06K accepted row's — and the 06L accepted projection
         # row's identical — strict reader agrees on the exact four-row
@@ -28700,6 +28842,262 @@ def test_v3_06n_spawn_completion_publishes_one_child_input(
             expected_engine_processes=1,
             expected_listener_refusals=1,
         )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+
+
+def _v3_06o_strict_registration_read(
+    *, db_path: Path, reader_cwd: Path, child_job_ids: tuple[str, str]
+) -> dict:
+    """Reopen the fixture store in an independent SQLite read-only process."""
+
+    source = r"""
+import hashlib, json, sqlite3, sys
+from datetime import UTC, datetime
+from urllib.parse import quote
+
+db_path, expected_first, expected_second = sys.argv[1:4]
+uri = "file:" + quote(db_path.replace("\\", "/"), safe="/:" ) + "?mode=ro"
+conn = sqlite3.connect(uri, uri=True)
+conn.row_factory = sqlite3.Row
+try:
+    conn.execute("PRAGMA query_only=ON")
+    def counts():
+        return (
+            conn.execute("SELECT count(*) FROM jobs").fetchone()[0],
+            conn.execute("SELECT count(*) FROM job_transition_events").fetchone()[0],
+            conn.execute(
+                "SELECT count(*) FROM daily_review_sidecar_child_job_bindings"
+            ).fetchone()[0],
+        )
+    before = counts()
+    if before != (3, 2, 2):
+        raise SystemExit("invalid registration counts")
+    rows = conn.execute(
+        "SELECT * FROM daily_review_sidecar_child_job_bindings "
+        "WHERE occurrence_id = ? ORDER BY unit_ordinal",
+        ("occ-v3-06a-1",),
+    ).fetchall()
+    if len(rows) != 2 or [row["unit_ordinal"] for row in rows] != [1, 2]:
+        raise SystemExit("invalid ordered binding batch")
+    expected_ids = [expected_first, expected_second]
+    bindings = []
+    registered_at = rows[0]["registered_at"]
+    parsed_at = datetime.fromisoformat(registered_at.replace("Z", "+00:00"))
+    if (
+        parsed_at.utcoffset() is None
+        or parsed_at.utcoffset().total_seconds() != 0
+        or parsed_at.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        != registered_at
+    ):
+        raise SystemExit("invalid original registration time")
+    for ordinal, binding in enumerate(rows, 1):
+        child_id = expected_ids[ordinal - 1]
+        if (
+            binding["child_job_id"] != child_id
+            or binding["binding_id"][:6] != "v3cjb_"
+            or len(binding["binding_id"]) != 70
+            or binding["binding_id"][6:] != binding["binding_id"][6:].lower()
+            or any(ch not in "0123456789abcdef" for ch in binding["binding_id"][6:])
+            or binding["registered_at"] != registered_at
+            or binding["batch_unit_count"] != 2
+            or binding["source_checkpoint_sequence"] != 4
+            or binding["source_checkpoint_phase"] != "spawn"
+            or binding["source_checkpoint_kind"] != "completed"
+            or binding["parent_job_id"] != "job-v3-06a-1"
+        ):
+            raise SystemExit("invalid immutable binding identity")
+        for column, digest_column in (
+            ("source_payload", "source_payload_sha256"),
+            ("envelope_payload", "envelope_fingerprint"),
+            ("child_job_snapshot", "child_job_fingerprint"),
+            ("child_input_payload", "child_input_payload_sha256"),
+        ):
+            if (
+                hashlib.sha256(bytes(binding[column])).hexdigest()
+                != binding[digest_column]
+            ):
+                raise SystemExit("invalid immutable binding digest")
+        if binding["child_input_hash"] != binding["child_input_payload_sha256"]:
+            raise SystemExit("invalid child input identity")
+        snapshot_bytes = bytes(binding["child_job_snapshot"])
+        snapshot = json.loads(snapshot_bytes.decode("utf-8"))
+        if json.dumps(
+            snapshot, sort_keys=True, separators=(",", ":"),
+            ensure_ascii=False, allow_nan=False
+        ).encode("utf-8") != snapshot_bytes:
+            raise SystemExit("noncanonical child snapshot")
+        job = conn.execute(
+            "SELECT * FROM jobs WHERE job_id = ?", (child_id,)
+        ).fetchone()
+        if job is None:
+            raise SystemExit("missing child job")
+        identity = snapshot.get("identity")
+        if (
+            not isinstance(identity, dict)
+            or identity != {
+                "job_id": job["job_id"],
+                "job_type": job["job_type"],
+                "subject_type": job["subject_type"],
+                "subject_id": job["subject_id"],
+                "idempotency_key": job["idempotency_key"],
+            }
+            or snapshot.get("status") != job["status"]
+            or snapshot.get("status") != "scheduled"
+            or snapshot.get("attempt_count") != 0
+            or snapshot.get("max_attempts") != job["max_attempts"]
+            or job["max_attempts"] != 3
+            or snapshot.get("input_ref") != job["input_ref"]
+            or snapshot.get("input_hash") != job["input_hash"]
+            or job["input_ref"] != binding["child_input_ref"]
+            or job["input_hash"] != binding["child_input_hash"]
+            or snapshot.get("scheduled_at", "").replace("+00:00", "Z")
+            != job["scheduled_at"]
+            or snapshot.get("deadline_at", "").replace("+00:00", "Z")
+            != job["deadline_at"]
+            or snapshot.get("created_at", "").replace("+00:00", "Z")
+            != job["created_at"]
+            or snapshot.get("lease_owner") is not None
+            or snapshot.get("claim_token") is not None
+            or snapshot.get("lease_until") is not None
+            or snapshot.get("started_at") is not None
+            or snapshot.get("completed_at") is not None
+            or snapshot.get("output_ref") is not None
+            or snapshot.get("output_hash") is not None
+            or snapshot.get("error_classification") is not None
+            or snapshot.get("runtime_ref") is not None
+            or job["lease_owner"] is not None
+            or job["claim_token"] is not None
+            or job["lease_until"] is not None
+            or job["started_at"] is not None
+            or job["completed_at"] is not None
+            or job["output_ref"] is not None
+            or job["output_hash"] is not None
+            or job["error_class"] is not None
+            or job["error_scope"] is not None
+            or job["runtime_ref"] is not None
+            or binding["child_created_at"].replace("+00:00", "Z")
+        != job["created_at"]
+            or binding["child_scheduled_at"].replace("+00:00", "Z")
+        != job["scheduled_at"]
+            or binding["child_deadline_at"].replace("+00:00", "Z")
+        != job["deadline_at"]
+            or binding["child_max_attempts"] != job["max_attempts"]
+        ):
+            raise SystemExit("child snapshot does not match initial job")
+        if conn.execute(
+            "SELECT count(*) FROM job_transition_events WHERE job_id = ?",
+            (child_id,),
+        ).fetchone()[0] != 0:
+            raise SystemExit("child has transition events")
+        bindings.append((binding["binding_id"], child_id))
+    second_rows = conn.execute(
+        "SELECT binding_id, child_job_id, unit_ordinal, registered_at "
+        "FROM daily_review_sidecar_child_job_bindings "
+        "WHERE occurrence_id = ? ORDER BY unit_ordinal",
+        ("occ-v3-06a-1",),
+    ).fetchall()
+    after = counts()
+    if before != after or len(second_rows) != 2:
+        raise SystemExit("read-only replay changed registration facts")
+    if any(row["registered_at"] != registered_at for row in second_rows):
+        raise SystemExit("registration time changed on reread")
+    print(json.dumps({
+        "ordinals": [1, 2],
+        "child_job_ids": [item[1] for item in bindings],
+        "binding_ids": [item[0] for item in bindings],
+        "registered_at": registered_at,
+        "counts": list(after),
+    }, sort_keys=True))
+finally:
+    conn.close()
+"""
+    completed = subprocess.run(
+        [sys.executable, "-c", source, str(db_path), *child_job_ids],
+        cwd=str(reader_cwd),
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
+        env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+    )
+    assert completed.returncode == 0, completed.stderr
+    result = json.loads(completed.stdout)
+    assert set(result) == {
+        "ordinals", "child_job_ids", "binding_ids", "registered_at", "counts"
+    }
+    assert result["ordinals"] == [1, 2]
+    assert tuple(result["child_job_ids"]) == child_job_ids
+    assert len(result["binding_ids"]) == 2
+    assert result["counts"] == [3, 2, 2]
+    return result
+
+
+@requires_prefect_poc
+def test_v3_06o_prefect_registers_and_replays_the_complete_child_batch(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    """One real Prefect lifecycle characterizes D4C2 all-unit registration."""
+
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06O D4C2 Prefect registration is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-completion-child-registration-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        scenario = _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode=_V3_06O_SCENARIO_MODE,
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+        observation = scenario["executor"][
+            "spawn_completion_child_registration_observation"
+        ]
+        assert set(observation) == {
+            "registration_classification",
+            "replay_classification",
+            "first_child_job_id",
+            "second_child_job_id",
+        }
+        assert observation["registration_classification"] == "registered"
+        assert observation["replay_classification"] == "exact_replay"
+        assert observation["first_child_job_id"] != observation[
+            "second_child_job_id"
+        ]
+        strict = _v3_06o_strict_registration_read(
+            db_path=v3_db_path,
+            reader_cwd=reader_cwd,
+            child_job_ids=(
+                observation["first_child_job_id"],
+                observation["second_child_job_id"],
+            ),
+        )
+        assert strict["counts"] == [3, 2, 2]
     finally:
         if cleanup_proof.root_released:
             _remove_two_process_state_root(state_root)
