@@ -174,6 +174,9 @@ function node(tag, options = {}) {
   if (options.text !== undefined) element.textContent = String(options.text);
   if (options.attrs) {
     for (const [name, value] of Object.entries(options.attrs)) {
+      // undefined/null 表示「不设置该属性」：此前 String(undefined)="undefined"
+      // 会让 disabled 等布尔属性永远生效（翻页按钮全灭的根因）
+      if (value === undefined || value === null) continue;
       element.setAttribute(name, String(value));
     }
   }
