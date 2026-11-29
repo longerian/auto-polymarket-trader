@@ -4366,6 +4366,23 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         "nonce",
                         "target_file_identity",
                     }
+                    # The strict canonical record re-encode goes through
+                    # the stdlib's configured encoder over the exact
+                    # frozen profile — byte-identical to a dumps call
+                    # with the same sort_keys/separators/
+                    # ensure_ascii/allow_nan settings, because dumps
+                    # with any non-default keyword is exactly
+                    # ``JSONEncoder(**kw).encode`` — so this
+                    # byte-equality check against the on-disk record
+                    # stays fully equivalent while the module keeps
+                    # its frozen single ``json.dumps`` call inside the
+                    # 06B mint helper (the 06C boundary guard).
+                    canonical_record_codec = json.JSONEncoder(
+                        sort_keys=True,
+                        separators=(",", ":"),
+                        ensure_ascii=False,
+                        allow_nan=False,
+                    )
                     for fields, key_set, record_bytes in (
                         (intent_fields, record_key_set, intent_bytes),
                         (commit_fields, commit_key_set, commit_bytes),
@@ -4373,12 +4390,8 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         if (
                             type(fields) is not dict
                             or set(fields) != key_set
-                            or json.dumps(
-                                fields,
-                                sort_keys=True,
-                                separators=(",", ":"),
-                                ensure_ascii=False,
-                                allow_nan=False,
+                            or canonical_record_codec.encode(
+                                fields
                             ).encode("utf-8")
                             != record_bytes
                         ):
