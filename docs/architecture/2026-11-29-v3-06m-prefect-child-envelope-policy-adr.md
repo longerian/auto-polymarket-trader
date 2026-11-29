@@ -61,7 +61,8 @@ Local validation completed:
 
 - Windows Prefect module: 56 passed, 46 expected platform skips.
 - Existing child-job-spec and child-envelope policy/boundary suites: 125 passed.
-- Linux focused 06L accepted/rejected and 06M accepted/rejected scenarios: 4 passed.
+- Linux focused 06K, 06L and 06M accepted/rejected scenarios: 6 passed on the
+  final code.
 - Linux 06A/B/C and 06G–L collection: 34 passed before the 06L indentation
   correction; the two 06L cases were then rerun with both 06M cases and all four
   passed.

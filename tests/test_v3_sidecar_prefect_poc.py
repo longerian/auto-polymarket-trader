@@ -20918,11 +20918,6 @@ async def _main():
                 if (
                     completion_disposition
                     != expected_completion_disposition
-                    or (
-                        not policy_result_mode
-                        and projection_classification
-                        != expected_projection_classification
-                    )
                     or not completion_inventory_id.startswith(
                         _V3_06J_INVENTORY_ID_PREFIX
                     )
@@ -20935,17 +20930,18 @@ async def _main():
                     ) <= hex64
                 ):
                     raise RuntimeError(
-                        "the V3-06L Prefect result carries an "
-                        "unexpected fixed completion or projection "
-                        "classification or inventory identity shape"
+                        "the V3-06K Prefect result carries an unexpected "
+                        "fixed completion classification or inventory "
+                        "identity shape"
                     )
-                if projection_accepted:
+                if mode == "provider-completion":
                     if (
                         not completion_checkpoint_id.startswith(
                             _V3_06K_CHECKPOINT_ID_PREFIX
                         )
-                        or len(completion_checkpoint_id)
-                        != len(_V3_06K_CHECKPOINT_ID_PREFIX) + 64
+                        or len(completion_checkpoint_id) != (
+                            len(_V3_06K_CHECKPOINT_ID_PREFIX) + 64
+                        )
                         or not set(
                             completion_checkpoint_id[
                                 len(_V3_06K_CHECKPOINT_ID_PREFIX):
@@ -20953,65 +20949,10 @@ async def _main():
                         ) <= hex64
                         or len(completion_fingerprint) != 64
                         or not set(completion_fingerprint) <= hex64
-                        or (
-                            policy_result_mode
-                            and (
-                                policy_classification != _V3_06M_DERIVED
-                                or not first_child_job_id.startswith(
-                                    _V3_06M_CHILD_JOB_ID_PREFIX
-                                )
-                                or len(first_child_job_id)
-                                != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
-                                or not set(
-                                    first_child_job_id[
-                                        len(_V3_06M_CHILD_JOB_ID_PREFIX):
-                                    ]
-                                ) <= hex64
-                                or not second_child_job_id.startswith(
-                                    _V3_06M_CHILD_JOB_ID_PREFIX
-                                )
-                                or len(second_child_job_id)
-                                != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
-                                or not set(
-                                    second_child_job_id[
-                                        len(_V3_06M_CHILD_JOB_ID_PREFIX):
-                                    ]
-                                ) <= hex64
-                                or first_child_job_id == second_child_job_id
-                                or len(policy_fingerprint) != 64
-                                or not set(policy_fingerprint) <= hex64
-                            )
-                        )
-                        or (
-                            not policy_result_mode
-                            and (
-                                not first_spec_id.startswith(
-                                    _V3_06L_SPEC_ID_PREFIX
-                                )
-                                or len(first_spec_id)
-                                != len(_V3_06L_SPEC_ID_PREFIX) + 64
-                                or not set(
-                                    first_spec_id[
-                                        len(_V3_06L_SPEC_ID_PREFIX):
-                                    ]
-                                ) <= hex64
-                                or not second_spec_id.startswith(
-                                    _V3_06L_SPEC_ID_PREFIX
-                                )
-                                or len(second_spec_id)
-                                != len(_V3_06L_SPEC_ID_PREFIX) + 64
-                                or not set(
-                                    second_spec_id[
-                                        len(_V3_06L_SPEC_ID_PREFIX):
-                                    ]
-                                ) <= hex64
-                                or first_spec_id == second_spec_id
-                            )
-                        )
                     ):
                         raise RuntimeError(
-                            "a V3-06L committed or projected identifier "
-                            "carries an unexpected shape"
+                            "a V3-06K committed identifier carries an "
+                            "unexpected shape"
                         )
                 elif (
                     completion_checkpoint_id != ""
