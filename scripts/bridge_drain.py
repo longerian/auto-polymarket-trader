@@ -132,11 +132,24 @@ async function writeResponse(req, payload) {{
   // #530: code-mode env has no Buffer/btoa — pure-JS base64 encoder
   const _b64tab = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   function _jsB64(str) {{
+    // #585: encode UTF-8 bytes, not raw code points. Pushing codePointAt
+    // values (which can exceed 0xFF) produced corrupted base64 for any
+    // payload containing CJK/emoji, so write-response rejected it and
+    // receipts were lost. Hand-roll UTF-8 with correct surrogate pairs.
     const bytes = [];
     for (let i = 0; i < str.length; i++) {{
-      let c = str.codePointAt(i);
-      if (c > 0xFFFF) i++;
-      bytes.push(c);
+      const c = str.codePointAt(i);
+      if (c > 0xFFFF) {{
+        i++;
+        bytes.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 63),
+                   0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      }} else if (c > 0x7FF) {{
+        bytes.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      }} else if (c > 0x7F) {{
+        bytes.push(0xC0 | (c >> 6), 0x80 | (c & 63));
+      }} else {{
+        bytes.push(c);
+      }}
     }}
     let out = "";
     for (let i = 0; i < bytes.length; i += 3) {{
