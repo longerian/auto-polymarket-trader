@@ -1962,3 +1962,110 @@ def test_issue99_r3_clean_staging_only_reports_false(tmp_path):
         run_id="run-1",
         task_id=t24_task_id("run-1", "epl-a-b"),
     )
+
+
+# --- Issue #496: fully-qualified winnerModel must not double-prefix ---------------
+
+
+def test_spawn_specialist_fully_qualified_winner_model_no_double_prefix(
+    tmp_path: Path,
+) -> None:
+    """Issue #496: gateway trace winnerModel arrives already fully-qualified
+    (e.g. kimi/kimi-for-coding). The effective_model must stay two-segment
+    and pass the sanctioned-identity checks, not become kimi/kimi/kimi-...
+    which crashes DelegationRecord validation."""
+    msg = tmp_path / "envelope.json"
+    msg.write_text("{}", encoding="utf-8")
+    trace_payload = {
+        "executionTrace": {
+            "winnerProvider": "kimi",
+            "winnerModel": "kimi/kimi-for-coding",
+            "fallbackUsed": False,
+        }
+    }
+
+    def fake_run(cmd, **kwargs):
+        return SimpleNamespace(
+            returncode=0, stdout=json.dumps(trace_payload), stderr=""
+        )
+
+    outcome = spawn_specialist(
+        task_id="t496-kimi",
+        message_path=msg,
+        timeout_seconds=60,
+        runner=fake_run,
+    )
+    assert outcome.returncode == 0
+    assert outcome.effective_model == "kimi/kimi-for-coding"
+    assert outcome.effective_model.count("/") == 1
+    assert outcome.fallback_used is False
+
+
+def test_spawn_specialist_fully_qualified_glm_fallback_trace(tmp_path: Path) -> None:
+    """Issue #496 variant: GLM fallback path with fully-qualified winnerModel
+    (zai/glm-5.2). Effective model must be the two-segment GLM ref and the
+    native-provider fallback layer must be marked."""
+    msg = tmp_path / "envelope.json"
+    msg.write_text("{}", encoding="utf-8")
+    trace_payload = {
+        "executionTrace": {
+            "winnerProvider": "zai",
+            "winnerModel": "zai/glm-5.2",
+            "fallbackUsed": True,
+        }
+    }
+
+    def fake_run(cmd, **kwargs):
+        return SimpleNamespace(
+            returncode=0, stdout=json.dumps(trace_payload), stderr=""
+        )
+
+    outcome = spawn_specialist(
+        task_id="t496-glm",
+        message_path=msg,
+        timeout_seconds=60,
+        runner=fake_run,
+    )
+    assert outcome.effective_model == "zai/glm-5.2"
+    assert outcome.effective_model.count("/") == 1
+    assert outcome.fallback_used is True
+    assert outcome.fallback_layer is FallbackLayer.NATIVE_PROVIDER
+
+
+def test_trace_model_bare_name_still_gets_provider_prefix() -> None:
+    """Regression guard: the legacy bare-name trace form (winnerModel=k3,
+    winnerProvider=kimi) must keep producing kimi/k3 exactly as before."""
+    from trader.k3_dispatch import _trace_model
+
+    effective, fallback_used, layer = _trace_model(
+        {
+            "winnerProvider": "kimi",
+            "winnerModel": "k3",
+            "fallbackUsed": False,
+        }
+    )
+    assert effective == "kimi/k3"
+    assert fallback_used is False
+    assert layer is FallbackLayer.NONE
+
+
+def test_trace_model_fully_qualified_used_as_is() -> None:
+    from trader.k3_dispatch import _trace_model
+
+    effective, _, _ = _trace_model(
+        {
+            "winnerProvider": "kimi",
+            "winnerModel": "kimi/kimi-for-coding",
+            "fallbackUsed": False,
+        }
+    )
+    assert effective == "kimi/kimi-for-coding"
+
+
+def test_trace_model_empty_remains_fail_closed() -> None:
+    from trader.k3_dispatch import _trace_model
+
+    effective, _, _ = _trace_model(
+        {"winnerProvider": "", "winnerModel": "", "fallbackUsed": False}
+    )
+    assert effective == ""

@@ -1009,13 +1009,32 @@ def build_t24_envelope(
 
 
 def _trace_model(trace: dict | None) -> tuple[str, bool, FallbackLayer]:
-    """Extract (effective_model, fallback_used, layer) from the CLI trace."""
+    """Extract (effective_model, fallback_used, layer) from the CLI trace.
+
+    Issue #496: the gateway executionTrace ``winnerModel`` may arrive as a
+    fully-qualified reference (already containing a ``provider/`` prefix,
+    e.g. ``kimi/kimi-for-coding``). Naively prepending the provider again
+    produced a malformed three-segment ref (``kimi/kimi/kimi-for-coding``)
+    that failed DelegationRecord validation and poisoned the ledger with
+    failed_provider / completed_invalid outcomes for runs that actually
+    succeeded. Normalize instead of blind concatenation:
+
+    - ``winnerModel`` already fully-qualified -> use it as-is
+    - ``winnerModel`` bare (no ``/``) -> prepend ``winnerProvider``
+    - both empty -> empty effective (existing fail-closed behaviour)
+    """
     if not isinstance(trace, dict):
         return "", False, FallbackLayer.NONE
     provider = str(trace.get("winnerProvider") or "")
     model = str(trace.get("winnerModel") or "")
     fallback_used = bool(trace.get("fallbackUsed"))
-    effective = f"{provider}/{model}" if provider and model else ""
+    if not model:
+        effective = ""
+    elif "/" in model:
+        # Fully-qualified winnerModel: never double-prefix (#496).
+        effective = model
+    else:
+        effective = f"{provider}/{model}" if provider else model
     layer = FallbackLayer.NATIVE_PROVIDER if fallback_used else FallbackLayer.NONE
     return effective, fallback_used, layer
 
