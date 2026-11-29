@@ -77,10 +77,16 @@ issue (R1): `_spawn_provider_outcome_once` imported
 function entry, so the existing non-06L modes loaded the new C4D1
 dependency. The correction moves that exact import into the 06L-only
 projection branch, so only the two new modes load it; the pure C4D1
-projector logic and every earlier scenario are unchanged. A new
-committed-SHA independent review is pending.
+projector logic and every earlier scenario are unchanged.
+Independent read-only Codex review: PASS on corrected commit
+`b22a2e12ecaac590e273d9686f8e407c4eb55c83` against base
+`a2cd362f2e54a7e063137eb573f72f9baca757ce`.
 
-Focused scenario and regression evidence is recorded in the review
-handoff. Linux CI
-characterization and the full Linux suite remain required on the final
-reviewed commit SHA. The implementer does not self-approve.
+The corrected commit's focused 06L accepted and rejected scenarios
+passed (2 tests); static import/boundary guards passed (9 tests), Ruff
+passed on the changed Python files, and `git diff --check` was clean.
+The earlier focused validation also passed the 06A/B/C and 06G/H/J/K
+regressions, the C4D1/C4C2 suites, the repository sidecar guard, and
+the exact child-program compile guard. Linux CI characterization and
+the full Linux suite remain required on the final reviewed commit SHA.
+The implementer does not self-approve.
