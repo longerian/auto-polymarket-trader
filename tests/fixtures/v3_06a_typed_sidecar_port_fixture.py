@@ -672,6 +672,10 @@ PORT_MODE_SPAWN_COMPLETION_PROJECTION = (
 PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED = (
     "spawn_completion_projection_rejected"
 )
+PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY = "spawn_completion_envelope_policy"
+PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED = (
+    "spawn_completion_envelope_policy_rejected"
+)
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
 
@@ -1011,6 +1015,8 @@ def _load_request() -> dict:
         PORT_MODE_SPAWN_COMPLETION_REJECTED,
         PORT_MODE_SPAWN_COMPLETION_PROJECTION,
         PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
+        PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
+        PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
     ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
@@ -2445,6 +2451,14 @@ SPAWN_COMPLETION_PROJECTION_REJECTION_TEXT = (
     "proven durable facts"
 )
 
+SPAWN_COMPLETION_ENVELOPE_POLICY_DERIVED = "derived"
+SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED = "rejected"
+SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTION_TEXT = (
+    "the child envelope policy requires one genuine committed spawn "
+    "completion result minted by the completion service over proven "
+    "durable facts"
+)
+
 #: The fixed replay classification literal of the 06G safe tuple: the
 #: second executor execution returned the already durable outcome
 #: through the existing replay containment with zero provider calls.
@@ -3243,6 +3257,10 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         spawn_completion_projection_classification = None
         spawn_completion_first_spec_id = None
         spawn_completion_second_spec_id = None
+        envelope_policy_classification = None
+        envelope_policy_first_job_id = None
+        envelope_policy_second_job_id = None
+        envelope_policy_fingerprint = None
         if request["port_mode"] == PORT_MODE_SPAWN_TERMINAL_INVENTORY:
             # The first genuine ordinal-1 C4B3B proof above must not
             # satisfy C4C1 by count. The exact request constructor is
@@ -3499,6 +3517,8 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             PORT_MODE_SPAWN_COMPLETION_REJECTED,
             PORT_MODE_SPAWN_COMPLETION_PROJECTION,
             PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
+            PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
+            PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
         ):
             # The two additive V3-06L projection rows reuse this exact
             # V3-06K chain unchanged — the same second C4B1 request,
@@ -3510,6 +3530,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             accepted_completion_mode = request["port_mode"] in (
                 PORT_MODE_SPAWN_COMPLETION,
                 PORT_MODE_SPAWN_COMPLETION_PROJECTION,
+                PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
             )
             # The additive V3-06K completion rows: derive the second
             # legal C4B1 request from the same exact in-memory
@@ -3983,6 +4004,8 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             if request["port_mode"] in (
                 PORT_MODE_SPAWN_COMPLETION_PROJECTION,
                 PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
+                PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
+                PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
             ):
                 # The additive V3-06L child-job-spec projection step:
                 # the same in-process genuine current-parent-fenced
@@ -4009,6 +4032,206 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     SidecarChildJobSpecRejection,
                     project_sidecar_child_job_specs,
                 )
+
+                envelope_policy_classification = None
+                envelope_policy_first_job_id = None
+                envelope_policy_second_job_id = None
+                envelope_policy_fingerprint = None
+                if request["port_mode"] in (
+                    PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
+                    PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
+                ):
+                    # V3-06M adds only the existing pure d4c1 policy over
+                    # the exact same genuine completion/replay objects.
+                    # Its full proof, candidates and canonical bytes remain
+                    # in this process; only fixed classification, safe
+                    # synthetic IDs and the content fingerprint cross the
+                    # Prefect result boundary.
+                    import hashlib
+                    import json
+                    from datetime import UTC, timedelta
+
+                    from trader.application.sidecar_child_envelope_policy import (
+                        SIDECAR_CHILD_ENVELOPE_ATTEMPT_COUNT,
+                        SIDECAR_CHILD_ENVELOPE_MAX_ATTEMPTS,
+                        SIDECAR_CHILD_ENVELOPE_POLICY_CONTRACT_VERSION,
+                        SIDECAR_CHILD_ENVELOPE_POLICY_KEY,
+                        SidecarChildEnvelopePolicyRejection,
+                        SidecarChildEnvelopePublicationLabel,
+                        derive_sidecar_child_envelope_policy,
+                    )
+
+                    policy_calls = 0
+                    if accepted_completion_mode:
+                        policy_specs = project_sidecar_child_job_specs(
+                            completion_result
+                        )
+                        policy_calls += 1
+                        policy = derive_sidecar_child_envelope_policy(
+                            completion_result, occurrence.parent_job
+                        )
+                        policy_calls += 1
+                        replay_policy = derive_sidecar_child_envelope_policy(
+                            replay_result, occurrence.parent_job
+                        )
+                        if (
+                            policy_calls != 2
+                            or policy != replay_policy
+                            or policy.proof.payload != replay_policy.proof.payload
+                            or policy.proof.sha256 != replay_policy.proof.sha256
+                            or policy.policy_key != SIDECAR_CHILD_ENVELOPE_POLICY_KEY
+                            or policy.policy_version
+                            != SIDECAR_CHILD_ENVELOPE_POLICY_CONTRACT_VERSION
+                            or policy.batch_unit_count != 2
+                            or len(policy.candidates) != 2
+                            or policy.input_publication
+                            is not SidecarChildEnvelopePublicationLabel.UNVERIFIED
+                        ):
+                            raise ValueError(
+                                "the V3-06M policy replay or fixed source-bound "
+                                "batch changed"
+                            ) from None
+                        expected_recorded_at = completion_record.recorded_at.astimezone(
+                            UTC
+                        )
+                        expected_boundary = expected_recorded_at.replace(
+                            hour=12 if expected_recorded_at.hour < 12 else 0,
+                            minute=0,
+                            second=0,
+                            microsecond=0,
+                        )
+                        if expected_boundary <= expected_recorded_at:
+                            expected_boundary += timedelta(days=1)
+                        expected_deadline = min(
+                            expected_boundary, occurrence.parent_job.deadline_at
+                        )
+                        if (
+                            policy.recorded_at != expected_recorded_at
+                            or policy.deadline_at != expected_deadline
+                            or policy.parent_deadline_at
+                            != occurrence.parent_job.deadline_at
+                        ):
+                            raise ValueError(
+                                "the V3-06M policy time derivation does not bind "
+                                "sequence-4 and the exact parent cap"
+                            ) from None
+                        for ordinal, (candidate, spec, proof) in enumerate(
+                            zip(
+                                policy.candidates,
+                                policy_specs,
+                                (effect_proof, second_effect_proof),
+                            ),
+                            start=1,
+                        ):
+                            input_payload = json.loads(
+                                candidate.input_payload.payload.decode("utf-8")
+                            )
+                            if type(input_payload) is not dict:
+                                raise ValueError(
+                                    "the V3-06M D3B input payload is not an object"
+                                ) from None
+                            snapshot_payload = json.loads(
+                                candidate.snapshot_payload.payload.decode("utf-8")
+                            )
+                            if (
+                                candidate.unit_ordinal != ordinal
+                                or candidate.unit_id != spec.unit.unit_id
+                                or candidate.spec_id != spec.spec_id
+                                or candidate.spec_fingerprint != spec.spec_fingerprint
+                                or candidate.proof_id != proof.proof_id
+                                or candidate.proof_fingerprint
+                                != proof.proof_fingerprint
+                                or candidate.child_job_id != spec.job_identity.job_id
+                                or candidate.accepted_external_handle
+                                != spec.accepted_external_handle
+                                or candidate.occurrence_id != request["occurrence_id"]
+                                or candidate.policy_key
+                                != SIDECAR_CHILD_ENVELOPE_POLICY_KEY
+                                or candidate.policy_version
+                                != SIDECAR_CHILD_ENVELOPE_POLICY_CONTRACT_VERSION
+                                or candidate.created_at != expected_recorded_at
+                                or candidate.scheduled_at != expected_recorded_at
+                                or candidate.deadline_at != expected_deadline
+                                or candidate.attempt_count
+                                != SIDECAR_CHILD_ENVELOPE_ATTEMPT_COUNT
+                                or candidate.max_attempts
+                                != SIDECAR_CHILD_ENVELOPE_MAX_ATTEMPTS
+                                or candidate.input_publication
+                                is not SidecarChildEnvelopePublicationLabel.UNVERIFIED
+                                or candidate.input_ref
+                                != "v3://child-inputs/sha256:" + candidate.input_hash
+                                or candidate.input_payload.sha256
+                                != candidate.input_hash
+                                or hashlib.sha256(
+                                    candidate.input_payload.payload
+                                ).hexdigest()
+                                != candidate.input_hash
+                                or input_payload.get("accepted_external_handle")
+                                != candidate.accepted_external_handle
+                                or input_payload.get("unit", {}).get("unit_id")
+                                != candidate.unit_id
+                                or input_payload.get("unit", {}).get("ordinal")
+                                != candidate.unit_ordinal
+                                or snapshot_payload.get("identity", {}).get("job_id")
+                                != candidate.child_job_id
+                                or snapshot_payload.get("input_ref")
+                                != candidate.input_ref
+                                or snapshot_payload.get("input_hash")
+                                != candidate.input_hash
+                                or snapshot_payload.get("created_at")
+                                != expected_recorded_at.isoformat()
+                                or snapshot_payload.get("scheduled_at")
+                                != expected_recorded_at.isoformat()
+                                or snapshot_payload.get("deadline_at")
+                                != expected_deadline.isoformat()
+                                or snapshot_payload.get("attempt_count")
+                                != SIDECAR_CHILD_ENVELOPE_ATTEMPT_COUNT
+                                or snapshot_payload.get("max_attempts")
+                                != SIDECAR_CHILD_ENVELOPE_MAX_ATTEMPTS
+                            ):
+                                raise ValueError(
+                                    "the V3-06M child envelope is not bound "
+                                    "one-to-one to its descriptor-ordered "
+                                    "D3B source"
+                                ) from None
+                        if (
+                            policy.candidates[0].child_job_id
+                            == policy.candidates[1].child_job_id
+                            or policy.candidates[0].input_ref
+                            == policy.candidates[1].input_ref
+                            or policy.candidates[0].input_hash
+                            == policy.candidates[1].input_hash
+                        ):
+                            raise ValueError(
+                                "the V3-06M two unit candidates are not distinct"
+                            ) from None
+                        envelope_policy_classification = (
+                            SPAWN_COMPLETION_ENVELOPE_POLICY_DERIVED
+                        )
+                        envelope_policy_first_job_id = policy.candidates[0].child_job_id
+                        envelope_policy_second_job_id = (
+                            policy.candidates[1].child_job_id
+                        )
+                        envelope_policy_fingerprint = policy.proof.sha256
+                    else:
+                        try:
+                            derive_sidecar_child_envelope_policy(
+                                completion_result, occurrence.parent_job
+                            )
+                        except SidecarChildEnvelopePolicyRejection as error:
+                            if (
+                                str(error)
+                                != SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTION_TEXT
+                            ):
+                                raise
+                        else:
+                            raise ValueError(
+                                "the V3-06M typed blocked completion "
+                                "unexpectedly derived candidates"
+                            ) from None
+                        envelope_policy_classification = (
+                            SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED
+                        )
                 projector_calls = 0
                 if accepted_completion_mode:
                     specs = project_sidecar_child_job_specs(
@@ -4243,6 +4466,25 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         # this finally cleanup; the marker is written only after that
         # close returned, never when it raises.
         _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
+    if envelope_policy_classification is not None:
+        return (
+            spawn_completion_disposition,
+            (
+                spawn_completion_checkpoint_id
+                if spawn_completion_checkpoint_id is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            (
+                spawn_completion_fingerprint
+                if spawn_completion_fingerprint is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            spawn_completion_inventory_id,
+            envelope_policy_classification,
+            envelope_policy_first_job_id or SPAWN_COMPLETION_ABSENT_IDENTIFIER,
+            envelope_policy_second_job_id or SPAWN_COMPLETION_ABSENT_IDENTIFIER,
+            envelope_policy_fingerprint or SPAWN_COMPLETION_ABSENT_IDENTIFIER,
+        )
     if terminal_inventory_id is not None:
         return (
             "rejected_units",
@@ -5379,6 +5621,8 @@ class V3_06ATypedSidecarIntentPort:
             PORT_MODE_SPAWN_COMPLETION_REJECTED,
             PORT_MODE_SPAWN_COMPLETION_PROJECTION,
             PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
+            PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
+            PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
         ):
             raise V3_06AFixedApplicationPortFailure
         return _spawn_provider_outcome_once(request)
