@@ -403,11 +403,8 @@ class TestIssue496TraceModelNormalization:
     def test_qualified_winner_passes_identity_check(self):
         # End-to-end regression for the production crash: the normalized
         # effective_model must now be sanctioned, not triple-segment.
-        from trader.k3_dispatch import (
-            SpawnOutcome as SO,
-            _trace_model,
-            _trustworthy_identity,
-        )
+        from trader.k3_dispatch import SpawnOutcome as SO
+        from trader.k3_dispatch import _trace_model, _trustworthy_identity
         effective, fallback_used, layer = _trace_model({
             "winnerProvider": "kimi",
             "winnerModel": "kimi/kimi-for-coding",
