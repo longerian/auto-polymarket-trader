@@ -222,7 +222,24 @@ def load_v1s_feature_cases(
             envelope = _parse_envelope(env_path)
             if envelope is None:
                 continue
-            payload = envelope.get("feature_snapshot")
+            # Issue #580 ②: pointer-mode envelopes carry
+            # feature_snapshot_pointer instead of the inline payload.
+            # Resolve it FAIL-CLOSED (missing/corrupt/size/sha mismatch
+            # → skip the sample, never fabricate features); legacy
+            # inline envelopes keep working unchanged.
+            if envelope.get("feature_snapshot_pointer"):
+                try:
+                    from trader.snapshot_pointer import (
+                        read_snapshot_file,
+                    )
+
+                    payload = read_snapshot_file(
+                        envelope["feature_snapshot_pointer"]
+                    )
+                except Exception:  # noqa: BLE001 — fail-open skip
+                    continue
+            else:
+                payload = envelope.get("feature_snapshot")
             refs = envelope.get("input_refs") or []
             ref = refs[0] if refs else {}
             if not isinstance(payload, dict) or not payload.get("fixture"):

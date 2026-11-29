@@ -79,7 +79,8 @@ specialist **可用**：
   同一证据已有两条独立来源即停止检索，禁止「再查一下」式追加
 - **禁止全文抓取大页面**：web fetch 只用于确认关键事实（伤停/首发/
   近况），页面超过约 2000 词时只记录要点，不重读
-- 信封内 `feature_snapshot` 已含 PIT 结构化数据（Elo/近况/xG 等），
+- 信封内 `feature_snapshot`（或 `feature_snapshot_pointer` 指向的快照
+  文件，见 §3a）已含 PIT 结构化数据（Elo/近况/xG 等），
   **快照有的字段不再外部检索**，检索只补快照缺失且对判断关键的项
 - 超预算未完成时：按现有证据输出研究 JSON 并在 limitations 里如实
   标注「检索预算耗尽」，这是合法终态；继续检索导致超窗才是违规
@@ -101,6 +102,23 @@ specialist **只允许写入**一个产物：信封指定的 `output_path`（sta
   （`GLM parent → K3 specialist` 一层为限，禁止 `K3 → child → …`）
 - ❌ 写入 ledger/DB/checkpoint 之外的任何持久状态；secret 严禁出现在
   任何输入、输出、日志、报告里
+
+## 3a. 快照文件指针（Issue #580 ②，v1s/v1l shadow 臂）
+
+shadow 臂信封不内嵌全量 PIT 快照（全量内嵌曾超过 sessions_spawn
+task 长度上限被截断，Issue #576）。信封携带 `feature_snapshot_pointer`
+块（`path` / `sha256` / `size_bytes`），指向 staging 目录旁的一个快照
+文件。specialist 侧 **fail-closed 消费契约**：
+
+1. 读取 `path`（绝对路径）文件的原始字节；
+2. 字节数必须等于 `size_bytes`；sha256 必须等于 `sha256`；
+3. 任一不匹配/文件缺失/不可读 ⇒ **拒绝任务**：在输出或报告里如实
+   说明校验失败，绝不基于不完整或未校验的数据继续，绝不凭空补齐
+   缺失字段；
+4. 校验通过后按 §2 同等纪律使用快照字段（快照有的字段不再外部检索）。
+
+live v1.1.1 主链（无 experiment_arm）仍用内联 `feature_snapshot`，
+契约不变。
 
 ## 4. 结果状态契约
 
