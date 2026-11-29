@@ -432,6 +432,36 @@ class TestIssue496TraceModelNormalization:
         assert fallback_used is False
         assert layer is FallbackLayer.NONE
 
+    def test_provider_only_bare_provider_fails_closed(self):
+        from trader.k3_dispatch import SpawnOutcome as SO
+        from trader.k3_dispatch import _trace_model, _trustworthy_identity
+        effective, _, _ = _trace_model({
+            "winnerProvider": "kimi",
+            "winnerModel": "",
+        })
+        assert effective == "kimi"
+        outcome = SO(
+            returncode=0, effective_model=effective,
+            fallback_used=False, fallback_layer=FallbackLayer.NONE,
+            fallback_reason=None, raw_trace=None,
+        )
+        assert not _trustworthy_identity(outcome)
+
+    def test_provider_disagrees_with_qualified_model_uses_model_as_is(self):
+        from trader.k3_dispatch import SpawnOutcome as SO
+        from trader.k3_dispatch import _trace_model, _trustworthy_identity
+        effective, _, _ = _trace_model({
+            "winnerProvider": "zai",
+            "winnerModel": "kimi/kimi-for-coding",
+        })
+        assert effective == "kimi/kimi-for-coding"
+        outcome = SO(
+            returncode=0, effective_model=effective,
+            fallback_used=False, fallback_layer=FallbackLayer.NONE,
+            fallback_reason=None, raw_trace=None,
+        )
+        assert _trustworthy_identity(outcome)
+
 
 class TestIssue489IdentityNormalization:
     def test_bare_model_gets_provider_prefix(self):

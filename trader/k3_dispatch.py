@@ -1023,6 +1023,9 @@ def _trace_model(trace: dict | None) -> tuple[str, bool, FallbackLayer]:
     # is already fully qualified, it wins as-is; only bare model names get the
     # provider prefix. A fully-qualified model that DISAGREES with the trace
     # provider is still used as-is (fail-closed downstream on sanction check).
+    # Deliberately NO provider/model cross-validation: the provider label and
+    # the model prefix legitimately disagree after rebrands (see #542 moonshot
+    # rebrand) — adding a cross-check would regress those traces.
     if provider and model:
         if "/" in model:
             effective = model
