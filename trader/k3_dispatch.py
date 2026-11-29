@@ -1025,16 +1025,26 @@ def _trace_model(trace: dict | None) -> tuple[str, bool, FallbackLayer]:
     """
     if not isinstance(trace, dict):
         return "", False, FallbackLayer.NONE
-    provider = str(trace.get("winnerProvider") or "")
-    model = str(trace.get("winnerModel") or "")
+    # P3-2 (#496 review): tolerate gateway-side whitespace padding.
+    provider = str(trace.get("winnerProvider") or "").strip()
+    model = str(trace.get("winnerModel") or "").strip()
     fallback_used = bool(trace.get("fallbackUsed"))
     if not model:
         effective = ""
     elif "/" in model:
         # Fully-qualified winnerModel: never double-prefix (#496).
-        effective = model
+        # P2-2: a provider field that disagrees with the model's own
+        # prefix marks an inconsistent trace — fail closed rather than
+        # silently trusting the model ref alone.
+        if provider and not model.startswith(f"{provider}/"):
+            effective = ""
+        else:
+            effective = model
     else:
-        effective = f"{provider}/{model}" if provider else model
+        # P2-1: bare name without provider cannot form a two-segment
+        # ref — return empty (fail-closed) instead of a dangling
+        # single-segment effective that validates but maps to nothing.
+        effective = f"{provider}/{model}" if provider else ""
     layer = FallbackLayer.NATIVE_PROVIDER if fallback_used else FallbackLayer.NONE
     return effective, fallback_used, layer
 

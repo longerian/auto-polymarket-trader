@@ -2069,3 +2069,56 @@ def test_trace_model_empty_remains_fail_closed() -> None:
         {"winnerProvider": "", "winnerModel": "", "fallbackUsed": False}
     )
     assert effective == ""
+
+
+# --- PR #574 review: P2-1/P2-2/P3-1 edge-case hardening ----------------------
+
+
+def test_trace_model_bare_name_empty_provider_stays_fail_closed() -> None:
+    """P2-1: bare winnerModel with an empty winnerProvider must yield an
+    empty effective (fail-closed), never a dangling single-segment ref."""
+    from trader.k3_dispatch import _trace_model
+
+    effective, _, _ = _trace_model(
+        {"winnerProvider": "", "winnerModel": "k3", "fallbackUsed": False}
+    )
+    assert effective == ""
+
+
+def test_trace_model_provider_only_yields_empty() -> None:
+    """P3-1 hardening: provider present, model empty -> empty effective."""
+    from trader.k3_dispatch import _trace_model
+
+    effective, _, _ = _trace_model(
+        {"winnerProvider": "kimi", "winnerModel": "", "fallbackUsed": False}
+    )
+    assert effective == ""
+
+
+def test_trace_model_provider_model_prefix_mismatch_fails_closed() -> None:
+    """P2-2: fully-qualified winnerModel whose prefix disagrees with
+    winnerProvider is an inconsistent trace — fail closed (empty)."""
+    from trader.k3_dispatch import _trace_model
+
+    effective, _, _ = _trace_model(
+        {
+            "winnerProvider": "zai",
+            "winnerModel": "kimi/kimi-for-coding",
+            "fallbackUsed": False,
+        }
+    )
+    assert effective == ""
+
+
+def test_trace_model_padding_stripped() -> None:
+    """P3-2: gateway-side whitespace padding is tolerated."""
+    from trader.k3_dispatch import _trace_model
+
+    effective, _, _ = _trace_model(
+        {
+            "winnerProvider": " kimi ",
+            "winnerModel": " kimi-for-coding ",
+            "fallbackUsed": False,
+        }
+    )
+    assert effective == "kimi/kimi-for-coding"
