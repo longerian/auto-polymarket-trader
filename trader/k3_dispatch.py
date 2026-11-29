@@ -530,6 +530,15 @@ def t24_delegation_latency_samples(
             # batch serviced). Exclude them from the latency history.
             if (record.error_class or "").startswith("reconciled_"):
                 continue
+            # Issue #577: rate-limit timeouts (spawn_timeout) span wall-clock
+            # hours waiting for quota resets (429 "AI service needs a short
+            # break" retries inside a killed 900s cron tick, then finished_at
+            # stamped at reconciliation). finished_at - started_at is quota
+            # wait, not research latency; including it poisoned p95 and made
+            # budget guard judge overload after 2 candidates (2026-11-28:
+            # three 5h 429 windows, batch stopped 3/22).
+            if (record.error_class or "") == "spawn_timeout":
+                continue
             try:
                 finished = datetime.fromisoformat(record.finished_at).timestamp()
             except ValueError:

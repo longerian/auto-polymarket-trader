@@ -1412,3 +1412,54 @@ def test_issue532_reconciled_rows_excluded_from_latency_samples(tmp_path):
     samples = t24_delegation_latency_samples(tmp_path / "runs", "run1")
     assert samples == [600.0], samples
     assert percentile_of(samples, 0.95) == 600.0
+
+
+def test_issue577_spawn_timeout_rows_excluded_from_latency_samples(tmp_path):
+    """Issue #577: rate-limit spawn_timeout rows must not poison the p95.
+
+    2026-11-28: three 5h 429 windows; timed_out rows carry finished_at
+    stamped at reconciliation (hours after started_at) — that wall-clock
+    quota wait is not research latency. Including it made budget guard
+    judge overload after 2 candidates (batch stopped 3/22)."""
+    from trader.k3_dispatch import t24_delegation_latency_samples, percentile_of
+
+    def row(task, status, started=None, finished=None, error_class=None, attempt=1):
+        rec = {
+            "task_id": task,
+            "phase": "t24_research",
+            "dispatch_id": "d1",
+            "attempt": attempt,
+            "status": status,
+            "subject_id": f"sub-{task}",
+            "requested_model": "kimi/kimi-for-coding",
+            "effective_model": "kimi/kimi-for-coding",
+        }
+        if started:
+            rec["started_at"] = started
+        if finished:
+            rec["finished_at"] = finished
+        if error_class:
+            rec["error_class"] = error_class
+        return rec
+
+    import json
+
+    ledger = tmp_path / "runs" / "run1"
+    ledger.mkdir(parents=True)
+    rows = [
+        # normal 600s delegation
+        row("t-normal", "spawned", started="2026-11-28T12:00:00+00:00"),
+        row("t-normal", "timed_out", finished="2026-11-28T12:10:00+00:00"),
+        # 429 rate-limit timeout: killed at 00:23 after hours of quota
+        # retries — must be excluded (quota wait, not research latency)
+        row("t-poison", "spawned", started="2026-11-27T12:12:00+00:00"),
+        row("t-poison", "timed_out",
+            finished="2026-11-28T00:23:35+00:00",
+            error_class="spawn_timeout"),
+    ]
+    (ledger / "delegations.jsonl").write_text(
+        "\n".join(json.dumps(r) for r in rows) + "\n"
+    )
+    samples = t24_delegation_latency_samples(tmp_path / "runs", "run1")
+    assert samples == [600.0], samples
+    assert percentile_of(samples, 0.95) == 600.0
