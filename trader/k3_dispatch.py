@@ -1015,7 +1015,24 @@ def _trace_model(trace: dict | None) -> tuple[str, bool, FallbackLayer]:
     provider = str(trace.get("winnerProvider") or "")
     model = str(trace.get("winnerModel") or "")
     fallback_used = bool(trace.get("fallbackUsed"))
-    effective = f"{provider}/{model}" if provider and model else ""
+    # Issue #496: the gateway executionTrace winnerModel is sometimes
+    # already fully qualified (contains "/", e.g. "kimi/kimi-for-coding").
+    # Naive f"{provider}/{model}" concatenation produced a triple-segment
+    # effective_model ("kimi/kimi/kimi-for-coding") that fails DelegationRecord
+    # validation and the sanctioned-identity check. Normalize: when the model
+    # is already fully qualified, it wins as-is; only bare model names get the
+    # provider prefix. A fully-qualified model that DISAGREES with the trace
+    # provider is still used as-is (fail-closed downstream on sanction check).
+    # Deliberately NO provider/model cross-validation: the provider label and
+    # the model prefix legitimately disagree after rebrands (see #542 moonshot
+    # rebrand) — adding a cross-check would regress those traces.
+    if provider and model:
+        if "/" in model:
+            effective = model
+        else:
+            effective = f"{provider}/{model}"
+    else:
+        effective = model or provider
     layer = FallbackLayer.NATIVE_PROVIDER if fallback_used else FallbackLayer.NONE
     return effective, fallback_used, layer
 
