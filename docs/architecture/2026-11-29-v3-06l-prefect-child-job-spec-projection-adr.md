@@ -69,14 +69,18 @@ by the full Linux suite on the reviewed final SHA.
 
 ## Codex review
 
-PASS on the exact local diff: the change remains confined to the
-isolated V3 Prefect characterization fixture, its independent-reader
-regression, and this ADR. The projection uses the unchanged real c4d1
-pure function over genuine in-process c4c2 results; the rejected result
-fails closed; only fixed safe summary strings cross Prefect; and the
-fresh strict reader proves no child job or later durable effect. No
-production, V2, runtime database, CI, or runner files changed.
+Primary Codex review: PASS on the corrected local diff. The independent
+read-only review of committed SHA
+`0c9f6f290af04bc76a610d9b2d9b4b02a96a5a38` found one blocking scope
+issue (R1): `_spawn_provider_outcome_once` imported
+`trader.application.sidecar_child_job_spec` unconditionally at
+function entry, so the existing non-06L modes loaded the new C4D1
+dependency. The correction moves that exact import into the 06L-only
+projection branch, so only the two new modes load it; the pure C4D1
+projector logic and every earlier scenario are unchanged. A new
+committed-SHA independent review is pending.
 
 Focused scenario and regression evidence is recorded in the review
-handoff. Linux CI characterization and the full Linux suite remain
-required on the final reviewed commit SHA.
+handoff. Linux CI
+characterization and the full Linux suite remain required on the final
+reviewed commit SHA. The implementer does not self-approve.

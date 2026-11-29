@@ -2812,15 +2812,6 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
 
     _install_v3_06a_namespace_stubs()
     _require_store_path_outside_checkout(request)
-    from trader.application.sidecar_child_job_spec import (
-        SIDECAR_CHILD_JOB_SPEC_ID_PREFIX,
-        SIDECAR_CHILD_JOB_SPEC_IDEMPOTENCY_KEY_PREFIX,
-        SIDECAR_CHILD_JOB_SPEC_JOB_ID_PREFIX,
-        SIDECAR_CHILD_JOB_TYPE,
-        SidecarChildJobSpec,
-        SidecarChildJobSpecRejection,
-        project_sidecar_child_job_specs,
-    )
     from trader.application.sidecar_prepare_completion import (
         CompleteSidecarPrepareRequest,
         SidecarPrepareCompletionService,
@@ -4004,7 +3995,20 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                 # port IO, and no further spawn of any kind is
                 # performed to simulate the replay: the projector
                 # consumes the exact ORIGINAL completion and replay
-                # result objects the C4C2 calls above returned.
+                # result objects the C4C2 calls above returned. The
+                # c4d1 projector import is deliberately branch-local:
+                # only the two 06L projection modes load the C4D1
+                # dependency; every earlier mode of this boundary
+                # keeps its exact unchanged import closure.
+                from trader.application.sidecar_child_job_spec import (
+                    SIDECAR_CHILD_JOB_SPEC_ID_PREFIX,
+                    SIDECAR_CHILD_JOB_SPEC_IDEMPOTENCY_KEY_PREFIX,
+                    SIDECAR_CHILD_JOB_SPEC_JOB_ID_PREFIX,
+                    SIDECAR_CHILD_JOB_TYPE,
+                    SidecarChildJobSpec,
+                    SidecarChildJobSpecRejection,
+                    project_sidecar_child_job_specs,
+                )
                 projector_calls = 0
                 if accepted_completion_mode:
                     specs = project_sidecar_child_job_specs(
