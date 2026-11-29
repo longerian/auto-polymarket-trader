@@ -26,15 +26,15 @@ This is characterization only. It changes no production module, D4C2 contract, s
 
 ## Implementation and review
 
-Claude Code was invoked from the isolated branch checkout with the operator-configured GLM. It explicitly reported the five-hour quota exhausted (`429`) before editing; that unique process exited without changing files. Under the pre-authorized fallback, Codex implemented the scoped fixture/test/ADR changes in the same independent clone. Independent exact-head Codex review remains a separate required gate before publication.
+Claude Code was invoked from the isolated branch checkout with the operator-configured GLM. It explicitly reported the five-hour quota exhausted (`429`) before editing; that unique process exited without changing files. Under the pre-authorized fallback, Codex implemented the scoped fixture/test/ADR changes in the same independent clone. Independent Codex review returned PASS for implementation commit `2b14abffcae602a3aa6c46d9e4791742f5427e8e` against base `6b7274c810cb4ef0f266b748c476a804fe8755c3`, with no required changes. The reviewer checked the complete diff and validation evidence read-only.
 
 ## Validation
 
 On Ubuntu 24.04 / Python 3.12.3 with the declared Prefect extra installed outside the checkout:
 
-- The focused Linux run passed all six requested cases (the 06O one-cycle Prefect scenario plus adapter-signature, repo-open allowlist, and fixture-boundary checks): `6 passed in 28.87s`.
+- The focused Linux run passed all six cases (the 06O one-cycle Prefect scenario plus adapter-signature, repo-open allowlist, and fixture-boundary checks): `6 passed in 63.48s`.
 - Ruff passed on both changed Python files.
 - `py_compile` passed for both changed Python files.
 - `git diff --cached --check` passed.
 
-No broad local suite was run. Exact-head review and review PASS remain pending.
+No broad local suite was run.
