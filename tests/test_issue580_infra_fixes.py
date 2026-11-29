@@ -360,9 +360,9 @@ def test_v1s_snapshot_pairs_resolves_pointer(tmp_path: Path) -> None:
 BASE = datetime(2026, 11, 28, 20, 0, tzinfo=UTC)
 
 
-def _ledger(tmp_path: Path) -> Path:
+def _ledger(tmp_path: Path, *, run: str = "run1") -> Path:
     runs_dir = tmp_path / "runs"
-    ledger = runs_dir / "run1" / "delegations.jsonl"
+    ledger = runs_dir / run / "delegations.jsonl"
     ledger.parent.mkdir(parents=True, exist_ok=True)
     return ledger
 
@@ -372,6 +372,7 @@ def _append(
     *,
     key: str,
     status: DelegationStatus,
+    run: str = "run1",
     duration: float,
     error_class: str | None = None,
     fallback_reason: FallbackReason | None = None,
@@ -379,10 +380,10 @@ def _append(
 ) -> None:
     append_delegation_record(
         DelegationRecord(
-            task_id=f"run1-t24-{key}",
+            task_id=f"{run}-t24-{key}",
             phase="t24_research",
             subject_id=key,
-            run_id="run1",
+            run_id=run,
             status=DelegationStatus.SPAWNED,
             dispatch_id=f"d-{key}",
             attempt=1,
@@ -394,10 +395,10 @@ def _append(
     )
     append_delegation_record(
         DelegationRecord(
-            task_id=f"run1-t24-{key}",
+            task_id=f"{run}-t24-{key}",
             phase="t24_research",
             subject_id=key,
-            run_id="run1",
+            run_id=run,
             status=status,
             dispatch_id=f"d-{key}",
             attempt=1,
@@ -535,3 +536,239 @@ def test_normal_failure_and_reconciled_exemptions_unchanged(
 
     samples = t24_delegation_latency_samples(tmp_path / "runs", "run1")
     assert samples == [100.0, 200.0]
+
+
+# ---------------------------------------------------------------------------
+# PR #582 review follow-ups
+# ---------------------------------------------------------------------------
+
+def test_write_snapshot_file_refuses_market_blind_leak(tmp_path):
+    """PR #582 review P1-1: pointer mode cannot bypass market blindness.
+
+    A snapshot payload carrying a forbidden market key (price/mid/…)
+    must be refused by write_snapshot_file itself — the envelope only
+    carries the pointer afterwards, so this is the last defense line.
+    """
+    from trader.market_blind import MarketBlindnessViolation
+
+    bad = dict(_BIG_SNAPSHOT)
+    bad["mid"] = 0.55
+    try:
+        write_snapshot_file(bad, tmp_path / "leak.json")
+        raise AssertionError("market-blind leak must fail closed")
+    except MarketBlindnessViolation:
+        pass
+    # fail-closed: nothing was persisted (no file, no .tmp residue)
+    assert not (tmp_path / "leak.json").exists()
+    assert not (tmp_path / "leak.json.tmp").exists()
+
+    bad2 = dict(_BIG_SNAPSHOT)
+    bad2["standing"] = {"rank": 1, "Pts": 28, "price": 2.5}
+    try:
+        write_snapshot_file(bad2, tmp_path / "leak2.json")
+        raise AssertionError("nested market-blind leak must fail closed")
+    except MarketBlindnessViolation:
+        pass
+
+    # clean payload still round-trips (guard is not over-broad)
+    pointer = write_snapshot_file(_BIG_SNAPSHOT, tmp_path / "ok.json")
+    assert read_snapshot_file(pointer) == _BIG_SNAPSHOT
+
+
+def test_sha256_check_falsified_same_length_tamper(tmp_path):
+    """PR #582 review P2-1: sha check works with NO size difference.
+
+    A permutation like {"a":1,"b":2} -> {"b":1,"a":2} has identical
+    byte length (canonical bytes differ) — the sha check must catch
+    it independently of the size check.
+    """
+    import hashlib
+
+    payload = {"a": 1, "b": 2, "schema": "x/1"}
+    pointer = write_snapshot_file(payload, tmp_path / "same.json")
+    blob = Path(pointer["path"]).read_bytes()
+    tampered = b'{"a": 2, "b": 1, "schema": "x/1"}'
+    assert len(tampered) == len(blob)  # same byte length: size check blind
+    assert hashlib.sha256(tampered).hexdigest() != pointer["sha256"]
+    Path(pointer["path"]).write_bytes(tampered)
+    try:
+        read_snapshot_file(pointer)
+        raise AssertionError("sha-only mismatch must fail closed")
+    except SnapshotPointerError:
+        pass
+
+
+def test_read_snapshot_pointer_containment(tmp_path):
+    """PR #582 review P2-3: out-of-root and symlink pointers refused."""
+    staging = tmp_path / "runs" / "r1" / ".staging"
+    staging.mkdir(parents=True)
+    pointer = write_snapshot_file({"schema": "x/1"}, staging / "ok.json")
+    # inside root resolves fine
+    assert read_snapshot_file(pointer, allowed_root=staging) == {
+        "schema": "x/1"
+    }
+    # path outside the allowed root refused even when intact
+    try:
+        read_snapshot_file(pointer, allowed_root=tmp_path / "other")
+        raise AssertionError("out-of-root pointer must fail closed")
+    except SnapshotPointerError:
+        pass
+    # symlink final component refused even inside the root
+    link = staging / "link.json"
+    link.symlink_to(staging / "ok.json")
+    sym_pointer = {**pointer, "path": str(link)}
+    try:
+        read_snapshot_file(sym_pointer, allowed_root=staging)
+        raise AssertionError("symlink pointer must fail closed")
+    except SnapshotPointerError:
+        pass
+
+
+def test_p95_quota_fallback_reason_exempt(tmp_path):
+    """PR #582 review P2-2: QUOTA-bucket rows must be exempt like
+    rate_limit/timeout (classify_provider_failure buckets a 429 whose
+    text mentions quota into QUOTA before the 429 branch ever runs).
+    """
+    ledger = _ledger(tmp_path)
+    _append(
+        ledger,
+        key="ok1",
+        status=DelegationStatus.COMPLETED_VALID,
+        duration=180.0,
+        validation_result="valid",
+    )
+    # quota-wait wall clock in the QUOTA bucket, no rate-limit text
+    _append(
+        ledger,
+        key="q1",
+        status=DelegationStatus.FAILED_PROVIDER,
+        duration=401 * 60.0,
+        error_class="spawn_nonzero",
+        fallback_reason=FallbackReason.QUOTA,
+    )
+    samples = t24_delegation_latency_samples(tmp_path / "runs", "run1")
+    assert samples == [180.0]
+
+
+def test_p95_exemption_clauses_individually_falsifiable(tmp_path):
+    """PR #582 review P3-1: each exemption clause independently blocks
+    a poison row (rate_limit text / 429 text / quota bucket / plain
+    timeout bucket), and a rate-limit-clean row still counts.
+    """
+    # clause: error_class mentioning rate_limit
+    ledger = _ledger(tmp_path, run="c1")
+    _append(
+        ledger,
+        key="ok",
+        run="c1",
+        status=DelegationStatus.COMPLETED_VALID,
+        duration=100.0,
+        validation_result="valid",
+    )
+    _append(
+        ledger,
+        key="rl_ec",
+        run="c1",
+        status=DelegationStatus.FAILED_PROVIDER,
+        duration=99999.0,
+        error_class="provider_rate_limit_hit",
+    )
+    assert t24_delegation_latency_samples(tmp_path / "runs", "c1") == [
+        100.0
+    ]
+
+    # clause: error_class mentioning 429
+    ledger = _ledger(tmp_path, run="c2")
+    _append(
+        ledger,
+        key="ok",
+        run="c2",
+        status=DelegationStatus.COMPLETED_VALID,
+        duration=100.0,
+        validation_result="valid",
+    )
+    _append(
+        ledger,
+        key="e429",
+        run="c2",
+        status=DelegationStatus.FAILED_PROVIDER,
+        duration=99999.0,
+        error_class="http_429",
+    )
+    assert t24_delegation_latency_samples(tmp_path / "runs", "c2") == [
+        100.0
+    ]
+
+    # clause: fallback_reason rate_limit bucket alone (no ec marker)
+    ledger = _ledger(tmp_path, run="c3")
+    _append(
+        ledger,
+        key="ok",
+        run="c3",
+        status=DelegationStatus.COMPLETED_VALID,
+        duration=100.0,
+        validation_result="valid",
+    )
+    _append(
+        ledger,
+        key="fr_rl",
+        run="c3",
+        status=DelegationStatus.FAILED_PROVIDER,
+        duration=99999.0,
+        error_class="spawn_nonzero",
+        fallback_reason=FallbackReason.RATE_LIMIT,
+    )
+    assert t24_delegation_latency_samples(tmp_path / "runs", "c3") == [
+        100.0
+    ]
+
+    # clause: fallback_reason timeout bucket alone
+    ledger = _ledger(tmp_path, run="c4")
+    _append(
+        ledger,
+        key="ok",
+        run="c4",
+        status=DelegationStatus.COMPLETED_VALID,
+        duration=100.0,
+        validation_result="valid",
+    )
+    _append(
+        ledger,
+        key="fr_to",
+        run="c4",
+        status=DelegationStatus.FAILED_PROVIDER,
+        duration=99999.0,
+        error_class="spawn_nonzero",
+        fallback_reason=FallbackReason.TIMEOUT,
+    )
+    assert t24_delegation_latency_samples(tmp_path / "runs", "c4") == [
+        100.0
+    ]
+
+
+def test_pointer_payload_hash_invariant(tmp_path):
+    """PR #582 review P3-3: pointer.sha256 equals the canonical payload
+    hash (input_ref.payload_hash, sha256: prefixed) — one snapshot,
+    one identity, enforced on the read side.
+    """
+    wiring = _wiring(_BIG_SNAPSHOT)
+    pointer = write_snapshot_file(
+        wiring["feature_snapshot"], tmp_path / "snap.json"
+    )
+    # write side: the pointer block's sha agrees with input_ref hash
+    assert (
+        "sha256:" + pointer["sha256"]
+        == wiring["input_ref"]["payload_hash"]
+    )
+    # read side invariant: recomputing the canonical hash over the
+    # resolved payload reproduces the pointer sha (documented as the
+    # canonical identity check for pointer-mode envelopes)
+    import hashlib
+
+    payload = read_snapshot_file(pointer)
+    recomputed = hashlib.sha256(
+        json.dumps(
+            payload, sort_keys=True, ensure_ascii=False
+        ).encode("utf-8")
+    ).hexdigest()
+    assert recomputed == pointer["sha256"]

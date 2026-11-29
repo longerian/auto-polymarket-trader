@@ -30,8 +30,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from logging import getLogger
 from pathlib import Path
 from typing import Any
+
+_LOGGER = getLogger(__name__)
 
 #: Envelope key carrying the pointer block (replaces the inline
 #: ``feature_snapshot`` payload when pointer mode is on).
@@ -81,13 +84,40 @@ def write_snapshot_file(
     The write is idempotent: the same payload rewrites the same bytes
     (the pointer block is deterministic), so attempt-1/attempt-2
     envelopes of one delegation reference one stable file.
+
+    Market-blind deep defense (PR #582 review P1-1): the payload is
+    scanned with ``assert_market_blind`` BEFORE anything is written,
+    so pointer mode cannot silently bypass the envelope-level guard —
+    a snapshot carrying a forbidden market key (price/mid/q/…) is
+    refused here, fail-closed, even though the envelope only carries
+    the pointer block afterwards.
     """
+    from trader.market_blind import assert_market_blind
+
+    assert_market_blind(payload)
     blob = canonical_snapshot_file_bytes(payload)
     snapshot_path = Path(snapshot_path)
     snapshot_path.parent.mkdir(parents=True, exist_ok=True)
     tmp = snapshot_path.with_suffix(snapshot_path.suffix + ".tmp")
-    tmp.write_bytes(blob)
-    os.replace(tmp, snapshot_path)
+    try:
+        with open(tmp, "wb") as fh:
+            fh.write(blob)
+            fh.flush()
+            os.fsync(fh.fileno())  # PR #582 review P3-2: file durability
+        os.replace(tmp, snapshot_path)
+        # PR #582 review P3-2: directory-entry durability
+        dir_fd = os.open(snapshot_path.parent, os.O_RDONLY)
+        try:
+            os.fsync(dir_fd)
+        finally:
+            os.close(dir_fd)
+    except BaseException:
+        # minimal cleanup: never leave a .tmp residue behind on failure
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        raise
     return {
         "path": str(snapshot_path.resolve()),
         "sha256": hashlib.sha256(blob).hexdigest(),
@@ -97,14 +127,18 @@ def write_snapshot_file(
 
 def read_snapshot_file(
     pointer: dict[str, Any] | None,
+    *,
+    allowed_root: Path | str | None = None,
 ) -> dict[str, Any]:
     """Fail-closed pointer resolution: read + verify + parse.
 
     Raises :class:`SnapshotPointerError` when the pointer block is
     malformed, the file is missing/unreadable, the byte count
-    disagrees with ``size_bytes``, or the sha256 of the raw bytes
-    disagrees with ``sha256``. Never returns partial or unverified
-    data.
+    disagrees with ``size_bytes``, the sha256 of the raw bytes
+    disagrees with ``sha256``, the resolved path escapes
+    ``allowed_root`` (PR #582 review P2-3), or the final path
+    component is a symbolic link. Never returns partial or
+    unverified data.
     """
     if not isinstance(pointer, dict):
         raise SnapshotPointerError("snapshot pointer block missing")
@@ -114,8 +148,22 @@ def read_snapshot_file(
                 f"snapshot pointer missing field {field!r}"
             )
     path = Path(str(pointer["path"]))
+    resolved = path.resolve()
+    if allowed_root is not None:
+        root = Path(allowed_root).resolve()
+        if not resolved.is_relative_to(root):
+            raise SnapshotPointerError(
+                f"snapshot pointer path escapes allowed root {root}: {path}"
+            )
+    # final component must not be a symlink (PR #582 review P2-3):
+    # a swapped symlink could pass sha/size verification while
+    # pointing the consumer somewhere else entirely.
+    if path.is_symlink():
+        raise SnapshotPointerError(
+            f"snapshot pointer path is a symlink: {path}"
+        )
     try:
-        blob = path.read_bytes()
+        blob = resolved.read_bytes()
     except OSError as exc:
         raise SnapshotPointerError(
             f"snapshot file unreadable: {path}"

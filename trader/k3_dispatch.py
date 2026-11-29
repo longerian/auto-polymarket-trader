@@ -552,7 +552,11 @@ def t24_delegation_latency_samples(
                 "timeout" in _ec
                 or "rate_limit" in _ec
                 or "429" in _ec
-                or _fr in ("rate_limit", "timeout")
+                # PR #582 review P2-2: quota-class failures are also
+                # limiter quota-wait (classify_provider_failure puts a
+                # 429-with-quota-text into the QUOTA bucket before the
+                # 429/rate-limit branch ever runs) — exempt it too.
+                or _fr in ("rate_limit", "timeout", "quota")
             ):
                 continue
             try:
