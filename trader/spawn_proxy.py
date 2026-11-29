@@ -69,7 +69,17 @@ BRIDGE_ROOT_ENV = "K3_SPAWN_BRIDGE_ROOT"
 #: Extra wall-clock granted to the attributed child beyond the
 #: delegation budget - mirrors the CLI subprocess grace
 #: (timeout=timeout_seconds + 60 in spawn_specialist).
-BRIDGE_GRACE_SECONDS = 60
+#: Issue #581 P2 (2026-11-28 production): the deterministic drain
+#: snippet waits agents_wait with timeout+90 (bridge_drain.py
+#: WAIT_MARGIN_SECONDS) and THEN writes response.json through a
+#: subprocess exec call; a 60s grace let the dispatcher's deadline
+#: expire while the orchestrator was still INSIDE its legitimate
+#: collection window, misclassifying ~90% of T-24 timeouts. The
+#: dispatcher's wait window must cover the drain snippet's collector
+#: margin (90s) PLUS the response-write subprocess latency, so an
+#: answer produced inside the sanctioned collection window is never
+#: reaped as spawn_timeout.
+BRIDGE_GRACE_SECONDS = 60 + 90 + 30
 
 #: Poll interval for the response file. Conservative; the bridge
 #: child typically runs minutes, so polling cost is negligible.
@@ -162,6 +172,18 @@ def normalize_bridge_identity(provider: str, model: str) -> tuple[str, str]:
     # provider (provider="fake", model="glm-5.2" must stay untrusted).
     # The table only repairs FORMAT when provider is empty or already
     # matches the canonical provider for that model variant.
+    # Issue #581 (2026-11-28 production): provider="kimi" with
+    # model="glm-5.2"/"glm-5.3" — the sessions_spawn result reported
+    # the GLM default model under the kimi transport label (the
+    # gateway model-task-mapping routed the kimi request to GLM). The
+    # MODEL string is the identity; the provider label is transport
+    # metadata (the same #542 moonshot-rebrand precedent). Alias the
+    # label so the joined id lands in the GLM family the #561 sanction
+    # already trusts; anything else stays untrusted downstream.
+    if provider == "kimi" and model in (
+        "glm-5.2", "glm-5.3", "zai/glm-5.2", "zai/glm-5.3",
+    ):
+        provider = "zai"
     if model in BRIDGE_MODEL_NORMALIZATION:
         canonical_provider, canonical_model = BRIDGE_MODEL_NORMALIZATION[model]
         if provider in ("", canonical_provider):

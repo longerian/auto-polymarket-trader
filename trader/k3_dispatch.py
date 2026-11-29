@@ -1320,6 +1320,134 @@ def _load_spawn_identity(
         return None
 
 
+def _bridge_response_outcome_for_identity(
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    *,
+    attempt: int = 1,
+    dispatch_id: str | None = None,
+) -> SpawnOutcome | None:
+    """Issue #581 P1: derive a SpawnOutcome from the spawn-bridge
+    response.json of THIS dispatch occurrence, when one exists.
+
+    Production root cause (2026-11-27/28 run 20261127T120025Z): the
+    dispatcher's ``wait_for_bridge_response`` deadline expires while
+    the orchestrating cron session's deterministic drain loop is
+    STILL waiting on agents_wait (serial drain of a large batch:
+    response.json lands minutes or hours after request.json). The
+    dispatcher records TIMED_OUT / the sidecar never gets an
+    execution identity, the later reconciler then fail-closes with
+    reconciled_identity_untrusted even though the bridge response —
+    receipt-verified by ``spawn_outcome_from_bridge_response``
+    (#489/#500 linkage gate) — proves a sanctioned identity.
+
+    This is a READ-ONLY recovery: it maps the response through the
+    SAME authority the live wait loop used (request linkage check,
+    identity normalization, fail-closed untrusted mapping). A
+    missing request/response, or an unlinked response, returns None
+    (or an explicit untrusted outcome for a malformed pair) so the
+    caller keeps its fail-closed behavior.
+
+    A response whose rc!=0 (drain-side failure) is returned as an
+    outcome too — the caller can record the truthful provider
+    failure instead of an identity guess.
+    """
+    if dispatch_id is None:
+        # pre-dispatch-id ledger history: no bridge queue entry can be
+        # attributed to this occurrence — never guess one.
+        return None
+    attempt_dir = (
+        Path(runs_dir)
+        / run_id
+        / "spawn-bridge"
+        / dispatch_id
+        / f"a{max(1, int(attempt))}"
+    )
+    response_path = attempt_dir / "response.json"
+    if not response_path.is_file():
+        return None
+    try:
+        payload = json.loads(response_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(payload, dict):
+        return None
+    # The request session_key is re-read from request.json (the SAME
+    # fail-closed discipline as wait_for_bridge_response): a missing
+    # or corrupt request.json cannot silently disable linkage.
+    request_path = attempt_dir / "request.json"
+    try:
+        request_payload = json.loads(request_path.read_text(encoding="utf-8"))
+        request_key = (
+            str(request_payload["session_key"])
+            if isinstance(request_payload, dict)
+            and request_payload.get("session_key")
+            else None
+        )
+    except (OSError, json.JSONDecodeError, KeyError):
+        # mirror wait_for_bridge_response: unreadable request ->
+        # explicit untrusted outcome, never a silent pass
+        from trader.spawn_proxy import (
+            _bridge_identity_untrusted_outcome,
+        )
+
+        return _bridge_identity_untrusted_outcome(
+            "bridge request unreadable during identity recovery (#581)"
+        )
+    from trader.spawn_proxy import spawn_outcome_from_bridge_response
+
+    return spawn_outcome_from_bridge_response(
+        payload, request_session_key=request_key
+    )
+
+
+def _recover_bridge_execution_identity(
+    runs_dir: str | Path,
+    run_id: str,
+    task_id: str,
+    *,
+    attempt: int = 1,
+    dispatch_id: str | None = None,
+) -> bool:
+    """Issue #581 P1: merge the bridge response identity into the
+    attempt sidecar when the sidecar carries NO execution identity.
+
+    Returns True when a sidecar identity merge happened (the caller
+    should RELOAD the identity). Fail-closed: never called for a
+    sidecar that already has an effective_model record (the live
+    dispatcher's own write wins), never fabricates an identity when
+    the bridge has no response (caller keeps identity-unknown).
+    """
+    sidecar = _sidecar_path(
+        runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
+    )
+    existing: dict | None = None
+    if sidecar.is_file():
+        try:
+            loaded = json.loads(sidecar.read_text(encoding="utf-8"))
+            existing = loaded if isinstance(loaded, dict) else None
+        except (json.JSONDecodeError, OSError):
+            existing = None
+    if existing is not None and existing.get("effective_model") is not None:
+        return False  # live dispatcher already recorded the identity
+    outcome = _bridge_response_outcome_for_identity(
+        runs_dir, run_id, task_id, attempt=attempt, dispatch_id=dispatch_id
+    )
+    if outcome is None:
+        return False
+    _merge_execution_identity(
+        runs_dir=runs_dir,
+        run_id=run_id,
+        task_id=task_id,
+        outcome=outcome,
+        attempt=attempt,
+        dispatch_id=dispatch_id,
+        route_proof=None,
+    )
+    return True
+
+
 def _persist_pre_spawn_provenance(
     *,
     runs_dir: str | Path,
@@ -2886,6 +3014,27 @@ def reconcile_terminal_accounting(
         runs_dir, run_id, task_id, attempt=attempt,
         dispatch_id=occurrence_dispatch_id,
     )
+    # Issue #581 P1/P2: the dispatcher's wait deadline can expire
+    # while the orchestrating cron session's deterministic drain loop
+    # is still serially draining the batch — the bridge response.json
+    # lands AFTER the dispatcher gave up, so the sidecar never got an
+    # execution identity. When THIS occurrence has a bridge response
+    # (receipt-verified inside spawn_outcome_from_bridge_response)
+    # but the sidecar carries no execution identity, merge the
+    # response-derived identity now: a research artifact already
+    # written to staging must be validated/promoted on its real
+    # identity instead of fail-closing as identity-untrusted. A
+    # sidecar the live dispatcher already stamped is authoritative
+    # and never overwritten (the recovery is a no-op for it).
+    if identity is None or identity.get("effective_model") is None:
+        if _recover_bridge_execution_identity(
+            runs_dir, run_id, task_id,
+            attempt=attempt, dispatch_id=occurrence_dispatch_id,
+        ):
+            identity = _load_spawn_identity(
+                runs_dir, run_id, task_id, attempt=attempt,
+                dispatch_id=occurrence_dispatch_id,
+            )
     retry_violation = False
     # Issue #112 R2 P0-1: reconciliation applies the SAME attempt-1
     # route matrix as the synchronous dispatch loop BEFORE any
@@ -2949,7 +3098,18 @@ def reconcile_terminal_accounting(
     identity_trusted = (
         identity is not None
         and str(identity.get("effective_model") or "")
-        in (K3_MODEL_REF, KIMI_FOR_CODING_MODEL_REF, GLM_FALLBACK_MODEL_REF)
+        in (
+            K3_MODEL_REF,
+            KIMI_FOR_CODING_MODEL_REF,
+            GLM_FALLBACK_MODEL_REF,
+            # Issue #561/#581: the whole GLM family is the sanctioned
+            # fallback producer (glm-5.3 drift); reconcile must apply
+            # the SAME sanction set as the live _trustworthy_identity
+            # gate — a narrower set here fail-closed glm-5.3 receipts
+            # as reconciled_identity_untrusted (2026-11-28 production:
+            # 30 rows).
+            *GLM_FAMILY_SANCTIONED_MODEL_REFS,
+        )
         and not route_mismatch
     )
     if semantic_retry_intent and identity_trusted:
