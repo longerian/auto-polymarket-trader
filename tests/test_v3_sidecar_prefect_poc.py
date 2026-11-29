@@ -12094,6 +12094,48 @@ _V3_06K_COMPLETION_OBSERVATION_KEYS = {
     "second_authorization_id",
 }
 
+# The V3-06L projection rows reuse the exact V3-06K accepted/rejected
+# chains inside the same 06G flow and then pass the same in-process
+# genuine typed C4C2 result straight to the unchanged real c4d1 pure
+# projector: the accepted row proves exactly two strict ordered
+# prospective specifications and their identical same-request replay
+# projection, and the mixed-rejected row proves the one fail-closed
+# typed rejection with no specifications and no new effects.
+_V3_06L_PORT_MODE = "spawn_completion_projection"
+_V3_06L_REJECTED_PORT_MODE = "spawn_completion_projection_rejected"
+_V3_06L_SCENARIO_MODE = "provider-completion-projection"
+_V3_06L_REJECTED_SCENARIO_MODE = (
+    "provider-completion-projection-rejected"
+)
+
+# The fixed projected classification literal of the 06L safe tuple's
+# fifth field on the accepted row (mirroring the fixture module's own
+# constant): the projector returned its complete ordered per-unit
+# specifications.
+_V3_06L_PROJECTED = "projected"
+
+# The fixed not-projected classification literal of the 06L safe
+# tuple's fifth field on the rejected row (mirroring the fixture
+# module's own constant): the projector fail-closed rejected the
+# typed zero-write blocked completion.
+_V3_06L_NOT_PROJECTED = "not_projected"
+
+# The fixed opaque prefix of every derived prospective child job spec
+# id (the frozen c4d1 module's own literal, mirrored for the in-child
+# shape checks of the 06L rows' safe summary); the spec id is a
+# non-secret content-addressed identifier, and the full specification
+# values — handles, proofs, checkpoint records, and job identities —
+# stay same-process only.
+_V3_06L_SPEC_ID_PREFIX = "drscjs_"
+
+# The exact frozen key set of the 06L executor payload's bounded
+# projection observation (both rows share the one shape).
+_V3_06L_PROJECTION_OBSERVATION_KEYS = {
+    "projection_classification",
+    "first_spec_id",
+    "second_spec_id",
+}
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -14494,6 +14536,10 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         # one complete_spawn invocation (plus its exact prefix-4
         # replay) the 06K rows call over the narrow counting port.
         "trader.application.sidecar_spawn_completion",
+        # The one additive V3-06L module joins the same closed set too:
+        # the exact real c4d1 prospective child-job-spec projector the
+        # 06L rows call over the genuine in-process C4C2 results.
+        "trader.application.sidecar_child_job_spec",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14759,12 +14805,18 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     # The one additive V3-06K module is the real C4C2 spawn-completion
     # service both 06K rows invoke once over the narrow counting port.
     new_06k_modules = {"trader.application.sidecar_spawn_completion"}
+    # The one additive V3-06L module is the real c4d1 prospective
+    # child-job-spec projector both 06L rows call over the genuine
+    # in-process C4C2 results.
+    new_06l_modules = {"trader.application.sidecar_child_job_spec"}
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
     ) | new_06e_modules | new_06f_modules | new_06g_modules | (
         new_06h_modules
-    ) | new_06i_modules | new_06j_modules | new_06k_modules | {
+    ) | new_06i_modules | new_06j_modules | new_06k_modules | (
+        new_06l_modules
+    ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
@@ -18204,6 +18256,8 @@ if mode not in (
     "provider-reconciliation",
     "provider-completion",
     "provider-completion-rejected",
+    "provider-completion-projection",
+    "provider-completion-projection-rejected",
 ):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
@@ -18887,6 +18941,15 @@ _V3_06K_REJECTED_UNITS_BLOCKED = "rejected_units_blocked"
 _V3_06K_COMPLETION_KEY_PREFIX = "drsscik_"
 _V3_06K_EXTERNAL_HANDLE_TWO = "hermetic-fixture-spawn-handle-two"
 
+# The fixed non-secret V3-06L projection-summary classifications
+# mirrored into this executor program (the fixture module's own
+# projection literals), plus the derived spec-id prefix of the frozen
+# c4d1 identity contract the accepted row's two safe identifiers
+# carry — test data, never credentials.
+_V3_06L_PROJECTED = "projected"
+_V3_06L_NOT_PROJECTED = "not_projected"
+_V3_06L_SPEC_ID_PREFIX = "drscjs_"
+
 # The fixed opaque prefix of every derived sidecar checkpoint id (the
 # frozen checkpoint identity contract's own literal, mirrored for the
 # committed record's in-child shape check; the id value itself is a
@@ -18992,6 +19055,8 @@ def _v3_setup_fixture():
             "provider-reconciliation",
             "provider-completion",
             "provider-completion-rejected",
+            "provider-completion-projection",
+            "provider-completion-projection-rejected",
         ):
             # The additive V3-06B pre-schedule seed: once the RUNNING
             # job and occurrence exist, the persist-prepare, proof,
@@ -19038,6 +19103,8 @@ def _v3_setup_fixture():
                 "provider-reconciliation",
                 "provider-completion",
                 "provider-completion-rejected",
+                "provider-completion-projection",
+                "provider-completion-projection-rejected",
             ):
                 # The additive V3-06C pre-schedule manifest seed: the
                 # proof, completion, spawn, and request rows
@@ -19492,6 +19559,10 @@ def _write_request_file():
             if mode == "provider-completion"
             else "spawn_completion_rejected"
             if mode == "provider-completion-rejected"
+            else "spawn_completion_projection"
+            if mode == "provider-completion-projection"
+            else "spawn_completion_projection_rejected"
+            if mode == "provider-completion-projection-rejected"
             else "issue"
         ),
         "prefect_runtime": (
@@ -19587,6 +19658,15 @@ async def _main():
             # chain.
             "provider-completion",
             "provider-completion-rejected",
+            # Both 06L projection rows end COMPLETED: the accepted row
+            # returned the committed sequence-4 record, its exact
+            # zero-write replay, and the projector's identical ordered
+            # per-unit specifications over both results, and the
+            # rejected row RETURNED the typed zero-write blocker with
+            # its one fail-closed typed projection rejection — never a
+            # raised failure.
+            "provider-completion-projection",
+            "provider-completion-projection-rejected",
             # The one 06H row ends COMPLETED: the single executor
             # execution appended the one immutable UNKNOWN outcome,
             # the single bounded reconciliation appended the one
@@ -19659,6 +19739,8 @@ async def _main():
                 "provider-inventory",
                 "provider-completion",
                 "provider-completion-rejected",
+                "provider-completion-projection",
+                "provider-completion-projection-rejected",
             )
             reconciliation_mode = mode == "provider-reconciliation"
             entrypoint_attr = (
@@ -20892,6 +20974,233 @@ async def _main():
                     ),
                 }
                 if mode == "provider-completion-rejected":
+                    payload["spawn_terminal_inventory_observation"] = {
+                        "classification": _V3_06J_REJECTED_UNITS,
+                        "inventory_id": completion_inventory_id,
+                        "accepted_unit_id": (
+                            completion_discovery_rows[0][1]
+                        ),
+                        "accepted_authorization_id": (
+                            completion_discovery_rows[0][2]
+                        ),
+                        "rejected_unit_id": (
+                            completion_discovery_rows[1][1]
+                        ),
+                        "rejected_authorization_id": (
+                            completion_discovery_rows[1][2]
+                        ),
+                    }
+            if mode in (
+                "provider-completion-projection",
+                "provider-completion-projection-rejected",
+            ):
+                # The one V3-06L operational observation window over
+                # the terminal flow-run state — the same held-loopback
+                # client read the earlier rows use. Both rows end
+                # COMPLETED and the flow's one persisted result is
+                # exactly the fixed seven-field safe tuple these modes
+                # persist through the 06G flow: the four 06K fields
+                # (the C4C2 typed disposition value, the committed
+                # sequence-4 checkpoint id and semantic fingerprint or
+                # the two fixed absent literals on the zero-write
+                # rejected row, and the gated inventory id) plus the
+                # fixed projection classification and the two derived
+                # spec ids (the two fixed absent literals on the
+                # rejected row, where no specification ever existed).
+                # One bounded read-only discovery — the 06H discipline
+                # — joins the occurrence's two spawn-attempt request
+                # rows to their provider authorizations and selects
+                # the ordinal-1 pair for the strict post-run
+                # spawn-attempt and provider-outcome observations
+                # below; the rejected row additionally republishes the
+                # mixed-inventory summary so the fresh independent
+                # reader runs the exact 06J strict inventory
+                # verification. Any shape drift is a fixed-class stop;
+                # nothing else about the proofs, the inventory, the
+                # completion request, the full C4C2 result object, the
+                # projector inputs, or the projected specification
+                # values is ever observed, rendered, or carried — the
+                # spec ids are the only derived identifiers that cross
+                # this boundary.
+                from prefect.client.orchestration import get_client
+
+                with temporary_settings(
+                    {PREFECT_API_URL: runner_api_url}
+                ):
+                    async with get_client() as client:
+                        projection_flow_run = await client.read_flow_run(
+                            uuid.UUID(
+                                payload["scheduled_run"]["flow_run_id"]
+                            )
+                        )
+                projection_result = (
+                    await projection_flow_run.state.result()
+                )
+                if (
+                    type(projection_result) is not tuple
+                    or len(projection_result) != 7
+                    or any(
+                        type(projection_item) is not str
+                        for projection_item in projection_result
+                    )
+                ):
+                    raise RuntimeError(
+                        "the V3-06L Prefect result is not its fixed "
+                        "seven-field safe projection summary"
+                    )
+                (
+                    completion_disposition,
+                    completion_checkpoint_id,
+                    completion_fingerprint,
+                    completion_inventory_id,
+                    projection_classification,
+                    first_spec_id,
+                    second_spec_id,
+                ) = projection_result
+                hex64 = set("0123456789abcdef")
+                projection_accepted = (
+                    mode == "provider-completion-projection"
+                )
+                expected_completion_disposition = (
+                    _V3_06K_COMMITTED_DISPOSITION
+                    if projection_accepted
+                    else _V3_06K_REJECTED_UNITS_BLOCKED
+                )
+                expected_projection_classification = (
+                    _V3_06L_PROJECTED
+                    if projection_accepted
+                    else _V3_06L_NOT_PROJECTED
+                )
+                if (
+                    completion_disposition
+                    != expected_completion_disposition
+                    or projection_classification
+                    != expected_projection_classification
+                    or not completion_inventory_id.startswith(
+                        _V3_06J_INVENTORY_ID_PREFIX
+                    )
+                    or len(completion_inventory_id)
+                    != len(_V3_06J_INVENTORY_ID_PREFIX) + 64
+                    or not set(
+                        completion_inventory_id[
+                            len(_V3_06J_INVENTORY_ID_PREFIX):
+                        ]
+                    ) <= hex64
+                ):
+                    raise RuntimeError(
+                        "the V3-06L Prefect result carries an "
+                        "unexpected fixed completion or projection "
+                        "classification or inventory identity shape"
+                    )
+                if projection_accepted:
+                    if (
+                        not completion_checkpoint_id.startswith(
+                            _V3_06K_CHECKPOINT_ID_PREFIX
+                        )
+                        or len(completion_checkpoint_id) != (
+                            len(_V3_06K_CHECKPOINT_ID_PREFIX) + 64
+                        )
+                        or not set(
+                            completion_checkpoint_id[
+                                len(_V3_06K_CHECKPOINT_ID_PREFIX):
+                            ]
+                        ) <= hex64
+                        or len(completion_fingerprint) != 64
+                        or not set(completion_fingerprint) <= hex64
+                        or not first_spec_id.startswith(
+                            _V3_06L_SPEC_ID_PREFIX
+                        )
+                        or len(first_spec_id) != (
+                            len(_V3_06L_SPEC_ID_PREFIX) + 64
+                        )
+                        or not set(
+                            first_spec_id[len(_V3_06L_SPEC_ID_PREFIX):]
+                        ) <= hex64
+                        or not second_spec_id.startswith(
+                            _V3_06L_SPEC_ID_PREFIX
+                        )
+                        or len(second_spec_id) != (
+                            len(_V3_06L_SPEC_ID_PREFIX) + 64
+                        )
+                        or not set(
+                            second_spec_id[len(_V3_06L_SPEC_ID_PREFIX):]
+                        ) <= hex64
+                        or first_spec_id == second_spec_id
+                    ):
+                        raise RuntimeError(
+                            "a V3-06L committed or projected identifier "
+                            "carries an unexpected shape"
+                        )
+                elif (
+                    completion_checkpoint_id != ""
+                    or completion_fingerprint != ""
+                    or first_spec_id != ""
+                    or second_spec_id != ""
+                ):
+                    raise RuntimeError(
+                        "the V3-06L zero-write blocker carries an "
+                        "unexpected non-empty identifier"
+                    )
+                completion_discovery_connection = sqlite3.connect(
+                    "file:" + str(v3_db_path) + "?mode=ro", uri=True
+                )
+                try:
+                    completion_discovery_rows = [
+                        (row[0], row[1], row[2])
+                        for row in (
+                            completion_discovery_connection.execute(
+                                "select a.unit_ordinal, a.unit_id, "
+                                "p.authorization_id from "
+                                "daily_review_sidecar_spawn_attempt"
+                                "_requests a join "
+                                "daily_review_sidecar_spawn_provider"
+                                "_attempts p on p.spawn_attempt_id = "
+                                "a.attempt_id where a.occurrence_id = ? "
+                                "order by a.unit_ordinal",
+                                (_V3_OCCURRENCE_ID,),
+                            ).fetchall()
+                        )
+                    ]
+                finally:
+                    completion_discovery_connection.close()
+                if (
+                    len(completion_discovery_rows) != 2
+                    or completion_discovery_rows[0][0] != 1
+                    or completion_discovery_rows[1][0] != 2
+                    or completion_discovery_rows[0][1]
+                    == completion_discovery_rows[1][1]
+                    or completion_discovery_rows[0][2]
+                    == completion_discovery_rows[1][2]
+                ):
+                    raise RuntimeError(
+                        "the V3-06L bounded discovery did not find the "
+                        "two distinct ordinal-1/ordinal-2 unit and "
+                        "authorization rows"
+                    )
+                _V3_SPAWN_ATTEMPT_UNIT_ID = completion_discovery_rows[0][1]
+                _V3_PROVIDER_AUTHORIZATION_ID = (
+                    completion_discovery_rows[0][2]
+                )
+                payload["spawn_completion_observation"] = {
+                    "disposition": completion_disposition,
+                    "checkpoint_id": completion_checkpoint_id,
+                    "semantic_fingerprint": completion_fingerprint,
+                    "inventory_id": completion_inventory_id,
+                    "first_unit_id": completion_discovery_rows[0][1],
+                    "first_authorization_id": (
+                        completion_discovery_rows[0][2]
+                    ),
+                    "second_unit_id": completion_discovery_rows[1][1],
+                    "second_authorization_id": (
+                        completion_discovery_rows[1][2]
+                    ),
+                }
+                payload["spawn_completion_projection_observation"] = {
+                    "projection_classification": projection_classification,
+                    "first_spec_id": first_spec_id,
+                    "second_spec_id": second_spec_id,
+                }
+                if mode == "provider-completion-projection-rejected":
                     payload["spawn_terminal_inventory_observation"] = {
                         "classification": _V3_06J_REJECTED_UNITS,
                         "inventory_id": completion_inventory_id,
@@ -22838,6 +23147,8 @@ def _run_v3_06a_typed_port_scenario(
         "provider-reconciliation",
         "provider-completion",
         "provider-completion-rejected",
+        "provider-completion-projection",
+        "provider-completion-projection-rejected",
     ):
         assert v3_before["checkpoint_count"] == 0
         assert v3_before["checkpoints"] == []
@@ -22863,6 +23174,8 @@ def _run_v3_06a_typed_port_scenario(
             "provider-reconciliation",
             "provider-completion",
             "provider-completion-rejected",
+            "provider-completion-projection",
+            "provider-completion-projection-rejected",
         ):
             # The additive V3-06C pre-schedule seed: the proof,
             # completion, and spawn rows start from the already-issued
@@ -24233,6 +24546,193 @@ def _run_v3_06a_typed_port_scenario(
         assert provider_outcome["authorization_id"] == (
             blocked_summary["first_authorization_id"]
         )
+    elif mode == "provider-completion-projection":
+        # The V3-06L accepted projection row: the identical V3-06K
+        # accepted durable truth — the unchanged prefix-3 chain, both
+        # C4B1 REQUESTED rows, both C4B2 accepted outcomes with the
+        # two distinct fixed synthetic handles, the one genuine C4C2
+        # sequence-4 append, and its exact zero-write replay — with
+        # the projector consuming both the committed and the replay
+        # result objects inside the one task process: the flow's only
+        # exposure is the fixed safe seven-field tuple, whose three
+        # additive fields bind exactly the fixed projected
+        # classification and the two derived spec ids — two distinct
+        # ``drscjs_``-prefixed content-addressed identifiers of the
+        # two strict ordered per-unit specifications, never any
+        # specification value, handle, proof, or capability. Projecting
+        # added no checkpoint (the prefix stays exactly four rows, so
+        # no sequence-5 row exists), no repository read or write, no
+        # job or binding, no schedule, and no lease or claim.
+        assert v3_after["checkpoint_count"] == 4
+        (
+            intent_row,
+            completed_row,
+            spawn_row,
+            completion_row,
+        ) = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert spawn_row["sequence"] == 3
+        assert spawn_row["phase"] == "spawn"
+        assert spawn_row["kind"] == "intent"
+        assert spawn_row["predecessor_checkpoint_id"] == (
+            completed_row["checkpoint_id"]
+        )
+        assert completion_row["sequence"] == 4
+        assert completion_row["phase"] == "spawn"
+        assert completion_row["kind"] == "completed"
+        assert completion_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert completion_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert completion_row["authorized_attempt_count"] == 1
+        assert completion_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert completion_row["predecessor_checkpoint_id"] == (
+            spawn_row["checkpoint_id"]
+        )
+        assert completion_row["predecessor_fingerprint"] == (
+            spawn_row["semantic_fingerprint"]
+        )
+        assert completion_row["operation_key_shape_ok"] is True
+        assert completion_row["spawn_completion_key_shape_ok"] is True
+        completion_evidence = completion_row["evidence"]
+        assert len(completion_evidence) == 3
+        completion_summary = executor_payload[
+            "spawn_completion_observation"
+        ]
+        assert set(completion_summary) == (
+            _V3_06K_COMPLETION_OBSERVATION_KEYS
+        )
+        assert completion_summary["disposition"] == (
+            _V3_06K_COMMITTED_DISPOSITION
+        )
+        assert completion_summary["checkpoint_id"] == (
+            completion_row["checkpoint_id"]
+        )
+        assert completion_summary["semantic_fingerprint"] == (
+            completion_row["semantic_fingerprint"]
+        )
+        assert completion_evidence[0]["ref"] == (
+            completion_summary["inventory_id"]
+        )
+        assert v3_after["manifest"] == v3_before["manifest"]
+        assert v3_after["continuation"] == (
+            _V3_06K_PROJECTION_AFTER_SPAWN_COMPLETION
+        )
+        projection_summary = executor_payload[
+            "spawn_completion_projection_observation"
+        ]
+        assert set(projection_summary) == (
+            _V3_06L_PROJECTION_OBSERVATION_KEYS
+        )
+        assert projection_summary["projection_classification"] == (
+            _V3_06L_PROJECTED
+        )
+        first_spec_id = projection_summary["first_spec_id"]
+        second_spec_id = projection_summary["second_spec_id"]
+        for spec_id in (first_spec_id, second_spec_id):
+            assert spec_id.startswith(_V3_06L_SPEC_ID_PREFIX)
+            assert len(spec_id) == len(_V3_06L_SPEC_ID_PREFIX) + 64
+            assert set(spec_id[len(_V3_06L_SPEC_ID_PREFIX):]) <= set(
+                "0123456789abcdef"
+            )
+        assert first_spec_id != second_spec_id
+        spawn_attempt = v3_after["spawn_attempt"]
+        assert spawn_attempt["present"] is True
+        assert spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
+        assert spawn_attempt["unit_ordinal"] == _V3_06F_UNIT_ORDINAL
+        assert spawn_attempt["unit_id"] == (
+            completion_summary["first_unit_id"]
+        )
+        assert spawn_attempt["descriptor_unit_count"] == 2
+        provider_outcome = v3_after["provider_outcome"]
+        assert provider_outcome["present"] is True
+        assert provider_outcome["state"] == _V3_06G_ACCEPTED_STATE
+        assert provider_outcome["external_handle"] == (
+            _V3_06G_EXTERNAL_HANDLE
+        )
+        assert provider_outcome["unit_id"] == spawn_attempt["unit_id"]
+        assert provider_outcome["authorization_id"] == (
+            completion_summary["first_authorization_id"]
+        )
+    elif mode == "provider-completion-projection-rejected":
+        # The V3-06L rejected projection row: the identical V3-06K
+        # rejected durable truth — the exact mixed inventory stopped
+        # at the legal prefix-3 chain with no sequence-4 or later row,
+        # the unchanged parent facts, and the accepted unit's durable
+        # outcome and handle — with the one fail-closed typed
+        # projection rejection over the blocked result: the flow's
+        # only exposure is the fixed safe seven-field tuple, whose
+        # three additive fields bind exactly the fixed not-projected
+        # classification and the two fixed absent-identifier literals
+        # (no specification ever existed). No spec, checkpoint,
+        # repository read or write, job, binding, schedule, lease,
+        # claim, or provider call was added by projecting.
+        assert v3_after["checkpoint_count"] == 3
+        intent_row, completed_row, spawn_row = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert spawn_row["sequence"] == 3
+        assert spawn_row["phase"] == "spawn"
+        assert spawn_row["kind"] == "intent"
+        assert spawn_row["predecessor_checkpoint_id"] == (
+            completed_row["checkpoint_id"]
+        )
+        assert v3_after["continuation"] == (
+            _V3_06G_PROJECTION_AFTER_SPAWN_INTENT
+        )
+        assert v3_after["manifest"] == v3_before["manifest"]
+        blocked_summary = executor_payload[
+            "spawn_completion_observation"
+        ]
+        assert set(blocked_summary) == (
+            _V3_06K_COMPLETION_OBSERVATION_KEYS
+        )
+        assert blocked_summary["disposition"] == (
+            _V3_06K_REJECTED_UNITS_BLOCKED
+        )
+        assert blocked_summary["checkpoint_id"] == _V3_06K_ABSENT_IDENTIFIER
+        assert blocked_summary["semantic_fingerprint"] == (
+            _V3_06K_ABSENT_IDENTIFIER
+        )
+        projection_summary = executor_payload[
+            "spawn_completion_projection_observation"
+        ]
+        assert set(projection_summary) == (
+            _V3_06L_PROJECTION_OBSERVATION_KEYS
+        )
+        assert projection_summary["projection_classification"] == (
+            _V3_06L_NOT_PROJECTED
+        )
+        assert projection_summary["first_spec_id"] == (
+            _V3_06K_ABSENT_IDENTIFIER
+        )
+        assert projection_summary["second_spec_id"] == (
+            _V3_06K_ABSENT_IDENTIFIER
+        )
+        spawn_attempt = v3_after["spawn_attempt"]
+        assert spawn_attempt["present"] is True
+        assert spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
+        assert spawn_attempt["unit_ordinal"] == _V3_06F_UNIT_ORDINAL
+        assert spawn_attempt["unit_id"] == (
+            blocked_summary["first_unit_id"]
+        )
+        assert spawn_attempt["descriptor_unit_count"] == 2
+        provider_outcome = v3_after["provider_outcome"]
+        assert provider_outcome["present"] is True
+        assert provider_outcome["state"] == _V3_06G_ACCEPTED_STATE
+        assert provider_outcome["external_handle"] == (
+            _V3_06G_EXTERNAL_HANDLE
+        )
+        assert provider_outcome["unit_id"] == spawn_attempt["unit_id"]
     elif expect_intent:
         assert v3_after["checkpoint_count"] == 1
         (v3_row,) = v3_after["checkpoints"]
@@ -24405,9 +24905,11 @@ def _run_v3_06a_typed_port_scenario(
         "provider-reconciliation",
         "provider-completion",
         "provider-completion-rejected",
+        "provider-completion-projection",
+        "provider-completion-projection-rejected",
     ):
-        # The 06F success, 06G, 06H, 06J, and 06K rows cross the C4B1
-        # request boundary: every other mode's post-run
+        # The 06F success, 06G, 06H, 06J, 06K, and 06L rows cross the
+        # C4B1 request boundary: every other mode's post-run
         # strict spawn-attempt observation stays the fixed absent
         # shape.
         assert v3_after["spawn_attempt"] == {"present": False}
@@ -24417,9 +24919,11 @@ def _run_v3_06a_typed_port_scenario(
         "provider-reconciliation",
         "provider-completion",
         "provider-completion-rejected",
+        "provider-completion-projection",
+        "provider-completion-projection-rejected",
     ):
-        # The 06G, 06H, 06J, and 06K rows cross the C4B2 spawn-provider
-        # boundary: every other mode's post-run strict
+        # The 06G, 06H, 06J, 06K, and 06L rows cross the C4B2
+        # spawn-provider boundary: every other mode's post-run strict
         # provider-outcome observation stays the fixed absent shape.
         assert v3_after["provider_outcome"] == {"present": False}
     assert v3_after["parent"] == v3_before["parent"]
@@ -24468,17 +24972,36 @@ def _run_v3_06a_typed_port_scenario(
         assert (
             "provider_reconciliation_observation" not in executor_payload
         )
-    if mode not in ("provider-inventory", "provider-completion-rejected"):
-        # Only the 06J row and the 06K rejected row (which reuses the
-        # exact mixed inventory) ever carry the inventory-surface
-        # observation; every other mode's executor payload never
-        # exposes one.
+    if mode not in (
+        "provider-inventory",
+        "provider-completion-rejected",
+        "provider-completion-projection-rejected",
+    ):
+        # Only the 06J row and the two rejected completion rows (which
+        # reuse the exact mixed inventory) ever carry the
+        # inventory-surface observation; every other mode's executor
+        # payload never exposes one.
         assert "spawn_terminal_inventory_observation" not in executor_payload
-    if mode not in ("provider-completion", "provider-completion-rejected"):
-        # Only the 06K rows ever carry the completion-surface
+    if mode not in (
+        "provider-completion",
+        "provider-completion-rejected",
+        "provider-completion-projection",
+        "provider-completion-projection-rejected",
+    ):
+        # Only the 06K/06L completion rows ever carry the
+        # completion-surface observation; every other mode's executor
+        # payload never exposes one.
+        assert "spawn_completion_observation" not in executor_payload
+    if mode not in (
+        "provider-completion-projection",
+        "provider-completion-projection-rejected",
+    ):
+        # Only the 06L rows ever carry the projection-surface
         # observation; every other mode's executor payload never
         # exposes one.
-        assert "spawn_completion_observation" not in executor_payload
+        assert (
+            "spawn_completion_projection_observation" not in executor_payload
+        )
 
     # The fresh post-exit Prefect reader: the frozen 05F safe surface
     # over this row's operational store — identity, names, terminal
@@ -24500,6 +25023,8 @@ def _run_v3_06a_typed_port_scenario(
             "provider-inventory",
             "provider-completion",
             "provider-completion-rejected",
+            "provider-completion-projection",
+            "provider-completion-projection-rejected",
         )
         else _V3_06F_FLOW_AND_TASK_NAME
         if mode in ("request-success", "request-fence")
@@ -24608,10 +25133,14 @@ def _run_v3_06a_typed_port_scenario(
     inventory_reader_observation = v3_reader_payload[
         "spawn_terminal_inventory"
     ]
-    if mode in ("provider-inventory", "provider-completion-rejected"):
-        # The 06J row and the 06K rejected row (which reuses the exact
-        # mixed inventory) both drive the independent strict reader's
-        # full mixed-inventory verification.
+    if mode in (
+        "provider-inventory",
+        "provider-completion-rejected",
+        "provider-completion-projection-rejected",
+    ):
+        # The 06J row and the two rejected completion rows (which reuse
+        # the exact mixed inventory) both drive the independent strict
+        # reader's full mixed-inventory verification.
         summary = executor_payload["spawn_terminal_inventory_observation"]
         assert inventory_reader_observation["present"] is True
         assert inventory_reader_observation["classification"] == (
@@ -24665,9 +25194,10 @@ def _run_v3_06a_typed_port_scenario(
     # its own reopened-store strict decode plus the bounded read-only
     # discovery join inside its own process — agrees with the
     # executor's bounded observation exactly: the fixed absent shape
-    # everywhere except the two 06K rows.
+    # everywhere except the two 06K rows and the two 06L projection
+    # rows, whose durable scenes are identical to the 06K rows'.
     completion_reader_observation = v3_reader_payload["spawn_completion"]
-    if mode == "provider-completion":
+    if mode in ("provider-completion", "provider-completion-projection"):
         completion_summary = executor_payload[
             "spawn_completion_observation"
         ]
@@ -24736,7 +25266,23 @@ def _run_v3_06a_typed_port_scenario(
             assert len(unit["attempt_id"]) == (
                 len(_V3_06F_ATTEMPT_ID_PREFIX) + 64
             )
-    elif mode == "provider-completion-rejected":
+        if mode == "provider-completion-projection":
+            # The 06L accepted row's projection summary classifies the
+            # very durable truth this reader just verified strictly:
+            # the projected specifications bind this exact committed
+            # sequence-4 checkpoint, and the reader's own table counts
+            # below prove projecting added no job, binding, or
+            # sequence-5 row.
+            projection_summary = executor_payload[
+                "spawn_completion_projection_observation"
+            ]
+            assert projection_summary["projection_classification"] == (
+                _V3_06L_PROJECTED
+            )
+    elif mode in (
+        "provider-completion-rejected",
+        "provider-completion-projection-rejected",
+    ):
         blocked_summary = executor_payload["spawn_completion_observation"]
         assert completion_reader_observation["present"] is True
         assert completion_reader_observation["classification"] == (
@@ -24767,6 +25313,24 @@ def _run_v3_06a_typed_port_scenario(
         assert blocked_rejected_unit["unit_id"] == (
             blocked_summary["second_unit_id"]
         )
+        if mode == "provider-completion-projection-rejected":
+            # The 06L rejected row's projection summary classifies the
+            # fail-closed typed rejection over exactly this blocked
+            # durable scene: no specification ever existed and the
+            # reader's own strict decode above proves no sequence-4 or
+            # later row ever did either.
+            projection_summary = executor_payload[
+                "spawn_completion_projection_observation"
+            ]
+            assert projection_summary["projection_classification"] == (
+                _V3_06L_NOT_PROJECTED
+            )
+            assert projection_summary["first_spec_id"] == (
+                _V3_06K_ABSENT_IDENTIFIER
+            )
+            assert projection_summary["second_spec_id"] == (
+                _V3_06K_ABSENT_IDENTIFIER
+            )
     else:
         assert completion_reader_observation == {"present": False}
     # The independent strict reader's own provider-reconciliation
@@ -24813,6 +25377,8 @@ def _run_v3_06a_typed_port_scenario(
             "provider-reconciliation",
             "provider-completion",
             "provider-completion-rejected",
+            "provider-completion-projection",
+            "provider-completion-projection-rejected",
         )
         else 0
     )
@@ -24831,6 +25397,8 @@ def _run_v3_06a_typed_port_scenario(
             "provider-inventory",
             "provider-completion",
             "provider-completion-rejected",
+            "provider-completion-projection",
+            "provider-completion-projection-rejected",
         )
         else 1
         if mode in (
@@ -24858,6 +25426,8 @@ def _run_v3_06a_typed_port_scenario(
             "provider-inventory",
             "provider-completion",
             "provider-completion-rejected",
+            "provider-completion-projection",
+            "provider-completion-projection-rejected",
         )
         else 1
         if mode in ("provider-outcome", "provider-reconciliation")
@@ -24871,6 +25441,8 @@ def _run_v3_06a_typed_port_scenario(
             "provider-inventory",
             "provider-completion",
             "provider-completion-rejected",
+            "provider-completion-projection",
+            "provider-completion-projection-rejected",
         )
         else 1
         if mode in ("provider-outcome", "provider-reconciliation")
@@ -24882,7 +25454,10 @@ def _run_v3_06a_typed_port_scenario(
     # count: the existing child-binding table holds exactly zero rows —
     # no mode of this family ever binds a child DomainJob — and the
     # before/after equality above proves the two strict reads left it
-    # unchanged.
+    # unchanged. For the two V3-06L projection rows this is the
+    # reader-side half of the projection zero-effect proof: the
+    # projector created no child job, binding, schedule, lease/claim,
+    # or sequence-5 row anywhere in the store.
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_child_job_bindings"
     ] == 0
@@ -25405,9 +25980,10 @@ def _run_v3_06a_typed_port_scenario(
         assert summary["rejected_authorization_id"] == (
             inventory_reader_observation["units"][1]["authorization_id"]
         )
-    elif mode == "provider-completion":
-        # The 06K accepted row's strict reader agrees on the exact
-        # four-row prefix — the unchanged sequence-1 intent row, the
+    elif mode in ("provider-completion", "provider-completion-projection"):
+        # The 06K accepted row's — and the 06L accepted projection
+        # row's identical — strict reader agrees on the exact four-row
+        # prefix: the unchanged sequence-1 intent row, the
         # one legal C3C sequence-2 completion, the one legal C4A
         # sequence-3 spawn intent, and the one sequence-4 SPAWN
         # COMPLETED row the single genuine C4C2 append committed —
@@ -25417,7 +25993,11 @@ def _run_v3_06a_typed_port_scenario(
         # sequence-4/unit verification). The reader's own spawn-attempt
         # and provider-outcome observations select the ordinal-1 unit
         # with the fixed accepted handle, and no reconciliation
-        # observation exists anywhere.
+        # observation exists anywhere. The unique parent DomainJob with
+        # its exact attempt/lease facts is the global parent-equality
+        # assertion above; the jobs table count of exactly one and the
+        # zero-row child-binding table below prove the projected
+        # specifications never materialized any child job.
         assert v3_after["checkpoint_count"] == 4
         assert v3_after["checkpoints"] == v3_reader_payload["checkpoints"]
         assert v3_after["continuation"]["checkpoint_count"] == 4
@@ -25448,9 +26028,13 @@ def _run_v3_06a_typed_port_scenario(
         )
         assert reader_provider_outcome["authorization_id_shape_ok"] is True
         assert reader_provider_outcome["outcome_id_shape_ok"] is True
-    elif mode == "provider-completion-rejected":
-        # The 06K rejected row's strict reader agrees on the exact
-        # three-row prefix — the complete mixed inventory stops exactly
+    elif mode in (
+        "provider-completion-rejected",
+        "provider-completion-projection-rejected",
+    ):
+        # The 06K rejected row's — and the 06L rejected projection
+        # row's identical — strict reader agrees on the exact
+        # three-row prefix: the complete mixed inventory stops exactly
         # where the 06J row stops, with no sequence-4 or later row ever
         # created — and independently re-proves the two-unit provider
         # truth strictly in its own reopened store (both the inventory
@@ -27237,6 +27821,146 @@ def test_v3_06k_mixed_inventory_spawn_completion_blocks_read_only(
             v3_db_path=v3_db_path,
             cleanup_proof=cleanup_proof,
             mode=_V3_06K_REJECTED_SCENARIO_MODE,
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+
+
+@requires_prefect_poc
+def test_v3_06l_spawn_completion_projection_projects_two_unit_specs(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    """The bounded 06L accepted path proves the pure c4d1 projection.
+
+    The identical bounded scheduled one-cycle path and complete
+    two-unit all-accepted V3-06K chain — the legal prefix-3 scene,
+    both C4B1 REQUESTED rows, both C4B2 accepted outcomes with the
+    two distinct fixed synthetic handles, both V3-06I terminal proofs,
+    the all-accepted C4C1 inventory, the one genuine C4C2 sequence-4
+    append, and its exact same-request zero-write replay — with the
+    same in-process genuine current-parent-fenced COMMITTED result
+    passed directly to the unchanged
+    ``project_sidecar_child_job_specs``: exactly two strict ordered
+    prospective specifications, each binding the exact occurrence,
+    descriptor, unit, terminal proof, justified accepted handle, and
+    complete sequence-4 checkpoint, with two distinct independently
+    content-addressed prospective job identities. The projector is
+    then independently called on the actual same-request C4C2 replay
+    result — never another spawn — and proves the identical safe
+    specification semantics; one separate counter counts the two
+    projector calls as evidence distinct from the C4C2 counting
+    ports' own complete_spawn port-IO evidence, and projecting adds
+    no checkpoint, repository read or write, job, binding, schedule,
+    lease/claim, or sequence-5 row. Only the minimum fixed synthetic
+    classification and safe identifiers — the projection
+    classification and the two derived spec ids — cross the Prefect
+    boundary; every full specification value, handle, proof, and
+    capability stays same-process, and Prefect state is never
+    business authority. The independent fresh strict reader re-proves
+    the checkpoint prefix, the unique parent DomainJob with its exact
+    attempt/lease facts, both pre-existing unit bindings, and the
+    absence of child DomainJobs, bindings, schedule, lease/claim,
+    sequence 5, publication, COLLECT, Agent/result processing, and
+    production wiring.
+    """
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06L Prefect spawn completion projection is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-completion-projection-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode=_V3_06L_SCENARIO_MODE,
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+
+
+@requires_prefect_poc
+def test_v3_06l_mixed_inventory_projection_rejects_fail_closed(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    """The bounded 06L rejected path proves the fail-closed projection.
+
+    The identical bounded scheduled one-cycle path of the V3-06K
+    mixed-rejected row — the exact V3-06J mixed accepted/rejected
+    inventory and its typed zero-write ``rejected_units_blocked``
+    C4C2 result — with the projector called on that genuine blocked
+    result: the unchanged c4d1 boundary alone fail-closed rejects it
+    with the fixed value-free not-genuine message its genuine
+    committed-result handoff produces for every zero-write
+    disposition, no
+    specification exists, and no new effect of any kind appears — no
+    checkpoint, repository read or write, job, binding, schedule,
+    lease/claim, sequence-5 row, publication, COLLECT, or provider
+    call. The blocked path is never portrayed as successful; Prefect
+    COMPLETED is operational evidence only, and the independent fresh
+    strict reader re-proves the complete mixed inventory, the
+    unchanged parent facts, and the absence of any sequence-4 or
+    later row.
+    """
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06L Prefect mixed projection rejection is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-completion-projection-rejected-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode=_V3_06L_REJECTED_SCENARIO_MODE,
             expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
             cycles=1,
             expected_engine_processes=1,

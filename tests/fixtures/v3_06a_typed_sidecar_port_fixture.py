@@ -341,6 +341,40 @@ process. It is test-only per the frozen boundary ADR
   disposition value, the committed sequence-4 checkpoint id and
   semantic fingerprint (the two fixed absent literals for the
   zero-write blocker), and the gated inventory id;
+- the additive V3-06L ``spawn_completion_projection`` port modes add
+  exactly one typed application-port path each behind the same guards
+  that reuses the complete V3-06K accepted/rejected chains unchanged
+  and then passes the same in-process genuine current-parent-fenced
+  sequence-4 COMMITTED result — or the typed zero-write blocked
+  result of the exact V3-06J mixed inventory — straight to the
+  unchanged real c4d1 pure projector
+  ``project_sidecar_child_job_specs`` inside the same one task
+  process: the accepted row proves exactly two strict ordered
+  prospective specifications (one per canonical descriptor unit in
+  one-based ordinal order, each binding the exact occurrence,
+  descriptor, unit, terminal proof, justified accepted handle, and
+  complete sequence-4 checkpoint, with two distinct independently
+  content-addressed prospective job identities), then independently
+  calls the projector on the actual same-request C4C2 replay result
+  and proves the identical safe specification semantics; one separate
+  in-memory counter counts the projector calls as evidence distinct
+  from the C4C2 counting ports' own complete_spawn port-IO evidence,
+  and no further spawn of any kind is performed to simulate the
+  replay. Projecting adds no checkpoint, repository read or write,
+  job, binding, schedule, lease/claim, or sequence-5 row: the
+  counting ports, the stub counters, and fresh strict readbacks stay
+  exactly at their post-C4C2 values. The rejected row proves the one
+  fail-closed typed projection rejection — the fixed value-free
+  not-genuine message its genuine committed-result handoff produces
+  for every zero-write disposition — with no
+  specifications and no new effects. The full proof, inventory,
+  completion, handles, capabilities, projector inputs, and projector
+  outputs never cross any Prefect parameter, result, or state
+  payload; both rows are reached through the existing dedicated 06G
+  flow and sole task, and the only return value is one fixed
+  seven-field safe tuple — the four 06K fields plus the fixed
+  projection classification and the two derived spec ids (the two
+  fixed absent literals on the rejected row);
 - the additive V3-06H ``spawn_provider_reconciliation`` port mode
   adds exactly one typed application-port path behind the same
   guards that runs the same genuine prefix-3 → C4B1 ``REQUESTED``
@@ -632,6 +666,12 @@ PORT_MODE_SPAWN_PROVIDER_RECONCILIATION = (
 )
 PORT_MODE_SPAWN_COMPLETION = "spawn_completion"
 PORT_MODE_SPAWN_COMPLETION_REJECTED = "spawn_completion_rejected"
+PORT_MODE_SPAWN_COMPLETION_PROJECTION = (
+    "spawn_completion_projection"
+)
+PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED = (
+    "spawn_completion_projection_rejected"
+)
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
 
@@ -969,6 +1009,8 @@ def _load_request() -> dict:
         PORT_MODE_SPAWN_PROVIDER_RECONCILIATION,
         PORT_MODE_SPAWN_COMPLETION,
         PORT_MODE_SPAWN_COMPLETION_REJECTED,
+        PORT_MODE_SPAWN_COMPLETION_PROJECTION,
+        PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
     ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
@@ -2378,6 +2420,31 @@ _SPAWN_COMPLETION_SECOND_EXTERNAL_HANDLE = "hermetic-fixture-spawn-handle-two"
 #: discipline): no committed sequence-4 record exists to name.
 SPAWN_COMPLETION_ABSENT_IDENTIFIER = ""
 
+#: The fixed projected classification literal of the additive V3-06L
+#: projection summary: the unchanged real c4d1 pure projector returned
+#: its complete ordered per-unit specifications over the genuine
+#: committed completion.
+SPAWN_COMPLETION_PROJECTION_PROJECTED = "projected"
+
+#: The fixed not-projected classification literal of the additive
+#: V3-06L projection summary: the projector fail-closed rejected the
+#: typed zero-write blocked completion with no specifications.
+SPAWN_COMPLETION_PROJECTION_NOT_PROJECTED = "not_projected"
+
+#: The fixed fail-closed not-genuine rejection text mirrored verbatim
+#: from the frozen c4d1 module's fixed value-free message (the
+#: shared-literal discipline: if the two copies ever drift, the
+#: equality check below fails closed; the text is compared, never
+#: stored, logged, or rendered). A genuine typed blocked completion —
+#: a zero-write disposition with no checkpoint and no capability —
+#: fails the projector's genuine committed-result handoff first, so
+#: this is the one fixed classification the 06L rejected row proves.
+SPAWN_COMPLETION_PROJECTION_REJECTION_TEXT = (
+    "project_sidecar_child_job_specs requires one genuine committed "
+    "spawn completion result minted by the completion service over "
+    "proven durable facts"
+)
+
 #: The fixed replay classification literal of the 06G safe tuple: the
 #: second executor execution returned the already durable outcome
 #: through the existing replay containment with zero provider calls.
@@ -2735,13 +2802,25 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
     full record; V3-06K returns only a fixed four-string summary (the
     C4C2 disposition value, the committed sequence-4 checkpoint id and
     semantic fingerprint or the two fixed absent literals for the
-    zero-write rejected-units blocker, and the gated inventory id),
-    never a proof, capability, or full record. The store handle is
-    closed on every path.
+    zero-write rejected-units blocker, and the gated inventory id);
+    V3-06L returns only a fixed seven-string summary (those same four
+    fields plus the fixed projection classification and the two
+    derived spec ids — the two fixed absent literals on the blocked
+    row), never a proof, capability, specification value, or full
+    record. The store handle is closed on every path.
     """
 
     _install_v3_06a_namespace_stubs()
     _require_store_path_outside_checkout(request)
+    from trader.application.sidecar_child_job_spec import (
+        SIDECAR_CHILD_JOB_SPEC_ID_PREFIX,
+        SIDECAR_CHILD_JOB_SPEC_IDEMPOTENCY_KEY_PREFIX,
+        SIDECAR_CHILD_JOB_SPEC_JOB_ID_PREFIX,
+        SIDECAR_CHILD_JOB_TYPE,
+        SidecarChildJobSpec,
+        SidecarChildJobSpecRejection,
+        project_sidecar_child_job_specs,
+    )
     from trader.application.sidecar_prepare_completion import (
         CompleteSidecarPrepareRequest,
         SidecarPrepareCompletionService,
@@ -3170,6 +3249,9 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         spawn_completion_checkpoint_id = None
         spawn_completion_fingerprint = None
         spawn_completion_inventory_id = None
+        spawn_completion_projection_classification = None
+        spawn_completion_first_spec_id = None
+        spawn_completion_second_spec_id = None
         if request["port_mode"] == PORT_MODE_SPAWN_TERMINAL_INVENTORY:
             # The first genuine ordinal-1 C4B3B proof above must not
             # satisfy C4C1 by count. The exact request constructor is
@@ -3424,7 +3506,20 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         if request["port_mode"] in (
             PORT_MODE_SPAWN_COMPLETION,
             PORT_MODE_SPAWN_COMPLETION_REJECTED,
+            PORT_MODE_SPAWN_COMPLETION_PROJECTION,
+            PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
         ):
+            # The two additive V3-06L projection rows reuse this exact
+            # V3-06K chain unchanged — the same second C4B1 request,
+            # bounded C4B2 authorization over the same hermetic
+            # fixed-response stubs, second V3-06I terminal proof,
+            # complete C4C1 inventory, one genuine C4C2 invocation,
+            # and (on the accepted row) its exact same-request replay —
+            # before the additive pure projection step below.
+            accepted_completion_mode = request["port_mode"] in (
+                PORT_MODE_SPAWN_COMPLETION,
+                PORT_MODE_SPAWN_COMPLETION_PROJECTION,
+            )
             # The additive V3-06K completion rows: derive the second
             # legal C4B1 request from the same exact in-memory
             # committed C4A result (its one-based ordinal-2 unit),
@@ -3474,32 +3569,32 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             )
             expected_second_state = (
                 SIDECAR_SPAWN_PROVIDER_ACCEPTED_STATE
-                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                if accepted_completion_mode
                 else "rejected"
             )
             expected_second_handle = (
                 _SPAWN_COMPLETION_SECOND_EXTERNAL_HANDLE
-                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                if accepted_completion_mode
                 else None
             )
             expected_second_disposition = (
                 SidecarSpawnEffectDisposition.ACCEPTED
-                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                if accepted_completion_mode
                 else SidecarSpawnEffectDisposition.REJECTED
             )
             expected_classification = (
                 SidecarSpawnTerminalInventoryClassification.ALL_ACCEPTED
-                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                if accepted_completion_mode
                 else SidecarSpawnTerminalInventoryClassification.REJECTED_UNITS
             )
             expected_completion_disposition = (
                 SidecarSpawnCompletionDisposition.COMMITTED
-                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                if accepted_completion_mode
                 else SidecarSpawnCompletionDisposition.REJECTED_UNITS_BLOCKED
             )
             second_stub = (
                 _V3_06KFixedAcceptedResponseStubProvider()
-                if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION
+                if accepted_completion_mode
                 else _V3_06JFixedRejectedResponseStubProvider()
             )
             second_executor = SidecarSpawnProviderExecutor(
@@ -3678,7 +3773,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             completion_result = SidecarSpawnCompletionService(
                 completion_source
             ).complete_spawn(completion_request)
-            if request["port_mode"] == PORT_MODE_SPAWN_COMPLETION:
+            if accepted_completion_mode:
                 completion_record = completion_result.checkpoint
                 if (
                     completion_result.disposition
@@ -3894,6 +3989,244 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     completion_result.disposition.value
                 )
             spawn_completion_inventory_id = inventory.inventory_id
+            if request["port_mode"] in (
+                PORT_MODE_SPAWN_COMPLETION_PROJECTION,
+                PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
+            ):
+                # The additive V3-06L child-job-spec projection step:
+                # the same in-process genuine current-parent-fenced
+                # sequence-4 COMMITTED result — or the typed zero-write
+                # blocked result of the exact mixed inventory — goes
+                # straight to the unchanged real c4d1 pure projector.
+                # One separate in-memory counter counts the projector
+                # calls as evidence deliberately distinct from the two
+                # C4C2 counting ports that count complete_spawn's own
+                # port IO, and no further spawn of any kind is
+                # performed to simulate the replay: the projector
+                # consumes the exact ORIGINAL completion and replay
+                # result objects the C4C2 calls above returned.
+                projector_calls = 0
+                if accepted_completion_mode:
+                    specs = project_sidecar_child_job_specs(
+                        completion_result
+                    )
+                    projector_calls += 1
+                    replay_specs = project_sidecar_child_job_specs(
+                        replay_result
+                    )
+                    projector_calls += 1
+                    if (
+                        type(specs) is not tuple
+                        or len(specs) != 2
+                        or replay_specs != specs
+                        or any(
+                            type(spec) is not SidecarChildJobSpec
+                            for spec in specs
+                        )
+                        or projector_calls != 2
+                    ):
+                        raise ValueError(
+                            "the V3-06L projection is not the exact "
+                            "two ordered specifications with its "
+                            "identical same-request replay"
+                        ) from None
+                    first_spec, second_spec = specs
+                    if (
+                        first_spec.unit
+                        is not result.descriptor.spawn_units[0]
+                        or second_spec.unit
+                        is not result.descriptor.spawn_units[1]
+                        or first_spec.unit.unit_id
+                        != durable_spawn_attempt.request.unit_id
+                        or second_spec.unit.unit_id
+                        != durable_second_attempt.request.unit_id
+                        or first_spec.unit.ordinal != 1
+                        or second_spec.unit.ordinal != 2
+                    ):
+                        raise ValueError(
+                            "the V3-06L projected units are not the "
+                            "exact canonical ordered descriptor units"
+                        ) from None
+                    hex64 = set("0123456789abcdef")
+
+                    def _derived_identity_ok(value, prefix):
+                        return (
+                            type(value) is str
+                            and value.startswith(prefix)
+                            and len(value) == len(prefix) + 64
+                            and set(value[len(prefix):]) <= hex64
+                        )
+
+                    for spec, proof in (
+                        (first_spec, effect_proof),
+                        (second_spec, second_effect_proof),
+                    ):
+                        if (
+                            spec.occurrence_id
+                            != request["occurrence_id"]
+                            or spec.checkpoint != completion_record
+                            or spec.parent_job_identity
+                            != occurrence.parent_job.identity
+                            or spec.parent_job_fingerprint
+                            != occurrence.parent_job_fingerprint
+                            or spec.descriptor_id
+                            != result.descriptor.descriptor_id
+                            or spec.descriptor_fingerprint
+                            != result.descriptor.descriptor_fingerprint
+                            or spec.inventory_id != inventory.inventory_id
+                            or spec.inventory_fingerprint
+                            != inventory.inventory_fingerprint
+                            or spec.proof_id != proof.proof_id
+                            or spec.proof_fingerprint
+                            != proof.proof_fingerprint
+                            or spec.job_identity.job_type
+                            != SIDECAR_CHILD_JOB_TYPE
+                            or spec.job_identity.subject_id
+                            != request["occurrence_id"]
+                            or not _derived_identity_ok(
+                                spec.job_identity.job_id,
+                                SIDECAR_CHILD_JOB_SPEC_JOB_ID_PREFIX,
+                            )
+                            or not _derived_identity_ok(
+                                spec.job_identity.idempotency_key,
+                                SIDECAR_CHILD_JOB_SPEC_IDEMPOTENCY_KEY_PREFIX,
+                            )
+                            or not _derived_identity_ok(
+                                spec.spec_id,
+                                SIDECAR_CHILD_JOB_SPEC_ID_PREFIX,
+                            )
+                        ):
+                            raise ValueError(
+                                "the V3-06L projected specification "
+                                "does not bind the exact occurrence, "
+                                "descriptor, inventory, proof, "
+                                "checkpoint, or prospective identity "
+                                "relation"
+                            ) from None
+                    if (
+                        first_spec.accepted_external_handle
+                        != _SPAWN_PROVIDER_OUTCOME_EXTERNAL_HANDLE
+                        or second_spec.accepted_external_handle
+                        != _SPAWN_COMPLETION_SECOND_EXTERNAL_HANDLE
+                        or first_spec.accepted_external_handle
+                        == second_spec.accepted_external_handle
+                        or first_spec.job_identity.job_id
+                        == second_spec.job_identity.job_id
+                        or first_spec.job_identity.idempotency_key
+                        == second_spec.job_identity.idempotency_key
+                        or first_spec.spec_id == second_spec.spec_id
+                        or first_spec.spec_fingerprint
+                        == second_spec.spec_fingerprint
+                    ):
+                        raise ValueError(
+                            "the V3-06L projected identities are not "
+                            "the two distinct fixed-handle per-unit "
+                            "specifications"
+                        ) from None
+                    # The zero-effect proof: the projector added no
+                    # port call through either C4C2 counting source,
+                    # no provider call, and no durable change — the
+                    # four-row prefix with its committed sequence-4
+                    # record, the parent facts, and both unit outcome
+                    # rows stay exactly as the C4C2 calls left them,
+                    # and no sequence-5 row, job, binding, schedule,
+                    # lease, or claim exists anywhere.
+                    projection_readback = repository.get(
+                        request["occurrence_id"]
+                    )
+                    if (
+                        projection_readback is None
+                        or len(projection_readback.checkpoints) != 4
+                        or projection_readback.checkpoints[3]
+                        != completion_record
+                        or projection_readback.parent_job
+                        != occurrence.parent_job
+                        or projection_readback.parent_job_fingerprint
+                        != occurrence.parent_job_fingerprint
+                        or repository.get_spawn_provider_outcome(
+                            durable_authorization.authorization.authorization_id
+                        )
+                        != first_outcome_record
+                        or repository.get_spawn_provider_outcome(
+                            second_authorization.authorization.authorization_id
+                        )
+                        != second_outcome_record
+                        or completion_source.calls
+                        != expected_completion_reads
+                        or completion_source.append_calls != 1
+                        or replay_source.calls != expected_completion_reads
+                        or replay_source.append_calls != 0
+                        or stub_provider.spawn_calls != 1
+                        or second_stub.spawn_calls != 1
+                    ):
+                        raise ValueError(
+                            "the V3-06L projection changed any durable "
+                            "fact or performed any additional port or "
+                            "provider call"
+                        ) from None
+                    spawn_completion_projection_classification = (
+                        SPAWN_COMPLETION_PROJECTION_PROJECTED
+                    )
+                    spawn_completion_first_spec_id = first_spec.spec_id
+                    spawn_completion_second_spec_id = (
+                        second_spec.spec_id
+                    )
+                else:
+                    # The one fail-closed typed rejection: the unchanged
+                    # projector alone rejects the typed blocked result
+                    # before any specification exists, with the fixed
+                    # value-free not-genuine message its genuine
+                    # committed-result handoff produces for every
+                    # zero-write disposition; no spec, no
+                    # port IO, no provider call, and no durable effect
+                    # of any kind is added over the blocked prefix-3
+                    # scene.
+                    try:
+                        project_sidecar_child_job_specs(completion_result)
+                    except SidecarChildJobSpecRejection as error:
+                        if str(error) != (
+                            SPAWN_COMPLETION_PROJECTION_REJECTION_TEXT
+                        ):
+                            raise
+                        projector_calls += 1
+                    else:
+                        raise ValueError(
+                            "the V3-06L blocked completion unexpectedly "
+                            "projected child job specifications"
+                        ) from None
+                    blocked_projection_readback = repository.get(
+                        request["occurrence_id"]
+                    )
+                    if (
+                        projector_calls != 1
+                        or blocked_projection_readback is None
+                        or len(blocked_projection_readback.checkpoints)
+                        != 3
+                        or blocked_projection_readback.parent_job
+                        != occurrence.parent_job
+                        or blocked_projection_readback.parent_job_fingerprint
+                        != occurrence.parent_job_fingerprint
+                        or repository.get_spawn_provider_outcome(
+                            durable_authorization.authorization.authorization_id
+                        )
+                        != first_outcome_record
+                        or repository.get_spawn_provider_outcome(
+                            second_authorization.authorization.authorization_id
+                        )
+                        != second_outcome_record
+                        or completion_source.calls
+                        or completion_source.append_calls
+                        or stub_provider.spawn_calls != 1
+                        or second_stub.spawn_calls != 1
+                    ):
+                        raise ValueError(
+                            "the V3-06L rejected projection changed "
+                            "any durable fact or performed any "
+                            "additional call"
+                        ) from None
+                    spawn_completion_projection_classification = (
+                        SPAWN_COMPLETION_PROJECTION_NOT_PROJECTED
+                    )
         # Fixed successful boundary: the one second executor execution
         # and the one read-only terminal-proof verification both
         # returned without raising, before the finally cleanup below
@@ -3914,6 +4247,36 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             terminal_inventory_authorization_ids[0],
             terminal_inventory_unit_ids[1],
             terminal_inventory_authorization_ids[1],
+        )
+    if spawn_completion_projection_classification is not None:
+        # The additive V3-06L rows: the 06K four-field summary plus
+        # the fixed projection classification and the two derived spec
+        # ids (the two fixed absent literals on the blocked row, where
+        # no specification ever existed).
+        return (
+            spawn_completion_disposition,
+            (
+                spawn_completion_checkpoint_id
+                if spawn_completion_checkpoint_id is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            (
+                spawn_completion_fingerprint
+                if spawn_completion_fingerprint is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            spawn_completion_inventory_id,
+            spawn_completion_projection_classification,
+            (
+                spawn_completion_first_spec_id
+                if spawn_completion_first_spec_id is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            (
+                spawn_completion_second_spec_id
+                if spawn_completion_second_spec_id is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
         )
     if spawn_completion_disposition is not None:
         return (
@@ -4980,6 +5343,15 @@ class V3_06ATypedSidecarIntentPort:
         # mixed inventory and proves the closed zero-write
         # ``rejected_units_blocked`` disposition with zero port IO and
         # the unchanged prefix-3/parent/accepted-outcome facts. The
+        # additive V3-06L projection modes route to the same boundary
+        # and add only the unchanged real c4d1 pure projector over the
+        # exact C4C2 result the chain above returned — two strict
+        # ordered per-unit specifications with distinct
+        # content-addressed prospective identities and their identical
+        # same-request replay projection on the accepted row, one
+        # fail-closed typed rejection on the blocked row — counted by
+        # one separate projector-call counter, never another spawn.
+        # The
         # only return value is the fixed seven-field safe tuple: the
         # durable outcome state classification, the fixed replay
         # classification, the three minimum non-secret durable
@@ -5001,6 +5373,8 @@ class V3_06ATypedSidecarIntentPort:
             PORT_MODE_SPAWN_TERMINAL_INVENTORY,
             PORT_MODE_SPAWN_COMPLETION,
             PORT_MODE_SPAWN_COMPLETION_REJECTED,
+            PORT_MODE_SPAWN_COMPLETION_PROJECTION,
+            PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
         ):
             raise V3_06AFixedApplicationPortFailure
         return _spawn_provider_outcome_once(request)
