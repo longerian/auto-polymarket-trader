@@ -676,6 +676,9 @@ PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY = "spawn_completion_envelope_policy"
 PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED = (
     "spawn_completion_envelope_policy_rejected"
 )
+PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION = (
+    "spawn_completion_input_publication"
+)
 PREFECT_RUNTIME_AVAILABLE = "available"
 PREFECT_RUNTIME_UNAVAILABLE = "unavailable"
 
@@ -797,7 +800,16 @@ def _record_replay_stage_marker(marker: str) -> None:
 #: exact real c4b3b spawn-effect-proof application module (the one
 #: read-only terminal verifier; whose own frozen import closure
 #: stays inside the c4b2-persistence/c4b3a-persistence set already
-#: allowed above). The
+#: allowed above), and — for the additive V3-06N publication mode —
+#: the exact real d3b whole-batch source-payload encoder module, the
+#: exact real d4b1 child-input content deriver/resolver module, the
+#: exact real d4b2b1 private content-root initializer/verifier
+#: module, the exact real d4b2b2b publication entry module, and the
+#: exact real read-only child-input content persistence seam module
+#: whose typed rejection class the resolver's absent-leaf proof
+#: catches (each of whose own frozen import closures stay inside the
+#: binding-evidence/c4d1/c4c2 set already allowed above or the
+#: standard library). The
 #: three package initializers
 #: ``trader``/``trader.application``/``trader.persistence`` are replaced
 #: by namespace stubs (see ``_install_v3_06a_namespace_stubs``), every
@@ -819,6 +831,11 @@ ALLOWED_TRADER_IMPORT_MODULES = (
     "trader.application.sidecar_spawn_provider_reconciliation",
     "trader.persistence.sidecar_spawn_provider_reconciliation",
     "trader.application.sidecar_spawn_effect_proof",
+    "trader.application.sidecar_child_binding_evidence",
+    "trader.application.sidecar_child_input_content",
+    "trader.application.sidecar_child_input_content_root",
+    "trader.application.sidecar_child_input_publication",
+    "trader.persistence.sidecar_child_input_content_read",
 )
 
 #: The three package initializers whose execution this boundary forbids
@@ -1017,6 +1034,7 @@ def _load_request() -> dict:
         PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
         PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
         PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
+        PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
     ):
         raise ValueError(
             "the V3-06A typed-port request port_mode is outside the "
@@ -2463,6 +2481,56 @@ SPAWN_COMPLETION_ENVELOPE_POLICY_PARENT_REJECTION_TEXT = (
     "sidecar parent DomainJob of the genuine completion's occurrence"
 )
 
+#: The one fixed publication classification literal of the additive
+#: V3-06N publication summary: the unchanged real d4b2b2b writer
+#: returned its sole ``COMMITTED`` disposition over the exact genuine
+#: completion, the one fixed preselected ordinal, and the
+#: fixture-fresh initialized private root — once on the fresh
+#: publication and once on the exact same-request replay.
+SPAWN_COMPLETION_INPUT_PUBLICATION_PUBLISHED = "published"
+
+#: The one fixed preselected unit ordinal the V3-06N mode publishes,
+#: its sibling ordinal (whose publication must stay typed-absent),
+#: and the one controlled invalid built-in integer ordinal of the
+#: zero-write bad-request proof (an exact ``int`` strictly outside
+#: the two-unit descriptor inventory).
+_SPAWN_COMPLETION_INPUT_PUBLICATION_ORDINAL = 1
+_SPAWN_COMPLETION_INPUT_PUBLICATION_OTHER_ORDINAL = 2
+_SPAWN_COMPLETION_INPUT_PUBLICATION_INVALID_ORDINAL = 3
+
+#: The one fixed directory name of the fixture-fresh private content
+#: root the V3-06N mode initializes beneath the temporary scenario
+#: root that holds the isolated V3 store (a bare literal, never
+#: composed from any request or store value).
+_SPAWN_COMPLETION_INPUT_PUBLICATION_ROOT_NAME = (
+    "v3-06n-child-input-root"
+)
+
+#: The fixed ordinal-argument rejection text mirrored verbatim from
+#: the frozen d4b1 module's ordinal fixed message (the shared-literal
+#: discipline: if the two copies ever drift, the equality check below
+#: fails closed; the text is compared, never stored, logged, or
+#: rendered).
+SPAWN_COMPLETION_INPUT_PUBLICATION_ORDINAL_REJECTION_TEXT = (
+    "the child input content derivation requires one exact built-in "
+    "integer unit ordinal present exactly once in the complete "
+    "descriptor inventory of the genuine completion"
+)
+
+#: The two fixed absent-leaf rejection texts mirrored verbatim from
+#: the frozen read-only persistence seam (whichever of the two the
+#: strict resolver takes, the other unit's publication is proven
+#: typed-absent and value-free).
+SPAWN_COMPLETION_INPUT_PUBLICATION_ABSENT_TEXTS = frozenset(
+    {
+        "the exact child-inputs content subtree and shard directory of "
+        "the selected root must already exist as ordinary non-reparse "
+        "directories; the read creates nothing",
+        "the child input content file could not be opened or read; no "
+        "bytes are returned and nothing is created or repaired",
+    }
+)
+
 #: The fixed replay classification literal of the 06G safe tuple: the
 #: second executor execution returned the already durable outcome
 #: through the existing replay containment with zero provider calls.
@@ -2825,7 +2893,12 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
     fields plus the fixed projection classification and the two
     derived spec ids — the two fixed absent literals on the blocked
     row), never a proof, capability, specification value, or full
-    record. The store handle is closed on every path.
+    record; V3-06N returns only a fixed six-field summary (those same
+    four fields plus the one fixed publication classification and the
+    preselected fixed integer ordinal), never a path, root identity,
+    ref, digest, payload byte, durable record, handle, publication
+    id, or opaque request object. The store handle is closed on every
+    path.
     """
 
     _install_v3_06a_namespace_stubs()
@@ -3265,6 +3338,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         envelope_policy_first_job_id = None
         envelope_policy_second_job_id = None
         envelope_policy_fingerprint = None
+        input_publication_classification = None
         if request["port_mode"] == PORT_MODE_SPAWN_TERMINAL_INVENTORY:
             # The first genuine ordinal-1 C4B3B proof above must not
             # satisfy C4C1 by count. The exact request constructor is
@@ -3523,6 +3597,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
             PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
             PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
+            PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
         ):
             # The two additive V3-06L projection rows reuse this exact
             # V3-06K chain unchanged — the same second C4B1 request,
@@ -3530,11 +3605,14 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
             # fixed-response stubs, second V3-06I terminal proof,
             # complete C4C1 inventory, one genuine C4C2 invocation,
             # and (on the accepted row) its exact same-request replay —
-            # before the additive pure projection step below.
+            # before the additive pure projection step below; the one
+            # additive V3-06N publication row reuses the same accepted
+            # chain unchanged before its publication step below.
             accepted_completion_mode = request["port_mode"] in (
                 PORT_MODE_SPAWN_COMPLETION,
                 PORT_MODE_SPAWN_COMPLETION_PROJECTION,
                 PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
+                PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
             )
             # The additive V3-06K completion rows: derive the second
             # legal C4B1 request from the same exact in-memory
@@ -4005,6 +4083,586 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     completion_result.disposition.value
                 )
             spawn_completion_inventory_id = inventory.inventory_id
+            if (
+                request["port_mode"]
+                == PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION
+            ):
+                # The additive V3-06N publication step: the exact same
+                # in-process genuine current-parent-fenced sequence-4
+                # COMMITTED result and its exact same-request C4C2
+                # replay above feed the unchanged real d4b2b2b
+                # publication boundary over one fixture-fresh private
+                # POSIX root initialized beneath the temporary scenario
+                # root that holds the isolated V3 store. Exactly one
+                # fixed preselected ordinal is published — once as the
+                # fresh publication and once as the identical-request
+                # replay — and every full content value, intent and
+                # commit record, identity, digest, ref, path, and the
+                # root itself stay inside this task process: the only
+                # values that ever cross the Prefect result boundary
+                # are the 06K four-field summary, the one fixed
+                # publication classification, and the preselected
+                # ordinal. The d4-family imports stay branch-local so
+                # only this mode loads the publication dependency.
+                import hashlib
+                import json
+                import stat
+
+                from trader.application.sidecar_child_binding_evidence import (
+                    encode_sidecar_child_binding_source_payload,
+                )
+                from trader.application.sidecar_child_envelope_policy import (
+                    SidecarChildEnvelopePublicationLabel,
+                    derive_sidecar_child_envelope_policy,
+                )
+                from trader.application.sidecar_child_input_content import (
+                    SidecarChildInputContentRejection,
+                    derive_sidecar_child_input_content,
+                    resolve_sidecar_child_input_content,
+                )
+                from trader.application.sidecar_child_input_content_root import (
+                    initialize_sidecar_child_input_content_root,
+                    verify_sidecar_child_input_content_root,
+                )
+                from trader.application.sidecar_child_input_publication import (
+                    SidecarChildInputPublicationDisposition,
+                    publish_sidecar_child_input_content,
+                )
+                from trader.persistence.sidecar_child_input_content_read import (
+                    SidecarChildInputContentReadRejection,
+                )
+
+                publication_root = (
+                    Path(request["v3_store_path"]).parent
+                    / _SPAWN_COMPLETION_INPUT_PUBLICATION_ROOT_NAME
+                )
+                if publication_root.exists():
+                    raise ValueError(
+                        "the V3-06N publication root is not a fresh "
+                        "absent path; the application port fails closed"
+                    ) from None
+                root_identity = initialize_sidecar_child_input_content_root(
+                    publication_root
+                )
+                if (
+                    verify_sidecar_child_input_content_root(
+                        publication_root
+                    )
+                    != root_identity
+                ):
+                    raise ValueError(
+                        "the V3-06N initialized publication root did "
+                        "not verify byte-identically"
+                    ) from None
+                publication_ordinal = (
+                    _SPAWN_COMPLETION_INPUT_PUBLICATION_ORDINAL
+                )
+                other_ordinal = (
+                    _SPAWN_COMPLETION_INPUT_PUBLICATION_OTHER_ORDINAL
+                )
+                published_content = derive_sidecar_child_input_content(
+                    completion_result, publication_ordinal
+                )
+                other_content = derive_sidecar_child_input_content(
+                    completion_result, other_ordinal
+                )
+                source_payload = encode_sidecar_child_binding_source_payload(
+                    completion_result
+                )
+                for derived in (published_content, other_content):
+                    if (
+                        type(derived.ref) is not str
+                        or not derived.ref.startswith(
+                            "v3://child-inputs/sha256:"
+                        )
+                        or len(derived.ref)
+                        != len("v3://child-inputs/sha256:") + 64
+                        or not set(
+                            derived.ref[
+                                len("v3://child-inputs/sha256:"):
+                            ]
+                        ) <= _LOWERCASE_HEX
+                        or len(derived.sha256) != 64
+                        or not set(derived.sha256) <= _LOWERCASE_HEX
+                        or derived.store_path
+                        != "child-inputs/sha256/"
+                        + derived.sha256[:2]
+                        + "/"
+                        + derived.sha256
+                        + ".json"
+                        or not derived.payload
+                        or hashlib.sha256(derived.payload).hexdigest()
+                        != derived.sha256
+                    ):
+                        raise ValueError(
+                            "the V3-06N derived D3B content is not the "
+                            "exact canonical ref, digest, store path, "
+                            "and bounded bytes"
+                        ) from None
+                if (
+                    published_content.sha256 == other_content.sha256
+                    or published_content.ref == other_content.ref
+                    or published_content.payload == other_content.payload
+                ):
+                    raise ValueError(
+                        "the V3-06N two unit contents are not distinct"
+                    ) from None
+
+                def _assert_other_unit_typed_absent():
+                    # The strict-API absence proof for the other unit:
+                    # the resolver over its own exact derived canonical
+                    # reference must fail with the read seam's fixed
+                    # typed value-free rejection — whichever of the two
+                    # fixed absent-leaf texts its absent shard or leaf
+                    # takes — and never return content.
+                    try:
+                        resolve_sidecar_child_input_content(
+                            publication_root,
+                            completion_result,
+                            other_ordinal,
+                            other_content.ref,
+                        )
+                    except SidecarChildInputContentReadRejection as error:
+                        if (
+                            str(error)
+                            not in (
+                                SPAWN_COMPLETION_INPUT_PUBLICATION_ABSENT_TEXTS
+                            )
+                            or error.__cause__ is not None
+                        ):
+                            raise
+                    else:
+                        raise ValueError(
+                            "the V3-06N other unit unexpectedly "
+                            "resolved published content"
+                        ) from None
+
+                _assert_other_unit_typed_absent()
+
+                def _publication_leaf_state():
+                    # The exact-authorized-leaf observation of the one
+                    # published digest: the three fixed protocol names
+                    # alone, each opened read-only no-follow, with
+                    # bytes, private mode, link count, and OS file
+                    # identity taken from the same pinned descriptor.
+                    # No directory is ever enumerated and no other leaf
+                    # is ever opened.
+                    shard = (
+                        publication_root
+                        / "child-inputs"
+                        / "sha256"
+                        / published_content.sha256[:2]
+                    )
+                    leaf_names = (
+                        published_content.sha256 + ".json",
+                        "."
+                        + published_content.sha256
+                        + ".publication-intent.v1.json",
+                        "."
+                        + published_content.sha256
+                        + ".publication-commit.v1.json",
+                    )
+                    observed = {}
+                    for leaf_name in leaf_names:
+                        descriptor = os.open(
+                            shard / leaf_name,
+                            os.O_RDONLY
+                            | getattr(os, "O_NOFOLLOW", 0)
+                            | getattr(os, "O_BINARY", 0),
+                        )
+                        try:
+                            info = os.fstat(descriptor)
+                            data = b""
+                            while True:
+                                chunk = os.read(descriptor, 65536)
+                                if not chunk:
+                                    break
+                                data += chunk
+                        finally:
+                            os.close(descriptor)
+                        observed[leaf_name] = (
+                            data,
+                            stat.S_IMODE(info.st_mode),
+                            info.st_nlink,
+                            format(info.st_dev, "x"),
+                            format(info.st_ino, "x"),
+                        )
+                    shard_info = os.stat(shard, follow_symlinks=False)
+                    return observed, stat.S_IMODE(shard_info.st_mode)
+
+                def _assert_published_leaf_state(observed, shard_mode):
+                    content_name = published_content.sha256 + ".json"
+                    intent_name = (
+                        "."
+                        + published_content.sha256
+                        + ".publication-intent.v1.json"
+                    )
+                    commit_name = (
+                        "."
+                        + published_content.sha256
+                        + ".publication-commit.v1.json"
+                    )
+                    content_bytes, content_mode, content_links = (
+                        observed[content_name][:3]
+                    )
+                    content_device, content_file = observed[content_name][3:]
+                    if (
+                        shard_mode != 0o700
+                        or content_bytes != published_content.payload
+                        or content_mode != 0o600
+                        or content_links != 1
+                    ):
+                        raise ValueError(
+                            "the V3-06N canonical content leaf is not "
+                            "the exact single-linked private bytes in "
+                            "its private shard"
+                        ) from None
+                    intent_bytes = observed[intent_name][0]
+                    commit_bytes = observed[commit_name][0]
+                    for record_name, record_bytes in (
+                        (intent_name, intent_bytes),
+                        (commit_name, commit_bytes),
+                    ):
+                        if (
+                            observed[record_name][1] != 0o600
+                            or observed[record_name][2] != 1
+                        ):
+                            raise ValueError(
+                                "the V3-06N durable publication record "
+                                "is not a private single-linked leaf"
+                            ) from None
+                    try:
+                        intent_fields = json.loads(
+                            intent_bytes.decode("utf-8")
+                        )
+                        commit_fields = json.loads(
+                            commit_bytes.decode("utf-8")
+                        )
+                    except (UnicodeDecodeError, ValueError):
+                        raise ValueError(
+                            "the V3-06N durable publication records are "
+                            "not strict UTF-8 JSON"
+                        ) from None
+                    record_key_set = {
+                        "$schema",
+                        "publication_id",
+                        "source_payload_sha256",
+                        "unit_ordinal",
+                        "child_input_ref",
+                        "child_input_sha256",
+                        "payload_size",
+                        "nonce",
+                        "staged_file_identity",
+                    }
+                    commit_key_set = {
+                        "$schema",
+                        "publication_id",
+                        "intent_sha256",
+                        "source_payload_sha256",
+                        "unit_ordinal",
+                        "child_input_ref",
+                        "child_input_sha256",
+                        "payload_size",
+                        "nonce",
+                        "target_file_identity",
+                    }
+                    for fields, key_set, record_bytes in (
+                        (intent_fields, record_key_set, intent_bytes),
+                        (commit_fields, commit_key_set, commit_bytes),
+                    ):
+                        if (
+                            type(fields) is not dict
+                            or set(fields) != key_set
+                            or json.dumps(
+                                fields,
+                                sort_keys=True,
+                                separators=(",", ":"),
+                                ensure_ascii=False,
+                                allow_nan=False,
+                            ).encode("utf-8")
+                            != record_bytes
+                        ):
+                            raise ValueError(
+                                "the V3-06N durable publication record "
+                                "is not the exact canonical key set and "
+                                "bytes"
+                            ) from None
+                        if (
+                            fields["unit_ordinal"] != publication_ordinal
+                            or fields["child_input_ref"]
+                            != published_content.ref
+                            or fields["child_input_sha256"]
+                            != published_content.sha256
+                            or fields["source_payload_sha256"]
+                            != source_payload.sha256
+                            or fields["payload_size"]
+                            != len(published_content.payload)
+                            or type(fields["nonce"]) is not str
+                            or len(fields["nonce"]) != 32
+                            or not set(fields["nonce"]) <= _LOWERCASE_HEX
+                            or type(fields["publication_id"]) is not str
+                            or not fields["publication_id"].startswith(
+                                "v3cip_"
+                            )
+                            or len(fields["publication_id"])
+                            != len("v3cip_") + 64
+                            or not set(
+                                fields["publication_id"][
+                                    len("v3cip_"):
+                                ]
+                            ) <= _LOWERCASE_HEX
+                        ):
+                            raise ValueError(
+                                "the V3-06N durable publication record "
+                                "does not bind the exact source, unit, "
+                                "ref, digest, and size"
+                            ) from None
+                    if (
+                        intent_fields["$schema"]
+                        != (
+                            "v3.sidecar-child-input-publication-intent.v1"
+                        )
+                        or commit_fields["$schema"]
+                        != (
+                            "v3.sidecar-child-input-publication-commit.v1"
+                        )
+                        or intent_fields["nonce"]
+                        != commit_fields["nonce"]
+                        or intent_fields["publication_id"]
+                        != commit_fields["publication_id"]
+                        or commit_fields["intent_sha256"]
+                        != hashlib.sha256(intent_bytes).hexdigest()
+                    ):
+                        raise ValueError(
+                            "the V3-06N commit record is not bound to "
+                            "the exact intent bytes and nonce"
+                        ) from None
+                    if (
+                        intent_fields["staged_file_identity"]
+                        != {
+                            "kind": "posix-dev-ino-v1",
+                            "device": content_device,
+                            "file": content_file,
+                        }
+                        or commit_fields["target_file_identity"]
+                        != {
+                            "kind": "posix-dev-ino-v1",
+                            "device": content_device,
+                            "file": content_file,
+                        }
+                    ):
+                        raise ValueError(
+                            "the V3-06N publication records are not "
+                            "bound to the exact target file identity"
+                        ) from None
+
+                first_publication = publish_sidecar_child_input_content(
+                    publication_root,
+                    completion_result,
+                    publication_ordinal,
+                )
+                if first_publication is not (
+                    SidecarChildInputPublicationDisposition.COMMITTED
+                ):
+                    raise ValueError(
+                        "the V3-06N fresh publication did not return "
+                        "the sole committed disposition"
+                    ) from None
+                resolved_content = resolve_sidecar_child_input_content(
+                    publication_root,
+                    completion_result,
+                    publication_ordinal,
+                    published_content.ref,
+                )
+                if (
+                    type(resolved_content) is not type(published_content)
+                    or resolved_content != published_content
+                    or resolved_content.payload != published_content.payload
+                    or resolved_content.sha256 != published_content.sha256
+                    or resolved_content.ref != published_content.ref
+                ):
+                    raise ValueError(
+                        "the V3-06N strict resolution is not the exact "
+                        "derived D3B canonical value"
+                    ) from None
+                leaves_after_publication, shard_mode_after = (
+                    _publication_leaf_state()
+                )
+                _assert_published_leaf_state(
+                    leaves_after_publication, shard_mode_after
+                )
+                _assert_other_unit_typed_absent()
+                # The exact same-request replay: the identical root,
+                # the identical genuine completion object, and the
+                # identical fixed ordinal — never another spawn — must
+                # return the same sole committed disposition while the
+                # replay's own complete record-chain, single-link, and
+                # durability re-verification leaves every exact leaf
+                # byte-, mode-, link-, and identity-identical with no
+                # new leaf of any kind.
+                replay_publication = publish_sidecar_child_input_content(
+                    publication_root,
+                    completion_result,
+                    publication_ordinal,
+                )
+                if replay_publication is not (
+                    SidecarChildInputPublicationDisposition.COMMITTED
+                ):
+                    raise ValueError(
+                        "the V3-06N exact same-request publication "
+                        "replay did not return the same committed "
+                        "disposition"
+                    ) from None
+                leaves_after_replay, shard_mode_after_replay = (
+                    _publication_leaf_state()
+                )
+                if (
+                    leaves_after_replay != leaves_after_publication
+                    or shard_mode_after_replay != shard_mode_after
+                ):
+                    raise ValueError(
+                        "the V3-06N exact replay changed any exact "
+                        "authorized leaf or the shard mode"
+                    ) from None
+                if (
+                    resolve_sidecar_child_input_content(
+                        publication_root,
+                        completion_result,
+                        publication_ordinal,
+                        published_content.ref,
+                    )
+                    != published_content
+                ):
+                    raise ValueError(
+                        "the V3-06N post-replay strict resolution "
+                        "drifted from the exact derived value"
+                    ) from None
+                _assert_other_unit_typed_absent()
+                # The one controlled invalid built-in integer ordinal:
+                # an exact int strictly outside the two-unit inventory.
+                # The unchanged d4b1 derivation alone rejects it with
+                # the fixed typed value-free ordinal message before
+                # any filesystem fact is derived or touched, so not
+                # one byte is written anywhere — proven again below by
+                # the exact leaf state, the strict resolutions, and
+                # the verified root identity all staying exactly as
+                # the replay left them.
+                try:
+                    publish_sidecar_child_input_content(
+                        publication_root,
+                        completion_result,
+                        _SPAWN_COMPLETION_INPUT_PUBLICATION_INVALID_ORDINAL,
+                    )
+                except SidecarChildInputContentRejection as error:
+                    if (
+                        str(error)
+                        != (
+                            SPAWN_COMPLETION_INPUT_PUBLICATION_ORDINAL_REJECTION_TEXT
+                        )
+                        or error.__cause__ is not None
+                    ):
+                        raise
+                else:
+                    raise ValueError(
+                        "the V3-06N invalid ordinal unexpectedly "
+                        "published content"
+                    ) from None
+                leaves_after_bad_request, shard_mode_after_bad = (
+                    _publication_leaf_state()
+                )
+                if (
+                    leaves_after_bad_request != leaves_after_replay
+                    or shard_mode_after_bad != shard_mode_after_replay
+                    or resolve_sidecar_child_input_content(
+                        publication_root,
+                        completion_result,
+                        publication_ordinal,
+                        published_content.ref,
+                    )
+                    != published_content
+                ):
+                    raise ValueError(
+                        "the V3-06N controlled bad request changed any "
+                        "exact authorized leaf or strict resolution"
+                    ) from None
+                _assert_other_unit_typed_absent()
+                if (
+                    verify_sidecar_child_input_content_root(
+                        publication_root
+                    )
+                    != root_identity
+                ):
+                    raise ValueError(
+                        "the V3-06N publication root identity drifted"
+                    ) from None
+                # Publication grants no registration authority: the
+                # unchanged pure d4c1 policy over the same genuine
+                # completion still labels every source-bound child
+                # candidate's input publication exactly ``unverified``
+                # — the committed content leaf alone never upgrades
+                # that label — and the selected candidate still binds
+                # this exact published ref and digest.
+                publication_policy = derive_sidecar_child_envelope_policy(
+                    completion_result, occurrence.parent_job
+                )
+                selected_candidates = [
+                    candidate
+                    for candidate in publication_policy.candidates
+                    if candidate.unit_ordinal == publication_ordinal
+                ]
+                if (
+                    len(publication_policy.candidates) != 2
+                    or len(selected_candidates) != 1
+                    or any(
+                        candidate.input_publication
+                        is not SidecarChildEnvelopePublicationLabel.UNVERIFIED
+                        for candidate in publication_policy.candidates
+                    )
+                    or selected_candidates[0].input_ref
+                    != published_content.ref
+                    or selected_candidates[0].input_hash
+                    != published_content.sha256
+                ):
+                    raise ValueError(
+                        "the V3-06N publication did not preserve the "
+                        "source-bound child candidate's explicit "
+                        "unverified label over this exact content"
+                    ) from None
+                # The zero-effect proof over the durable V3 store: the
+                # publication steps added no port call through either
+                # C4C2 counting source, no provider call, and no
+                # durable change — the four-row prefix with its
+                # committed sequence-4 record and the parent facts
+                # stay exactly as the C4C2 calls left them, so no
+                # sequence-5 row, child job, binding, schedule, lease,
+                # or claim exists anywhere.
+                publication_readback = repository.get(
+                    request["occurrence_id"]
+                )
+                if (
+                    publication_readback is None
+                    or len(publication_readback.checkpoints) != 4
+                    or publication_readback.checkpoints[3]
+                    != completion_record
+                    or publication_readback.parent_job
+                    != occurrence.parent_job
+                    or publication_readback.parent_job_fingerprint
+                    != occurrence.parent_job_fingerprint
+                    or completion_source.calls != expected_completion_reads
+                    or completion_source.append_calls != 1
+                    or replay_source.calls != expected_completion_reads
+                    or replay_source.append_calls != 0
+                    or stub_provider.spawn_calls != 1
+                    or second_stub.spawn_calls != 1
+                ):
+                    raise ValueError(
+                        "the V3-06N publication changed any durable "
+                        "fact or performed any additional port or "
+                        "provider call"
+                    ) from None
+                input_publication_classification = (
+                    SPAWN_COMPLETION_INPUT_PUBLICATION_PUBLISHED
+                )
             if request["port_mode"] in (
                 PORT_MODE_SPAWN_COMPLETION_PROJECTION,
                 PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
@@ -4520,6 +5178,27 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
         # this finally cleanup; the marker is written only after that
         # close returned, never when it raises.
         _record_replay_stage_marker(_REPLAY_STAGE_MARKER_STORE_CLOSE_COMPLETE)
+    if input_publication_classification is not None:
+        # The additive V3-06N row: the 06K four-field summary plus the
+        # one fixed publication classification and the preselected
+        # fixed ordinal — never a path, root identity, ref, digest,
+        # payload byte, record, handle, or publication id.
+        return (
+            spawn_completion_disposition,
+            (
+                spawn_completion_checkpoint_id
+                if spawn_completion_checkpoint_id is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            (
+                spawn_completion_fingerprint
+                if spawn_completion_fingerprint is not None
+                else SPAWN_COMPLETION_ABSENT_IDENTIFIER
+            ),
+            spawn_completion_inventory_id,
+            input_publication_classification,
+            _SPAWN_COMPLETION_INPUT_PUBLICATION_ORDINAL,
+        )
     if envelope_policy_classification is not None:
         return (
             spawn_completion_disposition,
@@ -5651,6 +6330,16 @@ class V3_06ATypedSidecarIntentPort:
         # same-request replay projection on the accepted row, one
         # fail-closed typed rejection on the blocked row — counted by
         # one separate projector-call counter, never another spawn.
+        # The one additive V3-06N publication mode routes to the same
+        # boundary and adds only the unchanged real d4b2b2b
+        # publication entry over the exact genuine C4C2 result: one
+        # fixture-fresh initialized private POSIX root beneath the
+        # scenario's temporary root, one fixed preselected ordinal
+        # published and exactly replayed under the identical request,
+        # the strict d4b1 derivation/resolution proof, the other
+        # ordinal's typed absence, one controlled invalid-ordinal
+        # zero-write rejection, and the unchanged unverified
+        # publication label of the source-bound child candidates.
         # The
         # only return value is the fixed seven-field safe tuple: the
         # durable outcome state classification, the fixed replay
@@ -5677,6 +6366,7 @@ class V3_06ATypedSidecarIntentPort:
             PORT_MODE_SPAWN_COMPLETION_PROJECTION_REJECTED,
             PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY,
             PORT_MODE_SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED,
+            PORT_MODE_SPAWN_COMPLETION_INPUT_PUBLICATION,
         ):
             raise V3_06AFixedApplicationPortFailure
         return _spawn_provider_outcome_once(request)

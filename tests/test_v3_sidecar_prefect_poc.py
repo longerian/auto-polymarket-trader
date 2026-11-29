@@ -12148,6 +12148,35 @@ _V3_06M_POLICY_OBSERVATION_KEYS = {
 }
 _V3_06M_CHILD_JOB_ID_PREFIX = "drscjj_"
 
+# The one additive V3-06N scenario (accepted only): the genuine
+# two-unit C4A/C4B/C4C chain, its sequence-4 C4C2 completion, and the
+# exact same-request C4C2 replay feed the unchanged real d4b2b2b
+# child-input publication boundary over one fixture-fresh initialized
+# private POSIX root beneath the scenario's temporary root, with one
+# fixed preselected ordinal published and identically replayed, the
+# other unit's publication proven typed-absent, and one controlled
+# invalid built-in integer ordinal proven zero-write.
+_V3_06N_PORT_MODE = "spawn_completion_input_publication"
+_V3_06N_SCENARIO_MODE = "provider-completion-input-publication"
+
+# The fixed publication classification literal of the 06N safe
+# tuple's fifth field (mirroring the fixture module's own constant):
+# both the fresh publication and its exact same-request replay
+# returned the sole committed disposition.
+_V3_06N_PUBLISHED = "published"
+
+# The one preselected fixed unit ordinal the 06N row publishes (the
+# only integer the bounded Prefect result may carry; the sibling
+# ordinal's publication stays typed-absent in the task process).
+_V3_06N_UNIT_ORDINAL = 1
+
+# The exact frozen key set of the 06N executor payload's bounded
+# publication observation.
+_V3_06N_PUBLICATION_OBSERVATION_KEYS = {
+    "publication_classification",
+    "unit_ordinal",
+}
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -14556,6 +14585,18 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         # The additive V3-06M pure policy, called only inside its two
         # fixture-only loopback Prefect modes.
         "trader.application.sidecar_child_envelope_policy",
+        # The five additive V3-06N modules, called only inside its one
+        # fixture-only loopback Prefect mode: the d3b whole-batch
+        # source-payload encoder, the d4b1 child-input content
+        # deriver/resolver, the d4b2b1 private content-root
+        # initializer/verifier, the d4b2b2b publication entry, and the
+        # read-only child-input content persistence seam whose typed
+        # rejection class the absent-leaf proof catches.
+        "trader.application.sidecar_child_binding_evidence",
+        "trader.application.sidecar_child_input_content",
+        "trader.application.sidecar_child_input_content_root",
+        "trader.application.sidecar_child_input_publication",
+        "trader.persistence.sidecar_child_input_content_read",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14827,20 +14868,32 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     new_06l_modules = {"trader.application.sidecar_child_job_spec"}
     # The one additive V3-06M module is the existing pure d4c1 policy.
     new_06m_modules = {"trader.application.sidecar_child_envelope_policy"}
+    # The five additive V3-06N modules are the d3b source-payload
+    # encoder, the d4b1 content deriver/resolver, the d4b2b1 private
+    # content-root initializer/verifier, the d4b2b2b publication entry,
+    # and the read-only content persistence seam.
+    new_06n_modules = {
+        "trader.application.sidecar_child_binding_evidence",
+        "trader.application.sidecar_child_input_content",
+        "trader.application.sidecar_child_input_content_root",
+        "trader.application.sidecar_child_input_publication",
+        "trader.persistence.sidecar_child_input_content_read",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
     ) | new_06e_modules | new_06f_modules | new_06g_modules | (
         new_06h_modules
     ) | new_06i_modules | new_06j_modules | new_06k_modules | (
-        new_06l_modules | new_06m_modules
+        new_06l_modules | new_06m_modules | new_06n_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
     }, sorted(trader_imports)
     # No trader import ever sits at module level: every one of the
-    # seventeen approved exact-module imports lives inside a function.
+    # twenty-four approved exact-module imports lives inside a
+    # function.
     for node in tree.body:
         if isinstance(node, ast.Import):
             names = [alias.name for alias in node.names]
@@ -18278,6 +18331,7 @@ if mode not in (
     "provider-completion-envelope-policy",
     "provider-completion-projection-rejected",
     "provider-completion-envelope-policy-rejected",
+    "provider-completion-input-publication",
 ):
     sys.stderr.write(
         "V3-06A-CHILD abnormal-exit role=executor class=ValueError\\n"
@@ -18974,6 +19028,14 @@ _V3_06M_DERIVED = "derived"
 _V3_06M_REJECTED = "rejected"
 _V3_06M_CHILD_JOB_ID_PREFIX = "drscjj_"
 
+# The fixed non-secret V3-06N publication-summary classification and
+# the one preselected fixed integer ordinal mirrored into this
+# executor program (the fixture module's own literals) — test data,
+# never credentials; the published path, ref, digest, records, and
+# root identity never cross into this process.
+_V3_06N_PUBLISHED = "published"
+_V3_06N_UNIT_ORDINAL = 1
+
 # The fixed opaque prefix of every derived sidecar checkpoint id (the
 # frozen checkpoint identity contract's own literal, mirrored for the
 # committed record's in-child shape check; the id value itself is a
@@ -19036,6 +19098,7 @@ def _v3_setup_fixture():
                 if mode in (
                     "provider-completion-envelope-policy",
                     "provider-completion-envelope-policy-rejected",
+                    "provider-completion-input-publication",
                 )
                 else _V3_DEADLINE_AT
             ),
@@ -19090,6 +19153,7 @@ def _v3_setup_fixture():
             "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
+            "provider-completion-input-publication",
         ):
             # The additive V3-06B pre-schedule seed: once the RUNNING
             # job and occurrence exist, the persist-prepare, proof,
@@ -19140,6 +19204,7 @@ def _v3_setup_fixture():
                 "provider-completion-envelope-policy",
                 "provider-completion-projection-rejected",
                 "provider-completion-envelope-policy-rejected",
+                "provider-completion-input-publication",
             ):
                 # The additive V3-06C pre-schedule manifest seed: the
                 # proof, completion, spawn, and request rows
@@ -19602,6 +19667,8 @@ def _write_request_file():
             if mode == "provider-completion-envelope-policy"
             else "spawn_completion_envelope_policy_rejected"
             if mode == "provider-completion-envelope-policy-rejected"
+            else "spawn_completion_input_publication"
+            if mode == "provider-completion-input-publication"
             else "issue"
         ),
         "prefect_runtime": (
@@ -19708,6 +19775,11 @@ async def _main():
             "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
+            # The one 06N publication row ends COMPLETED: the fresh
+            # publication, its exact same-request replay, and every
+            # fixed fail-closed drift check returned through the port
+            # as typed values, never raised failures.
+            "provider-completion-input-publication",
             # The one 06H row ends COMPLETED: the single executor
             # execution appended the one immutable UNKNOWN outcome,
             # the single bounded reconciliation appended the one
@@ -19784,6 +19856,7 @@ async def _main():
                 "provider-completion-envelope-policy",
                 "provider-completion-projection-rejected",
                 "provider-completion-envelope-policy-rejected",
+                "provider-completion-input-publication",
             )
             reconciliation_mode = mode == "provider-reconciliation"
             entrypoint_attr = (
@@ -21349,6 +21422,167 @@ async def _main():
                             completion_discovery_rows[1][2]
                         ),
                     }
+            if mode == "provider-completion-input-publication":
+                # The one V3-06N operational observation window over
+                # the terminal flow-run state — the same held-loopback
+                # client read the earlier rows use. The row ends
+                # COMPLETED and the flow's one persisted result is
+                # exactly the fixed six-field safe tuple this mode
+                # persists through the 06G flow: the four 06K fields
+                # (the C4C2 typed disposition value, the committed
+                # sequence-4 checkpoint id and semantic fingerprint,
+                # and the gated inventory id) plus the one fixed
+                # publication classification and the preselected
+                # fixed integer ordinal — the only integer the
+                # bounded result may carry. One bounded read-only
+                # discovery — the 06H discipline — joins the
+                # occurrence's two spawn-attempt request rows to
+                # their provider authorizations and selects the
+                # ordinal-1 pair for the strict post-run
+                # spawn-attempt and provider-outcome observations
+                # below. Any shape drift is a fixed-class stop;
+                # nothing else about the published root path, ref,
+                # digest, payload bytes, intent/commit records, or
+                # publication identity is ever observed, rendered, or
+                # carried across this boundary.
+                from prefect.client.orchestration import get_client
+
+                with temporary_settings(
+                    {PREFECT_API_URL: runner_api_url}
+                ):
+                    async with get_client() as client:
+                        publication_flow_run = (
+                            await client.read_flow_run(
+                                uuid.UUID(
+                                    payload["scheduled_run"][
+                                        "flow_run_id"
+                                    ]
+                                )
+                            )
+                        )
+                publication_result = (
+                    await publication_flow_run.state.result()
+                )
+                if (
+                    type(publication_result) is not tuple
+                    or len(publication_result) != 6
+                    or any(
+                        type(publication_item) is not str
+                        for publication_item in publication_result[:5]
+                    )
+                    or type(publication_result[5]) is not int
+                ):
+                    raise RuntimeError(
+                        "the V3-06N Prefect result is not its fixed "
+                        "six-field safe publication summary"
+                    )
+                (
+                    completion_disposition,
+                    completion_checkpoint_id,
+                    completion_fingerprint,
+                    completion_inventory_id,
+                    publication_classification,
+                    publication_unit_ordinal,
+                ) = publication_result
+                hex64 = set("0123456789abcdef")
+                if (
+                    completion_disposition
+                    != _V3_06K_COMMITTED_DISPOSITION
+                    or publication_classification != _V3_06N_PUBLISHED
+                    or publication_unit_ordinal != _V3_06N_UNIT_ORDINAL
+                    or not completion_inventory_id.startswith(
+                        _V3_06J_INVENTORY_ID_PREFIX
+                    )
+                    or len(completion_inventory_id)
+                    != len(_V3_06J_INVENTORY_ID_PREFIX) + 64
+                    or not set(
+                        completion_inventory_id[
+                            len(_V3_06J_INVENTORY_ID_PREFIX):
+                        ]
+                    ) <= hex64
+                    or not completion_checkpoint_id.startswith(
+                        _V3_06K_CHECKPOINT_ID_PREFIX
+                    )
+                    or len(completion_checkpoint_id) != (
+                        len(_V3_06K_CHECKPOINT_ID_PREFIX) + 64
+                    )
+                    or not set(
+                        completion_checkpoint_id[
+                            len(_V3_06K_CHECKPOINT_ID_PREFIX):
+                        ]
+                    ) <= hex64
+                    or len(completion_fingerprint) != 64
+                    or not set(completion_fingerprint) <= hex64
+                ):
+                    raise RuntimeError(
+                        "the V3-06N Prefect result carries an "
+                        "unexpected fixed completion or publication "
+                        "classification, ordinal, or identifier shape"
+                    )
+                completion_discovery_connection = sqlite3.connect(
+                    "file:" + str(v3_db_path) + "?mode=ro", uri=True
+                )
+                try:
+                    completion_discovery_rows = [
+                        (row[0], row[1], row[2])
+                        for row in (
+                            completion_discovery_connection.execute(
+                                "select a.unit_ordinal, a.unit_id, "
+                                "p.authorization_id from "
+                                "daily_review_sidecar_spawn_attempt"
+                                "_requests a join "
+                                "daily_review_sidecar_spawn_provider"
+                                "_attempts p on p.spawn_attempt_id = "
+                                "a.attempt_id where a.occurrence_id = ? "
+                                "order by a.unit_ordinal",
+                                (_V3_OCCURRENCE_ID,),
+                            ).fetchall()
+                        )
+                    ]
+                finally:
+                    completion_discovery_connection.close()
+                if (
+                    len(completion_discovery_rows) != 2
+                    or completion_discovery_rows[0][0] != 1
+                    or completion_discovery_rows[1][0] != 2
+                    or completion_discovery_rows[0][1]
+                    == completion_discovery_rows[1][1]
+                    or completion_discovery_rows[0][2]
+                    == completion_discovery_rows[1][2]
+                ):
+                    raise RuntimeError(
+                        "the V3-06N bounded discovery did not find the "
+                        "two distinct ordinal-1/ordinal-2 unit and "
+                        "authorization rows"
+                    )
+                _V3_SPAWN_ATTEMPT_UNIT_ID = (
+                    completion_discovery_rows[0][1]
+                )
+                _V3_PROVIDER_AUTHORIZATION_ID = (
+                    completion_discovery_rows[0][2]
+                )
+                payload["spawn_completion_observation"] = {
+                    "disposition": completion_disposition,
+                    "checkpoint_id": completion_checkpoint_id,
+                    "semantic_fingerprint": completion_fingerprint,
+                    "inventory_id": completion_inventory_id,
+                    "first_unit_id": completion_discovery_rows[0][1],
+                    "first_authorization_id": (
+                        completion_discovery_rows[0][2]
+                    ),
+                    "second_unit_id": completion_discovery_rows[1][1],
+                    "second_authorization_id": (
+                        completion_discovery_rows[1][2]
+                    ),
+                }
+                payload[
+                    "spawn_completion_input_publication_observation"
+                ] = {
+                    "publication_classification": (
+                        publication_classification
+                    ),
+                    "unit_ordinal": publication_unit_ordinal,
+                }
             if mode == "provider-outcome":
                 # The one V3-06G operational observation window over the
                 # terminal flow-run state — the same held-loopback
@@ -23287,6 +23521,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-envelope-policy",
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
+        "provider-completion-input-publication",
     ):
         assert v3_before["checkpoint_count"] == 0
         assert v3_before["checkpoints"] == []
@@ -23316,6 +23551,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
+            "provider-completion-input-publication",
         ):
             # The additive V3-06C pre-schedule seed: the proof,
             # completion, and spawn rows start from the already-issued
@@ -23341,7 +23577,11 @@ def _run_v3_06a_typed_port_scenario(
     assert v3_before["provider_outcome"] == {"present": False}
     expected_v3_parent = (
         _V3_06M_EXPECTED_V3_PARENT
-        if mode in (_V3_06M_SCENARIO_MODE, _V3_06M_REJECTED_SCENARIO_MODE)
+        if mode in (
+            _V3_06M_SCENARIO_MODE,
+            _V3_06M_REJECTED_SCENARIO_MODE,
+            _V3_06N_SCENARIO_MODE,
+        )
         else _V3_06A_EXPECTED_V3_PARENT
     )
     assert v3_before["parent"] == expected_v3_parent
@@ -24824,6 +25064,117 @@ def _run_v3_06a_typed_port_scenario(
         assert provider_outcome["authorization_id"] == (
             completion_summary["first_authorization_id"]
         )
+    elif mode == _V3_06N_SCENARIO_MODE:
+        # The V3-06N publication row: the identical V3-06K accepted
+        # durable truth — the unchanged prefix-3 chain, both C4B1
+        # REQUESTED rows, both C4B2 accepted outcomes with the two
+        # distinct fixed synthetic handles, the one genuine C4C2
+        # sequence-4 append, and its exact zero-write replay — with
+        # the additive d4b2b2b publication performed entirely inside
+        # the one task process over its own fixture-fresh private
+        # POSIX root beneath the scenario's temporary root: the
+        # flow's only exposure is the fixed safe six-field tuple,
+        # whose two additive fields bind exactly the one fixed
+        # publication classification and the preselected fixed
+        # integer ordinal — never the root path, a ref, digest,
+        # payload byte, intent/commit record, publication identity,
+        # or any opaque request object. Publishing added no
+        # checkpoint (the prefix stays exactly four rows, so no
+        # sequence-5 row exists), no repository read or write, no
+        # child job, binding, schedule, lease, or claim, and no
+        # provider call; the independent fresh strict reader below
+        # re-proves the complete four-row prefix and the zero-row
+        # child-binding table over the same store.
+        assert v3_after["checkpoint_count"] == 4
+        (
+            intent_row,
+            completed_row,
+            spawn_row,
+            completion_row,
+        ) = v3_after["checkpoints"]
+        assert intent_row == v3_before["checkpoints"][0]
+        assert completed_row["sequence"] == 2
+        assert completed_row["phase"] == "prepare"
+        assert completed_row["kind"] == "completed"
+        assert completed_row["predecessor_checkpoint_id"] == (
+            intent_row["checkpoint_id"]
+        )
+        assert spawn_row["sequence"] == 3
+        assert spawn_row["phase"] == "spawn"
+        assert spawn_row["kind"] == "intent"
+        assert spawn_row["predecessor_checkpoint_id"] == (
+            completed_row["checkpoint_id"]
+        )
+        assert completion_row["sequence"] == 4
+        assert completion_row["phase"] == "spawn"
+        assert completion_row["kind"] == "completed"
+        assert completion_row["occurrence_id"] == _V3_06A_OCCURRENCE_ID
+        assert completion_row["parent_job_id"] == _V3_06A_JOB_ID
+        assert completion_row["authorized_attempt_count"] == 1
+        assert completion_row["occurred_at"] == _V3_06A_OCCURRED_AT.isoformat()
+        assert completion_row["predecessor_checkpoint_id"] == (
+            spawn_row["checkpoint_id"]
+        )
+        assert completion_row["predecessor_fingerprint"] == (
+            spawn_row["semantic_fingerprint"]
+        )
+        assert completion_row["operation_key_shape_ok"] is True
+        assert completion_row["spawn_completion_key_shape_ok"] is True
+        completion_evidence = completion_row["evidence"]
+        assert len(completion_evidence) == 3
+        completion_summary = executor_payload[
+            "spawn_completion_observation"
+        ]
+        assert set(completion_summary) == (
+            _V3_06K_COMPLETION_OBSERVATION_KEYS
+        )
+        assert completion_summary["disposition"] == (
+            _V3_06K_COMMITTED_DISPOSITION
+        )
+        assert completion_summary["checkpoint_id"] == (
+            completion_row["checkpoint_id"]
+        )
+        assert completion_summary["semantic_fingerprint"] == (
+            completion_row["semantic_fingerprint"]
+        )
+        assert completion_evidence[0]["ref"] == (
+            completion_summary["inventory_id"]
+        )
+        assert v3_after["manifest"] == v3_before["manifest"]
+        assert v3_after["continuation"] == (
+            _V3_06K_PROJECTION_AFTER_SPAWN_COMPLETION
+        )
+        publication_summary = executor_payload[
+            "spawn_completion_input_publication_observation"
+        ]
+        assert set(publication_summary) == (
+            _V3_06N_PUBLICATION_OBSERVATION_KEYS
+        )
+        assert publication_summary["publication_classification"] == (
+            _V3_06N_PUBLISHED
+        )
+        assert publication_summary["unit_ordinal"] == (
+            _V3_06N_UNIT_ORDINAL
+        )
+        assert type(publication_summary["unit_ordinal"]) is int
+        spawn_attempt = v3_after["spawn_attempt"]
+        assert spawn_attempt["present"] is True
+        assert spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
+        assert spawn_attempt["unit_ordinal"] == _V3_06F_UNIT_ORDINAL
+        assert spawn_attempt["unit_id"] == (
+            completion_summary["first_unit_id"]
+        )
+        assert spawn_attempt["descriptor_unit_count"] == 2
+        provider_outcome = v3_after["provider_outcome"]
+        assert provider_outcome["present"] is True
+        assert provider_outcome["state"] == _V3_06G_ACCEPTED_STATE
+        assert provider_outcome["external_handle"] == (
+            _V3_06G_EXTERNAL_HANDLE
+        )
+        assert provider_outcome["unit_id"] == spawn_attempt["unit_id"]
+        assert provider_outcome["authorization_id"] == (
+            completion_summary["first_authorization_id"]
+        )
     elif mode in (
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
@@ -25092,6 +25443,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-envelope-policy",
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
+        "provider-completion-input-publication",
     ):
         # The 06F success, 06G, 06H, 06J, 06K, and 06L rows cross the
         # C4B1 request boundary: every other mode's post-run
@@ -25108,6 +25460,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-envelope-policy",
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
+        "provider-completion-input-publication",
     ):
         # The 06G, 06H, 06J, 06K, and 06L rows cross the C4B2
         # spawn-provider boundary: every other mode's post-run strict
@@ -25177,6 +25530,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-envelope-policy",
         "provider-completion-projection-rejected",
         "provider-completion-envelope-policy-rejected",
+        "provider-completion-input-publication",
     ):
         # Only the 06K/06L completion rows ever carry the
         # completion-surface observation; every other mode's executor
@@ -25197,6 +25551,14 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion-envelope-policy-rejected",
     ):
         assert "spawn_completion_envelope_policy_observation" not in executor_payload
+    if mode != _V3_06N_SCENARIO_MODE:
+        # Only the 06N publication row ever carries the
+        # publication-surface observation; every other mode's executor
+        # payload never exposes one.
+        assert (
+            "spawn_completion_input_publication_observation"
+            not in executor_payload
+        )
 
     # The fresh post-exit Prefect reader: the frozen 05F safe surface
     # over this row's operational store — identity, names, terminal
@@ -25223,6 +25585,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
+            "provider-completion-input-publication",
         )
         else _V3_06F_FLOW_AND_TASK_NAME
         if mode in ("request-success", "request-fence")
@@ -25400,6 +25763,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion",
         "provider-completion-projection",
         "provider-completion-envelope-policy",
+        "provider-completion-input-publication",
     ):
         completion_summary = executor_payload[
             "spawn_completion_observation"
@@ -25487,6 +25851,22 @@ def _run_v3_06a_typed_port_scenario(
             assert (
                 policy_summary["first_child_job_id"]
                 != (policy_summary["second_child_job_id"])
+            )
+        elif mode == _V3_06N_SCENARIO_MODE:
+            # The publication summary classifies this exact committed
+            # sequence-4 checkpoint's first unit as the one published
+            # ordinal; the reader's own strict decode above plus the
+            # strict counts below prove publication added no child
+            # job, binding, or sequence-5 row to this store.
+            publication_summary = executor_payload[
+                "spawn_completion_input_publication_observation"
+            ]
+            assert (
+                publication_summary["publication_classification"]
+                == _V3_06N_PUBLISHED
+            )
+            assert publication_summary["unit_ordinal"] == (
+                _V3_06N_UNIT_ORDINAL
             )
     elif mode in (
         "provider-completion-rejected",
@@ -25600,6 +25980,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
+            "provider-completion-input-publication",
         )
         else 0
     )
@@ -25623,6 +26004,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
+            "provider-completion-input-publication",
         )
         else 1
         if mode in (
@@ -25655,6 +26037,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
+            "provider-completion-input-publication",
         )
         else 1
         if mode in ("provider-outcome", "provider-reconciliation")
@@ -25673,6 +26056,7 @@ def _run_v3_06a_typed_port_scenario(
             "provider-completion-envelope-policy",
             "provider-completion-projection-rejected",
             "provider-completion-envelope-policy-rejected",
+            "provider-completion-input-publication",
         )
         else 1
         if mode in ("provider-outcome", "provider-reconciliation")
@@ -25687,7 +26071,11 @@ def _run_v3_06a_typed_port_scenario(
     # unchanged. For the two V3-06L projection rows this is the
     # reader-side half of the projection zero-effect proof: the
     # projector created no child job, binding, schedule, lease/claim,
-    # or sequence-5 row anywhere in the store.
+    # or sequence-5 row anywhere in the store — and for the V3-06N
+    # publication row it is the reader-side half of the publication
+    # zero-effect proof over this store: the published content leaf
+    # lives only in the task process's own temporary private root, so
+    # the publication registered no child job or binding here either.
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_child_job_bindings"
     ] == 0
@@ -26214,6 +26602,7 @@ def _run_v3_06a_typed_port_scenario(
         "provider-completion",
         "provider-completion-projection",
         "provider-completion-envelope-policy",
+        "provider-completion-input-publication",
     ):
         # The 06K accepted row's — and the 06L accepted projection
         # row's identical — strict reader agrees on the exact four-row
@@ -28246,6 +28635,66 @@ def test_v3_06m_spawn_completion_derives_two_child_envelopes(
             v3_db_path=v3_db_path,
             cleanup_proof=cleanup_proof,
             mode=_V3_06M_SCENARIO_MODE,
+            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
+            cycles=1,
+            expected_engine_processes=1,
+            expected_listener_refusals=1,
+        )
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
+
+
+@requires_prefect_poc
+def test_v3_06n_spawn_completion_publishes_one_child_input(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    """The genuine C4C2 source publishes one unit's child input durably.
+
+    In the same task process that owns the genuine two-unit sequence-4
+    completion and its exact same-request C4C2 replay, the unchanged
+    real publication boundary initializes one fixture-fresh private
+    POSIX root beneath the scenario's temporary root, publishes the one
+    preselected fixed ordinal, exactly replays the identical request,
+    proves the strict D3B derivation/resolution and the other unit's
+    typed absence, rejects one controlled invalid integer ordinal with
+    zero filesystem writes, and leaves the source-bound candidates'
+    publication label explicitly unverified. Only fixed classifications
+    and the fixed ordinal cross the Prefect result boundary; the parent
+    and sequence-4 checkpoint stay byte-for-byte unchanged for the
+    independent strict reader, with no child job, binding, schedule,
+    claim, or sequence-5 effect anywhere.
+    """
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06N Prefect child input publication is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+    (
+        state_root,
+        isolated_cwd,
+        reader_cwd,
+        executor_start,
+        db_path,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "spawn-completion-input-publication-state-root"
+    )
+    cleanup_proof = _V3_05FCleanupProof()
+    try:
+        _run_v3_06a_typed_port_scenario(
+            state_root=state_root,
+            isolated_cwd=isolated_cwd,
+            reader_cwd=reader_cwd,
+            executor_start=executor_start,
+            db_path=db_path,
+            v3_db_path=v3_db_path,
+            cleanup_proof=cleanup_proof,
+            mode=_V3_06N_SCENARIO_MODE,
             expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
             cycles=1,
             expected_engine_processes=1,
