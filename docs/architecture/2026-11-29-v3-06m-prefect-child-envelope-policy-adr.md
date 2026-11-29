@@ -8,12 +8,15 @@
 ## Decision
 
 Extend the existing V3-06G fixture-only Prefect flow and its sole typed task
-with two V3-06M modes. Both reuse the real two-unit C4A/C4B/C4C chain from
-V3-06K/06L, including the same-request C4C2 replay and the exact parent
-DomainJob snapshot. The accepted mode calls the unchanged pure
+with one V3-06M accepted mode. It reuses the real two-unit C4A/C4B/C4C chain
+from V3-06K/06L, including the same-request C4C2 replay and the exact parent
+DomainJob snapshot. The mode calls the unchanged pure
 `derive_sidecar_child_envelope_policy` on the genuine C4C2 `COMMITTED` result
-and its genuine replay. The rejected mode calls it on the genuine typed
-zero-write blocked C4C2 result from the existing mixed C4J inventory.
+and its genuine replay, then calls it with that genuine completion and a
+constructor-valid immutable parent whose subject identity mismatches the
+completion's occurrence. It asserts the fixed typed parent-source rejection
+and confirms the durable parent and sequence-4 checkpoint read back identically
+before and after the rejection.
 
 The accepted characterization checks descriptor order and each candidate's
 source/spec/job identity, fixed policy key/version, sequence-4 `recorded_at`
@@ -31,10 +34,10 @@ Full canonical bytes, handles, proofs, candidates, leases and input/output
 values remain inside the task process. Prefect completion remains operational
 evidence only; publication stays explicitly unverified.
 
-The blocked mode must raise the policy's fixed typed rejection and return no
-candidate identifiers or proof fingerprint. Its independently reopened store
-must retain the original parent and the valid prefix-3 mixed-inventory facts,
-with no sequence-4/5 checkpoint or child effect.
+The existing 06K/06L mixed-inventory modes continue to prove the genuine
+zero-write blocked completion and its independent prefix readback. The 06M
+parent-source rejection is exercised in the accepted Prefect run, keeping its
+original completion facts and parent/checkpoint readback byte-for-byte stable.
 
 ## Boundaries
 
@@ -57,21 +60,17 @@ the base checkout and all protected 06I/06K artifacts were left untouched.
 
 ## Validation and review record
 
-Local validation completed:
+Local validation on the consolidated implementation:
 
-- Windows Prefect module: 56 passed, 46 expected platform skips.
-- Existing child-job-spec and child-envelope policy/boundary suites: 125 passed.
-- Linux focused 06K, 06L and 06M accepted/rejected scenarios: 6 passed on the
-  final code.
-- Linux 06A/B/C and 06G–L collection: 34 passed before the 06L indentation
-  correction; the two 06L cases were then rerun with both 06M cases and all four
-  passed.
+- Child job-spec and child-envelope policy/boundary suites: 125 passed.
+- Linux V3-06K accepted/blocked, V3-06L accepted/blocked, and consolidated
+  V3-06M scenario: 5 passed in 278.44 seconds wall time.
+- The previous six-scenario 06K/06L/06M subset took 320.82 seconds; this
+  consolidated subset is 42.38 seconds (13.2%) faster while retaining all
+  06K/06L cases.
 - `py_compile`, Ruff on both changed Python files, and `git diff --check` passed.
 
-Independent Codex review passed on final implementation commit
-`34201209bff6ccd15e9cf14e2d1a55e6afd2e466`. The required `focused-tests`,
-`v3-characterization`, and `full-suite` CI jobs passed on that implementation
-head in [Actions run 46222920295](https://github.com/longerian/auto-polymarket-trader/actions/runs/46222920295).
+Final-head independent review and CI outcomes are tracked on PR #579.
 
 This characterization does not grant registration, publication, scheduling,
 child-success, parent-finish, GREEN, approval or execution authority.

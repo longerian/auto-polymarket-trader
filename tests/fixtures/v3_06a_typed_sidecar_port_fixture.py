@@ -2458,6 +2458,10 @@ SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTION_TEXT = (
     "completion result minted by the completion service over proven "
     "durable facts"
 )
+SPAWN_COMPLETION_ENVELOPE_POLICY_PARENT_REJECTION_TEXT = (
+    "the child envelope policy requires the exact durable daily-review "
+    "sidecar parent DomainJob of the genuine completion's occurrence"
+)
 
 #: The fixed replay classification literal of the 06G safe tuple: the
 #: second executor execution returned the already durable outcome
@@ -4049,6 +4053,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     # Prefect result boundary.
                     import hashlib
                     import json
+                    from dataclasses import replace
                     from datetime import UTC, timedelta
 
                     from trader.application.sidecar_child_envelope_policy import (
@@ -4066,7 +4071,6 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         policy_specs = project_sidecar_child_job_specs(
                             completion_result
                         )
-                        policy_calls += 1
                         policy = derive_sidecar_child_envelope_policy(
                             completion_result, occurrence.parent_job
                         )
@@ -4074,9 +4078,9 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         replay_policy = derive_sidecar_child_envelope_policy(
                             replay_result, occurrence.parent_job
                         )
+                        policy_calls += 1
                         if (
-                            policy_calls != 2
-                            or policy != replay_policy
+                            policy != replay_policy
                             or policy.proof.payload != replay_policy.proof.payload
                             or policy.proof.sha256 != replay_policy.proof.sha256
                             or policy.policy_key != SIDECAR_CHILD_ENVELOPE_POLICY_KEY
@@ -4213,25 +4217,75 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                             policy.candidates[1].child_job_id
                         )
                         envelope_policy_fingerprint = policy.proof.sha256
-                    else:
+
+                        readback_before_rejection = repository.get(
+                            request["occurrence_id"]
+                        )
+                        if (
+                            readback_before_rejection is None
+                            or readback_before_rejection.parent_job
+                            != occurrence.parent_job
+                            or len(readback_before_rejection.checkpoints) != 4
+                            or readback_before_rejection.checkpoints[3]
+                            != completion_record
+                        ):
+                            raise ValueError(
+                                "the V3-06M parent-mismatch pre-readback "
+                                "does not retain the exact prefix-4 source"
+                            ) from None
+                        mismatched_parent = replace(
+                            occurrence.parent_job,
+                            identity=replace(
+                                occurrence.parent_job.identity,
+                                subject_id="v3-06m-mismatched-parent",
+                            ),
+                        )
+                        if (
+                            type(mismatched_parent) is not type(
+                                occurrence.parent_job
+                            )
+                            or mismatched_parent == occurrence.parent_job
+                            or mismatched_parent.identity.subject_type
+                            is not occurrence.parent_job.identity.subject_type
+                            or mismatched_parent.identity.job_type
+                            != occurrence.parent_job.identity.job_type
+                        ):
+                            raise ValueError(
+                                "the V3-06M rejection parent is not a distinct "
+                                "constructor-valid immutable snapshot"
+                            ) from None
+                        policy_calls += 1
                         try:
                             derive_sidecar_child_envelope_policy(
-                                completion_result, occurrence.parent_job
+                                completion_result, mismatched_parent
                             )
                         except SidecarChildEnvelopePolicyRejection as error:
                             if (
                                 str(error)
-                                != SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTION_TEXT
+                                != (
+                                    SPAWN_COMPLETION_ENVELOPE_POLICY_PARENT_REJECTION_TEXT
+                                )
+                                or error.__cause__ is not None
                             ):
                                 raise
                         else:
                             raise ValueError(
-                                "the V3-06M typed blocked completion "
-                                "unexpectedly derived candidates"
+                                "the V3-06M mismatched parent unexpectedly "
+                                "derived child candidates"
                             ) from None
-                        envelope_policy_classification = (
-                            SPAWN_COMPLETION_ENVELOPE_POLICY_REJECTED
+                        if policy_calls != 3:
+                            raise ValueError(
+                                "the V3-06M policy did not count its two "
+                                "source derivations and one parent rejection"
+                            ) from None
+                        readback_after_rejection = repository.get(
+                            request["occurrence_id"]
                         )
+                        if readback_after_rejection != readback_before_rejection:
+                            raise ValueError(
+                                "the V3-06M rejected parent source changed "
+                                "the durable parent/checkpoint facts"
+                            ) from None
                 projector_calls = 0
                 if accepted_completion_mode:
                     specs = project_sidecar_child_job_specs(

@@ -28212,13 +28212,13 @@ def test_v3_06m_spawn_completion_derives_two_child_envelopes(
     data_open_guard,
     repo_tree_sentinel,
 ) -> None:
-    """The genuine C4C2 replay source derives two pure d4c1 candidates.
+    """The genuine C4C2 source and replay derive two pure d4c1 candidates.
 
     Only fixed classifications, the two synthetic child job ids, and the
     policy fingerprint cross the Prefect result boundary. The policy's
     full proof and candidate evidence remain in the task process, while
-    the independent strict reader confirms the original parent and
-    sequence-4 source remain the only persisted job/checkpoint facts.
+    a typed rejection of a mismatched immutable parent leaves the genuine
+    parent and sequence-4 source unchanged for the independent strict reader.
     """
     if sys.platform != "linux":
         pytest.skip(
@@ -28246,49 +28246,6 @@ def test_v3_06m_spawn_completion_derives_two_child_envelopes(
             v3_db_path=v3_db_path,
             cleanup_proof=cleanup_proof,
             mode=_V3_06M_SCENARIO_MODE,
-            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
-            cycles=1,
-            expected_engine_processes=1,
-            expected_listener_refusals=1,
-        )
-    finally:
-        if cleanup_proof.root_released:
-            _remove_two_process_state_root(state_root)
-
-
-@requires_prefect_poc
-def test_v3_06m_blocked_completion_rejects_without_candidates_or_effects(
-    tmp_path,
-    data_open_guard,
-    repo_tree_sentinel,
-) -> None:
-    """A genuine typed blocked C4C2 source cannot derive candidates."""
-    if sys.platform != "linux":
-        pytest.skip(
-            "V3-06M Prefect blocked-envelope rejection is Linux-only "
-            "(requires sys.platform == 'linux'; got " + repr(sys.platform) + ")"
-        )
-    (
-        state_root,
-        isolated_cwd,
-        reader_cwd,
-        executor_start,
-        db_path,
-        v3_db_path,
-    ) = _v3_06a_scenario_root_setup(
-        tmp_path, "spawn-completion-envelope-policy-rejected-state-root"
-    )
-    cleanup_proof = _V3_05FCleanupProof()
-    try:
-        _run_v3_06a_typed_port_scenario(
-            state_root=state_root,
-            isolated_cwd=isolated_cwd,
-            reader_cwd=reader_cwd,
-            executor_start=executor_start,
-            db_path=db_path,
-            v3_db_path=v3_db_path,
-            cleanup_proof=cleanup_proof,
-            mode=_V3_06M_REJECTED_SCENARIO_MODE,
             expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
             cycles=1,
             expected_engine_processes=1,
