@@ -3,12 +3,12 @@
 - Date: 2026-11-29
 - Parent / semantic ledger: [#143](https://github.com/longerian/auto-polymarket-trader/issues/143) / [#181](https://github.com/longerian/auto-polymarket-trader/issues/181)
 - Base `v3` SHA: `6b7274c810cb4ef0f266b748c476a804fe8755c3`
-- Scope: one fixture-only loopback Prefect lifecycle, its focused test/readback, and this ADR
+- Scope: one fixture-only loopback Prefect lifecycle shared by the combined 06N/06O characterization, its focused test/readback, and this ADR
 - Production disposition: none; the frozen D4C2 application and persistence contracts are called unchanged
 
 ## Decision
 
-Add one accepted V3-06O mode to the existing 06A loopback Prefect lifecycle. Reuse the genuine 06N two-unit synthetic C4A/B/C/C4C2 sequence-4 completion and exact replay, fixed running parent, original claim/attempt facts, strict UTC registration fence, and matching d4c1 policy candidates. The scenario uses its own fresh private POSIX input-content root beneath its isolated temporary state root.
+Add one accepted V3-06O mode to the existing 06A loopback Prefect lifecycle, exercised through the existing 06N Prefect test as one combined characterization: the single one-cycle loopback API/Runner startup runs the O port path, which already executes the complete 06N publication sequence before the D4C2 registration steps, so the 06N publication and 06O registration acceptance facts share one lifecycle and no separate 06O lifecycle or test invocation exists. Reuse the genuine 06N two-unit synthetic C4A/B/C/C4C2 sequence-4 completion and exact replay, fixed running parent, original claim/attempt facts, strict UTC registration fence, and matching d4c1 policy candidates. The scenario uses its own fresh private POSIX input-content root beneath its isolated temporary state root.
 
 Within the same task process, the existing D4B2B2B publisher first commits exactly the preselected ordinal 1. The real `register_sidecar_child_jobs` D4C2 entry then receives that genuine completion, exact durable parent snapshot, freshly derived d4c1 policy, initialized root, and authorization copied from the existing test-owned claim tuple. Its existing read-only publication verifier returns the fixed typed missing-sibling rejection. Before/after counts prove the `jobs`, parent event, and v14 binding state is unchanged.
 
@@ -18,23 +18,23 @@ The scenario then commits ordinal 2 through the same publisher, strictly resolve
 
 The Prefect result adds only the fixed `registered` and `exact_replay` classifications plus the two synthetic child-job identifiers. It does not carry the claim token, source object, content bytes, content root path, input refs/digests, publication records, registration receipt, or binding evidence.
 
-A separate test-owned subprocess opens the same isolated V3 SQLite store through a `mode=ro` URI and `query_only`. It independently checks the complete two-row v14 binding set in ordinal order, matching child jobs and their canonical initial snapshots, blob digests, original shared registration time, zero child transition events, and exact table counts. It returns only the ordinals, synthetic child/binding identifiers, timestamp, and counts. The existing strict Prefect reader continues to prove the unchanged parent, event-derived job snapshot, and four-row sequence-4 prefix.
+A separate test-owned subprocess opens the same isolated V3 SQLite store through a `mode=ro` URI and `query_only`. Its embedded reader program is delivered over stdin (`python -`, the transport the shared 05F child-spawn helper pins), never as a single `-c` argv element capped by `MAX_ARG_STRLEN`; only the store path and the two synthetic child-job identifiers travel as argv. It independently checks the complete two-row v14 binding set in ordinal order, matching child jobs and their canonical initial snapshots, blob digests, original shared registration time, zero child transition events, and exact table counts. It returns only the ordinals, synthetic child/binding identifiers, timestamp, and counts. The existing strict Prefect reader continues to prove the unchanged parent, event-derived job snapshot, and four-row sequence-4 prefix.
 
 ## Boundaries
 
-This is characterization only. It changes no production module, D4C2 contract, schema, migration, scheduler, due selection, queue, child lifecycle, provider, collector, parent terminality, V2, live DB/data, cron, strategy, risk, research, approval, or trading behavior. It performs no child claim, run, renewal, sequence-5 append, collector action, or parent finish. The existing 06A–N no-registration assertions remain unchanged; only the new 06O mode expects its own two child jobs and bindings.
+This is characterization only. It changes no production module, D4C2 contract, schema, migration, scheduler, due selection, queue, child lifecycle, provider, collector, parent terminality, V2, live DB/data, cron, strategy, risk, research, approval, or trading behavior. It performs no child claim, run, renewal, sequence-5 append, collector action, or parent finish. The existing 06A–M no-registration assertions remain unchanged; only the one combined 06N/06O lifecycle expects its own two child jobs and bindings.
 
 ## Implementation and review
 
-Claude Code was invoked from the isolated branch checkout with the operator-configured GLM. It explicitly reported the five-hour quota exhausted (`429`) before editing; that unique process exited without changing files. Under the pre-authorized fallback, Codex implemented the scoped fixture/test/ADR changes in the same independent clone. Independent Codex review returned PASS for implementation commit `2b14abffcae602a3aa6c46d9e4791742f5427e8e` against base `6b7274c810cb4ef0f266b748c476a804fe8755c3`, with no required changes. The reviewer checked the complete diff and validation evidence read-only.
+Claude Code was invoked first from the isolated branch checkout with the operator-configured GLM. It explicitly reported its five-hour quota exhausted (`429`) before editing, so Codex implemented the initial fixture/test/ADR change under the pre-authorized fallback. Independent Codex review passed for implementation commit `2b14abffcae602a3aa6c46d9e4791742f5427e8e` against base `6b7274c810cb4ef0f266b748c476a804fe8755c3`. Subsequent same-head CI found the embedded reader still used capped `-c` argv transport and the focused job hit its 35-minute limit. After the stated quota reset, Claude Code applied the scoped correction in this checkout: stdin reader transport and one shared 06N/06O Prefect lifecycle. The corrected-form exact-head review remains pending.
 
 ## Validation
 
 On Ubuntu 24.04 / Python 3.12.3 with the declared Prefect extra installed outside the checkout:
 
-- The focused Linux run passed all six cases (the 06O one-cycle Prefect scenario plus adapter-signature, repo-open allowlist, and fixture-boundary checks): `6 passed in 63.48s`.
+- The precise stdin-transport guard, combined 06N/06O Prefect scenario, and five adapter / fixture boundary checks passed: `7 passed in 44.75s` (wall clock `45.68s`).
 - Ruff passed on both changed Python files.
-- `py_compile` passed for both changed Python files.
-- `git diff --cached --check` passed.
+- `py_compile` passed on both changed Python files.
+- `git diff --check` passed.
 
-No broad local suite was run.
+The prior 06N-only focused CI run `46254387272` passed 580 tests in `32m32s` against the same configured 35-minute job budget, leaving `2m28s` of job-time headroom. The corrected form collects 580 focused tests, matching the prior passing run, and shares the 06N loopback API/Runner startup with 06O instead of adding another scenario lifecycle. The pre-correction 06O run `46266319647` was cancelled at the 35-minute limit at 86% progress; its full-suite failure and the corrected stdin path are recorded above. The corrected exact-head CI rerun is required before merge.

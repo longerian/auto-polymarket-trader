@@ -28788,30 +28788,42 @@ def test_v3_06m_spawn_completion_derives_two_child_envelopes(
 
 
 @requires_prefect_poc
-def test_v3_06n_spawn_completion_publishes_one_child_input(
+def test_v3_06n_06o_prefect_publishes_and_registers_child_batch(
     tmp_path,
     data_open_guard,
     repo_tree_sentinel,
 ) -> None:
-    """The genuine C4C2 source publishes one unit's child input durably.
+    """One combined lifecycle publishes the inputs, then registers the batch.
 
     In the same task process that owns the genuine two-unit sequence-4
-    completion and its exact same-request C4C2 replay, the unchanged
-    real publication boundary initializes one fixture-fresh private
-    POSIX root beneath the scenario's temporary root, publishes the one
-    preselected fixed ordinal, exactly replays the identical request,
-    proves the strict D3B derivation/resolution and the other unit's
-    typed absence, rejects one controlled invalid integer ordinal with
-    zero filesystem writes, and leaves the source-bound candidates'
-    publication label explicitly unverified. Only fixed classifications
-    and the fixed ordinal cross the Prefect result boundary; the parent
-    and sequence-4 checkpoint stay byte-for-byte unchanged for the
-    independent strict reader, with no child job, binding, schedule,
-    claim, or sequence-5 effect anywhere.
+    completion and its exact same-request C4C2 replay, the combined
+    one-cycle 06O port path first executes the complete 06N
+    publication sequence — the unchanged real publication boundary
+    initializes one fixture-fresh private POSIX root beneath the
+    scenario's temporary root, publishes the one preselected fixed
+    ordinal, exactly replays the identical request, proves the strict
+    D3B derivation/resolution and the other unit's typed absence,
+    rejects one controlled invalid integer ordinal with zero
+    filesystem writes, and leaves the source-bound candidates'
+    publication label explicitly unverified — then exercises the
+    unchanged real D4C2 registration entry over the same root: the
+    partial one-published-ordinal batch is rejected with the jobs,
+    parent event, and binding counts unchanged, the missing sibling's
+    input commits through the same publisher, and the complete
+    two-unit batch registers exactly two initially scheduled child
+    jobs before the identical request replays exactly. Only fixed
+    classifications, the fixed ordinal, and the two synthetic
+    child-job ids cross the Prefect result boundary; the parent and
+    sequence-4 checkpoint stay byte-for-byte unchanged for the
+    independent strict readers, with no schedule, claim, or
+    sequence-5 effect anywhere, and one separate read-only SQLite
+    subprocess independently re-reads the two ordered child bindings
+    and their initial child jobs.
     """
     if sys.platform != "linux":
         pytest.skip(
-            "V3-06N Prefect child input publication is Linux-only "
+            "V3-06N/06O Prefect child input publication and child "
+            "registration are Linux-only "
             "(requires sys.platform == 'linux'; got "
             + repr(sys.platform)
             + ")"
@@ -28824,11 +28836,11 @@ def test_v3_06n_spawn_completion_publishes_one_child_input(
         db_path,
         v3_db_path,
     ) = _v3_06a_scenario_root_setup(
-        tmp_path, "spawn-completion-input-publication-state-root"
+        tmp_path, "spawn-completion-child-registration-state-root"
     )
     cleanup_proof = _V3_05FCleanupProof()
     try:
-        _run_v3_06a_typed_port_scenario(
+        scenario = _run_v3_06a_typed_port_scenario(
             state_root=state_root,
             isolated_cwd=isolated_cwd,
             reader_cwd=reader_cwd,
@@ -28836,12 +28848,43 @@ def test_v3_06n_spawn_completion_publishes_one_child_input(
             db_path=db_path,
             v3_db_path=v3_db_path,
             cleanup_proof=cleanup_proof,
-            mode=_V3_06N_SCENARIO_MODE,
+            mode=_V3_06O_SCENARIO_MODE,
             expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
             cycles=1,
             expected_engine_processes=1,
             expected_listener_refusals=1,
         )
+        publication = scenario["executor"][
+            "spawn_completion_input_publication_observation"
+        ]
+        assert set(publication) == _V3_06N_PUBLICATION_OBSERVATION_KEYS
+        assert publication["publication_classification"] == (
+            _V3_06N_PUBLISHED
+        )
+        assert publication["unit_ordinal"] == _V3_06N_UNIT_ORDINAL
+        observation = scenario["executor"][
+            "spawn_completion_child_registration_observation"
+        ]
+        assert set(observation) == {
+            "registration_classification",
+            "replay_classification",
+            "first_child_job_id",
+            "second_child_job_id",
+        }
+        assert observation["registration_classification"] == "registered"
+        assert observation["replay_classification"] == "exact_replay"
+        assert observation["first_child_job_id"] != observation[
+            "second_child_job_id"
+        ]
+        strict = _v3_06o_strict_registration_read(
+            db_path=v3_db_path,
+            reader_cwd=reader_cwd,
+            child_job_ids=(
+                observation["first_child_job_id"],
+                observation["second_child_job_id"],
+            ),
+        )
+        assert strict["counts"] == [3, 2, 2]
     finally:
         if cleanup_proof.root_released:
             _remove_two_process_state_root(state_root)
@@ -28850,7 +28893,14 @@ def test_v3_06n_spawn_completion_publishes_one_child_input(
 def _v3_06o_strict_registration_read(
     *, db_path: Path, reader_cwd: Path, child_job_ids: tuple[str, str]
 ) -> dict:
-    """Reopen the fixture store in an independent SQLite read-only process."""
+    """Reopen the fixture store in an independent SQLite read-only process.
+
+    The reader program travels on stdin (``python -``) exactly like the
+    shared 05F child-spawn transport: one ``-c`` argv element is capped
+    by the kernel's MAX_ARG_STRLEN, while the same program text read
+    from stdin keeps identical child semantics with no per-argument
+    ceiling.
+    """
 
     source = r"""
 import hashlib, json, sqlite3, sys
@@ -29014,7 +29064,8 @@ finally:
     conn.close()
 """
     completed = subprocess.run(
-        [sys.executable, "-c", source, str(db_path), *child_job_ids],
+        [sys.executable, "-", str(db_path), *child_job_ids],
+        input=source,
         cwd=str(reader_cwd),
         capture_output=True,
         text=True,
@@ -29032,75 +29083,6 @@ finally:
     assert len(result["binding_ids"]) == 2
     assert result["counts"] == [3, 2, 2]
     return result
-
-
-@requires_prefect_poc
-def test_v3_06o_prefect_registers_and_replays_the_complete_child_batch(
-    tmp_path,
-    data_open_guard,
-    repo_tree_sentinel,
-) -> None:
-    """One real Prefect lifecycle characterizes D4C2 all-unit registration."""
-
-    if sys.platform != "linux":
-        pytest.skip(
-            "V3-06O D4C2 Prefect registration is Linux-only "
-            "(requires sys.platform == 'linux'; got "
-            + repr(sys.platform)
-            + ")"
-        )
-    (
-        state_root,
-        isolated_cwd,
-        reader_cwd,
-        executor_start,
-        db_path,
-        v3_db_path,
-    ) = _v3_06a_scenario_root_setup(
-        tmp_path, "spawn-completion-child-registration-state-root"
-    )
-    cleanup_proof = _V3_05FCleanupProof()
-    try:
-        scenario = _run_v3_06a_typed_port_scenario(
-            state_root=state_root,
-            isolated_cwd=isolated_cwd,
-            reader_cwd=reader_cwd,
-            executor_start=executor_start,
-            db_path=db_path,
-            v3_db_path=v3_db_path,
-            cleanup_proof=cleanup_proof,
-            mode=_V3_06O_SCENARIO_MODE,
-            expected_terminal_state_type=_V3_06A_TERMINAL_STATE_TYPE,
-            cycles=1,
-            expected_engine_processes=1,
-            expected_listener_refusals=1,
-        )
-        observation = scenario["executor"][
-            "spawn_completion_child_registration_observation"
-        ]
-        assert set(observation) == {
-            "registration_classification",
-            "replay_classification",
-            "first_child_job_id",
-            "second_child_job_id",
-        }
-        assert observation["registration_classification"] == "registered"
-        assert observation["replay_classification"] == "exact_replay"
-        assert observation["first_child_job_id"] != observation[
-            "second_child_job_id"
-        ]
-        strict = _v3_06o_strict_registration_read(
-            db_path=v3_db_path,
-            reader_cwd=reader_cwd,
-            child_job_ids=(
-                observation["first_child_job_id"],
-                observation["second_child_job_id"],
-            ),
-        )
-        assert strict["counts"] == [3, 2, 2]
-    finally:
-        if cleanup_proof.root_released:
-            _remove_two_process_state_root(state_root)
 
 
 @requires_prefect_poc
