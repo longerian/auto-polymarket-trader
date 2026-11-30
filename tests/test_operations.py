@@ -3693,7 +3693,7 @@ def _issue57_insert_execution_approval(storage, workflow_id):
     with storage.transaction() as conn:
         conn.execute(
             """
-            INSERT INTO markets(
+            INSERT OR IGNORE INTO markets(
                 market_id, event_id, league, title, starts_at, rules,
                 rules_verified, neg_risk, payload_json
             ) VALUES ('market-1','event-1','epl','match','2026-07-20T00:00:00Z',
@@ -3702,13 +3702,14 @@ def _issue57_insert_execution_approval(storage, workflow_id):
         )
         conn.execute(
             """
-            INSERT INTO research_runs(id, market_id, phase, created_at, assessment_json)
-            VALUES ('r-issue57','market-1','T2','2026-07-20T00:00:00Z','{}')
+            INSERT OR IGNORE INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES ('r-issue57','market-1','T2','2026-07-20T00:00:00Z','{}')
             """
         )
         conn.execute(
             """
-            INSERT INTO strategies(
+            INSERT OR IGNORE INTO strategies(
                 id, research_id, market_id, mode, is_baseline, status,
                 valid_until, payload_json
             ) VALUES ('strategy-m001','r-issue57','market-1','conservative',0,
@@ -5704,4 +5705,228 @@ def test_issue54_schema_invalid_staging_keeps_candidate_resumable(tmp_path):
     resumed_view = service.scan_batch_view(created.workflow_id, now=NOW)
     assert "m002" not in resumed_view.completed_keys
     assert "m002" in resumed_view.batch_keys
+    storage.close()
+
+
+# ── Issue #589: stale-with-evidence bulk retire ──
+
+
+def _issue589_service(tmp_path):
+    storage = Storage.open(tmp_path / "trader.db")
+    storage.initialize()
+    operations = OperationsStorage(storage)
+    actions = FakeActions(tmp_path / "runs", candidates=())
+    service = DailyOperationsService(operations, actions)
+    return storage, operations, actions, service
+
+
+def _issue589_stale_workflow(operations, workflow_id, *, status, stage, updated_at):
+    operations.create_workflow(workflow_id, WorkflowSource.AUTOMATION, NOW)
+    if isinstance(updated_at, str):
+        updated_at = datetime.fromisoformat(updated_at.replace("Z", "+00:00"))
+    _issue57_forge_state(
+        operations, workflow_id, status=status, stage=stage, updated_at=updated_at
+    )
+
+
+def _issue589_insert_evidence_approval(storage, workflow_id, *, status):
+    with storage.transaction() as conn:
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES ('market-1','event-1','epl','match','2026-07-20T00:00:00Z',
+                      '90 minutes',1,0,'{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES ('r-issue589','market-1','T2','2026-07-20T00:00:00Z','{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT OR IGNORE INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json
+            ) VALUES ('strategy-issue589','r-issue589','market-1','conservative',0,
+                      'executed','2026-07-21T00:00:00Z','{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO execution_approvals(
+                workflow_id, strategy_id, fingerprint, phrase, status,
+                approved_at
+            ) VALUES (?, 'strategy-issue589', ?, 'approve the current strategy',
+                      ?, ?)
+            """,
+            (
+                workflow_id,
+                "a" * 64,
+                status,
+                NOW.isoformat().replace("+00:00", "Z"),
+            ),
+        )
+
+
+
+def test_issue589_stale_with_evidence_workflow_is_bulk_retired(tmp_path):
+    """Requirement 1: a TTL-overdue non-terminal workflow carrying
+    consumed/invalidated execution evidence is bulk-retired to
+    COMPLETED with the bulk-marked terminal reason and audit evidence."""
+    storage, operations, actions, service = _issue589_service(tmp_path)
+    stale_stamp = (NOW - timedelta(days=10)).isoformat().replace("+00:00", "Z")
+    stale_id = "wf-issue589-stale"
+    _issue589_stale_workflow(
+        operations, stale_id,
+        status="waiting", stage="awaiting_trade_approval",
+        updated_at=stale_stamp,
+    )
+    _issue589_insert_evidence_approval(storage, stale_id, status="consumed")
+
+    late = NOW + timedelta(days=3)
+    dry = service.retire_stale_with_evidence(late, dry_run=True)
+    assert [p.workflow_id for p in dry.proposals] == [stale_id]
+    assert dry.applied == ()
+    assert dry.proposals[0].terminal_reason == (
+        "workflow_retired_stale_with_evidence_bulk"
+    )
+    assert dry.proposals[0].evidence["execution_evidence_statuses"] == [
+        "consumed"
+    ]
+    assert dry.proposals[0].evidence["bulk_marker"] == (
+        "issue589_stale_with_evidence_bulk"
+    )
+    # Dry-run mutates nothing.
+    assert operations.load_workflow(stale_id).status is WorkflowStatus.WAITING
+
+    applied = service.retire_stale_with_evidence(late)
+    assert [p.workflow_id for p in applied.applied] == [stale_id]
+    persisted = operations.load_workflow(stale_id)
+    assert persisted.status is WorkflowStatus.COMPLETED
+    assert persisted.stage is WorkflowStage.COMPLETED
+    assert persisted.pending_action is None
+    closures = _issue57_audit_events(storage, "workflow_lifecycle_closed")
+    assert len(closures) == 1
+    payload = json.loads(str(closures[0]["payload_json"]))
+    assert payload["terminal_reason"] == (
+        "workflow_retired_stale_with_evidence_bulk"
+    )
+    assert payload["bulk_retire"] is True
+    assert payload["evidence"]["approval_statuses"] == ["consumed"]
+    storage.close()
+
+
+def test_issue589_recently_active_row_is_never_bulk_retired(tmp_path):
+    """Requirement 2 (hard guard): a workflow updated within the last
+    7 days is skipped even when it carries execution evidence; exactly
+    at the guard boundary it becomes eligible."""
+    storage, operations, actions, service = _issue589_service(tmp_path)
+    recent_id = "wf-issue589-recent"
+    _issue589_stale_workflow(
+        operations, recent_id,
+        status="active", stage="awaiting_trade_approval",
+        updated_at=(NOW - timedelta(days=6)).isoformat().replace("+00:00", "Z"),
+    )
+    _issue589_insert_evidence_approval(storage, recent_id, status="consumed")
+
+    report = service.retire_stale_with_evidence(NOW)
+    assert report.proposals == ()
+    assert report.applied == ()
+    assert [skip.reason for skip in report.skipped] == [
+        "workflow_recently_active"
+    ]
+    assert operations.load_workflow(recent_id).status is WorkflowStatus.ACTIVE
+
+    # Boundary: exactly guard_seconds old becomes eligible.
+    boundary_id = "wf-issue589-boundary"
+    boundary_stamp = (NOW - timedelta(days=7)).isoformat().replace(
+        "+00:00", "Z"
+    )
+    _issue589_stale_workflow(
+        operations, boundary_id,
+        status="waiting", stage="awaiting_trade_approval",
+        updated_at=boundary_stamp,
+    )
+    _issue589_insert_evidence_approval(storage, boundary_id, status="invalidated")
+    report = service.retire_stale_with_evidence(NOW)
+    assert [p.workflow_id for p in report.applied] == [boundary_id]
+    assert (
+        operations.load_workflow(boundary_id).status is WorkflowStatus.COMPLETED
+    )
+    storage.close()
+
+
+
+def test_issue589_bulk_retire_is_idempotent_and_reports_stats_impact(tmp_path):
+    """Requirement 3+4: repeated apply never double-lands audit rows, and
+    the report carries the before/after statistics denominator summary."""
+    storage, operations, actions, service = _issue589_service(tmp_path)
+    stale_stamp = (NOW - timedelta(days=9)).isoformat().replace("+00:00", "Z")
+    a_id = "wf-issue589-idem-a"
+    b_id = "wf-issue589-idem-b"
+    for wf in (a_id, b_id):
+        _issue589_stale_workflow(
+            operations, wf,
+            status="waiting", stage="awaiting_trade_approval",
+            updated_at=stale_stamp,
+        )
+        _issue589_insert_evidence_approval(storage, wf, status="consumed")
+
+    late = NOW + timedelta(days=1)
+    first = service.retire_stale_with_evidence(late)
+    assert [p.workflow_id for p in first.applied] == [a_id, b_id]
+    assert first.stats_impact["non_terminal_before"] == 2
+    assert first.stats_impact["non_terminal_after"] == 0
+    assert first.stats_impact["retired_count"] == 2
+    assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 2
+
+    # Re-run: nothing left to do, no duplicate audit rows.
+    repeat = service.retire_stale_with_evidence(late)
+    assert repeat.proposals == ()
+    assert repeat.applied == ()
+    assert repeat.stats_impact["non_terminal_before"] == 0
+    assert repeat.stats_impact["non_terminal_after"] == 0
+    assert len(_issue57_audit_events(storage, "workflow_lifecycle_closed")) == 2
+    storage.close()
+
+
+def test_issue589_no_evidence_and_normal_active_rows_are_untouched(tmp_path):
+    """Requirement 2: rows WITHOUT consumed/invalidated evidence (bare
+    'approved' or no approvals at all) are never closed by the bulk
+    pass; they stay owned by the ordinary #57 reconcile path."""
+    storage, operations, actions, service = _issue589_service(tmp_path)
+    stale_stamp = (NOW - timedelta(days=10)).isoformat().replace("+00:00", "Z")
+    approved_only_id = "wf-issue589-approved-only"
+    _issue589_stale_workflow(
+        operations, approved_only_id,
+        status="waiting", stage="awaiting_trade_approval",
+        updated_at=stale_stamp,
+    )
+    _issue589_insert_evidence_approval(
+        storage, approved_only_id, status="approved"
+    )
+    plain_stale_id = "wf-issue589-plain"
+    _issue589_stale_workflow(
+        operations, plain_stale_id,
+        status="blocked", stage="syncing", updated_at=stale_stamp,
+    )
+
+    late = NOW + timedelta(days=1)
+    report = service.retire_stale_with_evidence(late)
+    assert report.proposals == ()
+    assert report.applied == ()
+    assert report.skipped == ()
+    assert (
+        operations.load_workflow(approved_only_id).status
+        is WorkflowStatus.WAITING
+    )
+    assert operations.load_workflow(plain_stale_id).status is (
+        WorkflowStatus.BLOCKED
+    )
+    assert _issue57_audit_events(storage, "workflow_lifecycle_closed") == []
     storage.close()

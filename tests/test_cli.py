@@ -1858,3 +1858,153 @@ def test_issue54_window_closed_supersedes_stale_in_flight_marker(
     assert closed["in_flight"] is None
     assert closed["in_flight_keys"] == []
     assert closed["remaining_keys"] == ["m002"]
+
+
+# ── Issue #589: CLI --stale-with-evidence bulk retire mode ──
+
+
+def test_issue589_cli_stale_with_evidence_dry_run_then_apply(tmp_path, capsys):
+    """The --stale-with-evidence flag dispatches into the #589 bulk
+    retire mode: dry-run lists the stale-with-evidence proposal and the
+    stats-impact summary without mutating; apply closes it; a second
+    apply is a no-op (idempotent)."""
+    import json
+
+    from trader.cli import CodexTraderApp, main
+    from trader.operations_models import WorkflowSource
+    from trader.operations_storage import OperationsStorage
+
+    now = datetime(2026, 11, 30, 12, tzinfo=UTC)
+    stale_stamp = (now - timedelta(days=10)).isoformat().replace(
+        "+00:00", "Z"
+    )
+    app = CodexTraderApp(
+        config_path=_minimal_trader_config(tmp_path),
+        db_path=tmp_path / "trader.db",
+    )
+    operations = OperationsStorage(app.storage)
+    stale_id = "wf-issue589-cli"
+    operations.create_workflow(stale_id, WorkflowSource.AUTOMATION, now)
+    with app.storage.transaction() as conn:
+        conn.execute(
+            "UPDATE workflow_runs SET status = ?, stage = ?, updated_at = ? "
+            "WHERE id = ?",
+            ("waiting", "awaiting_trade_approval", stale_stamp, stale_id),
+        )
+        conn.execute(
+            """
+            INSERT INTO markets(
+                market_id, event_id, league, title, starts_at, rules,
+                rules_verified, neg_risk, payload_json
+            ) VALUES ('market-1','event-1','epl','match','2026-07-20T00:00:00Z',
+                      '90 minutes',1,0,'{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO research_runs(
+                id, market_id, phase, created_at, assessment_json
+            ) VALUES ('r-issue589','market-1','T2','2026-07-20T00:00:00Z','{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO strategies(
+                id, research_id, market_id, mode, is_baseline, status,
+                valid_until, payload_json
+            ) VALUES ('strategy-issue589','r-issue589','market-1','conservative',0,
+                      'executed','2026-07-21T00:00:00Z','{}')
+            """
+        )
+        conn.execute(
+            """
+            INSERT INTO execution_approvals(
+                workflow_id, strategy_id, fingerprint, phrase, status,
+                approved_at
+            ) VALUES (?, 'strategy-issue589', ?, 'approve the current strategy',
+                      'consumed', ?)
+            """,
+            (stale_id, "a" * 64, stale_stamp),
+        )
+
+    # Dry-run: the bulk proposal + stats impact are listed, nothing mutated.
+    assert main(
+        ["lifecycle-reconcile", "--stale-with-evidence", "--dry-run"], app=app
+    ) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["command"] == "lifecycle-reconcile"
+    assert payload["mode"] == "dry-run"
+    assert payload["remote_writes_allowed"] is False
+    assert [row["workflow_id"] for row in payload["proposals"]] == [stale_id]
+    assert payload["proposals"][0]["terminal_reason"] == (
+        "workflow_retired_stale_with_evidence_bulk"
+    )
+    assert payload["proposals"][0]["evidence"]["bulk_marker"] == (
+        "issue589_stale_with_evidence_bulk"
+    )
+    assert payload["stats_impact"]["non_terminal_before"] == 1
+    assert payload["stats_impact"]["retired_count"] == 1
+    assert app.storage.conn.execute(
+        "SELECT status FROM workflow_runs WHERE id = ?", (stale_id,)
+    ).fetchone()["status"] == "waiting"
+
+    # Apply: exactly the proposed closure happens.
+    assert main(
+        ["lifecycle-reconcile", "--stale-with-evidence", "--apply"], app=app
+    ) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["mode"] == "apply"
+    assert [row["workflow_id"] for row in payload["applied"]] == [stale_id]
+    assert payload["stats_impact"]["non_terminal_before"] == 1
+    assert payload["stats_impact"]["non_terminal_after"] == 0
+    assert payload["stats_impact"]["retired_count"] == 1
+    assert app.storage.conn.execute(
+        "SELECT status FROM workflow_runs WHERE id = ?", (stale_id,)
+    ).fetchone()["status"] == "completed"
+    closures = app.storage.conn.execute(
+        "SELECT payload_json FROM audit_events "
+        "WHERE kind = 'workflow_lifecycle_closed'"
+    ).fetchall()
+    assert len(closures) == 1
+    closed = json.loads(str(closures[0]["payload_json"]))
+    assert closed["terminal_reason"] == (
+        "workflow_retired_stale_with_evidence_bulk"
+    )
+    assert closed["bulk_retire"] is True
+
+    # Repeated apply: no-op, no duplicate audit rows.
+    assert main(
+        ["lifecycle-reconcile", "--stale-with-evidence", "--apply"], app=app
+    ) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["proposals"] == []
+    assert payload["applied"] == []
+    assert app.storage.conn.execute(
+        "SELECT COUNT(*) FROM audit_events "
+        "WHERE kind = 'workflow_lifecycle_closed'"
+    ).fetchone()[0] == 1
+
+
+def test_issue589_cli_stale_with_evidence_still_requires_one_mode(capsys):
+    """Mode validation applies in bulk mode too: neither or both of
+    --dry-run/--apply is rejected before dispatch."""
+    from trader.cli import main
+
+    class FakeBulkCliApp:
+        def lifecycle_reconcile(self, **kwargs):
+            raise AssertionError("mode validation must reject before dispatch")
+
+    app = FakeBulkCliApp()
+    assert main(
+        ["lifecycle-reconcile", "--stale-with-evidence"], app=app
+    ) == 2
+    assert main(
+        [
+            "lifecycle-reconcile",
+            "--stale-with-evidence",
+            "--dry-run",
+            "--apply",
+        ],
+        app=app,
+    ) == 2
+    assert "request rejected" in capsys.readouterr().err
