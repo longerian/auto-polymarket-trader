@@ -5060,14 +5060,12 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         "exact_replay",
                     )
 
-                # The zero-effect proof over the durable V3 store: the
-                # publication steps added no port call through either
-                # C4C2 counting source, no provider call, and no
-                # durable change — the four-row prefix with its
-                # committed sequence-4 record and the parent facts
-                # stay exactly as the C4C2 calls left them, so no
-                # sequence-5 row, child job, binding, schedule, lease,
-                # or claim exists anywhere.
+                # The publication steps add no port call through either
+                # C4C2 counting source and no provider call. The
+                # four-row prefix, committed sequence-4 record, and
+                # parent facts stay unchanged. The combined 06O/06P path
+                # has only the fixed selected child's claim and START;
+                # it adds no sequence-5 parent effect.
                 publication_readback = repository.get(
                     request["occurrence_id"]
                 )
