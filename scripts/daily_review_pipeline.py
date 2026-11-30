@@ -144,6 +144,24 @@ DEFAULT_REVIEWS_DIR = (
 )
 DEFAULT_HINDSIGHT_DIR = PROJECT_ROOT / "memory" / "data-assets" / "hindsight-gaps"
 
+#: Issue #595: the *runtime* hindsight zone. ``data/hindsight-gaps`` is the
+#: authoritative zone the staging lifecycle / delegations ledger write into
+#: (both git-ignored). ``memory/data-assets/hindsight-gaps`` is only the
+#: backup mirror synced by ``backup_memory.sh`` (rsync --delete from
+#: ``data/``). Before #595 the checkpoint sync wrote registration/migration
+#: state **only** into the mirror copy, so the very next backup rsync
+#: clobbered it back to the stale runtime copy — registrations silently
+#: vanished (the 2026-11-08 five-market batch: state.json mtime on the
+#: runtime copy stayed 2026-11-07 21:13 while the 11-08 report claimed the
+#: five were registered). The pipeline now mirrors state.json writes into
+#: the runtime zone as well so both copies advance together.
+RUNTIME_HINDSIGHT_DIR = PROJECT_ROOT / "data" / "hindsight-gaps"
+
+#: Issue #595: bounded lookback (Beijing days, inclusive of the review day)
+#: for the miss-registration rescan. 14 days covers cron outages and
+#: post-21:00 settles while keeping the scan deterministic and cheap.
+HINDSIGHT_REGISTER_LOOKBACK_DAYS = 14
+
 EXIT_OK = 0
 EXIT_INPUT_ERROR = 2
 EXIT_DB_ERROR = 3
@@ -192,6 +210,71 @@ def _ro_connect(db_path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(uri, uri=True)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def _runtime_hindsight_dir_for(hindsight_dir: Path) -> Path:
+    """#595: resolve the runtime hindsight zone for a given sync target.
+
+    In production the sync target (``--hindsight-dir`` / mirror zone) is
+    ``memory/data-assets/hindsight-gaps`` and the runtime zone is the
+    repo-root ``data/hindsight-gaps``. In tests the target is a tmp_path,
+    so the runtime zone is derived as the sibling ``data/hindsight-gaps``
+    under the tmp root (the same two-zone layout the tests construct)."""
+    target = Path(hindsight_dir).resolve()
+    if target == RUNTIME_HINDSIGHT_DIR.resolve():
+        # sync already targets the runtime zone: no mirror needed
+        return target
+    if target == DEFAULT_HINDSIGHT_DIR.resolve():
+        return RUNTIME_HINDSIGHT_DIR
+    # tmp_path layout: <tmp>/hindsight-gaps (or mirror copy) with runtime
+    # zone at <tmp>/data/hindsight-gaps
+    return target.parent / "data" / "hindsight-gaps"
+
+
+def query_backlog_settlements(
+    conn: sqlite3.Connection, since_utc: str, end_utc: str
+) -> list[dict[str, Any]]:
+    """Issue #595: registration-scan settlements in [since_utc, end_utc).
+
+    The #436 registration only ever saw the run's own Beijing day window,
+    so decision misses resolved on a day whose 21:00 run did not execute
+    (e.g. 2026-11-26) or resolved after the 21:00 run on the settlement
+    day were silently never registered into the hindsight checkpoint and
+    never drained. This rescan covers a bounded lookback
+    (``HINDSIGHT_REGISTER_LOOKBACK_DAYS``); registration is then
+    deduplicated by ``hindsight_checkpoint_sync.sync`` against
+    already-registered market_ids (pending ∪ analyzed), so the overlap
+    with the day window is harmless and idempotent.
+    """
+    sql = """
+    SELECT strategy_results.strategy_id,
+           strategy_results.market_id,
+           strategy_results.resolved_at,
+           strategy_results.winning_outcome,
+           strategy_results.decision_hit,
+           strategy_results.execution_status,
+           strategy_results.realized_pnl,
+           markets.title AS market_title
+    FROM strategy_results
+    LEFT JOIN markets ON markets.market_id = strategy_results.market_id
+    WHERE julianday(strategy_results.resolved_at) >= julianday(?)
+      AND julianday(strategy_results.resolved_at) < julianday(?)
+    ORDER BY strategy_results.resolved_at, strategy_results.strategy_id
+    """
+    rows = conn.execute(sql, (since_utc, end_utc)).fetchall()
+    return [
+        {
+            "strategy_id": row["strategy_id"],
+            "market_id": row["market_id"],
+            "resolved_at": row["resolved_at"],
+            "winning_outcome": row["winning_outcome"],
+            "decision_hit": int(bool(row["decision_hit"])),
+            "execution_status": row["execution_status"],
+            "realized_pnl": row["realized_pnl"],
+            "market_title": row["market_title"],
+        }
+        for row in rows
+    ]
 
 
 def query_day_settlements(
@@ -852,12 +935,63 @@ def run_pipeline(args: argparse.Namespace) -> tuple[str, dict[str, Any]]:
         # 时零写入并结构化报告，不阻塞结算统计）。pipeline --dry-run 时
         # 同步亦为 dry-run（零写入），只预览将要发生的变更。
         misses = [r for r in day_rows if not r["decision_hit"]]
+        # #595 注册回看：#436 只扫当日窗口——run 缺席日（如 2026-11-26）
+        # 结算的 miss、或结算日 21:00 run 之后才 resolve 的 miss（如
+        # 2026-11-28 23:15）从未被注册、从未被 drain。现以有界回看窗口
+        # 重扫（与当日窗口重叠部分由 sync 的 known_ids 去重，幂等）。
+        try:
+            lookback_start_dt = datetime.strptime(
+                args.date, "%Y-%m-%d"
+            ).replace(tzinfo=TZ) - timedelta(
+                days=HINDSIGHT_REGISTER_LOOKBACK_DAYS - 1
+            )
+            lookback_start_utc = (
+                lookback_start_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            )
+        except (ValueError, TypeError):
+            lookback_start_utc = start_utc
+        if want_stats and lookback_start_utc < start_utc:
+            _scan_conn = _ro_connect(db_path)
+            try:
+                backlog_rows = query_backlog_settlements(
+                    _scan_conn, lookback_start_utc, end_utc
+                )
+            finally:
+                _scan_conn.close()
+            for r in backlog_rows:
+                if not r["decision_hit"] and r not in misses:
+                    misses.append(r)
         sync_info = hindsight_checkpoint_sync.sync(
             Path(args.hindsight_dir),
             misses,
             review_date=args.date,
             apply=not args.dry_run,
         )
+        # #595 双区镜像写：sync 默认只写 mirror 区（memory/data-assets），
+        # 而运行时区（data/hindsight-gaps）从不变更 → 下一次
+        # backup_memory.sh rsync --delete 会把 mirror 打回陈旧副本，
+        # 注册静默消失（11-08 五场即此事故，state.json mtime 停在
+        # 11-07 21:13 是直接证据）。修复：当运行时区存在且与 sync 目标
+        # 不同目录时，把同一份写镜像到运行时区，保证两副本同进同退。
+        runtime_dir = _runtime_hindsight_dir_for(args.hindsight_dir)
+        mirror_dir = Path(args.hindsight_dir).resolve()
+        if (
+            sync_info.get("status") == "OK"
+            and sync_info.get("written")
+            and runtime_dir.is_dir()
+            and runtime_dir.resolve() != mirror_dir
+        ):
+            try:
+                runtime_state = runtime_dir / "state.json"
+                runtime_state.write_text(
+                    (Path(args.hindsight_dir) / "state.json").read_text(
+                        encoding="utf-8"
+                    ),
+                    encoding="utf-8",
+                )
+                sync_info["runtime_mirror_written"] = str(runtime_state)
+            except OSError as exc:
+                sync_info["runtime_mirror_error"] = str(exc)
         if sync_info.get("status") not in ("OK", "STATE_ERROR") or (
             sync_info.get("registered") or sync_info.get("migrated")
         ):
