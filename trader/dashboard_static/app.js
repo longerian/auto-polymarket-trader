@@ -141,6 +141,36 @@ let activeRequest = null;
 // #551 judge：声明提前避免 TDZ（renderCurrentRoute 启动调用早于原声明位置）
 let judgeIndexCache = { at: 0, byMarket: null };
 let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
+// #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
+let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
+let delegationsPageState = { offset: 0, limit: 50 };
+
+const AUTOMATION_STATUS_COPY = {
+  scheduled: "已排期",
+  running: "运行中",
+  completed: "已完成",
+  failed: "失败",
+  missed: "未执行(闭合)",
+};
+
+const AUTOMATION_STATUS_DATA = {
+  scheduled: "unknown",
+  running: "review",
+  completed: "completed",
+  failed: "blocked",
+  missed: "blocked",
+};
+
+const DELEGATION_STATUS_COPY = {
+  completed_valid: "有效完成",
+  completed_invalid: "完成(无效)",
+  failed_provider: "供应商失败",
+  timed_out: "超时",
+  spawned: "已派发",
+};
+
+
+
 let refreshTimer = null;
 // i551：overview 载入的完整 workflow 列表，供告警卡片关联上下文（只读展示）。
 let overviewWorkflows = [];
@@ -3168,32 +3198,6 @@ export {
 
 // ---- 系统运行 (Issue #556 module 6 P2) ----
 
-let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
-let delegationsPageState = { offset: 0, limit: 50 };
-
-const AUTOMATION_STATUS_COPY = {
-  scheduled: "已排期",
-  running: "运行中",
-  completed: "已完成",
-  failed: "失败",
-  missed: "未执行(闭合)",
-};
-
-const AUTOMATION_STATUS_DATA = {
-  scheduled: "unknown",
-  running: "review",
-  completed: "completed",
-  failed: "blocked",
-  missed: "blocked",
-};
-
-const DELEGATION_STATUS_COPY = {
-  completed_valid: "有效完成",
-  completed_invalid: "完成(无效)",
-  failed_provider: "供应商失败",
-  timed_out: "超时",
-  spawned: "已派发",
-};
 
 function automationStatusBadge(status) {
   return statusBadge(

@@ -367,6 +367,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
         # (production layout keeps the mirror as the durable copy).
         data_root = self._data_root()
         bench_root = data_root / "research-bench"
+        # R588-P1: judges/ 与 registry 持久副本在 memory/data-assets 镜像（data/research-bench 只有 review/）。
+        # 仅生产布局（repo 的 data/）启用镜像回退；测试 tmp data root 不回退以保持隔离。
+        if not (bench_root / "judges").is_dir() and data_root == _REPO_ROOT / "data":
+            mirror_bench = _REPO_ROOT / "memory" / "data-assets" / "research-bench"
+            if (mirror_bench / "judges").is_dir():
+                bench_root = mirror_bench
         attributions = data_root / "hindsight-gaps" / "attributions"
         if not attributions.is_dir():
             mirror = (

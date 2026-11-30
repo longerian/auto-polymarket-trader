@@ -200,6 +200,9 @@ def load_judge_page(
             if not isinstance(judge_id, str) or not judge_id:
                 judge_id = 'judge-' + side
             label = payload.get('label')
+            # R588-P2: 写入侧 dual_judge.py 已 .upper().strip() 归一化，读取侧同步（真实语料有 11 份 title-case）
+            if isinstance(label, str):
+                label = label.upper().strip()
             if not isinstance(label, str) or label not in _LABELS:
                 warnings.append('judges: invalid label ' + path.name)
                 continue
@@ -229,11 +232,18 @@ def load_judge_page(
             if payload is None:
                 warnings.append('review: malformed JSON ' + path.name)
                 continue
-            for case in _as_cases(payload):
+            review_cases = _as_cases(payload)
+            # R588-P2: legacy 双元素形态 [case记录, {"human_decision": {...}}]——
+            # 无 case_id 的项聚合到首项 case_id 下（约 20 份已人工裁决样本不再误判待裁决）
+            first_case_id = next((c.get('case_id') for c in review_cases if isinstance(c.get('case_id'), str)), None)
+            for case in review_cases:
                 case_id = case.get('case_id')
                 if not isinstance(case_id, str):
-                    warnings.append('review: missing case_id ' + path.name)
-                    continue
+                    if first_case_id is not None and ('human_decision' in case or 'adjudication' in case):
+                        case_id = first_case_id
+                    else:
+                        warnings.append('review: missing case_id ' + path.name)
+                        continue
                 entry = human_review.setdefault(
                     _normalize_case_id(case_id), {}
                 )
