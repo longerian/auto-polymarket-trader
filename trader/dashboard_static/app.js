@@ -128,6 +128,12 @@ const routeCopy = {
     summary: "lesson 假设参数、验证状态灯、新鲜度与策略参数快照。",
     endpoint: "/api/lessons",
   },
+  sportsdata: {
+    title: "体育数据资产",
+    kicker: "数据仓库 / SPORTS DATA ASSETS",
+    summary: "football.db 各数据源观测沉淀、断供警示与赛程抽样。",
+    endpoint: "/api/football/summary",
+  },
 };
 
 const freshnessCopy = {
@@ -2680,6 +2686,7 @@ const routes = {
   system: renderSystem,
   evolution: renderEvolution,
   lessons: renderLessons,
+  sportsdata: renderSportsData,
 };
 
 function activeRoute() {
@@ -3726,6 +3733,136 @@ async function renderSystemAutomation() {
     app.replaceChildren(emptyState(
       "系统运行数据暂时不可用",
       "请稍后重试或检查本地账本与数据文件；本页不会执行任何写操作。",
+      { code: "READ / UNAVAILABLE", state: "error" },
+    ));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+// ---- issue #597: 体育数据资产（football.db 只读可视化） ----
+
+const PROVIDER_LABELS = {
+  "football-data": "Football-Data（赛果/stats CSV）",
+  "football-data-fixtures": "Football-Data（fixtures.csv 赛程）",
+  understat: "Understat（xG）",
+  "computed-elo": "computed-elo（本地 Elo 重放）",
+  clubelo: "ClubElo（官方 Elo）",
+  espn: "ESPN（欧战补源）",
+  "api-football": "API-Football（付费通道）",
+};
+
+function stalenessLabel(days) {
+  if (days <= 0) return "今日有更新";
+  if (days === 1) return "断供 1 天";
+  return `断供 ${days} 天`;
+}
+
+function providerCard(provider) {
+  // 断供 provider 用 stop 状态（红色）直观显示 —— understat/elo 一眼可见
+  const label = PROVIDER_LABELS[provider.provider] || provider.provider;
+  const children = [
+    node("h3", { className: "metric__label", text: label }),
+    node("p", {
+      className: "metric__value",
+      text: stalenessLabel(provider.staleness_days),
+      attrs: { "data-status": provider.health },
+    }),
+    node("p", {
+      className: "metric__meta",
+      text: `观测 ${provider.observations.toLocaleString()} · 最新 ${beijingTime(provider.latest_fetched_at)}`,
+    }),
+    node("p", {
+      className: "metric__meta",
+      text: `近7天 +${provider.delta_7d} · 近30天 +${provider.delta_30d}`,
+    }),
+  ];
+  return node("article", {
+    className: "metric",
+    attrs: { "data-health": provider.health },
+    children,
+  });
+}
+
+function providerGrid(providers) {
+  return node("div", {
+    className: "metric-grid",
+    children: providers.map(providerCard),
+  });
+}
+
+function sportsFixturesTable(fixtures) {
+  return dataTable(
+    [
+      { label: "联赛", key: "league" },
+      { label: "对阵", key: "match" },
+      { label: "开球（北京时间）", key: "kickoff" },
+      { label: "入库", key: "created" },
+      { label: "xG", key: "xg" },
+    ],
+    fixtures.map((f) => ({
+      league: f.league || "—",
+      match: `${f.home_team} vs ${f.away_team}`,
+      kickoff: beijingTime(f.kickoff_at),
+      created: beijingTime(f.created_at),
+      xg: f.has_xg
+        ? node("span", { className: "quality-lamp", attrs: { "data-status": "ready" }, text: "●" })
+        : node("span", { className: "quality-lamp quality-lamp--flagged", attrs: { "data-status": "review" }, text: "○" }),
+    })),
+    "足球数据资产赛程抽样表",
+  );
+}
+
+async function renderSportsData() {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState(
+    "正在读取体育数据资产",
+    "从本地只读 football.db 加载 provider 观测沉淀与断供状态。",
+    { code: "GET / FOOTBALL" },
+  ));
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const [summary, fixtures] = await Promise.all([
+      api("/api/football/summary", activeRequest.signal),
+      api("/api/football/fixtures?limit=20", activeRequest.signal),
+    ]);
+    const stalest = [...summary.providers].sort(
+      (a, b) => b.staleness_days - a.staleness_days,
+    )[0];
+    app.replaceChildren(
+      node("div", {
+        className: "page-stack",
+        children: [
+          sectionHeading(
+            "数据源健康",
+            `共 ${summary.providers.length} 个 provider · 快照 ${beijingTime(summary.generated_at)} · 最长断供 ${staleness ? stalenessLabel(stalest.staleness_days) : "—"}`,
+          ),
+          providerGrid(summary.providers),
+          sectionHeading(
+            "赛程与待归一",
+            `fixtures 总数 ${summary.fixtures.total.toLocaleString()}（近30天 +${summary.fixtures.delta_30d}）· 待归一队伍 ${summary.provider_team_pending}（provider_team_pending）`,
+          ),
+          node("div", {
+            className: "metric-grid",
+            children: [
+              metric("fixtures 总数", summary.fixtures.total.toLocaleString(), `近30天新增 +${summary.fixtures.delta_30d}`, "fresh"),
+              metric("近30天新增", `+${summary.fixtures.delta_30d}`, "fixtures created_at 维度", "fresh"),
+              metric("待归一队伍", String(summary.provider_team_pending), "provider_team_pending 停车场", summary.provider_team_pending > 0 ? "review" : "fresh"),
+              metric("最长断供", stalest ? stalenessLabel(stalest.staleness_days) : "—", stalest ? `provider: ${stalest.provider}` : "", stalest ? stalest.health : "unknown"),
+            ],
+          }),
+          sectionHeading("赛程抽样", `最近开球的 ${fixtures.count} 场（xG 列为 Understat 覆盖状态）`),
+          sportsFixturesTable(fixtures.fixtures),
+        ],
+      }),
+    );
+    scheduleRefresh(renderSportsData, 60_000);
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    app.replaceChildren(emptyState(
+      "体育数据资产暂时不可用",
+      "football.db 只读连接失败或文件缺失；本页不执行任何写操作。",
       { code: "READ / UNAVAILABLE", state: "error" },
     ));
   } finally {

@@ -2477,3 +2477,16 @@ main table { margin-top: 1.25rem; margin-bottom: 1.5rem; }
 
 /* PREDICTION-V2: 联赛筛选选中态 */
 .data-table tr.row-selected { background: rgba(59,130,246,0.15); outline: 1px solid rgba(59,130,246,0.45); }
+
+/* i597: 体育数据资产页 —— 断供 provider 卡片红色警示 */
+.metric[data-health] { border-color: var(--hairline-soft); }
+.metric[data-health="stop"] {
+  background: var(--stop-pale);
+  border-color: var(--stop);
+}
+.metric[data-health="stop"] .metric__value { color: var(--stop); }
+.metric[data-health="review"] {
+  background: var(--review-pale);
+  border-color: var(--review);
+}
+.metric[data-health="review"] .metric__value { color: var(--review); }
