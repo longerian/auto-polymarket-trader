@@ -361,6 +361,14 @@ def main(argv: list[str] | None = None) -> int:
         help="严格模式：delegations jsonl 存在损坏行时以退出码 2 "
         "fail-closed（默认仅告警、退出码 0）",
     )
+    parser.add_argument(
+        "--lookback-days",
+        type=int,
+        default=1,
+        help="注册扫描回看天数（含复盘日；#595：run 缺席日/深夜结算的 "
+        "miss 需要 >1 天回看才能被注册；默认 1 = 仅当日窗口，与历史 "
+        "行为一致；daily_review_pipeline 内部传 14）",
+    )
     args = parser.parse_args(argv)
 
     # 复用 daily_review_pipeline 的窗口换算与结算查询（单一查询口径；
@@ -372,6 +380,7 @@ def main(argv: list[str] | None = None) -> int:
     _pipe_spec.loader.exec_module(_pipe)
     beijing_window_utc = _pipe.beijing_window_utc
     query_day_settlements = _pipe.query_day_settlements
+    _query_backlog = getattr(_pipe, "query_backlog_settlements", None)
 
     if not args.db.is_file():
         print(f"❌ trader DB not found: {args.db}", file=sys.stderr)
@@ -383,6 +392,20 @@ def main(argv: list[str] | None = None) -> int:
         conn.row_factory = sqlite3.Row
         start_utc, end_utc = beijing_window_utc(args.date)
         day_rows = query_day_settlements(conn, start_utc, end_utc)
+        # #595 回看扫描：覆盖 run 缺席日与深夜结算（与 pipeline 同一入口）
+        lookback_days = max(1, int(args.lookback_days or 1))
+        if lookback_days > 1 and _query_backlog is not None:
+            from datetime import datetime, timedelta
+            from zoneinfo import ZoneInfo
+
+            day = datetime.strptime(args.date, "%Y-%m-%d").replace(
+                tzinfo=_pipe.TZ
+            )
+            since = day - timedelta(days=lookback_days - 1)
+            since_utc = since.astimezone(ZoneInfo("UTC")).strftime(
+                "%Y-%m-%dT%H:%M:%SZ"
+            )
+            day_rows = _query_backlog(conn, since_utc, end_utc)
         conn.close()
     except (sqlite3.Error, ValueError) as exc:
         print(f"❌ 结算 DB 读取失败（fail-closed）：{exc}", file=sys.stderr)
