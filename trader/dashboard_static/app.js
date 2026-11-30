@@ -142,6 +142,7 @@ let activeRequest = null;
 let judgeIndexCache = { at: 0, byMarket: null };
 let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
 let predictionPageState = { offset: 0, limit: 50 };
+let predictionLeagueFilter = null; // 联赛下钻过滤（null = 全部）
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
 let delegationsPageState = { offset: 0, limit: 50 };
@@ -3109,6 +3110,13 @@ async function renderResearchDetail(marketId, backRoute = null) {
   }
 }
 
+function _predictionRerenderKeepScroll() {
+  // i595: 翻页只刷列表、保持视口位置不跳顶
+  const y = window.scrollY;
+  const done = () => { window.scrollTo(0, y); };
+  const p = renderPredictions();
+  if (p && typeof p.then === "function") p.then(done, done); else done();
+}
 function renderPredictions() {
   app.setAttribute("aria-busy", "true");
   app.replaceChildren(emptyState(
@@ -3121,9 +3129,18 @@ function renderPredictions() {
   activeRequest = new AbortController();
   try {
     return (async () => {
-      const data = await api(`/api/predictions?offset=${predictionPageState.offset}&limit=${predictionPageState.limit}`, activeRequest.signal);
+      const data = await api(`/api/predictions?offset=0&limit=200`, activeRequest.signal);
       updateOperationsStrip(data);
-      const rows = (data.rows || []).map((row) => ({
+      // PREDICTION-SECTIONS: 联赛下钻过滤 + 客户端分页切片
+      const filteredRows = predictionLeagueFilter
+        ? (data.rows || []).filter((row) => String(row.league) === predictionLeagueFilter)
+        : (data.rows || []);
+      const pageRows = filteredRows.slice(
+        predictionPageState.offset,
+        predictionPageState.offset + predictionPageState.limit,
+      );
+      const totalFiltered = predictionLeagueFilter ? filteredRows.length : (data.total_runs || 0);
+      const rows = pageRows.map((row) => ({
         phase: PHASE_LABELS[row.phase] || row.phase,
         created: beijingTime(row.created_at),
         league: leagueLabel(row.league),
@@ -3201,29 +3218,46 @@ function renderPredictions() {
             }),
             node("p", {
               text: `第 ${predictionPageState.offset / predictionPageState.limit + 1} 页 / 共 ${
-                Math.max(1, Math.ceil((data.total_runs || 0) / predictionPageState.limit))
-              } 页（${data.total_runs ?? 0} 条去重记录）`,
+                Math.max(1, Math.ceil(totalFiltered / predictionPageState.limit))
+              } 页（${totalFiltered} 条${predictionLeagueFilter ? " · " + leagueLabel(predictionLeagueFilter) + " 过滤" : "去重"}记录）`,
             }),
             node("button", {
               className: "command-action",
               text: "下一页",
-              attrs: { type: "button", disabled: predictionPageState.offset + predictionPageState.limit >= (data.total_runs || 0) ? "" : undefined },
+              attrs: { type: "button", disabled: predictionPageState.offset + predictionPageState.limit >= totalFiltered ? "" : undefined },
             }),
           ],
         }),
       );
       // PR #557 P2-2: predictions payload is bounded now, but the data only
       // changes after settlement; a slow 5-minute auto refresh is enough.
+      // 联赛汇总行下钻——点联赛行过滤明细（再点取消过滤）
+      const leagueTables = [...app.querySelectorAll("table")].filter(
+        (t) => (t.querySelector("caption")?.textContent || "").includes("联赛") && !(t.querySelector("caption")?.textContent || "").includes("明细"),
+      );
+      for (const lt of leagueTables) {
+        for (const tr of lt.querySelectorAll("tbody tr")) {
+          tr.classList.add("row-link");
+          tr.addEventListener("click", () => {
+            const leagueCell = tr.querySelector("td");
+            const raw = leagueCell ? leagueCell.textContent.trim() : "";
+            const code = raw.split(" ").pop();
+            predictionLeagueFilter = predictionLeagueFilter === code ? null : code;
+            predictionPageState.offset = 0;
+            renderPredictions();
+          });
+        }
+      }
       // PREDICTION-PAGER: 按钮与整行点击绑定
       const pagerButtons = app.querySelectorAll(".command-toolbar .command-action");
       if (pagerButtons.length >= 2) {
         pagerButtons[pagerButtons.length - 2].addEventListener("click", () => {
           predictionPageState.offset = Math.max(0, predictionPageState.offset - predictionPageState.limit);
-          renderPredictions();
+          _predictionRerenderKeepScroll();
         });
         pagerButtons[pagerButtons.length - 1].addEventListener("click", () => {
           predictionPageState.offset += predictionPageState.limit;
-          renderPredictions();
+          _predictionRerenderKeepScroll();
         });
       }
       // i595: 整行可点进研究详情——仅明细表行（汇总表不可点；此前全局 tbody 索引错配致汇总可点/明细后半失效）

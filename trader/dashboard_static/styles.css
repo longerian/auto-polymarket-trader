@@ -2470,3 +2470,7 @@ noscript {
 /* i551: 研究列表整行可点 */
 .data-table tr.row-link { cursor: pointer; }
 .data-table tr.row-link:active { background: rgba(127,127,127,0.12); }
+
+/* i595: 页面三区块间隔 */
+.metric-grid { margin-bottom: 1.5rem; }
+main table { margin-top: 1.25rem; margin-bottom: 1.5rem; }
