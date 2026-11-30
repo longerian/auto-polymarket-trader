@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -206,6 +207,47 @@ class TestWriteResponseFile:
         assert written["sessionKey"] == payload["sessionKey"]
         assert written["result"] == payload["result"]  # unicode survives b64
         assert written["requestSessionKey"] == "agent:agent:cand-A:d-2:a1"
+
+
+class TestJsB64Utf8Safety:
+    """#585: the emitted snippet's _jsB64 must encode UTF-8 bytes, not
+    raw code points — CJK/emoji payloads previously corrupted."""
+
+    def _extract_encoder(self):
+        snippet = generate_drain_snippet([], root="/tmp/x", repo_root="/tmp/r")
+        m = re.search(
+            r"(function _jsB64\(str\) \{.*?\n  \})\n", snippet, re.S
+        )
+        assert m, "_jsB64 not found in emitted snippet"
+        fn_src = m.group(1)
+        src = ("const _b64tab = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+               "abcdefghijklmnopqrstuvwxyz0123456789+/\";\n")
+        return src + fn_src
+
+    def test_roundtrip_multibyte_vs_python(self):
+        encoder_src = self._extract_encoder()
+        payloads = [
+            "中文回执：结果正常 ✅",
+            "emoji 🚀🎉 & surrogate-safe 𝕏𝕐",
+            "plain ascii only",
+            "混合 mixed 中文 emoji 😀 and \"quotes\\\" and newlines\n",
+            "",
+        ]
+        for text in payloads:
+            r = subprocess.run(
+                ["node", "-e",
+                 f"const s = {json.dumps(text)};"
+                 + encoder_src
+                 + "process.stdout.write(_jsB64(s))"],
+                capture_output=True, text=True,
+            )
+            assert r.returncode == 0, r.stderr
+            decoded = base64.b64decode(r.stdout, validate=True)
+            # standard base64 of the UTF-8 bytes, verified against python
+            assert decoded.decode("utf-8") == text
+            assert r.stdout == base64.b64encode(
+                text.encode("utf-8")
+            ).decode("ascii")
 
 
 class TestDispatcherStillAcceptsWrittenResponses:
