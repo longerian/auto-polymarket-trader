@@ -2894,6 +2894,16 @@ async function renderResearch() {
     for (const button of app.querySelectorAll("[data-market-id]")) {
       button.addEventListener("click", () => renderResearchDetail(button.dataset.marketId));
     }
+    // i551: 整行可点进详情（手机点行与「详情」按钮等效）
+    for (const row of app.querySelectorAll("tr")) {
+      const button = row.querySelector("[data-market-id]");
+      if (!button) continue;
+      row.classList.add("row-link");
+      row.addEventListener("click", (event) => {
+        if (event.target.closest("button, a, details")) return;
+        renderResearchDetail(button.dataset.marketId);
+      });
+    }
   } catch (error) {
     if (error.name === "AbortError") return;
     dataFreshness.dataset.state = "unavailable";

@@ -9895,3 +9895,86 @@ Traceback (most recent call last):
 httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
 For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
 
+2026-11-28T12:34:29.562299+00:00 workflow=wf-20261127T120025Z-deb638192a63 HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/operations.py", line 2660, in _perform
+    value = action()
+            ^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/operations.py", line 2416, in <lambda>
+    action=lambda: self.actions.preflight(strategy_id, now),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4241, in preflight
+    return self._execution().preflight_strategy(strategy_id, now)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 980, in preflight_strategy
+    account = self.preflight_live(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 900, in preflight_live
+    sync = self.sync(now)
+           ^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 557, in sync
+    account = self._account_state(now)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 1443, in _account_state
+    account = dict(account_state())
+                   ^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 234, in account_state
+    positions = self._data_api_positions(data_wallet)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 338, in _data_api_positions
+    positions = _json_get(
+                ^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_live.py", line 545, in _json_get
+    response.raise_for_status()
+  File "/home/longerian/Documents/auto-polymarket-trader/.venv/lib/python3.12/site-packages/httpx/_models.py", line 829, in raise_for_status
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '429 Too Many Requests' for url 'https://data-api.polymarket.com/v2/positions?user=0x47a758abaae5f64acaece75090cc5bd9acb8a732&sizeThreshold=0'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/429
+
+2026-11-29T13:32:58.462297+00:00 PublicDataUnavailable: public data unavailable
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_public.py", line 618, in request_books
+    raise _RetryableStatus(503)
+trader.polymarket_public._RetryableStatus: HTTP 503
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 4440, in main
+    result = _dispatch(args, app)
+             ^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 5065, in _dispatch
+    return app.daily_run(
+           ^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 1256, in daily_run
+    payload = self._operations_payload(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/cli.py", line 3733, in _operations_payload
+    snapshot = self._approval_service().prepare_snapshot(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/approvals.py", line 127, in prepare_snapshot
+    snapshot = self._build_snapshot(
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/approvals.py", line 267, in _build_snapshot
+    preflight = self.execution.preflight_strategy(strategy_id, now)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 996, in preflight_strategy
+    return self._preflight_core(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 1130, in _preflight_core
+    market = resolve_market(strategy)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/execution.py", line 990, in _live_market
+    return self.public.refresh_market(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_public.py", line 413, in refresh_market
+    market = self._attach_books(parsed).model_copy(update={"market_id": market_id})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_public.py", line 556, in _attach_books
+    books = self.request_books(token_ids)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/longerian/Documents/auto-polymarket-trader/trader/polymarket_public.py", line 632, in request_books
+    raise public_data_unavailable_error() from last_error
+trader.polymarket_public.PublicDataUnavailable: public data unavailable
+

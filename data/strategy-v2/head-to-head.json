@@ -3,7 +3,7 @@
     "n": 453,
     "net_pnl": "-34.63"
   },
-  "generated_at": "2026-11-26T00:00:31.028287+00:00",
+  "generated_at": "2026-11-29T00:09:11.366713+00:00",
   "paired_statistical_significance": {
     "excluded_cohorts": 0,
     "excluded_reasons": {},
@@ -32,7 +32,7 @@
   },
   "pairing": {
     "baseline_definition": "football_1x2_bounded_loss/1.1.1",
-    "baseline_unpaired": 829,
+    "baseline_unpaired": 832,
     "challenger_generation": "edge_sized_v2",
     "challenger_unpaired": 15,
     "key": [

@@ -2466,3 +2466,7 @@ noscript {
   text-align: right;
 }
 
+
+/* i551: 研究列表整行可点 */
+.data-table tr.row-link { cursor: pointer; }
+.data-table tr.row-link:active { background: rgba(127,127,127,0.12); }
