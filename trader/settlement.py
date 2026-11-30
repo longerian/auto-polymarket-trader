@@ -38,6 +38,14 @@ class SettlementService:
         is saved. Default ``None`` keeps the v1.1.1 path unchanged.
         """
         markets = self.storage.unresolved_markets(market_id)
+        # Issue #600: v1s prediction-only markets never enter the
+        # strategies JOIN, so they were never auto-settled. Add every
+        # unresolved market that carries a v1s sample row (same ledger
+        # the gate2 evaluation reads); the resolution write path below
+        # is unchanged.
+        for extra in self.storage.unresolved_v1s_markets(market_id):
+            if all(m["market_id"] != extra["market_id"] for m in markets):
+                markets = markets + (extra,)
         resolved_count = 0
         result_count = 0
         for market in markets:

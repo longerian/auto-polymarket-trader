@@ -355,3 +355,65 @@ def test_settlement_blocks_sell_without_matching_buy(tmp_path) -> None:
     assert json.loads(row["payload_json"])["actual_result_blocker"] == (
         "sell exceeds buy"
     )
+
+
+def test_issue600_v1s_prediction_only_markets_settle(tmp_path, monkeypatch):
+    """Issue #600: v1s prediction-only markets must enter the settle scan.
+
+    The strategies JOIN in unresolved_markets never selects them (the
+    shadow arm writes no strategies rows); without the v1s supplement
+    their resolutions are NEVER auto-settled (ds cohort sat at 3/20)."""
+    import json as _json
+    from datetime import datetime, timedelta, timezone
+    from trader.models import FootballMarket, Outcome, OutcomeQuote
+    from trader.settlement import SettlementService
+
+    db = tmp_path / "trader.db"
+    st = Storage.open(db)
+    st.initialize()
+    market = FootballMarket(
+        market_id="m1",
+        event_id="e1",
+        question="Home vs Away",
+        competition="lal",
+        home_team="Home",
+        away_team="Away",
+        kickoff_at=datetime(2026, 11, 1, 12, 0, tzinfo=timezone.utc),
+        rules="90 minute regulation.",
+        rules_verified=True,
+        quotes=(
+            OutcomeQuote(outcome=Outcome.HOME, token_id="home"),
+            OutcomeQuote(outcome=Outcome.DRAW, token_id="draw"),
+            OutcomeQuote(outcome=Outcome.AWAY, token_id="away"),
+        ),
+    )
+    st.save_market_snapshot(market, datetime(2026, 11, 1, 0, 0, tzinfo=UTC))
+    runs = tmp_path / "runs" / "r1"
+    runs.mkdir(parents=True)
+    (runs / "v1s-samples.jsonl").write_text(
+        _json.dumps({"market_id": "m1", "status": "completed_valid",
+                     "effective_model": "deepseek/deepseek-v4-pro"}) + "\n"
+    )
+    monkeypatch.setattr(st, "runs_root", tmp_path / "runs", raising=False)
+    # no strategies row: classic scan misses it, supplement finds it
+    classic = st.unresolved_markets()
+    assert all(m["market_id"] != "m1" for m in classic)
+    v1s = st.unresolved_v1s_markets()
+    assert [m["market_id"] for m in v1s] == ["m1"]
+    resolved = {}
+
+    class _StubPublic:
+        def resolve_market(self, mid, *, event_id=None, league=None):
+            from trader.models import MarketResolution, Outcome
+            resolved["called"] = mid
+            return MarketResolution(
+                market_id=mid,
+                winning_outcome=Outcome.HOME,
+                resolved_at=datetime(2026, 11, 2, 0, 0, tzinfo=UTC),
+                source_payload={"stub": True},
+            )
+
+    SettlementService(st, _StubPublic()).settle(
+        datetime.now(timezone.utc)
+    )
+    assert resolved.get("called") == "m1"
