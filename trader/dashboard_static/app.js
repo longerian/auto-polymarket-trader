@@ -3836,7 +3836,7 @@ async function renderSportsData() {
         children: [
           sectionHeading(
             "数据源健康",
-            `共 ${summary.providers.length} 个 provider · 快照 ${beijingTime(summary.generated_at)} · 最长断供 ${staleness ? stalenessLabel(stalest.staleness_days) : "—"}`,
+            `共 ${summary.providers.length} 个 provider · 快照 ${beijingTime(summary.generated_at)} · 最长断供 ${stalest ? stalenessLabel(stalest.staleness_days) : "—"}`,
           ),
           providerGrid(summary.providers),
           sectionHeading(
