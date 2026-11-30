@@ -3226,16 +3226,19 @@ function renderPredictions() {
           renderPredictions();
         });
       }
-      // i595: 整行可点进研究详情（复用 research detail 路由）
-      const predRows = (data.rows || []).map((row, i) => ({ row, tr: app.querySelectorAll("tbody tr").item(i) }));
-      for (const { row, tr } of predRows) {
-        if (!tr || !row.market_id) continue;
+      // i595: 整行可点进研究详情——仅明细表行（汇总表不可点；此前全局 tbody 索引错配致汇总可点/明细后半失效）
+      const detailTable = [...app.querySelectorAll("table")].find((t) =>
+        (t.querySelector("caption")?.textContent || "").includes("预测 vs 结果明细表"));
+      const detailTrs = detailTable ? [...detailTable.querySelectorAll("tbody tr")] : [];
+      (data.rows || []).forEach((row, i) => {
+        const tr = detailTrs[i];
+        if (!tr || !row.market_id) return;
         tr.classList.add("row-link");
         tr.addEventListener("click", (event) => {
           if (event.target.closest("button, a, details")) return;
           renderResearchDetail(String(row.market_id), renderPredictions);
         });
-      }
+      });
       scheduleRefresh(renderPredictions, 300_000);
     })();
   } catch (error) {
