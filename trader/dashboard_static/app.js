@@ -589,7 +589,7 @@ function matchTimeline(matches) {
         children: [
           node("div", {
             children: [
-              node("p", { className: "command-label", text: `下一场 · ${nextMatch.league}` }),
+              node("p", { className: "command-label", text: `下一场 · ${leagueLabel(nextMatch.league)}` }),
               node("h2", { text: nextMatch.title, attrs: { id: "next-match-heading" } }),
             ],
           }),
@@ -623,6 +623,17 @@ function matchTimeline(matches) {
 
 // Reusable, safe DOM primitives used by the page renderers added in later tasks.
 const OUTCOME_LABELS = { home: "主胜", draw: "平局", away: "客胜" };
+const LEAGUE_LABELS = {
+  epl: "英超", lal: "西甲", sea: "意甲", bun: "德甲", fl1: "法甲",
+  ucl: "欧冠", uel: "欧联", mls: "美职联", bra: "巴甲", kor: "K联赛",
+  mex: "墨超",
+};
+function leagueLabel(code) {
+  if (!code) return "—";
+  const zh = LEAGUE_LABELS[String(code).toLowerCase()];
+  return zh ? zh + " " + code : String(code);
+}
+
 const CONFIDENCE_LABELS = { high: "高", medium: "中", low: "低" };
 const PHASE_LABELS = { T24: "T-24", T2: "T-2" };
 
@@ -772,7 +783,7 @@ function matchdayCards(matches) {
               children: [
                 node("div", {
                   children: [
-                    node("p", { className: "match-card__league", text: match.league }),
+                    node("p", { className: "match-card__league", text: leagueLabel(match.league) }),
                     node("h3", { className: "match-card__title", text: match.title }),
                   ],
                 }),
@@ -1401,7 +1412,7 @@ function decisionPerformance(groups) {
     lifecycle: readableGroupValue(group.creation_lifecycle),
     mode: readableGroupValue(group.mode),
     phase: readableGroupValue(group.phase),
-    league: readableGroupValue(group.league),
+    league: leagueLabel(readableGroupValue(group.league)),
     coverage: group.coverage === "single" ? "单结果" : group.coverage === "double" ? "双结果" : "未知",
     sample: {
       "<30 observation only": `${group.sample_count}（<30，仅观察）`,
@@ -2815,7 +2826,7 @@ async function renderResearch() {
       lamp: qualityLamp((market.phases || [])[0] || {}),
       judge: judgeLamp(judgeByMarket ? judgeByMarket.get(String(market.market_id)) : null),
       kickoff: market.kickoff_at ? beijingTime(market.kickoff_at) : "—",
-      league: market.league,
+      league: leagueLabel(market.league),
       title: market.title,
       result: market.winning_outcome
         ? `${OUTCOME_LABELS[market.winning_outcome] || market.winning_outcome}（${beijingTime(market.resolved_at)}）`
@@ -3059,7 +3070,7 @@ async function renderResearchDetail(marketId, backRoute = null) {
     back.addEventListener("click", () => { if (backRoute) { backRoute(); } else { renderResearch(); } });
     const summary = node("p", {
       className: "ledger-note",
-      text: `${market.league} · ${market.title} · 开球 ${
+      text: `${leagueLabel(market.league)} · ${market.title} · 开球 ${
         market.kickoff_at ? beijingTime(market.kickoff_at) : "—"
       } · 赛果 ${market.winning_outcome ? (OUTCOME_LABELS[market.winning_outcome] || market.winning_outcome) : "未结算"}`,
     });
@@ -3106,7 +3117,7 @@ function renderPredictions() {
       const rows = (data.rows || []).map((row) => ({
         phase: PHASE_LABELS[row.phase] || row.phase,
         created: beijingTime(row.created_at),
-        league: row.league,
+        league: leagueLabel(row.league),
         title: row.title,
         predicted: row.predicted_top ? (OUTCOME_LABELS[row.predicted_top] || row.predicted_top) : "—",
         actual: row.winning_outcome ? (OUTCOME_LABELS[row.winning_outcome] || row.winning_outcome) : "未结算",
@@ -3144,7 +3155,7 @@ function renderPredictions() {
                 { label: "命中率", key: "hitRate" },
               ],
               (data.by_league || []).map((item) => ({
-                league: item.league,
+                league: leagueLabel(item.league),
                 phase: PHASE_LABELS[item.phase] || item.phase,
                 sample: String(item.sample_count),
                 hit: String(item.hit_count),
