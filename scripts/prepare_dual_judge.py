@@ -66,6 +66,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from scripts.discover_judge_cases import (  # noqa: E402
+    MAX_BATCH_DEFAULT,
     STATUS_PENDING,
     STATUS_UNJUDGEABLE,
     _compute_case_hash,
@@ -683,6 +684,30 @@ def write_plan_atomic(plan_path: Path, plan: dict[str, Any]) -> None:
             os.unlink(tmp_name)
         raise
 
+def _load_reported_unjudgeable_ids(report_path: Path) -> set[str]:
+    """Issue #593 P2: load the durable discovery report's terminal
+    unjudgeable case_ids for plan-side dedup.
+
+    The plan-layer distinction only matters when the nightly cron path is
+    used; the report is written by ``scripts/discover_judge_cases.py``
+    (deterministic: same input → same output, so comparing case_ids is
+    stable). A missing/corrupt report simply disables dedup for the run
+    (plan lists all unjudgeable entries, exactly the pre-#593 behaviour)
+    — never a hard failure for a reporting-side optimization.
+    """
+    try:
+        raw = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    if not isinstance(raw, list):
+        return set()
+    return {
+        str(item.get("case_id"))
+        for item in raw
+        if isinstance(item, dict) and item.get("case_id")
+    }
+
+
 def build_judge_task_plan(
     db_path: Path,
     bench_root: Path,
@@ -772,6 +797,15 @@ def _build_plan_inner(
     registry = load_identity_registry(registry_file)
     transcript_families = judged_transcript_families(judges_dir)
 
+    # Issue #593: the batch budget must count only cases that SURVIVE
+    # the registry suppression loop below (i.e. actual spawn entries),
+    # not raw discovery rows. Discovery's own max_batch truncates the
+    # PENDING queue BEFORE the #478 identity layer sees them, so a nightly
+    # budget of N could be eaten entirely by drifting sibling rows that
+    # the plan then suppresses — ready=0 forever (judge dispatch stall
+    # since 2026-09-20). So: fetch the full (hard-capped) PENDING queue
+    # from discovery and apply max_batch to the post-suppression ready
+    # list, where "batch" == actual spawn count, its documented meaning.
     discovered = discover_pending_judge_cases(
         db_path,
         judges_dir,
@@ -779,7 +813,7 @@ def _build_plan_inner(
         required_judge_ids=judge_ids,
         completion_state_path=completion_state_path,
         fail_closed_on_state_error=not bootstrap_state,
-        max_batch=max_batch,
+        max_batch=None,
     )
 
     ready_cases: list[dict[str, Any]] = []
@@ -788,18 +822,46 @@ def _build_plan_inner(
     # finalize — never via the orchestrator-facing plan.
     private_cases: dict[str, dict[str, Any]] = {}
     unjudgeable: list[dict[str, Any]] = []
+    # Issue #593 P2: discovery-level UNJUDGEABLE classifications are
+    # terminal (deterministic function of immutable history: pre-cutoff
+    # evidence cannot appear retroactively). Re-listing all 46 legacy
+    # entries in every nightly plan bloats the file for zero information;
+    # deduplicate against the durable unjudgeable report below and surface
+    # only the delta (newly-unjudgeable) plus a deferred counter.
+    unjudgeable_report_path = bench_root / "unjudgeable-cases.json"
+    previously_reported_unjudgeable = _load_reported_unjudgeable_ids(
+        unjudgeable_report_path
+    )
+    unjudgeable_terminal: list[dict[str, Any]] = []
     # Issue #478 bookkeeping: identity decisions surfaced in the plan and
     # the reconcile report / journal trail.
     identity_pinned: list[dict[str, str]] = []
     identity_suppressed: list[dict[str, str]] = []
     reconcile_records: list[dict[str, Any]] = []
     seen_case_ids: set[str] = set()
+    # Issue #593: clamp the batch budget the same way discovery does
+    # (negative/None/oversized → hard cap), then apply it to the
+    # post-suppression ready list (see comment at the discovery call).
+    effective_batch = (
+        MAX_BATCH_DEFAULT
+        if max_batch is None or max_batch > MAX_BATCH_DEFAULT
+        else (max_batch if max_batch > 0 else 0)
+    )
     for entry in discovered:
         if entry.get("status") == STATUS_UNJUDGEABLE:
-            unjudgeable.append({
+            # Issue #593 P2: split terminal (previously reported) legacy
+            # entries out of the nightly plan list — report-only, never a
+            # spawn candidate. The counts stay consistent: unjudgeable
+            # counts NEW (delta) entries only, unjudgeable_deferred carries
+            # the suppressed terminal remainder.
+            record = {
                 "case_id": entry.get("case_id"),
                 "reason": entry.get("reason"),
-            })
+            }
+            if entry.get("case_id") in previously_reported_unjudgeable:
+                unjudgeable_terminal.append(record)
+                continue
+            unjudgeable.append(record)
             continue
         if entry.get("status") != STATUS_PENDING:
             continue
@@ -1020,6 +1082,12 @@ def _build_plan_inner(
             # must NEVER emit a (possibly half-populated) spawn list.
             continue
 
+        if len(ready_cases) >= effective_batch:
+            # Issue #593: budget reached (0 = queue nothing) — stop MATERIALIZING new spawn
+            # entries but keep iterating so already-judged siblings still
+            # get their identity_suppressed bookkeeping (the plan report
+            # stays accurate even when the budget is fully consumed).
+            continue
         ready_cases.append({
             "case_id": case_id,
             "case_hash": entry["case_hash"],
@@ -1046,6 +1114,12 @@ def _build_plan_inner(
         "cases": ready_cases,
         "unjudgeable": unjudgeable,
         "counts": {"ready": len(ready_cases), "unjudgeable": len(unjudgeable)},
+        # Issue #593 P2: terminal unjudgeable entries already reported by
+        # discovery (they pre-date the batch and can never flip back to
+        # READY — pre-cutoff evidence is immutable history) are excluded
+        # from the nightly plan list; only the delta travels. Additive:
+        # consumers ignore unknown fields.
+        "unjudgeable_deferred": len(unjudgeable_terminal),
         # Issue #478: identity decisions (additive; consumers ignore
         # unknown fields — audit/collect read only cases/spawn/counts).
         "identity_pinned": identity_pinned,
@@ -1056,6 +1130,20 @@ def _build_plan_inner(
         # (bench root missing → let the caller's plan write surface the
         # error; build itself stays filesystem-clean for read-only benches)
         write_identity_registry(registry_file, registry)
+        # Issue #593 P2: persist the FULL unjudgeable report (delta +
+        # terminal) so the plan-side dedup is self-sustaining — the
+        # nightly cron path is prepare_dual_judge (not discovery's CLI
+        # writer), so without this the same terminal entries would be
+        # re-listed as "new" every night forever. Same file, same shape
+        # as discovery's report (id/reason rows, research stripped).
+        unjudgeable_report_records = [
+            {"case_id": rec.get("case_id"), "reason": rec.get("reason")}
+            for rec in (unjudgeable + unjudgeable_terminal)
+        ]
+        write_plan_atomic(
+            unjudgeable_report_path,
+            unjudgeable_report_records,
+        )
     if reconcile:
         journal_file = bench_root / "respawn-journal.jsonl"
         if not dry_run:
@@ -1336,6 +1424,12 @@ def main() -> int:
         print("NOOP: no READY judge cases (deterministic; not an error)")
     for u in plan["unjudgeable"]:
         print(f"UNJUDGEABLE: {u['case_id']}: {u['reason']}")
+    if plan.get("unjudgeable_deferred"):
+        print(
+            f"UNJUDGEABLE-DEFERRED: {plan['unjudgeable_deferred']} "
+            "terminal unjudgeable case(s) pre-reported, not re-listed "
+            "in this plan (Issue #593 P2)"
+        )
     for rec in plan.get("identity_suppressed", []):
         print(
             f"SUPPRESSED: {rec['case_id']} (semantic duplicate of "
