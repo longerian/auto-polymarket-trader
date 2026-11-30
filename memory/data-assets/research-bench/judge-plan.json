@@ -173,11 +173,31 @@
     {
       "case_id": "daily-20260912T120522Z-m008-t24-9f07e162b3dd",
       "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+    },
+    {
+      "case_id": "edge-sized-v2:20261016T001319Z:5263920",
+      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+    },
+    {
+      "case_id": "edge-sized-v2:20261021T000543Z:5436847",
+      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+    },
+    {
+      "case_id": "edge-sized-v2:20261021T000543Z:5470307",
+      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+    },
+    {
+      "case_id": "edge-sized-v2:20261022T120058Z:5533909",
+      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
+    },
+    {
+      "case_id": "edge-sized-v2:20261124T000013Z:6757604",
+      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
     }
   ],
   "counts": {
     "ready": 0,
-    "unjudgeable": 41
+    "unjudgeable": 46
   },
   "identity_pinned": [],
   "identity_suppressed": [
