@@ -70,6 +70,7 @@ from scripts.discover_judge_cases import (  # noqa: E402
     STATUS_UNJUDGEABLE,
     _compute_case_hash,
     _variant_base,
+    get_judge_template_version,
     discover_pending_judge_cases,
 )
 from trader.dual_judge import (  # noqa: E402
@@ -570,6 +571,118 @@ def build_spawn_task_text(
     )
 
 
+# ---------------------------------------------------------------------------
+# Issue #590: fail-closed plan validation + atomic write.
+# A degenerate plan (empty template_version / counts.ready != len(cases))
+# must NEVER reach judge-plan.json: a 0-case plan overwrites a good one and
+# judge production silently idles night after night (9/18 outage).
+# ---------------------------------------------------------------------------
+
+
+class PlanValidationError(ValueError):
+    """Plan failed the fail-closed pre-write checks (Issue #590)."""
+
+
+def validate_judge_plan(plan: dict[str, Any]) -> None:
+    """Issue #590 P1-a: validate a built plan BEFORE it hits disk.
+
+    Checks:
+      * ``template_version`` is a non-empty string (a degenerate build
+        yields "" when no READY case pinned one);
+      * ``counts.ready == len(cases)``;
+      * every case entry carries a non-empty case_id, case_hash,
+        template_version, and a NON-EMPTY spawn list whose entries carry
+        spawn_task_text + expected_output_path (a2 gate).
+
+    Raises PlanValidationError on any violation (fail-closed: the caller
+    must NOT overwrite the existing plan file).
+    """
+    tv = plan.get("template_version")
+    if not isinstance(tv, str) or not tv.strip():
+        raise PlanValidationError(
+            "judge plan template_version is empty/invalid: "
+            f"{tv!r} (Issue #590 fail-closed; refusing to write plan)"
+        )
+    counts = plan.get("counts") or {}
+    ready = counts.get("ready")
+    cases = plan.get("cases")
+    if not isinstance(cases, list):
+        raise PlanValidationError(
+            f"judge plan cases is not a list: {type(cases).__name__}"
+        )
+    if ready != len(cases):
+        raise PlanValidationError(
+            f"judge plan counts.ready={ready!r} != len(cases)={len(cases)} "
+            "(Issue #590 fail-closed; refusing to write plan)"
+        )
+    for case in cases:
+        if not isinstance(case, dict) or not case.get("case_id"):
+            raise PlanValidationError(
+                "judge plan case entry lacks case_id (Issue #590 fail-closed)"
+            )
+        if not case.get("case_hash"):
+            raise PlanValidationError(
+                f"judge plan case {case.get('case_id')!r} lacks case_hash "
+                "(Issue #590 fail-closed)"
+            )
+        if not case.get("template_version"):
+            raise PlanValidationError(
+                f"judge plan case {case.get('case_id')!r} lacks "
+                "template_version (Issue #590 fail-closed)"
+            )
+        spawn = case.get("spawn")
+        if not isinstance(spawn, list) or not spawn:
+            raise PlanValidationError(
+                f"judge plan case {case.get('case_id')!r} has an empty "
+                "spawn list (Issue #590 fail-closed)"
+            )
+        for sp in spawn:
+            if not isinstance(sp, dict):
+                raise PlanValidationError(
+                    f"judge plan case {case.get('case_id')!r} spawn entry "
+                    "is not an object (Issue #590 fail-closed)"
+                )
+            if not sp.get("spawn_task_text") or not sp.get("expected_output_path"):
+                raise PlanValidationError(
+                    f"judge plan case {case.get('case_id')!r} spawn entry "
+                    "lacks spawn_task_text/expected_output_path "
+                    "(Issue #590 fail-closed)"
+                )
+
+
+def write_plan_atomic(plan_path: Path, plan: dict[str, Any]) -> None:
+    """Issue #590 P1-b: atomic plan write (temp file + rename).
+
+    A crash or partial write mid-``write_text`` can leave a truncated or
+    empty plan on disk; consumers would then read a corrupt file with no
+    way to distinguish it from a real NOOP. Writing to a sibling temp
+    file and ``os.replace``-ing it into place makes the on-disk plan
+    always either the previous complete file or the new complete one.
+    """
+    plan_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
+    fd, tmp_name = tempfile.mkstemp(
+        dir=str(plan_path.parent), prefix=plan_path.name + ".tmp-"
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write(payload)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp_name, plan_path)
+        # Issue #590 review P3-1: fsync the parent directory so the rename
+        # itself is durable (file fsync alone does not persist the dirent).
+        with contextlib.suppress(OSError):
+            dir_fd = os.open(str(plan_path.parent), os.O_DIRECTORY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.unlink(tmp_name)
+        raise
+
 def build_judge_task_plan(
     db_path: Path,
     bench_root: Path,
@@ -919,9 +1032,15 @@ def _build_plan_inner(
         private_cases[case_id] = entry
 
     plan = {
+        # Issue #590: an empty-READY plan must still carry the REAL
+        # template_version (from the template file / discovery), never ""
+        # — the 2026-11-29 bad archive (cases=0 + template_version="") was
+        # produced by a legitimate empty-READY run: ready_cases was empty so
+        # the else-branch fell back to (template_version or "") and
+        # build_judge_task_plan default is None, so the plan carried "".
         "template_version": ready_cases[0]["template_version"]
         if ready_cases
-        else (template_version or ""),
+        else (template_version or get_judge_template_version()),
         "judge_ids": list(judge_ids),
         "agent_ids": {jid: agent_ids.get(jid, jid) for jid in judge_ids},
         "cases": ready_cases,
@@ -1191,18 +1310,20 @@ def main() -> int:
             "journal untouched)"
         )
     else:
-        plan_path.parent.mkdir(parents=True, exist_ok=True)
-        plan_path.write_text(
-            json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        # Issue #590 P1-a: fail-closed validation BEFORE any disk write
+        try:
+            validate_judge_plan(plan)
+        except PlanValidationError as exc:
+            print(f'ERROR: {exc}', file=sys.stderr)
+            print('ERROR: refusing to overwrite judge-plan (fail-closed, Issue #590)', file=sys.stderr)
+            return 3
+        # Issue #590 P1-b: atomic write (temp file + rename)
+        write_plan_atomic(plan_path, plan)
         # Private cases file (review P1): full materialized cases including
         # hindsight/post-cutoff context — consumed ONLY by finalize_dual_judge,
         # never referenced by the orchestrator prompt. Restricted permissions.
-        cases_path = plan_path.with_name("judge-cases-private.json")
-        cases_path.write_text(
-            json.dumps(private_cases, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        cases_path = plan_path.with_name('judge-cases-private.json')
+        write_plan_atomic(cases_path, private_cases)
         cases_path.chmod(0o600)
         print(f"CASES: {cases_path} (private; finalize-only)")
     # Human-readable status for the orchestrator's run summary (stdout only;
