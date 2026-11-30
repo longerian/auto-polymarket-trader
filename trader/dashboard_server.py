@@ -19,6 +19,7 @@ from trader.dashboard_evolution import (
     load_experiments,
     load_lessons,
 )
+from trader.dashboard_football import FootballDashboardStore
 from trader.dashboard_judge import load_judge_page
 from trader.dashboard_read import DashboardReadStore
 
@@ -50,8 +51,13 @@ class DashboardHTTPServer(ThreadingHTTPServer):
         self,
         server_address: tuple[str, int],
         store: DashboardReadStore,
+        football_store: FootballDashboardStore | None = None,
     ) -> None:
         self.dashboard_store = store
+        # Issue #597: optional read-only football warehouse accessor.
+        # None (DB missing) degrades the football endpoints to 503
+        # instead of taking the whole dashboard down.
+        self.football_store = football_store
         self.dashboard_clock: Callable[[], datetime] = lambda: datetime.now(UTC)
         try:
             super().__init__(server_address, DashboardHandler)
@@ -64,6 +70,8 @@ class DashboardHTTPServer(ThreadingHTTPServer):
             super().server_close()
         finally:
             self.dashboard_store.close()
+            if self.football_store is not None:
+                self.football_store.close()
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -146,6 +154,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 )
             if path == "/api/judge":
                 return self._json(HTTPStatus.OK, self._judge_page())
+            if path == "/api/football/summary":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._football_summary(),
+                )
+            if path == "/api/football/fixtures":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._football_fixtures(),
+                )
             hindsight_match = _HINDSIGHT_DETAIL_ROUTE.fullmatch(path)
             if hindsight_match:
                 return self._json(
@@ -212,6 +230,27 @@ class DashboardHandler(BaseHTTPRequestHandler):
             {"error": "method_not_allowed"},
             extra_headers={"Allow": "GET"},
             include_body=False,
+        )
+
+    # ---- issue #597: sports data assets (football.db, read-only) ----
+
+    def _football_summary(self) -> dict[str, Any]:
+        store = self.server.football_store
+        if store is None:
+            raise LookupError("football warehouse unavailable")
+        return store.football_summary(self.server.dashboard_clock())
+
+    def _football_fixtures(self) -> dict[str, Any]:
+        store = self.server.football_store
+        if store is None:
+            raise LookupError("football warehouse unavailable")
+        params = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        league = params.get("league", [None])[0]
+        limit = self._int_query(
+            params, "limit", 20, minimum=1, maximum=200
+        )
+        return store.football_fixtures(
+            league=league if league else None, limit=limit
         )
 
     def _int_query(self, query, key, default, minimum=None, maximum=None):
@@ -605,11 +644,24 @@ def create_dashboard_server(
     db_path: Path,
     host: str = "127.0.0.1",
     port: int = 0,
+    football_db_path: Path | None = None,
 ) -> ThreadingHTTPServer:
     if host != "127.0.0.1":
         raise ValueError("dashboard server must bind to the loopback address")
     store = DashboardReadStore.open(Path(db_path))
-    return DashboardHTTPServer((host, port), store)
+    # Issue #597: attach the football warehouse read-only when the
+    # DB exists; a missing file degrades only the football endpoints.
+    football_store = None
+    if football_db_path is not None:
+        try:
+            football_store = FootballDashboardStore.open(Path(football_db_path))
+        except FileNotFoundError:
+            _LOGGER.warning(
+                "football warehouse %s not found; sports-assets "
+                "endpoints report unavailable",
+                football_db_path,
+            )
+    return DashboardHTTPServer((host, port), store, football_store)
 
 
 def _parse_paging_params(params: dict[str, list[str]]) -> tuple[int, int, str | None]:
@@ -631,7 +683,14 @@ def serve_dashboard(
     host: str = "127.0.0.1",
     port: int = 8765,
 ) -> None:
-    server = create_dashboard_server(db_path, host=host, port=port)
+    server = create_dashboard_server(
+        db_path,
+        host=host,
+        port=port,
+        # Issue #597: serve the sports-data-assets page from the
+        # canonical football warehouse next to trader.db.
+        football_db_path=Path("data/football/football.db"),
+    )
     try:
         server.serve_forever()
     finally:

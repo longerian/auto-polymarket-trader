@@ -304,15 +304,6 @@ def _build_parser() -> argparse.ArgumentParser:
         help="historical ClubElo as-of date YYYY-MM-DD (omit for current)",
     )
     parser.add_argument("--skip-clubelo", action="store_true")
-    # #457: explicit full elo-stage skip (the historical semantics
-    # --skip-clubelo used to imply). Computed-elo is local + free, so
-    # there is little reason to use this, but the escape hatch stays.
-    parser.add_argument(
-        "--skip-elo",
-        dest="elo_source",
-        action="store_const",
-        const=None,
-    )
     parser.add_argument(
         "--elo-source",
         choices=("computed", "clubelo"),
@@ -322,6 +313,22 @@ def _build_parser() -> argparse.ArgumentParser:
         "network; adaptive choice while the official ClubElo API is "
         "down) or 'clubelo' (official API fetch). Zero-cost switch "
         "back when the API recovers",
+    )
+    # #457/#597: explicit full elo-stage skip (the historical semantics
+    # --skip-clubelo used to imply). Computed-elo is local + free, so
+    # there is little reason to use this, but the escape hatch stays.
+    # ORDER MATTERS: this must be registered AFTER --elo-source —
+    # argparse applies action defaults in registration order, so a
+    # same-dest action with default None registered first would
+    # permanently shadow --elo-source's default 'computed' (the #597
+    # computed-elo outage root cause: the daily cron's
+    # --skip-clubelo run silently sent elo_source=None to the
+    # orchestrator and NO elo outcome ever appeared).
+    parser.add_argument(
+        "--skip-elo",
+        dest="elo_source",
+        action="store_const",
+        const=None,
     )
     parser.add_argument(
         "--weather-fixture",

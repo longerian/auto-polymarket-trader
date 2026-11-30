@@ -1,0 +1,196 @@
+"""Read-only football warehouse views for the sports-data-assets page.
+
+Issue #597: the production ``data/football/football.db`` has been
+silently accumulating provider outages (understat stale since
+2026-11-01, computed-elo since 2026-09-13) with no operator-visible
+surface. This module adds the read-only API payloads:
+
+- ``football_summary``: per-provider observation counts, latest
+  fetched_at, 7/30-day deltas and staleness days; fixtures totals;
+  provider_team_pending size.
+- ``football_fixtures``: a sample list (league, pairing, kickoff,
+  xG coverage) for eyeballing warehouse content.
+
+Read-only red line: connections open with ``file:...?mode=ro`` and
+``PRAGMA query_only = ON``; no method here writes anything.
+"""
+
+from __future__ import annotations
+
+import sqlite3
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from trader.dashboard_read import _parse_time, _timestamp
+
+
+class FootballDashboardStore:
+    """Read-only accessor for football.db dashboard queries."""
+
+    def __init__(self, conn: sqlite3.Connection):
+        self.conn = conn
+        self.conn.row_factory = sqlite3.Row
+
+    @classmethod
+    def open(cls, path: Path) -> "FootballDashboardStore":
+        absolute = path.resolve()
+        if not absolute.is_file():
+            raise FileNotFoundError(absolute)
+        conn = sqlite3.connect(
+            f"{absolute.as_uri()}?mode=ro",
+            uri=True,
+            check_same_thread=False,
+        )
+        conn.row_factory = sqlite3.Row
+        conn.execute("PRAGMA query_only = ON")
+        conn.execute("PRAGMA busy_timeout = 5000")
+        return cls(conn)
+
+    def __enter__(self) -> "FootballDashboardStore":
+        return self
+
+    def __exit__(self, *exc_info: object) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self.conn.close()
+
+    # -- summary ---------------------------------------------------------
+
+    def football_summary(self, now: datetime) -> dict[str, Any]:
+        """Provider health + fixtures/pending aggregates.
+
+        Staleness (断供天数) = whole days between ``now`` and the
+        provider's latest fetched_at. A provider whose latest
+        observation is today reports 0.
+        """
+        now_utc = now.astimezone(UTC)
+        providers: list[dict[str, Any]] = []
+        rows = self.conn.execute(
+            """
+            SELECT provider,
+                   COUNT(*) AS observations,
+                   MAX(fetched_at) AS latest_fetched_at
+            FROM feature_observations
+            GROUP BY provider
+            ORDER BY provider
+            """
+        ).fetchall()
+        for row in rows:
+            latest = _parse_time(row["latest_fetched_at"])
+            age_days = (now_utc - latest).total_seconds() / 86400.0
+            delta_7 = self.conn.execute(
+                """
+                SELECT COUNT(*) FROM feature_observations
+                WHERE provider = ? AND fetched_at >= ?
+                """,
+                (row["provider"], _timestamp(now_utc - _days(7))),
+            ).fetchone()[0]
+            delta_30 = self.conn.execute(
+                """
+                SELECT COUNT(*) FROM feature_observations
+                WHERE provider = ? AND fetched_at >= ?
+                """,
+                (row["provider"], _timestamp(now_utc - _days(30))),
+            ).fetchone()[0]
+            # 停供分级：>=14 天即红（一眼可见），>=2 天黄，其余绿
+            if age_days >= 14:
+                health = "stop"
+            elif age_days >= 2:
+                health = "review"
+            else:
+                health = "ready"
+            providers.append(
+                {
+                    "provider": row["provider"],
+                    "observations": row["observations"],
+                    "latest_fetched_at": _timestamp(latest),
+                    "staleness_days": int(age_days),
+                    "delta_7d": delta_7,
+                    "delta_30d": delta_30,
+                    "health": health,
+                }
+            )
+
+        fixtures_total = self.conn.execute(
+            "SELECT COUNT(*) FROM fixtures"
+        ).fetchone()[0]
+        fixtures_30d = self.conn.execute(
+            """
+            SELECT COUNT(*) FROM fixtures
+            WHERE created_at >= ?
+            """,
+            (_timestamp(now_utc - _days(30)),),
+        ).fetchone()[0]
+        pending_total = self.conn.execute(
+            "SELECT COUNT(*) FROM provider_team_pending"
+        ).fetchone()[0]
+        return {
+            "generated_at": _timestamp(now_utc),
+            "providers": providers,
+            "fixtures": {
+                "total": fixtures_total,
+                "delta_30d": fixtures_30d,
+            },
+            "provider_team_pending": pending_total,
+        }
+
+    # -- fixtures sample ---------------------------------------------------
+
+    def football_fixtures(
+        self,
+        *,
+        league: str | None = None,
+        limit: int = 20,
+    ) -> dict[str, Any]:
+        """Sample fixtures (most recent kickoffs first) with xG flag."""
+        params: list[Any] = []
+        where = ""
+        if league:
+            where = "WHERE c.name LIKE ?"
+            params.append(f"%{league}%")
+        params.append(limit)
+        rows = self.conn.execute(
+            f"""
+            SELECT f.canonical_fixture_id,
+                   c.name AS league,
+                   th.name AS home_team,
+                   ta.name AS away_team,
+                   f.kickoff_at,
+                   f.created_at,
+                   (
+                       SELECT COUNT(*) FROM feature_observations o
+                       WHERE o.entity_type = 'fixture'
+                         AND o.entity_id = f.canonical_fixture_id
+                         AND o.provider = 'understat'
+                   ) AS understat_observations
+            FROM fixtures f
+            JOIN competitions c ON c.canonical_competition_id = f.competition_id
+            JOIN teams th ON th.canonical_team_id = f.home_team_id
+            JOIN teams ta ON ta.canonical_team_id = f.away_team_id
+            {where}
+            ORDER BY f.kickoff_at DESC
+            LIMIT ?
+            """,
+            params,
+        ).fetchall()
+        fixtures = [
+            {
+                "fixture_id": row["canonical_fixture_id"],
+                "league": row["league"],
+                "home_team": row["home_team"],
+                "away_team": row["away_team"],
+                "kickoff_at": row["kickoff_at"],
+                "created_at": row["created_at"],
+                "has_xg": row["understat_observations"] > 0,
+            }
+            for row in rows
+        ]
+        return {"fixtures": fixtures, "count": len(fixtures)}
+
+
+def _days(n: int) -> object:
+    from datetime import timedelta
+
+    return timedelta(days=n)
