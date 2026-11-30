@@ -157,3 +157,92 @@ def test_empty_ready_plan_carries_real_template_version() -> None:
     )
     assert resolved == get_judge_template_version()
     assert resolved != ""
+
+
+
+def _plan_with_case(spawn_entries):
+    plan = _good_plan()
+    plan["cases"] = [
+        {
+            "case_id": "c1",
+            "case_hash": "sha256:abcd",
+            "template_version": "1",
+            "cutoff_at": "2026-11-01T00:00:00+00:00",
+            "judge_ids": ["judge-a", "judge-b"],
+            "evidence_ids": ["e1"],
+            "spawn": spawn_entries,
+        }
+    ]
+    plan["counts"]["ready"] = 1
+    return plan
+
+
+def test_empty_spawn_list_rejected() -> None:
+    # P1-1 review: the spawn gate must be protected by tests (mutation M2).
+    plan = _plan_with_case([])
+    try:
+        validate_judge_plan(plan)
+    except PlanValidationError as exc:
+        assert "spawn" in str(exc)
+    else:
+        raise AssertionError("empty spawn list must fail closed")
+
+
+def test_spawn_entry_missing_task_text_rejected() -> None:
+    plan = _plan_with_case([{"expected_output_path": "p"}])
+    try:
+        validate_judge_plan(plan)
+    except PlanValidationError as exc:
+        assert "spawn_task_text" in str(exc)
+    else:
+        raise AssertionError("spawn entry without task text must fail closed")
+
+
+def test_spawn_entry_missing_expected_output_rejected() -> None:
+    plan = _plan_with_case([{"spawn_task_text": "t"}])
+    try:
+        validate_judge_plan(plan)
+    except PlanValidationError as exc:
+        assert "expected_output_path" in str(exc)
+    else:
+        raise AssertionError("spawn entry without output path must fail closed")
+
+
+def test_spawn_entry_not_an_object_rejected() -> None:
+    plan = _plan_with_case(["not-a-dict"])
+    try:
+        validate_judge_plan(plan)
+    except PlanValidationError:
+        pass
+    else:
+        raise AssertionError("non-object spawn entry must fail closed")
+
+
+def test_write_plan_atomic_preserves_old_on_replace_failure(tmp_path, monkeypatch) -> None:
+    # P1-1 review (mutation M3): a non-atomic write would be caught here —
+    # if os.replace fails the target must keep its previous content and no
+    # truncated file may appear.
+    import os as _os
+
+    import scripts.prepare_dual_judge as pdj
+
+    plan_path = tmp_path / "judge-plan.json"
+    plan_path.write_text("{\"keep\": \"me\"}", encoding="utf-8")
+    before = plan_path.read_text(encoding="utf-8")
+
+    def _boom(src, dst):
+        raise OSError("simulated replace failure")
+
+    monkeypatch.setattr(pdj.os, "replace", _boom)
+    new_plan = _good_plan()
+    try:
+        pdj.write_plan_atomic(plan_path, new_plan)
+    except OSError:
+        pass
+    else:
+        raise AssertionError("replace failure must propagate")
+    assert plan_path.read_text(encoding="utf-8") == before, (
+        "non-atomic write destroyed the previous plan"
+    )
+    leftovers = [p for p in tmp_path.iterdir() if p.name.startswith("judge-plan.json.tmp-")]
+    assert not leftovers, f"stray temp files after failed replace: {leftovers}"

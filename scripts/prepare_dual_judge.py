@@ -637,11 +637,16 @@ def validate_judge_plan(plan: dict[str, Any]) -> None:
                 "spawn list (Issue #590 fail-closed)"
             )
         for sp in spawn:
+            if not isinstance(sp, dict):
+                raise PlanValidationError(
+                    f"judge plan case {case.get('case_id')!r} spawn entry "
+                    "is not an object (Issue #590 fail-closed)"
+                )
             if not sp.get("spawn_task_text") or not sp.get("expected_output_path"):
                 raise PlanValidationError(
-                f"judge plan case {case.get('case_id')!r} spawn entry "
-                "lacks spawn_task_text/expected_output_path "
-                "(Issue #590 fail-closed)"
+                    f"judge plan case {case.get('case_id')!r} spawn entry "
+                    "lacks spawn_task_text/expected_output_path "
+                    "(Issue #590 fail-closed)"
                 )
 
 
@@ -665,6 +670,14 @@ def write_plan_atomic(plan_path: Path, plan: dict[str, Any]) -> None:
             fh.flush()
             os.fsync(fh.fileno())
         os.replace(tmp_name, plan_path)
+        # Issue #590 review P3-1: fsync the parent directory so the rename
+        # itself is durable (file fsync alone does not persist the dirent).
+        with contextlib.suppress(OSError):
+            dir_fd = os.open(str(plan_path.parent), os.O_DIRECTORY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
     except BaseException:
         with contextlib.suppress(OSError):
             os.unlink(tmp_name)
