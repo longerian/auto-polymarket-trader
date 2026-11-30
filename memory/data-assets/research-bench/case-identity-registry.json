@@ -900,6 +900,89 @@
     "judged": false,
     "market_id": "4312322"
   },
+  "daily-20260920T000421Z-m001|4312322|2026-09-20T08:55:00+00:00": {
+    "case": {
+      "case_hash": "sha256:6a0c680e9ff94356",
+      "case_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+      "confidence": "medium",
+      "contrary_case": "佛罗伦萨新帅红利正盛（两连胜7球、Pellegrino 三连斩、Mastantuono 帽子戏法），而那不勒斯缺阵多达7-8人（含主力门将、双中卫深度、McTominay/Anguissa 中场屏障），且本赛季客场尚未证明自己（负国米）；若 Vanoli 延续反弹，主队爆冷或逼平的路径真实存在",
+      "created_at": "2026-09-20T08:47:42.802763Z",
+      "cutoff_at": "2026-09-20T08:55:00+00:00",
+      "evidence": [
+        {
+          "claim": "那不勒斯伤停名单庞大：Meret、Buongiorno、Marianucci、McTominay、Giovane、Alisson Santos 均缺阵（预计第6-11轮陆续复出），Spinazzola 因右大腿股二头肌轻度挛缩本场出局，Anguissa（内收肌）仅列入替补席担纲悬念，Allegri 被迫沿用 Gilmour+Lobotka 双后腰",
+          "published_at": "2026-09-19T14:00:00Z",
+          "reliability_note": "本地跟队媒体临场阵容/伤停更新，含逐人复出轮次，与 sosfanta/sportivo24/esserepartenopei 交叉一致",
+          "source_name": "Napoli Magazine（那不勒斯本地跟队媒体，T-2 最新probabili formazioni）",
+          "source_url": "https://www.napolimagazine.com/l-angolo-di-diego-armando-maradona/articolo/serie-a-fiorentina-napoli-le-probabili-formazioni-focus-sulle-scelte-di-allegri-e-gli-indisponibili-18-09-2026",
+          "supports": "home"
+        },
+        {
+          "claim": "H2H 压倒性：那不勒斯近4次交锋全胜且场场进2+球；佛罗伦萨近17个主场对那不勒斯仅1胜（2018年4月）；Allegri 执教生涯近12场联赛对佛罗伦萨 9胜2平1负",
+          "published_at": "2026-09-18T12:18:00Z",
+          "reliability_note": "主流英文专业预览，数据型H2H可交叉验证",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-napoli-prediction-team-news-lineups_605412.html",
+          "supports": "away"
+        },
+        {
+          "claim": "佛罗伦萨换帅反弹：Vanoli 二进宫后两连胜进7球（4-2威尼斯、意大利杯胜比萨），但联赛两个主场（对弗罗西诺内、都灵）全败且开局三连败；主力伤员仅 Parisi 一人",
+          "published_at": "2026-09-18T12:18:00Z",
+          "reliability_note": "同源状态/近况数据；主场两连败削弱主队主场优势假设",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-napoli-prediction-team-news-lineups_605412.html",
+          "supports": "away"
+        },
+        {
+          "claim": "市场赔率：客胜 +124（隐含约44.7%）vs 主胜 +215（约31.7%）、平局 +240（约29.4%），与 away-draw-home 排序一致但主客差距并不悬殊",
+          "published_at": "2026-09-19T23:00:00Z",
+          "reliability_note": "赔率聚合面板仅作市场一致性佐证，不作独立证据",
+          "source_name": "SportsGambler（赔率面板）",
+          "source_url": "https://www.sportsgambler.com/betting-tips/football/fiorentina-vs-napoli-prediction-lineups-odds-2026-09-20/",
+          "supports": "away"
+        },
+        {
+          "claim": "临场阵容（T-2 晚间最新）：佛罗伦萨预计 De Gea;Jimenez,Dragusin(60%先发),Ranieri,Viery;Ndour,Fagioli,Atta;Mastantuono,Pellegrino(近3场连续破门),Njie；那不勒斯预计 Milinkovic-Savic;Di Lorenzo,Rrahmani,Rafa Marin,Olivera;Gilmour,Lobotka;Politano,De Bruyne,Lang;Hojlund",
+          "published_at": "2026-09-19T14:00:00Z",
+          "reliability_note": "T-2 阶梯临场刷新的首发/ballottaggio 概率，与 whoscored 预测一致（whoscored 页面被 Cloudflare 拦截，标题摘要可见）",
+          "source_name": "Napoli Magazine",
+          "source_url": "https://www.napolimagazine.com/l-angolo-di-diego-armando-maradona/articolo/serie-a-fiorentina-napoli-le-probabili-formazioni-focus-sulle-scelte-di-allegri-e-gli-indisponibili-18-09-2026",
+          "supports": "away"
+        },
+        {
+          "claim": "场地天气：佛罗伦萨 9/20 比赛时段（当地12:30开球）晴到多云，约27-29°C，阵风最高24km/h，无降水，无实质天气影响",
+          "published_at": "2026-09-20T08:50:00Z",
+          "reliability_note": "天气预报原始数据源，非材料性因素",
+          "source_name": "wttr.in 天气预报（Stadio Artemio Franchi 所在地）",
+          "source_url": "https://wttr.in/Florence",
+          "supports": "away"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+      "limitations": [
+        "Spinazzola(出局)与Anguissa(替补待定)的最终名单以开赛前1小时官方名单为准，T-2 无法进一步确认",
+        "whoscored 详情页被反爬拦截，其阵容预测仅以搜索摘要交叉印证"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4312322",
+      "phase": "T2",
+      "ranking": [
+        "away",
+        "home",
+        "draw"
+      ],
+      "researched_at": "2026-09-20T08:55:00Z",
+      "status": "PENDING",
+      "summary": "综合 T-2 临场信号：那不勒斯伤停危机严重但 H2H 近4次全胜、Allegri 对佛罗伦萨 12 场 9 胜，佛罗伦萨主场本赛季两连败，市场赔率也指向客胜（~45% vs ~32%）。排序 away>home>draw，与市场对齐；因主队换帅反弹与客队大面积伤停相互抵消，置信度取 medium 而非 high（missing-signals 规则：轮换/首发类临场信号已刷新但官方首发未公布）。",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:6a0c680e9ff94356",
+    "case_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+    "cutoff_at": "2026-09-20T08:55:00+00:00",
+    "judged": false,
+    "market_id": "4312322"
+  },
   "daily-20260920T000421Z-m002|4323335|2026-09-20T00:05:59+00:00": {
     "case": {
       "case_hash": "sha256:e3cf73361f4df265",
@@ -1464,6 +1547,190 @@
     "cutoff_at": "2026-09-20T00:07:18.831584+00:00",
     "judged": false,
     "market_id": "4312337"
+  },
+  "edge-sized-v2:20260920T000421Z:4312337|4312337|2026-09-20T00:07:18+00:00": {
+    "case": {
+      "case_hash": "sha256:ba89bf82f659fd3d",
+      "case_id": "edge-sized-v2:20260920T000421Z:4312337",
+      "confidence": "medium",
+      "contrary_case": "Milan are in visible turmoil: new coach Ruben Amorim's rotation was punished in a 0-2 home Europa League loss to Benfica four days before kickoff, Milan have lost 4 of their last home games in all competitions conceding 2+ each time, their attack repeatedly fails to score in first halves, and Pulisic remains benched. Lecce arrive with genuine momentum (3-2 win over Monza, Coulibaly on a brace, Ilic creating), a settled unchanged XI, and a 2-0 away win at Venezia already this season. If Milan's European hangover and San Siro fragility persist, a draw or even a Lecce smash-and-grab is a live outcome — the H2H streak cannot run forever.",
+      "created_at": "2026-09-20T00:10:58.914800Z",
+      "cutoff_at": "2026-09-20T00:07:18.831584+00:00",
+      "evidence": [
+        {
+          "claim": "AC Milan are unbeaten in Serie A 2026-27 (2W-2D-0L, 8 pts): 2-1 at Torino, 2-0 vs Venezia, 1-1 at Juventus, 2-2 at Lazio.",
+          "published_at": "2026-09-12T22:00:00Z",
+          "reliability_note": "Wikipedia season page, results table updated 12 September 2026; cross-checked with Fox Sports fixture listing.",
+          "source_name": "Wikipedia - 2026-27 AC Milan season",
+          "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AC_Milan_season",
+          "supports": "home"
+        },
+        {
+          "claim": "Milan lost 0-2 at home to Benfica in the Europa League on 2026-09-16; coach Amorim's rotation backfired and Milan have lost 4 of their last home games in all competitions, conceding at least 2 goals in all four defeats.",
+          "published_at": "2026-09-16T22:30:00Z",
+          "reliability_note": "AP report and ESPN match report; consistent across multiple outlets (Goal.com, AS).",
+          "source_name": "ESPN / Newsday (AP)",
+          "source_url": "https://www.espn.com/soccer/report/_/gameId/401915586",
+          "supports": "away"
+        },
+        {
+          "claim": "Milan have won the last five Serie A head-to-head meetings with Lecce, including 3-0 at San Siro in September 2025 and 1-0 in January 2026; Lecce scored only two goals across those five encounters.",
+          "published_at": "2026-09-19T10:00:00Z",
+          "reliability_note": "Preview journalism; H2H record is verifiable historical fact, consistent across two independent previews.",
+          "source_name": "Toffeeweb / FootballWhispers match previews",
+          "source_url": "https://www.toffeeweb.com/int/ac-milan-vs-lecce-predictions-picks-odds-20-09-2026",
+          "supports": "home"
+        },
+        {
+          "claim": "Lecce sit mid-table with 2W-0D-2L (6 pts): won 2-0 at Venezia and 3-2 vs Monza, lost 0-4 at home to Roma and 0-1 at Cagliari; Lassana Coulibaly scored a brace vs Monza on 2026-09-13 and Ivan Ilic has 2 assists.",
+          "published_at": "2026-09-13T16:00:00Z",
+          "reliability_note": "Match report with player statistics; corroborated by Yahoo Sports and Yardbarker.",
+          "source_name": "Sofascore News / Yahoo Sports",
+          "source_url": "https://www.sofascore.com/news/lecce-3-2-monza-coulibaly-brace-seals-serie-a-win",
+          "supports": "away"
+        },
+        {
+          "claim": "Lecce have three injury concerns: midfielder Medon Berisha and Omri Gandelman are out, Geubbels is a doubt; coach Di Francesco is expected to name an unchanged XI after the Monza win (4-3-3: Falcone; Veiga, Siebert, Gabriel, Gallo; Coulibaly, Ilic, Ngom; Pierotti, Stulic, Monteiro).",
+          "published_at": "2026-09-19T08:00:00Z",
+          "reliability_note": "Club-focused preview outlet; predicted lineups are estimates, injury list consistent with Livescore republication.",
+          "source_name": "SempreMilan opposition insight",
+          "source_url": "https://sempremilan.com/opposition-insight-milan-lecce-september-2026-form-xi",
+          "supports": "home"
+        },
+        {
+          "claim": "Christian Pulisic has yet to start a game for Milan this season and came off the bench at halftime in each of the last two matches; Milan have failed to score in the first half five times under Amorim.",
+          "published_at": "2026-09-16T22:30:00Z",
+          "reliability_note": "AP/ESPN reporting; indicates Milan attacking dysfunction that caps their ceiling despite superior squad quality.",
+          "source_name": "ESPN match report",
+          "source_url": "https://www.espn.com/soccer/report/_/gameId/401915586",
+          "supports": "draw"
+        }
+      ],
+      "forecast_probabilities": {
+        "away": "0.2",
+        "draw": "0.25",
+        "home": "0.55"
+      },
+      "id": "edge-sized-v2:20260920T000421Z:4312337",
+      "limitations": [
+        "Feature snapshot build failed (fixture_unresolved); assessment based on web research only.",
+        "No confirmed lineups available at T-24; Milan rotation under new coach Ruben Amorim is unpredictable after midweek European defeat.",
+        "Milan played a Europa League home match on 2026-09-16 (lost 0-2 to Benfica); fatigue/morale impact on four-day turnaround is estimated, not measured.",
+        "Lecce injury list (Berisha, Gandelman out; Geubbels doubtful) sourced from preview journalism, not official club announcement."
+      ],
+      "market_id": "4312337",
+      "phase": "T24",
+      "researched_at": "2026-09-20T00:07:18.831584Z",
+      "status": "PENDING",
+      "summary": "Serie A R5: AC Milan (unbeaten in league, 2W-2D, 8pts) host Lecce (2W-2L, 6pts) at San Siro on 2026-09-20 18:45Z. Milan dominate the H2H (5 straight wins, Lecce 2 goals in 5) and have the far stronger squad, but context tempers enthusiasm: a 0-2 home Europa League loss to Benfica on 9/16 exposed Amorim-era attacking dysfunction and poor recent home form (4 losses in last home games, 2+ conceded each). Lecce are buoyed by a 3-2 win over Monza with Coulibaly (brace) and Ilic (2 assists) in form, though they miss Berisha and Gandelman and were thrashed 0-4 by Roma at home. Net: Milan remain clear but not overwhelming favorites on a short turnaround — home 0.55 / draw 0.25 / away 0.20, medium confidence.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:ba89bf82f659fd3d",
+    "case_id": "edge-sized-v2:20260920T000421Z:4312337",
+    "cutoff_at": "2026-09-20T00:07:18.831584+00:00",
+    "judged": false,
+    "market_id": "4312337"
+  },
+  "edge-sized-v2:20260920T000421Z:4319506|4319506|2026-09-20T00:09:28+00:00": {
+    "case": {
+      "case_hash": "sha256:e9171f7aa91973da",
+      "case_id": "edge-sized-v2:20260920T000421Z:4319506",
+      "confidence": "medium",
+      "contrary_case": "The case for Marseille (home or draw) is real: PSG's domestic form has been genuinely poor - one home loss to Monaco, two draws rescued only from 2-0 down including a last-second equaliser vs Lille - and their defence has leaked goals in Ligue 1 even while they routed Slovan in Europe. Hakimi's absence forces Zaire-Emery to right-back, exactly where Paixao's direct running and Gouiri's channel movement can attack. Le Classique at the Velodrome is the one fixture where Marseille's crowd reliably raises their level, and a wounded home side (3 straight league defeats, humiliated 4-1 at Besiktas) has maximum motivation to make a statement; Genesio's job security adds desperation. If PSG's early-season domestic malaise is structural rather than noise, an away win probability near 0.50 is too high and the true distribution is closer to home 0.30 / draw 0.28 / away 0.42.",
+      "created_at": "2026-09-20T00:10:58.914800Z",
+      "cutoff_at": "2026-09-20T00:09:28.005610+00:00",
+      "evidence": [
+        {
+          "claim": "Marseille have lost three consecutive Ligue 1 matches (0-2 at Monaco, 2-3 at home vs Paris FC, 0-1 at Rennes) and sit 13th with 3 points from 4 games, a crisis run of form heading into Le Classique.",
+          "published_at": "2026-09-19T12:00:00Z",
+          "reliability_note": "Official fixture/results listing; high reliability for results, no editorial spin.",
+          "source_name": "The Athletic - Olympique Marseille schedule/results",
+          "source_url": "https://www.nytimes.com/athletic/football/team/olympique-marseille/schedule",
+          "supports": "away"
+        },
+        {
+          "claim": "Marseille lost 4-1 away at Besiktas in the UEFA Europa League on 2026-09-17, three days before this match, compounding fatigue and morale concerns.",
+          "published_at": "2026-09-19T10:00:00Z",
+          "reliability_note": "Aggregated preview citing the official result; corroborated by Marseille's own site (om.fr) showing 'Besiktas 4-1 OM'.",
+          "source_name": "Yahoo Sports / Playmakerstats preview",
+          "source_url": "https://sports.yahoo.com/articles/preview-marseille-vs-psg-team-185000106.html",
+          "supports": "away"
+        },
+        {
+          "claim": "PSG returned to winning ways with a 1-0 win at Brest on 2026-09-13 and beat Slovan Bratislava 6-1 in the Champions League on 2026-09-09, but their Ligue 1 start was poor: 5 points from 4 games including a 1-2 home loss to Monaco and two draws requiring comebacks from 2-0 down.",
+          "published_at": "2026-09-14T08:00:00Z",
+          "reliability_note": "Official results listing; the 'poor domestic start' framing is corroborated by an AP report via Yahoo Sports.",
+          "source_name": "ESPN - PSG results",
+          "source_url": "https://www.espn.com/soccer/team/results/_/id/160/paris-saint-germain",
+          "supports": "away"
+        },
+        {
+          "claim": "PSG are two-time defending Champions League winners but have made a poor Ligue 1 start, sitting one point above 17th place at one stage, twice fighting back from 2-0 down to draw, and losing 2-1 at home to Monaco.",
+          "published_at": "2026-09-06T10:51:00Z",
+          "reliability_note": "AP wire report; reliable factual account of PSG's early-season domestic struggles, though predates the Brest win.",
+          "source_name": "Associated Press via Yahoo Sports",
+          "source_url": "https://sports.yahoo.com/articles/psg-struggling-form-leaking-goals-105145555.html",
+          "supports": "home"
+        },
+        {
+          "claim": "PSG have dominated recent Le Classique head-to-head: 28 wins vs Marseille's 5 in the recent era, including a 5-0 win in February 2026 (the largest victory in the fixture's history), a 3-1 home win in March 2025, and a 3-0 win at the Velodrome in October 2024.",
+          "published_at": "2026-09-19T09:00:00Z",
+          "reliability_note": "Statistical H2H aggregators; consistent across FotMob, footystats and Wikipedia.",
+          "source_name": "FotMob H2H + Wikipedia Le Classique + Transfermarkt",
+          "source_url": "https://www.fotmob.com/matches/marseille-vs-paris-saint-germain/2t82ab",
+          "supports": "away"
+        },
+        {
+          "claim": "Team news: Marseille miss Geoffrey Kondogbia (thigh, out ~2 weeks) and Tochukwu Nnadi (knee); PSG miss Achraf Hakimi (injury) with Warren Zaire-Emery expected to deputise at right-back, and Illia Zabarnyi questionable.",
+          "published_at": "2026-09-19T14:00:00Z",
+          "reliability_note": "Two independent preview sources agree on the absences; RotoWire flags Hakimi as questionable rather than definitely out, so the right-back downgrade is probable but not certain.",
+          "source_name": "Sportsmole + RotoWire previews",
+          "source_url": "https://www.sportsmole.co.uk/football/marseille/preview/marseille-vs-psg-prediction-team-news-lineups_605464.html",
+          "supports": null
+        },
+        {
+          "claim": "PSG's attacking trio is producing: Ferran Torres has 3 league goals, Torres and Dembele combined for 4 goals and 3 assists across PSG's last two matches, with Kvaratskhelia completing the front three; Marseille's main threat is Amine Gouiri (4 goals, top-rated at 7.29).",
+          "published_at": "2026-09-19T16:00:00Z",
+          "reliability_note": "Stats-based preview; player goal/assist tallies corroborated by WhoScored season statistics.",
+          "source_name": "RotoWire preview + WhoScored stats",
+          "source_url": "https://www.rotowire.com/soccer/article/marseille-vs-psg-prediction-predicted-lineups-best-bets-ligue-1-gw5-134611",
+          "supports": "away"
+        },
+        {
+          "claim": "Le Classique at the Stade Velodrome carries an unusually hostile home atmosphere that historically compresses the talent gap; Marseille's predicted XI (De Lange; Weah, Egan-Riley, Aguerd, Emerson; Hojbjerg, Abdelli; Harit, Gomes, Paixao; Gouiri) is close to full strength apart from Kondogbia/Nnadi.",
+          "published_at": "2026-09-19T11:00:00Z",
+          "reliability_note": "Editorial preview; the atmosphere claim is qualitative but consistent with the fixture's documented history.",
+          "source_name": "Goal.com preview + psgpost.com predicted lineups",
+          "source_url": "https://www.goal.com/en/news/marseille-paris-saint-germain-ligue-1-preview/blt46fbed8bdbc17f64",
+          "supports": "home"
+        }
+      ],
+      "forecast_probabilities": {
+        "away": "0.5",
+        "draw": "0.26",
+        "home": "0.24"
+      },
+      "id": "edge-sized-v2:20260920T000421Z:4319506",
+      "limitations": [
+        "feature_snapshot_status was build_failed:fixture_unresolved, so no pipeline-built feature snapshot was available; assessment relies on public web reporting retrieved at research time.",
+        "Final confirmed lineups are published ~1 hour before kickoff; Hakimi (PSG) is reported injured/questionable and Kondogbia + Nnadi (Marseille) are out, but late fitness news could shift probabilities by a few points.",
+        "Marseille played a UEFA Europa League away match at Besiktas on 2026-09-17 (3 days before kickoff); rotation and fatigue effects are estimated, not measured.",
+        "Early-season Ligue 1 sample (4 matchweeks) makes both teams' form signals noisy; PSG's domestic underperformance vs their European dominance is hard to weight."
+      ],
+      "market_id": "4319506",
+      "phase": "T24",
+      "researched_at": "2026-09-20T00:09:28.005610Z",
+      "status": "PENDING",
+      "summary": "Le Classique at the Velodrome pits a Marseille side in crisis (3 straight Ligue 1 defeats, 13th on 3 pts, beaten 4-1 at Besiktas midweek, missing Kondogbia and Nnadi) against a PSG side that is dominant in Europe (6-1 vs Slovan) and historically owns this fixture (28-5 recent H2H, won 5-0 in Feb 2026) but has stumbled domestically (5 pts from 4, comebacks from 2-0 down, home loss to Monaco) and travels without Hakimi. PSG's superior squad quality, in-form front three (Torres/Dembele/Kvaratskhelia) and overwhelming H2H make them clear favourites, but the Velodrome atmosphere, Marseille's desperation and PSG's leaky domestic start keep the home+draw combined probability at 0.50. Forecast: home 0.24 / draw 0.26 / away 0.50, medium confidence, no vetoes.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:e9171f7aa91973da",
+    "case_id": "edge-sized-v2:20260920T000421Z:4319506",
+    "cutoff_at": "2026-09-20T00:09:28.005610+00:00",
+    "judged": false,
+    "market_id": "4319506"
   },
   "schema_version": 1
 }
