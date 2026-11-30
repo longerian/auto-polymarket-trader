@@ -50,7 +50,7 @@ max_orders_per_day = 3           # 每日最多下单数
 | 法甲（fl1） | 正常（观察中） | 0 | - | 10/19 连续 2 错被 Paris FC ✅ 打断；10/26 Monaco-Lille ❌ 为观察期第 1 错，随即被 Rennes ✅（18:27Z）打断（<3）；10/27-10/29 无新 fl1 结算维持 |
 | 意甲（sea） | 正常（观察中） | 0 | - | 10/24-10/25 连续 ✅ 重置；10/26 Atalanta ❌ 被同批 Genoa ✅ 打断；10/28 补赛 3 场全中归 0；10/29 Milan ❌+Genoa ❌ 两连错=2 距熔断仅 1 场；11/02 Juventus-Napoli ✅（11-01T21:55Z）打断两连错，连续错误归 0，警戒解除；**11/07 晚场-11/08 跨日批 Cagliari-Frosinone ❌（16:09Z）+ Torino-Lecce ❌（16:36Z）两连错=2 距熔断仅 1 场，随即被 Parma-Bologna ✅（19:34Z）/Roma-Sassuolo ✅ 打断，连续错误归 0** |
 | 欧冠（ucl） | 正常（观察中） | 2 | - | 10/22 批尾 Bayern ❌+Sporting ❌ 2 连错留观察（<3 不触发）；10/23-10/29 无新 ucl 结算，连续错误 2 维持观察 |
-| 欧联杯（uel） | **熔断中** | 4（批尾连错 3+跨日廷续 1，保守计入 3） | 2026-11-13 | **11/06 UEL MD4 周四批 7 错触发**：6090956 Sturm Graz-Celje ❌（23:56Z）→6090801 Sunderland-Dinamo Zagreb ❌（23:59Z）→6091005 Celtic-Beştiktaş ❌（23:59Z）批尾 3 连错，6091103 Hapoel-OFI ❌（11-06T00:01Z）跨日廷续保守计入（<3 不触发部分）；熔断期内 uel 全部 NO_TRADE 至 11-13 |
+| 欧联杯（uel） | **正常（待观察）** | 0 | - | **11/06 UEL MD4 周四批 7 错触发熔断**：6090956 Sturm Graz-Celje ❌（23:56Z）→6090801 Sunderland-Dinamo Zagreb ❌（23:59Z）→6091005 Celtic-Beştiktaş ❌（23:59Z）批尾 3 连错，6091103 Hapoel-OFI ❌（11-06T00:01Z）跨日廷续保守计入（<3 不触发部分）；熔断期内 uel 全部 NO_TRADE 至 11-13，**11-13 到期解除（11-26 已按到期口径确认）、连续错误归 0、转待观察**；11/26-11/30 无新 uel 结算 |
 | 西甲（lal） | 正常（观察中） | 1 | - | 10/26 Barça-Madrid ❌ 为 lal 观察期第 1 错；10/27 Sevilla-Osasuna ✅ 打断归 0；10/28-10/29 无新 lal 结算；10/31 Villarreal-Espanyol ❌（0-1 客胜爆冷，pick home 0.71）为观察期第 1 错（<3 不触发）；11/07 晚场-11/08 跨日批 Osasuna-Athletic ❌（draw，17:58Z）为第 2 连错，随即被 Valencia-Real Madrid ✅（11-08T00:19Z）打断归 0（<3 不触发） |
 
 **K联赛熔断解除说明：**
