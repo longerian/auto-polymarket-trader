@@ -31,9 +31,9 @@ This is a fixture characterization only. It adds no production module or runtime
 Claude Code was invoked first from the isolated feature branch using the operator-configured provider. It returned HTTP 429 with an explicit five-hour quota exhaustion before editing. A process check found no remaining Claude process and the isolated checkout was clean, so Codex used the fallback implementation authority in the handoff.
 
 - Implementation author: Codex (quota fallback)
-- Implementation commit: pending
-- Independent Codex review SHA and disposition: pending
-- Exact-head Linux CI: pending
+- Implementation commits: `a2d8b5443412c56682d6830df1340632feb637e2` and the follow-up comment correction `1765875eafdc79f3724ebbe326e1ed334658322a`
+- Independent Codex review: **PASS**; the complete scoped diff was checked, including unchanged production boundaries and the correction to the combined-path evidence comment
+- Exact-head Linux CI: required checks are tracked on [PR #599](https://github.com/longerian/auto-polymarket-trader/pull/599); merge remains gated on focused-tests, v3-characterization, and full-suite all passing for the final PR head
 
 ## Validation
 
