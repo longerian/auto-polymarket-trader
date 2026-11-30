@@ -1097,6 +1097,7 @@ class DashboardReadStore:
         ranking = _string_tuple(assessment.get("ranking"))
         predicted_top = ranking[0] if ranking else None
         winning = row["winning_outcome"]
+        strategy_id = row["strategy_id"] if "strategy_id" in row.keys() else None
         winning_str = str(winning) if winning is not None else None
         hit = (
             None
@@ -1115,11 +1116,12 @@ class DashboardReadStore:
             resolved_at=_optional_time(row["resolved_at"]),
             winning_outcome=winning_str,
             hit=hit,
+            strategy_id=strategy_id,
         )
 
     _PREDICTION_ROW_LIMIT = 100
 
-    def predictions(self, now: datetime) -> PredictionsView:
+    def predictions(self, now: datetime, offset: int = 0, limit: int | None = None) -> PredictionsView:
         now = _utc(now)
         # NOTE(P3-5): one markets lookup per (market_id, phase) is a small
         # bounded N+1 at the current data volume (hundreds of runs); left
@@ -1131,10 +1133,11 @@ class DashboardReadStore:
         rows = self.conn.execute(
             "SELECT research_runs.id, research_runs.market_id, research_runs.phase,"
             " research_runs.created_at, research_runs.assessment_json,"
-            " markets.league, markets.title,"
+            " markets.league, markets.title, s.id AS strategy_id,"
             " market_resolutions.resolved_at, market_resolutions.winning_outcome"
             " FROM research_runs"
             " JOIN markets ON markets.market_id = research_runs.market_id"
+            " LEFT JOIN strategies s ON s.market_id = research_runs.market_id AND s.decision_phase = research_runs.phase"
             " LEFT JOIN market_resolutions"
             " ON market_resolutions.market_id = research_runs.market_id"
             " ORDER BY research_runs.created_at DESC, research_runs.id DESC"
@@ -1194,7 +1197,7 @@ class DashboardReadStore:
         )
         # Aggregates above use ALL deduplicated runs; only the most recent
         # bounded slice becomes the detail table payload (PR #557 P2-2).
-        row_limit = self._PREDICTION_ROW_LIMIT
+        row_limit = self._PREDICTION_ROW_LIMIT if limit is None else limit
         return PredictionsView(
             generated_at=now,
             sample_count=total_samples,
@@ -1204,7 +1207,7 @@ class DashboardReadStore:
             no_prediction_count=no_prediction_count,
             by_phase=by_phase,
             by_league=by_league,
-            rows=tuple(views[:row_limit]),
+            rows=tuple(views[offset : offset + row_limit]),
             total_runs=len(views),
             rows_returned=min(len(views), row_limit),
         )

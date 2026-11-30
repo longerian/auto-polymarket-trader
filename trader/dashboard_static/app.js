@@ -141,6 +141,7 @@ let activeRequest = null;
 // #551 judge：声明提前避免 TDZ（renderCurrentRoute 启动调用早于原声明位置）
 let judgeIndexCache = { at: 0, byMarket: null };
 let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
+let predictionPageState = { offset: 0, limit: 50 };
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
 let delegationsPageState = { offset: 0, limit: 50 };
@@ -628,6 +629,14 @@ const LEAGUE_LABELS = {
   ucl: "欧冠", uel: "欧联", mls: "美职联", bra: "巴甲", kor: "K联赛",
   mex: "墨超",
 };
+function strategyShort(id) {
+  // daily-20260814T120042Z-m005-t2-507cc26f28d0-1_1_1-conservative -> t2·507cc26f·conservative
+  const parts = String(id).split("-");
+  if (parts.length < 4) return String(id);
+  const short = parts.slice(2, 5).join("·");
+  return short;
+}
+
 function leagueLabel(code) {
   if (!code) return "—";
   const zh = LEAGUE_LABELS[String(code).toLowerCase()];
@@ -3112,7 +3121,7 @@ function renderPredictions() {
   activeRequest = new AbortController();
   try {
     return (async () => {
-      const data = await api("/api/predictions", activeRequest.signal);
+      const data = await api(`/api/predictions?offset=${predictionPageState.offset}&limit=${predictionPageState.limit}`, activeRequest.signal);
       updateOperationsStrip(data);
       const rows = (data.rows || []).map((row) => ({
         phase: PHASE_LABELS[row.phase] || row.phase,
@@ -3121,6 +3130,7 @@ function renderPredictions() {
         title: row.title,
         predicted: row.predicted_top ? (OUTCOME_LABELS[row.predicted_top] || row.predicted_top) : "—",
         actual: row.winning_outcome ? (OUTCOME_LABELS[row.winning_outcome] || row.winning_outcome) : "未结算",
+        strategy: row.strategy_id ? strategyShort(row.strategy_id) : "—",
         hit: row.hit === null || row.hit === undefined
           ? "—"
           : statusBadge(row.hit ? "命中" : "未命中", row.hit ? "completed" : "blocked"),
@@ -3171,6 +3181,7 @@ function renderPredictions() {
                 { label: "研究时间", key: "created" },
                 { label: "联赛", key: "league" },
                 { label: "场次", key: "title" },
+                { label: "策略", key: "strategy" },
                 { label: "预测首位", key: "predicted" },
                 { label: "实际结果", key: "actual" },
                 { label: "命中", key: "hit" },
@@ -3179,15 +3190,52 @@ function renderPredictions() {
               "预测 vs 结果明细表",
             )
           : emptyState("暂无预测记录", "研究记录保存后显示。", { code: "PREDICT / EMPTY" }),
-        data.total_runs > data.rows_returned
-          ? node("p", {
-              className: "ledger-note",
-              text: `明细表仅展示最近 ${data.rows_returned} 条（共 ${data.total_runs} 条去重后记录）；聚合指标按全量计算。`,
-            })
-          : null,
+        // PREDICTION-PAGER (i595): 分页控件
+        node("div", {
+          className: "command-toolbar",
+          children: [
+            node("button", {
+              className: "command-action",
+              text: "上一页",
+              attrs: { type: "button", disabled: predictionPageState.offset <= 0 ? "" : undefined },
+            }),
+            node("p", {
+              text: `第 ${predictionPageState.offset / predictionPageState.limit + 1} 页 / 共 ${
+                Math.max(1, Math.ceil((data.total_runs || 0) / predictionPageState.limit))
+              } 页（${data.total_runs ?? 0} 条去重记录）`,
+            }),
+            node("button", {
+              className: "command-action",
+              text: "下一页",
+              attrs: { type: "button", disabled: predictionPageState.offset + predictionPageState.limit >= (data.total_runs || 0) ? "" : undefined },
+            }),
+          ],
+        }),
       );
       // PR #557 P2-2: predictions payload is bounded now, but the data only
       // changes after settlement; a slow 5-minute auto refresh is enough.
+      // PREDICTION-PAGER: 按钮与整行点击绑定
+      const pagerButtons = app.querySelectorAll(".command-toolbar .command-action");
+      if (pagerButtons.length >= 2) {
+        pagerButtons[pagerButtons.length - 2].addEventListener("click", () => {
+          predictionPageState.offset = Math.max(0, predictionPageState.offset - predictionPageState.limit);
+          renderPredictions();
+        });
+        pagerButtons[pagerButtons.length - 1].addEventListener("click", () => {
+          predictionPageState.offset += predictionPageState.limit;
+          renderPredictions();
+        });
+      }
+      // i595: 整行可点进研究详情（复用 research detail 路由）
+      const predRows = (data.rows || []).map((row, i) => ({ row, tr: app.querySelectorAll("tbody tr").item(i) }));
+      for (const { row, tr } of predRows) {
+        if (!tr || !row.market_id) continue;
+        tr.classList.add("row-link");
+        tr.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, details")) return;
+          renderResearchDetail(String(row.market_id), renderPredictions);
+        });
+      }
       scheduleRefresh(renderPredictions, 300_000);
     })();
   } catch (error) {

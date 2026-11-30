@@ -104,10 +104,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 # ValueError; the single _json call happens here only.
                 return self._respond(self._research_page())
             if path == "/api/predictions":
+                # i595 pagination: offset/limit via parse_qs (bounded, default 100)
+                from urllib.parse import parse_qs
+                q = parse_qs(urlsplit(self.path).query)
+                offset = self._int_query(q, "offset", 0, minimum=0)
+                limit = self._int_query(q, "limit", 100, minimum=1, maximum=200)
                 return self._json(
                     HTTPStatus.OK,
                     self.server.dashboard_store.predictions(
-                        self.server.dashboard_clock()
+                        self.server.dashboard_clock(), offset=offset, limit=limit
                     ),
                 )
             if path == "/api/automation":
@@ -199,6 +204,17 @@ class DashboardHandler(BaseHTTPRequestHandler):
             extra_headers={"Allow": "GET"},
             include_body=False,
         )
+
+    def _int_query(self, query, key, default, minimum=None, maximum=None):
+        try:
+            value = int((query.get(key) or [default])[0])
+        except (TypeError, ValueError):
+            return default
+        if minimum is not None and value < minimum:
+            return minimum
+        if maximum is not None and value > maximum:
+            return maximum
+        return value
 
     def _research_page(self) -> tuple[HTTPStatus, dict[str, Any] | object]:
         query = urlsplit(self.path).query

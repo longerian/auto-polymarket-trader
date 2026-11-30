@@ -171,6 +171,7 @@ class PredictionRowView(DashboardModel):
     resolved_at: datetime | None = None
     winning_outcome: str | None = None
     hit: bool | None = None
+    strategy_id: str | None = None
 
 
 class PhaseAccuracyView(DashboardModel):
