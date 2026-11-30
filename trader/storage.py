@@ -906,6 +906,55 @@ class Storage:
         ).fetchall()
         return tuple(dict(row) for row in rows)
 
+    def unresolved_v1s_markets(
+        self, market_id: str | None = None
+    ) -> tuple[dict[str, Any], ...]:
+        """Issue #600: unresolved markets carrying a v1s sample row.
+
+        The v1s shadow arm is prediction-only (no strategies rows), so
+        the strategies JOIN in :meth:`unresolved_markets` never selects
+        its markets. This derives the v1s market set from the run-local
+        v1s-samples.jsonl ledgers (the authoritative sample source) and
+        returns those still missing a resolution.
+        """
+        runs_dir = Path(getattr(self, "runs_root", "runs"))
+        v1s_ids: set[str] = set()
+        for f in runs_dir.glob("*/v1s-samples.jsonl"):
+            try:
+                lines = f.read_text(encoding="utf-8").splitlines()
+            except OSError:
+                continue
+            for line in lines:
+                if not line.strip():
+                    continue
+                try:
+                    j = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                mid = str(j.get("market_id") or "")
+                if mid:
+                    v1s_ids.add(mid)
+        if not v1s_ids:
+            return tuple()
+        if market_id is not None:
+            v1s_ids &= {market_id}
+        if not v1s_ids:
+            return tuple()
+        ph = ",".join("?" for _ in v1s_ids)
+        rows = self.conn.execute(
+            f"""
+            SELECT markets.market_id, markets.event_id, markets.league
+            FROM markets
+            LEFT JOIN market_resolutions
+              ON market_resolutions.market_id = markets.market_id
+            WHERE markets.market_id IN ({ph})
+              AND market_resolutions.market_id IS NULL
+            ORDER BY markets.market_id
+            """,
+            tuple(sorted(v1s_ids)),
+        ).fetchall()
+        return tuple(dict(row) for row in rows)
+
     def save_market_resolution(
         self, resolution: MarketResolution, source: str = "gamma"
     ) -> None:
