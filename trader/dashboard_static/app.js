@@ -3007,6 +3007,47 @@ function judgeVerdictLine(prefix, verdict) {
   });
 }
 
+function hindsightDetailBlock(hs) {
+  if (!hs || !hs.found) {
+    return node("section", {
+      className: "event-evidence",
+      children: [
+        node("h3", { text: "赛后复盘" }),
+        node("p", { className: "ledger-note", text: "该场次暂无赛后复盘（未进入 Hindsight 归因流程或生产停摆中，见 #595）。" }),
+      ],
+    });
+  }
+  const clsCopy = { match_variance: "比赛波动（非研究缺陷）", execution_of_known_risk: "已知风险兑现", research_gap: "研究缺口" };
+  const children = [
+    node("h3", { text: "赛后复盘" }),
+    node("p", {
+      className: "ledger-note",
+      text: `${clsCopy[hs.attribution_class] || hs.attribution_class || "—"}${
+        hs.match ? ` · 比分 ${hs.match.final_score || "—"} · 赛果 ${OUTCOME_LABELS[hs.match.winning_outcome] || hs.match.winning_outcome || "—"} · 预测排序 ${(hs.match.decision_ranking || []).map((o) => OUTCOME_LABELS[o] || o).join(">") || "—"}` : ""
+      }`,
+    }),
+    hs.attribution_rationale ? node("p", { className: "ledger-note", text: hs.attribution_rationale }) : null,
+  ];
+  for (const e of hs.post_match_evidence || []) {
+    children.push(node("details", {
+      className: "event-evidence",
+      children: [
+        node("summary", { text: `${e.source_name || "来源"}（${e.source_type || "—"}）` }),
+        node("p", { className: "ledger-note", text: e.claim || "—" }),
+        e.reliability_note ? node("p", { className: "ledger-note", text: `可靠性：${e.reliability_note}` }) : null,
+        e.url ? node("a", { href: e.url, text: "查看原文", attrs: { target: "_blank", rel: "noopener noreferrer" } }) : null,
+      ],
+    }));
+  }
+  const gaps = hs.missing_signal_candidates || [];
+  if (gaps.length) {
+    children.push(node("h4", { text: "赛前缺失信号" }));
+    for (const g of gaps) {
+      children.push(node("p", { className: "ledger-note", text: `· ${g.signal || "—"}：${g.description || "—"}` }));
+    }
+  }
+  return node("section", { children });
+}
 function judgeDetailBlock(judge) {
   if (!judge) {
     return node("article", {
@@ -3075,6 +3116,13 @@ async function renderResearchDetail(marketId, backRoute = null) {
     } catch (error) {
       if (error.name === "AbortError") return;
     }
+    // i596: 赛后复盘（hindsight attribution）——失败降级不阻塞详情
+    let hindsight = null;
+    try {
+      hindsight = await api(`/api/hindsight/${encodeURIComponent(marketId)}`, activeRequest.signal);
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
     const market = data.market;
     const back = node("button", { className: "command-action", text: "← 返回列表", attrs: { type: "button" } });
     back.addEventListener("click", () => { if (backRoute) { backRoute(); } else { renderResearch(); } });
@@ -3092,6 +3140,7 @@ async function renderResearchDetail(marketId, backRoute = null) {
     if (!detailBlocks.length) detailBlocks.push(
       node("p", { className: "ledger-note", text: "该场次没有研究记录。" })
     );
+    detailBlocks.unshift(hindsightDetailBlock(hindsight));
     detailBlocks.unshift(judgeDetailBlock(judgeRow));
     app.replaceChildren(
       node("div", { className: "command-toolbar", children: [back] }),

@@ -26,6 +26,7 @@ _LOGGER = logging.getLogger(__name__)
 _WORKFLOW_ROUTE = re.compile(r"^/api/workflows/([^/]+)$")
 _ORDER_TIMELINE_ROUTE = re.compile(r"^/api/orders/([^/]*)/timeline$")
 _RESEARCH_DETAIL_ROUTE = re.compile(r"^/api/research/([^/]+)$")
+_HINDSIGHT_DETAIL_ROUTE = re.compile(r"^/api/hindsight/([^/]+)$")
 _RESEARCH_PHASEES = frozenset({"T24", "T2"})
 _AUTOMATION_KINDS = frozenset({"base", "t2"})
 _AUTOMATION_STATUSES = frozenset(
@@ -145,6 +146,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 )
             if path == "/api/judge":
                 return self._json(HTTPStatus.OK, self._judge_page())
+            hindsight_match = _HINDSIGHT_DETAIL_ROUTE.fullmatch(path)
+            if hindsight_match:
+                return self._json(
+                    HTTPStatus.OK,
+                    self._hindsight_page(hindsight_match.group(1)),
+                )
             research_detail_match = _RESEARCH_DETAIL_ROUTE.fullmatch(path)
             if research_detail_match:
                 return self._json(
@@ -443,6 +450,56 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 for row in page.rows
             ],
         }
+
+    def _hindsight_page(self, market_id: str) -> dict[str, Any]:
+        # i596: single-match post-match review (hindsight attribution) — read-only.
+        data_root = self._data_root()
+        att_dir = data_root / "hindsight-gaps" / "attributions"
+        if not att_dir.is_dir():
+            mirror = _REPO_ROOT / "memory" / "data-assets" / "hindsight-gaps" / "attributions"
+            if mirror.is_dir():
+                att_dir = mirror
+        payload: dict[str, Any] = {"market_id": market_id, "found": False}
+        att_file = att_dir / (market_id + ".json")
+        if att_file.is_file():
+            try:
+                raw = json.loads(att_file.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                payload["error"] = "unreadable_attribution_file"
+                return payload
+            payload["found"] = True
+            payload["attribution_class"] = raw.get("attribution_class")
+            payload["attribution_rationale"] = raw.get("attribution_rationale")
+            payload["notes"] = raw.get("notes")
+            m = raw.get("match") or {}
+            payload["match"] = {
+                "fixture": m.get("fixture"),
+                "final_score": m.get("final_score"),
+                "winning_outcome": m.get("winning_outcome"),
+                "decision_ranking": m.get("decision_ranking"),
+                "kickoff_at": m.get("kickoff_at"),
+            }
+            payload["post_match_evidence"] = [
+                {
+                    "source_name": e.get("post_match_source_name"),
+                    "source_type": e.get("post_match_source_type"),
+                    "url": e.get("post_match_source_url"),
+                    "claim": e.get("post_match_claim"),
+                    "published_at": e.get("post_match_published_at"),
+                    "reliability_note": e.get("reliability_note"),
+                }
+                for e in (raw.get("post_match_evidence") or [])
+                if isinstance(e, dict)
+            ]
+            payload["missing_signal_candidates"] = [
+                {
+                    "signal": c.get("signal") or c.get("name"),
+                    "description": c.get("description") or c.get("rationale"),
+                }
+                for c in (raw.get("missing_signal_candidates") or [])
+                if isinstance(c, dict)
+            ]
+        return payload
 
     def _meta(self) -> dict[str, Any]:
         row = self.server.dashboard_store.conn.execute(
