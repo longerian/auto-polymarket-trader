@@ -319,3 +319,28 @@ def test_football_fixture_limit_bounded(running_football_dashboard):
     assert status == 200
     # clamped to the maximum, not an error
     assert "fixtures" in json.loads(body)
+
+def test_cli_elo_source_default_regression() -> None:
+    """P2-1 (adversarial review): lock the argparse registration-order fix.
+
+    The #597 bug: ``--skip-elo`` (dest=elo_source, implicit default None)
+    registered BEFORE ``--elo-source`` (default 'computed') made argparse
+    set the dest default first and skip the later explicit default, so
+    elo_source was always None and the elo stage silently skipped.
+    Swapping the blocks back to the buggy order must fail this test.
+    """
+    from scripts.football_ingest import _build_parser
+
+    # Default invocation (the daily cron shape: --skip-clubelo only).
+    args = _build_parser().parse_args(["--skip-clubelo"])
+    assert args.elo_source == "computed", (
+        "argparse registration-order regression: elo_source defaulted to "
+        f"{args.elo_source!r} — daily cron would silently skip elo ingest"
+    )
+    # Escape hatch preserved: explicit --skip-elo still yields None.
+    assert _build_parser().parse_args(["--skip-elo"]).elo_source is None
+    # Explicit override still wins.
+    assert (
+        _build_parser().parse_args(["--elo-source", "clubelo"]).elo_source
+        == "clubelo"
+    )
