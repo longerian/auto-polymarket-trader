@@ -14626,6 +14626,13 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.application.sidecar_child_input_content_root",
         "trader.application.sidecar_child_input_publication",
         "trader.persistence.sidecar_child_input_content_read",
+        # The four additive V3-06P modules are the unchanged D4C3
+        # claim and D4C4 START application entries and their persistence
+        # stores, called only by the combined fixture scenario.
+        "trader.application.sidecar_child_claim",
+        "trader.application.sidecar_child_start",
+        "trader.persistence.sidecar_child_claim_store",
+        "trader.persistence.sidecar_child_start_store",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14914,20 +14921,30 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         "trader.application.sidecar_child_input_publication",
         "trader.persistence.sidecar_child_input_content_read",
     }
+    new_06p_modules = {
+        "trader.application.sidecar_child_claim",
+        "trader.application.sidecar_child_start",
+        "trader.persistence.sidecar_child_claim_store",
+        "trader.persistence.sidecar_child_start_store",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
     ) | new_06e_modules | new_06f_modules | new_06g_modules | (
         new_06h_modules
     ) | new_06i_modules | new_06j_modules | new_06k_modules | (
-        new_06l_modules | new_06m_modules | new_06n_modules | new_06o_modules
+        new_06l_modules
+        | new_06m_modules
+        | new_06n_modules
+        | new_06o_modules
+        | new_06p_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
     }, sorted(trader_imports)
     # No trader import ever sits at module level: every one of the
-    # twenty-four approved exact-module imports lives inside a
+    # twenty-eight approved exact-module imports lives inside a
     # function.
     for node in tree.body:
         if isinstance(node, ast.Import):

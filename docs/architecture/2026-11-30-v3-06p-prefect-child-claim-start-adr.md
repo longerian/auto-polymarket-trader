@@ -31,12 +31,12 @@ This is a fixture characterization only. It adds no production module or runtime
 Claude Code was invoked first from the isolated feature branch using the operator-configured provider. It returned HTTP 429 with an explicit five-hour quota exhaustion before editing. A process check found no remaining Claude process and the isolated checkout was clean, so Codex used the fallback implementation authority in the handoff.
 
 - Implementation author: Codex (quota fallback)
-- Implementation commits: `a2d8b5443412c56682d6830df1340632feb637e2` and the follow-up comment correction `1765875eafdc79f3724ebbe326e1ed334658322a`
-- Independent Codex review: **PASS**; the complete scoped diff was checked, including unchanged production boundaries and the correction to the combined-path evidence comment
+- Implementation commits: see PR #599 history (fixture scenario, evidence-comment correction, and closed import-allowlist update)
+- Independent Codex review: **PASS**; the complete scoped diff was checked, including unchanged production boundaries, the corrected combined-path evidence comment, and the exact four-module V3-06P import allowlist
 - Exact-head Linux CI: required checks are tracked on [PR #599](https://github.com/longerian/auto-polymarket-trader/pull/599); merge remains gated on focused-tests, v3-characterization, and full-suite all passing for the final PR head
 
 ## Validation
 
-Local validation on the isolated Linux checkout passed: the focused D4C3/D4C4, combined 06N/06O/06P, Prefect import/scope regression set completed with **101 passed, 2 skipped** in 158.42 seconds. The combined scenario also passed standalone in 30.34 seconds and continues to use the existing single Prefect lifecycle. Ruff, py_compile, the embedded stdin reader's compile check, and `git diff --check` passed. The primary workspace and its unrelated modified fixture were not changed.
+Local validation on the isolated Linux checkout passed: the focused D4C3/D4C4, combined 06N/06O/06P, Prefect import/scope regression set completed with **101 passed, 2 skipped** in 158.42 seconds. The two fixture-boundary tests added to that selection after the first CI run then passed (**2 passed**). The combined scenario also passed standalone in 30.34 seconds and continues to use the existing single Prefect lifecycle. Ruff, py_compile, the embedded stdin reader's compile check, and `git diff --check` passed. The primary workspace and its unrelated modified fixture were not changed.
 
-Exact-head CI, independent review, and the final commit SHA are recorded after the PR head is created. Required CI checks are focused-tests, v3-characterization, and full-suite; merge requires all three green and Codex review PASS.
+CI run #1421 on the preceding PR head passed `v3-characterization`; `full-suite` reported 9,225 passed, 70 skipped, and two fixture-boundary failures because the frozen import allowlists did not yet include the four D4C3/D4C4 modules called by V3-06P. The scoped test change now adds exactly those four module paths to both closed allowlists, and both affected tests pass locally. Exact-head CI must rerun `focused-tests`, `v3-characterization`, and `full-suite` on the final PR head; merge requires all three green and Codex review PASS.
