@@ -21510,7 +21510,7 @@ async def _main():
                     await publication_flow_run.state.result()
                 )
                 expected_result_length = (
-                    10
+                    15
                     if mode == "provider-completion-child-registration"
                     else 6
                 )
@@ -21647,10 +21647,20 @@ async def _main():
                         replay_classification,
                         first_child_id,
                         second_child_id,
+                        claim_classification,
+                        claim_replay_classification,
+                        rejected_start_classification,
+                        start_classification,
+                        start_replay_classification,
                     ) = publication_result[6:]
                     if (
                         registration_classification != "registered"
                         or replay_classification != "exact_replay"
+                        or claim_classification != "claimed"
+                        or claim_replay_classification != "exact_replay"
+                        or rejected_start_classification != "rejected"
+                        or start_classification != "started"
+                        or start_replay_classification != "exact_replay"
                         or not first_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or not second_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or len(first_child_id) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
@@ -21672,6 +21682,11 @@ async def _main():
                         "replay_classification": replay_classification,
                         "first_child_job_id": first_child_id,
                         "second_child_job_id": second_child_id,
+                        "claim_classification": claim_classification,
+                        "claim_replay_classification": claim_replay_classification,
+                        "rejected_start_classification": rejected_start_classification,
+                        "start_classification": start_classification,
+                        "start_replay_classification": start_replay_classification,
                     }
             if mode == "provider-outcome":
                 # The one V3-06G operational observation window over the
@@ -25258,34 +25273,38 @@ def _run_v3_06a_typed_port_scenario(
                 "replay_classification",
                 "first_child_job_id",
                 "second_child_job_id",
+                "claim_classification",
+                "claim_replay_classification",
+                "rejected_start_classification",
+                "start_classification",
+                "start_replay_classification",
             }
-            assert registration_summary["registration_classification"] == (
-                "registered"
-            )
-            assert registration_summary["replay_classification"] == (
-                "exact_replay"
-            )
-            assert registration_summary["first_child_job_id"] != (
-                registration_summary["second_child_job_id"]
+            assert registration_summary["registration_classification"] == ("registered")
+            assert registration_summary["replay_classification"] == ("exact_replay")
+            assert registration_summary["claim_classification"] == "claimed"
+            assert registration_summary["claim_replay_classification"] == "exact_replay"
+            assert registration_summary["rejected_start_classification"] == "rejected"
+            assert registration_summary["start_classification"] == "started"
+            assert registration_summary["start_replay_classification"] == "exact_replay"
+            assert (
+                registration_summary["first_child_job_id"]
+                != (registration_summary["second_child_job_id"])
             )
         assert type(publication_summary["unit_ordinal"]) is int
         spawn_attempt = v3_after["spawn_attempt"]
         assert spawn_attempt["present"] is True
         assert spawn_attempt["state"] == _V3_06F_REQUESTED_STATE
         assert spawn_attempt["unit_ordinal"] == _V3_06F_UNIT_ORDINAL
-        assert spawn_attempt["unit_id"] == (
-            completion_summary["first_unit_id"]
-        )
+        assert spawn_attempt["unit_id"] == (completion_summary["first_unit_id"])
         assert spawn_attempt["descriptor_unit_count"] == 2
         provider_outcome = v3_after["provider_outcome"]
         assert provider_outcome["present"] is True
         assert provider_outcome["state"] == _V3_06G_ACCEPTED_STATE
-        assert provider_outcome["external_handle"] == (
-            _V3_06G_EXTERNAL_HANDLE
-        )
+        assert provider_outcome["external_handle"] == (_V3_06G_EXTERNAL_HANDLE)
         assert provider_outcome["unit_id"] == spawn_attempt["unit_id"]
-        assert provider_outcome["authorization_id"] == (
-            completion_summary["first_authorization_id"]
+        assert (
+            provider_outcome["authorization_id"]
+            == (completion_summary["first_authorization_id"])
         )
     elif mode in (
         "provider-completion-projection-rejected",
@@ -28788,12 +28807,12 @@ def test_v3_06m_spawn_completion_derives_two_child_envelopes(
 
 
 @requires_prefect_poc
-def test_v3_06n_06o_prefect_publishes_and_registers_child_batch(
+def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
     tmp_path,
     data_open_guard,
     repo_tree_sentinel,
 ) -> None:
-    """One combined lifecycle publishes the inputs, then registers the batch.
+    """One lifecycle publishes, registers, claims, and starts one child.
 
     In the same task process that owns the genuine two-unit sequence-4
     completion and its exact same-request C4C2 replay, the combined
@@ -28815,18 +28834,17 @@ def test_v3_06n_06o_prefect_publishes_and_registers_child_batch(
     classifications, the fixed ordinal, and the two synthetic
     child-job ids cross the Prefect result boundary; the parent and
     sequence-4 checkpoint stay byte-for-byte unchanged for the
-    independent strict readers, with no schedule, claim, or
-    sequence-5 effect anywhere, and one separate read-only SQLite
+    independent strict readers; only the fixed selected child has
+    one claim and one START event, with no sequence-5 parent effect.
+    One separate read-only SQLite
     subprocess independently re-reads the two ordered child bindings
-    and their initial child jobs.
+    and the selected child's claim/start chain plus its unchanged sibling.
     """
     if sys.platform != "linux":
         pytest.skip(
-            "V3-06N/06O Prefect child input publication and child "
-            "registration are Linux-only "
-            "(requires sys.platform == 'linux'; got "
-            + repr(sys.platform)
-            + ")"
+            "V3-06N/06O/06P Prefect child input publication, registration, "
+            "and claim/START characterization are Linux-only "
+            "(requires sys.platform == 'linux'; got " + repr(sys.platform) + ")"
         )
     (
         state_root,
@@ -28858,9 +28876,7 @@ def test_v3_06n_06o_prefect_publishes_and_registers_child_batch(
             "spawn_completion_input_publication_observation"
         ]
         assert set(publication) == _V3_06N_PUBLICATION_OBSERVATION_KEYS
-        assert publication["publication_classification"] == (
-            _V3_06N_PUBLISHED
-        )
+        assert publication["publication_classification"] == (_V3_06N_PUBLISHED)
         assert publication["unit_ordinal"] == _V3_06N_UNIT_ORDINAL
         observation = scenario["executor"][
             "spawn_completion_child_registration_observation"
@@ -28870,12 +28886,20 @@ def test_v3_06n_06o_prefect_publishes_and_registers_child_batch(
             "replay_classification",
             "first_child_job_id",
             "second_child_job_id",
+            "claim_classification",
+            "claim_replay_classification",
+            "rejected_start_classification",
+            "start_classification",
+            "start_replay_classification",
         }
         assert observation["registration_classification"] == "registered"
         assert observation["replay_classification"] == "exact_replay"
-        assert observation["first_child_job_id"] != observation[
-            "second_child_job_id"
-        ]
+        assert observation["claim_classification"] == "claimed"
+        assert observation["claim_replay_classification"] == "exact_replay"
+        assert observation["rejected_start_classification"] == "rejected"
+        assert observation["start_classification"] == "started"
+        assert observation["start_replay_classification"] == "exact_replay"
+        assert observation["first_child_job_id"] != observation["second_child_job_id"]
         strict = _v3_06o_strict_registration_read(
             db_path=v3_db_path,
             reader_cwd=reader_cwd,
@@ -28884,7 +28908,7 @@ def test_v3_06n_06o_prefect_publishes_and_registers_child_batch(
                 observation["second_child_job_id"],
             ),
         )
-        assert strict["counts"] == [3, 2, 2]
+        assert strict["counts"] == [3, 4, 2]
     finally:
         if cleanup_proof.root_released:
             _remove_two_process_state_root(state_root)
@@ -28893,13 +28917,12 @@ def test_v3_06n_06o_prefect_publishes_and_registers_child_batch(
 def _v3_06o_strict_registration_read(
     *, db_path: Path, reader_cwd: Path, child_job_ids: tuple[str, str]
 ) -> dict:
-    """Reopen the fixture store in an independent SQLite read-only process.
+    """Read immutable registration plus one child's D4C3/D4C4 chain.
 
-    The reader program travels on stdin (``python -``) exactly like the
-    shared 05F child-spawn transport: one ``-c`` argv element is capped
-    by the kernel's MAX_ARG_STRLEN, while the same program text read
-    from stdin keeps identical child semantics with no per-argument
-    ceiling.
+    The embedded strict reader travels on stdin (python -), opens the
+    isolated V3 database read-only with query_only, and emits only fixed
+    counts, ordinals, and synthetic identifiers. Claim capabilities and
+    raw event/binding payloads never leave this process.
     """
 
     source = r"""
@@ -28908,9 +28931,31 @@ from datetime import UTC, datetime
 from urllib.parse import quote
 
 db_path, expected_first, expected_second = sys.argv[1:4]
-uri = "file:" + quote(db_path.replace("\\", "/"), safe="/:" ) + "?mode=ro"
+uri = "file:" + quote(db_path.replace("\\", "/"), safe="/:") + "?mode=ro"
 conn = sqlite3.connect(uri, uri=True)
 conn.row_factory = sqlite3.Row
+
+def canonical(value):
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"),
+        ensure_ascii=False, allow_nan=False
+    ).encode("utf-8")
+
+def utc(value):
+    parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if (
+        parsed.utcoffset() is None
+        or parsed.utcoffset().total_seconds() != 0
+        or parsed.astimezone(UTC).isoformat().replace("+00:00", "Z") != value
+    ):
+        raise SystemExit("invalid command UTC time")
+    return parsed
+
+def same_instant(left, right):
+    left_time = datetime.fromisoformat(left.replace("Z", "+00:00"))
+    right_time = datetime.fromisoformat(right.replace("Z", "+00:00"))
+    return left_time == right_time
+
 try:
     conn.execute("PRAGMA query_only=ON")
     def counts():
@@ -28922,8 +28967,8 @@ try:
             ).fetchone()[0],
         )
     before = counts()
-    if before != (3, 2, 2):
-        raise SystemExit("invalid registration counts")
+    if before != (3, 4, 2):
+        raise SystemExit("invalid child transition counts")
     rows = conn.execute(
         "SELECT * FROM daily_review_sidecar_child_job_bindings "
         "WHERE occurrence_id = ? ORDER BY unit_ordinal",
@@ -28934,14 +28979,7 @@ try:
     expected_ids = [expected_first, expected_second]
     bindings = []
     registered_at = rows[0]["registered_at"]
-    parsed_at = datetime.fromisoformat(registered_at.replace("Z", "+00:00"))
-    if (
-        parsed_at.utcoffset() is None
-        or parsed_at.utcoffset().total_seconds() != 0
-        or parsed_at.astimezone(UTC).isoformat().replace("+00:00", "Z")
-        != registered_at
-    ):
-        raise SystemExit("invalid original registration time")
+    utc(registered_at)
     for ordinal, binding in enumerate(rows, 1):
         child_id = expected_ids[ordinal - 1]
         if (
@@ -28971,19 +29009,16 @@ try:
                 raise SystemExit("invalid immutable binding digest")
         if binding["child_input_hash"] != binding["child_input_payload_sha256"]:
             raise SystemExit("invalid child input identity")
-        snapshot_bytes = bytes(binding["child_job_snapshot"])
-        snapshot = json.loads(snapshot_bytes.decode("utf-8"))
-        if json.dumps(
-            snapshot, sort_keys=True, separators=(",", ":"),
-            ensure_ascii=False, allow_nan=False
-        ).encode("utf-8") != snapshot_bytes:
+        initial_bytes = bytes(binding["child_job_snapshot"])
+        initial = json.loads(initial_bytes.decode("utf-8"))
+        if canonical(initial) != initial_bytes:
             raise SystemExit("noncanonical child snapshot")
         job = conn.execute(
             "SELECT * FROM jobs WHERE job_id = ?", (child_id,)
         ).fetchone()
         if job is None:
             raise SystemExit("missing child job")
-        identity = snapshot.get("identity")
+        identity = initial.get("identity")
         if (
             not isinstance(identity, dict)
             or identity != {
@@ -28993,76 +29028,162 @@ try:
                 "subject_id": job["subject_id"],
                 "idempotency_key": job["idempotency_key"],
             }
-            or snapshot.get("status") != job["status"]
-            or snapshot.get("status") != "scheduled"
-            or snapshot.get("attempt_count") != 0
-            or snapshot.get("max_attempts") != job["max_attempts"]
+            or initial.get("attempt_count") != 0
+            or initial.get("max_attempts") != job["max_attempts"]
             or job["max_attempts"] != 3
-            or snapshot.get("input_ref") != job["input_ref"]
-            or snapshot.get("input_hash") != job["input_hash"]
+            or initial.get("input_ref") != job["input_ref"]
+            or initial.get("input_hash") != job["input_hash"]
             or job["input_ref"] != binding["child_input_ref"]
             or job["input_hash"] != binding["child_input_hash"]
-            or snapshot.get("scheduled_at", "").replace("+00:00", "Z")
-            != job["scheduled_at"]
-            or snapshot.get("deadline_at", "").replace("+00:00", "Z")
-            != job["deadline_at"]
-            or snapshot.get("created_at", "").replace("+00:00", "Z")
-            != job["created_at"]
-            or snapshot.get("lease_owner") is not None
-            or snapshot.get("claim_token") is not None
-            or snapshot.get("lease_until") is not None
-            or snapshot.get("started_at") is not None
-            or snapshot.get("completed_at") is not None
-            or snapshot.get("output_ref") is not None
-            or snapshot.get("output_hash") is not None
-            or snapshot.get("error_classification") is not None
-            or snapshot.get("runtime_ref") is not None
-            or job["lease_owner"] is not None
-            or job["claim_token"] is not None
-            or job["lease_until"] is not None
-            or job["started_at"] is not None
-            or job["completed_at"] is not None
-            or job["output_ref"] is not None
-            or job["output_hash"] is not None
-            or job["error_class"] is not None
-            or job["error_scope"] is not None
-            or job["runtime_ref"] is not None
-            or binding["child_created_at"].replace("+00:00", "Z")
-        != job["created_at"]
-            or binding["child_scheduled_at"].replace("+00:00", "Z")
-        != job["scheduled_at"]
-            or binding["child_deadline_at"].replace("+00:00", "Z")
-        != job["deadline_at"]
+            or initial.get("scheduled_at", "").replace("+00:00", "Z")
+            != binding["child_scheduled_at"].replace("+00:00", "Z")
+            or initial.get("deadline_at", "").replace("+00:00", "Z")
+            != binding["child_deadline_at"].replace("+00:00", "Z")
+            or initial.get("created_at", "").replace("+00:00", "Z")
+            != binding["child_created_at"].replace("+00:00", "Z")
             or binding["child_max_attempts"] != job["max_attempts"]
         ):
-            raise SystemExit("child snapshot does not match initial job")
-        if conn.execute(
-            "SELECT count(*) FROM job_transition_events WHERE job_id = ?",
+            raise SystemExit("immutable child snapshot does not match binding")
+        events = conn.execute(
+            "SELECT * FROM job_transition_events WHERE job_id = ? ORDER BY sequence",
             (child_id,),
-        ).fetchone()[0] != 0:
-            raise SystemExit("child has transition events")
+        ).fetchall()
+        if ordinal == 1:
+            if len(events) != 2:
+                raise SystemExit("selected child event count differs")
+            claim, start = events
+            prior_claim = json.loads(claim["prior_job_json"])
+            claim_cmd = json.loads(claim["command_json"])
+            claim_result = json.loads(claim["result_json"])
+            prior_start = json.loads(start["prior_job_json"])
+            start_cmd = json.loads(start["command_json"])
+            start_result = json.loads(start["result_json"])
+            checks = {
+                "claim_prior_identity": (
+                    prior_claim.get("job_id") == child_id
+                    and prior_claim.get("status") == "scheduled"
+                    and prior_claim.get("attempt_count") == 0
+                    and prior_claim.get("input_ref") == binding["child_input_ref"]
+                    and prior_claim.get("input_hash") == binding["child_input_hash"]
+                    and same_instant(
+                        prior_claim["scheduled_at"], binding["child_scheduled_at"]
+                    )
+                    and same_instant(
+                        prior_claim["deadline_at"], binding["child_deadline_at"]
+                    )
+                    and same_instant(
+                        prior_claim["created_at"], binding["child_created_at"]
+                    )
+                ),
+                "claim_event": (
+                    claim["sequence"] == 1
+                    and claim["idempotency_key"] == "v3-06p-claim-ordinal-1"
+                    and claim["prior_status"] == "scheduled"
+                    and claim["result_status"] == "claimed"
+                    and claim["prior_attempt_count"] == 0
+                    and claim["result_attempt_count"] == 1
+                ),
+                "claim_command": (
+                    claim_cmd.get("kind") == "claim"
+                    and claim_cmd.get("idempotency_key") == claim["idempotency_key"]
+                    and claim_cmd.get("expected_attempt_count") == 0
+                    and bool(claim_cmd.get("claim_token"))
+                    and bool(claim_cmd.get("lease_owner"))
+                    and bool(claim_cmd.get("lease_until"))
+                    and utc(claim_cmd["occurred_at"]) < utc(claim_cmd["lease_until"])
+                ),
+                "claim_result": (
+                    canonical(claim_result.get("job")) == canonical(prior_start)
+                    and claim_result.get("result_status") == "claimed"
+                    and claim_result.get("result_attempt_count") == 1
+                    and claim_result["job"].get("claim_token")
+                    == claim_cmd["claim_token"]
+                    and claim_result["job"].get("lease_owner")
+                    == claim_cmd["lease_owner"]
+                    and claim_result["job"].get("lease_until")
+                    == claim_cmd["lease_until"]
+                ),
+                "start_event": (
+                    start["sequence"] == 2
+                    and start["idempotency_key"] == "v3-06p-start-ordinal-1"
+                    and start["prior_status"] == "claimed"
+                    and start["result_status"] == "running"
+                    and start["prior_attempt_count"] == 1
+                    and start["result_attempt_count"] == 1
+                ),
+                "start_command": (
+                    start_cmd.get("kind") == "start"
+                    and start_cmd.get("idempotency_key") == start["idempotency_key"]
+                    and start_cmd.get("expected_attempt_count") == 1
+                    and start_cmd.get("claim_token") == claim_cmd.get("claim_token")
+                    and start_cmd.get("occurred_at") == start_result.get("occurred_at")
+                    and utc(start_cmd["occurred_at"]) > utc(claim_cmd["occurred_at"])
+                    and utc(start_cmd["occurred_at"]) < utc(claim_cmd["lease_until"])
+                ),
+                "start_result": (
+                    start_result.get("result_status") == "running"
+                    and start_result.get("result_attempt_count") == 1
+                    and start_result["job"].get("started_at")
+                    == start_cmd.get("occurred_at")
+                    and start_result["job"].get("attempt_count")
+                    == claim_result["job"].get("attempt_count")
+                    and start_result["job"].get("lease_owner")
+                    == claim_result["job"].get("lease_owner")
+                    and start_result["job"].get("claim_token")
+                    == claim_result["job"].get("claim_token")
+                    and start_result["job"].get("lease_until")
+                    == claim_result["job"].get("lease_until")
+                ),
+                "running_projection": (
+                    job["status"] == "running"
+                    and job["attempt_count"] == 1
+                    and job["lease_owner"] == claim_cmd["lease_owner"]
+                    and job["claim_token"] == claim_cmd["claim_token"]
+                    and job["lease_until"] == claim_cmd["lease_until"]
+                    and job["started_at"] == start_cmd["occurred_at"]
+                    and job["completed_at"] is None
+                    and job["runtime_ref"] is None
+                ),
+                "contiguous_chain": (
+                    canonical(prior_start) == canonical(claim_result["job"])
+                    and canonical(json.loads(start["result_json"])["job"])
+                    == canonical(start_result["job"])
+                ),
+            }
+            if not all(checks.values()):
+                failed = ",".join(
+                    name for name, passed in checks.items() if not passed
+                )
+                raise SystemExit("selected child transition checks failed: " + failed)
+        else:
+            if (
+                events
+                or job["status"] != "scheduled"
+                or job["attempt_count"] != 0
+                or job["lease_owner"] is not None
+                or job["claim_token"] is not None
+                or job["lease_until"] is not None
+                or job["started_at"] is not None
+                or job["completed_at"] is not None
+            ):
+                raise SystemExit("sibling is not the unchanged scheduled child")
         bindings.append((binding["binding_id"], child_id))
-    second_rows = conn.execute(
-        "SELECT binding_id, child_job_id, unit_ordinal, registered_at "
-        "FROM daily_review_sidecar_child_job_bindings "
-        "WHERE occurrence_id = ? ORDER BY unit_ordinal",
-        ("occ-v3-06a-1",),
-    ).fetchall()
     after = counts()
-    if before != after or len(second_rows) != 2:
-        raise SystemExit("read-only replay changed registration facts")
-    if any(row["registered_at"] != registered_at for row in second_rows):
-        raise SystemExit("registration time changed on reread")
+    if before != after:
+        raise SystemExit("read-only child transition check changed durable state")
     print(json.dumps({
         "ordinals": [1, 2],
         "child_job_ids": [item[1] for item in bindings],
         "binding_ids": [item[0] for item in bindings],
         "registered_at": registered_at,
+        "selected_events": ["claimed", "started"],
+        "sibling_events": 0,
         "counts": list(after),
     }, sort_keys=True))
 finally:
     conn.close()
 """
+    compile(source, "<v3-06p-read-only-reader>", "exec")
     completed = subprocess.run(
         [sys.executable, "-", str(db_path), *child_job_ids],
         input=source,
@@ -29076,12 +29197,20 @@ finally:
     assert completed.returncode == 0, completed.stderr
     result = json.loads(completed.stdout)
     assert set(result) == {
-        "ordinals", "child_job_ids", "binding_ids", "registered_at", "counts"
+        "ordinals",
+        "child_job_ids",
+        "binding_ids",
+        "registered_at",
+        "selected_events",
+        "sibling_events",
+        "counts",
     }
     assert result["ordinals"] == [1, 2]
     assert tuple(result["child_job_ids"]) == child_job_ids
     assert len(result["binding_ids"]) == 2
-    assert result["counts"] == [3, 2, 2]
+    assert result["selected_events"] == ["claimed", "started"]
+    assert result["sibling_events"] == 0
+    assert result["counts"] == [3, 4, 2]
     return result
 
 
