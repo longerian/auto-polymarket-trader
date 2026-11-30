@@ -3035,7 +3035,7 @@ function hindsightDetailBlock(hs) {
         node("summary", { text: `${e.source_name || "来源"}（${e.source_type || "—"}）` }),
         node("p", { className: "ledger-note", text: e.claim || "—" }),
         e.reliability_note ? node("p", { className: "ledger-note", text: `可靠性：${e.reliability_note}` }) : null,
-        e.url ? node("a", { href: e.url, text: "查看原文", attrs: { target: "_blank", rel: "noopener noreferrer" } }) : null,
+        e.url ? node("a", { text: "查看原文", attrs: { href: e.url, target: "_blank", rel: "noopener noreferrer" } }) : null,
       ],
     }));
   }
