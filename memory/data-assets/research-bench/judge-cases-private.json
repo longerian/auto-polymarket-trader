@@ -1,1 +1,465 @@
-{}
+{
+  "daily-20260918T000408Z-m011-t2-2002ad6d1784": {
+    "case_hash": "sha256:b75130c264fec942",
+    "case_id": "daily-20260918T000408Z-m011-t2-2002ad6d1784",
+    "confidence": "medium",
+    "contrary_case": "Strasbourg 拥有联赛最强进攻（场均 2.25 球），Paris FC 场均射正仅 4.0（联赛第 13）、field tilt 37%（第 18），进攻创造力有限；双方上次交锋 0-0，多家预览（Sports Mole 1-1、SportyTrader 平局）明确倾向平局——若 Strasbourg 早进球，主队攻坚能力不足可能锁定平局甚至客胜",
+    "created_at": "2026-09-19T13:17:39.106968Z",
+    "cutoff_at": "2026-09-19T13:25:00+00:00",
+    "evidence": [
+      {
+        "claim": "Paris FC 主场保持不败且零失球：3-0 胜 Nice、0-0 平 Lyon，全联赛防守第一（场均失 0.50 球、3 场零封），近 4 轮不败、暂列第 4/5 位；Sinayoko 已打进 4 球",
+        "published_at": "2026-09-18T15:20:00Z",
+        "reliability_note": "聚合 Playmakerstats 官方赛果数据的预览，含双方近期战绩与最新首发 XI",
+        "source_name": "Yahoo Sports / Playmakerstats 预览",
+        "source_url": "https://sports.yahoo.com/articles/preview-paris-fc-vs-strasbourg-152000351.html",
+        "supports": "home"
+      },
+      {
+        "claim": "Strasbourg 缺阵严重：上赛季两大射手 Panichelli（20球，ACL 长期缺阵）、Godo（16球）以及 Oyedele、Washington、Malonga、Kellyman、Baldé 均无法出场；球队 4 轮连续失球（共失 8 球，场均 2.0，联赛倒数），无零封",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "英国主流赛事预览，逐人列明伤停原因，与法语源交叉一致",
+        "source_name": "Sports Mole 赛前预览",
+        "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-strasbourg-prediction-team-news-lineups_605330.html",
+        "supports": "home"
+      },
+      {
+        "claim": "法语本地预览确认双方 probable lineup：Paris FC（Trapp; Chergui, Coppola, Traoré, Camara; Lopez, Lees-Melou; Kebbal, Pagis, Koleosho; Sinayoko）主力框架完整，仅 Otávio/Sangui/Mbemba 缺席（De Smet 存疑）；Strasbourg（Jörgensen; Antwi, Mitchell, Doukouré, Oso; Diop, Sousa; Yassine, Reyna, Nanasi; Ortega）",
+        "published_at": "2026-09-19T04:15:00Z",
+        "reliability_note": "开赛日当天发布的法语专业媒体 probable compos，与 SportyTrader/footix 法语源一致",
+        "source_name": "Onze Mondial（法语）",
+        "source_url": "https://www.onzemondial.com/ligue-1/paris-strasbourg-les-compositions-probables-999954",
+        "supports": "home"
+      },
+      {
+        "claim": "Strasbourg 是联赛最佳攻击（4 轮 9 球、场均 2.25），Jörgensen 4 场 16 次扑救仍失 8 球；双方上次交锋 0-0，且多家预览（Sports Mole 1-1、SportyTrader 平局+双方进球）倾向平局",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "法语博彩预览，提供攻防数据与阵容缺阵清单，仅作反向/平局证据参考",
+        "source_name": "SportyTrader 法语预览",
+        "source_url": "https://www.sportytrader.com/pronostics/paris-fc-rc-strasbourg-373561",
+        "supports": "draw"
+      }
+    ],
+    "id": "daily-20260918T000408Z-m011-t2-2002ad6d1784",
+    "limitations": [
+      "开赛前约 2 小时，官方 confirmed XI 尚未公布，probable lineup 以多家一致预测为准",
+      "巴黎九月晚间天气无极端预报，预计不影响比赛（无专门气象报道，据常规预报判断）",
+      "SportyTrader 等预览倾向平局+双方进球，与 home 排序存在张力，故不给予 high confidence"
+    ],
+    "market_consistency": "aligned",
+    "market_id": "4273047",
+    "phase": "T2",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "researched_at": "2026-09-19T13:25:00Z",
+    "status": "PENDING",
+    "summary": "T-2 复核（缺阵/首发/近况均已刷新）：Paris FC 主场不败且零失球、防守联赛第一，主力框架完整；Strasbourg 虽为最佳攻击但锋线主力（Panichelli/Godo 等 7 人）缺阵且 4 轮连续失球、客场防守脆弱。排序 home > draw > away，missing-signals 登记表无 Ligue 1 命中条目，无欧战轮换场景。因预览普遍倾向平局、主队攻坚数据一般，confidence 取 medium。",
+    "template_version": "1",
+    "veto_reasons": []
+  },
+  "daily-20260918T000408Z-m019-t2-dff29c596c62": {
+    "case_hash": "sha256:bbe3400722735e46",
+    "case_id": "daily-20260918T000408Z-m019-t2-dff29c596c62",
+    "confidence": "medium",
+    "contrary_case": "Le Havre won the last H2H 2-1 and arrive with a settled back five plus in-form keeper Gallon (clean sheet vs Angers), while Toulouse are themselves winless with a leaky defense (2 conceded per match avg) and possible keeper/defensive reshuffle if Restes misses out — a low-scoring draw or narrow away result via Samatta/Maja is a live outcome, consistent with both teams' 0W-2D-2L profiles",
+    "created_at": "2026-09-19T16:46:14.996004Z",
+    "cutoff_at": "2026-09-19T17:03:00+00:00",
+    "evidence": [
+      {
+        "claim": "Both teams are winless after 4 rounds: Toulouse 17th (0W-2D-2L, -3 GD), Le Havre 16th (0W-2D-2L, -2 GD), making this a relegation-zone six-pointer with no in-form leader",
+        "published_at": "2026-09-17T00:00:00Z",
+        "reliability_note": "ESPN live standings table, authoritative current league table",
+        "source_name": "ESPN Ligue 1 standings",
+        "source_url": "https://www.espn.com/soccer/match/_/gameId/401876450/le-havre-ac-toulouse",
+        "supports": "draw"
+      },
+      {
+        "claim": "Le Havre have the league's second-weakest attack (2 goals in 4 matches) and are tied for the fewest big chances created (5), with only Nice scoring fewer; Gallon kept a clean sheet vs Angers but the attack remains blunt",
+        "published_at": "2026-09-17T00:00:00Z",
+        "reliability_note": "Established preview outlet with matchday-specific team news, corroborated by Yahoo/OneFootball playmakerstats preview",
+        "source_name": "Sports Mole preview (Joel Lefevre)",
+        "source_url": "https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-le-havre-prediction-team-news-lineups_605273.html",
+        "supports": "home"
+      },
+      {
+        "claim": "Le Havre injury list is extensive: Mpasi (Achilles rupture), Mambimbi (muscle), Zagadou (ACL) out, with Ndiaye (groin), Pembele and Mizuta (knocks) doubtful; Mwanga returns from red-card suspension",
+        "published_at": "2026-09-17T00:00:00Z",
+        "reliability_note": "Cross-corroborated by WhoScored availability list (Dønnum, Francis doubtful; Mambimbi, Mpasi, Pembele, Argney, Zagadou out)",
+        "source_name": "Sports Mole team news",
+        "source_url": "https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-le-havre-prediction-team-news-lineups_605273.html",
+        "supports": "home"
+      },
+      {
+        "claim": "Toulouse absentee situation is milder: Dønnum (personal leave, back in training) and Nicolaisen (calf) out or doubtful, Francis (hamstring) and Restes (thigh) questionable; core XI (Niflore, McKenzie, Cásseres, Russell-Rowe, Hidalgo, Azizi) is stable and Toulouse fought back from 0-2 to draw 2-2 at Lorient on matchday 4",
+        "published_at": "2026-09-17T00:00:00Z",
+        "reliability_note": "Playmakerstats-sourced preview with last starting XIs, corroborated by Yahoo Sports identical preview and 365Scores squad/missing lists",
+        "source_name": "OneFootball / Playmakerstats preview",
+        "source_url": "https://onefootball.com/en/news/preview-toulouse-vs-le-havre-team-news-lineups-predictions-ligue-1-1909-43479028",
+        "supports": "home"
+      },
+      {
+        "claim": "Bookmakers price Toulouse as clear favorite (~-132, implied ~57%), consistent with home side's stronger underlying shot volume (27+ shots in 3 of last 4 matches)",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Odds quotation only, used for market-consistency check not as probative evidence; shot-volume stat corroborated by WhoScored",
+        "source_name": "Docsports odds preview",
+        "source_url": "https://www.docsports.com/free-picks/soccer/2026/toulouse-vs-le-havre-prediction-9-19-2026-soccer-pick-tips-and-odds.html",
+        "supports": "home"
+      },
+      {
+        "claim": "H2H caution: Le Havre won the most recent meeting 2-1 (Feb 2026), though Toulouse lead the all-time record 5-3-2 and won the last home meeting vs Le Havre in 2024 (2-0)",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Aggregated H2H table, results individually verifiable against Ligue 1 records",
+        "source_name": "Starting11 H2H record",
+        "source_url": "https://starting11.com/fixtures/toulouse-vs-le-havre",
+        "supports": "away"
+      },
+      {
+        "claim": "Venue weather at Stadium de Toulouse is sunny and dry (~26°C, light northerly wind, 0% rain chance at kickoff window): no material weather or travel effect; Le Havre's medium-haul away trip is routine",
+        "published_at": "2026-09-19T16:30:00Z",
+        "reliability_note": "Forecast data verified directly, no material effect on either side",
+        "source_name": "WeatherAPI Toulouse current/forecast",
+        "source_url": "https://www.weatherapi.com/",
+        "supports": "home"
+      }
+    ],
+    "id": "daily-20260918T000408Z-m019-t2-dff29c596c62",
+    "limitations": [
+      "Official confirmed lineups not yet published at research time (~T-2h); predicted XIs conflict on Toulouse GK (Niflore vs returning Restes) and Le Havre midfield shape (4-3-3 vs 4-3-1-2, Mwanga/Mizuta/Ndiaye availability)",
+      "Toulouse home form specifically is poor this season (0 home wins in sample) but xG/shot-volume data suggests underperformance rather than weakness; limited local French beat reporting (topmercato compos) accessible beyond aggregators",
+      "Draw probability is elevated by both teams' draw-heavy profiles (2 draws each in 4) and mutual caution expected in a relegation six-pointer"
+    ],
+    "market_consistency": "aligned",
+    "market_id": "4273087",
+    "phase": "T2",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "researched_at": "2026-09-19T17:03:00Z",
+    "status": "PENDING",
+    "summary": "Home (Toulouse) ranked first on materially deeper squad availability, superior shot/creative volume (Cásseres 3rd in big chances created; Hidalgo 3.2 SoT/match), and clear market favoritism (~57% implied) versus a Le Havre side blunted by a long injury list and the league's weakest attack. Draw ranked second given both teams' draw-heavy, low-scoring profiles in a relegation six-pointer; away last. Confidence capped at medium: winless hosts, elevated draw risk, and unresolved T-2h lineup questions (Toulouse GK, Le Havre midfield) — refresh triggered by missing-signals register 'drowned home-form' scenario confirms the winless-form signal is priced into this ranking rather than ignored.",
+    "template_version": "1",
+    "veto_reasons": []
+  },
+  "daily-20260918T000408Z-m021-t2-fe1d0aef5491": {
+    "case_hash": "sha256:abf50501bf3a6611",
+    "case_id": "daily-20260918T000408Z-m021-t2-fe1d0aef5491",
+    "confidence": "medium",
+    "contrary_case": "塞维利亚主场强势（本季主场全胜）且比巴萨多休整约 5 天；巴萨周中欧冠主场 5-1 Feyenoord 后连续作战，missing-signals 登记表『欧战夹击体能负荷未进排序折扣』场景同构——若巴萨轮换主力（如 Fermín/Gordon/Adeyemi 边缘位置）且高温拖慢节奏，主场爆冷或偷平的概率高于一般领头羊客场",
+    "created_at": "2026-09-19T17:16:44.334110Z",
+    "cutoff_at": "2026-09-19T17:22:00+00:00",
+    "evidence": [
+      {
+        "claim": "巴塞罗那联赛 6 轮全胜积 18 分领跑（28 个进球），近 5 场全胜（Levante 2-4、Barcelona 5-1 Feyenoord、Valencia 0-5、5-2 Rayo、2-0 Athletic）；塞维利亚第 5，13/18 分，上轮 1-0 胜 Valencia",
+        "published_at": "2026-09-17T00:00:00Z",
+        "reliability_note": "西班牙主流体育媒体，状态与积分数据可交叉验证（Sports Mole form data 一致）",
+        "source_name": "Mundo Deportivo",
+        "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/sevilla-vs-barcelona-pronostico-cuotas-y-alineaciones-posibles-laliga",
+        "supports": "away"
+      },
+      {
+        "claim": "巴塞罗那主力门将 Joan García（膝盖不适）未随队出征，de Jong（内侧副韧带）与 Bardghji（十字韧带）长期缺阵；Szczęsny 将首发，Flick 已公布 23 人名单，Cubarsí/Fermín/Espart 轮换后回归",
+        "published_at": "2026-09-19T10:00:00Z",
+        "reliability_note": "T-2 当日确认的官方出征名单，与 FutbolFantasy 19/9 10:56 的 23 人名单一致；门将缺阵是被迫变动但替补为经验丰富的 Szczęsny",
+        "source_name": "ESPN Deportes（官方名单报道）",
+        "source_url": "https://espndeportes.espn.com/futbol/espana/nota/_/id/17277067/barcelona-vs-sevilla-laliga-convocatoria-flick-jornada-6",
+        "supports": "away"
+      },
+      {
+        "claim": "塞维利亚主力中锋 Lucas Stassin（右内收肌伤）确定缺阵，Rubén Vargas（膝伤）缺席，中卫 Arouna Sangante（踝伤）缺阵/存疑；锋线由 Robbie Ure 或 Isaac Romero 顶替，预计 4-2-3-1（Vlachodimos; Iglesias, Castrín/López, Salas, Suazo; Agoumé, Fofana; Sierra, Kochorashvili/Guridi, Correia; Ure）",
+        "published_at": "2026-09-19T09:00:00Z",
+        "reliability_note": "当地权威体育日报，与 ABC de Sevilla、Mundo Deportivo 的塞维利亚伤停名单一致（多源交叉）",
+        "source_name": "Sport（巴塞罗那当地体育报）",
+        "source_url": "https://www.sport.es/es/noticias/barca/sevilla-fc-fc-barcelona-alineaciones-134438170",
+        "supports": "away"
+      },
+      {
+        "claim": "塞维利亚主场 Sánchez-Pizjuán 状态良好：本季主场 1-0 Valencia、2-1 Rayo；上次主场迎战巴萨曾打出 4-1；塞维利亚自 9/11 后有一整周休整，而巴萨 9/16 周中踢了欧冠（5-1 Feyenoord）后客场远征，存在欧战夹击体能负荷",
+        "published_at": "2026-09-19T08:47:00Z",
+        "reliability_note": "当地球迷向媒体汇编多家报纸预测；主场上限与休整差是 support home 的最强证据，但不足以逆转实力差",
+        "source_name": "Comuniate（引用 MARCA/Desmarque 阵容预测）",
+        "source_url": "https://www.comuniate.com/noticias/38055/posible-alineacion-del-sevilla-fc-para-medirse-al-barca-segun-la-prensa-deportiva",
+        "supports": "home"
+      },
+      {
+        "claim": "T-2 天气核查：塞维利亚 19 日晚晴、无降雨，开球时约 30-33°C 高温干燥（weatherapi 实测 19:00 当地 33.5°C，湿度 22%）；对双方均有影响，无单边物质性干扰",
+        "published_at": "2026-09-19T17:00:00Z",
+        "reliability_note": "气象数据源直查，无降水与大风，属非单边因素，记入 limitations 而非决定性证据",
+        "source_name": "timeanddate.com / weatherapi",
+        "source_url": "https://www.timeanddate.com/weather/spain/sevilla/ext",
+        "supports": "away"
+      }
+    ],
+    "id": "daily-20260918T000408Z-m021-t2-fe1d0aef5491",
+    "limitations": [
+      "开球前约 1.5 小时研究，官方首发通常开球前 1 小时公布，故采用多家一致预测的 probable lineup 而非 confirmed XI",
+      "高温（约 30-33°C）可能压低节奏，略增平局/小比分概率，但非单边因素",
+      "上赛季同对阵 H2H 的精确赛果来源间表述不一（4-1 所指场次存疑），未计入决定性证据"
+    ],
+    "market_consistency": "aligned",
+    "market_id": "4277528",
+    "phase": "T2",
+    "ranking": [
+      "away",
+      "home",
+      "draw"
+    ],
+    "researched_at": "2026-09-19T17:22:00Z",
+    "status": "PENDING",
+    "summary": "巴萨联赛全胜领跑且火力全联盟第一（Raphinha 7 场 11 球），塞维利亚虽列第 5 但伤停更重（Stassin/Vargas/Sangante），巴萨仅缺非核心位置的 Joan García/de Jong/Bardghji。T-2 刷新后无 missing-signal 命中需降级（轮换/欧战负荷已作为 contrary case 计入）。排序 away>home>draw，信心 medium：实力与状态差明确，但客场高温+对手主场气势+周中欧战使 away 不满足 high confidence 门槛。",
+    "template_version": "1",
+    "veto_reasons": []
+  },
+  "daily-20260920T000421Z-m001": {
+    "case_hash": "sha256:51c86a61b0f9b101",
+    "case_id": "daily-20260920T000421Z-m001",
+    "confidence": "medium",
+    "contrary_case": "Fiorentina win is a live outcome: Napoli are missing six-plus first-team players (including first-choice goalkeeper Meret, McTominay, Buongiorno and now Spinazzola), played a Champions League away tie at Arsenal ten days ago and have lost three of their last five in all competitions, while Fiorentina have won two straight under Vanoli with Pellegrino and Mastantuono in strong scoring form and home crowd momentum at the Franchi. If Napoli's patched-up defense (Rrahmani/Rafa Marín with a backup keeper) concedes early, the visitors' recent fragility (losses to Como and Inter) could resurface and the H2H trend could break.",
+    "created_at": "2026-09-20T00:10:58.914800Z",
+    "cutoff_at": "2026-09-20T00:06:14.408654+00:00",
+    "evidence": [
+      {
+        "claim": "Napoli travel to Florence without Meret, McTominay (heart), Buongiorno, Marianucci, Giovane and Alisson Santos; Spinazzola was newly ruled out, while Frank Anguissa has recovered and is back in the squad.",
+        "published_at": "2026-09-19T12:00:00Z",
+        "reliability_note": "Club squad-list reporting; consistent across multiple outlets (Yahoo, Sportsmole, Cult of Calcio).",
+        "source_name": "Goal.com",
+        "source_url": "https://www.goal.com/en/lists/napoli-anguissa-back-fit-spinazzola-no-the-squad-for-fiorentina/blt39d6d75a6102ad64",
+        "supports": "home"
+      },
+      {
+        "claim": "Fiorentina have lost 5 of their last 6 meetings with Napoli (D1), conceding at least two goals in each clash, and have won only 1 of their last 17 home league games (D7, L9).",
+        "published_at": "2026-09-19T11:35:00Z",
+        "reliability_note": "Statistical H2H/home-record summary from match preview; verifiable historical record.",
+        "source_name": "Yahoo Sports / Cult of Calcio preview",
+        "source_url": "https://sports.yahoo.com/articles/serie-preview-fiorentina-vs-napoli-113500049.html",
+        "supports": "away"
+      },
+      {
+        "claim": "Fiorentina's revival under Paolo Vanoli: 4-2 away win at Venezia (Mastantuono hat-trick) followed by a 3-0 Coppa Italia win over Pisa; Mateo Pellegrino has scored in three consecutive appearances.",
+        "published_at": "2026-09-15T10:00:00Z",
+        "reliability_note": "Match results and player form confirmed across ESPN, Fox Sports and Serie A official highlights.",
+        "source_name": "Goal.com / ESPN",
+        "source_url": "https://www.goal.com/en-us/news/watch-fiorentina-v-pisa-live-stream-online-tv-channel/blt6254af9bd45fd6ca",
+        "supports": "home"
+      },
+      {
+        "claim": "Napoli halted a three-game losing run (Como 1-2, Inter 2-3, Arsenal 0-1) with a 1-0 home win over Bologna on 2026-09-13, Lobotka scoring the winner; Allegri's side sit mid-table with W2 L2 in Serie A.",
+        "published_at": "2026-09-19T09:00:00Z",
+        "reliability_note": "Recent form summary consistent with feature snapshot match list.",
+        "source_name": "Sportsmole / Livescore preview",
+        "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-napoli-prediction-team-news-lineups_605412.html",
+        "supports": "draw"
+      },
+      {
+        "claim": "Computed Elo ratings (2026-09-13): Napoli 1686.8 vs Fiorentina 1510.1, a ~177-point gap implying a clear quality edge to the visitors even accounting for home advantage.",
+        "published_at": "2026-09-13T03:24:18Z",
+        "reliability_note": "Internal point-in-time Elo from the run's feature snapshot; no market price content.",
+        "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+        "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-fiorentina-vs-napoli-league",
+        "supports": "away"
+      },
+      {
+        "claim": "Fiorentina's defensive record this season is poor: 0-4 at Roma, 0-3 vs Frosinone, 1-2 vs Torino before the Venezia win; 12 goals conceded across their last five matches in all competitions.",
+        "published_at": "2026-09-15T22:00:00Z",
+        "reliability_note": "Official match results; defensive fragility corroborated by feature snapshot (17 GA in last 10).",
+        "source_name": "ESPN team stats",
+        "source_url": "https://www.espn.com/soccer/team-stats/_/gameId/401911785",
+        "supports": "away"
+      }
+    ],
+    "id": "daily-20260920T000421Z-m001",
+    "limitations": [
+      "No confirmed lineups available at research time; Napoli's final XI (especially Anguissa's fitness status and Spinazzola's replacement) uncertain.",
+      "Injury data from media reports, not an official observation feed; exact return status of Frank Anguissa (recovered but match-fitness unknown) adds variance.",
+      "Napoli played a Champions League away fixture (vs Arsenal) on 2026-09-09 and Fiorentina played a Coppa Italia match on 2026-09-15; residual fatigue/rotation effects are estimated, not measured.",
+      "Feature snapshot injury/lineup fields were null at decision time; assessment relies on news sources published before kickoff."
+    ],
+    "market_consistency": "aligned",
+    "market_id": "4312322",
+    "phase": "T24",
+    "ranking": [
+      "away",
+      "draw",
+      "home"
+    ],
+    "researched_at": "2026-09-20T00:06:14.408654Z",
+    "status": "PENDING",
+    "summary": "Serie A Round 5, Stadio Artemio Franchi. Napoli hold a clear squad-quality and Elo edge (~177 points) and dominate this fixture historically (Fiorentina 1 home league win in 17; 5 losses in last 6 H2H conceding 2+ each time), but arrive amid an injury crisis — Meret, McTominay, Buongiorno, Marianucci, Giovane, Alisson Santos and Spinazzola all out, Anguissa only just back — and after a mixed W2-L2 league start plus a midweek-level European workload. Fiorentina are resurgent under Vanoli (4-2 at Venezia, 3-0 vs Pisa, Pellegrino scoring in three straight) yet remain defensively unreliable (12 conceded in last five). Balancing Napoli's superior ceiling and H2H dominance against their absences, travel and Fiorentina's momentum: away win is the modal outcome at ~0.45, draw ~0.28 (Napoli's depleted state plus Fiorentina's lift makes a stalemate plausible), home win ~0.27. Medium confidence; no vetoes.",
+    "template_version": "1",
+    "veto_reasons": []
+  },
+  "daily-20260920T000421Z-m002": {
+    "case_hash": "sha256:e3cf73361f4df265",
+    "case_id": "daily-20260920T000421Z-m002",
+    "confidence": "medium",
+    "contrary_case": "Málaga could end their winless run here: Getafe have lost 4 of their last 6 and are missing key midfielder Mario Martín to suspension plus several defenders. The near-identical Elo ratings (1486.51 vs 1485.37) suggest the teams are evenly matched on quality. Málaga's 3 draws in 6 games show they can grind out results even when not winning. Getafe's own injury list (Femenía, Abqar, García, Uche, Juanmi) is not trivial. If Málaga's defense holds firm despite absences, a low-scoring draw or even an away upset is plausible.",
+    "created_at": "2026-09-20T00:10:58.914800Z",
+    "cutoff_at": "2026-09-20T00:05:59.925645+00:00",
+    "evidence": [
+      {
+        "claim": "Getafe are 16th in La Liga with 5 points from 6 matches (1W-2D-3L); Málaga are 19th with 3 points (0W-3D-3L) and remain winless this season",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Consistent across multiple sources (Yahoo Sports, WhoScored, SportsMole)",
+        "source_name": "Sports Mole / Playmakerstats",
+        "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/getafe-vs-malaga-prediction-team-news-lineups_605397.html",
+        "supports": "home"
+      },
+      {
+        "claim": "Málaga have scored only 3 goals in 6 league matches (0.5 goals/game) while conceding 11; their attack is among the weakest in La Liga",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Corroborated by feature snapshot data: away recent_form goals_for=3, goals_against=11 in last 6",
+        "source_name": "Feature snapshot recent_form (computed-elo provider)",
+        "source_url": "https://www.whoscored.com/matches/1994154/preview/spain-laliga-2026-2027-getafe-malaga",
+        "supports": "home"
+      },
+      {
+        "claim": "Málaga have a severe injury crisis: Lobete (cruciate, season), Ochoa (meniscus, mid-Nov), Murillo (cruciate, Jan 2027), Diarra (muscle, late Sep), Calero (broken rib, late Sep), Dotor (knee ligament ~3 weeks), Aznou and Pastor (gastrointestinal virus, doubtful)",
+        "published_at": "2026-09-17T00:00:00Z",
+        "reliability_note": "Multiple independent sources confirm extensive absentee list; defensive crisis particularly acute",
+        "source_name": "FotMob / Sports Mole / BeSoccer",
+        "source_url": "https://www.fotmob.com/teams/9864/squad/malaga",
+        "supports": "home"
+      },
+      {
+        "claim": "Getafe also have absences: Mario Martín suspended (red card vs Betis), Andrés García (discomfort), Kiko Femenía (hamstring), Abqar (muscle), Uche (cruciate), Juanmi (knee)",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Getafe's absences are notable but less extensive than Málaga's; Mario Martín suspension weakens midfield",
+        "source_name": "Sports Mole / BeSoccer",
+        "source_url": "https://www.besoccer.com/team/getafe",
+        "supports": "away"
+      },
+      {
+        "claim": "Head-to-head: Getafe have won 4 of the last 6 meetings with Málaga (0 draws); last meeting ended 1-0 Getafe",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Recent H2H strongly favors Getafe; zero draws in last 6 encounters is notable",
+        "source_name": "AiScore",
+        "source_url": "https://m.aiscore.com/head-to-head/soccer-getafe-vs-malaga",
+        "supports": "home"
+      },
+      {
+        "claim": "Elo ratings are nearly identical: Getafe 1486.51 vs Málaga 1485.37, suggesting minimal underlying quality gap",
+        "published_at": "2026-09-13T03:24:18Z",
+        "reliability_note": "Near-identical Elo supports draw probability being elevated; home advantage becomes the differentiating factor",
+        "source_name": "Feature snapshot (computed-elo provider)",
+        "source_url": "https://www.whoscored.com/matches/1994154/preview/spain-laliga-2026-2027-getafe-malaga",
+        "supports": "draw"
+      },
+      {
+        "claim": "Getafe's recent form: L W L D D L in last 6 (all competitions); they lost 1-0 at Betis on Sep 17 with Mario Martín sent off",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Getafe not in strong form either; 1 win in last 6 suggests vulnerability",
+        "source_name": "Sports Mole / Yahoo Sports",
+        "source_url": "https://sports.yahoo.com/articles/preview-getafe-cf-vs-m-120500616.html",
+        "supports": "draw"
+      }
+    ],
+    "id": "daily-20260920T000421Z-m002",
+    "limitations": [
+      "No injury count or lineup data available in feature snapshot (no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at)",
+      "Injury and suspension information sourced from web searches may not be fully exhaustive or up-to-the-minute",
+      "Both teams in poor early-season form; small sample of 6 league matches each increases variance"
+    ],
+    "market_consistency": "aligned",
+    "market_id": "4323335",
+    "phase": "T24",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "researched_at": "2026-09-20T00:05:59.925645Z",
+    "status": "PENDING",
+    "summary": "Getafe host Málaga at the Coliseum Alfonso Pérez in a bottom-half La Liga clash. Both teams are in poor early-season form (Getafe 16th/5pts, Málaga 19th/3pts winless), but Málaga's situation is significantly worse: zero wins, only 3 goals scored in 6 matches, and a severe injury crisis with 6-8 players unavailable including their entire CB depth chart. Getafe have their own absences (Mario Martín suspended, several injured) but retain a stronger squad core. Recent H2H heavily favors Getafe (4W in last 6, 0 draws). Near-identical Elo ratings (~1486 vs ~1485) keep the draw probability elevated. Home advantage, Málaga's goal drought, and their defensive crisis tip the balance toward a Getafe win, but confidence is medium given both teams' inconsistency.",
+    "template_version": "1",
+    "veto_reasons": []
+  },
+  "daily-20260920T000421Z-m005": {
+    "case_hash": "sha256:8cb2cf82522f9d3a",
+    "case_id": "daily-20260920T000421Z-m005",
+    "confidence": "high",
+    "contrary_case": "Sunderland arrive unbeaten in their last two away league fixtures (draw at Brentford) and just won a European home tie, so morale is not broken; their away attack (~1.80 goals/game) and Brobbey-led transitions could punish a City side that has shown finishing inefficiency (2.65 xG for 1 goal vs Coventry) and played over an hour with ten men in the derby. If City rotate heavily after their own midweek cup tie or suffer a post-derby emotional dip, a low-block Sunderland could grind out a draw or snatch a set-piece goal — the draw at ~16% and an away win at ~10% are live outcomes, not formalities.",
+    "created_at": "2026-09-20T00:10:58.914800Z",
+    "cutoff_at": "2026-09-20T00:07:37.368023+00:00",
+    "evidence": [
+      {
+        "claim": "Manchester City are league leaders with a perfect 4W-0D-0L record (+6 GD) in the 2026-27 Premier League, including a 1-0 Manchester derby win on Sep 13.",
+        "published_at": "2026-09-19T00:00:00Z",
+        "reliability_note": "Official league standings table; high reliability.",
+        "source_name": "ESPN UK",
+        "source_url": "https://www.espn.co.uk/football/team/_/id/366/sunderland",
+        "supports": "home"
+      },
+      {
+        "claim": "Manchester City have beaten Sunderland in 8 consecutive meetings and won their last 6 matches in all competitions.",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "H2H streak statistic; secondary aggregator, moderate-high reliability.",
+        "source_name": "AceFootball",
+        "source_url": "https://acefootball.com/football-news/premier-league-sunderland-vs-manchester-city-betting-preview",
+        "supports": "home"
+      },
+      {
+        "claim": "Manchester City's only confirmed senior injury absentee is Jeremy Doku (calf); Nico O'Reilly has returned to availability after a back problem.",
+        "published_at": "2026-09-14T00:00:00Z",
+        "reliability_note": "Dedicated City injury tracker updated Sep 14; moderate-high reliability, may be slightly stale by matchday.",
+        "source_name": "Read Man City",
+        "source_url": "https://readmancity.com/2026/09/14/man-city-injury-fitness-tracker-2026-27",
+        "supports": "home"
+      },
+      {
+        "claim": "Sunderland sit in the lower half of the early Premier League table (15th per The Athletic) with a record of roughly 1W-1D-2L, including a 0-2 home loss to Arsenal on Sep 12.",
+        "published_at": "2026-09-19T00:00:00Z",
+        "reliability_note": "League table and results listing; high reliability.",
+        "source_name": "The Athletic",
+        "source_url": "https://www.nytimes.com/athletic/football/team/sunderland/schedule",
+        "supports": "home"
+      },
+      {
+        "claim": "Sunderland beat AZ Alkmaar 1-0 in the Europa League on Sep 16, a midweek fixture that shortens their recovery window before the Sunday trip to the Etihad.",
+        "published_at": "2026-09-17T00:00:00Z",
+        "reliability_note": "Official result listing; high reliability.",
+        "source_name": "ESPN",
+        "source_url": "https://www.espn.com/soccer/team/results/_/id/366/sunderland",
+        "supports": "home"
+      },
+      {
+        "claim": "Sunderland's away attack has been productive early in the season (reported ~1.80 goals scored per away game) and they rely on transitions via Brian Brobbey, suggesting they can create occasional danger even in a deep block.",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "AI-preview site with underlying stats; moderate reliability, used only for the contrary case.",
+        "source_name": "Football Meister",
+        "source_url": "https://footballmeister.com/premier-league/man-city-sunderland-2026-09-20",
+        "supports": "away"
+      },
+      {
+        "claim": "Independent prediction models converge on a heavy City lean: Football Meister gives City 73% / draw 17% / Sunderland 10%; Stats Insider gives City 72.5% / draw 17.1% / Sunderland 10.3%.",
+        "published_at": "2026-09-18T00:00:00Z",
+        "reliability_note": "Quantitative model outputs; used as a cross-check on the probability split, not as a market price.",
+        "source_name": "Stats Insider",
+        "source_url": "https://www.statsinsider.com.au/news/manchester-city-vs-sunderland-prediction-and-tips-20-september-2026",
+        "supports": "home"
+      }
+    ],
+    "id": "daily-20260920T000421Z-m005",
+    "limitations": [
+      "Sunderland played a midweek Europa League fixture (beat AZ Alkmaar 1-0 on Sep 16), giving them one fewer rest day than Manchester City, whose midweek was a Carabao Cup tie likely featuring heavy rotation.",
+      "Manchester City have only one confirmed senior absentee (Jeremy Doku, calf), but Enzo Maresca publicly noted the squad is 'not in our best availability' amid a tight schedule, leaving residual uncertainty over minor knocks.",
+      "Early-season sample (4 league games) limits the statistical robustness of both teams' form metrics."
+    ],
+    "market_consistency": "aligned",
+    "market_id": "4319462",
+    "phase": "T24",
+    "ranking": [
+      "home",
+      "draw",
+      "away"
+    ],
+    "researched_at": "2026-09-20T00:07:37.368023Z",
+    "status": "PENDING",
+    "summary": "Manchester City host Sunderland at the Etihad as league leaders with a perfect 4-0-0 record, an 8-match winning H2H streak against Sunderland, and a near-clean bill of health (only Doku out). Sunderland are lower-midtable, lost 0-2 to Arsenal last weekend, and face a rest disadvantage after a midweek Europa League win. Independent models put City at ~72-73% to win. I assess home 0.74 / draw 0.16 / away 0.10 with high confidence and no vetoes.",
+    "template_version": "1",
+    "veto_reasons": []
+  }
+}
