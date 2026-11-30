@@ -109,10 +109,12 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 q = parse_qs(urlsplit(self.path).query)
                 offset = self._int_query(q, "offset", 0, minimum=0)
                 limit = self._int_query(q, "limit", 100, minimum=1, maximum=200)
+                league = (q.get("league") or [None])[0]
                 return self._json(
                     HTTPStatus.OK,
                     self.server.dashboard_store.predictions(
-                        self.server.dashboard_clock(), offset=offset, limit=limit
+                        self.server.dashboard_clock(), offset=offset, limit=limit,
+                        league=league if league else None,
                     ),
                 )
             if path == "/api/automation":

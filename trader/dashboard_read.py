@@ -1121,7 +1121,7 @@ class DashboardReadStore:
 
     _PREDICTION_ROW_LIMIT = 100
 
-    def predictions(self, now: datetime, offset: int = 0, limit: int | None = None) -> PredictionsView:
+    def predictions(self, now: datetime, offset: int = 0, limit: int | None = None, league: str | None = None) -> PredictionsView:
         now = _utc(now)
         # NOTE(P3-5): one markets lookup per (market_id, phase) is a small
         # bounded N+1 at the current data volume (hundreds of runs); left
@@ -1198,6 +1198,11 @@ class DashboardReadStore:
         # Aggregates above use ALL deduplicated runs; only the most recent
         # bounded slice becomes the detail table payload (PR #557 P2-2).
         row_limit = self._PREDICTION_ROW_LIMIT if limit is None else limit
+        # i595: 联赛下钻——服务端过滤（客户端窗口过滤对老联赛会空表）
+        if league:
+            views_for_rows = [v for v in views if v.league == league]
+        else:
+            views_for_rows = views
         return PredictionsView(
             generated_at=now,
             sample_count=total_samples,
@@ -1207,9 +1212,9 @@ class DashboardReadStore:
             no_prediction_count=no_prediction_count,
             by_phase=by_phase,
             by_league=by_league,
-            rows=tuple(views[offset : offset + row_limit]),
-            total_runs=len(views),
-            rows_returned=min(len(views), row_limit),
+            rows=tuple(views_for_rows[offset : offset + row_limit]),
+            total_runs=len(views_for_rows),
+            rows_returned=min(len(views_for_rows), row_limit),
         )
 
     def workflow(self, workflow_id: str, now: datetime) -> WorkflowView:

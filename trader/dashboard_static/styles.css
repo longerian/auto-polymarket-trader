@@ -2474,3 +2474,6 @@ noscript {
 /* i595: 页面三区块间隔 */
 .metric-grid { margin-bottom: 1.5rem; }
 main table { margin-top: 1.25rem; margin-bottom: 1.5rem; }
+
+/* PREDICTION-V2: 联赛筛选选中态 */
+.data-table tr.row-selected { background: rgba(59,130,246,0.15); outline: 1px solid rgba(59,130,246,0.45); }

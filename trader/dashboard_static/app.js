@@ -3129,17 +3129,11 @@ function renderPredictions() {
   activeRequest = new AbortController();
   try {
     return (async () => {
-      const data = await api(`/api/predictions?offset=0&limit=200`, activeRequest.signal);
+      const data = await api(`/api/predictions?offset=${predictionPageState.offset}&limit=${predictionPageState.limit}${predictionLeagueFilter ? "&league=" + encodeURIComponent(predictionLeagueFilter) : ""}`, activeRequest.signal);
       updateOperationsStrip(data);
-      // PREDICTION-SECTIONS: 联赛下钻过滤 + 客户端分页切片
-      const filteredRows = predictionLeagueFilter
-        ? (data.rows || []).filter((row) => String(row.league) === predictionLeagueFilter)
-        : (data.rows || []);
-      const pageRows = filteredRows.slice(
-        predictionPageState.offset,
-        predictionPageState.offset + predictionPageState.limit,
-      );
-      const totalFiltered = predictionLeagueFilter ? filteredRows.length : (data.total_runs || 0);
+      // 联赛下钻改为服务端过滤（?league=），rows 已过滤+分页；totalFiltered 即 data.total_runs
+      const pageRows = data.rows || [];
+      const totalFiltered = data.total_runs || 0;
       const rows = pageRows.map((row) => ({
         phase: PHASE_LABELS[row.phase] || row.phase,
         created: beijingTime(row.created_at),
@@ -3238,13 +3232,16 @@ function renderPredictions() {
       for (const lt of leagueTables) {
         for (const tr of lt.querySelectorAll("tbody tr")) {
           tr.classList.add("row-link");
+          const cell0 = tr.querySelector("td");
+          const c0 = cell0 ? cell0.textContent.trim().split(" ").pop() : "";
+          if (predictionLeagueFilter && predictionLeagueFilter === c0) tr.classList.add("row-selected");
           tr.addEventListener("click", () => {
             const leagueCell = tr.querySelector("td");
             const raw = leagueCell ? leagueCell.textContent.trim() : "";
             const code = raw.split(" ").pop();
             predictionLeagueFilter = predictionLeagueFilter === code ? null : code;
             predictionPageState.offset = 0;
-            renderPredictions();
+            _predictionRerenderKeepScroll();
           });
         }
       }
@@ -3264,7 +3261,8 @@ function renderPredictions() {
       const detailTable = [...app.querySelectorAll("table")].find((t) =>
         (t.querySelector("caption")?.textContent || "").includes("预测 vs 结果明细表"));
       const detailTrs = detailTable ? [...detailTable.querySelectorAll("tbody tr")] : [];
-      (data.rows || []).forEach((row, i) => {
+      // PREDICTION-V2: 绑定用页面实际渲染的 pageRows（过滤/分页切片），此前用 data.rows 导致错位
+      pageRows.forEach((row, i) => {
         const tr = detailTrs[i];
         if (!tr || !row.market_id) return;
         tr.classList.add("row-link");
