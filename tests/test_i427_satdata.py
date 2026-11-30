@@ -77,6 +77,10 @@ from trader.satdata import (  # noqa: E402
     quota_state_path,
     save_quota_state,
 )
+from trader.snapshot_pointer import (  # noqa: E402
+    SnapshotPointerError,
+    read_snapshot_file,
+)
 
 TESTS_DIR = Path(__file__).resolve().parent
 if str(TESTS_DIR) not in sys.path:
@@ -609,7 +613,19 @@ def test_v1s_delegation_dry_run_envelope_and_sample(tmp_path):
     assert record.experiment_arm == V1S_ARM_ID
     envelope = spawn.messages[0]
     assert envelope["experiment_arm"] == V1S_ARM_ID
-    assert envelope["feature_snapshot"] == {"fixture": "fx-target", "as_of": NOW}
+    # Issue #580 ②: the snapshot payload is NO LONGER inline (the
+    # inline block pushed the v1s envelope past the sessions_spawn
+    # task length cap). Pointer mode: a verified file pointer replaces
+    # the embedded block; the specialist resolves it fail-closed.
+    assert envelope["feature_snapshot"] is None
+    pointer = envelope["feature_snapshot_pointer"]
+    assert set(pointer) == {"path", "sha256", "size_bytes"}
+    resolved = read_snapshot_file(pointer)
+    assert resolved == {"fixture": "fx-target", "as_of": NOW}
+    # tamper: a mutated file must fail the sha256 verification
+    Path(pointer["path"]).write_text("tampered", encoding="utf-8")
+    with pytest.raises(SnapshotPointerError):
+        read_snapshot_file(pointer)
     assert envelope["input_refs"][0]["type"] == PIT_SATURATED_INPUT_REF_TYPE
     # market-blind: no forbidden key anywhere in the envelope
     blob = json.dumps(envelope).lower()

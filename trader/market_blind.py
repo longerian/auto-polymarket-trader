@@ -31,9 +31,16 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from trader.football.research_wiring import attach_feature_snapshot
+from trader.football.research_wiring import (
+    FEATURE_SNAPSHOT_HONESTY_NOTE,
+    attach_feature_snapshot,
+)
 from trader.lessons.injection import attach_lesson_context
 from trader.research_v2 import research_v2_schema_descriptor
+from trader.snapshot_pointer import (
+    SNAPSHOT_POINTER_CONTRACT,
+    SNAPSHOT_POINTER_KEY,
+)
 
 #: Normative deny-list: any of these key names appearing ANYWHERE in
 #: the research producer context (envelope, candidate block, manifest)
@@ -135,6 +142,14 @@ def build_t24_envelope_v2(
     # #420 V1L: shadow-arm identity stamp ("v1l-shadow"). None keeps
     # the envelope byte-identical to the pre-#420 live shape.
     experiment_arm: str | None = None,
+    # Issue #580 ②: pointer-based snapshot delivery. When a pointer
+    # block (path + sha256 + size_bytes, see
+    # trader.snapshot_pointer.write_snapshot_file) is supplied the
+    # envelope does NOT embed the payload inline — the full snapshot
+    # travels by file reference with the fail-closed sha/size contract
+    # (specialist refuses to proceed on mismatch). ``None`` (the
+    # default) keeps the historical inline shape byte-for-byte.
+    snapshot_pointer: dict | None = None,
 ) -> tuple[str, Path]:
     """Render the Phase A v2 (market-blind) T-24 envelope.
 
@@ -220,7 +235,27 @@ def build_t24_envelope_v2(
     # research input (input_refs + feature block). ``None`` (flag OFF)
     # leaves the envelope unchanged. Attached BEFORE the blindness
     # assert so a leaky future feature payload fails closed here.
-    attach_feature_snapshot(envelope, feature_snapshot)
+    #
+    # Issue #580 ②: pointer mode. When a snapshot pointer block is
+    # supplied the wiring's input_ref + honesty note still attach (the
+    # identity/hash semantics are unchanged) but the payload itself
+    # is REPLACED by the pointer + fail-closed verification contract —
+    # the 17k+ character inline block was what pushed the v1s envelope
+    # past the sessions_spawn task length cap (issue #576).
+    if snapshot_pointer is not None and feature_snapshot is not None:
+        feature_snapshot = {
+            **feature_snapshot,
+            "feature_snapshot": None,
+        }
+        attach_feature_snapshot(envelope, feature_snapshot)
+        envelope[SNAPSHOT_POINTER_KEY] = dict(snapshot_pointer)
+        envelope["feature_snapshot_note"] = (
+            (feature_snapshot.get("note") or FEATURE_SNAPSHOT_HONESTY_NOTE)
+            + " "
+            + SNAPSHOT_POINTER_CONTRACT
+        )
+    else:
+        attach_feature_snapshot(envelope, feature_snapshot)
     # #253: market-blind lesson-context wiring (whitelisted,
     # content-scrubbed lesson block from the #215 registry). Attached
     # BEFORE the blindness assert so a leaky future lesson payload

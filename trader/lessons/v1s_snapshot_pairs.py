@@ -24,6 +24,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass, field
+from logging import getLogger
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +36,9 @@ from trader.lessons.forecast_samples import TraderDbReadError
 _ENVELOPE_NAME = re.compile(
     r"^(?P<key>.+)\.v2\.envelope\.[0-9a-f]+\.attempt-\d+\.json$"
 )
+
+
+_LOGGER = getLogger(__name__)
 
 
 @dataclass(frozen=True)
@@ -222,7 +226,37 @@ def load_v1s_feature_cases(
             envelope = _parse_envelope(env_path)
             if envelope is None:
                 continue
-            payload = envelope.get("feature_snapshot")
+            # Issue #580 ②: pointer-mode envelopes carry
+            # feature_snapshot_pointer instead of the inline payload.
+            # Resolve it FAIL-CLOSED (missing/corrupt/size/sha mismatch
+            # → skip the sample, never fabricate features); legacy
+            # inline envelopes keep working unchanged.
+            if envelope.get("feature_snapshot_pointer"):
+                try:
+                    from trader.snapshot_pointer import (
+                        read_snapshot_file,
+                    )
+
+                    # PR #582 review P2-3: pointer paths must stay
+                    # inside the run's own staging tree (fail-closed on
+                    # out-of-bounds / symlinked targets).
+                    payload = read_snapshot_file(
+                        envelope["feature_snapshot_pointer"],
+                        allowed_root=staging,
+                    )
+                except Exception as exc:  # noqa: BLE001 — fail-open skip
+                    # PR #582 review P3-4: never silently drop — log
+                    # why the sample was skipped.
+                    _LOGGER.warning(
+                        "v1s pointer resolution failed (fail-open skip) "
+                        "market_id=%s envelope=%s: %s",
+                        market_id,
+                        env_path.name,
+                        exc,
+                    )
+                    continue
+            else:
+                payload = envelope.get("feature_snapshot")
             refs = envelope.get("input_refs") or []
             ref = refs[0] if refs else {}
             if not isinstance(payload, dict) or not payload.get("fixture"):

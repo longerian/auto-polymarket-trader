@@ -530,6 +530,35 @@ def t24_delegation_latency_samples(
             # batch serviced). Exclude them from the latency history.
             if (record.error_class or "").startswith("reconciled_"):
                 continue
+            # Issue #580 ③ (superset of #577/PR #578): rate-limit and
+            # timeout-class terminal rows carry QUOTA-WAIT wall clock,
+            # not research latency. During the 2026-11-28 429 windows a
+            # killed 900s tick's terminal row had finished_at stamped
+            # hours later (401min observed); the fake duration poisoned
+            # ledger_p95 and the budget guard judged overload with only
+            # 2 candidates. Exempt, fail-closed for the latency
+            # distribution only (the ledger rows themselves are kept):
+            #   - error_class spawn_timeout (whole-spawn timeout);
+            #   - error_class mentioning rate_limit / 429 (provider-side
+            #     limiter killed the attempt);
+            #   - terminal fallback_reason rate_limit / timeout bucket.
+            _ec = (record.error_class or "")
+            _fr = getattr(record.fallback_reason, "value", None) or (
+                record.fallback_reason
+                if isinstance(record.fallback_reason, str)
+                else None
+            )
+            if (
+                "timeout" in _ec
+                or "rate_limit" in _ec
+                or "429" in _ec
+                # PR #582 review P2-2: quota-class failures are also
+                # limiter quota-wait (classify_provider_failure puts a
+                # 429-with-quota-text into the QUOTA bucket before the
+                # 429/rate-limit branch ever runs) — exempt it too.
+                or _fr in ("rate_limit", "timeout", "quota")
+            ):
+                continue
             try:
                 finished = datetime.fromisoformat(record.finished_at).timestamp()
             except ValueError:
@@ -1982,6 +2011,34 @@ def delegate_t24_candidate(
     )
 
     if contract_is_v2:
+        # Issue #580 ②: pointer-based snapshot delivery. An experiment
+        # arm (v1s-shadow / v1l-shadow) delegating with a saturated
+        # snapshot gets its payload persisted to a file next to the
+        # staging artifact and the envelope carries path + sha256 +
+        # size_bytes instead of the inline block — the inline 17k+
+        # character block pushed the v1s envelope past the
+        # sessions_spawn task length cap (issue #576: deepseek received
+        # only a truncated candidate block). Live v1.1.1 (arm=None)
+        # keeps the historical inline shape byte-for-byte.
+        _snapshot_pointer: dict | None = None
+        if (
+            experiment_arm is not None
+            and feature_snapshot_wiring is not None
+            and feature_snapshot_wiring.get("feature_snapshot") is not None
+        ):
+            from trader.snapshot_pointer import write_snapshot_file
+
+            _payload = feature_snapshot_wiring["feature_snapshot"]
+            _snapshot_file = (
+                Path(research_staging_path(research_dir, arm_subject))
+                .with_name(
+                    f"{arm_subject}.feature-snapshot.json"
+                )
+                .resolve()
+            )
+            _snapshot_pointer = write_snapshot_file(
+                _payload, _snapshot_file
+            )
         _, message_path = build_t24_envelope_v2(
             run_id=run_id,
             workflow_id=workflow_id,
@@ -1993,6 +2050,7 @@ def delegate_t24_candidate(
             feature_snapshot=feature_snapshot_wiring,
             lesson_context=lesson_context_wiring,
             experiment_arm=experiment_arm,
+            snapshot_pointer=_snapshot_pointer,
         )
     else:
         _, message_path = build_t24_envelope(
@@ -2498,6 +2556,7 @@ def delegate_t24_candidate(
                 feature_snapshot=feature_snapshot_wiring,
                 lesson_context=lesson_context_wiring,
                 experiment_arm=experiment_arm,
+                snapshot_pointer=_snapshot_pointer,
             )
             # PR-C (#236, #249 R1 P0-1): the attempt-2 semantic-retry
             # round persists its OWN dispatch-scoped sidecar — a
