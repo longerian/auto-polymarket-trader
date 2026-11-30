@@ -3547,6 +3547,7 @@ class CodexTraderApp:
         *,
         dry_run: bool,
         apply: bool,
+        stale_with_evidence: bool = False,
         now: datetime | None = None,
     ) -> dict[str, Any]:
         """Issue #57: deterministic workflow lifecycle closure maintenance.
@@ -3566,9 +3567,17 @@ class CodexTraderApp:
                 "lifecycle-reconcile requires exactly one of --dry-run/--apply"
             )
         service = self._operations_builder(self, 48)
-        report = service.reconcile_workflow_lifecycle(
-            now or datetime.now(UTC), dry_run=dry_run
-        )
+        if stale_with_evidence:
+            # Issue #589: bulk retire stale-with-evidence workflows
+            # (TTL-overdue rows whose execution_approvals carry
+            # consumed/invalidated evidence) — never a remote write.
+            report = service.retire_stale_with_evidence(
+                now or datetime.now(UTC), dry_run=dry_run
+            )
+        else:
+            report = service.reconcile_workflow_lifecycle(
+                now or datetime.now(UTC), dry_run=dry_run
+            )
 
         def _proposal_payload(proposal) -> dict[str, Any]:
             return {
@@ -3579,7 +3588,7 @@ class CodexTraderApp:
                 "evidence": dict(proposal.evidence),
             }
 
-        return {
+        payload = {
             "command": "lifecycle-reconcile",
             "mode": report.mode,
             "now": report.now.isoformat().replace("+00:00", "Z"),
@@ -3599,6 +3608,9 @@ class CodexTraderApp:
             ],
             "remote_writes_allowed": False,
         }
+        if report.stats_impact is not None:
+            payload["stats_impact"] = dict(report.stats_impact)
+        return payload
 
     def diag_reconcile(
         self, *, dry_run: bool, apply: bool
@@ -4678,6 +4690,16 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="perform exactly the proposed transitions (idempotent)",
     )
+    lifecycle_reconcile.add_argument(
+        "--stale-with-evidence",
+        action="store_true",
+        help=(
+            "issue #589: bulk-retire mode — close non-terminal workflows "
+            "past the TTL whose execution_approvals carry consumed/"
+            "invalidated evidence (skips rows active within 7 days; "
+            "reason carries a bulk marker; never a remote write)"
+        ),
+    )
     lifecycle_reconcile.add_argument("--json", action="store_true")
 
     scan_progress = subcommands.add_parser(
@@ -5110,6 +5132,7 @@ def _dispatch(args: argparse.Namespace, app: Any) -> Any:
         return app.lifecycle_reconcile(
             dry_run=args.dry_run,
             apply=args.apply,
+            stale_with_evidence=args.stale_with_evidence,
         )
     if args.command == "scan-progress":
         return app.scan_progress(workflow_id=args.workflow)

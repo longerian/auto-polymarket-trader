@@ -196,6 +196,29 @@ TERMINAL_REASON_ALL_CANDIDATES_EXPIRED = (
 TERMINAL_REASON_APPROVAL_EXPIRED = "approval_expired_no_trade"
 TERMINAL_REASON_RETIRED_TTL = "workflow_retired_abandoned_ttl"
 
+# ── Issue #589: stale-with-evidence bulk retire ──
+
+#: Execution-evidence approval statuses that PROVE a workflow reached
+#: the execution path (issue #589): 'consumed' bound a real order and
+#: 'invalidated' was deliberately withdrawn after finalization. A bare
+#: 'approved' row may still be mid-submission and stays fail-closed
+#: under the ordinary #57 reconcile path.
+_STALE_EVIDENCE_APPROVAL_STATUSES = frozenset({"consumed", "invalidated"})
+
+#: Hard activity guard for the #589 bulk retire pass: a workflow whose
+#: ``updated_at`` falls inside this window is treated as possibly-live
+#: and never bulk-retired, no matter its evidence. Documented policy
+#: keeps it aligned with WORKFLOW_RETIREMENT_TTL (7 days) but the two
+#: constants are separate so the policies can diverge.
+STALE_EVIDENCE_ACTIVITY_GUARD = timedelta(days=7)
+
+#: Machine-readable terminal reason for the #589 bulk retire pass; the
+#: trailing ``_bulk`` marker makes audit events distinguishable from
+#: case-by-case reconciliation.
+TERMINAL_REASON_RETIRED_STALE_EVIDENCE = (
+    "workflow_retired_stale_with_evidence_bulk"
+)
+
 #: Stages that precede any remote order submission: a workflow here has
 #: no execution/monitoring obligation, so expiry is governed purely by
 #: its candidates' usable trading windows.
@@ -257,13 +280,19 @@ class LifecycleReconcileReport:
     In dry-run mode ``applied`` is empty and nothing was mutated; in
     apply mode ``applied`` contains exactly the proposals that were
     performed. Repeated apply over unchanged state proposes nothing
-    (completed workflows are history)."""
+    (completed workflows are history).
+
+    Issue #589: ``stats_impact`` carries the before/after non-terminal
+    surface counts for the stale-with-evidence bulk retire mode so the
+    operator can see the statistics denominator change without any
+    statistics logic being modified here."""
 
     now: datetime
     mode: str
     proposals: tuple[LifecycleProposal, ...] = ()
     applied: tuple[LifecycleProposal, ...] = ()
     skipped: tuple[LifecycleSkip, ...] = ()
+    stats_impact: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -916,6 +945,252 @@ class DailyOperationsService:
             applied=applied,
             skipped=tuple(skipped),
         )
+
+    def retire_stale_with_evidence(
+        self, now: datetime, *, dry_run: bool = False
+    ) -> LifecycleReconcileReport:
+        """Issue #589: bulk retire stale-with-evidence workflows.
+
+        Historical incident background: since 2026-08-28 the ordinary
+        #57 reconcile pass fails closed on every workflow carrying
+        ``execution_approvals`` evidence, so 60+ rows that HAD acted
+        (approvals consumed / invalidated) but were left in a
+        non-terminal status have accumulated in the live surface,
+        polluting win-rate / settlement statistics denominators and
+        inflating reconciliation cost.
+
+        This is the explicit, operator-driven bulk closure path for
+        exactly those rows:
+
+        * **Evidence gate** — only workflows whose execution_approvals
+          rows include 'consumed' or 'invalidated' (deterministic proof
+          the execution path ran and finished; a bare 'approved' row
+          may still be mid-submission and is NOT touched).
+        * **TTL + hard activity guard** — the workflow must be past the
+          documented ``WORKFLOW_RETIREMENT_TTL`` (7 days) AND past the
+          ``STALE_EVIDENCE_ACTIVITY_GUARD`` (7 days) measured on its
+          ``updated_at``; rows updated within the guard window are
+          possibly-live and are reported as skipped, never closed.
+        * **Remote-obligation guard** — executing/monitoring stages
+          still fail closed (never a shortcut around remote-order
+          reconciliation).
+
+        Every closure lands as COMPLETED with the machine-readable
+        ``workflow_retired_stale_with_evidence_bulk`` reason (the
+        ``_bulk`` suffix keeps audit events distinguishable from
+        case-by-case reconciliation), full audit evidence, and a
+        ``bulk_retire`` marker in the payload for audit filtering.
+        ``dry_run=True`` proposes and mutates nothing; apply is
+        idempotent (completed workflows are never reprocessed). The
+        report's ``stats_impact`` lists the non-terminal surface
+        before/after — a report of the statistics denominator change
+        only; no statistics logic is modified here.
+        """
+        now = _utc_datetime(now)
+        non_terminal_before = len(self.operations.non_terminal_workflows())
+        proposals: list[LifecycleProposal] = []
+        skipped: list[LifecycleSkip] = []
+        for workflow in self.operations.non_terminal_workflows():
+            if workflow.stage in _LIFECYCLE_REMOTE_OBLIGATION_STAGES:
+                skipped.append(
+                    LifecycleSkip(
+                        workflow.id,
+                        "workflow_stage_has_remote_obligation",
+                        {
+                            "status": workflow.status.value,
+                            "stage": workflow.stage.value,
+                        },
+                    )
+                )
+                continue
+            approval_statuses = self._workflow_execution_evidence(
+                workflow.id
+            )
+            evidence_statuses = tuple(
+                status
+                for status in approval_statuses
+                if status in _STALE_EVIDENCE_APPROVAL_STATUSES
+            )
+            if not evidence_statuses:
+                # No consumed/invalidated proof: possibly mid-submission
+                # (bare 'approved') or no execution path at all. The
+                # ordinary #57 reconcile path owns these rows.
+                continue
+            if (
+                workflow.updated_at + STALE_EVIDENCE_ACTIVITY_GUARD
+                > now
+            ):
+                # Hard guard: recently-updated row, possibly live.
+                skipped.append(
+                    LifecycleSkip(
+                        workflow.id,
+                        "workflow_recently_active",
+                        {
+                            "status": workflow.status.value,
+                            "stage": workflow.stage.value,
+                            "updated_at": workflow.updated_at.isoformat().replace(
+                                "+00:00", "Z"
+                            ),
+                            "guard_seconds": int(
+                                STALE_EVIDENCE_ACTIVITY_GUARD.total_seconds()
+                            ),
+                            "approval_statuses": list(approval_statuses),
+                        },
+                    )
+                )
+                continue
+            evidence = {
+                "updated_at": workflow.updated_at.isoformat().replace(
+                    "+00:00", "Z"
+                ),
+                "stale_for_seconds": int(
+                    (now - workflow.updated_at).total_seconds()
+                ),
+                "ttl_seconds": int(
+                    WORKFLOW_RETIREMENT_TTL.total_seconds()
+                ),
+                "approval_statuses": list(approval_statuses),
+                "execution_evidence_statuses": list(evidence_statuses),
+                "bulk_marker": "issue589_stale_with_evidence_bulk",
+                "last_error": workflow.last_error,
+                "consecutive_failures": workflow.consecutive_failures,
+            }
+            proposals.append(
+                LifecycleProposal(
+                    workflow.id,
+                    workflow.status,
+                    workflow.stage,
+                    workflow.updated_at,
+                    TERMINAL_REASON_RETIRED_STALE_EVIDENCE,
+                    evidence,
+                )
+            )
+        applied: tuple[LifecycleProposal, ...] = ()
+        if not dry_run:
+            apply_results = [
+                self._apply_stale_evidence_proposal(proposal, now)
+                for proposal in proposals
+            ]
+            applied = tuple(
+                result
+                for result in apply_results
+                if isinstance(result, LifecycleProposal)
+            )
+            skipped.extend(
+                result
+                for result in apply_results
+                if isinstance(result, LifecycleSkip)
+            )
+        stats_impact = {
+            "note": (
+                "report-only statistics denominator impact; statistics "
+                "logic is not modified by this pass"
+            ),
+            "non_terminal_before": non_terminal_before,
+            "non_terminal_after": (
+                non_terminal_before - len(applied)
+                if not dry_run
+                else non_terminal_before - len(proposals)
+            ),
+            "retired_count": len(applied) if not dry_run else len(proposals),
+        }
+        return LifecycleReconcileReport(
+            now=now,
+            mode="dry-run" if dry_run else "apply",
+            proposals=tuple(proposals),
+            applied=applied,
+            skipped=tuple(skipped),
+            stats_impact=stats_impact,
+        )
+
+    def _apply_stale_evidence_proposal(
+        self, proposal: LifecycleProposal, now: datetime
+    ) -> LifecycleProposal | LifecycleSkip:
+        """Issue #589: guarded apply for one stale-with-evidence retire.
+
+        Same atomic compare-and-set contract as
+        ``_apply_lifecycle_proposal`` — the workflow row and its
+        execution_approvals evidence are re-read inside one BEGIN
+        IMMEDIATE write transaction immediately before the terminal
+        UPDATE; the proposal must still match the observed
+        status/stage/updated_at version. The #57 guard "any
+        execution_approvals row makes it stale" is deliberately NOT
+        applied here (evidence rows are the #589 precondition), but the
+        version match still fails closed on any concurrent mutation.
+        The terminal UPDATE and the ``workflow_lifecycle_closed``
+        audit event (with the ``_bulk`` reason and ``bulk_retire``
+        marker) commit in the SAME transaction.
+        """
+        workflow_id = proposal.workflow_id
+        timestamp = now.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        with self.operations.storage.transaction() as conn:
+            try:
+                current = self.operations.load_workflow(workflow_id)
+            except LookupError:
+                return LifecycleSkip(
+                    workflow_id,
+                    "lifecycle_workflow_disappeared",
+                    {"terminal_reason": proposal.terminal_reason},
+                )
+            approval_rows = conn.execute(
+                "SELECT status FROM execution_approvals "
+                "WHERE workflow_id = ? ORDER BY id",
+                (workflow_id,),
+            ).fetchall()
+            evidence_still_present = any(
+                str(row["status"]) in _STALE_EVIDENCE_APPROVAL_STATUSES
+                for row in approval_rows
+            )
+            stale = (
+                current.status is not proposal.from_status
+                or current.stage is not proposal.from_stage
+                or current.updated_at != proposal.from_updated_at
+                or not evidence_still_present
+            )
+            if stale:
+                return LifecycleSkip(
+                    workflow_id,
+                    "lifecycle_proposal_superseded",
+                    {
+                        "terminal_reason": proposal.terminal_reason,
+                        "from_status": proposal.from_status.value,
+                        "from_stage": proposal.from_stage.value,
+                        "current_status": current.status.value,
+                        "current_stage": current.stage.value,
+                        "execution_evidence_still_present": (
+                            evidence_still_present
+                        ),
+                    },
+                )
+            conn.execute(
+                "UPDATE workflow_runs SET status = ?, stage = ?, "
+                "pending_action = NULL, updated_at = ? WHERE id = ?",
+                (
+                    WorkflowStatus.COMPLETED.value,
+                    WorkflowStage.COMPLETED.value,
+                    timestamp,
+                    workflow_id,
+                ),
+            )
+            self.operations.record_audit_in_transaction(
+                conn,
+                "workflow_lifecycle_closed",
+                {
+                    "workflow_id": workflow_id,
+                    "terminal_reason": proposal.terminal_reason,
+                    "from_status": proposal.from_status.value,
+                    "from_stage": proposal.from_stage.value,
+                    "bulk_retire": True,
+                    "evidence": dict(proposal.evidence),
+                },
+                now,
+            )
+        # Workflow-scoped open diagnostics are provably obsolete once the
+        # owning workflow is terminal (same #57 F semantics).
+        self._resolve_lifecycle_diagnostics(
+            workflow_id, terminal_reason=proposal.terminal_reason, now=now
+        )
+        return proposal
 
     def select_base_occurrence_workflow(
         self, now: datetime
