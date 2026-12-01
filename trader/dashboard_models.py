@@ -358,6 +358,8 @@ class AutomationTimelineRowView(DashboardModel):
     elapsed_seconds: float | None = None
     failure_count: int = 0
     claim_count: int = 0
+    # i556-sysdetail: finding_json (per-run structured result) surfaced
+    finding: dict | None = None
 
 
 class AutomationKindAggregateView(DashboardModel):
@@ -394,6 +396,13 @@ class DelegationRowView(DashboardModel):
     validation_result: str | None = None
     started_at: datetime | None = None
     elapsed_seconds: float | None = None
+    # i556-sysdetail: run linkage + artifact paths for drill-down detail
+    run_id: str | None = None
+    workflow_id: str | None = None
+    output_artifact: str | None = None
+    error_class: str | None = None
+    experiment_arm: str | None = None
+    research_regime: str | None = None
 
 
 class DelegationStatusAggregateView(DashboardModel):

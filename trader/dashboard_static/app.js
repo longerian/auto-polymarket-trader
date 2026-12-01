@@ -155,6 +155,110 @@ let sportsPlayedOnly = true; // FIXTURE-PLAYED-FILTER: 赛程默认只看已完�
 let predictionLeagueFilter = null; // 联赛下钻过滤（null = 全部）
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
+let _sysDrawerEl = null;
+function _openSysDrawer(titleText, bodyNode) {
+  let drawer = document.getElementById("sys-drawer");
+  let scrim = document.getElementById("sys-drawer-scrim");
+  if (!drawer) {
+    drawer = document.createElement("div");
+    drawer.id = "sys-drawer";
+    drawer.className = "sports-drawer";
+    scrim = document.createElement("div");
+    scrim.id = "sys-drawer-scrim";
+    scrim.className = "sports-drawer-scrim";
+    scrim.addEventListener("click", () => { drawer.classList.remove("open"); scrim.classList.remove("open"); });
+    const closeBtn = document.createElement("button");
+    closeBtn.textContent = "×";
+    closeBtn.className = "sports-drawer-close";
+    closeBtn.addEventListener("click", () => { drawer.classList.remove("open"); scrim.classList.remove("open"); });
+    drawer.append(closeBtn);
+    document.body.append(scrim, drawer);
+  }
+  drawer.replaceChildren(drawer.querySelector(".sports-drawer-close"));
+  const h = document.createElement("h3");
+  h.textContent = titleText;
+  const body = document.createElement("div");
+  body.className = "sports-drawer-body";
+  body.append(bodyNode);
+  drawer.append(h, body);
+  drawer.classList.add("open");
+  scrim.classList.add("open");
+}
+
+async function _showDelegationDetail(row) {
+  const wrap = document.createElement("div");
+  const meta = document.createElement("p");
+  meta.className = "ledger-note";
+  meta.textContent = row.task_id + " | phase " + row.phase + " | " + (row.subject_id || "-");
+  wrap.append(meta);
+  const kv = document.createElement("pre");
+  kv.style.whiteSpace = "pre-wrap";
+  kv.style.fontSize = "12px";
+  kv.textContent = [
+    "status: " + row.status + (row.validation_result ? " | validation: " + row.validation_result : ""),
+    "requested: " + (row.requested_model || "-") + " -> effective: " + (row.effective_model || "-"),
+    "fallback: " + (row.fallback_layer || "none") + (row.fallback_reason ? " (" + row.fallback_reason + ")" : ""),
+    "started: " + (row.started_at ? new Date(row.started_at).toISOString() : "-"),
+    "elapsed: " + (row.elapsed_seconds != null ? row.elapsed_seconds.toFixed(1) + "s" : "-"),
+    "run_id: " + (row.run_id || "-") + "  workflow: " + (row.workflow_id || "-"),
+    "arm: " + (row.experiment_arm || "-") + "  regime: " + (row.research_regime || "-"),
+    "error_class: " + (row.error_class || "none"),
+    "output_artifact: " + (row.output_artifact || "(none)"),
+  ].join("\n");
+  wrap.append(kv);
+  // fetch output artifact (model output) when available
+  if (row.output_artifact) {
+    const hdr = document.createElement("h4");
+    hdr.textContent = "research output (model output artifact)";
+    wrap.append(hdr);
+    const pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap";
+    pre.style.fontSize = "11px";
+    pre.textContent = "(loading...)";
+    wrap.append(pre);
+    fetch("/api/delegation-artifact?path=" + encodeURIComponent(row.output_artifact))
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status))))
+      .then((t) => { pre.textContent = t.slice(0, 8000); })
+      .catch((e) => { pre.textContent = "(unavailable: " + e.message + ")"; });
+  }
+  _openSysDrawer("delegation detail", wrap);
+}
+
+function _showAutomationRunDetail(row) {
+  const wrap = document.createElement("div");
+  const meta = document.createElement("p");
+  meta.className = "ledger-note";
+  meta.textContent = row.id + " | kind " + row.kind + " | " + row.status;
+  wrap.append(meta);
+  const kv = document.createElement("pre");
+  kv.style.whiteSpace = "pre-wrap";
+  kv.style.fontSize = "12px";
+  kv.textContent = [
+    "workflow: " + row.workflow_id,
+    "scope: " + row.scope_key,
+    "scheduled_for: " + (row.scheduled_for || "-"),
+    "started: " + (row.started_at || "-") + "  completed: " + (row.completed_at || "-"),
+    "elapsed: " + (row.elapsed_seconds != null ? row.elapsed_seconds.toFixed(1) + "s" : "-"),
+    "failures: " + row.failure_count + "  claims: " + row.claim_count,
+  ].join("\n");
+  wrap.append(kv);
+  if (row.finding) {
+    const hdr = document.createElement("h4");
+    hdr.textContent = "finding (per-run structured result)";
+    wrap.append(hdr);
+    const pre = document.createElement("pre");
+    pre.style.whiteSpace = "pre-wrap";
+    pre.style.fontSize = "11px";
+    pre.textContent = JSON.stringify(row.finding, null, 2);
+    wrap.append(pre);
+  } else {
+    const note = document.createElement("p");
+    note.className = "ledger-note";
+    note.textContent = "finding: (none recorded)";
+    wrap.append(note);
+  }
+  _openSysDrawer("automation run detail", wrap);
+}
 let delegationsPageState = { offset: 0, limit: 50 };
 
 const AUTOMATION_STATUS_COPY = {
@@ -3581,6 +3685,21 @@ async function renderSystemAutomation() {
       ],
     });
     const [kindSelect, statusSelect] = [...automationSection.querySelectorAll("select")];
+    // i556-sysdetail: automation row click -> drawer detail
+    for (const t of automationSection.querySelectorAll("table")) {
+      if ((t.querySelector("caption") || {}).textContent !== "自动化运行时间线") continue;
+      const trs = [...t.querySelectorAll("tbody tr")];
+      const rows = data.rows || [];
+      trs.forEach((tr, i) => {
+        const row = rows[i];
+        if (!row) return;
+        tr.classList.add("row-link");
+        tr.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, select")) return;
+          _showAutomationRunDetail(row);
+        });
+      });
+    }
     kindSelect.value = systemPageState.kind;
     statusSelect.value = systemPageState.status;
     kindSelect.addEventListener("change", () => {
@@ -3594,6 +3713,21 @@ async function renderSystemAutomation() {
       renderSystemAutomation();
     });
 
+        // i556-sysdetail: delegation row click -> drawer detail (model I/O)
+    for (const t of app.querySelectorAll("table")) {
+      if ((t.querySelector("caption") || {}).textContent !== "模型调用轨迹表") continue;
+      const trs = [...t.querySelectorAll("tbody tr")];
+      const rows = (delegations.rows || []).slice(0, 50);
+      trs.forEach((tr, i) => {
+        const row = rows[i];
+        if (!row) return;
+        tr.classList.add("row-link");
+        tr.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, select")) return;
+          _showDelegationDetail(row);
+        });
+      });
+    }
     const children = [diagnosticsSection, automationSection].filter(Boolean);
 
     // --- 子区2：模型委派轨迹 ---
@@ -3727,6 +3861,34 @@ async function renderSystemAutomation() {
       }));
     }
 
+    // i556-sysdetail: cron job row click -> drawer (manifest detail)
+    for (const t of app.querySelectorAll("table")) {
+      if ((t.querySelector("caption") || {}).textContent !== "cron 定时任务清单") continue;
+      const trs = [...t.querySelectorAll("tbody tr")];
+      const jobs = (cron.jobs || []).slice(0, 100);
+      trs.forEach((tr, i) => {
+        const job = jobs[i];
+        if (!job) return;
+        tr.classList.add("row-link");
+        tr.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, select")) return;
+          const wrap = document.createElement("div");
+          const pre = document.createElement("pre");
+          pre.style.whiteSpace = "pre-wrap";
+          pre.style.fontSize = "12px";
+          pre.textContent = [
+            "name: " + job.name,
+            "job_id: " + job.job_id,
+            "schedule: " + job.schedule_expr + " (" + job.schedule_tz + ")",
+            "delivery: " + job.delivery_channel + " -> " + job.delivery_target,
+            "timeout: " + job.timeout_seconds + "s  failure_alert_after: " + job.failure_alert_after,
+            "prompt_file: " + job.prompt_file,
+          ].join("\n");
+          wrap.append(pre);
+          _openSysDrawer("cron job detail", wrap);
+        });
+      });
+    }
     app.replaceChildren(...children);
     // 数据更新频率低（自动化事件/委派落盘均为分钟级以上），5 分钟刷新。
     scheduleRefresh(renderSystem, 300_000);

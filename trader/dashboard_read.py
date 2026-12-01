@@ -96,6 +96,17 @@ _SENSITIVE_KEY_PARTS = {
     "passphrase",
     "secret",
 }
+def _safe_json_dict(text):
+    """Parse a JSON object defensively; None on any failure."""
+    try:
+        import json as _json
+
+        value = _json.loads(text)
+        return value if isinstance(value, dict) else None
+    except (ValueError, TypeError):
+        return None
+
+
 
 
 class DiagnosticHistoryView(DiagnosticView):
@@ -792,7 +803,8 @@ class DashboardReadStore:
         )
         rows = self.conn.execute(
             "SELECT id, kind, workflow_id, scope_key, scheduled_for,"
-            " started_at, completed_at, status, failure_count, claim_count"
+            " started_at, completed_at, status, failure_count, claim_count,"
+            " finding_json"
             " FROM automation_runs" + where
             + " ORDER BY scheduled_for DESC, id DESC LIMIT ? OFFSET ?",
             (*params, int(limit), int(offset)),
@@ -849,6 +861,11 @@ class DashboardReadStore:
             elapsed_seconds=elapsed,
             failure_count=int(row["failure_count"]),
             claim_count=int(row["claim_count"]),
+            finding=(
+                None
+                if not row["finding_json"]
+                else _safe_json_dict(str(row["finding_json"]))
+            ),
         )
 
     def delegations_page(
@@ -892,7 +909,12 @@ class DashboardReadStore:
                 else "data root unavailable"
             )
         records.sort(
-            key=lambda record: str(record.get("started_at") or ""),
+            # i556-sysdetail: some terminal records carry finished_at but
+            # no started_at; fall back so completed rows (with artifacts)
+            # are not buried at the tail by the None sort key.
+            key=lambda record: str(
+                record.get("started_at") or record.get("finished_at") or ""
+            ),
             reverse=True,
         )
         total = len(records)
@@ -1000,6 +1022,12 @@ class DashboardReadStore:
             elapsed_seconds=(
                 None if elapsed is None else float(elapsed)
             ),
+            run_id=_optional_str_value(record.get("run_id")),
+            workflow_id=_optional_str_value(record.get("workflow_id")),
+            output_artifact=_optional_str_value(record.get("output_artifact")),
+            error_class=_optional_str_value(record.get("error_class")),
+            experiment_arm=_optional_str_value(record.get("experiment_arm")),
+            research_regime=_optional_str_value(record.get("research_regime")),
         )
 
     def _cached_parse(

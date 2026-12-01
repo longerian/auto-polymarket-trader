@@ -39,6 +39,14 @@ _FIELDS = (
     "validation_result",
     "started_at",
     "elapsed_seconds",
+    # i556-sysdetail: run linkage + artifact/error fields (per-run traces)
+    "run_id",
+    "workflow_id",
+    "output_artifact",
+    "error_class",
+    "experiment_arm",
+    "research_regime",
+    "finished_at",
 )
 
 
@@ -53,6 +61,18 @@ def discover_delegation_files(data_root: Path) -> tuple[Path, ...]:
         root / "evolution" / "delegations.jsonl",
         *sorted((root / "hindsight-gaps").glob("delegations-*.jsonl")),
     ]
+    # i556-sysdetail: ALSO aggregate the newest per-run delegation traces
+    # (runs/<run_id>/delegations.jsonl) — these carry the run linkage and
+    # output_artifact fields the drawer drill-down needs. Newest 30 runs
+    # keeps the parse budget bounded; older runs stay on disk untouched.
+    runs_root = root.parent / "runs" if root.name == "data" else None
+    if runs_root is not None and runs_root.is_dir():
+        run_files = sorted(
+            runs_root.glob("*/delegations.jsonl"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )[:30]
+        candidates.extend(reversed(run_files))  # oldest-first like the rest
     return tuple(path for path in candidates if path.is_file())
 
 

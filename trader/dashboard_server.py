@@ -166,6 +166,21 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     HTTPStatus.OK,
                     self._football_fixtures(),
                 )
+            if path == "/api/delegation-artifact":
+                from urllib.parse import parse_qs
+                from urllib.parse import urlsplit as _us
+                q = parse_qs(_us(self.path).query, keep_blank_values=True)
+                rel = (q.get("path", [""])[0] or "").strip()
+                if not rel or ".." in rel or rel.startswith("/"):
+                    return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_path"})
+                base = Path.cwd()
+                target = (base / rel).resolve()
+                if not str(target).startswith(str(base.resolve())):
+                    return self._json(HTTPStatus.BAD_REQUEST, {"error": "invalid_path"})
+                if not target.is_file():
+                    return self._json(HTTPStatus.NOT_FOUND, {"error": "artifact_not_found"})
+                text = target.read_text(encoding="utf-8", errors="replace")
+                return self._json(HTTPStatus.OK, {"path": rel, "content": text[:20000]})
             if path == "/api/football/observations":
                 return self._json(
                     HTTPStatus.OK,
