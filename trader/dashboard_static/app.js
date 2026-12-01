@@ -150,6 +150,7 @@ let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
 let predictionPageState = { offset: 0, limit: 50 };
 let sportsFixturesPage = { offset: 0, limit: 20 };
 let sportsObservationsPage = { offset: 0, limit: 50 };
+let sportsProviderFilter = null; // SPORTS-PROVIDER-FILTER: 点数据源卡片过滤采集明细
 let predictionLeagueFilter = null; // 联赛下钻过滤（null = 全部）
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
@@ -3787,6 +3788,7 @@ function providerCard(provider) {
 }
 
 function providerGrid(providers) {
+  // SPORTS-PROVIDER-FILTER: 点击数据源卡片过滤采集明细（再点取消）
   return node("div", {
     className: "metric-grid",
     children: providers.map(providerCard),
@@ -3856,6 +3858,15 @@ function rerenderSportsKeepScroll() {
   const pr = renderSportsData();
   if (pr && typeof pr.then === "function") pr.then(done, done); else done();
 }
+function _providerCodeFromLabel(label) {
+  // 中文/英文卡片标签 -> provider 代码
+  const l = (label || "").toLowerCase();
+  if (l.includes("elo")) return "computed-elo";
+  if (l.includes("understat") || l.includes("xg")) return "understat";
+  if (l.includes("football-data") || l.includes("赛果") || l.includes("csv")) return "football-data";
+  if (l.includes("espn") || l.includes("欧战")) return "espn";
+  return null;
+}
 function sportsFixturesTable(fixtures) {
   return dataTable(
     [
@@ -3891,7 +3902,7 @@ async function renderSportsData() {
     const [summary, fixtures, observations] = await Promise.all([
       api("/api/football/summary", activeRequest.signal),
       api(`/api/football/fixtures?limit=${sportsFixturesPage.limit}&offset=${sportsFixturesPage.offset}`, activeRequest.signal),
-      api(`/api/football/observations?limit=${sportsObservationsPage.limit}&offset=${sportsObservationsPage.offset}`, activeRequest.signal),
+      api(`/api/football/observations?limit=${sportsObservationsPage.limit}&offset=${sportsObservationsPage.offset}${sportsProviderFilter ? "&provider=" + encodeURIComponent(sportsProviderFilter) : ""}`, activeRequest.signal),
     ]);
     const stalest = [...summary.providers].sort(
       (a, b) => b.staleness_days - a.staleness_days,
@@ -3922,13 +3933,31 @@ async function renderSportsData() {
           sportsFixturesTable(fixtures.fixtures),
           // SPORTS-PAGINATED: fixtures 翻页
           sportsPager("fixtures", fixtures, rerenderSportsKeepScroll, sportsFixturesPage),
-          sectionHeading("采集明细", `最近 ${observations.count} 条观测（共 ${(observations.total || 0).toLocaleString()} 条）`),
+          sectionHeading("采集明细", `最近 ${observations.count} 条观测（共 ${(observations.total || 0).toLocaleString()} 条）${sportsProviderFilter ? " · " + sportsProviderFilter + " 过滤" : ""}`),
           sportsObservationsTable(observations.observations || []),
           // SPORTS-PAGINATED: observations 翻页
           sportsPager("observations", observations, rerenderSportsKeepScroll, sportsObservationsPage),
         ],
       }),
     );
+    // SPORTS-PROVIDER-FILTER: 数据源卡片点击过滤（首块 metric-grid 为 provider 卡片区）
+    const grids = app.querySelectorAll(".metric-grid");
+    const providerGridEl = grids[0];
+    if (providerGridEl) {
+      for (const card of providerGridEl.querySelectorAll("article.metric")) {
+        const nameEl = card.querySelector("h3.metric__label");
+        const provName = (nameEl ? nameEl.textContent : "").trim();
+        if (!provName) continue;
+        const code = _providerCodeFromLabel(provName);
+        if (!code) continue;
+        card.classList.add("row-link");
+        card.addEventListener("click", () => {
+          sportsProviderFilter = sportsProviderFilter === code ? null : code;
+          sportsObservationsPage.offset = 0;
+          rerenderSportsKeepScroll();
+        });
+      }
+    }
     scheduleRefresh(renderSportsData, 60_000);
   } catch (error) {
     if (error.name === "AbortError") return;
