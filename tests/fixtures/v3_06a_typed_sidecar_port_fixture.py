@@ -2493,6 +2493,20 @@ SPAWN_COMPLETION_ENVELOPE_POLICY_PARENT_REJECTION_TEXT = (
 #: publication and once on the exact same-request replay.
 SPAWN_COMPLETION_INPUT_PUBLICATION_PUBLISHED = "published"
 
+#: The one fixed classification literal of the additive V3-06T durable
+#: sidecar audit step (mirrored by the PoC test module's own constant):
+#: the real strictly read-only e1d/e1e2 full-batch composition — the
+#: one existing ``audit_sidecar_prepare_spawn_evidence_full_batch``
+#: entry over this run's already-legally-open isolated store through
+#: its narrow public read port — re-verified the exact final durable
+#: structure of this same lifecycle inside this same task process,
+#: with complete-row and authorization-file observers proving zero
+#: mutation. Same-process evidence only; never a claim that any
+#: post-exit reader ran the composition itself.
+SPAWN_COMPLETION_DURABLE_FULL_BATCH_AUDIT_VERIFIED = (
+    "full_batch_audit_verified"
+)
+
 #: The one fixed preselected unit ordinal the V3-06N mode publishes,
 #: its sibling ordinal (whose publication must stay typed-absent),
 #: and the one controlled invalid built-in integer ordinal of the
@@ -6186,6 +6200,229 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                             "performed any additional port or provider "
                             "call"
                         ) from None
+                    # V3-06T: one additive same-process read-only durable
+                    # sidecar audit step at the very end of this exact
+                    # lifecycle, after all the 06S synthetic writes. The
+                    # existing strictly read-only e1d/e1e2 full-batch
+                    # composition — the one unchanged public
+                    # ``audit_sidecar_prepare_spawn_evidence_full_batch``
+                    # entry — is called with exactly three arguments: this
+                    # run's already-legally-open isolated store's narrow
+                    # public prepare/spawn audit read port (the one
+                    # ``CandidateStore.prepare_spawn_audit_read_repository``
+                    # accessor sharing the connection ``open`` already
+                    # validated; no second open, no initialization, no
+                    # migration), the occurrence id, and this branch's
+                    # already-initialized private publication root. No old
+                    # C4C2 capability, business object, copied evidence,
+                    # claimed proof, or caller expectation is passed. The
+                    # composition re-derives the complete e1d scene —
+                    # occurrence, four-checkpoint prefix, manifest, both
+                    # spawn/provider facts, the complete binding batch, and
+                    # both children's current chains — from that one read
+                    # view alone and then verifies both derived units'
+                    # full publication chains beneath the root in
+                    # ascending ordinal order. This is same-process proof
+                    # and is documented as such: the task process that
+                    # performed every write of this lifecycle is still
+                    # alive, and the later independent post-exit reader
+                    # below verifies only the corresponding durable facts
+                    # on its own — it never runs this composition. Every
+                    # observation value stays inside this task process;
+                    # only the one fixed classification below crosses the
+                    # Prefect result boundary.
+                    from trader.application.sidecar_prepare_spawn_audit import (  # noqa: E501
+                        SidecarPrepareSpawnAuditClassification,
+                        audit_sidecar_prepare_spawn_evidence_full_batch,  # noqa: E501
+                    )
+
+                    _frozen_full_batch_classification = (
+                        SidecarPrepareSpawnAuditClassification.FULL_BATCH_DURABLE_PUBLICATION_CHAINS_VERIFIED_READ_ONLY_CROSS_STORAGE_NON_ATOMIC  # noqa: E501
+                    )
+                    durable_audit_baseline = _projection_state()
+                    durable_audit_port_calls = (
+                        stub_provider.spawn_calls,
+                        second_stub.spawn_calls,
+                        tuple(completion_source.calls),
+                        completion_source.append_calls,
+                        tuple(replay_source.calls),
+                        replay_source.append_calls,
+                    )
+
+                    def _durable_audit_publication_state():
+                        # The authorization-file state observer of the
+                        # complete two-unit batch: for each derived unit
+                        # digest the three exact protocol leaf names alone
+                        # (canonical content, ownership intent, durable
+                        # commit), each opened read-only no-follow with
+                        # bytes, private mode, link count, and OS file
+                        # identity taken from the same pinned descriptor —
+                        # never a directory enumeration — plus the root's
+                        # verified record identity. The observer reads
+                        # only; it is compared for exact equality across
+                        # the audit call below.
+                        observed = {}
+                        for content in (
+                            published_content,
+                            other_content,
+                        ):
+                            shard = (
+                                publication_root
+                                / "child-inputs"
+                                / "sha256"
+                                / content.sha256[:2]
+                            )
+                            for leaf_name in (
+                                content.sha256 + ".json",
+                                "."
+                                + content.sha256
+                                + ".publication-intent.v1.json",
+                                "."
+                                + content.sha256
+                                + ".publication-commit.v1.json",
+                            ):
+                                descriptor = os.open(
+                                    shard / leaf_name,
+                                    os.O_RDONLY
+                                    | getattr(os, "O_NOFOLLOW", 0)
+                                    | getattr(os, "O_BINARY", 0),
+                                )
+                                try:
+                                    info = os.fstat(descriptor)
+                                    data = b""
+                                    while True:
+                                        chunk = os.read(descriptor, 65536)
+                                        if not chunk:
+                                            break
+                                        data += chunk
+                                finally:
+                                    os.close(descriptor)
+                                observed[leaf_name] = (
+                                    data,
+                                    stat.S_IMODE(info.st_mode),
+                                    info.st_nlink,
+                                    format(info.st_dev, "x"),
+                                    format(info.st_ino, "x"),
+                                )
+                        observed["root_identity"] = (
+                            verify_sidecar_child_input_content_root(
+                                publication_root
+                            )
+                        )
+                        return observed
+
+                    durable_audit_authorization_before = (
+                        _durable_audit_publication_state()
+                    )
+                    durable_audit_observation = (
+                        audit_sidecar_prepare_spawn_evidence_full_batch(
+                            store.prepare_spawn_audit_read_repository(),
+                            request["occurrence_id"],
+                            publication_root,
+                        )
+                    )
+                    durable_audit_chains = (
+                        durable_audit_observation.child_chains
+                    )
+                    if (
+                        durable_audit_observation.classification
+                        is not _frozen_full_batch_classification
+                        or durable_audit_observation.occurrence_id
+                        != request["occurrence_id"]
+                        or durable_audit_observation.checkpoint_head_sequence
+                        != 4
+                        or durable_audit_observation.expected_task_count != 2
+                        or type(durable_audit_observation.expected_task_ids)
+                        is not tuple
+                        or len(durable_audit_observation.expected_task_ids)
+                        != 2
+                        or len(
+                            set(durable_audit_observation.expected_task_ids)
+                        )
+                        != 2
+                        or durable_audit_observation.observed_spawn_unit_count
+                        != 2
+                        or durable_audit_observation.parent_status.value
+                        != "running"
+                        or durable_audit_observation.parent_attempt_count
+                        != 1
+                        or durable_audit_observation.parent_lease_owner
+                        is None
+                        or durable_audit_observation.parent_lease_until
+                        is None
+                        or durable_audit_observation.selected_unit_ordinal
+                        is not None
+                        or durable_audit_chains is None
+                        or [
+                            chain.unit_ordinal
+                            for chain in durable_audit_chains
+                        ]
+                        != [1, 2]
+                        # The one RUNNING child of the 06P claim/START:
+                        # its audited current projection is exactly the
+                        # durable row this branch's baseline pinned.
+                        or durable_audit_chains[0].current_status.value
+                        != "running"
+                        or durable_audit_chains[0].attempt_count != 1
+                        or durable_audit_chains[0].transition_event_count
+                        != 2
+                        or durable_audit_chains[0].lease_owner
+                        != started.result.job.lease_owner
+                        or durable_audit_chains[0].lease_until
+                        != started.result.job.lease_until
+                        # The one never-STARTed EXPIRED child of the 06S
+                        # recovery: its audited current projection is
+                        # exactly the cleared durable final status.
+                        or durable_audit_chains[1].current_status.value
+                        != "expired"
+                        or durable_audit_chains[1].attempt_count != 2
+                        or durable_audit_chains[1].transition_event_count
+                        != 3
+                        or durable_audit_chains[1].lease_owner is not None
+                        or durable_audit_chains[1].lease_until is not None
+                        or any(
+                            type(chain.event_head_fingerprint) is not str
+                            or len(chain.event_head_fingerprint) != 64
+                            or not set(chain.event_head_fingerprint)
+                            <= _LOWERCASE_HEX
+                            for chain in durable_audit_chains
+                        )
+                        or durable_audit_chains[0].event_head_fingerprint
+                        == durable_audit_chains[1].event_head_fingerprint
+                    ):
+                        raise ValueError(
+                            "the V3-06T full-batch durable audit did not "
+                            "re-verify the exact final structure of this "
+                            "lifecycle"
+                        ) from None
+                    if (
+                        _durable_audit_publication_state()
+                        != durable_audit_authorization_before
+                    ):
+                        raise ValueError(
+                            "the V3-06T full-batch durable audit changed "
+                            "any authorization file or the root identity"
+                        ) from None
+                    if (
+                        _projection_state() != durable_audit_baseline
+                        or durable_audit_port_calls
+                        != (
+                            stub_provider.spawn_calls,
+                            second_stub.spawn_calls,
+                            tuple(completion_source.calls),
+                            completion_source.append_calls,
+                            tuple(replay_source.calls),
+                            replay_source.append_calls,
+                        )
+                    ):
+                        raise ValueError(
+                            "the V3-06T full-batch durable audit mutated "
+                            "any durable row or performed any additional "
+                            "port or provider call"
+                        ) from None
+                    durable_audit_classification = (
+                        SPAWN_COMPLETION_DURABLE_FULL_BATCH_AUDIT_VERIFIED
+                    )
                     child_registration_observation = (
                         "registered",
                         "exact_replay",
@@ -6207,6 +6444,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         "rejected",
                         "expired",
                         "exact_replay",
+                        durable_audit_classification,
                     )
 
                 # The publication steps add no port call through either
