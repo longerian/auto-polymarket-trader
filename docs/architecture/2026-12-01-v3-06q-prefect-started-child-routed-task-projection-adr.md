@@ -36,7 +36,7 @@ This is a fixture characterization only. It adds no production module and change
 - Initial implementation author: Claude Code (GLM), from the isolated feature branch `codex/v3-06q-prefect-routed-task-projection` at the exact base above
 - Quota fallback: Claude Code returned HTTP 429 with an explicit five-hour limit and its writer process stopped. Codex then corrected the Ruff import findings and the fixture's lowercase SHA-256 validity predicate; no production code changed.
 - Changed paths: `tests/fixtures/v3_06a_typed_sidecar_port_fixture.py`, `tests/test_v3_sidecar_prefect_poc.py`, and this ADR; nothing else
-- Independent Codex review: the first review of commit `a8a1c8289519dfb3c02d4687ba28a249d789b5e3` found a P2 gap because count-preserving row edits were not covered by the zero-write snapshots. The fixture now snapshots the full synthetic `jobs`, transition-event, child-binding, checkpoint, and C5B evidence rows in-process around both calls; review of the revised exact commit is pending.
+- Independent Codex review: the first review of commit `a8a1c8289519dfb3c02d4687ba28a249d789b5e3` found a P2 gap because count-preserving row edits were not covered by the zero-write snapshots. The fixture now snapshots the full synthetic `jobs`, transition-event, child-binding, checkpoint, and C5B evidence rows in-process around both calls. Independent review of revised commit `803fff8bde21008c1b459ef1e39a123c189d8e5d`: **PASS, no remaining findings**; exact submission-head review will be repeated after this acceptance record is committed.
 - Exact-head Linux CI: `focused-tests`, `v3-characterization`, and `full-suite` must all pass on the final PR head before merge
 
 ## Validation
