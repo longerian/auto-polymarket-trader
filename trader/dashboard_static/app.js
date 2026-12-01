@@ -3913,20 +3913,40 @@ async function _showFixtureDetail(fixtureId) {
     meta.className = "ledger-note";
     meta.textContent = fixtureId + String.fromCharCode(10) + "kickoff: " + (d.kickoff_at || "-") + " season: " + (d.season || "-");
     wrap.append(meta);
-    const list = document.createElement("div");
+    // i597-e: observations grouped by role (pre-match evidence / post-match answer)
+    const groups = { prematch: [], answer: [], other: [] };
     for (const o of d.observations || []) {
-      const item = document.createElement("details");
-      const sum = document.createElement("summary");
-      sum.textContent = o.provider + " · " + o.entity_type + " · " + o.feature_key + " (" + (o.source_status || "-") + ")";
-      item.append(sum);
-      const val = document.createElement("pre");
-      val.style.whiteSpace = "pre-wrap";
-      val.style.fontSize = "12px";
-      let vt = o.value_json || "(no value)";
-      try { vt = JSON.stringify(JSON.parse(o.value_json), null, 2); } catch (e) {}
-      val.textContent = vt;
-      item.append(val);
-      list.append(item);
+      groups[o.role || "other"].push(o);
+    }
+    const groupMeta = {
+      prematch: { title: "赛前证据（预测输入）", desc: "冻结前可得：Elo / 赛前 forecast 等，进入 T-24 研究与特征快照" },
+      answer: { title: "赛后答案（评分标签）", desc: "final_score / xG，赛后才存在：回测打分与飞轮的原材料" },
+      other: { title: "other", desc: "" },
+    };
+    const list = document.createElement("div");
+    for (const gk of ["prematch", "answer", "other"]) {
+      const items = groups[gk];
+      if (!items.length) continue;
+      const gh = document.createElement("h4");
+      gh.textContent = groupMeta[gk].title + " · " + items.length + " 条";
+      const gd = document.createElement("p");
+      gd.className = "ledger-note";
+      gd.textContent = groupMeta[gk].desc;
+      list.append(gh, gd);
+      for (const o of items) {
+        const item = document.createElement("details");
+        const sum = document.createElement("summary");
+        sum.textContent = o.provider + " · " + o.entity_type + " · " + o.feature_key + " (" + (o.source_status || "-") + ")";
+        item.append(sum);
+        const val = document.createElement("pre");
+        val.style.whiteSpace = "pre-wrap";
+        val.style.fontSize = "12px";
+        let vt = o.value_json || "(no value)";
+        try { vt = JSON.stringify(JSON.parse(o.value_json), null, 2); } catch (e) {}
+        val.textContent = vt;
+        item.append(val);
+        list.append(item);
+      }
     }
     if (!(d.observations || []).length) {
       const empty = document.createElement("p");
@@ -3937,7 +3957,7 @@ async function _showFixtureDetail(fixtureId) {
     wrap.append(list);
     if (d.snapshot) {
       const snapHead = document.createElement("h4");
-      snapHead.textContent = "feature snapshot (V1S input)";
+      snapHead.textContent = "特征快照（V1S 输入包）· 共 " + (d.snapshot_count || 1) + " 份（展示最新）";
       wrap.append(snapHead);
       const snap = document.createElement("pre");
       snap.style.whiteSpace = "pre-wrap";

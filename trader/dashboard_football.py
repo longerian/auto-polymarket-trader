@@ -326,6 +326,13 @@ class FootballDashboardStore:
                WHERE fixture_id = ? ORDER BY created_at DESC, decision_at DESC LIMIT 1""",
             (fixture_id,),
         ).fetchone()
+        snap_count = self.conn.execute(
+            "SELECT COUNT(*) FROM football_feature_snapshots WHERE fixture_id = ?",
+            (fixture_id,),
+        ).fetchone()[0]
+        # i597-e: observation role classification (pre-match evidence vs post-match answer)
+        for o in observations:
+            o["role"] = _observation_role(o)
         return {
             "found": True,
             "fixture_id": fixture_id,
@@ -335,8 +342,28 @@ class FootballDashboardStore:
             "away_team_id": fx["away_team_id"],
             "observations": observations,
             "snapshot": ({"payload_json": snap["payload_json"], "created_at": snap["created_at"]} if snap else None),
+            "snapshot_count": snap_count,
         }
 
+
+
+def _observation_role(o: dict[str, Any]) -> str:
+    """i597-e: classify an observation as pre-match evidence or post-match answer.
+
+    - fixture final_score / xg: only exists after the match -> "answer"
+    - fixture forecast (understat pre-match probabilities) -> "prematch"
+    - team elo (feeds pre-match snapshots) -> "prematch"
+    - anything else -> "other"
+    """
+    if o.get("entity_type") == "fixture":
+        key = o.get("feature_key") or ""
+        if key in ("final_score", "xg"):
+            return "answer"
+        if key == "forecast":
+            return "prematch"
+    if o.get("entity_type") == "team":
+        return "prematch"
+    return "other"
 
 def _days(n: int) -> object:
     from datetime import timedelta
