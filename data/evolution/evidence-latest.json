@@ -191,16 +191,16 @@
   "eval_results": [],
   "evolution_review": {
     "active_shadow_count": 1,
-    "eval_failure_fingerprint": "52430d08f9ed3cd1fe5f4a4f2dcca5935ac6e1303fcdec9365dd8ad49df14622",
+    "eval_failure_fingerprint": "d2874b39175a63fd158d0fc3bdb725b40e00468985af1de6844f7e851d52abdc",
     "eval_failures_detected": [
       {
         "name": "production_latest",
-        "pass_rate": 0.55,
+        "pass_rate": 0.5,
         "version": "unknown"
       }
     ],
     "eval_failures_is_new": true,
-    "hindsight_pattern_fingerprint": "0a6c3ef364b7f4f04ef586bcbea0d3d4b6ea7c42b6e603bb898b96ce1ec60b75",
+    "hindsight_pattern_fingerprint": "60fd42576c79068bde270f13c179aa384338717ce08b4b53228d5f60a8d44cbe",
     "hindsight_patterns_is_new": true,
     "last_proposal_timestamp": "2026-11-08T14:10:20.742237+00:00",
     "min_new_samples_required": 30,
@@ -219,17 +219,17 @@
     "trigger_sources": []
   },
   "hindsight_patterns": {
-    "attribution_count": 60,
+    "attribution_count": 62,
     "available": true,
     "provenance": "data/hindsight-gaps/attributions",
     "signal_category_breakdown": {
       "\u672a\u67e5": {
-        "count": 22,
-        "distinct_markets": 12,
+        "count": 26,
+        "distinct_markets": 14,
         "first_decision_cutoff_at": "2026-09-12T12:24:00+00:00",
-        "last_decision_cutoff_at": "2026-11-05T00:12:58.354077+00:00",
+        "last_decision_cutoff_at": "2026-11-28T12:15:39+00:00",
         "leagues": {
-          "unknown": 22
+          "unknown": 26
         },
         "market_ids": [
           "3989310",
@@ -243,7 +243,9 @@
           "6018718",
           "6060389",
           "6060674",
-          "6090801"
+          "6090801",
+          "6757458",
+          "7196186"
         ]
       },
       "\u88ab\u6df9\u6ca1": {
@@ -263,7 +265,7 @@
     "win_loss_correlation": {
       "\u672a\u67e5": {
         "loss_markets": 0,
-        "unknown_outcome_markets": 12,
+        "unknown_outcome_markets": 14,
         "win_markets": 0
       },
       "\u88ab\u6df9\u6ca1": {
@@ -2559,7 +2561,7 @@
       },
       "cases": [
         {
-          "case_id": "production:wf-20261130T120101Z-bf8f88be219a",
+          "case_id": "production:wf-20261201T055912Z-073247cc8842",
           "category": "production",
           "checks": [
             {
@@ -2567,6 +2569,130 @@
               "name": "fact:workflow.unrecovered_failed_stages",
               "passed": true,
               "required": true
+            },
+            {
+              "message": "t2_runs=10, completed=0, scheduled=10, running=0; pending T2 execution (not overdue)",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261130T000101Z-e58bb884a484",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=4, completed=0, scheduled=3, running=1; pending T2 is OVERDUE (exceeded grace period)",
+              "name": "fact:automation.t2_has_success",
+              "passed": false,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": false,
+          "score": 0.8333
+        },
+        {
+          "case_id": "production:wf-20261130T120101Z-bf8f88be219a",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
             },
             {
               "message": "actual=0; expected={'eq': 0}",
@@ -3667,133 +3793,9 @@
           ],
           "passed": true,
           "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261014T120113Z-2898f8e173c3",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=18, completed=8, scheduled=0, running=0, failed=10, missed=0",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "actual=10; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": false,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261013T000352Z-352cfb9e46bf",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=9, completed=9, scheduled=0, running=0, failed=0, missed=0",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": true,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
         }
       ],
-      "pass_rate": 0.55,
+      "pass_rate": 0.5,
       "passed": false
     }
   },
