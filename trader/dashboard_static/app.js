@@ -3936,7 +3936,9 @@ async function _showFixtureDetail(fixtureId) {
       for (const o of items) {
         const item = document.createElement("details");
         const sum = document.createElement("summary");
-        sum.textContent = o.provider + " · " + o.entity_type + " · " + o.feature_key + " (" + (o.source_status || "-") + ")";
+        const sideLabel = o.side === "home" ? " [主队]" : o.side === "away" ? " [客队]" : "";
+        const fetchNote = o.fetch_count > 1 ? " · " + o.fetch_count + " 次采集(重复已折叠)" : "";
+        sum.textContent = o.provider + " · " + o.entity_type + (sideLabel ? sideLabel : "") + " · " + o.feature_key + fetchNote + " (" + (o.source_status || "-") + ")";
         item.append(sum);
         const val = document.createElement("pre");
         val.style.whiteSpace = "pre-wrap";
@@ -3962,10 +3964,41 @@ async function _showFixtureDetail(fixtureId) {
       const snap = document.createElement("pre");
       snap.style.whiteSpace = "pre-wrap";
       snap.style.fontSize = "11px";
-      let sp = d.snapshot.payload_json || "";
-      try { sp = JSON.stringify(JSON.parse(d.snapshot.payload_json), null, 2); } catch (e) {}
-      snap.textContent = String(sp).slice(0, 3000);
-      wrap.append(snap);
+      let snapObj = null;
+      try { snapObj = JSON.parse(d.snapshot.payload_json); } catch (e) {}
+      if (snapObj && snapObj.home && snapObj.away) {
+        const sideMeta = [
+          ["主队 " + (snapObj.home.team_id || ""), snapObj.home],
+          ["客队 " + (snapObj.away.team_id || ""), snapObj.away],
+        ];
+        for (const [label, side] of sideMeta) {
+          const sh = document.createElement("p");
+          sh.className = "ledger-note";
+          sh.textContent = label + " · elo " + (side.elo && side.elo.value != null ? side.elo.value : "-");
+          wrap.append(sh);
+          const pre = document.createElement("pre");
+          pre.style.whiteSpace = "pre-wrap";
+          pre.style.fontSize = "11px";
+          pre.textContent = JSON.stringify(side, null, 2);
+          wrap.append(pre);
+        }
+        const metaObj = Object.assign({}, snapObj);
+        delete metaObj.home;
+        delete metaObj.away;
+        const meta = document.createElement("pre");
+        meta.style.whiteSpace = "pre-wrap";
+        meta.style.fontSize = "11px";
+        meta.textContent = JSON.stringify(metaObj, null, 2);
+        wrap.append(meta);
+      } else {
+        const snap = document.createElement("pre");
+        snap.style.whiteSpace = "pre-wrap";
+        snap.style.fontSize = "11px";
+        let sp = d.snapshot.payload_json || "";
+        try { sp = JSON.stringify(JSON.parse(d.snapshot.payload_json), null, 2); } catch (e) {}
+        snap.textContent = String(sp).slice(0, 3000);
+        wrap.append(snap);
+      }
     }
     _openSportsDrawer("赛程数据详情", wrap);
   } catch (e) { /* fail-soft */ }

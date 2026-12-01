@@ -333,6 +333,22 @@ class FootballDashboardStore:
         # i597-e: observation role classification (pre-match evidence vs post-match answer)
         for o in observations:
             o["role"] = _observation_role(o)
+        # i597-f: dedup repeated fetches (same provider/entity/feature/value) and
+        # keep the newest fetch, surfacing fetch_count. Also tag team side label.
+        dedup: dict[tuple, dict[str, Any]] = {}
+        for o in observations:
+            o["side"] = _team_side(o, fx["home_team_id"], fx["away_team_id"])
+            key = (o["provider"], o["entity_type"], o["entity_id"], o["feature_key"], o["value_json"])
+            prev = dedup.get(key)
+            if prev is None:
+                o["fetch_count"] = 1
+                dedup[key] = o
+            else:
+                prev["fetch_count"] += 1
+                if (o["fetched_at"] or "") > (prev["fetched_at"] or ""):
+                    # keep newest fetched_at on the surviving record
+                    prev["fetched_at"] = o["fetched_at"]
+        observations = list(dedup.values())
         return {
             "found": True,
             "fixture_id": fixture_id,
@@ -346,6 +362,17 @@ class FootballDashboardStore:
         }
 
 
+
+
+def _team_side(o: dict[str, Any], home_team_id: str, away_team_id: str) -> str | None:
+    """i597-f: label a team observation as home/away (None for fixture rows)."""
+    if o.get("entity_type") != "team":
+        return None
+    if o.get("entity_id") == home_team_id:
+        return "home"
+    if o.get("entity_id") == away_team_id:
+        return "away"
+    return None
 
 def _observation_role(o: dict[str, Any]) -> str:
     """i597-e: classify an observation as pre-match evidence or post-match answer.
