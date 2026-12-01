@@ -17,7 +17,7 @@ Inside the flow task, after the START replay, the branch re-proves the c5b linea
 - with the exact genuine in-memory completion, its exact durable parent `DomainJob`, the exact d4c1-derived policy result of this run, the isolated open store, the explicit initialized root, and the selected fixed ordinal's explicit child job id. The result must be exactly one `SidecarStartedChildRoutedAgentTaskProjection` carrying exactly one central-factory `RoutedAgentTask` whose snapshot equals the current `derive_agent_route_snapshot(JUDGE_A_ROUTE_POLICY)` and whose task reproduces the verified evidence task field-for-field — task id, subject, ordered input refs with digests, created/cutoff/deadline window, invocation id, code revision, policy-owned task type, and the recomputed original task-spec digest — with the evidence role, route id, and route fingerprint equal to the current Judge A identity. Every value stays inside the task process.
 - with the still-SCHEDULED sibling's explicit child job id through the same seam, proving the one fixed typed value-free `SidecarChildRoutedTaskProjectionRejection` (the fixed not-RUNNING text, suppressed chaining) and zero writes.
 
-Both calls are bracketed by identical read-only state snapshots — jobs/events/bindings counts, the checkpoint table count, the evidence table count, the full occurrence (its four-checkpoint prefix and parent job), and both child jobs — proving zero job, event, binding, checkpoint, sequence-5, or evidence writes and no parent progression. The branch performs no Agent, backend, provider, runtime, or collect call, dispatches no intent, authorizes nothing, accepts no result, associates no output, completes no child, and appends no sequence-5 row; application invocation occurs only from this fixture branch and no second lifecycle exists.
+Both calls are bracketed by identical read-only state snapshots — full row contents and counts for the isolated jobs, transition-event, child-binding, checkpoint, and C5B evidence tables; the full occurrence (its four-checkpoint prefix and parent job); and both child jobs. These values stay inside the task process. Equal snapshots prove no count-preserving row rewrite, job, event, binding, checkpoint, sequence-5, or evidence write, and no parent progression. The branch performs no Agent, backend, provider, runtime, or collect call, dispatches no intent, authorizes nothing, accepts no result, associates no output, completes no child, and appends no sequence-5 row; application invocation occurs only from this fixture branch and no second lifecycle exists.
 
 ## Prefect result and independent read
 
@@ -36,7 +36,7 @@ This is a fixture characterization only. It adds no production module and change
 - Initial implementation author: Claude Code (GLM), from the isolated feature branch `codex/v3-06q-prefect-routed-task-projection` at the exact base above
 - Quota fallback: Claude Code returned HTTP 429 with an explicit five-hour limit and its writer process stopped. Codex then corrected the Ruff import findings and the fixture's lowercase SHA-256 validity predicate; no production code changed.
 - Changed paths: `tests/fixtures/v3_06a_typed_sidecar_port_fixture.py`, `tests/test_v3_sidecar_prefect_poc.py`, and this ADR; nothing else
-- Independent Codex review: pending — Codex reviews the exact final diff and must not treat this document as self-approval
+- Independent Codex review: the first review of commit `a8a1c8289519dfb3c02d4687ba28a249d789b5e3` found a P2 gap because count-preserving row edits were not covered by the zero-write snapshots. The fixture now snapshots the full synthetic `jobs`, transition-event, child-binding, checkpoint, and C5B evidence rows in-process around both calls; review of the revised exact commit is pending.
 - Exact-head Linux CI: `focused-tests`, `v3-characterization`, and `full-suite` must all pass on the final PR head before merge
 
 ## Validation
@@ -46,6 +46,6 @@ Validation used a new Linux Python 3.12 environment at `/home/administrator/.cac
 - `python -m py_compile tests/fixtures/v3_06a_typed_sidecar_port_fixture.py tests/test_v3_sidecar_prefect_poc.py` — passed.
 - `ruff check tests/fixtures/v3_06a_typed_sidecar_port_fixture.py tests/test_v3_sidecar_prefect_poc.py` — passed.
 - `git diff --check` — passed.
-- Focused pytest selection covering the C5B evidence suite, C5C binding and dispatch/projection suites, the original 06N/O/P Prefect lifecycle, and three frozen import-boundary guards — **72 passed in 61.01s**. The combined Prefect scenario ran its strict SQLite reader through the existing stdin subprocess path.
+- Focused pytest selection covering the C5B evidence suite, C5C binding and dispatch/projection suites, the original 06N/O/P Prefect lifecycle, and three frozen import-boundary guards — **72 passed in 78.63s**. The combined Prefect scenario ran its strict SQLite reader through the existing stdin subprocess path.
 
 No local full-suite run was attempted. Exact-head Linux CI remains required: `focused-tests`, `v3-characterization`, and `full-suite` must all pass before merge.

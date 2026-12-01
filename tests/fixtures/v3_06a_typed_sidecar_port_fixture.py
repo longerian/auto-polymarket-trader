@@ -5086,6 +5086,21 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     )
 
                     def _projection_state():
+                        # Snapshot the complete row contents, not only
+                        # cardinalities: a count-preserving in-place
+                        # update to any projected job, transition,
+                        # binding, checkpoint, or C5B evidence row must
+                        # also fail the zero-write comparison. These
+                        # isolated synthetic rows (including any
+                        # lease-token fields) stay in this task process.
+                        def _rows(table_name: str):
+                            return tuple(
+                                tuple(row)
+                                for row in store.conn.execute(
+                                    f"SELECT * FROM {table_name} ORDER BY rowid"
+                                )
+                            )
+
                         return (
                             _registration_counts(),
                             store.conn.execute(
@@ -5103,6 +5118,19 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                             ),
                             store.job_repository().get(
                                 sibling_initial.identity.job_id
+                            ),
+                            tuple(
+                                (
+                                    table_name,
+                                    _rows(table_name),
+                                )
+                                for table_name in (
+                                    "jobs",
+                                    "job_transition_events",
+                                    "daily_review_sidecar_child_job_bindings",
+                                    "daily_review_sidecar_checkpoints",
+                                    "daily_review_sidecar_prepare_task_binding_evidence",
+                                )
                             ),
                         )
 
