@@ -104,6 +104,12 @@ const routeCopy = {
     summary: "按场次审查研究证据、来源与置信度，红黄灯标记质量问题。",
     endpoint: "/api/research",
   },
+  delegationDetail: {
+    title: "' + chr(0x59d4)+chr(0x6d3e)+chr(0x8be6)+chr(0x60c5) + '",
+    kicker: "SYSTEM / DELEGATION DETAIL",
+    summary: "' + chr(0x5355)+chr(0x6b21)+chr(0x59d4)+chr(0x6d3e)+chr(0x5168)+chr(0x91cf)+chr(0x8bb0)+chr(0x5f55)+chr(0xff1a)+chr(0x6a21)+chr(0x578b)+chr(0x8c03)+chr(0x7528)+chr(0x3001)+chr(0x964d)+chr(0x7ea7)+chr(0x3001)+chr(0x7814)+chr(0x7a76)+chr(0x8f93)+chr(0x51fa)+chr(0x539f)+chr(0x6587)+chr(0x3002) + '",
+    endpoint: "/api/delegations",
+  },
   predictions: {
     title: "预测 vs 结果",
     kicker: "命中复盘 / PREDICTION REVIEW",
@@ -185,44 +191,6 @@ function _openSysDrawer(titleText, bodyNode) {
   scrim.classList.add("open");
 }
 
-async function _showDelegationDetail(row) {
-  const wrap = document.createElement("div");
-  const meta = document.createElement("p");
-  meta.className = "ledger-note";
-  meta.textContent = row.task_id + " | phase " + row.phase + " | " + (row.subject_id || "-");
-  wrap.append(meta);
-  const kv = document.createElement("pre");
-  kv.style.whiteSpace = "pre-wrap";
-  kv.style.fontSize = "12px";
-  kv.textContent = [
-    "status: " + row.status + (row.validation_result ? " | validation: " + row.validation_result : ""),
-    "requested: " + (row.requested_model || "-") + " -> effective: " + (row.effective_model || "-"),
-    "fallback: " + (row.fallback_layer || "none") + (row.fallback_reason ? " (" + row.fallback_reason + ")" : ""),
-    "started: " + (row.started_at ? new Date(row.started_at).toISOString() : "-"),
-    "elapsed: " + (row.elapsed_seconds != null ? row.elapsed_seconds.toFixed(1) + "s" : "-"),
-    "run_id: " + (row.run_id || "-") + "  workflow: " + (row.workflow_id || "-"),
-    "arm: " + (row.experiment_arm || "-") + "  regime: " + (row.research_regime || "-"),
-    "error_class: " + (row.error_class || "none"),
-    "output_artifact: " + (row.output_artifact || "(none)"),
-  ].join("\n");
-  wrap.append(kv);
-  // fetch output artifact (model output) when available
-  if (row.output_artifact) {
-    const hdr = document.createElement("h4");
-    hdr.textContent = "research output (model output artifact)";
-    wrap.append(hdr);
-    const pre = document.createElement("pre");
-    pre.style.whiteSpace = "pre-wrap";
-    pre.style.fontSize = "11px";
-    pre.textContent = "(loading...)";
-    wrap.append(pre);
-    fetch("/api/delegation-artifact?path=" + encodeURIComponent(row.output_artifact))
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error("HTTP " + r.status))))
-      .then((t) => { pre.textContent = t.slice(0, 8000); })
-      .catch((e) => { pre.textContent = "(unavailable: " + e.message + ")"; });
-  }
-  _openSysDrawer("delegation detail", wrap);
-}
 
 function _showAutomationRunDetail(row) {
   const wrap = document.createElement("div");
@@ -2784,6 +2752,174 @@ async function renderPerformancePaper() {
 }
 
 
+// ---- i556-sysdetail: delegation FULL-PAGE detail (#/delegation/<task_id>) ----
+
+async function renderDelegationDetailRoute() {
+  const taskId = decodeURIComponent(
+    window.location.hash
+      .replace(/^#\//, '')
+      .split('?')[0]
+      .slice('delegation/'.length),
+  );
+  if (!taskId) {
+    renderSystem();
+    return;
+  }
+  await renderDelegationDetailPage(taskId);
+}
+
+async function renderDelegationDetailPage(taskId) {
+  app.setAttribute('aria-busy', 'true');
+  app.replaceChildren(
+    emptyState(
+      '委派详情',
+      'task ' + taskId,
+      { code: 'GET / DELEGATION' },
+    ),
+  );
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api(
+      '/api/delegations?limit=500',
+      activeRequest.signal,
+    );
+    const row = (data.rows || []).find((r) => r.task_id === taskId);
+    if (!row) {
+      app.replaceChildren(
+        emptyState(
+          '未找到委派',
+          'task ' + taskId + ' is not present in the trace window (only the newest ~500 records are aggregated). Go back to the system page and open it from the table.',
+          { code: 'DELEGATE / NOT_FOUND', state: 'error' },
+        ),
+      );
+      return;
+    }
+    const wrap = node('div', { className: 'page-stack' });
+    const backRow = node('div', {
+      className: 'command-toolbar',
+      children: [
+        node('button', {
+          className: 'command-action',
+          text: '返回系统运行',
+          attrs: { type: 'button' },
+        }),
+      ],
+    });
+    const [backBtn] = [...backRow.children];
+    backBtn.addEventListener('click', () => {
+      window.location.hash = '#/system';
+    });
+    wrap.append(backRow);
+
+    const meta = node('p', {
+      className: 'ledger-note',
+      text:
+        row.task_id +
+        ' | phase ' +
+        row.phase +
+        ' | subject ' +
+        (row.subject_id || '-') +
+        ' | ' +
+        row.status,
+    });
+    wrap.append(meta);
+
+    const cards = node('div', {
+      className: 'metric-grid',
+      children: [
+        metric('状态', row.status, row.validation_result || '无验证结果'),
+        metric(
+          '模型',
+          (row.effective_model || '-') + (row.fallback_used ? ' (JIANG ji)' : ''),
+          'requested ' + (row.requested_model || '-'),
+          row.fallback_used ? 'review' : 'fresh',
+        ),
+        metric('耗时', row.elapsed_seconds != null ? row.elapsed_seconds.toFixed(1) + ' s' : '-', 'started ' + (row.started_at || '-')),
+        metric('实验臂', row.experiment_arm || '-', row.research_regime || 'regime -'),
+      ],
+    });
+    wrap.append(cards);
+
+    const kv = node('pre', {
+      attrs: {},
+      text: [
+        'requested_model: ' + (row.requested_model || '-'),
+        'effective_model: ' + (row.effective_model || '-'),
+        'fallback: ' + (row.fallback_layer || 'none') + (row.fallback_reason ? ' (' + row.fallback_reason + ')' : ''),
+        'validation: ' + (row.validation_result || '-'),
+        'started_at: ' + (row.started_at || '-'),
+        'elapsed: ' + (row.elapsed_seconds != null ? row.elapsed_seconds.toFixed(1) + 's' : '-'),
+        'run_id: ' + (row.run_id || '-'),
+        'workflow_id: ' + (row.workflow_id || '-'),
+        'experiment_arm: ' + (row.experiment_arm || '-'),
+        'research_regime: ' + (row.research_regime || '-'),
+        'error_class: ' + (row.error_class || 'none'),
+        'output_artifact: ' + (row.output_artifact || '(none)'),
+      ].join("\\n"),
+    });
+    kv.style.whiteSpace = 'pre-wrap';
+    kv.style.fontSize = '12px';
+    const section1 = node('section', {
+      className: 'section-block',
+      children: [
+        sectionHeading('委派属性', 'delegation trace record (delegations.jsonl)'),
+        kv,
+      ],
+    });
+    wrap.append(section1);
+
+    if (row.output_artifact) {
+      const section2 = node('section', {
+        className: 'section-block',
+        children: [
+          sectionHeading('研究输出（模型 output artifact）', row.output_artifact),
+          node('p', { className: 'ledger-note', text: 'loading...' }),
+        ],
+      });
+      wrap.append(section2);
+      fetch(
+        '/api/delegation-artifact?path=' + encodeURIComponent(row.output_artifact),
+      )
+        .then((res) => (res.ok ? res.json() : Promise.reject(new Error('HTTP ' + res.status))))
+        .then((d) => {
+          let pretty = d.content || '';
+          try { pretty = JSON.stringify(JSON.parse(d.content), null, 2); } catch (e) {}
+          const pre = node('pre', { text: pretty.slice(0, 12000) });
+          pre.style.whiteSpace = 'pre-wrap';
+          pre.style.fontSize = '11px';
+          section2.replaceChildren(
+            sectionHeading('研究输出（模型 output artifact）', row.output_artifact),
+            pre,
+          );
+        })
+        .catch((e) => {
+          section2.replaceChildren(
+            sectionHeading('研究输出（模型 output artifact）', row.output_artifact),
+            node('p', { className: 'ledger-note', text: '不可用: ' + e.message }),
+          );
+        });
+    }
+
+    app.replaceChildren(wrap);
+    updateOperationsStrip({ freshness: 'fresh' });
+    dataFreshness.dataset.state = 'fresh';
+    dataFreshness.textContent = freshnessCopy.fresh;
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    app.replaceChildren(
+      emptyState(
+        'delegation 数据暂时不可用',
+        '请稍后重试',
+        { code: 'DELEGATE / UNAVAILABLE', state: 'error' },
+      ),
+    );
+  } finally {
+    app.setAttribute('aria-busy', 'false');
+  }
+}
+
+
 const routes = {
   overview: renderOverview,
   performance: renderPerformance,
@@ -2795,6 +2931,7 @@ const routes = {
   evolution: renderEvolution,
   lessons: renderLessons,
   sportsdata: renderSportsData,
+  delegationDetail: renderDelegationDetailRoute,
 };
 
 function activeRoute() {
@@ -2802,6 +2939,8 @@ function activeRoute() {
   if (Object.hasOwn(routes, route)) return route;
   // #551 judge E2E：#/research/<market_id> 直达研究详情（列表按钮与深链同路径）
   if (route.startsWith("research/")) return "researchDetail";
+  // i556-sysdetail: #/delegation/<task_id> full-page detail (replaces drawer)
+  if (route.startsWith("delegation/")) return "delegationDetail";
   return "overview";
 }
 
@@ -2822,9 +2961,10 @@ async function renderCurrentRoute({ moveFocus = false } = {}) {
     window.clearTimeout(refreshTimer);
     refreshTimer = null;
   }
-  const targetHash = route === "researchDetail"
-    ? window.location.hash
-    : `#/${route}`;
+  const targetHash =
+    route === "researchDetail" || route === "delegationDetail"
+      ? window.location.hash
+      : `#/${route}`;
   if (window.location.hash !== targetHash) {
     window.history.replaceState(null, "", targetHash);
   }
@@ -3724,7 +3864,7 @@ async function renderSystemAutomation() {
         tr.classList.add("row-link");
         tr.addEventListener("click", (event) => {
           if (event.target.closest("button, a, select")) return;
-          _showDelegationDetail(row);
+          window.location.hash = "#/delegation/" + encodeURIComponent(row.task_id);
         });
       });
     }
