@@ -4010,6 +4010,7 @@ function _providerCodeFromLabel(label) {
   if (l.includes("understat") || l.includes("xg")) return "understat";
   if (l.includes("football-data") || l.includes("赛果") || l.includes("csv")) return "football-data";
   if (l.includes("espn") || l.includes("欧战")) return "espn";
+  if (l.includes("bigballs")) return "bigballs-data";
   return null;
 }
 function sportsFixturesTable(fixtures) {

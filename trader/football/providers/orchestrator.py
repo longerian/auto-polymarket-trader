@@ -29,6 +29,7 @@ from trader.football.providers import (
     api_football,
     clubelo,
     computed_elo,
+    bigballs,
     espn,
     football_data,
     open_meteo,
@@ -166,6 +167,9 @@ def ingest_free_providers(
     understat_runner=None,
     espn_competitions: Iterable[str] = (),
     espn_dates: Iterable[str] | None = None,
+    bigballs_competitions: Iterable[str] = (),
+    bigballs_dates: Iterable[str] | None = None,
+    bigballs_api_key: str | None = None,
     raw_root=None,
     fetch: Fetch | None = None,
 ) -> FreeProviderIngestReport:
@@ -365,6 +369,73 @@ def ingest_free_providers(
                 # an uncaught crash blocking anything else.
                 outcome.fail(f"{type(exc).__name__}: {exc}")
             report.outcomes.append(outcome)
+
+    # -- BigBallsData free tier (optional; #597 supply diversification) --
+    # Secret-safe: the key resolves fail-closed INSIDE this stage only;
+    # a missing key with bigballs_competitions non-empty fails that
+    # source observably without touching any other provider.
+    if bigballs_competitions:
+        try:
+            bb_key = bigballs_api_key or bigballs.resolve_api_key()
+        except bigballs.BigBallsSecretMissingError as exc:
+            outcome = IngestOutcome(
+                provider=bigballs.PROVIDER,
+                source="api-key",
+                status="fetch_failed",
+            )
+            outcome.fail(f"{type(exc).__name__}: {exc}")
+            report.outcomes.append(outcome)
+        else:
+            bb_dates = (
+                list(bigballs_dates)
+                if bigballs_dates is not None
+                else espn.default_espn_dates()
+            )
+            for competition in bigballs_competitions:
+                if competition not in bigballs.BIGBALLS_COMPETITIONS:
+                    outcome = IngestOutcome(
+                        provider=bigballs.PROVIDER,
+                        source=str(competition),
+                        status="fetch_failed",
+                    )
+                    outcome.fail(
+                        f"ValueError: competition {competition!r} not in "
+                        f"bigballs scope {sorted(bigballs.BIGBALLS_COMPETITIONS)}"
+                    )
+                    report.outcomes.append(outcome)
+                    continue
+                for date in bb_dates:
+                    outcome = IngestOutcome(
+                        provider=bigballs.PROVIDER,
+                        source=(
+                            f"{bigballs.BIGBALLS_COMPETITIONS[competition]}/{date}"
+                        ),
+                        status="fresh",
+                    )
+                    try:
+                        payload = bigballs.fetch_bigballs_matches(
+                            bigballs.BIGBALLS_COMPETITIONS[competition],
+                            date,
+                            api_key=bb_key,
+                            fetch=fetch,
+                        )
+                        outcome = bigballs.ingest_bigballs_day(
+                            warehouse,
+                            payload,
+                            competition=competition,
+                            date=date,
+                            api_key=bb_key,
+                            fetched_at=fetched,
+                            now=now_iso,
+                            raw_root=raw_root,
+                            fetch=fetch,
+                        )
+                    except (ProviderFetchError, *_DRIFT_ERRORS) as exc:
+                        # Same isolation gate as every other stage (#196
+                        # pattern): one league-date outage degrades ONLY
+                        # this source — observable, never a crash.
+                        outcome.fail(f"{type(exc).__name__}: {exc}")
+                    report.outcomes.append(outcome)
 
     # -- Open-Meteo (T-24/T-2 style fixture weather) ---------------------
     for fixture_id, kickoff_at, latitude, longitude in weather_targets:

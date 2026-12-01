@@ -113,6 +113,33 @@ def _load_env_local_key() -> str | None:
     return None
 
 
+
+
+def _load_bigballs_key() -> str | None:
+    """Resolve BIGBALLS_API_KEY from .env.local (same secret-safe rule)."""
+    import os
+
+    if os.environ.get("BIGBALLS_API_KEY"):
+        return os.environ["BIGBALLS_API_KEY"]
+    env_path = Path(__file__).resolve().parents[1] / ".env.local"
+    if not env_path.exists():
+        return None
+    for line in env_path.read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.startswith("export "):
+            stripped = stripped.removeprefix("export ").strip()
+        name, separator, value = stripped.partition("=")
+        if separator and name.strip() == "BIGBALLS_API_KEY":
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+                value = value[1:-1]
+            if value:
+                os.environ["BIGBALLS_API_KEY"] = value
+            return value or None
+    return None
+
 #: Fixed default path for the per-source outcomes diagnostic JSON
 #: (issue #247). The 09:35 daily ingest cron runs from the repo root,
 #: so a CWD-relative default lands next to the other runs/ artifacts.
@@ -294,6 +321,27 @@ def _build_parser() -> argparse.ArgumentParser:
         metavar="YYYYMMDD[,YYYYMMDD...]",
         help="explicit ESPN scoreboard dates (single dates only — the "
         "API rejects ranges; default: today + 2-day lookback)",
+    )
+    parser.add_argument(
+        "--bigballs-competitions",
+        default=None,
+        metavar="COMP[,COMP...]",
+        help=(
+            "ingest the BigBallsData free tier (final_score + team "
+            "stats + lineups) for the given canonical competitions "
+            "(any of: eng.1, esp.1, ita.1, ger.1, fra.1, ucl; issue "
+            "#597 supply diversification). Default: DISABLED - pass "
+            "eng.1,esp.1,ita.1,ger.1,fra.1 explicitly to enable. Each "
+            "league x date is failure-isolated. Requires "
+            "BIGBALLS_API_KEY in .env.local (fail-closed)"
+        ),
+    )
+    parser.add_argument(
+        "--bigballs-dates",
+        default=None,
+        metavar="YYYY-MM-DD[,YYYY-MM-DD...]",
+        help="explicit BigBallsData match dates (default: today + 2-day "
+        "lookback, same window as ESPN)",
     )
     parser.add_argument(
         "--skip-football-data", action="store_true"
@@ -669,6 +717,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if not args.skip_free_providers:
+        if args.bigballs_competitions:
+            # secret-safe: bridge .env.local -> process env BEFORE the pass
+            _load_bigballs_key()
         report = ingest_free_providers(
             warehouse,
             fetched_at=fetched_at,
@@ -720,6 +771,24 @@ def main(argv: list[str] | None = None) -> int:
                 else [
                     d.strip()
                     for d in args.espn_dates.split(",")
+                    if d.strip()
+                ]
+            ),
+            bigballs_competitions=(
+                ()
+                if not args.bigballs_competitions
+                else [
+                    c.strip()
+                    for c in args.bigballs_competitions.split(",")
+                    if c.strip()
+                ]
+            ),
+            bigballs_dates=(
+                None
+                if not args.bigballs_dates
+                else [
+                    d.strip()
+                    for d in args.bigballs_dates.split(",")
                     if d.strip()
                 ]
             ),
