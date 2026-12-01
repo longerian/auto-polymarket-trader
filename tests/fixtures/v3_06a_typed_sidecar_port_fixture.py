@@ -4664,6 +4664,10 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                     # published ordinal. The genuine entry must reject
                     # the absent sibling's committed input proof before
                     # any jobs/bindings change.
+                    from trader.application.sidecar_child_claim import (
+                        SidecarChildClaimCommand,
+                        claim_sidecar_child_job,
+                    )
                     from trader.application.sidecar_child_envelope_policy import (
                         derive_sidecar_child_envelope_policy,
                     )
@@ -4671,14 +4675,28 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         SidecarChildRegistrationAuthorization,
                         register_sidecar_child_jobs,
                     )
+                    from trader.application.sidecar_child_start import (
+                        SidecarChildStartCommand,
+                        start_sidecar_child_job,
+                    )
                     from trader.persistence.errors import (
                         SidecarChildInputPublicationReadRejection,
+                    )
+                    from trader.persistence.sidecar_child_claim_store import (
+                        SidecarChildClaimDisposition,
                     )
                     from trader.persistence.sidecar_child_input_publication_read import (  # noqa: E501
                         _VERIFICATION_CONFLICT_TEXT,
                     )
                     from trader.persistence.sidecar_child_registration_store import (
                         SidecarChildRegistrationDisposition,
+                    )
+                    from trader.persistence.sidecar_child_start_store import (
+                        _KERNEL_REJECTION_TEXT as _START_KERNEL_REJECTION_TEXT,
+                    )
+                    from trader.persistence.sidecar_child_start_store import (
+                        SidecarChildStartDisposition,
+                        SidecarChildStartStoreRejection,
                     )
 
                     authorization = SidecarChildRegistrationAuthorization(
@@ -4689,9 +4707,9 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
 
                     def _registration_counts():
                         return (
-                            store.conn.execute(
-                                "SELECT count(*) FROM jobs"
-                            ).fetchone()[0],
+                            store.conn.execute("SELECT count(*) FROM jobs").fetchone()[
+                                0
+                            ],
                             store.conn.execute(
                                 "SELECT count(*) FROM job_transition_events"
                             ).fetchone()[0],
@@ -4761,10 +4779,10 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                             completion_result,
                             other_ordinal,
                             other_content.ref,
-                        ) != other_content
-                        or verify_sidecar_child_input_content_root(
-                            publication_root
-                        ) != root_identity
+                        )
+                        != other_content
+                        or verify_sidecar_child_input_content_root(publication_root)
+                        != root_identity
                     ):
                         raise ValueError(
                             "the V3-06O full input batch failed strict "
@@ -4847,28 +4865,207 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         != registration.registered_at
                         or replayed_registration.children != registration.children
                         or replayed_registration.rows != registration.rows
-                        or _registration_counts()
-                        != (3, counts_before_partial[1], 2)
+                        or _registration_counts() != (3, counts_before_partial[1], 2)
                     ):
                         raise ValueError(
                             "the V3-06O exact replay changed durable identity, "
                             "registration time, or the complete batch"
+                        ) from None
+                    # V3-06P spends exactly one already-registered child
+                    # through the genuine D4C3 and D4C4 seams. The fixed
+                    # ordinal is the same first input published above; no
+                    # queue scan or sibling selection is involved.
+                    selected_candidate = registration_policy.candidates[0]
+                    selected_initial = registration.children[0]
+                    sibling_initial = registration.children[1]
+                    child_span = (
+                        selected_initial.deadline_at - selected_initial.scheduled_at
+                    )
+                    claim_at = selected_initial.scheduled_at + child_span / 2
+                    lease_until = claim_at + child_span / 8
+                    claim_command = SidecarChildClaimCommand(
+                        child_job_id=selected_candidate.child_job_id,
+                        idempotency_key="v3-06p-claim-ordinal-1",
+                        expected_attempt_count=0,
+                        occurred_at=claim_at,
+                        lease_owner="v3-06p-synthetic-owner",
+                        claim_token="v3-06p-synthetic-claim-capability",
+                        lease_until=lease_until,
+                    )
+                    claimed = claim_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        claim_command,
+                    )
+                    if (
+                        claimed.disposition is not SidecarChildClaimDisposition.CLAIMED
+                        or claimed.child_job_id != selected_candidate.child_job_id
+                        or claimed.result.prior_status.value != "scheduled"
+                        or claimed.result.result_status.value != "claimed"
+                        or claimed.result.prior_attempt_count != 0
+                        or claimed.result.result_attempt_count != 1
+                        or claimed.result.job.lease_until != lease_until
+                    ):
+                        raise ValueError(
+                            "the V3-06P D4C3 call did not claim the fixed "
+                            "registered child"
+                        ) from None
+                    claimed_counts = _registration_counts()
+                    replayed_claim = claim_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        claim_command,
+                    )
+                    if (
+                        replayed_claim.disposition
+                        is not SidecarChildClaimDisposition.EXACT_REPLAY
+                        or replayed_claim.result != claimed.result
+                        or _registration_counts() != claimed_counts
+                    ):
+                        raise ValueError(
+                            "the V3-06P exact claim replay added a child event"
+                        ) from None
+                    claimed_job = store.job_repository().get(
+                        selected_candidate.child_job_id
+                    )
+                    if claimed_job != claimed.result.job:
+                        raise ValueError(
+                            "the V3-06P durable claim differs from its exact result"
+                        ) from None
+                    start_at = claim_at + child_span / 16
+                    bad_start = SidecarChildStartCommand(
+                        child_job_id=selected_candidate.child_job_id,
+                        idempotency_key="v3-06p-start-wrong-token",
+                        expected_attempt_count=1,
+                        occurred_at=start_at,
+                        claim_token="v3-06p-wrong-start-capability",
+                    )
+                    before_bad_start = (
+                        _registration_counts(),
+                        store.job_repository().get(selected_candidate.child_job_id),
+                        store.job_repository().get(sibling_initial.identity.job_id),
+                    )
+                    try:
+                        start_sidecar_child_job(
+                            store,
+                            publication_root,
+                            completion_result,
+                            occurrence.parent_job,
+                            registration_policy,
+                            bad_start,
+                        )
+                    except SidecarChildStartStoreRejection as error:
+                        if (
+                            str(error) != _START_KERNEL_REJECTION_TEXT
+                            or claim_command.claim_token in str(error)
+                            or claim_command.claim_token in repr(error)
+                            or error.__cause__ is not None
+                            or error.__context__ is not None
+                            or not error.__suppress_context__
+                        ):
+                            raise ValueError(
+                                "the V3-06P wrong-token START rejection was "
+                                "not fixed and redacted"
+                            ) from None
+                    else:
+                        raise ValueError(
+                            "the V3-06P wrong-token START unexpectedly succeeded"
+                        ) from None
+                    if before_bad_start != (
+                        _registration_counts(),
+                        store.job_repository().get(selected_candidate.child_job_id),
+                        store.job_repository().get(sibling_initial.identity.job_id),
+                    ):
+                        raise ValueError(
+                            "the V3-06P rejected START changed a durable child fact"
+                        ) from None
+                    start_command = SidecarChildStartCommand(
+                        child_job_id=selected_candidate.child_job_id,
+                        idempotency_key="v3-06p-start-ordinal-1",
+                        expected_attempt_count=claimed_job.attempt_count,
+                        occurred_at=start_at,
+                        claim_token=claimed_job.claim_token,
+                    )
+                    started = start_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        start_command,
+                    )
+                    if (
+                        started.disposition is not SidecarChildStartDisposition.STARTED
+                        or started.child_job_id != selected_candidate.child_job_id
+                        or started.result.prior_status.value != "claimed"
+                        or started.result.result_status.value != "running"
+                        or started.result.result_attempt_count
+                        != claimed_job.attempt_count
+                        or started.result.job.started_at != start_at
+                        or started.result.job.claim_token != claimed_job.claim_token
+                        or started.result.job.lease_owner != claimed_job.lease_owner
+                        or started.result.job.lease_until != claimed_job.lease_until
+                    ):
+                        raise ValueError(
+                            "the V3-06P D4C4 call did not preserve claim "
+                            "facts and request time"
+                        ) from None
+                    started_counts = _registration_counts()
+                    replayed_start = start_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        start_command,
+                    )
+                    if (
+                        replayed_start.disposition
+                        is not SidecarChildStartDisposition.EXACT_REPLAY
+                        or replayed_start.result != started.result
+                        or _registration_counts() != started_counts
+                    ):
+                        raise ValueError(
+                            "the V3-06P exact START replay added a child event"
+                        ) from None
+                    sibling_after = store.job_repository().get(
+                        sibling_initial.identity.job_id
+                    )
+                    if (
+                        sibling_after != sibling_initial
+                        or _registration_counts()
+                        != (3, counts_before_partial[1] + 2, 2)
+                        or store.job_repository().get(selected_candidate.child_job_id)
+                        != started.result.job
+                    ):
+                        raise ValueError(
+                            "the V3-06P transition changed its sibling or "
+                            "registration batch"
                         ) from None
                     child_registration_observation = (
                         "registered",
                         "exact_replay",
                         registration.children[0].identity.job_id,
                         registration.children[1].identity.job_id,
+                        "claimed",
+                        "exact_replay",
+                        "rejected",
+                        "started",
+                        "exact_replay",
                     )
 
-                # The zero-effect proof over the durable V3 store: the
-                # publication steps added no port call through either
-                # C4C2 counting source, no provider call, and no
-                # durable change — the four-row prefix with its
-                # committed sequence-4 record and the parent facts
-                # stay exactly as the C4C2 calls left them, so no
-                # sequence-5 row, child job, binding, schedule, lease,
-                # or claim exists anywhere.
+                # The publication steps add no port call through either
+                # C4C2 counting source and no provider call. The
+                # four-row prefix, committed sequence-4 record, and
+                # parent facts stay unchanged. The combined 06O/06P path
+                # has only the fixed selected child's claim and START;
+                # it adds no sequence-5 parent effect.
                 publication_readback = repository.get(
                     request["occurrence_id"]
                 )
