@@ -164,6 +164,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     HTTPStatus.OK,
                     self._football_fixtures(),
                 )
+            if path == "/api/football/observations":
+                return self._json(
+                    HTTPStatus.OK,
+                    self._football_observations(),
+                )
             hindsight_match = _HINDSIGHT_DETAIL_ROUTE.fullmatch(path)
             if hindsight_match:
                 return self._json(
@@ -249,8 +254,26 @@ class DashboardHandler(BaseHTTPRequestHandler):
         limit = self._int_query(
             params, "limit", 20, minimum=1, maximum=200
         )
+        offset = self._int_query(params, "offset", 0, minimum=0)
         return store.football_fixtures(
-            league=league if league else None, limit=limit
+            league=league if league else None, limit=limit, offset=offset
+        )
+
+    def _football_observations(self) -> dict[str, Any]:
+        # i597-b: provider observation records (read-only, paginated)
+        store = self.server.football_store
+        if store is None:
+            raise LookupError("football warehouse unavailable")
+        params = parse_qs(urlsplit(self.path).query, keep_blank_values=True)
+        provider = params.get("provider", [None])[0]
+        limit = self._int_query(
+            params, "limit", 50, minimum=1, maximum=200
+        )
+        offset = self._int_query(params, "offset", 0, minimum=0)
+        return store.football_observations(
+            provider=provider if provider else None,
+            limit=limit,
+            offset=offset,
         )
 
     def _int_query(self, query, key, default, minimum=None, maximum=None):

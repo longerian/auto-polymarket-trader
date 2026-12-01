@@ -143,14 +143,26 @@ class FootballDashboardStore:
         *,
         league: str | None = None,
         limit: int = 20,
+        offset: int = 0,
     ) -> dict[str, Any]:
         """Sample fixtures (most recent kickoffs first) with xG flag."""
+        # i597-b: offset/limit 分页 + 总数"""
+        total = self.conn.execute(
+            f"""
+            SELECT COUNT(*)
+            FROM fixtures f
+            JOIN competitions c ON c.canonical_competition_id = f.competition_id
+            {"WHERE c.name LIKE ?" if league else ""}
+            """,
+            ([f"%{league}%"] if league else []),
+        ).fetchone()[0]
+        # (total query intentionally has no LIMIT/OFFSET bindings)
         params: list[Any] = []
         where = ""
         if league:
             where = "WHERE c.name LIKE ?"
             params.append(f"%{league}%")
-        params.append(limit)
+        params.extend([limit, max(0, offset)])
         rows = self.conn.execute(
             f"""
             SELECT f.canonical_fixture_id,
@@ -171,7 +183,7 @@ class FootballDashboardStore:
             JOIN teams ta ON ta.canonical_team_id = f.away_team_id
             {where}
             ORDER BY f.kickoff_at DESC
-            LIMIT ?
+            LIMIT ? OFFSET ?
             """,
             params,
         ).fetchall()
@@ -187,8 +199,53 @@ class FootballDashboardStore:
             }
             for row in rows
         ]
-        return {"fixtures": fixtures, "count": len(fixtures)}
+        return {"fixtures": fixtures, "count": len(fixtures), "total": total, "offset": max(0, offset), "limit": limit}
 
+
+
+    def football_observations(
+        self,
+        *,
+        provider: str | None = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> dict[str, Any]:
+        """i597-b: provider observation records detail, paginated, read-only."""
+        where = "WHERE provider = ?" if provider else ""
+        p: list[Any] = [provider] if provider else []
+        total = self.conn.execute(
+            f"SELECT COUNT(*) FROM feature_observations {where}", p
+        ).fetchone()[0]
+        params = p + [max(1, min(limit, 200)), max(0, offset)]
+        rows = self.conn.execute(
+            f"""
+            SELECT provider, entity_type, entity_id,
+                   observed_at, fetched_at, feature_key
+            FROM feature_observations
+            {where}
+            ORDER BY fetched_at DESC
+            LIMIT ? OFFSET ?
+            """,
+            params,
+        ).fetchall()
+        items = [
+            {
+                "provider": row["provider"],
+                "entity_type": row["entity_type"],
+                "entity_id": row["entity_id"],
+                "observed_at": row["observed_at"],
+                "fetched_at": row["fetched_at"],
+                "feature_key": row["feature_key"],
+            }
+            for row in rows
+        ]
+        return {
+            "observations": items,
+            "count": len(items),
+            "total": total,
+            "offset": max(0, offset),
+            "limit": limit,
+        }
 
 def _days(n: int) -> object:
     from datetime import timedelta

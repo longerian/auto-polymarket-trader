@@ -148,6 +148,8 @@ let activeRequest = null;
 let judgeIndexCache = { at: 0, byMarket: null };
 let researchPageState = { phase: "", date: "", offset: 0, limit: 50 };
 let predictionPageState = { offset: 0, limit: 50 };
+let sportsFixturesPage = { offset: 0, limit: 20 };
+let sportsObservationsPage = { offset: 0, limit: 50 };
 let predictionLeagueFilter = null; // 联赛下钻过滤（null = 全部）
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
@@ -3791,6 +3793,69 @@ function providerGrid(providers) {
   });
 }
 
+function sportsPager(kind, data, onFlip, pageState) {
+  // SPORTS-PAGINATED: 通用翻页控件（fixtures / observations 共用）
+  const total = data.total || 0;
+  const pageNum = Math.floor(pageState.offset / pageState.limit) + 1;
+  const pageCount = Math.max(1, Math.ceil(total / pageState.limit));
+  const pager = node("div", {
+    className: "command-toolbar",
+    children: [
+      node("button", {
+        className: "command-action",
+        text: "上一页",
+        attrs: { type: "button", disabled: pageState.offset <= 0 ? "" : undefined },
+      }),
+      node("p", {
+        text: `第 ${pageNum} 页 / 共 ${pageCount} 页（${total.toLocaleString()} 条 · ${kind === "fixtures" ? "赛程" : "观测"}）`,
+      }),
+      node("button", {
+        className: "command-action",
+        text: "下一页",
+        attrs: { type: "button", disabled: pageState.offset + pageState.limit >= total ? "" : undefined },
+      }),
+    ],
+  });
+  const [prevBtn, , nextBtn] = [...pager.children];
+  prevBtn.addEventListener("click", () => {
+    pageState.offset = Math.max(0, pageState.offset - pageState.limit);
+    onFlip();
+  });
+  nextBtn.addEventListener("click", () => {
+    pageState.offset += pageState.limit;
+    onFlip();
+  });
+  return pager;
+}
+
+function sportsObservationsTable(items) {
+  return dataTable(
+    [
+      { label: "数据源", key: "provider" },
+      { label: "实体类型", key: "entityType" },
+      { label: "实体", key: "entityId" },
+      { label: "特征", key: "featureKey" },
+      { label: "观测时间", key: "observedAt" },
+      { label: "采集时间", key: "fetchedAt" },
+    ],
+    items.map((o) => ({
+      provider: o.provider || "—",
+      entityType: o.entity_type || "—",
+      entityId: (o.entity_id || "—").slice(0, 32),
+      featureKey: o.feature_key || "—",
+      observedAt: beijingTime(o.observed_at),
+      fetchedAt: beijingTime(o.fetched_at),
+    })),
+    "采集观测明细表",
+  );
+}
+
+function rerenderSportsKeepScroll() {
+  const y = window.scrollY;
+  const done = () => { window.scrollTo(0, y); };
+  const pr = renderSportsData();
+  if (pr && typeof pr.then === "function") pr.then(done, done); else done();
+}
 function sportsFixturesTable(fixtures) {
   return dataTable(
     [
@@ -3823,9 +3888,10 @@ async function renderSportsData() {
   if (activeRequest) activeRequest.abort();
   activeRequest = new AbortController();
   try {
-    const [summary, fixtures] = await Promise.all([
+    const [summary, fixtures, observations] = await Promise.all([
       api("/api/football/summary", activeRequest.signal),
-      api("/api/football/fixtures?limit=20", activeRequest.signal),
+      api(`/api/football/fixtures?limit=${sportsFixturesPage.limit}&offset=${sportsFixturesPage.offset}`, activeRequest.signal),
+      api(`/api/football/observations?limit=${sportsObservationsPage.limit}&offset=${sportsObservationsPage.offset}`, activeRequest.signal),
     ]);
     const stalest = [...summary.providers].sort(
       (a, b) => b.staleness_days - a.staleness_days,
@@ -3854,6 +3920,12 @@ async function renderSportsData() {
           }),
           sectionHeading("赛程抽样", `最近开球的 ${fixtures.count} 场（xG 列为 Understat 覆盖状态）`),
           sportsFixturesTable(fixtures.fixtures),
+          // SPORTS-PAGINATED: fixtures 翻页
+          sportsPager("fixtures", fixtures, rerenderSportsKeepScroll, sportsFixturesPage),
+          sectionHeading("采集明细", `最近 ${observations.count} 条观测（共 ${(observations.total || 0).toLocaleString()} 条）`),
+          sportsObservationsTable(observations.observations || []),
+          // SPORTS-PAGINATED: observations 翻页
+          sportsPager("observations", observations, rerenderSportsKeepScroll, sportsObservationsPage),
         ],
       }),
     );
