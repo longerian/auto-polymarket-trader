@@ -1,0 +1,57 @@
+{
+  "market_id": "6757458",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Paris Saint-Germain's 12-game winning streak ended Wednesday with a 2-2 Champions League draw against Roma.",
+      "post_match_source_url": "https://www.espn.com/soccer/match/_/gameId/401915374/as-roma-paris-saint-germain",
+      "post_match_source_name": "ESPN final score page (PSG 2-2 AS Roma, Nov 25, 2026)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-26T11:23:55Z",
+      "reliability_note": "Publication timestamp from search-result metadata normalized to UTC. Corroborates the #333-injected settlement facts (winning=draw, score 2-2, resolved 2026-11-25T22:12:01.888551Z, source gamma); settlement facts are taken from the envelope, not hand-written here."
+    },
+    {
+      "post_match_claim": "PSG's Champions League quest has been hit in recent weeks by ACL injuries to star forwards Khvicha Kvaratskhelia (against Barcelona) and Desire Doue (during the win over Nice on 21 November 2026), depleting the PSG attack for the Roma match.",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401915374",
+      "post_match_source_name": "ESPN Game Analysis (PSG 2-2 AS Roma, Nov 25, 2026)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-25T11:18:54Z",
+      "reliability_note": "Post-match game analysis; search-metadata timestamp appears to predate full-time (probable indexing artifact) and is flagged as such. Injury facts independently cross-checked against pre-match sources (BBC Sport 2026-10-21, ohmyfootball 2026-11-24)."
+    },
+    {
+      "post_match_claim": "PSG and Roma shared the points in Paris, with Donyell Malen's penalty securing a draw for the Italians.",
+      "post_match_source_url": "https://en.as.com/soccer/psg-vs-roma-live-online-score-stats-goals-updates-champions-league-202627-f202611-n/",
+      "post_match_source_name": "AS USA (PSG 2-2 Roma live blog, Champions League 2026/27)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-25T22:08:04Z",
+      "reliability_note": "Published around full-time; search-result metadata timestamp normalized to UTC. Independent post-match corroboration of the drawn outcome."
+    },
+    {
+      "post_match_claim": "Luis Enrique insisted PSG's 2-2 draw with Roma was their 'hardest match of the season so far'.",
+      "post_match_source_url": "https://www.fotmob.com/news/1939jknp1sy661gcdg3jywbogl-luis-enrique-roma-were-psgs-toughest-match-season-so-far",
+      "post_match_source_name": "FotMob News (Luis Enrique post-match presser quotes)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-26T12:04:25Z",
+      "reliability_note": "Reports the PSG head coach's post-match press conference; indicates Roma's strength was such that even the coach rated it PSG's hardest match, supporting research_gap over pure variance."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "PSG's Champions League quest has been hit in recent weeks by ACL injuries to star forwards Khvicha Kvaratskhelia (against Barcelona) and Desire Doue (during the win over Nice on 21 November 2026), depleting the PSG attack for the Roma match.",
+      "pre_match_source_url": "https://www.bbc.com/sport/football/articles/cxnv0ed5pz23o",
+      "pre_match_published_at": "2026-10-21T11:45:03Z",
+      "decision_cutoff_at": "2026-11-25T12:02:30Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "absent"
+    },
+    {
+      "post_match_claim": "PSG's Champions League quest has been hit in recent weeks by ACL injuries to star forwards Khvicha Kvaratskhelia (against Barcelona) and Desire Doue (during the win over Nice on 21 November 2026), depleting the PSG attack for the Roma match.",
+      "pre_match_source_url": "https://ohmyfootball.com/news/3759/desire-doue-injury-what-psg-confirmed-and-how-long-he-is-out",
+      "pre_match_published_at": "2026-11-24T01:03:26Z",
+      "decision_cutoff_at": "2026-11-25T12:02:30Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "absent"
+    }
+  ],
+  "summary": "Research artifact m017@run 20261124T000013Z (cutoff 2026-11-25T12:02:30Z) predicted home win at 0.52 vs draw 0.25; outcome was draw 2-2 (per #333 envelope facts, source gamma). The research explicitly stated 'No injury or lineup data available at decision time' and its evidence[] contains only domestic form snapshots and stale Elo (Sept 2026). Both ACL absences (Kvaratskhelia confirmed 2026-10-21 by BBC; Doue injured 2026-11-21 vs Nice, reported 2026-11-24) were publicly verifiable before the decision cutoff and materially weaken the home-favorite thesis, yet were never searched (diff class 未查, original_evidence_ref absent). Lineup/rotation facts (Dembélé benched, Roma's Dybala/Malen/Cristante in reserve) only became public after the cutoff and are treated as post_decision observations, not register candidates."
+}
