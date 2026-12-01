@@ -2490,3 +2490,7 @@ main table { margin-top: 1.25rem; margin-bottom: 1.5rem; }
   border-color: var(--review);
 }
 .metric[data-health="review"] .metric__value { color: var(--review); }
+
+/* SPORTS-LAYOUT-V2: data source card selected state */
+.metric.provider-selected { outline: 3px solid rgba(59,130,246,0.75); outline-offset: 2px; background: rgba(59,130,246,0.12); }
+.metric.row-link { cursor: pointer; }

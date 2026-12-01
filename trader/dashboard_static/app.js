@@ -3858,6 +3858,37 @@ function rerenderSportsKeepScroll() {
   const pr = renderSportsData();
   if (pr && typeof pr.then === "function") pr.then(done, done); else done();
 }
+function _showObservationDetail(detail) {
+  // SPORTS-DETAIL: obs value panel
+  let panel = document.getElementById("sports-obs-detail");
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "sports-obs-detail";
+    panel.className = "event-evidence";
+    const closeBtn = document.createElement("button");
+    closeBtn.className = "command-action";
+    closeBtn.textContent = "x 关闭";
+    closeBtn.addEventListener("click", () => panel.remove());
+    panel.append(closeBtn);
+    document.querySelector("main").append(panel);
+  }
+  let valueText = "";
+  if (detail.value_json) {
+    try { valueText = JSON.stringify(JSON.parse(detail.value_json), null, 2); }
+    catch (e) { valueText = String(detail.value_json); }
+  }
+  const hdr = "provider=" + detail.provider + " feature=" + detail.feature_key + " entity=" + detail.entity_type + ":" + detail.entity_id;
+  const meta = detail.observed_at + " | " + detail.fetched_at + " | " + detail.source_status;
+  const code = document.createElement("pre");
+  code.className = "value-block";
+  code.style.whiteSpace = "pre-wrap";
+  code.style.fontSize = "12px";
+  code.textContent = hdr + String.fromCharCode(10) + meta + String.fromCharCode(10,10) + valueText;
+  panel.querySelectorAll("pre.value-block").forEach((n) => n.remove());
+  panel.append(code);
+  panel.scrollIntoView({ block: "center" });
+}
+
 function _providerCodeFromLabel(label) {
   // 中文/英文卡片标签 -> provider 代码
   const l = (label || "").toLowerCase();
@@ -3911,13 +3942,18 @@ async function renderSportsData() {
       node("div", {
         className: "page-stack",
         children: [
+          // SPORTS-LAYOUT-V2: 数据源指标+采集明细相邻成组；赛程指标+赛程表相邻成组
           sectionHeading(
-            "数据源健康",
-            `共 ${summary.providers.length} 个 provider · 快照 ${beijingTime(summary.generated_at)} · 最长断供 ${stalest ? stalenessLabel(stalest.staleness_days) : "—"}`,
+            "数据源健康 · 采集明细",
+            `共 ${summary.providers.length} 个数据源 · 快照 ${beijingTime(summary.generated_at)} · 点卡片按数据源过滤明细${sportsProviderFilter ? " · 当前过滤: " + sportsProviderFilter : ""}`,
           ),
           providerGrid(summary.providers),
+          sectionHeading("采集明细", `最近 ${observations.count} 条观测（共 ${(observations.total || 0).toLocaleString()} 条）${sportsProviderFilter ? " · " + sportsProviderFilter + " 过滤" : ""} · 点行看采集值`),
+          sportsObservationsTable(observations.observations || []),
+          // SPORTS-PAGINATED: observations 翻页
+          sportsPager("observations", observations, rerenderSportsKeepScroll, sportsObservationsPage),
           sectionHeading(
-            "赛程与待归一",
+            "赛程资产",
             `fixtures 总数 ${summary.fixtures.total.toLocaleString()}（近30天 +${summary.fixtures.delta_30d}）· 待归一队伍 ${summary.provider_team_pending}（provider_team_pending）`,
           ),
           node("div", {
@@ -3933,13 +3969,27 @@ async function renderSportsData() {
           sportsFixturesTable(fixtures.fixtures),
           // SPORTS-PAGINATED: fixtures 翻页
           sportsPager("fixtures", fixtures, rerenderSportsKeepScroll, sportsFixturesPage),
-          sectionHeading("采集明细", `最近 ${observations.count} 条观测（共 ${(observations.total || 0).toLocaleString()} 条）${sportsProviderFilter ? " · " + sportsProviderFilter + " 过滤" : ""}`),
-          sportsObservationsTable(observations.observations || []),
-          // SPORTS-PAGINATED: observations 翻页
-          sportsPager("observations", observations, rerenderSportsKeepScroll, sportsObservationsPage),
         ],
       }),
     );
+    // SPORTS-DETAIL: obs row click -> detail panel
+    const obsTables = [...app.querySelectorAll("table")].filter((t) => (t.querySelector("caption") || {}).textContent === "采集观测明细表");
+    for (const ot of obsTables) {
+      const trs = [...ot.querySelectorAll("tbody tr")];
+      const obsData = observations.observations || [];
+      trs.forEach((tr, i) => {
+        const o = obsData[i];
+        if (!o || !o.id) return;
+        tr.classList.add("row-link");
+        tr.addEventListener("click", async (event) => {
+          if (event.target.closest("button, a, details")) return;
+          try {
+            const detail = await api("/api/football/observation/" + o.id, activeRequest.signal);
+            _showObservationDetail(detail);
+          } catch (e) { /* fail-soft */ }
+        });
+      });
+    }
     // SPORTS-PROVIDER-FILTER: 数据源卡片点击过滤（首块 metric-grid 为 provider 卡片区）
     const grids = app.querySelectorAll(".metric-grid");
     const providerGridEl = grids[0];
@@ -3951,6 +4001,7 @@ async function renderSportsData() {
         const code = _providerCodeFromLabel(provName);
         if (!code) continue;
         card.classList.add("row-link");
+        if (sportsProviderFilter === code) card.classList.add("provider-selected");
         card.addEventListener("click", () => {
           sportsProviderFilter = sportsProviderFilter === code ? null : code;
           sportsObservationsPage.offset = 0;

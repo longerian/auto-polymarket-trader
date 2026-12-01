@@ -219,7 +219,7 @@ class FootballDashboardStore:
         params = p + [max(1, min(limit, 200)), max(0, offset)]
         rows = self.conn.execute(
             f"""
-            SELECT provider, entity_type, entity_id,
+            SELECT id, provider, entity_type, entity_id,
                    observed_at, fetched_at, feature_key
             FROM feature_observations
             {where}
@@ -230,6 +230,7 @@ class FootballDashboardStore:
         ).fetchall()
         items = [
             {
+                "id": row["id"],
                 "provider": row["provider"],
                 "entity_type": row["entity_type"],
                 "entity_id": row["entity_id"],
@@ -246,6 +247,34 @@ class FootballDashboardStore:
             "offset": max(0, offset),
             "limit": limit,
         }
+
+    def football_observation_detail(self, observation_id: int) -> dict[str, Any]:
+        """i597-c: single observation record with its raw collected value."""
+        row = self.conn.execute(
+            """SELECT id, entity_type, entity_id, feature_key, observed_at,
+                      provider, provider_entity_id, fetched_at, provider_updated_at,
+                      source_status, raw_payload_hash, value_json
+               FROM feature_observations WHERE id = ?""",
+            (int(observation_id),),
+        ).fetchone()
+        if row is None:
+            return {"found": False, "id": observation_id}
+        return {
+            "found": True,
+            "id": row["id"],
+            "entity_type": row["entity_type"],
+            "entity_id": row["entity_id"],
+            "feature_key": row["feature_key"],
+            "observed_at": row["observed_at"],
+            "provider": row["provider"],
+            "provider_entity_id": row["provider_entity_id"],
+            "fetched_at": row["fetched_at"],
+            "provider_updated_at": row["provider_updated_at"],
+            "source_status": row["source_status"],
+            "raw_payload_hash": row["raw_payload_hash"],
+            "value_json": row["value_json"],
+        }
+
 
 def _days(n: int) -> object:
     from datetime import timedelta
