@@ -144,24 +144,36 @@ class FootballDashboardStore:
         league: str | None = None,
         limit: int = 20,
         offset: int = 0,
+        played: bool = False,
     ) -> dict[str, Any]:
-        """Sample fixtures (most recent kickoffs first) with xG flag."""
+        """Sample fixtures (most recent kickoffs first) with xG flag.
+
+        i597-c: played=True 只看已完赛（kickoff_at <= 当前时间），避免远期
+        未开赛比赛占满首页（按 kickoff DESC 时 2027 年 5 月的赛程排最前）。
+        """
         # i597-b: offset/limit 分页 + 总数"""
+        now_iso = datetime.now(UTC).isoformat(timespec="seconds")
+        conds: list[str] = []
+        cparams: list[Any] = []
+        if league:
+            conds.append("c.name LIKE ?")
+            cparams.append(f"%{league}%")
+        if played:
+            conds.append("f.kickoff_at <= ?")
+            cparams.append(now_iso)
+        cond_sql = ("WHERE " + " AND ".join(conds)) if conds else ""
         total = self.conn.execute(
             f"""
             SELECT COUNT(*)
             FROM fixtures f
             JOIN competitions c ON c.canonical_competition_id = f.competition_id
-            {"WHERE c.name LIKE ?" if league else ""}
+            {cond_sql}
             """,
-            ([f"%{league}%"] if league else []),
+            cparams,
         ).fetchone()[0]
         # (total query intentionally has no LIMIT/OFFSET bindings)
-        params: list[Any] = []
-        where = ""
-        if league:
-            where = "WHERE c.name LIKE ?"
-            params.append(f"%{league}%")
+        params: list[Any] = list(cparams)
+        where = cond_sql
         params.extend([limit, max(0, offset)])
         rows = self.conn.execute(
             f"""

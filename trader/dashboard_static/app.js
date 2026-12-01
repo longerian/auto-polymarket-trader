@@ -151,6 +151,7 @@ let predictionPageState = { offset: 0, limit: 50 };
 let sportsFixturesPage = { offset: 0, limit: 20 };
 let sportsObservationsPage = { offset: 0, limit: 50 };
 let sportsProviderFilter = null; // SPORTS-PROVIDER-FILTER: 点数据源卡片过滤采集明细
+let sportsPlayedOnly = true; // FIXTURE-PLAYED-FILTER: 赛程默认只看已完赛（kickoff 已过），可切回全部
 let predictionLeagueFilter = null; // 联赛下钻过滤（null = 全部）
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
@@ -3992,7 +3993,7 @@ async function renderSportsData() {
   try {
     const [summary, fixtures, observations] = await Promise.all([
       api("/api/football/summary", activeRequest.signal),
-      api(`/api/football/fixtures?limit=${sportsFixturesPage.limit}&offset=${sportsFixturesPage.offset}`, activeRequest.signal),
+      api(`/api/football/fixtures?limit=${sportsFixturesPage.limit}&offset=${sportsFixturesPage.offset}${sportsPlayedOnly ? "&played=1" : ""}`, activeRequest.signal),
       api(`/api/football/observations?limit=${sportsObservationsPage.limit}&offset=${sportsObservationsPage.offset}${sportsProviderFilter ? "&provider=" + encodeURIComponent(sportsProviderFilter) : ""}`, activeRequest.signal),
     ]);
     const stalest = [...summary.providers].sort(
@@ -4025,7 +4026,20 @@ async function renderSportsData() {
               metric("最长断供", stalest ? stalenessLabel(stalest.staleness_days) : "—", stalest ? `provider: ${stalest.provider}` : "", stalest ? stalest.health : "unknown"),
             ],
           }),
-          sectionHeading("赛程抽样", `最近开球的 ${fixtures.count} 场（xG 列为 Understat 覆盖状态）`),
+          sectionHeading(
+            "赛程抽样",
+            `最近开球的 ${fixtures.count} 场（xG 列为 Understat 覆盖状态）· 已完赛过滤: ${sportsPlayedOnly ? "开" : "关"}`,
+          ),
+          node("div", {
+            className: "command-toolbar",
+            children: [
+              node("button", {
+                className: "command-action",
+                text: sportsPlayedOnly ? "显示未开赛（当前只看已完赛）" : "只看已完赛（当前显示全部）",
+                attrs: { type: "button" },
+              }),
+            ],
+          }),
           sportsFixturesTable(fixtures.fixtures),
           // SPORTS-PAGINATED: fixtures 翻页
           sportsPager("fixtures", fixtures, rerenderSportsKeepScroll, sportsFixturesPage),
@@ -4033,6 +4047,16 @@ async function renderSportsData() {
       }),
     );
     // FIXTURE-ROW-DETAIL: 赛程行点击 -> 侧边抽屉看该场关联的全部采集数据
+    // FIXTURE-PLAYED-FILTER: 切换已完赛/全部并重置到第一页
+    for (const btn of app.querySelectorAll("button")) {
+      if (btn.textContent.startsWith("显示未开赛") || btn.textContent.startsWith("只看已完赛")) {
+        btn.addEventListener("click", () => {
+          sportsPlayedOnly = !sportsPlayedOnly;
+          sportsFixturesPage.offset = 0;
+          rerenderSportsKeepScroll();
+        });
+      }
+    }
     const fxTables = [...app.querySelectorAll("table")].filter((t) => (t.querySelector("caption") || {}).textContent === "足球数据资产赛程抽样表");
     for (const ft of fxTables) {
       const trs = [...ft.querySelectorAll("tbody tr")];

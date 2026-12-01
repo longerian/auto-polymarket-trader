@@ -275,8 +275,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
             params, "limit", 20, minimum=1, maximum=200
         )
         offset = self._int_query(params, "offset", 0, minimum=0)
+        played_raw = params.get("played", [None])[0]
+        played = played_raw == "1" if played_raw is not None else False
         return store.football_fixtures(
-            league=league if league else None, limit=limit, offset=offset
+            league=league if league else None,
+            limit=limit,
+            offset=offset,
+            played=played,
         )
 
     def _football_observations(self) -> dict[str, Any]:

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import http.client
 import json
+import os
 import sqlite3
 import threading
 from contextlib import contextmanager
@@ -198,8 +199,10 @@ def _request(server, method: str, path: str):
 
 
 @pytest.fixture
-def running_football_dashboard(tmp_path):
-    with _running(_trader_db(tmp_path), _football_db(tmp_path)) as server:
+def running_football_dashboard(tmp_path, monkeypatch):
+    fb = _football_db(tmp_path)
+    monkeypatch.setenv("AUTO_POLYMARKET_FOOTBALL_DB_PATH", str(fb))
+    with _running(_trader_db(tmp_path), fb) as server:
         yield server
 
 
@@ -246,6 +249,38 @@ def test_football_fixtures_sample_shape(running_football_dashboard):
     assert fixture["kickoff_at"].startswith("2026-11-29")
     # the sample fixture has an understat observation -> xG covered
     assert fixture["has_xg"] is True
+
+
+def test_football_fixtures_played_filter(running_football_dashboard):
+    # i597-c: played=1 只返回 kickoff 已过的赛程，远期未开赛比赛被过滤掉。
+    # 未来比赛放在 2099 年，与 store 侧 datetime.now() 比较必然未开赛。
+    import sqlite3 as _sq
+    
+    fb = os.environ.get("AUTO_POLYMARKET_FOOTBALL_DB_PATH")
+    assert fb, "football db env not set"
+    conn = _sq.connect(fb)
+    conn.execute(
+        "INSERT INTO fixtures VALUES ("
+        "'fx-eng-1-2099-arsenal-vs-future', 'eng-1', "
+        "'2099-05-01T15:00:00+00:00', 'arsenal', 'chelsea', '2099-99', "
+        "'occ-2', 'football-data', '998', '2026-11-28T01:00:00+00:00', "
+        "'2026-11-28T01:00:00+00:00', 'exact')"
+    )
+    conn.commit()
+    conn.close()
+
+    status, body = _request(running_football_dashboard, "GET", "/api/football/fixtures?played=1")
+    assert status == 200
+    payload = json.loads(body)
+    ids = [f["fixture_id"] for f in payload["fixtures"]]
+    assert "fx-eng-1-2099-arsenal-vs-future" not in ids
+    assert "fx-eng-1-2026-27-arsenal-vs-chelsea" in ids
+
+    # 不传 played -> 全部返回
+    status, body = _request(running_football_dashboard, "GET", "/api/football/fixtures")
+    assert status == 200
+    ids_all = [f["fixture_id"] for f in json.loads(body)["fixtures"]]
+    assert "fx-eng-1-2099-arsenal-vs-future" in ids_all
 
 
 def test_football_fixtures_league_filter(running_football_dashboard):
