@@ -14656,6 +14656,11 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.application.sidecar_child_routed_task_projection",
         "trader.application.sidecar_prepare_evidence_lineage",
         "trader.agents.routing",
+        # The one additive V3-06R module, called only inside the same
+        # combined child-registration fixture branch: the unchanged
+        # read-only c5d1 dispatch-intent boundary proof entry the V3-06R
+        # step invokes over the branch's exact genuine proof handles.
+        "trader.application.sidecar_child_dispatch_intent_boundary",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14958,6 +14963,12 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         "trader.application.sidecar_prepare_evidence_lineage",
         "trader.agents.routing",
     }
+    # The one additive V3-06R module path joins the same closed set:
+    # the unchanged read-only c5d1 dispatch-intent boundary proof
+    # entry.
+    new_06r_modules = {
+        "trader.application.sidecar_child_dispatch_intent_boundary",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
@@ -14970,6 +14981,7 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         | new_06o_modules
         | new_06p_modules
         | new_06q_modules
+        | new_06r_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
@@ -21594,7 +21606,7 @@ async def _main():
                     await publication_flow_run.state.result()
                 )
                 expected_result_length = (
-                    17
+                    18
                     if mode == "provider-completion-child-registration"
                     else 6
                 )
@@ -21738,6 +21750,7 @@ async def _main():
                         start_replay_classification,
                         projection_classification,
                         sibling_rejection_classification,
+                        dispatch_intent_boundary_classification,
                     ) = publication_result[6:]
                     if (
                         registration_classification != "registered"
@@ -21749,6 +21762,7 @@ async def _main():
                         or start_replay_classification != "exact_replay"
                         or projection_classification != "projected"
                         or sibling_rejection_classification != "rejected"
+                        or dispatch_intent_boundary_classification != "proved"
                         or not first_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or not second_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or len(first_child_id) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
@@ -21778,6 +21792,9 @@ async def _main():
                         "projection_classification": projection_classification,
                         "sibling_rejection_classification": (
                             sibling_rejection_classification
+                        ),
+                        "dispatch_intent_boundary_classification": (
+                            dispatch_intent_boundary_classification
                         ),
                     }
             if mode == "provider-outcome":
@@ -25378,6 +25395,7 @@ def _run_v3_06a_typed_port_scenario(
                 "start_replay_classification",
                 "projection_classification",
                 "sibling_rejection_classification",
+                "dispatch_intent_boundary_classification",
             }
             assert registration_summary["registration_classification"] == ("registered")
             assert registration_summary["replay_classification"] == ("exact_replay")
@@ -25390,6 +25408,12 @@ def _run_v3_06a_typed_port_scenario(
             assert registration_summary["projection_classification"] == "projected"
             assert registration_summary["sibling_rejection_classification"] == (
                 "rejected"
+            )
+            # The additive V3-06R fixed dispatch-intent boundary
+            # classification: the read-only proof proved the selected
+            # RUNNING child and named the one missing trusted binding.
+            assert registration_summary["dispatch_intent_boundary_classification"] == (
+                "proved"
             )
             assert (
                 registration_summary["first_child_job_id"]
@@ -28962,6 +28986,25 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
     binding, checkpoint, sequence-5, or evidence writes and no parent
     progression, while the routed task, proofs, refs, and route values
     never leave the task process.
+    The additive V3-06R branch then invokes
+    the existing public read-only c5d1 dispatch-intent boundary proof
+    entry inside the same task process with its six existing proof
+    handles only (the open isolated store, the explicit initialized
+    publication root, the genuine completion, the exact parent DomainJob,
+    the exact policy result, and the selected RUNNING child id): the
+    selected source, anchored event count, current route/profile, and
+    live synthetic lease are proven observable in-process — with the
+    boundary clock pinned strictly inside the durable synthetic lease
+    through the module-private canonical-time seam technique and the
+    real seam restored — and the proof carries the fixed blocked report
+    and the one frozen missing-binding member, because the exact
+    persisted trusted profile-evidence source remains undecided and is
+    never simulated. The proof is a read-only report only: complete-row
+    before/after snapshots prove no evidence, job, event, binding,
+    checkpoint, sequence-5, or parent/child state mutation, the port
+    and provider counters prove no extra provider/transport/runtime
+    invocation, and only one fixed classification crosses the Prefect
+    result boundary.
     One separate read-only SQLite
     subprocess independently re-reads the two ordered child bindings
     and the selected child's claim/start chain plus its unchanged sibling.
@@ -29019,6 +29062,7 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
             "start_replay_classification",
             "projection_classification",
             "sibling_rejection_classification",
+            "dispatch_intent_boundary_classification",
         }
         assert observation["registration_classification"] == "registered"
         assert observation["replay_classification"] == "exact_replay"
@@ -29035,6 +29079,14 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
         # independent reader below.
         assert observation["projection_classification"] == "projected"
         assert observation["sibling_rejection_classification"] == "rejected"
+        # The additive V3-06R fixed dispatch-intent boundary
+        # classification: the read-only proof proved the selected
+        # RUNNING child's available bindings and named the one frozen
+        # missing trusted binding with zero durable writes and no extra
+        # provider/transport/runtime invocation, proven inside the
+        # fixture branch and re-proven by the strict independent reader
+        # below.
+        assert observation["dispatch_intent_boundary_classification"] == "proved"
         assert observation["first_child_job_id"] != observation["second_child_job_id"]
         strict = _v3_06o_strict_registration_read(
             db_path=v3_db_path,

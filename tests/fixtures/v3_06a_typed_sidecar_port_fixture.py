@@ -5334,6 +5334,166 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                             "durable job, event, binding, checkpoint, or "
                             "evidence fact"
                         ) from None
+                    # V3-06R: one additive read-only dispatch-intent
+                    # boundary proof branch inside this exact run. The
+                    # existing public C5D1 entry is invoked with its
+                    # six existing proof handles only — this same open
+                    # isolated store, the same explicit initialized
+                    # publication root, the exact genuine completion,
+                    # its exact durable parent DomainJob, the exact
+                    # d4c1-derived policy result of this run, and the
+                    # selected truly RUNNING child's explicit job id —
+                    # never a profile, evidence, source, verifier,
+                    # token, fingerprint, or clock argument. The
+                    # proof's own current-time boundary is pinned
+                    # strictly inside the selected child's durable
+                    # synthetic lease through the focused c5d1 seam
+                    # suite's existing module-private canonical-time
+                    # freeze, and the real seam is restored immediately
+                    # after the one call: no system time and no
+                    # production clock is ever altered. The redacted
+                    # proof, its lease instant, route fingerprint,
+                    # profile id, and every route/task detail stay
+                    # inside this task process; the run's Prefect
+                    # result gains only the one fixed classification
+                    # below. The proof is a read-only report only — no
+                    # INTENT, no pre-call marker, no outcome or result
+                    # handling, and no dispatch, authorize, provider,
+                    # transport, or runtime call exists here — and the
+                    # exact persisted trusted profile-evidence source
+                    # remains undecided and is never simulated.
+                    # The freeze delta below is bound through a
+                    # branch-local alias on purpose: this same port
+                    # function's 06M branch binds ``timedelta`` as a
+                    # function-local import, so a bare-``timedelta``
+                    # closure in this branch would capture that sibling
+                    # branch's unassigned cell, and the raising seam
+                    # read would normalize into the proof's fixed
+                    # boundary-clock rejection.
+                    from datetime import timedelta as _boundary_timedelta
+
+                    from trader.application.sidecar_child_dispatch_intent_boundary import (  # noqa: E501
+                        SIDECAR_DISPATCH_INTENT_BLOCKED_TEXT,
+                        SidecarDispatchIntentMissingBinding,
+                        prove_started_sidecar_child_dispatch_intent_boundary,
+                    )
+
+                    running_job = store.job_repository().get(
+                        selected_candidate.child_job_id
+                    )
+                    if (
+                        running_job is None
+                        or running_job.status.value != "running"
+                        or running_job.lease_owner is None
+                        or running_job.lease_until is None
+                    ):
+                        raise ValueError(
+                            "the V3-06R selected child is not the exact "
+                            "leased RUNNING child"
+                        ) from None
+                    frozen_missing_binding = (
+                        SidecarDispatchIntentMissingBinding.AUTHENTICATED_RUNTIME_PROFILE_EVIDENCE  # noqa: E501
+                    )
+                    boundary_port_calls = (
+                        stub_provider.spawn_calls,
+                        second_stub.spawn_calls,
+                        tuple(completion_source.calls),
+                        completion_source.append_calls,
+                        tuple(replay_source.calls),
+                        replay_source.append_calls,
+                    )
+                    boundary_baseline = _projection_state()
+                    boundary_module = sys.modules[
+                        "trader.application."
+                        "sidecar_child_dispatch_intent_boundary"
+                    ]
+                    real_current_utc_instant = (
+                        boundary_module._current_utc_instant
+                    )
+                    boundary_module._current_utc_instant = lambda: (
+                        running_job.lease_until - _boundary_timedelta(microseconds=1)
+                    )
+                    try:
+                        boundary_proof = (
+                            prove_started_sidecar_child_dispatch_intent_boundary(
+                                store,
+                                publication_root,
+                                completion_result,
+                                occurrence.parent_job,
+                                registration_policy,
+                                selected_candidate.child_job_id,
+                            )
+                        )
+                    finally:
+                        boundary_module._current_utc_instant = (
+                            real_current_utc_instant
+                        )
+                    # The selected source, anchored event count, current
+                    # route/profile, and live synthetic lease are all
+                    # observable in-process here, and the one frozen
+                    # blocked report names the exact missing trusted
+                    # binding and the two exact missing V2b interfaces.
+                    if (
+                        boundary_proof.child_job_id
+                        != selected_candidate.child_job_id
+                        or boundary_proof.occurrence_id
+                        != request["occurrence_id"]
+                        or boundary_proof.unit_ordinal
+                        != selected_candidate.unit_ordinal
+                        or boundary_proof.batch_unit_count != 2
+                        or boundary_proof.transition_event_count
+                        != projection.transition_event_count
+                        or boundary_proof.transition_event_count != 2
+                        or boundary_proof.attempt_count
+                        != running_job.attempt_count
+                        or boundary_proof.lease_held is not True
+                        or boundary_proof.lease_until
+                        != running_job.lease_until
+                        or boundary_proof.task_spec_sha256
+                        != evidence_task.task_spec_sha256
+                        or boundary_proof.route_fingerprint
+                        != current_judge_a.route_fingerprint
+                        or boundary_proof.route_fingerprint
+                        != routed.snapshot.route_fingerprint
+                        or boundary_proof.agent_profile_id
+                        != routed.snapshot.agent_profile_id
+                        or boundary_proof.missing_binding
+                        is not frozen_missing_binding
+                        or "OpenClawRuntimeProfileEvidenceSource"
+                        not in SIDECAR_DISPATCH_INTENT_BLOCKED_TEXT
+                        or "OpenClawRuntimeProfileEvidenceVerifier"
+                        not in SIDECAR_DISPATCH_INTENT_BLOCKED_TEXT
+                        or "caller-injected"
+                        not in SIDECAR_DISPATCH_INTENT_BLOCKED_TEXT
+                        or frozen_missing_binding.value
+                        != "authenticated-runtime-profile-evidence"
+                    ):
+                        raise ValueError(
+                            "the V3-06R boundary proof did not observe "
+                            "the selected child's source, anchored "
+                            "chain, route/profile identity, and live "
+                            "synthetic lease, or did not carry the one "
+                            "frozen blocked report and missing-binding "
+                            "member"
+                        ) from None
+                    if (
+                        _projection_state() != boundary_baseline
+                        or boundary_port_calls
+                        != (
+                            stub_provider.spawn_calls,
+                            second_stub.spawn_calls,
+                            tuple(completion_source.calls),
+                            completion_source.append_calls,
+                            tuple(replay_source.calls),
+                            replay_source.append_calls,
+                        )
+                    ):
+                        raise ValueError(
+                            "the V3-06R boundary proof changed any "
+                            "durable job, event, binding, checkpoint, "
+                            "or evidence fact or performed any "
+                            "additional port or provider call"
+                        ) from None
                     child_registration_observation = (
                         "registered",
                         "exact_replay",
@@ -5346,6 +5506,7 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         "exact_replay",
                         "projected",
                         "rejected",
+                        "proved",
                     )
 
                 # The publication steps add no port call through either
@@ -5357,7 +5518,12 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                 # 06Q projection step performs no write of any kind —
                 # no job, event, binding, checkpoint, sequence-5, or
                 # evidence row and no parent progression — and invokes
-                # no Agent, backend, provider, or runtime.
+                # no Agent, backend, provider, or runtime. The additive
+                # 06R boundary proof is equally zero-effect: no
+                # evidence, job, event, binding, checkpoint,
+                # sequence-5, or parent/child state mutation and no
+                # additional port, provider, transport, or runtime
+                # invocation, with the frozen time seam restored.
                 publication_readback = repository.get(
                     request["occurrence_id"]
                 )
