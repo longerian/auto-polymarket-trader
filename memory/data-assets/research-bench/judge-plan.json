@@ -214,97 +214,12 @@
       ]
     }
   ],
-  "unjudgeable": [
-    {
-      "case_id": "daily-20260911T000548Z-m003",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260911T000548Z-m009",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260911T000548Z-m017",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260911T000548Z-m022",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "edge-sized-v2:20260911T000548Z:3989249",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260911T000548Z-m003-t24-0b33a73f69c8",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260911T000548Z-m009-t24-0b33a73f69c8",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260911T000548Z-m013-t24-0b33a73f69c8",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260911T000548Z-m017-t24-0b33a73f69c8",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260911T000548Z-m022-t24-0b33a73f69c8",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260912T120522Z-m001",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260912T120522Z-m007",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260912T120522Z-m008",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260912T120522Z-m001-t24-9f07e162b3dd",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260912T120522Z-m007-t24-9f07e162b3dd",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "daily-20260912T120522Z-m008-t24-9f07e162b3dd",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "edge-sized-v2:20261016T001319Z:5263920",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "edge-sized-v2:20261021T000543Z:5436847",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "edge-sized-v2:20261021T000543Z:5470307",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "edge-sized-v2:20261022T120058Z:5533909",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    },
-    {
-      "case_id": "edge-sized-v2:20261124T000013Z:6757604",
-      "reason": "UNJUDGEABLE_NO_PRE_CUTOFF_EVIDENCE"
-    }
-  ],
+  "unjudgeable": [],
   "counts": {
     "ready": 6,
-    "unjudgeable": 21
+    "unjudgeable": 0
   },
-  "unjudgeable_deferred": 25,
+  "unjudgeable_deferred": 46,
   "identity_pinned": [],
   "identity_suppressed": [
     {
