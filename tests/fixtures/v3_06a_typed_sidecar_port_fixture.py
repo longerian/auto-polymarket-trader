@@ -5048,6 +5048,264 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                             "the V3-06P transition changed its sibling or "
                             "registration batch"
                         ) from None
+                    # V3-06Q: one synthetic-input-only read-only STARTED
+                    # child routed-task projection branch inside this
+                    # exact run. The one genuine C5B task-binding
+                    # evidence lineage is first re-proved read-only over
+                    # the same open store and the same initialized
+                    # private publication root through the existing
+                    # verifier — the same reader seam the projection
+                    # itself composes — and the unchanged C5C entry is
+                    # then called with the exact genuine completion, its
+                    # exact durable parent job, the exact d4c1-derived
+                    # policy result of this run, and the selected fixed
+                    # ordinal's explicit child job id. The returned
+                    # projection, its one factory-minted RoutedAgentTask,
+                    # every fingerprint, ref, and route value stays
+                    # inside this task process; only the two fixed
+                    # classifications below cross the Prefect result
+                    # boundary.
+                    from trader.agents.routing import (
+                        JUDGE_A_ROUTE_POLICY,
+                        RoutedAgentTask,
+                        derive_agent_route_snapshot,
+                    )
+                    from trader.application.sidecar_child_routed_task_projection import (  # noqa: E501
+                        _CHILD_NOT_RUNNING_TEXT,
+                        SidecarChildRoutedTaskProjectionRejection,
+                        SidecarStartedChildRoutedAgentTaskProjection,
+                        project_started_sidecar_child_routed_agent_task,
+                    )
+                    from trader.application.sidecar_prepare_evidence_lineage import (
+                        verify_sidecar_prepare_task_binding_evidence_lineage,
+                    )
+                    from trader.jobs import (
+                        SIDECAR_PREPARE_JUDGE_A_ROLE,
+                        derive_sidecar_prepare_route_id,
+                        sidecar_prepare_task_spec_sha256,
+                    )
+
+                    def _projection_state():
+                        return (
+                            _registration_counts(),
+                            store.conn.execute(
+                                "SELECT count(*) FROM "
+                                "daily_review_sidecar_checkpoints"
+                            ).fetchone()[0],
+                            store.conn.execute(
+                                "SELECT count(*) FROM "
+                                "daily_review_sidecar_prepare_task_"
+                                "binding_evidence"
+                            ).fetchone()[0],
+                            repository.get(request["occurrence_id"]),
+                            store.job_repository().get(
+                                selected_candidate.child_job_id
+                            ),
+                            store.job_repository().get(
+                                sibling_initial.identity.job_id
+                            ),
+                        )
+
+                    projection_baseline = _projection_state()
+                    if (
+                        projection_baseline[0]
+                        != (3, counts_before_partial[1] + 2, 2)
+                        or projection_baseline[1] != 4
+                        or projection_baseline[2] != 1
+                        or len(projection_baseline[3].checkpoints) != 4
+                    ):
+                        raise ValueError(
+                            "the V3-06Q baseline is not the exact post-START "
+                            "four-checkpoint two-child scene with one "
+                            "committed task-binding evidence batch"
+                        ) from None
+                    evidence_record = (
+                        verify_sidecar_prepare_task_binding_evidence_lineage(
+                            store,
+                            request["occurrence_id"],
+                            root=publication_root,
+                        )
+                    )
+                    evidence_task = None
+                    for task_evidence in evidence_record.evidence.tasks:
+                        if task_evidence.ordinal == selected_candidate.unit_ordinal:
+                            evidence_task = task_evidence
+                    projection = project_started_sidecar_child_routed_agent_task(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        selected_candidate.child_job_id,
+                    )
+                    routed = projection.routed_task
+                    minted = routed.task
+                    provenance = minted.expected_provenance
+                    current_judge_a = derive_agent_route_snapshot(
+                        JUDGE_A_ROUTE_POLICY
+                    )
+                    if evidence_task is None:
+                        raise ValueError(
+                            "the V3-06Q selected unit has no verified evidence task"
+                        ) from None
+                    projection_checks = (
+                        (
+                            "projection_type",
+                            type(projection)
+                            is SidecarStartedChildRoutedAgentTaskProjection,
+                        ),
+                        ("routed_task_type", type(routed) is RoutedAgentTask),
+                        (
+                            "child_id",
+                            projection.child_job_id
+                            == selected_candidate.child_job_id,
+                        ),
+                        (
+                            "occurrence_id",
+                            projection.occurrence_id == request["occurrence_id"],
+                        ),
+                        (
+                            "ordinal",
+                            projection.unit_ordinal
+                            == selected_candidate.unit_ordinal,
+                        ),
+                        ("batch_count", projection.batch_unit_count == 2),
+                        ("event_count", projection.transition_event_count == 2),
+                        ("route_snapshot", routed.snapshot == current_judge_a),
+                        (
+                            "evidence_role",
+                            evidence_task.role == SIDECAR_PREPARE_JUDGE_A_ROLE,
+                        ),
+                        (
+                            "route_fingerprint",
+                            evidence_task.route_fingerprint
+                            == current_judge_a.route_fingerprint,
+                        ),
+                        (
+                            "route_id",
+                            evidence_task.route_id
+                            == derive_sidecar_prepare_route_id(
+                                current_judge_a.route_fingerprint
+                            ),
+                        ),
+                        (
+                            "task_id",
+                            minted.identity.task_id == evidence_task.task_id,
+                        ),
+                        (
+                            "subject_id",
+                            minted.identity.subject_id == evidence_task.subject_id,
+                        ),
+                        (
+                            "task_type",
+                            minted.identity.task_type == current_judge_a.task_type,
+                        ),
+                        (
+                            "ordered_refs",
+                            tuple(
+                                (item.ref, item.sha256) for item in minted.input_refs
+                            )
+                            == tuple(
+                                (item.ref, item.sha256)
+                                for item in evidence_task.input_refs
+                            ),
+                        ),
+                        ("created_at", minted.created_at == evidence_task.created_at),
+                        (
+                            "decision_cutoff",
+                            minted.decision_cutoff
+                            == evidence_task.decision_cutoff,
+                        ),
+                        ("deadline", minted.deadline == evidence_task.deadline),
+                        (
+                            "invocation_id",
+                            provenance.invocation_id == evidence_task.invocation_id,
+                        ),
+                        (
+                            "code_revision",
+                            provenance.code_revision == evidence_task.code_revision,
+                        ),
+                        (
+                            "recomputed_digest",
+                            sidecar_prepare_task_spec_sha256(
+                                task_id=minted.identity.task_id,
+                                subject_id=minted.identity.subject_id,
+                                input_refs=tuple(
+                                    (item.ref, item.sha256)
+                                    for item in minted.input_refs
+                                ),
+                                created_at=minted.created_at,
+                                decision_cutoff=minted.decision_cutoff,
+                                deadline=minted.deadline,
+                                invocation_id=provenance.invocation_id,
+                                code_revision=provenance.code_revision,
+                                route_fingerprint=routed.snapshot.route_fingerprint,
+                            )
+                            == evidence_task.task_spec_sha256,
+                        ),
+                        (
+                            "reported_digest",
+                            projection.task_spec_sha256
+                            == evidence_task.task_spec_sha256,
+                        ),
+                        (
+                            "event_fingerprint",
+                            len(projection.event_head_fingerprint) == 64
+                            and set(projection.event_head_fingerprint)
+                            <= _LOWERCASE_HEX,
+                        ),
+                        (
+                            "source_fingerprint",
+                            len(projection.source_batch_fingerprint) == 64
+                            and set(projection.source_batch_fingerprint)
+                            <= _LOWERCASE_HEX,
+                        ),
+                    )
+                    if not all(matches for _, matches in projection_checks):
+                        raise ValueError(
+                            "the V3-06Q projection did not reproduce the "
+                            "verified task-binding evidence over the current "
+                            "judge A route identity"
+                        ) from None
+                    if _projection_state() != projection_baseline:
+                        raise ValueError(
+                            "the V3-06Q projection changed any durable job, "
+                            "event, binding, checkpoint, or evidence fact"
+                        ) from None
+                    # The still-SCHEDULED sibling through the same seam:
+                    # the one fixed-type fail-closed projection rejection
+                    # with zero writes on either side of it.
+                    try:
+                        project_started_sidecar_child_routed_agent_task(
+                            store,
+                            publication_root,
+                            completion_result,
+                            occurrence.parent_job,
+                            registration_policy,
+                            sibling_initial.identity.job_id,
+                        )
+                    except SidecarChildRoutedTaskProjectionRejection as error:
+                        if (
+                            str(error) != _CHILD_NOT_RUNNING_TEXT
+                            or error.__cause__ is not None
+                            or error.__context__ is not None
+                            or not error.__suppress_context__
+                        ):
+                            raise ValueError(
+                                "the V3-06Q scheduled-sibling rejection was "
+                                "not the fixed typed value-free outcome"
+                            ) from None
+                    else:
+                        raise ValueError(
+                            "the V3-06Q scheduled-sibling projection "
+                            "unexpectedly succeeded"
+                        ) from None
+                    if _projection_state() != projection_baseline:
+                        raise ValueError(
+                            "the V3-06Q sibling rejection changed any "
+                            "durable job, event, binding, checkpoint, or "
+                            "evidence fact"
+                        ) from None
                     child_registration_observation = (
                         "registered",
                         "exact_replay",
@@ -5058,6 +5316,8 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         "rejected",
                         "started",
                         "exact_replay",
+                        "projected",
+                        "rejected",
                     )
 
                 # The publication steps add no port call through either
@@ -5065,7 +5325,11 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                 # four-row prefix, committed sequence-4 record, and
                 # parent facts stay unchanged. The combined 06O/06P path
                 # has only the fixed selected child's claim and START;
-                # it adds no sequence-5 parent effect.
+                # it adds no sequence-5 parent effect. The additive
+                # 06Q projection step performs no write of any kind —
+                # no job, event, binding, checkpoint, sequence-5, or
+                # evidence row and no parent progression — and invokes
+                # no Agent, backend, provider, or runtime.
                 publication_readback = repository.get(
                     request["occurrence_id"]
                 )

@@ -14222,9 +14222,14 @@ def _v3_06a_allowed_repo_open(path: str) -> bool:
       c3b proof module ``sidecar_prepare_effect_proof.py`` (the
       rejection row's executor-side classification observation
       unpickles the fixed typed rejection, importing its class module;
-      the fresh V3 reader never opens it), plus the import machinery's
-      own directory handles for that package and stale bytecode beside
-      those modules;
+      the fresh V3 reader never opens it), plus — additively since
+      V3-06Q — the exact d4c5b evidence-publication module
+      ``sidecar_prepare_evidence_publication.py`` (the combined
+      child-registration scenario's seed accepts its manifest and
+      genuine task-binding evidence batch atomically through that real
+      service in the same audited executor process), plus the import
+      machinery's own directory handles for that package and stale
+      bytecode beside those modules;
     - ``trader/dbpaths.py`` (imported by ``trader.persistence.store``)
       plus stale bytecode beside it;
     - the one 06A test-only entrypoint fixture module.
@@ -14327,6 +14332,11 @@ def _v3_06a_allowed_repo_open(path: str) -> bool:
         "sidecar_child_input_content",
         "sidecar_child_input_content_root",
         "sidecar_child_input_publication",
+        # The one additive V3-06Q executor-open module: the real d4c5b
+        # evidence publication service the combined scenario's
+        # pre-schedule manifest seed accepts through, so the run's
+        # c5b lineage is provable without any later backfill.
+        "sidecar_prepare_evidence_publication",
     ):
         if relative == os.path.join(
             application_root, allowed_application_module + ".py"
@@ -14443,6 +14453,9 @@ def test_v3_06a_repo_open_allowlist_is_exact() -> None:
         ),
         os.path.join(
             "trader", "application", "sidecar_child_input_publication.py"
+        ),
+        os.path.join(
+            "trader", "application", "sidecar_prepare_evidence_publication.py"
         ),
         os.path.join(
             "trader",
@@ -14633,6 +14646,16 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.application.sidecar_child_start",
         "trader.persistence.sidecar_child_claim_store",
         "trader.persistence.sidecar_child_start_store",
+        # The three additive V3-06Q modules, called only inside the
+        # combined child-registration fixture branch: the unchanged
+        # read-only c5c STARTED-child routed-task projection entry, the
+        # existing read-only c5b task-binding evidence lineage verifier
+        # that branch re-proves the source with, and the frozen central
+        # V2a routing registry whose current Judge A snapshot the
+        # projection's factory identity is compared against.
+        "trader.application.sidecar_child_routed_task_projection",
+        "trader.application.sidecar_prepare_evidence_lineage",
+        "trader.agents.routing",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14927,6 +14950,14 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         "trader.persistence.sidecar_child_claim_store",
         "trader.persistence.sidecar_child_start_store",
     }
+    # The three additive V3-06Q module paths join the same closed set:
+    # the unchanged c5c projection entry, the existing c5b lineage
+    # verifier, and the central V2a routing registry.
+    new_06q_modules = {
+        "trader.application.sidecar_child_routed_task_projection",
+        "trader.application.sidecar_prepare_evidence_lineage",
+        "trader.agents.routing",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
@@ -14938,6 +14969,7 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         | new_06n_modules
         | new_06o_modules
         | new_06p_modules
+        | new_06q_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
@@ -19386,9 +19418,29 @@ def _v3_setup_fixture():
                         code_revision=_V3_06C_SEED_CODE_REVISION,
                     )
                 )
-                SidecarPreparePersistenceService(repository).persist_prepare(
-                    seeded_result
-                )
+                if mode == "provider-completion-child-registration":
+                    # The additive V3-06Q seed edge: the combined
+                    # child-registration scenario's committed manifest
+                    # joins its complete genuine c5b task-binding
+                    # evidence batch atomically at first acceptance —
+                    # the exact same genuine c2a assembly result's own
+                    # captured evidence batch through the existing real
+                    # d4c5b publication service, never a backfill — so
+                    # the run's read-only STARTED-child projection
+                    # branch can re-prove the source lineage. Every
+                    # other mode keeps the unchanged manifest-only
+                    # acceptance untouched.
+                    from trader.application import (
+                        sidecar_prepare_evidence_publication as _publication,
+                    )
+
+                    _publication.SidecarPrepareEvidencePublicationService(
+                        repository
+                    ).publish_prepare_with_task_binding_evidence(seeded_result)
+                else:
+                    SidecarPreparePersistenceService(
+                        repository
+                    ).persist_prepare(seeded_result)
     finally:
         store.close()
 
@@ -21527,7 +21579,7 @@ async def _main():
                     await publication_flow_run.state.result()
                 )
                 expected_result_length = (
-                    15
+                    17
                     if mode == "provider-completion-child-registration"
                     else 6
                 )
@@ -21669,6 +21721,8 @@ async def _main():
                         rejected_start_classification,
                         start_classification,
                         start_replay_classification,
+                        projection_classification,
+                        sibling_rejection_classification,
                     ) = publication_result[6:]
                     if (
                         registration_classification != "registered"
@@ -21678,6 +21732,8 @@ async def _main():
                         or rejected_start_classification != "rejected"
                         or start_classification != "started"
                         or start_replay_classification != "exact_replay"
+                        or projection_classification != "projected"
+                        or sibling_rejection_classification != "rejected"
                         or not first_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or not second_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or len(first_child_id) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
@@ -21704,6 +21760,10 @@ async def _main():
                         "rejected_start_classification": rejected_start_classification,
                         "start_classification": start_classification,
                         "start_replay_classification": start_replay_classification,
+                        "projection_classification": projection_classification,
+                        "sibling_rejection_classification": (
+                            sibling_rejection_classification
+                        ),
                     }
             if mode == "provider-outcome":
                 # The one V3-06G operational observation window over the
@@ -22355,6 +22415,12 @@ def _table_counts():
                 # this count and prove it exactly zero (no mode of
                 # this scenario family ever binds a child).
                 "daily_review_sidecar_child_job_bindings",
+                # The c5b task-binding evidence table joins the set for
+                # the V3-06Q zero-effect proof: exactly one row — the
+                # batch committed atomically with the combined
+                # child-registration scenario's seeded manifest — and
+                # zero everywhere else.
+                "daily_review_sidecar_prepare_task_binding_evidence",
             )
         }
     finally:
@@ -25295,6 +25361,8 @@ def _run_v3_06a_typed_port_scenario(
                 "rejected_start_classification",
                 "start_classification",
                 "start_replay_classification",
+                "projection_classification",
+                "sibling_rejection_classification",
             }
             assert registration_summary["registration_classification"] == ("registered")
             assert registration_summary["replay_classification"] == ("exact_replay")
@@ -25303,6 +25371,11 @@ def _run_v3_06a_typed_port_scenario(
             assert registration_summary["rejected_start_classification"] == "rejected"
             assert registration_summary["start_classification"] == "started"
             assert registration_summary["start_replay_classification"] == "exact_replay"
+            # The additive V3-06Q fixed projection classifications.
+            assert registration_summary["projection_classification"] == "projected"
+            assert registration_summary["sibling_rejection_classification"] == (
+                "rejected"
+            )
             assert (
                 registration_summary["first_child_job_id"]
                 != (registration_summary["second_child_job_id"])
@@ -26256,6 +26329,14 @@ def _run_v3_06a_typed_port_scenario(
     assert v3_reader_payload["table_counts_before"][
         "daily_review_sidecar_child_job_bindings"
     ] == (2 if mode == _V3_06O_SCENARIO_MODE else 0)
+    # The V3-06Q reader-side zero-binding-write proof: the one c5b
+    # task-binding evidence batch committed atomically with the seeded
+    # manifest of the combined child-registration scenario survives the
+    # run's projection and its scheduled-sibling rejection as exactly
+    # one row, and no other mode of this family ever commits one.
+    assert v3_reader_payload["table_counts_before"][
+        "daily_review_sidecar_prepare_task_binding_evidence"
+    ] == (1 if mode == _V3_06O_SCENARIO_MODE else 0)
     assert v3_reader_payload["socket_events"] == []
     assert v3_reader_payload["credential_names_scrubbed"] == []
     _v3_06a_assert_allowed_repo_opens(v3_reader_payload["repo_opens"])
@@ -28853,6 +28934,19 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
     sequence-4 checkpoint stay byte-for-byte unchanged for the
     independent strict readers; only the fixed selected child has
     one claim and one START event, with no sequence-5 parent effect.
+    The additive V3-06Q projection branch inside the same run first
+    commits the genuine c5b task-binding evidence batch atomically with
+    the seeded manifest (never a backfill), then calls the unchanged
+    read-only c5c STARTED-child projection entry over the exact genuine
+    completion, parent job, d4c1 policy result, isolated store, and
+    initialized publication root: the one current START projects to
+    exactly one factory-minted routed task reproducing every verified
+    business field over the unchanged current Judge A route identity,
+    and the still-SCHEDULED sibling through the same seam rejects with
+    the one fixed typed value-free failure — both with zero job, event,
+    binding, checkpoint, sequence-5, or evidence writes and no parent
+    progression, while the routed task, proofs, refs, and route values
+    never leave the task process.
     One separate read-only SQLite
     subprocess independently re-reads the two ordered child bindings
     and the selected child's claim/start chain plus its unchanged sibling.
@@ -28908,6 +29002,8 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
             "rejected_start_classification",
             "start_classification",
             "start_replay_classification",
+            "projection_classification",
+            "sibling_rejection_classification",
         }
         assert observation["registration_classification"] == "registered"
         assert observation["replay_classification"] == "exact_replay"
@@ -28916,6 +29012,14 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
         assert observation["rejected_start_classification"] == "rejected"
         assert observation["start_classification"] == "started"
         assert observation["start_replay_classification"] == "exact_replay"
+        # The additive V3-06Q fixed projection classifications: the one
+        # real current START projected to exactly one factory-minted
+        # routed task, and the still-SCHEDULED sibling through the same
+        # seam rejected fail-closed — both with zero durable writes,
+        # proven inside the fixture branch and re-proven by the strict
+        # independent reader below.
+        assert observation["projection_classification"] == "projected"
+        assert observation["sibling_rejection_classification"] == "rejected"
         assert observation["first_child_job_id"] != observation["second_child_job_id"]
         strict = _v3_06o_strict_registration_read(
             db_path=v3_db_path,
@@ -28925,7 +29029,7 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
                 observation["second_child_job_id"],
             ),
         )
-        assert strict["counts"] == [3, 4, 2]
+        assert strict["counts"] == [3, 4, 2, 4, 1]
     finally:
         if cleanup_proof.root_released:
             _remove_two_process_state_root(state_root)
@@ -28982,9 +29086,16 @@ try:
             conn.execute(
                 "SELECT count(*) FROM daily_review_sidecar_child_job_bindings"
             ).fetchone()[0],
+            conn.execute(
+                "SELECT count(*) FROM daily_review_sidecar_checkpoints"
+            ).fetchone()[0],
+            conn.execute(
+                "SELECT count(*) FROM "
+                "daily_review_sidecar_prepare_task_binding_evidence"
+            ).fetchone()[0],
         )
     before = counts()
-    if before != (3, 4, 2):
+    if before != (3, 4, 2, 4, 1):
         raise SystemExit("invalid child transition counts")
     rows = conn.execute(
         "SELECT * FROM daily_review_sidecar_child_job_bindings "
@@ -29195,6 +29306,8 @@ try:
         "registered_at": registered_at,
         "selected_events": ["claimed", "started"],
         "sibling_events": 0,
+        "checkpoint_count": after[3],
+        "evidence_count": after[4],
         "counts": list(after),
     }, sort_keys=True))
 finally:
@@ -29220,6 +29333,8 @@ finally:
         "registered_at",
         "selected_events",
         "sibling_events",
+        "checkpoint_count",
+        "evidence_count",
         "counts",
     }
     assert result["ordinals"] == [1, 2]
@@ -29227,7 +29342,13 @@ finally:
     assert len(result["binding_ids"]) == 2
     assert result["selected_events"] == ["claimed", "started"]
     assert result["sibling_events"] == 0
-    assert result["counts"] == [3, 4, 2]
+    # The V3-06Q reader-side zero-effect observations: the complete
+    # four-checkpoint prefix (no sequence-5 append) and the exactly one
+    # committed c5b task-binding evidence row both survive the run's
+    # projection and its scheduled-sibling rejection untouched.
+    assert result["checkpoint_count"] == 4
+    assert result["evidence_count"] == 1
+    assert result["counts"] == [3, 4, 2, 4, 1]
     return result
 
 
