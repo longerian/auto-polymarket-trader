@@ -276,6 +276,56 @@ class FootballDashboardStore:
         }
 
 
+    def football_fixture_detail(self, fixture_id: str) -> dict[str, Any]:
+        """i597-d: all collected observations linked to one fixture (V1S saturation view)."""
+        fx = self.conn.execute(
+            """SELECT canonical_fixture_id, kickoff_at, season, home_team_id, away_team_id
+               FROM fixtures WHERE canonical_fixture_id = ?""",
+            (fixture_id,),
+        ).fetchone()
+        if fx is None:
+            return {"found": False, "fixture_id": fixture_id}
+        team_ids = [fx["home_team_id"], fx["away_team_id"]]
+        rows = self.conn.execute(
+            """SELECT id, entity_type, entity_id, feature_key, observed_at, provider,
+                      fetched_at, source_status, value_json
+               FROM feature_observations
+               WHERE entity_id = ? OR (entity_type = 'team' AND entity_id IN (?, ?))
+               ORDER BY fetched_at DESC LIMIT 200""",
+            (fixture_id, team_ids[0], team_ids[1]),
+        ).fetchall()
+        observations = [
+            {
+                "id": r["id"],
+                "entity_type": r["entity_type"],
+                "entity_id": r["entity_id"],
+                "feature_key": r["feature_key"],
+                "observed_at": r["observed_at"],
+                "provider": r["provider"],
+                "fetched_at": r["fetched_at"],
+                "source_status": r["source_status"],
+                "value_json": r["value_json"],
+            }
+            for r in rows
+        ]
+        # latest snapshot for the fixture, if any
+        snap = self.conn.execute(
+            """SELECT payload_json, created_at FROM football_feature_snapshots
+               WHERE fixture_id = ? ORDER BY created_at DESC, decision_at DESC LIMIT 1""",
+            (fixture_id,),
+        ).fetchone()
+        return {
+            "found": True,
+            "fixture_id": fixture_id,
+            "kickoff_at": fx["kickoff_at"],
+            "season": fx["season"],
+            "home_team_id": fx["home_team_id"],
+            "away_team_id": fx["away_team_id"],
+            "observations": observations,
+            "snapshot": ({"payload_json": snap["payload_json"], "created_at": snap["created_at"]} if snap else None),
+        }
+
+
 def _days(n: int) -> object:
     from datetime import timedelta
 

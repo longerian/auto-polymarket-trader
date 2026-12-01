@@ -3858,37 +3858,97 @@ function rerenderSportsKeepScroll() {
   const pr = renderSportsData();
   if (pr && typeof pr.then === "function") pr.then(done, done); else done();
 }
-function _showObservationDetail(detail) {
-  // SPORTS-DETAIL: obs value panel
-  let panel = document.getElementById("sports-obs-detail");
-  if (!panel) {
-    panel = document.createElement("section");
-    panel.id = "sports-obs-detail";
-    panel.className = "event-evidence";
+function _openSportsDrawer(titleText, bodyNode) {
+  // SPORTS-DRAWER: right-side slide-in drawer (replaces bottom panel)
+  let drawer = document.getElementById("sports-drawer");
+  let scrim = document.getElementById("sports-drawer-scrim");
+  if (!drawer) {
+    scrim = document.createElement("div");
+    scrim.id = "sports-drawer-scrim";
+    scrim.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:70";
+    scrim.addEventListener("click", () => { drawer.style.display = "none"; scrim.style.display = "none"; });
+    document.body.append(scrim);
+    drawer = document.createElement("aside");
+    drawer.id = "sports-drawer";
+    drawer.style.cssText = "position:fixed;top:0;right:0;bottom:0;width:min(88vw,420px);background:var(--bg,#fff);z-index:75;overflow-y:auto;padding:16px;box-shadow:-4px 0 16px rgba(0,0,0,0.25);display:none";
     const closeBtn = document.createElement("button");
     closeBtn.className = "command-action";
     closeBtn.textContent = "x 关闭";
-    closeBtn.addEventListener("click", () => panel.remove());
-    panel.append(closeBtn);
-    document.querySelector("main").append(panel);
+    closeBtn.addEventListener("click", () => { drawer.style.display = "none"; scrim.style.display = "none"; });
+    drawer.append(closeBtn);
+    document.body.append(drawer);
   }
+  drawer.querySelectorAll(".drawer-content").forEach((n) => n.remove());
+  const title = document.createElement("h3");
+  title.className = "drawer-content";
+  title.textContent = titleText;
+  drawer.append(title);
+  bodyNode.classList.add("drawer-content");
+  drawer.append(bodyNode);
+  drawer.style.display = "block";
+  scrim.style.display = "block";
+}
+
+function _showObservationDetail(detail) {
   let valueText = "";
   if (detail.value_json) {
     try { valueText = JSON.stringify(JSON.parse(detail.value_json), null, 2); }
     catch (e) { valueText = String(detail.value_json); }
   }
-  const hdr = "provider=" + detail.provider + " feature=" + detail.feature_key + " entity=" + detail.entity_type + ":" + detail.entity_id;
-  const meta = detail.observed_at + " | " + detail.fetched_at + " | " + detail.source_status;
   const code = document.createElement("pre");
-  code.className = "value-block";
   code.style.whiteSpace = "pre-wrap";
   code.style.fontSize = "12px";
-  code.textContent = hdr + String.fromCharCode(10) + meta + String.fromCharCode(10,10) + valueText;
-  panel.querySelectorAll("pre.value-block").forEach((n) => n.remove());
-  panel.append(code);
-  panel.scrollIntoView({ block: "center" });
+  code.textContent = detail.provider + " / " + detail.feature_key + " / " + detail.entity_type + ":" + detail.entity_id + String.fromCharCode(10) + detail.observed_at + " | " + detail.fetched_at + " | " + detail.source_status + String.fromCharCode(10,10) + (valueText || "(no value)");
+  _openSportsDrawer("采集详细", code);
 }
 
+async function _showFixtureDetail(fixtureId) {
+  // SPORTS-DRAWER: fixture saturation view - all observations linked to this match
+  try {
+    const d = await api("/api/football/fixture/" + encodeURIComponent(fixtureId));
+    if (!d.found) return;
+    const wrap = document.createElement("div");
+    const meta = document.createElement("p");
+    meta.className = "ledger-note";
+    meta.textContent = fixtureId + String.fromCharCode(10) + "kickoff: " + (d.kickoff_at || "-") + " season: " + (d.season || "-");
+    wrap.append(meta);
+    const list = document.createElement("div");
+    for (const o of d.observations || []) {
+      const item = document.createElement("details");
+      const sum = document.createElement("summary");
+      sum.textContent = o.provider + " · " + o.entity_type + " · " + o.feature_key + " (" + (o.source_status || "-") + ")";
+      item.append(sum);
+      const val = document.createElement("pre");
+      val.style.whiteSpace = "pre-wrap";
+      val.style.fontSize = "12px";
+      let vt = o.value_json || "(no value)";
+      try { vt = JSON.stringify(JSON.parse(o.value_json), null, 2); } catch (e) {}
+      val.textContent = vt;
+      item.append(val);
+      list.append(item);
+    }
+    if (!(d.observations || []).length) {
+      const empty = document.createElement("p");
+      empty.className = "ledger-note";
+      empty.textContent = "(no linked observations)";
+      list.append(empty);
+    }
+    wrap.append(list);
+    if (d.snapshot) {
+      const snapHead = document.createElement("h4");
+      snapHead.textContent = "feature snapshot (V1S input)";
+      wrap.append(snapHead);
+      const snap = document.createElement("pre");
+      snap.style.whiteSpace = "pre-wrap";
+      snap.style.fontSize = "11px";
+      let sp = d.snapshot.payload_json || "";
+      try { sp = JSON.stringify(JSON.parse(d.snapshot.payload_json), null, 2); } catch (e) {}
+      snap.textContent = String(sp).slice(0, 3000);
+      wrap.append(snap);
+    }
+    _openSportsDrawer("赛程数据详情", wrap);
+  } catch (e) { /* fail-soft */ }
+}
 function _providerCodeFromLabel(label) {
   // 中文/英文卡片标签 -> provider 代码
   const l = (label || "").toLowerCase();
@@ -3972,6 +4032,21 @@ async function renderSportsData() {
         ],
       }),
     );
+    // FIXTURE-ROW-DETAIL: 赛程行点击 -> 侧边抽屉看该场关联的全部采集数据
+    const fxTables = [...app.querySelectorAll("table")].filter((t) => (t.querySelector("caption") || {}).textContent === "足球数据资产赛程抽样表");
+    for (const ft of fxTables) {
+      const trs = [...ft.querySelectorAll("tbody tr")];
+      const fxData = fixtures.fixtures || [];
+      trs.forEach((tr, i) => {
+        const f = fxData[i];
+        if (!f || !f.fixture_id) return;
+        tr.classList.add("row-link");
+        tr.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, details")) return;
+          _showFixtureDetail(f.fixture_id);
+        });
+      });
+    }
     // SPORTS-DETAIL: obs row click -> detail panel
     const obsTables = [...app.querySelectorAll("table")].filter((t) => (t.querySelector("caption") || {}).textContent === "采集观测明细表");
     for (const ot of obsTables) {

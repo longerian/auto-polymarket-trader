@@ -29,6 +29,7 @@ _ORDER_TIMELINE_ROUTE = re.compile(r"^/api/orders/([^/]*)/timeline$")
 _RESEARCH_DETAIL_ROUTE = re.compile(r"^/api/research/([^/]+)$")
 _HINDSIGHT_DETAIL_ROUTE = re.compile(r"^/api/hindsight/([^/]+)$")
 _FOOTBALL_OBS_ROUTE = re.compile(r"^/api/football/observation/([0-9]+)$")
+_FOOTBALL_FIXTURE_ROUTE = re.compile(r"^/api/football/fixture/(.+)$")
 _RESEARCH_PHASEES = frozenset({"T24", "T2"})
 _AUTOMATION_KINDS = frozenset({"base", "t2"})
 _AUTOMATION_STATUSES = frozenset(
@@ -169,6 +170,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 return self._json(
                     HTTPStatus.OK,
                     self._football_observations(),
+                )
+            football_fixture_match = _FOOTBALL_FIXTURE_ROUTE.fullmatch(path)
+            if football_fixture_match:
+                store = self.server.football_store
+                if store is None:
+                    return self._json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "football_unavailable"})
+                return self._json(
+                    HTTPStatus.OK,
+                    store.football_fixture_detail(football_fixture_match.group(1)),
                 )
             football_obs_match = _FOOTBALL_OBS_ROUTE.fullmatch(path)
             if football_obs_match:
