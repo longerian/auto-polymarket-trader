@@ -36,8 +36,8 @@ This is a fixture characterization only. It adds no production module and change
 - Initial implementation author: Claude Code (GLM), from the isolated feature branch `codex/v3-06q-prefect-routed-task-projection` at the exact base above
 - Quota fallback: Claude Code returned HTTP 429 with an explicit five-hour limit and its writer process stopped. Codex then corrected the Ruff import findings and the fixture's lowercase SHA-256 validity predicate; no production code changed.
 - Changed paths: `tests/fixtures/v3_06a_typed_sidecar_port_fixture.py`, `tests/test_v3_sidecar_prefect_poc.py`, and this ADR; nothing else
-- Independent Codex review: the first review of commit `a8a1c8289519dfb3c02d4687ba28a249d789b5e3` found a P2 gap because count-preserving row edits were not covered by the zero-write snapshots. The fixture now snapshots the full synthetic `jobs`, transition-event, child-binding, checkpoint, and C5B evidence rows in-process around both calls. Independent review of revised commit `803fff8bde21008c1b459ef1e39a123c189d8e5d`: **PASS, no remaining findings**; exact submission-head review will be repeated after this acceptance record is committed.
-- Exact-head Linux CI: `focused-tests`, `v3-characterization`, and `full-suite` must all pass on the final PR head before merge
+- Independent Codex review: the first review of commit `a8a1c8289519dfb3c02d4687ba28a249d789b5e3` found a P2 gap because count-preserving row edits were not covered by the zero-write snapshots. The fixture now snapshots the full synthetic `jobs`, transition-event, child-binding, checkpoint, and C5B evidence rows in-process around both calls. Independent review of commit `803fff8bde21008c1b459ef1e39a123c189d8e5d`: **PASS, no remaining findings**; exact submission-head review will be repeated after the acceptance update.
+- Exact-head CI on `33bff57988898f560859146f6c3d4257c27915de`: `v3-characterization` passed; `focused-tests` and `full-suite` each found the same static guard failure because the new seed used the broad `trader.application` package import. The executor now loads only the exact evidence-publication module and the AST guard counts literal `importlib.import_module` paths in its exact import set. Re-run all three Linux jobs on the corrected final head; merge remains gated on all passing.
 
 ## Validation
 
@@ -46,6 +46,7 @@ Validation used a new Linux Python 3.12 environment at `/home/administrator/.cac
 - `python -m py_compile tests/fixtures/v3_06a_typed_sidecar_port_fixture.py tests/test_v3_sidecar_prefect_poc.py` — passed.
 - `ruff check tests/fixtures/v3_06a_typed_sidecar_port_fixture.py tests/test_v3_sidecar_prefect_poc.py` — passed.
 - `git diff --check` — passed.
-- Focused pytest selection covering the C5B evidence suite, C5C binding and dispatch/projection suites, the original 06N/O/P Prefect lifecycle, and three frozen import-boundary guards — **72 passed in 78.63s**. The combined Prefect scenario ran its strict SQLite reader through the existing stdin subprocess path.
+- Original focused pytest selection covering the C5B evidence suite, C5C binding and dispatch/projection suites, the original 06N/O/P Prefect lifecycle, and frozen import-boundary guards — **72 passed in 78.63s** before the CI correction.
+- After the CI correction: the child-program import guard passed; the combined focused characterization selection passed **4 tests in 59.54s**. Ruff, `py_compile`, and `git diff --check` passed. The combined Prefect scenario runs its strict SQLite reader through the existing stdin subprocess path.
 
-No local full-suite run was attempted. Exact-head Linux CI remains required: `focused-tests`, `v3-characterization`, and `full-suite` must all pass before merge.
+No local full-suite run was attempted. Exact-head Linux CI remains required: `focused-tests`, `v3-characterization`, and `full-suite` must all pass on the corrected PR head before merge.

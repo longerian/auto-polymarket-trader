@@ -16829,6 +16829,21 @@ def test_v3_06a_child_program_literals_stay_honest() -> None:
                 module = node.module or ""
                 if module == "trader" or module.startswith("trader."):
                     program_trader_imports.add(module)
+            elif (
+                isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Attribute)
+                and isinstance(node.func.value, ast.Name)
+                and node.func.value.id == "importlib"
+                and node.func.attr == "import_module"
+                and node.args
+                and isinstance(node.args[0], ast.Constant)
+                and isinstance(node.args[0].value, str)
+                and (
+                    node.args[0].value == "trader"
+                    or node.args[0].value.startswith("trader.")
+                )
+            ):
+                program_trader_imports.add(node.args[0].value)
         # The two children keep distinct exact import sets since the
         # additive V3-06C pre-schedule manifest seed: the executor alone
         # runs the real producer/assembler/persistence-service chain in
@@ -16842,6 +16857,7 @@ def test_v3_06a_child_program_literals_stay_honest() -> None:
                 "trader.application.sidecar_prepare_fact_producer",
                 "trader.application.sidecar_prepare_assembler",
                 "trader.application.sidecar_prepare_persistence",
+                "trader.application.sidecar_prepare_evidence_publication",
             }
             if program is _V3_06A_EXECUTOR_CHILD_SOURCE
             else {
@@ -19430,10 +19446,9 @@ def _v3_setup_fixture():
                     # branch can re-prove the source lineage. Every
                     # other mode keeps the unchanged manifest-only
                     # acceptance untouched.
-                    from trader.application import (
-                        sidecar_prepare_evidence_publication as _publication,
+                    _publication = importlib.import_module(
+                        "trader.application.sidecar_prepare_evidence_publication"
                     )
-
                     _publication.SidecarPrepareEvidencePublicationService(
                         repository
                     ).publish_prepare_with_task_binding_evidence(seeded_result)
