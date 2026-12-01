@@ -1,0 +1,81 @@
+{
+  "market_id": "7196186",
+  "attribution_class": "research_gap",
+  "decision_cutoff_at": "2026-11-28T12:15:39Z",
+  "settlement_facts": {
+    "winning_outcome": "away",
+    "score": "0-1",
+    "resolved_at": "2026-11-28T15:15:49Z",
+    "source": "gamma"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Real Betis 0-1 Rayo Vallecano (LaLiga jornada 14, La Cartuja): Rayo won away with a second-half Jorge de Frutos goal after a first half in which both teams neutralized each other.",
+      "post_match_source_url": "https://cadenaser.com/nacional/2026/11/28/real-betis-0-1-rayo-vallecano-resumen-resultado-y-goles-del-partido-de-la-jornada-14-de-laliga-ea-sports-cadena-ser/",
+      "post_match_source_name": "Cadena SER",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-28T14:58:35Z",
+      "reliability_note": "National Spanish sports broadcaster match report published ~15 min after full time; consistent with the injected gamma settlement facts (away, 0-1, resolved 2026-11-28T15:15:49Z). Official club/LaLiga report not retrievable from this environment, so professional media is the top rung of the source ladder reached."
+    },
+    {
+      "post_match_claim": "Marca match report 'El Rayo parte al Betis': Jorge de Frutos scored the 0-1 goal in Real Betis 0-1 Rayo Vallecano.",
+      "post_match_source_url": "https://www.marca.com/futbol/primera-division/cronica/2026/11/28/rayo-parte-betis.html",
+      "post_match_source_name": "Marca",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-28T15:03:41Z",
+      "reliability_note": "Leading Spanish sports daily crónica; independent corroboration of scorer and scoreline."
+    },
+    {
+      "post_match_claim": "Full-time 0-1: Jorge de Frutos 72'; expected goals Betis 0.77 vs Rayo 0.80; possession 55%-45%; shots on target 5 (36%) vs 4 (31%) — a near-even match decided by a single goal.",
+      "post_match_source_url": "https://www.espn.com/soccer/team-stats/_/gameId/401882796/league/esp.1",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-28T13:25:04Z",
+      "reliability_note": "Structured match data provider (gameId 401882796); xG near-parity shows the realized match was far more balanced than the snapshot-implied home superiority, and confirms the goal scorer/minute."
+    },
+    {
+      "post_match_claim": "Confirmed post-match lineups show Betis started without Lo Celso and Ceballos (midfield trio Marc Roca, Fornals, Isco; attack Antony, Abde, Cucho Hernández), validating pre-match reports of their absences in the 0-1 home defeat.",
+      "post_match_source_url": "https://www.101tv.es/realbetis/real-betis-rayo-vallecano-laliga-directo-resultado-resumen/",
+      "post_match_source_name": "101tv",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-28T15:12:23Z",
+      "reliability_note": "Seville local TV full match report with complete lineups; confirms both reported absentees were indeed missing, establishing that the pre-decision team news was accurate and decision-relevant."
+    },
+    {
+      "post_match_claim": "Jorge de Frutos scored in the 72nd minute and goalkeeper Emil Audero made five saves as Rayo Vallecano beat Real Betis 1-0 at the Estadio de La Cartuja.",
+      "post_match_source_url": "https://www.sofascore.com/news/de-frutos-scores-and-audero-shuts-out-betis-in-rayo-vallecano-win",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-11-28T16:04:43Z",
+      "reliability_note": "Structured data provider match report; adds the Audero five-save detail explaining why Betis's second-half pressure produced no goal."
+    },
+    {
+      "post_match_claim": "Mundo Deportivo crónica: Rayo Vallecano conquered La Cartuja thanks to a solitary second-half Jorge de Frutos goal; Betis created chances after the break but ran into a spectacular Audero.",
+      "post_match_source_url": "https://www.mundodeportivo.com/futbol/laliga/20261128/1004254550/real-betis-rayo-vallecano-directo-laliga-ea-sports.html",
+      "post_match_source_name": "Mundo Deportivo",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-28T22:49:22Z",
+      "reliability_note": "Major Spanish sports daily end-of-day report; consistent with all other sources on score, scorer and match flow."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Confirmed post-match lineups show Betis started without Lo Celso and Ceballos (midfield trio Marc Roca, Fornals, Isco; attack Antony, Abde, Cucho Hernández), validating pre-match reports of their absences in the 0-1 home defeat.",
+      "pre_match_source_url": "https://www.futbolfantasy.com/laliga/noticias/155530-alineaciones-probables-y-previa-fantasy-del-betis-rayo",
+      "pre_match_published_at": "2026-11-28T03:56:23Z",
+      "decision_cutoff_at": "2026-11-28T12:15:39Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "absent — no injury/lineup evidence item exists in runs/20261127T120025Z/research/m001.json evidence[]; limitations[1] records no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at"
+    },
+    {
+      "post_match_claim": "Confirmed post-match lineups show Betis started without Lo Celso and Ceballos (midfield trio Marc Roca, Fornals, Isco; attack Antony, Abde, Cucho Hernández), validating pre-match reports of their absences in the 0-1 home defeat.",
+      "pre_match_source_url": "https://www.comuniate.com/noticias/39230/betis-rayo-vallecano-previa-alineaciones-probables-y-consejos-fantasy-jornada-14-de-laliga",
+      "pre_match_published_at": "2026-11-26T19:25:00Z",
+      "decision_cutoff_at": "2026-11-28T12:15:39Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "absent — no injury/lineup evidence item exists in runs/20261127T120025Z/research/m001.json evidence[]; limitations[1] records no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at"
+    }
+  ],
+  "summary": "Market 7196186 (Real Betis vs Rayo Vallecano, 2026-11-28) resolved away 0-1 against a market-blind forecast of home 0.55 / draw 0.25 / away 0.20. Attribution: research_gap. The snapshot-only research regime never retrieved pre-decision team news: multiple local/specialist sources published before the 2026-11-28T12:15:39Z cutoff that Pellegrini had confirmed Betis would be without Lo Celso and Ceballos (FútbolFantasy 2026-11-28T03:56:23Z; Comuniate 2026-11-26T19:25:00Z). Both absences were validated by the confirmed post-match lineup (Roca-Fornals-Isco midfield). The 21-points-last-10 form driving the 0.55 home estimate was accumulated largely with those creators available; removing both materially flattened the true home edge, as the near-even realized match (xG 0.77 vs 0.80, Betis blanked by Audero's five saves) corroborates. The generic contrary-case caveat about possible key absences shows the risk category was known in the abstract, but the concrete, verifiable signal was simply never looked up (未查), so the failure sits in research coverage rather than execution of an identified adjustment.",
+  "attribution_rationale": "research_gap chosen over execution_of_known_risk because the specific signal (confirmed Lo Celso + Ceballos absences) was never present in the decision evidence in any form — limitations[1] explicitly states injury/lineup observations were absent at decision time, and the contrary_case only gestured at an abstract 'key Betis absence' scenario without the actual confirmed team news. It is not post_decision_information: both sources predate the decision cutoff by ~9 hours and ~41 hours respectively (pre_match_published_at <= decision_cutoff_at verifiable). It is not pure match_variance: while the realized match was tight, the direction of the error is systematically explained by a decision-relevant, pre-cutoff, accurately-reported signal that the research pipeline failed to capture."
+}
