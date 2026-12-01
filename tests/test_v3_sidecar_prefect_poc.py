@@ -12178,6 +12178,18 @@ _V3_06N_PUBLICATION_OBSERVATION_KEYS = {
     "unit_ordinal",
 }
 
+# The one fixed classification literal of the additive V3-06T durable
+# sidecar audit step (mirroring the fixture module's own constant): the
+# one real strictly read-only e1d/e1e2 full-batch composition — the
+# unchanged ``audit_sidecar_prepare_spawn_evidence_full_batch`` entry
+# over the run's already-legally-open isolated store through its narrow
+# public read port — re-verified the exact final durable structure of
+# the same lifecycle inside the same task process before it exited;
+# the independent post-exit SQLite reader separately re-proves the
+# corresponding durable facts on its own and never reruns the
+# composition.
+_V3_06T_DURABLE_FULL_BATCH_AUDIT_VERIFIED = "full_batch_audit_verified"
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -14672,6 +14684,13 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.persistence.sidecar_child_reclaim_store",
         "trader.application.sidecar_child_expire",
         "trader.persistence.sidecar_child_expire_store",
+        # The one additive V3-06T module, called only inside the same
+        # combined child-registration fixture branch: the unchanged
+        # strictly read-only e1d/e1e2 full-batch prepare/spawn audit
+        # composition entry whose single invocation the V3-06T step
+        # performs at the very end of the lifecycle over the branch's
+        # already-open isolated store and its narrow public read port.
+        "trader.application.sidecar_prepare_spawn_audit",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14990,6 +15009,12 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         "trader.application.sidecar_child_expire",
         "trader.persistence.sidecar_child_expire_store",
     }
+    # The one additive V3-06T module path joins the same closed set: the
+    # unchanged strictly read-only e1d/e1e2 full-batch prepare/spawn
+    # audit composition entry.
+    new_06t_modules = {
+        "trader.application.sidecar_prepare_spawn_audit",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
@@ -15004,6 +15029,7 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         | new_06q_modules
         | new_06r_modules
         | new_06s_modules
+        | new_06t_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
@@ -19171,6 +19197,15 @@ _V3_06M_CHILD_JOB_ID_PREFIX = "drscjj_"
 _V3_06N_PUBLISHED = "published"
 _V3_06N_UNIT_ORDINAL = 1
 
+# The one fixed classification literal of the additive V3-06T durable
+# sidecar audit step mirrored into this executor program (the fixture
+# module's own literal) — the same-process read-only full-batch
+# composition re-verified the exact final durable structure of the
+# lifecycle before the task process exited; no path, root identity,
+# digest, payload byte, chain observation, or fingerprint ever crosses
+# into this process.
+_V3_06T_FULL_BATCH_AUDIT_VERIFIED = "full_batch_audit_verified"
+
 # The fixed opaque prefix of every derived sidecar checkpoint id (the
 # frozen checkpoint identity contract's own literal, mirrored for the
 # committed record's in-child shape check; the id value itself is a
@@ -21598,7 +21633,10 @@ async def _main():
                 # and the gated inventory id) plus the one fixed
                 # publication classification and the preselected
                 # fixed integer ordinal — the only integer the
-                # bounded result may carry. One bounded read-only
+                # bounded result may carry — and, additive V3-06T
+                # only, the one fixed same-process durable full-batch
+                # audit classification appended after the pre-START
+                # recovery sequence. One bounded read-only
                 # discovery — the 06H discipline — joins the
                 # occurrence's two spawn-attempt request rows to
                 # their provider authorizations and selects the
@@ -21628,7 +21666,7 @@ async def _main():
                     await publication_flow_run.state.result()
                 )
                 expected_result_length = (
-                    26
+                    27
                     if mode == "provider-completion-child-registration"
                     else 6
                 )
@@ -21781,6 +21819,7 @@ async def _main():
                         prestart_expire_rejection_classification,
                         expire_classification,
                         expire_replay_classification,
+                        durable_audit_classification,
                     ) = publication_result[6:]
                     if (
                         registration_classification != "registered"
@@ -21801,6 +21840,8 @@ async def _main():
                         or prestart_expire_rejection_classification != "rejected"
                         or expire_classification != "expired"
                         or expire_replay_classification != "exact_replay"
+                        or durable_audit_classification
+                        != _V3_06T_FULL_BATCH_AUDIT_VERIFIED
                         or not first_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or not second_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or len(first_child_id) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
@@ -21853,6 +21894,9 @@ async def _main():
                         "expire_classification": expire_classification,
                         "expire_replay_classification": (
                             expire_replay_classification
+                        ),
+                        "durable_audit_classification": (
+                            durable_audit_classification
                         ),
                     }
             if mode == "provider-outcome":
@@ -25462,6 +25506,7 @@ def _run_v3_06a_typed_port_scenario(
                 "prestart_expire_rejection_classification",
                 "expire_classification",
                 "expire_replay_classification",
+                "durable_audit_classification",
             }
             assert registration_summary["registration_classification"] == ("registered")
             assert registration_summary["replay_classification"] == ("exact_replay")
@@ -25508,6 +25553,19 @@ def _run_v3_06a_typed_port_scenario(
             assert registration_summary["expire_classification"] == "expired"
             assert registration_summary["expire_replay_classification"] == (
                 "exact_replay"
+            )
+            # The one additive V3-06T fixed classification: the strictly
+            # read-only e1d/e1e2 full-batch composition re-verified the
+            # exact final durable structure of this same lifecycle
+            # inside the same task process before it exited — the
+            # RUNNING child, the never-STARTed EXPIRED child, the
+            # parent's sequence-4 prefix with no sequence-5 row, and
+            # both published units' complete durable chains — with
+            # complete-row and authorization-file brackets proving zero
+            # mutation; the strict independent reader below re-proves
+            # the corresponding durable facts on its own.
+            assert registration_summary["durable_audit_classification"] == (
+                _V3_06T_DURABLE_FULL_BATCH_AUDIT_VERIFIED
             )
             assert (
                 registration_summary["first_child_job_id"]
@@ -29099,6 +29157,32 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
     and provider counters prove no extra provider/transport/runtime
     invocation, and only one fixed classification crosses the Prefect
     result boundary.
+    The additive V3-06T step then runs at the very end
+    of that same lifecycle, still inside the same task process before
+    it exits: the one unchanged strictly read-only e1d/e1e2 full-batch
+    composition — ``audit_sidecar_prepare_spawn_evidence_full_batch``
+    — is called with exactly three arguments over this run's
+    already-legally-open isolated store, through its narrow public
+    prepare/spawn audit read port (no second store open, no
+    initialization, no migration, no copied evidence, capability,
+    business object, or caller expectation), the occurrence id, and
+    the branch's already-initialized private publication root. The
+    composition re-derives the complete e1d scene inside one durable
+    SQLite read transaction — the parent, its four-checkpoint prefix
+    with no sequence-5 row, the manifest's two expected tasks, both
+    spawn facts, the complete binding batch, and both children's
+    current chains — and then independently verifies both derived
+    units' complete durable publication chains beneath the root in
+    ascending ordinal order; the complete-row snapshot bracket and the
+    authorization-file/root-identity bracket around the call prove
+    zero mutation, and only the one fixed classification crosses the
+    Prefect result boundary. Independently — after the writer task
+    process has exited — the separate strict embedded SQLite reader
+    re-proves the corresponding durable facts read-only on its own
+    (the leased RUNNING parent, the two-unit spawn-attempt batch, the
+    four-row checkpoint head, both children's final chains, and the
+    unchanged table counts); it never opens the store and the
+    composition never reruns after the exit.
     One separate read-only SQLite
     subprocess independently re-reads the two ordered child bindings
     and the selected child's claim/start chain plus its unchanged sibling.
@@ -29165,6 +29249,7 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
             "prestart_expire_rejection_classification",
             "expire_classification",
             "expire_replay_classification",
+            "durable_audit_classification",
         }
         assert observation["registration_classification"] == "registered"
         assert observation["replay_classification"] == "exact_replay"
@@ -29208,6 +29293,22 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
         assert observation["prestart_expire_rejection_classification"] == "rejected"
         assert observation["expire_classification"] == "expired"
         assert observation["expire_replay_classification"] == "exact_replay"
+        # The one additive V3-06T fixed classification: at the very end
+        # of this same lifecycle — still inside the same task process,
+        # before it exited — the unchanged strictly read-only e1d/e1e2
+        # full-batch composition re-verified the exact final durable
+        # structure over the already-open isolated store's narrow
+        # public read port and the already-initialized publication
+        # root: the exact frozen full-batch classification, the
+        # parent's running/attempt-1 leased projection, the
+        # four-checkpoint head with no sequence-5 row, both expected
+        # tasks, the two-unit spawn batch, and both children's final
+        # chains (RUNNING attempt-1 with its 06P lease, EXPIRED
+        # attempt-2 with the cleared lease) — with the complete-row
+        # and authorization-file brackets proving zero mutation.
+        assert observation["durable_audit_classification"] == (
+            _V3_06T_DURABLE_FULL_BATCH_AUDIT_VERIFIED
+        )
         assert observation["first_child_job_id"] != observation["second_child_job_id"]
         strict = _v3_06o_strict_registration_read(
             db_path=v3_db_path,
@@ -29232,7 +29333,12 @@ def _v3_06o_strict_registration_read(
     The embedded strict reader travels on stdin (python -), opens the
     isolated V3 database read-only with query_only, and emits only fixed
     counts, ordinals, and synthetic identifiers. Claim capabilities and
-    raw event/binding payloads never leave this process.
+    raw event/binding payloads never leave this process. The additive
+    V3-06T section re-proves only the durable facts corresponding to
+    the same-process full-batch composition — which ran at the end of
+    the lifecycle before the writer task process exited, over its own
+    durable read transaction and the publication root — and never
+    opens the store and never reruns that composition.
     """
 
     source = r"""
@@ -29620,6 +29726,54 @@ try:
                 )
                 raise SystemExit("sibling transition checks failed: " + failed)
         bindings.append((binding["binding_id"], child_id))
+    # The additive V3-06T durable-fact re-proof: the strictly read-only
+    # e1d/e1e2 full-batch composition ran at the end of the lifecycle
+    # inside the writer task process, before it exited, over its own
+    # durable read transaction and the publication root; this
+    # independent post-exit reader re-proves only the corresponding
+    # durable facts on its own — the leased RUNNING attempt-1 parent
+    # projection, the complete two-unit spawn-attempt batch of this
+    # occurrence, and the four-row spawn-completed checkpoint head
+    # with no sequence-5 row — and never reruns that composition and
+    # never opens the store.
+    audited_parent = conn.execute(
+        "SELECT * FROM jobs WHERE job_id = ?", ("job-v3-06a-1",)
+    ).fetchone()
+    if (
+        audited_parent is None
+        or audited_parent["status"] != "running"
+        or audited_parent["attempt_count"] != 1
+        or not audited_parent["lease_owner"]
+        or not audited_parent["lease_until"]
+        or audited_parent["completed_at"] is not None
+    ):
+        raise SystemExit("invalid audited parent projection")
+    audited_attempts = conn.execute(
+        "SELECT unit_ordinal, unit_id, task_id FROM "
+        "daily_review_sidecar_spawn_attempt_requests "
+        "WHERE occurrence_id = ? ORDER BY unit_ordinal",
+        ("occ-v3-06a-1",),
+    ).fetchall()
+    if (
+        len(audited_attempts) != 2
+        or [row["unit_ordinal"] for row in audited_attempts] != [1, 2]
+        or audited_attempts[0]["unit_id"] == audited_attempts[1]["unit_id"]
+        or audited_attempts[0]["task_id"] == audited_attempts[1]["task_id"]
+    ):
+        raise SystemExit("invalid audited spawn-attempt batch")
+    audited_head = conn.execute(
+        "SELECT sequence, phase, kind FROM "
+        "daily_review_sidecar_checkpoints WHERE occurrence_id = ? "
+        "ORDER BY sequence DESC LIMIT 1",
+        ("occ-v3-06a-1",),
+    ).fetchone()
+    if (
+        audited_head is None
+        or audited_head["sequence"] != 4
+        or audited_head["phase"] != "spawn"
+        or audited_head["kind"] != "completed"
+    ):
+        raise SystemExit("invalid audited checkpoint head")
     after = counts()
     if before != after:
         raise SystemExit("read-only child transition check changed durable state")
@@ -29630,6 +29784,12 @@ try:
         "registered_at": registered_at,
         "selected_events": ["claimed", "started"],
         "sibling_events": ["claimed", "reclaimed", "expired"],
+        "durable_audit_facts": {
+            "parent_status": audited_parent["status"],
+            "parent_attempt_count": audited_parent["attempt_count"],
+            "spawn_unit_count": len(audited_attempts),
+            "checkpoint_head_sequence": audited_head["sequence"],
+        },
         "checkpoint_count": after[3],
         "evidence_count": after[4],
         "counts": list(after),
@@ -29657,6 +29817,7 @@ finally:
         "registered_at",
         "selected_events",
         "sibling_events",
+        "durable_audit_facts",
         "checkpoint_count",
         "evidence_count",
         "counts",
@@ -29666,6 +29827,21 @@ finally:
     assert len(result["binding_ids"]) == 2
     assert result["selected_events"] == ["claimed", "started"]
     assert result["sibling_events"] == ["claimed", "reclaimed", "expired"]
+    # The additive V3-06T durable-fact re-proof: independently of the
+    # same-process full-batch composition (which ran at the end of the
+    # lifecycle, before the writer task process exited, over its own
+    # durable read transaction and the publication root), this
+    # post-exit reader verified the corresponding durable facts
+    # read-only on its own — the leased RUNNING attempt-1 parent, the
+    # complete two-unit spawn-attempt batch, and the four-row
+    # spawn-completed checkpoint head with no sequence-5 row. The
+    # composition itself never reran after the exit.
+    assert result["durable_audit_facts"] == {
+        "parent_status": "running",
+        "parent_attempt_count": 1,
+        "spawn_unit_count": 2,
+        "checkpoint_head_sequence": 4,
+    }
     # The V3-06Q reader-side zero-effect observations: the complete
     # four-checkpoint prefix (no sequence-5 append) and the exactly one
     # committed c5b task-binding evidence row both survive the run's
