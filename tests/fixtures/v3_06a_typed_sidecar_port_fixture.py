@@ -5494,6 +5494,698 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                             "or evidence fact or performed any "
                             "additional port or provider call"
                         ) from None
+                    # V3-06S: one additive synthetic pre-START recovery
+                    # branch inside this exact run. The still-SCHEDULED
+                    # second fixed ordinal — the one registered child
+                    # the 06P claim/START never spent — is claimed
+                    # exactly once through the same unchanged public
+                    # D4C3 seam with its own explicit fixed synthetic
+                    # UTC instants, lease owner, claim token, and
+                    # remaining attempt count, and the identical
+                    # request then replays exactly. The same named
+                    # never-STARTed child is then recovered through
+                    # the existing public D4C7B reclaim entry — one
+                    # exact command whose occurrence equals the old
+                    # lease expiry, the first reclaimable moment — and
+                    # finally expired through the existing public
+                    # D4C7C entry at exact hard-deadline equality,
+                    # each preceded by one zero-write boundary
+                    # rejection (one instant strictly before the lease
+                    # expiry, one strictly before the deadline). Every
+                    # step is bracketed by the same complete-row
+                    # snapshot contract: the occurrence, the selected
+                    # RUNNING child, both immutable bindings, the
+                    # checkpoint chain, and the evidence rows stay
+                    # byte-identical throughout; only the one named
+                    # child's jobs row changes, and its event rows are
+                    # the only rows ever appended after the exact
+                    # prior prefix — exactly one per fresh transition
+                    # and three across the whole branch, each proven
+                    # to belong to the named child through the live
+                    # table definition. The
+                    # anchored event chain proves no START ever
+                    # occurred — claim, reclaim, expire in persistent
+                    # order. This characterizes the existing seams
+                    # over synthetic durable events only: no process
+                    # is restarted and no Prefect recovery, runtime
+                    # scheduling, or production fault recovery is
+                    # performed or claimed. The reclaim command,
+                    # rotated token, lease instants, receipts, and
+                    # every row value stay inside this task process;
+                    # only the fixed classifications below cross the
+                    # Prefect result boundary. The microsecond deltas
+                    # are bound through a branch-local alias for the
+                    # same closure reason the 06R branch records.
+                    from datetime import timedelta as _prestart_timedelta
+
+                    from trader.application.sidecar_child_expire import (
+                        SidecarChildExpireCommand,
+                        expire_sidecar_child_job,
+                    )
+                    from trader.application.sidecar_child_reclaim import (
+                        SidecarChildReclaimCommand,
+                        reclaim_sidecar_child_job,
+                    )
+                    from trader.jobs import (
+                        ErrorClass,
+                        ErrorClassification,
+                        ErrorScope,
+                        JobTransitionKind,
+                    )
+                    from trader.persistence.errors import (
+                        SidecarChildExpireStoreRejection,
+                        SidecarChildReclaimStoreRejection,
+                    )
+                    from trader.persistence.sidecar_child_expire_store import (
+                        _BEFORE_DEADLINE_TEXT as _EXPIRE_BEFORE_DEADLINE_TEXT,
+                    )
+                    from trader.persistence.sidecar_child_expire_store import (
+                        SidecarChildExpireDisposition,
+                    )
+                    from trader.persistence.sidecar_child_reclaim_store import (  # noqa: E501
+                        _KERNEL_REJECTION_TEXT as _RECLAIM_KERNEL_REJECTION_TEXT,
+                    )
+                    from trader.persistence.sidecar_child_reclaim_store import (
+                        SidecarChildReclaimDisposition,
+                    )
+
+                    sibling_candidate = registration_policy.candidates[1]
+                    sibling_id = sibling_candidate.child_job_id
+                    prestart_baseline = _projection_state()
+                    if (
+                        prestart_baseline != boundary_baseline
+                        or prestart_baseline[0]
+                        != (3, counts_before_partial[1] + 2, 2)
+                        or prestart_baseline[4] != started.result.job
+                        or prestart_baseline[5] != sibling_initial
+                        or len(prestart_baseline[3].checkpoints) != 4
+                    ):
+                        raise ValueError(
+                            "the V3-06S baseline is not the exact "
+                            "post-boundary scene with the selected "
+                            "RUNNING child and the still-SCHEDULED "
+                            "registered sibling"
+                        ) from None
+                    prestart_port_calls = (
+                        stub_provider.spawn_calls,
+                        second_stub.spawn_calls,
+                        tuple(completion_source.calls),
+                        completion_source.append_calls,
+                        tuple(replay_source.calls),
+                        replay_source.append_calls,
+                    )
+
+                    def _table_job_id_column_index(table_name):
+                        # The strict column-position derivation: the
+                        # row-ownership proofs below never trust a
+                        # hardcoded ordinal but read the live table
+                        # definition through SQLite's own schema
+                        # introspection, and a table without exactly
+                        # one job_id column fails closed.
+                        found = None
+                        for column in store.conn.execute(
+                            f"PRAGMA table_info({table_name})"
+                        ):
+                            if column[1] == "job_id":
+                                if found is not None:
+                                    found = None
+                                    break
+                                found = column[0]
+                        if found is None:
+                            raise ValueError(
+                                "the V3-06S isolation proof could not "
+                                "derive the job_id column position"
+                            ) from None
+                        return found
+
+                    jobs_job_id_column = _table_job_id_column_index("jobs")
+                    events_job_id_column = _table_job_id_column_index(
+                        "job_transition_events"
+                    )
+
+                    def _assert_prestart_step_isolated(
+                        before_state,
+                        after_state,
+                        named_job_id,
+                        appended_event_count,
+                    ):
+                        # The one permitted change set of a V3-06S
+                        # pre-START step: the occurrence, the selected
+                        # RUNNING child, both immutable registration
+                        # bindings, the checkpoint chain, and the C5B
+                        # evidence rows compare equal as complete row
+                        # contents — not only counts — the jobs table
+                        # changed exactly the named child's row, the
+                        # whole-row event table is the exact prior
+                        # prefix plus exactly appended_event_count
+                        # appended rows each belonging to the named
+                        # child (precisely one per fresh transition,
+                        # three across the whole branch), and the
+                        # count tuple increments exactly that once in
+                        # its event member alone, so the persistent
+                        # event sequence and order survive every step.
+                        before_tables = dict(before_state[6])
+                        after_tables = dict(after_state[6])
+                        before_jobs = {
+                            row[jobs_job_id_column]: row
+                            for row in before_tables["jobs"]
+                        }
+                        after_jobs = {
+                            row[jobs_job_id_column]: row
+                            for row in after_tables["jobs"]
+                        }
+                        changed_jobs = {
+                            job_id
+                            for job_id in after_jobs
+                            if after_jobs[job_id] != before_jobs[job_id]
+                        }
+                        before_events = before_tables[
+                            "job_transition_events"
+                        ]
+                        after_events = after_tables[
+                            "job_transition_events"
+                        ]
+                        appended_events = after_events[
+                            len(before_events):
+                        ]
+                        if (
+                            after_state[3] != before_state[3]
+                            or after_state[4] != before_state[4]
+                            or after_state[0]
+                            != (
+                                before_state[0][0],
+                                before_state[0][1] + appended_event_count,
+                                before_state[0][2],
+                            )
+                            or after_tables[
+                                "daily_review_sidecar_child_job_bindings"
+                            ]
+                            != before_tables[
+                                "daily_review_sidecar_child_job_bindings"
+                            ]
+                            or after_tables[
+                                "daily_review_sidecar_checkpoints"
+                            ]
+                            != before_tables[
+                                "daily_review_sidecar_checkpoints"
+                            ]
+                            or after_tables[
+                                "daily_review_sidecar_prepare_task_"
+                                "binding_evidence"
+                            ]
+                            != before_tables[
+                                "daily_review_sidecar_prepare_task_"
+                                "binding_evidence"
+                            ]
+                            or set(after_jobs) != set(before_jobs)
+                            or changed_jobs != {named_job_id}
+                            or after_events[: len(before_events)]
+                            != before_events
+                            or len(appended_events)
+                            != appended_event_count
+                            or any(
+                                row[events_job_id_column] != named_job_id
+                                for row in appended_events
+                            )
+                        ):
+                            raise ValueError(
+                                "the V3-06S pre-START step changed any "
+                                "fact outside the one named child"
+                            ) from None
+
+                    # The one initial claim of the still-SCHEDULED
+                    # sibling through the unchanged public D4C3 seam.
+                    sibling_span = (
+                        sibling_initial.deadline_at
+                        - sibling_initial.scheduled_at
+                    )
+                    sibling_claim_at = (
+                        sibling_initial.scheduled_at + sibling_span / 2
+                    )
+                    sibling_lease_until = (
+                        sibling_claim_at + sibling_span / 8
+                    )
+                    sibling_claim_command = SidecarChildClaimCommand(
+                        child_job_id=sibling_id,
+                        idempotency_key="v3-06s-claim-ordinal-2",
+                        expected_attempt_count=0,
+                        occurred_at=sibling_claim_at,
+                        lease_owner="v3-06s-synthetic-owner",
+                        claim_token="v3-06s-synthetic-claim-capability",
+                        lease_until=sibling_lease_until,
+                    )
+                    sibling_claimed = claim_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        sibling_claim_command,
+                    )
+                    if (
+                        sibling_claimed.disposition
+                        is not SidecarChildClaimDisposition.CLAIMED
+                        or sibling_claimed.child_job_id != sibling_id
+                        or sibling_claimed.result.prior_status.value
+                        != "scheduled"
+                        or sibling_claimed.result.result_status.value
+                        != "claimed"
+                        or sibling_claimed.result.prior_attempt_count != 0
+                        or sibling_claimed.result.result_attempt_count != 1
+                        or sibling_claimed.result.job.lease_until
+                        != sibling_lease_until
+                    ):
+                        raise ValueError(
+                            "the V3-06S D4C3 call did not claim the "
+                            "fixed still-SCHEDULED registered sibling"
+                        ) from None
+                    post_claim_state = _projection_state()
+                    _assert_prestart_step_isolated(
+                        prestart_baseline,
+                        post_claim_state,
+                        sibling_id,
+                        1,
+                    )
+                    if _registration_counts() != (
+                        3,
+                        counts_before_partial[1] + 3,
+                        2,
+                    ):
+                        raise ValueError(
+                            "the V3-06S sibling claim did not append "
+                            "exactly one transition event"
+                        ) from None
+                    sibling_claim_replayed = claim_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        sibling_claim_command,
+                    )
+                    if (
+                        sibling_claim_replayed.disposition
+                        is not SidecarChildClaimDisposition.EXACT_REPLAY
+                        or sibling_claim_replayed.result
+                        != sibling_claimed.result
+                        or _projection_state() != post_claim_state
+                        or _registration_counts()
+                        != (3, counts_before_partial[1] + 3, 2)
+                        or store.job_repository().get(sibling_id)
+                        != sibling_claimed.result.job
+                    ):
+                        raise ValueError(
+                            "the V3-06S exact sibling claim replay "
+                            "added a child event or changed the "
+                            "durable claim"
+                        ) from None
+                    # The zero-write reclaim boundary rejection: one
+                    # instant strictly before the current lease expiry
+                    # is not reclaimable, and the unchanged kernel
+                    # refuses it with the fixed value-free rejection
+                    # before any write.
+                    sibling_early_reclaim = SidecarChildReclaimCommand(
+                        child_job_id=sibling_id,
+                        idempotency_key="v3-06s-reclaim-before-lease",
+                        expected_attempt_count=1,
+                        occurred_at=(
+                            sibling_lease_until
+                            - _prestart_timedelta(microseconds=1)
+                        ),
+                        lease_owner="v3-06s-synthetic-owner",
+                        claim_token=(
+                            "v3-06s-early-reclaim-capability"
+                        ),
+                        lease_until=(
+                            sibling_lease_until + sibling_span / 8
+                        ),
+                    )
+                    before_early_reclaim = _projection_state()
+                    try:
+                        reclaim_sidecar_child_job(
+                            store,
+                            publication_root,
+                            completion_result,
+                            occurrence.parent_job,
+                            registration_policy,
+                            sibling_early_reclaim,
+                        )
+                    except SidecarChildReclaimStoreRejection as error:
+                        if (
+                            str(error)
+                            != _RECLAIM_KERNEL_REJECTION_TEXT
+                            or sibling_claim_command.claim_token
+                            in str(error)
+                            or sibling_claim_command.claim_token
+                            in repr(error)
+                            or error.__cause__ is not None
+                            or error.__context__ is not None
+                            or not error.__suppress_context__
+                        ):
+                            raise ValueError(
+                                "the V3-06S before-lease reclaim "
+                                "rejection was not fixed and redacted"
+                            ) from None
+                    else:
+                        raise ValueError(
+                            "the V3-06S before-lease reclaim "
+                            "unexpectedly succeeded"
+                        ) from None
+                    if _projection_state() != before_early_reclaim:
+                        raise ValueError(
+                            "the V3-06S rejected before-lease reclaim "
+                            "changed any durable fact"
+                        ) from None
+                    # The durable anchored event chain proves no START
+                    # ever occurred before the recovery: the named
+                    # child's complete chain is exactly the one claim.
+                    sibling_chain_after_claim = (
+                        store.job_repository().events(sibling_id)
+                    )
+                    if (
+                        len(sibling_chain_after_claim) != 1
+                        or sibling_chain_after_claim[0].command.kind
+                        is not JobTransitionKind.CLAIM
+                        or any(
+                            event.command.kind is JobTransitionKind.START
+                            for event in sibling_chain_after_claim
+                        )
+                    ):
+                        raise ValueError(
+                            "the V3-06S reclaim source chain is not "
+                            "the one never-STARTed claim"
+                        ) from None
+                    # The one exact D4C7B reclaim at equality with the
+                    # old lease expiry — the first reclaimable moment —
+                    # with a legal rotated token and fresh lease.
+                    sibling_reclaim_at = sibling_lease_until
+                    sibling_reclaimed_lease_until = (
+                        sibling_initial.scheduled_at
+                        + sibling_span * 3 / 4
+                    )
+                    sibling_reclaim_command = SidecarChildReclaimCommand(
+                        child_job_id=sibling_id,
+                        idempotency_key="v3-06s-reclaim-ordinal-2",
+                        expected_attempt_count=1,
+                        occurred_at=sibling_reclaim_at,
+                        lease_owner="v3-06s-synthetic-owner",
+                        claim_token=(
+                            "v3-06s-rotated-reclaim-capability"
+                        ),
+                        lease_until=sibling_reclaimed_lease_until,
+                    )
+                    sibling_reclaimed = reclaim_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        sibling_reclaim_command,
+                    )
+                    if (
+                        sibling_reclaimed.disposition
+                        is not SidecarChildReclaimDisposition.RECLAIMED
+                        or sibling_reclaimed.child_job_id != sibling_id
+                        or sibling_reclaimed.occurrence_id
+                        != registration_policy.occurrence_id
+                        or sibling_reclaimed.result.prior_status.value
+                        != "claimed"
+                        or sibling_reclaimed.result.result_status.value
+                        != "claimed"
+                        or sibling_reclaimed.result.prior_attempt_count
+                        != 1
+                        or (
+                            sibling_reclaimed.result.result_attempt_count
+                            != 2
+                        )
+                        or sibling_reclaimed.result.job.attempt_count != 2
+                        or sibling_reclaimed.result.job.claim_token
+                        != sibling_reclaim_command.claim_token
+                        or sibling_reclaimed.result.job.claim_token
+                        == sibling_claim_command.claim_token
+                        or sibling_reclaimed.result.job.lease_until
+                        != sibling_reclaimed_lease_until
+                        or sibling_reclaimed.result.job.started_at
+                        is not None
+                    ):
+                        raise ValueError(
+                            "the V3-06S D4C7B reclaim did not rotate "
+                            "the lease of the never-STARTed claimed "
+                            "child exactly once"
+                        ) from None
+                    post_reclaim_state = _projection_state()
+                    _assert_prestart_step_isolated(
+                        before_early_reclaim,
+                        post_reclaim_state,
+                        sibling_id,
+                        1,
+                    )
+                    if _registration_counts() != (
+                        3,
+                        counts_before_partial[1] + 4,
+                        2,
+                    ):
+                        raise ValueError(
+                            "the V3-06S reclaim did not append exactly "
+                            "one transition event"
+                        ) from None
+                    sibling_reclaim_replayed = reclaim_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        sibling_reclaim_command,
+                    )
+                    if (
+                        sibling_reclaim_replayed.disposition
+                        is not SidecarChildReclaimDisposition.EXACT_REPLAY
+                        or sibling_reclaim_replayed.result
+                        != sibling_reclaimed.result
+                        or _projection_state() != post_reclaim_state
+                        or store.job_repository().get(sibling_id)
+                        != sibling_reclaimed.result.job
+                    ):
+                        raise ValueError(
+                            "the V3-06S exact reclaim replay was not "
+                            "the read-only original result"
+                        ) from None
+                    # The zero-write expire boundary rejection: one
+                    # instant strictly before the hard deadline never
+                    # expires the child, with the fixed value-free
+                    # before-deadline outcome.
+                    sibling_early_expire = SidecarChildExpireCommand(
+                        child_job_id=sibling_id,
+                        idempotency_key="v3-06s-expire-before-deadline",
+                        occurred_at=(
+                            sibling_initial.deadline_at
+                            - _prestart_timedelta(microseconds=1)
+                        ),
+                    )
+                    before_early_expire = _projection_state()
+                    try:
+                        expire_sidecar_child_job(
+                            store,
+                            publication_root,
+                            completion_result,
+                            occurrence.parent_job,
+                            registration_policy,
+                            sibling_early_expire,
+                        )
+                    except SidecarChildExpireStoreRejection as error:
+                        if (
+                            str(error)
+                            != _EXPIRE_BEFORE_DEADLINE_TEXT
+                            or sibling_reclaim_command.claim_token
+                            in str(error)
+                            or sibling_reclaim_command.claim_token
+                            in repr(error)
+                            or error.__cause__ is not None
+                            or error.__context__ is not None
+                            or not error.__suppress_context__
+                        ):
+                            raise ValueError(
+                                "the V3-06S before-deadline expire "
+                                "rejection was not fixed and redacted"
+                            ) from None
+                    else:
+                        raise ValueError(
+                            "the V3-06S before-deadline expire "
+                            "unexpectedly succeeded"
+                        ) from None
+                    if _projection_state() != before_early_expire:
+                        raise ValueError(
+                            "the V3-06S rejected before-deadline "
+                            "expire changed any durable fact"
+                        ) from None
+                    # The still-never-STARTed CLAIMED child through the
+                    # one public D4C7C entry at exact hard-deadline
+                    # equality — the first expirable moment.
+                    sibling_expire_at = sibling_initial.deadline_at
+                    sibling_expire_command = SidecarChildExpireCommand(
+                        child_job_id=sibling_id,
+                        idempotency_key="v3-06s-expire-ordinal-2",
+                        occurred_at=sibling_expire_at,
+                    )
+                    sibling_chain_before_expire = (
+                        store.job_repository().events(sibling_id)
+                    )
+                    if (
+                        len(sibling_chain_before_expire) != 2
+                        or [
+                            event.command.kind
+                            for event in sibling_chain_before_expire
+                        ]
+                        != [
+                            JobTransitionKind.CLAIM,
+                            JobTransitionKind.RECLAIM,
+                        ]
+                    ):
+                        raise ValueError(
+                            "the V3-06S expire source chain is not "
+                            "the never-STARTed claim and reclaim"
+                        ) from None
+                    sibling_expired = expire_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        sibling_expire_command,
+                    )
+                    if (
+                        sibling_expired.disposition
+                        is not SidecarChildExpireDisposition.EXPIRED
+                        or sibling_expired.child_job_id != sibling_id
+                        or sibling_expired.occurrence_id
+                        != registration_policy.occurrence_id
+                        or sibling_expired.result.prior_status.value
+                        != "claimed"
+                        or sibling_expired.result.result_status.value
+                        != "expired"
+                        or sibling_expired.result.prior_attempt_count
+                        != 2
+                        or sibling_expired.result.result_attempt_count
+                        != 2
+                        or sibling_expired.result.job.attempt_count != 2
+                        or sibling_expired.result.job.lease_owner
+                        is not None
+                        or sibling_expired.result.job.claim_token
+                        is not None
+                        or sibling_expired.result.job.lease_until
+                        is not None
+                        or sibling_expired.result.job.completed_at
+                        != sibling_expire_at
+                        or sibling_expired.result.job.started_at
+                        is not None
+                        or sibling_expired.result.job.runtime_ref
+                        is not None
+                        or sibling_expired.result.job.output_ref
+                        is not None
+                        or sibling_expired.result.job.error_classification
+                        != ErrorClassification(
+                            error_class=ErrorClass.DEADLINE_EXPIRED,
+                            error_scope=ErrorScope.TASK,
+                        )
+                    ):
+                        raise ValueError(
+                            "the V3-06S D4C7C expire did not produce "
+                            "the fixed TASK deadline-expired result "
+                            "with the cleared lease"
+                        ) from None
+                    post_expire_state = _projection_state()
+                    _assert_prestart_step_isolated(
+                        before_early_expire,
+                        post_expire_state,
+                        sibling_id,
+                        1,
+                    )
+                    if _registration_counts() != (
+                        3,
+                        counts_before_partial[1] + 5,
+                        2,
+                    ):
+                        raise ValueError(
+                            "the V3-06S expire did not append exactly "
+                            "one transition event"
+                        ) from None
+                    sibling_expire_replayed = expire_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        sibling_expire_command,
+                    )
+                    if (
+                        sibling_expire_replayed.disposition
+                        is not SidecarChildExpireDisposition.EXACT_REPLAY
+                        or sibling_expire_replayed.result
+                        != sibling_expired.result
+                        or _projection_state() != post_expire_state
+                        or store.job_repository().get(sibling_id)
+                        != sibling_expired.result.job
+                    ):
+                        raise ValueError(
+                            "the V3-06S exact expire replay was not "
+                            "the byte-identical read-only result"
+                        ) from None
+                    # The persistent event sequence and order of the
+                    # whole branch: claim, reclaim, expire — never a
+                    # START — with the final projection exactly the
+                    # expired receipt's job, while the selected
+                    # RUNNING child and every other fact of the scene
+                    # compare equal to the branch's entry baseline.
+                    sibling_final_chain = store.job_repository().events(
+                        sibling_id
+                    )
+                    if (
+                        len(sibling_final_chain) != 3
+                        or [
+                            event.command.kind
+                            for event in sibling_final_chain
+                        ]
+                        != [
+                            JobTransitionKind.CLAIM,
+                            JobTransitionKind.RECLAIM,
+                            JobTransitionKind.EXPIRE,
+                        ]
+                        or sibling_final_chain[2].result
+                        != sibling_expired.result
+                        or any(
+                            event.command.kind is JobTransitionKind.START
+                            for event in sibling_final_chain
+                        )
+                    ):
+                        raise ValueError(
+                            "the V3-06S final chain is not the exact "
+                            "claim, reclaim, expire order"
+                        ) from None
+                    _assert_prestart_step_isolated(
+                        prestart_baseline,
+                        _projection_state(),
+                        sibling_id,
+                        3,
+                    )
+                    if (
+                        _projection_state()[4] != started.result.job
+                        or len(_projection_state()[3].checkpoints) != 4
+                        or prestart_port_calls
+                        != (
+                            stub_provider.spawn_calls,
+                            second_stub.spawn_calls,
+                            tuple(completion_source.calls),
+                            completion_source.append_calls,
+                            tuple(replay_source.calls),
+                            replay_source.append_calls,
+                        )
+                    ):
+                        raise ValueError(
+                            "the V3-06S branch changed the selected "
+                            "RUNNING child, the checkpoint prefix, or "
+                            "performed any additional port or provider "
+                            "call"
+                        ) from None
                     child_registration_observation = (
                         "registered",
                         "exact_replay",
@@ -5507,6 +6199,14 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         "projected",
                         "rejected",
                         "proved",
+                        "claimed",
+                        "exact_replay",
+                        "rejected",
+                        "reclaimed",
+                        "exact_replay",
+                        "rejected",
+                        "expired",
+                        "exact_replay",
                     )
 
                 # The publication steps add no port call through either

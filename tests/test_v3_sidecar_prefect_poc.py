@@ -14661,6 +14661,17 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         # read-only c5d1 dispatch-intent boundary proof entry the V3-06R
         # step invokes over the branch's exact genuine proof handles.
         "trader.application.sidecar_child_dispatch_intent_boundary",
+        # The four additive V3-06S modules, called only inside the same
+        # combined child-registration fixture branch: the unchanged
+        # d4c7b pre-START reclaim and d4c7c never-STARTed expire
+        # application entries and their persistence value-contract
+        # stores (fixed dispositions and kernel/boundary rejection
+        # texts) the V3-06S step invokes over the branch's exact
+        # genuine proof handles.
+        "trader.application.sidecar_child_reclaim",
+        "trader.persistence.sidecar_child_reclaim_store",
+        "trader.application.sidecar_child_expire",
+        "trader.persistence.sidecar_child_expire_store",
     }, sorted(exact_trader_imports)
     # The three exact namespace-package stubs: the frozen package spec
     # tuple names exactly the three forbidden initializers, the stubs
@@ -14969,6 +14980,16 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     new_06r_modules = {
         "trader.application.sidecar_child_dispatch_intent_boundary",
     }
+    # The four additive V3-06S module paths join the same closed set:
+    # the unchanged d4c7b pre-START reclaim and d4c7c never-STARTed
+    # expire application entries and their persistence value-contract
+    # stores.
+    new_06s_modules = {
+        "trader.application.sidecar_child_reclaim",
+        "trader.persistence.sidecar_child_reclaim_store",
+        "trader.application.sidecar_child_expire",
+        "trader.persistence.sidecar_child_expire_store",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
@@ -14982,6 +15003,7 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         | new_06p_modules
         | new_06q_modules
         | new_06r_modules
+        | new_06s_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
@@ -21606,7 +21628,7 @@ async def _main():
                     await publication_flow_run.state.result()
                 )
                 expected_result_length = (
-                    18
+                    26
                     if mode == "provider-completion-child-registration"
                     else 6
                 )
@@ -21751,6 +21773,14 @@ async def _main():
                         projection_classification,
                         sibling_rejection_classification,
                         dispatch_intent_boundary_classification,
+                        sibling_claim_classification,
+                        sibling_claim_replay_classification,
+                        prestart_reclaim_rejection_classification,
+                        reclaim_classification,
+                        reclaim_replay_classification,
+                        prestart_expire_rejection_classification,
+                        expire_classification,
+                        expire_replay_classification,
                     ) = publication_result[6:]
                     if (
                         registration_classification != "registered"
@@ -21763,6 +21793,14 @@ async def _main():
                         or projection_classification != "projected"
                         or sibling_rejection_classification != "rejected"
                         or dispatch_intent_boundary_classification != "proved"
+                        or sibling_claim_classification != "claimed"
+                        or sibling_claim_replay_classification != "exact_replay"
+                        or prestart_reclaim_rejection_classification != "rejected"
+                        or reclaim_classification != "reclaimed"
+                        or reclaim_replay_classification != "exact_replay"
+                        or prestart_expire_rejection_classification != "rejected"
+                        or expire_classification != "expired"
+                        or expire_replay_classification != "exact_replay"
                         or not first_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or not second_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or len(first_child_id) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
@@ -21795,6 +21833,26 @@ async def _main():
                         ),
                         "dispatch_intent_boundary_classification": (
                             dispatch_intent_boundary_classification
+                        ),
+                        "sibling_claim_classification": (
+                            sibling_claim_classification
+                        ),
+                        "sibling_claim_replay_classification": (
+                            sibling_claim_replay_classification
+                        ),
+                        "prestart_reclaim_rejection_classification": (
+                            prestart_reclaim_rejection_classification
+                        ),
+                        "reclaim_classification": reclaim_classification,
+                        "reclaim_replay_classification": (
+                            reclaim_replay_classification
+                        ),
+                        "prestart_expire_rejection_classification": (
+                            prestart_expire_rejection_classification
+                        ),
+                        "expire_classification": expire_classification,
+                        "expire_replay_classification": (
+                            expire_replay_classification
                         ),
                     }
             if mode == "provider-outcome":
@@ -25396,6 +25454,14 @@ def _run_v3_06a_typed_port_scenario(
                 "projection_classification",
                 "sibling_rejection_classification",
                 "dispatch_intent_boundary_classification",
+                "sibling_claim_classification",
+                "sibling_claim_replay_classification",
+                "prestart_reclaim_rejection_classification",
+                "reclaim_classification",
+                "reclaim_replay_classification",
+                "prestart_expire_rejection_classification",
+                "expire_classification",
+                "expire_replay_classification",
             }
             assert registration_summary["registration_classification"] == ("registered")
             assert registration_summary["replay_classification"] == ("exact_replay")
@@ -25414,6 +25480,34 @@ def _run_v3_06a_typed_port_scenario(
             # RUNNING child and named the one missing trusted binding.
             assert registration_summary["dispatch_intent_boundary_classification"] == (
                 "proved"
+            )
+            # The additive V3-06S fixed pre-START recovery
+            # classifications: the still-SCHEDULED sibling was claimed
+            # and exactly replayed through D4C3, its never-STARTed
+            # lease was recovered through D4C7B at old-lease-expiry
+            # equality after one zero-write before-lease rejection,
+            # and it expired through D4C7C at hard-deadline equality
+            # after one zero-write before-deadline rejection — all
+            # proven inside the fixture branch and re-proven by the
+            # strict independent reader below.
+            assert registration_summary["sibling_claim_classification"] == "claimed"
+            assert registration_summary["sibling_claim_replay_classification"] == (
+                "exact_replay"
+            )
+            assert (
+                registration_summary["prestart_reclaim_rejection_classification"]
+                == "rejected"
+            )
+            assert registration_summary["reclaim_classification"] == "reclaimed"
+            assert registration_summary["reclaim_replay_classification"] == (
+                "exact_replay"
+            )
+            assert registration_summary["prestart_expire_rejection_classification"] == (
+                "rejected"
+            )
+            assert registration_summary["expire_classification"] == "expired"
+            assert registration_summary["expire_replay_classification"] == (
+                "exact_replay"
             )
             assert (
                 registration_summary["first_child_job_id"]
@@ -29063,6 +29157,14 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
             "projection_classification",
             "sibling_rejection_classification",
             "dispatch_intent_boundary_classification",
+            "sibling_claim_classification",
+            "sibling_claim_replay_classification",
+            "prestart_reclaim_rejection_classification",
+            "reclaim_classification",
+            "reclaim_replay_classification",
+            "prestart_expire_rejection_classification",
+            "expire_classification",
+            "expire_replay_classification",
         }
         assert observation["registration_classification"] == "registered"
         assert observation["replay_classification"] == "exact_replay"
@@ -29087,6 +29189,25 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
         # fixture branch and re-proven by the strict independent reader
         # below.
         assert observation["dispatch_intent_boundary_classification"] == "proved"
+        # The additive V3-06S fixed pre-START recovery classifications:
+        # the second fixed ordinal — still SCHEDULED after the 06P
+        # claim/START spent the first — was claimed exactly once
+        # through the same D4C3 seam and exactly replayed, its
+        # never-STARTed expired lease was recovered through D4C7B at
+        # old-lease-expiry equality with one preceding zero-write
+        # before-lease rejection, and the still-never-STARTed CLAIMED
+        # child expired through D4C7C at exact hard-deadline equality
+        # with one preceding zero-write before-deadline rejection and
+        # an exact read-only replay — the selected RUNNING child, both
+        # bindings, the parent, and the sequence-4 prefix unchanged.
+        assert observation["sibling_claim_classification"] == "claimed"
+        assert observation["sibling_claim_replay_classification"] == "exact_replay"
+        assert observation["prestart_reclaim_rejection_classification"] == "rejected"
+        assert observation["reclaim_classification"] == "reclaimed"
+        assert observation["reclaim_replay_classification"] == "exact_replay"
+        assert observation["prestart_expire_rejection_classification"] == "rejected"
+        assert observation["expire_classification"] == "expired"
+        assert observation["expire_replay_classification"] == "exact_replay"
         assert observation["first_child_job_id"] != observation["second_child_job_id"]
         strict = _v3_06o_strict_registration_read(
             db_path=v3_db_path,
@@ -29096,7 +29217,8 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
                 observation["second_child_job_id"],
             ),
         )
-        assert strict["counts"] == [3, 4, 2, 4, 1]
+        assert strict["counts"] == [3, 7, 2, 4, 1]
+        assert strict["sibling_events"] == ["claimed", "reclaimed", "expired"]
     finally:
         if cleanup_proof.root_released:
             _remove_two_process_state_root(state_root)
@@ -29162,7 +29284,7 @@ try:
             ).fetchone()[0],
         )
     before = counts()
-    if before != (3, 4, 2, 4, 1):
+    if before != (3, 7, 2, 4, 1):
         raise SystemExit("invalid child transition counts")
     rows = conn.execute(
         "SELECT * FROM daily_review_sidecar_child_job_bindings "
@@ -29351,17 +29473,152 @@ try:
                 )
                 raise SystemExit("selected child transition checks failed: " + failed)
         else:
-            if (
-                events
-                or job["status"] != "scheduled"
-                or job["attempt_count"] != 0
-                or job["lease_owner"] is not None
-                or job["claim_token"] is not None
-                or job["lease_until"] is not None
-                or job["started_at"] is not None
-                or job["completed_at"] is not None
-            ):
-                raise SystemExit("sibling is not the unchanged scheduled child")
+            # The additive V3-06S pre-START recovery chain of the second
+            # fixed ordinal: exactly one claim, one old-lease-equality
+            # reclaim, and one hard-deadline-equality expire — never a
+            # START — with the attempt counters, rotated lease facts,
+            # cleared lease triple, fixed deadline-expired
+            # classification, and contiguous prior/result chain all
+            # proven from the durable rows alone.
+            if len(events) != 3:
+                raise SystemExit("sibling event count differs")
+            sibling_claim, sibling_reclaim, sibling_expire = events
+            sibling_claim_cmd = json.loads(sibling_claim["command_json"])
+            sibling_claim_result = json.loads(
+                sibling_claim["result_json"]
+            )
+            prior_sibling_reclaim = json.loads(
+                sibling_reclaim["prior_job_json"]
+            )
+            sibling_reclaim_cmd = json.loads(
+                sibling_reclaim["command_json"]
+            )
+            sibling_reclaim_result = json.loads(
+                sibling_reclaim["result_json"]
+            )
+            prior_sibling_expire = json.loads(
+                sibling_expire["prior_job_json"]
+            )
+            sibling_expire_cmd = json.loads(
+                sibling_expire["command_json"]
+            )
+            sibling_expire_result = json.loads(
+                sibling_expire["result_json"]
+            )
+            # The binding time columns carry the domain isoformat
+            # spelling ("+00:00"), so they parse through the lenient
+            # same-instant form — never the strict "Z"-only utc()
+            # fence the command JSON times below keep using.
+            sibling_scheduled = datetime.fromisoformat(
+                binding["child_scheduled_at"].replace("Z", "+00:00")
+            )
+            sibling_deadline = datetime.fromisoformat(
+                binding["child_deadline_at"].replace("Z", "+00:00")
+            )
+            sibling_span = sibling_deadline - sibling_scheduled
+            sibling_checks = {
+                "sibling_claim_event": (
+                    sibling_claim["sequence"] == 1
+                    and sibling_claim["idempotency_key"]
+                    == "v3-06s-claim-ordinal-2"
+                    and sibling_claim["prior_status"] == "scheduled"
+                    and sibling_claim["result_status"] == "claimed"
+                    and sibling_claim["prior_attempt_count"] == 0
+                    and sibling_claim["result_attempt_count"] == 1
+                ),
+                "sibling_claim_command": (
+                    sibling_claim_cmd.get("kind") == "claim"
+                    and sibling_claim_cmd.get("idempotency_key")
+                    == sibling_claim["idempotency_key"]
+                    and sibling_claim_cmd.get("expected_attempt_count") == 0
+                    and bool(sibling_claim_cmd.get("claim_token"))
+                    and bool(sibling_claim_cmd.get("lease_owner"))
+                    and utc(sibling_claim_cmd["occurred_at"])
+                    == sibling_scheduled + sibling_span / 2
+                    and utc(sibling_claim_cmd["lease_until"])
+                    == sibling_scheduled + sibling_span / 2 + sibling_span / 8
+                ),
+                "sibling_reclaim_event": (
+                    sibling_reclaim["sequence"] == 2
+                    and sibling_reclaim["idempotency_key"]
+                    == "v3-06s-reclaim-ordinal-2"
+                    and sibling_reclaim["prior_status"] == "claimed"
+                    and sibling_reclaim["result_status"] == "claimed"
+                    and sibling_reclaim["prior_attempt_count"] == 1
+                    and sibling_reclaim["result_attempt_count"] == 2
+                ),
+                "sibling_reclaim_command": (
+                    sibling_reclaim_cmd.get("kind") == "reclaim"
+                    and sibling_reclaim_cmd.get("idempotency_key")
+                    == sibling_reclaim["idempotency_key"]
+                    and sibling_reclaim_cmd.get("expected_attempt_count") == 1
+                    and bool(sibling_reclaim_cmd.get("claim_token"))
+                    and sibling_reclaim_cmd.get("claim_token")
+                    != sibling_claim_cmd.get("claim_token")
+                    and utc(sibling_reclaim_cmd["occurred_at"])
+                    == utc(sibling_claim_cmd["lease_until"])
+                    and utc(sibling_reclaim_cmd["occurred_at"])
+                    < utc(sibling_reclaim_cmd["lease_until"])
+                    and utc(sibling_reclaim_cmd["lease_until"]) < sibling_deadline
+                ),
+                "sibling_reclaim_result": (
+                    sibling_reclaim_result.get("result_status") == "claimed"
+                    and sibling_reclaim_result.get("result_attempt_count") == 2
+                    and sibling_reclaim_result["job"].get("claim_token")
+                    == sibling_reclaim_cmd["claim_token"]
+                    and sibling_reclaim_result["job"].get("lease_until")
+                    == sibling_reclaim_cmd["lease_until"]
+                    and sibling_reclaim_result["job"].get("started_at") is None
+                ),
+                "sibling_expire_event": (
+                    sibling_expire["sequence"] == 3
+                    and sibling_expire["idempotency_key"]
+                    == "v3-06s-expire-ordinal-2"
+                    and sibling_expire["prior_status"] == "claimed"
+                    and sibling_expire["result_status"] == "expired"
+                    and sibling_expire["prior_attempt_count"] == 2
+                    and sibling_expire["result_attempt_count"] == 2
+                ),
+                "sibling_expire_command": (
+                    sibling_expire_cmd.get("kind") == "expire"
+                    and sibling_expire_cmd.get("idempotency_key")
+                    == sibling_expire["idempotency_key"]
+                    and sibling_expire_cmd.get("expected_attempt_count") == 2
+                    and utc(sibling_expire_cmd["occurred_at"]) == sibling_deadline
+                    and sibling_expire_cmd.get("claim_token") is None
+                    and sibling_expire_cmd.get("lease_until") is None
+                    and sibling_expire_cmd.get("error_classification")
+                    == {"error_class": "deadline_expired", "error_scope": "task"}
+                ),
+                "sibling_expired_projection": (
+                    job["status"] == "expired"
+                    and job["attempt_count"] == 2
+                    and job["lease_owner"] is None
+                    and job["claim_token"] is None
+                    and job["lease_until"] is None
+                    and job["started_at"] is None
+                    and job["completed_at"] == sibling_expire_cmd["occurred_at"]
+                    and job["error_class"] == "deadline_expired"
+                    and job["error_scope"] == "task"
+                    and job["runtime_ref"] is None
+                ),
+                "sibling_contiguous_chain": (
+                    canonical(prior_sibling_reclaim)
+                    == canonical(sibling_claim_result["job"])
+                    and canonical(prior_sibling_expire)
+                    == canonical(sibling_reclaim_result["job"])
+                    and sibling_expire_result.get("job", {}).get("status")
+                    == "expired"
+                    and sibling_expire_result["job"].get("attempt_count") == 2
+                ),
+            }
+            if not all(sibling_checks.values()):
+                failed = ",".join(
+                    name
+                    for name, passed in sibling_checks.items()
+                    if not passed
+                )
+                raise SystemExit("sibling transition checks failed: " + failed)
         bindings.append((binding["binding_id"], child_id))
     after = counts()
     if before != after:
@@ -29372,7 +29629,7 @@ try:
         "binding_ids": [item[0] for item in bindings],
         "registered_at": registered_at,
         "selected_events": ["claimed", "started"],
-        "sibling_events": 0,
+        "sibling_events": ["claimed", "reclaimed", "expired"],
         "checkpoint_count": after[3],
         "evidence_count": after[4],
         "counts": list(after),
@@ -29408,14 +29665,15 @@ finally:
     assert tuple(result["child_job_ids"]) == child_job_ids
     assert len(result["binding_ids"]) == 2
     assert result["selected_events"] == ["claimed", "started"]
-    assert result["sibling_events"] == 0
+    assert result["sibling_events"] == ["claimed", "reclaimed", "expired"]
     # The V3-06Q reader-side zero-effect observations: the complete
     # four-checkpoint prefix (no sequence-5 append) and the exactly one
     # committed c5b task-binding evidence row both survive the run's
-    # projection and its scheduled-sibling rejection untouched.
+    # projection, its scheduled-sibling rejection, and the additive
+    # V3-06S pre-START recovery branch untouched.
     assert result["checkpoint_count"] == 4
     assert result["evidence_count"] == 1
-    assert result["counts"] == [3, 4, 2, 4, 1]
+    assert result["counts"] == [3, 7, 2, 4, 1]
     return result
 
 
