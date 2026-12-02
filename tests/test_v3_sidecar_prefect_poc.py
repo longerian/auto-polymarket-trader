@@ -12190,6 +12190,31 @@ _V3_06N_PUBLICATION_OBSERVATION_KEYS = {
 # composition.
 _V3_06T_DURABLE_FULL_BATCH_AUDIT_VERIFIED = "full_batch_audit_verified"
 
+# The one fixed classification literal of the additive V3-06U
+# post-exit read-only audit step (mirrored inside the embedded
+# fresh-interpreter program of the post-exit audit reader): after
+# every writer subprocess of the same combined lifecycle has exited,
+# one new independent interpreter opened the same isolated test
+# database through the narrow V3-06U read-only opener and invoked the
+# unchanged e1d/e1e2 full-batch composition exactly once with only
+# the occurrence id and this fixture's isolated POSIX publication
+# root, re-verifying the exact final durable structure — both
+# children's chains and both units' publication evidence —
+# independently of the 06T same-process audit and of the separate
+# post-exit raw SQLite row reader.
+_V3_06U_POST_EXIT_FULL_BATCH_AUDIT_VERIFIED = (
+    "full_batch_audit_verified_post_exit"
+)
+
+#: The one fixed directory name of the private POSIX child-input
+#: publication root the combined 06N–T lifecycle initializes beside
+#: the isolated V3 store (mirroring the fixture module's own
+#: ``_SPAWN_COMPLETION_CHILD_REGISTRATION_ROOT_NAME`` literal — a
+#: bare literal, never composed from any request or store value): the
+#: V3-06U post-exit audit reuses exactly this existing root and never
+#: creates, completes, or reinitializes any root of its own.
+_V3_06O_CHILD_INPUT_ROOT_NAME = "v3-06o-child-input-root"
+
 #: The fixed allowlisted payload ``stage`` labels the V3-06A executor
 #: child may carry (mirrored verbatim inside the child program): the
 #: 05F locator plus the one additive ``v3-store-setup`` boundary; the
@@ -29183,6 +29208,27 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
     four-row checkpoint head, both children's final chains, and the
     unchanged table counts); it never opens the store and the
     composition never reruns after the exit.
+    The additive V3-06U step then runs after every writer subprocess
+    of that same lifecycle has exited: one new independent Python
+    interpreter — no second Prefect lifecycle, flow, task, provider,
+    or transport call — opens the same isolated test database through
+    the narrow V3-06U read-only opener (the one explicit-path
+    context-managed factory over the unchanged repository; no
+    ``CandidateStore`` open, no initialization, no migration), then
+    invokes the unchanged ``audit_sidecar_prepare_spawn_evidence_
+    full_batch`` composition exactly once with only the occurrence id
+    and this fixture's existing isolated POSIX publication root, and
+    independently re-verifies the exact final structure: the frozen
+    full-batch classification, the leased RUNNING attempt-1 parent,
+    the sequence-4 checkpoint head, the two expected tasks, the
+    two-unit spawn batch, both children's final chains (RUNNING
+    attempt-1 with its lease; EXPIRED attempt-2 with the cleared
+    lease), and both units' durable publication evidence beneath the
+    root. The five table counts, the store-file sibling set, and the
+    publication root's file digests compare equal before and after
+    the one call, and the interpreter emits only fixed
+    classifications/counts plus the two synthetic child ids — never a
+    path, digest, fingerprint, or payload.
     One separate read-only SQLite
     subprocess independently re-reads the two ordered child bindings
     and the selected child's claim/start chain plus its unchanged sibling.
@@ -29320,6 +29366,53 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
         )
         assert strict["counts"] == [3, 7, 2, 4, 1]
         assert strict["sibling_events"] == ["claimed", "reclaimed", "expired"]
+        post_exit_audit = _v3_06u_post_exit_full_batch_audit(
+            db_path=v3_db_path,
+            reader_cwd=reader_cwd,
+            occurrence_id="occ-v3-06a-1",
+            publication_root=(
+                v3_db_path.parent / _V3_06O_CHILD_INPUT_ROOT_NAME
+            ),
+            child_job_ids=(
+                observation["first_child_job_id"],
+                observation["second_child_job_id"],
+            ),
+        )
+        # The additive V3-06U fixed post-exit observation: with every
+        # writer subprocess of this lifecycle already exited, one new
+        # independent interpreter opened the same isolated test
+        # database through the narrow V3-06U read-only opener and
+        # reran the unchanged e1d/e1e2 full-batch composition exactly
+        # once over the occurrence id and this fixture's existing
+        # publication root — independently re-verifying the frozen
+        # full-batch classification, the leased RUNNING attempt-1
+        # parent, the sequence-4 head, the two expected tasks, the
+        # two-unit spawn batch, both children's final chains, and both
+        # units' publication evidence — with the table counts, the
+        # store-file sibling-name set, the byte digests of the store
+        # file and every matching sidecar entry, and the publication
+        # root's file digests equal before and after the one call, and
+        # only fixed classifications/counts plus the two synthetic
+        # child ids crossing back out of the interpreter.
+        assert post_exit_audit == {
+            "audit_classification": (
+                _V3_06U_POST_EXIT_FULL_BATCH_AUDIT_VERIFIED
+            ),
+            "child_attempts": [1, 2],
+            "child_event_counts": [2, 3],
+            "child_job_ids": [
+                observation["first_child_job_id"],
+                observation["second_child_job_id"],
+            ],
+            "child_lease_states": [True, False],
+            "child_statuses": ["running", "expired"],
+            "checkpoint_head_sequence": 4,
+            "counts": [3, 7, 2, 4, 1],
+            "expected_task_count": 2,
+            "observed_spawn_unit_count": 2,
+            "parent_attempt_count": 1,
+            "parent_status": "running",
+        }
     finally:
         if cleanup_proof.root_released:
             _remove_two_process_state_root(state_root)
@@ -29851,6 +29944,241 @@ finally:
     assert result["evidence_count"] == 1
     assert result["counts"] == [3, 7, 2, 4, 1]
     return result
+
+
+def _v3_06u_post_exit_full_batch_audit(
+    *,
+    db_path: Path,
+    reader_cwd: Path,
+    occurrence_id: str,
+    publication_root: Path,
+    child_job_ids: tuple[str, str],
+) -> dict:
+    """Run the one independent post-exit read-only full-batch audit.
+
+    The embedded fresh-interpreter program travels on stdin
+    (``python -``) exactly like the strict row reader above, but
+    unlike it this program opens the isolated V3 database through the
+    narrow V3-06U read-only opener — the one explicit-path
+    context-managed factory that yields the unchanged read-only
+    prepare/spawn audit repository over a ``mode=ro`` query-only
+    connection with no ``CandidateStore`` open, initialization, or
+    migration — and invokes the existing
+    ``audit_sidecar_prepare_spawn_evidence_full_batch`` composition
+    exactly once with only the occurrence id and the fixture's
+    existing isolated POSIX publication root. It runs only after
+    every writer subprocess of the lifecycle has exited: no Prefect
+    lifecycle, flow, task, provider, or transport call exists in the
+    program. The one call must return the exact frozen full-batch
+    classification over the exact final durable structure — the
+    leased RUNNING attempt-1 parent, the sequence-4 checkpoint head,
+    the two expected tasks, the two-unit spawn batch, and both
+    children's final chains (RUNNING attempt-1 with its lease;
+    EXPIRED attempt-2 with the cleared lease) — and its classification
+    itself proves both units' complete durable publication chains
+    beneath the root. The five table counts read through one separate
+    raw read-only connection, the store-file sibling-name set, the
+    byte digests of the store file itself and of every matching
+    sidecar entry, and the publication root's complete file-digest
+    set compare equal before and after the one call — and none of
+    those names or digests is ever emitted. The program emits only
+    fixed classifications/counts plus the two synthetic child ids
+    received on argv; no path, digest, fingerprint, chain
+    observation, or payload ever leaves the interpreter.
+    """
+
+    source = r"""
+import hashlib, json, os, sqlite3, sys
+from pathlib import Path
+from urllib.parse import quote
+
+db_path, occurrence_id, root_path = sys.argv[1:4]
+child_job_ids = list(sys.argv[4:6])
+
+from trader.application.sidecar_prepare_spawn_audit import (
+    SidecarPrepareSpawnAuditClassification,
+    audit_sidecar_prepare_spawn_evidence_full_batch,
+)
+from trader.persistence.sidecar_prepare_spawn_audit_read_open import (
+    open_read_only_sidecar_prepare_spawn_audit_repository,
+)
+
+_FULL_BATCH_NAME = (
+    "full_batch_durable_publication_chains_verified_read_only_"
+    "cross_storage_non_atomic"
+)
+_FULL_BATCH = SidecarPrepareSpawnAuditClassification(_FULL_BATCH_NAME)
+_POST_EXIT_VERIFIED = "full_batch_audit_verified_post_exit"
+
+def counts(conn):
+    return [
+        conn.execute("SELECT count(*) FROM jobs").fetchone()[0],
+        conn.execute(
+            "SELECT count(*) FROM job_transition_events"
+        ).fetchone()[0],
+        conn.execute(
+            "SELECT count(*) FROM daily_review_sidecar_child_job_bindings"
+        ).fetchone()[0],
+        conn.execute(
+            "SELECT count(*) FROM daily_review_sidecar_checkpoints"
+        ).fetchone()[0],
+        conn.execute(
+            "SELECT count(*) FROM "
+            "daily_review_sidecar_prepare_task_binding_evidence"
+        ).fetchone()[0],
+    ]
+
+def store_sibling_names():
+    parent = Path(db_path).parent
+    base = Path(db_path).name
+    return sorted(
+        entry.name for entry in parent.iterdir()
+        if entry.name.startswith(base)
+    )
+
+def store_entry_digests():
+    entries = {}
+    parent = Path(db_path).parent
+    base = Path(db_path).name
+    for entry in sorted(parent.iterdir()):
+        if entry.name != base and not entry.name.startswith(base + "-"):
+            continue
+        if entry.is_file() and not entry.is_symlink():
+            digest = hashlib.sha256()
+            with open(entry, "rb") as handle:
+                for chunk in iter(lambda: handle.read(65536), b""):
+                    digest.update(chunk)
+            entries[entry.name] = digest.hexdigest()
+        else:
+            entries[entry.name] = "non-regular-entry"
+    return entries
+
+def root_file_digests():
+    entries = {}
+    for directory, _subdirs, files in os.walk(root_path):
+        for name in files:
+            full = Path(directory) / name
+            digest = hashlib.sha256()
+            with open(full, "rb") as handle:
+                for chunk in iter(lambda: handle.read(65536), b""):
+                    digest.update(chunk)
+            entries[str(full.relative_to(root_path))] = digest.hexdigest()
+    return entries
+
+raw_uri = "file:" + quote(db_path.replace("\\", "/"), safe="/:") + "?mode=ro"
+raw = sqlite3.connect(raw_uri, uri=True)
+raw.row_factory = sqlite3.Row
+try:
+    raw.execute("PRAGMA query_only=ON")
+    before_counts = counts(raw)
+    before_siblings = store_sibling_names()
+    before_store_digests = store_entry_digests()
+    before_root_files = root_file_digests()
+    with open_read_only_sidecar_prepare_spawn_audit_repository(
+        db_path
+    ) as repository:
+        observation = audit_sidecar_prepare_spawn_evidence_full_batch(
+            repository, occurrence_id, root_path
+        )
+        chains = observation.child_chains
+    after_counts = counts(raw)
+    after_siblings = store_sibling_names()
+    after_store_digests = store_entry_digests()
+    after_root_files = root_file_digests()
+finally:
+    raw.close()
+
+if (
+    observation.classification is not _FULL_BATCH
+    or observation.occurrence_id != occurrence_id
+    or observation.checkpoint_head_sequence != 4
+    or observation.expected_task_count != 2
+    or len(observation.expected_task_ids) != 2
+    or len(set(observation.expected_task_ids)) != 2
+    or observation.observed_spawn_unit_count != 2
+    or observation.parent_status.value != "running"
+    or observation.parent_attempt_count != 1
+    or observation.parent_lease_owner is None
+    or observation.parent_lease_until is None
+    or observation.selected_unit_ordinal is not None
+    or chains is None
+    or [chain.unit_ordinal for chain in chains] != [1, 2]
+    or chains[0].current_status.value != "running"
+    or chains[0].attempt_count != 1
+    or chains[0].transition_event_count != 2
+    or chains[0].lease_owner is None
+    or chains[0].lease_until is None
+    or chains[1].current_status.value != "expired"
+    or chains[1].attempt_count != 2
+    or chains[1].transition_event_count != 3
+    or chains[1].lease_owner is not None
+    or chains[1].lease_until is not None
+    or any(
+        type(chain.event_head_fingerprint) is not str
+        or len(chain.event_head_fingerprint) != 64
+        for chain in chains
+    )
+    or chains[0].event_head_fingerprint == chains[1].event_head_fingerprint
+):
+    raise SystemExit("invalid post-exit full-batch audit observation")
+if (
+    before_counts != after_counts
+    or before_siblings != after_siblings
+    or before_store_digests != after_store_digests
+    or before_root_files != after_root_files
+    or after_counts != [3, 7, 2, 4, 1]
+):
+    raise SystemExit(
+        "the post-exit full-batch audit changed durable or published state"
+    )
+print(json.dumps({
+    "audit_classification": _POST_EXIT_VERIFIED,
+    "child_attempts": [chains[0].attempt_count, chains[1].attempt_count],
+    "child_event_counts": [
+        chains[0].transition_event_count,
+        chains[1].transition_event_count,
+    ],
+    "child_job_ids": child_job_ids,
+    "child_lease_states": [
+        chains[0].lease_owner is not None,
+        chains[1].lease_owner is not None,
+    ],
+    "child_statuses": [
+        chains[0].current_status.value,
+        chains[1].current_status.value,
+    ],
+    "checkpoint_head_sequence": observation.checkpoint_head_sequence,
+    "counts": after_counts,
+    "expected_task_count": observation.expected_task_count,
+    "observed_spawn_unit_count": observation.observed_spawn_unit_count,
+    "parent_attempt_count": observation.parent_attempt_count,
+    "parent_status": observation.parent_status.value,
+}, sort_keys=True))
+"""
+    compile(source, "<v3-06u-post-exit-full-batch-audit>", "exec")
+    completed = subprocess.run(
+        [
+            sys.executable,
+            "-",
+            str(db_path),
+            occurrence_id,
+            str(publication_root),
+            *child_job_ids,
+        ],
+        input=source,
+        cwd=str(reader_cwd),
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+        env={
+            **os.environ,
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "PYTHONPATH": str(PROJECT_ROOT),
+        },
+    )
+    assert completed.returncode == 0, completed.stderr
+    return json.loads(completed.stdout)
 
 
 @requires_prefect_poc

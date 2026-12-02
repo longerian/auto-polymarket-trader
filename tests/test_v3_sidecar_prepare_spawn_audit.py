@@ -6538,11 +6538,15 @@ def test_no_production_module_imports_the_new_modules():
         if path.parent == persistence_dir and path.name in (
             # The sanctioned persistence import sites: the store
             # factory, the package read-handoff re-export, and the
-            # repository's own extracted-validator home.
+            # repository's own extracted-validator home — plus, from
+            # V3-06U, the one narrow dedicated read-only opener that
+            # constructs exactly this repository over an explicit
+            # already-existing store file after its writers exited.
             "store.py",
             "__init__.py",
             "sidecar_repository.py",
             "sidecar_prepare_spawn_audit_read.py",
+            "sidecar_prepare_spawn_audit_read_open.py",
         ):
             continue
         assert "sidecar_prepare_spawn_audit" not in source, path
