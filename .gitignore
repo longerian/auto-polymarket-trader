@@ -65,3 +65,4 @@ data/football/api_football_quota.json
 # local runtime state until deterministically registered — they must
 # not dirty the production checkout.
 data/lesson-candidates/
+.openclaw/tmp/
