@@ -2793,7 +2793,7 @@ async function renderDelegationDetailPage(taskId) {
   activeRequest = new AbortController();
   try {
     const data = await api(
-      '/api/delegations?limit=500',
+      '/api/delegations?limit=200',
       activeRequest.signal,
     );
     const row = (data.rows || []).find((r) => r.task_id === taskId);
@@ -3892,8 +3892,8 @@ async function renderSystemAutomation() {
     const [delegations, cron, diagnosticsData, gatewayCron] = await Promise.all([
       api("/api/delegations?limit=50", activeRequest.signal).catch(() => null),
       api("/api/cron", activeRequest.signal).catch(() => null),
-      api("/api/cron-gateway?limit=30", activeRequest.signal).catch(() => null),
       api("/api/diagnostics", activeRequest.signal).catch(() => null),
+      api("/api/cron-gateway?limit=30", activeRequest.signal).catch(() => null),
     ]);
 
     // --- 子区0：诊断与健康（原「诊断与恢复」页合并而来）---
@@ -4035,21 +4035,6 @@ async function renderSystemAutomation() {
       renderSystemAutomation();
     });
 
-        // i556-sysdetail: delegation row click -> drawer detail (model I/O)
-    for (const t of app.querySelectorAll("table")) {
-      if ((t.querySelector("caption") || {}).textContent !== "模型调用轨迹表") continue;
-      const trs = [...t.querySelectorAll("tbody tr")];
-      const rows = (delegations.rows || []).slice(0, 50);
-      trs.forEach((tr, i) => {
-        const row = rows[i];
-        if (!row) return;
-        tr.classList.add("row-link");
-        tr.addEventListener("click", (event) => {
-          if (event.target.closest("button, a, select")) return;
-          window.location.hash = "#/delegation/" + encodeURIComponent(row.task_id);
-        });
-      });
-    }
     const children = [diagnosticsSection, automationSection].filter(Boolean);
 
     // --- 子区2：模型委派轨迹 ---
@@ -4210,6 +4195,22 @@ async function renderSystemAutomation() {
       }));
     }
 
+    app.replaceChildren(...children);
+        // i556-sysdetail: delegation row click -> drawer detail (model I/O)
+    for (const t of app.querySelectorAll("table")) {
+      if ((t.querySelector("caption") || {}).textContent !== "模型调用轨迹表") continue;
+      const trs = [...t.querySelectorAll("tbody tr")];
+      const rows = (delegations.rows || []).slice(0, 50);
+      trs.forEach((tr, i) => {
+        const row = rows[i];
+        if (!row) return;
+        tr.classList.add("row-link");
+        tr.addEventListener("click", (event) => {
+          if (event.target.closest("button, a, select")) return;
+          window.location.hash = "#/delegation/" + encodeURIComponent(row.task_id);
+        });
+      });
+    }
     // i556-sysdetail: cron job row click -> drawer (manifest detail)
     for (const t of app.querySelectorAll("table")) {
       if ((t.querySelector("caption") || {}).textContent !== "cron 定时任务清单") continue;
@@ -4225,7 +4226,7 @@ async function renderSystemAutomation() {
         });
       });
     }
-    app.replaceChildren(...children);
+
 
     // i556-sysdetail: gateway cron rows clickable -> full page
     if (gatewayCron && gatewayCron.available) {
