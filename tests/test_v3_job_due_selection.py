@@ -2174,6 +2174,294 @@ def test_dense_t2_cohort_last_opportunity_never_started_expires_at_deadline(
         assert not store.conn.in_transaction
 
 
+# -- V3-06Z: dense fixture.t24 cohort deadline evidence ----------------------------
+
+
+def test_dense_t24_cohort_backlog_claimed_before_deadline_or_expired_at_missed_cutoff(
+    tmp_path,
+):
+    """V3-06Z: a dense synthetic T-24-shaped cohort whose finite early
+    opportunities leave an explicit backlog (the closed #158 V2 T-24
+    incident shape only; #131/06Y T-2 stays a separate fixture).
+
+    Two independent ``tmp_path`` stores replay one identical prologue
+    over the exact same six synthetic ``fixture.t24.research`` rows (a
+    fictional opaque type; no production T-24 job type or mapping
+    exists): all six due at the first observation, two finite early
+    opportunities claiming exactly the first two rows — the ``job_id``
+    tie-break pair — and a read-only pre-cutoff backlog snapshot. The
+    siblings then diverge over the same backlog target: the positive
+    store supplies one more pre-cutoff opportunity and the never-served
+    target takes an actual persisted CLAIM strictly before its own
+    deadline; the missed-cutoff store supplies none, and at the
+    target's deadline the frozen ``(deadline_at, scheduled_at,
+    job_id)`` order first requires the real expiries of the two
+    earlier-claimed rows before the still-SCHEDULED, never-served
+    target itself receives a real DEADLINE_EXPIRED expiry, while a
+    later-deadline scheduled sibling stays serviceable and takes an
+    actual CLAIM under a fresh key. CLAIMED means claimed only —
+    nothing is started or completed — and every instant and
+    opportunity count is a fictional fixture choice, not a capacity,
+    cadence, budget, or SLA statement.
+    """
+    # The synthetic timeline (every value fictional; NOW is the suite's
+    # existing 2026-09-10 anchor), staggered out to a T-24-shaped
+    # NOW+24h outer deadline edge.
+    earliest_scheduled = NOW + timedelta(hours=2)  # fixture-t24-04
+    cohort_scheduled = NOW + timedelta(hours=3)  # fixture-t24-01/-02
+    target_scheduled = NOW + timedelta(hours=4)  # fixture-t24-03
+    latest_scheduled = NOW + timedelta(hours=5)  # fixture-t24-05/-06
+    first_observation = NOW + timedelta(hours=6)
+    opportunity_2 = NOW + timedelta(hours=6, minutes=30)
+    claim_lease_until = NOW + timedelta(hours=9)
+    catch_up_opportunity = NOW + timedelta(hours=10)
+    catch_up_lease_until = NOW + timedelta(hours=15)
+    pre_cutoff_snapshot = NOW + timedelta(hours=20)
+    cohort_deadline = NOW + timedelta(hours=21)  # fixture-t24-01/-02
+    cutoff_deadline = NOW + timedelta(hours=22)  # fixture-t24-03
+    post_cutoff_opportunity = NOW + timedelta(hours=22, minutes=30)
+    post_cutoff_lease_until = NOW + timedelta(hours=22, minutes=45)
+    sibling_deadline = NOW + timedelta(hours=23)  # fixture-t24-04/-05
+    outer_deadline = NOW + timedelta(hours=24)  # fixture-t24-06
+
+    # Timeline invariants, asserted so the fixture cannot silently
+    # drift: every row is scheduled before the first observation, both
+    # claim leases go stale long before the first deadline, and the
+    # cutoff candidate's deadline falls after the claimed tier's and
+    # before every sibling's.
+    assert earliest_scheduled < cohort_scheduled < target_scheduled < latest_scheduled
+    assert latest_scheduled < first_observation < opportunity_2 < claim_lease_until
+    assert claim_lease_until < catch_up_opportunity < catch_up_lease_until
+    assert catch_up_lease_until < pre_cutoff_snapshot < cohort_deadline
+    assert cohort_deadline < cutoff_deadline < post_cutoff_opportunity
+    assert post_cutoff_opportunity < post_cutoff_lease_until < sibling_deadline
+    assert post_cutoff_lease_until < sibling_deadline < outer_deadline
+
+    tie_pair_ids = ("fixture-t24-01", "fixture-t24-02")
+    backlog_ids = (
+        "fixture-t24-03",
+        "fixture-t24-04",
+        "fixture-t24-05",
+        "fixture-t24-06",
+    )
+
+    def fixture_job(
+        job_id: str, *, scheduled_at: datetime, deadline_at: datetime
+    ) -> DomainJob:
+        return _scheduled_job(
+            job_id,
+            scheduled_at=scheduled_at,
+            deadline_at=deadline_at,
+            identity=JobIdentity(
+                job_id=job_id,
+                job_type="fixture.t24.research",
+                subject_type=JobSubjectType.CANDIDATE,
+                subject_id=f"candidate-{job_id}",
+                idempotency_key=f"idem-{job_id}",
+            ),
+        )
+
+    def build_dense_t24_cohort(repo) -> None:
+        """Six due scheduled fixture rows, inserted in reverse order.
+
+        The total order at ``first_observation`` is -01 then -02 (the
+        identical deadline/scheduled tie pair: the ``job_id`` tie
+        break), then -03, then -04 before -05 (same deadline tier,
+        earlier ``scheduled_at``), then -06 (the later outer tier).
+        """
+        for job_id, scheduled_at, deadline_at in (
+            ("fixture-t24-06", latest_scheduled, outer_deadline),
+            ("fixture-t24-05", latest_scheduled, sibling_deadline),
+            ("fixture-t24-04", earliest_scheduled, sibling_deadline),
+            ("fixture-t24-03", target_scheduled, cutoff_deadline),
+            ("fixture-t24-02", cohort_scheduled, cohort_deadline),
+            ("fixture-t24-01", cohort_scheduled, cohort_deadline),
+        ):
+            repo.create(
+                fixture_job(job_id, scheduled_at=scheduled_at, deadline_at=deadline_at)
+            )
+
+    def select_at(repo, key, occurred_at, lease_until, token=CLAIM_TOKEN):
+        return repo.select_due(
+            _selection_request(
+                key,
+                occurred_at=occurred_at,
+                lease_until=lease_until,
+                claim_token=token,
+            )
+        )
+
+    def replay_shared_prologue(repo):
+        """The identical original-cohort history both stores replay:
+        two finite early opportunities claim exactly the tie pair, and
+        the other four rows stay an explicit, entirely-SCHEDULED
+        backlog at the read-only pre-cutoff snapshot."""
+        build_dense_t24_cohort(repo)
+        assert [job.identity.job_id for job in repo.due_jobs(first_observation)] == [
+            "fixture-t24-01",
+            "fixture-t24-02",
+            "fixture-t24-03",
+            "fixture-t24-04",
+            "fixture-t24-05",
+            "fixture-t24-06",
+        ]
+        for key, occurred_at, token, job_id in (
+            ("sel-06z-o1", first_observation, CLAIM_TOKEN, "fixture-t24-01"),
+            ("sel-06z-o2", opportunity_2, SECOND_TOKEN, "fixture-t24-02"),
+        ):
+            claim = select_at(repo, key, occurred_at, claim_lease_until, token)
+            assert claim.kind is JobTransitionKind.CLAIM
+            assert claim.prior_status is JobStatus.SCHEDULED
+            assert claim.result_status is JobStatus.CLAIMED
+            assert claim.job.identity.job_id == job_id
+            assert claim.job.claim_token == token
+            assert claim.job.started_at is None
+
+        # The read-only pre-cutoff snapshot: the claimed tie pair stays
+        # excluded — its leases are long stale here, and pre-deadline
+        # claimed rows are never this authority's work — while the
+        # backlog is still entirely due, entirely SCHEDULED, and
+        # carries no events.
+        assert [
+            job.identity.job_id for job in repo.due_jobs(pre_cutoff_snapshot)
+        ] == list(backlog_ids)
+        for job_id in tie_pair_ids:
+            persisted = repo.get(job_id)
+            assert persisted.status is JobStatus.CLAIMED
+            assert persisted.started_at is None
+            assert [record.command.kind for record in repo.events(job_id)] == [
+                JobTransitionKind.CLAIM
+            ]
+        for job_id in backlog_ids:
+            assert repo.get(job_id).status is JobStatus.SCHEDULED
+            assert repo.events(job_id) == ()
+
+    # -- the positive sibling path: the backlog is served before the cutoff
+
+    with _open(tmp_path, "v3-06z-t24-positive.db") as store:
+        repo = store.job_repository()
+        replay_shared_prologue(repo)
+
+        # One further finite pre-cutoff opportunity exists in this
+        # store: the backlog head — the very cutoff candidate — takes
+        # an actual persisted CLAIM strictly before its own deadline.
+        assert catch_up_opportunity < cutoff_deadline
+        catch_up = select_at(
+            repo, "sel-06z-a3", catch_up_opportunity, catch_up_lease_until
+        )
+        assert catch_up.kind is JobTransitionKind.CLAIM
+        assert catch_up.prior_status is JobStatus.SCHEDULED
+        assert catch_up.result_status is JobStatus.CLAIMED
+        assert catch_up.job.identity.job_id == "fixture-t24-03"
+        persisted = repo.get("fixture-t24-03")
+        assert persisted == catch_up.job
+        # A claim is a claim: no start or completion is inferred.
+        assert persisted.lease_until == catch_up_lease_until
+        assert persisted.started_at is None
+        assert [record.command.kind for record in repo.events("fixture-t24-03")] == [
+            JobTransitionKind.CLAIM
+        ]
+        assert [
+            job.identity.job_id for job in repo.due_jobs(catch_up_opportunity)
+        ] == ["fixture-t24-04", "fixture-t24-05", "fixture-t24-06"]
+        rows = _selection_rows(store)
+        assert [(row[0], row[2]) for row in rows] == [
+            ("sel-06z-o1", "claimed"),
+            ("sel-06z-o2", "claimed"),
+            ("sel-06z-a3", "claimed"),
+        ]
+        assert len({row[3] for row in rows}) == 3
+        assert not store.conn.in_transaction
+
+    # -- the missed-cutoff sibling path: the same cohort crosses a deadline
+
+    with _open(tmp_path, "v3-06z-t24-missed.db") as store:
+        repo = store.job_repository()
+        replay_shared_prologue(repo)
+
+        # No further pre-cutoff opportunity exists in this store. At
+        # the cutoff candidate's own deadline the frozen global order
+        # makes the predecessor expiries necessary: the two
+        # earlier-claimed rows' own tier deadline has already passed,
+        # so both are deadline-expired and sort ahead of the
+        # still-SCHEDULED candidate — two distinct fresh keys expire
+        # them first (claimed, never started, leases long stale)
+        # before the candidate is reachable at all.
+        for key, job_id in (
+            ("sel-06z-e1", "fixture-t24-01"),
+            ("sel-06z-e2", "fixture-t24-02"),
+        ):
+            expired = select_at(repo, key, cutoff_deadline, sibling_deadline)
+            assert expired.kind is JobTransitionKind.EXPIRE
+            assert expired.prior_status is JobStatus.CLAIMED
+            assert expired.result_status is JobStatus.EXPIRED
+            assert expired.job.identity.job_id == job_id
+            assert expired.job.started_at is None
+            assert [record.command.kind for record in repo.events(job_id)] == [
+                JobTransitionKind.CLAIM,
+                JobTransitionKind.EXPIRE,
+            ]
+
+        # The still-SCHEDULED, never-served candidate is now the
+        # deterministic head and takes its own real hard-deadline
+        # expiry under a third fresh key: never claimed in this store,
+        # its whole chain is one EXPIRE.
+        target = select_at(repo, "sel-06z-e3", cutoff_deadline, sibling_deadline)
+        assert target.kind is JobTransitionKind.EXPIRE
+        assert target.prior_status is JobStatus.SCHEDULED
+        assert target.result_status is JobStatus.EXPIRED
+        assert target.job.identity.job_id == "fixture-t24-03"
+        assert target.job.error_classification == DEADLINE_OCCURRENCE
+        assert repo.get("fixture-t24-03") == target.job
+        assert [record.command.kind for record in repo.events("fixture-t24-03")] == [
+            JobTransitionKind.EXPIRE
+        ]
+
+        # A later-deadline scheduled sibling stays serviceable after
+        # the cutoff and takes an actual CLAIM under another fresh key.
+        assert cutoff_deadline <= post_cutoff_opportunity < sibling_deadline
+        sibling = select_at(
+            repo, "sel-06z-c1", post_cutoff_opportunity, post_cutoff_lease_until
+        )
+        assert sibling.kind is JobTransitionKind.CLAIM
+        assert sibling.prior_status is JobStatus.SCHEDULED
+        assert sibling.result_status is JobStatus.CLAIMED
+        assert sibling.job.identity.job_id == "fixture-t24-04"
+        assert repo.get("fixture-t24-04") == sibling.job
+
+        # Terminal versus serviceable, by persisted status: exactly the
+        # two claimed-then-expired rows and the never-served candidate
+        # are terminal; the outer rows are still due; no row anywhere
+        # is started or completed.
+        assert [
+            job.identity.job_id for job in repo.due_jobs(post_cutoff_opportunity)
+        ] == ["fixture-t24-05", "fixture-t24-06"]
+        for job_id in (*tie_pair_ids, "fixture-t24-03"):
+            assert repo.get(job_id).status is JobStatus.EXPIRED
+        assert repo.get("fixture-t24-04").status is JobStatus.CLAIMED
+        for job_id in ("fixture-t24-05", "fixture-t24-06"):
+            assert repo.get(job_id).status is JobStatus.SCHEDULED
+        for job_id in tie_pair_ids + backlog_ids:
+            assert repo.get(job_id).started_at is None
+            kinds = [record.command.kind for record in repo.events(job_id)]
+            assert set(kinds) <= {JobTransitionKind.CLAIM, JobTransitionKind.EXPIRE}
+
+        # The complete selection ledger: two claims, the two necessary
+        # predecessor expiries, the candidate's expiry, and one further
+        # claim — distinct keys, distinct events.
+        rows = _selection_rows(store)
+        assert [(row[0], row[2]) for row in rows] == [
+            ("sel-06z-o1", "claimed"),
+            ("sel-06z-o2", "claimed"),
+            ("sel-06z-e1", "expired"),
+            ("sel-06z-e2", "expired"),
+            ("sel-06z-e3", "expired"),
+            ("sel-06z-c1", "claimed"),
+        ]
+        assert len({row[3] for row in rows}) == 6
+        assert not store.conn.in_transaction
+
+
 # -- selection ledger corruption fences -------------------------------------------
 
 
