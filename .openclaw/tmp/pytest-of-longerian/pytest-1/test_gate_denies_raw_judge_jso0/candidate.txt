@@ -1,0 +1,1 @@
+{"label": "adequate", "rationale": "leaked reasoning", "confidence": 0.8}
