@@ -1,6 +1,6 @@
 # V3-06V controlled interruption after durable child START
 
-Status: **CODEX PLAN APPROVED — IMPLEMENTATION NOT YET REVIEWED**
+Status: **CODEX PLAN APPROVED — REVISED IMPLEMENTATION AWAITS REVIEW; CI FAILURE UNRESOLVED**
 Date: 2026-12-02
 Parent / semantic ledger: #143 / #181
 Base: `v3` at `944dc52dfc2954286440ea13d29e7468a486202a`
@@ -727,3 +727,53 @@ FINDINGS** on this revision, including the datagram coverage and all
 prior findings. The code remains uncommitted at this record; exact
 commit-SHA review is still required after committing. CI and merge
 remain pending.
+
+## CI failure investigation and current revision
+
+The first exact-head CI run (`46817038394`, attempt 1) and one permitted
+rerun of that same unchanged SHA both failed the focused job at the
+V3-06V durable-start marker assertion. In each captured failure,
+`writer_exited=True`, the failure marker was absent, and the captured
+stderr was empty. The test previously did not include the child's return
+status in the fixed failure summary, so the CI evidence does not establish
+whether the child exited normally or was terminated by a signal. The
+unchanged-SHA rerun was canceled by GitHub; a later same-SHA attempt again
+failed the same assertion. No further same-SHA retries are authorized or
+planned. `v3-characterization` and `full-suite` were green on that run.
+
+Local diagnosis used an isolated Python 3.12.14 reproduction environment
+with the CI focused-test ordering and the `.[dev,v3-prefect-poc]` extras.
+The V3-06V case passed alone. In the exact focused-test ordering, V3-06V
+also passed; that local run ended with one unrelated existing V3-06H
+process-census assertion failure (581 passed, 1 failed). This distinguishes
+the observed local failure from the CI V3-06V failure but does not identify
+the CI child's exit cause. Resource pressure on the constrained runner is
+only a hypothesis, not a measured fact.
+
+The current uncommitted revision is limited to the same additive V3-06V
+test block. Immediately before launching its writer it collects unreachable
+Python objects and, where the host C library exposes it, calls glibc
+`malloc_trim(0)` to return free heap pages. This is a narrowly scoped
+headroom mitigation based on the resource-pressure hypothesis; it does
+not alter the writer, store, evidence, ownership inventory, timeout,
+interruption, reader, or acceptance assertions. If the writer still exits
+before the ready marker, the fixed assertion now includes only a
+classification (`running`, `signal`, or `exit`) and its numeric return code
+alongside the prior bounded marker facts. It does not include argv, paths,
+stderr, or raw child output. This telemetry should make any future exact-SHA
+failure diagnostic; it is not itself evidence of root cause.
+
+Current validation after this revision: Python 3.12.14 py_compile and Ruff
+passed, `git diff --check` passed, and the V3-06V test alone passed (1 test).
+The in-progress exact-order run's final result was not retained by the
+execution tool and is deliberately not counted as validation evidence. The
+previous completed exact-order local run did record V3-06V passing and the
+unrelated V3-06H failure noted above, but it predates this headroom change.
+
+The previous independent working-tree PASS applies only to the prior
+revision ending with datagram guards. It does not cover this new
+headroom/telemetry diff. A fresh independent review of the current working
+tree, then review of the exact committed SHA, is required. No CI gate is
+green on the current uncommitted revision; fresh exact-head
+`focused-tests`, `v3-characterization`, and `full-suite` runs are required
+after review and commit. Do not merge while the focused test fails.

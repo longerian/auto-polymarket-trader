@@ -31770,6 +31770,21 @@ def test_v3_06v_interrupted_durable_child_start_audited_read_only_after_reap(
     environment = _v3_06v_child_environment(
         state_root, prefect_isolated=True
     )
+    # This scenario runs late in the focused CI sequence, after hundreds
+    # of subprocess-heavy tests. Release unreachable Python objects and
+    # free glibc heap pages before starting the isolated Prefect-capable
+    # writer, so the test-owned child retains headroom on the constrained
+    # self-hosted runner. This touches no store, evidence root, or child
+    # process state and does not relax any timeout or ownership proof.
+    import ctypes
+    import gc
+
+    gc.collect()
+    trim_heap = getattr(ctypes.CDLL(None), "malloc_trim", None)
+    if trim_heap is not None:
+        trim_heap.argtypes = [ctypes.c_size_t]
+        trim_heap.restype = ctypes.c_int
+        trim_heap(0)
     writer_stdout = open(
         writer_stdout_path, "w", encoding="utf-8", errors="replace"
     )
@@ -31814,6 +31829,14 @@ def test_v3_06v_interrupted_durable_child_start_audited_read_only_after_reap(
             marker_path, _INTERRUPTION_WRITER_READY_TIMEOUT, writer
         )
         if entry is None:
+            writer_returncode = writer.poll()
+            writer_exit_class = (
+                "running"
+                if writer_returncode is None
+                else "signal"
+                if writer_returncode < 0
+                else "exit"
+            )
             # Fixed stage/status labels only — the writer's stderr
             # text and every temporary path stay out of the failure
             # surface. The finalizer below may just have killed a
@@ -31824,7 +31847,9 @@ def test_v3_06v_interrupted_durable_child_start_audited_read_only_after_reap(
             raise AssertionError(
                 "the V3-06V writer never recorded its durable START "
                 "hold; stage=writer-hold-marker; writer_exited="
-                + str(writer.poll() is not None)
+                + str(writer_returncode is not None)
+                + "; writer_exit_class=" + writer_exit_class
+                + "; writer_exit_code=" + str(writer_returncode)
                 + "; failure_marker_present="
                 + str((sync_dir / "writer-error.txt").exists())
                 + "; stderr_empty="
