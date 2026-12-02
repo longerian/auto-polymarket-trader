@@ -1,5 +1,5 @@
 # Polymarket 每日赛后复盘 Prompt
-# ID: dec9d961-20b6-496c-881d-d39ebe05606e
+# ID: dea8dd12-f3de-46e5-98ac-8e140d9ecbae（2026-12-02 由 #618 修复重建，原 dec9d961 已禁用）
 # Schedule: 0 21 * * * Asia/Shanghai（每天晚上 21:00 北京时间）
 # sessionTarget: isolated
 # Delivery: #polymarket (discord:1535132427918385212)
@@ -89,6 +89,21 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
    消息在全部收尾完成后输出，可以也应当携带收尾状态），绝不回写日报
    文件——回写违反第 2 条「同文件单次写入」，且会使已备份快照与实际
    内容分叉。
+
+## 🧷 lessons-learned 统计分离契约（Issue #425，2026-10-16 起硬约束）
+1. **每日统计一律写 `patterns/lesson-stats.md`**（workspace 权威副本
+   `~/.openclaw/workspace/memory/polymarket/patterns/lesson-stats.md`，读全文 →
+   一次整文件重写）：最近更新行、累计统计表、分联赛要点、每日结算明细、
+   近 3 日时间分布、三门目标差距，全部只写该文件，**不再写回
+   lessons-learned.md 的文件头或「📈 胜率追踪」区**。
+2. **lessons-learned.md 的 #2/#8/#12 小节对每日 run 冻结**：这三节被
+   lineage sha256 钉住（scripts/backfill_lineage_citations.py BACKFILLS），
+   每日带日期证据行一律记入 lesson-stats.md 的「🧾 钉住小节每日证据 feed」
+   对应小节（#2/#8/#12），**绝不追加/改写 lessons-learned.md #2/#8/#12
+   正文**——任何改动都会触发 CI lineage 漂移红（10-13、10-15 两次事故根因）。
+   只有老板裁定的一次性 re-pin 流程才可改这三节。
+3. lessons-learned.md 其余小节（#13/#14/#15、调优规则状态表等，未被钉住）
+   照旧可每日更新；若本 run 无需改动 lessons-learned.md，则完全不重写该文件。
 
 ## 🧱 P0-A 交付隔离契约（Issue #142，2026-09-11 拆分）
 本 cron 是 daily-review **core**：唯一职责是产出并投递当日复盘日报。
