@@ -60,6 +60,37 @@ implied; the materialized row is operational Prefect state only and
 never a DomainJob, candidate, checkpoint, approval, trade, execution
 result, or semantic outcome. Windows skips are not Linux runtime
 evidence.
+
+The module additionally carries the separate V3-07A fixture-only
+rollback scenario of
+``docs/architecture/2026-12-03-v3-07a-sidecar-schedule-rollback-fixture-adr.md``
+(``test_pinned_model_schedule_active_transition_rolls_back_attribution``):
+a second isolated child scenario of the same harness with the exact
+same isolation, network-denial, credential-scrub, resource-ownership,
+cleanup, and source-import guards plus a rollback-specific
+safe-output mode (only allowlisted environment NAMES, booleans — the
+pin contract held, API URL unset, DB URL the expected temp SQLite
+URL, cwd isolated — the interpreter version, fixed stage labels, and
+safe exception classes reach any output surface; never an environment
+value, filesystem path, traceback, raw child stream, business
+payload, or logs), one synthetic flow/deployment with two same-shape
+UTC cron schedules (target initially active, equivalent control
+initially inactive), two bounded
+``Worker(concurrency=1, schedule_automatic_tasks=False)`` /
+``run_at_most({key: 1})`` scheduler cycles around one explicit
+bounded transaction that calls the pinned models-layer
+``update_deployment_schedule`` with a typed
+``DeploymentScheduleUpdate`` to deactivate the target and activate the
+control (the submitted update-value fields being ``active`` plus the
+action's non-None empty ``parameters`` default, with the stored
+``parameters`` value proven identical-empty before and after —
+recorded as a boolean only), and a fresh read-only reader child
+returning only fixed allow-listed safe fields and safe-output
+metadata. Its claim discipline is the same: only the
+pinned model active-transition observation above — never a cadence,
+recovery, readiness, production, or semantic claim — and the API
+handler's future-run cleanup is explicitly outside its evidence. The
+existing 05E3 scenario above is preserved unchanged.
 """
 
 import sys
@@ -117,6 +148,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REPO_DATA_ROOT = PROJECT_ROOT / "data"
 PROBE_HELPER_PATH = PROJECT_ROOT / "tests" / "v3_05e3_prefect_scheduler_probe.py"
 PROBE_RESULT_MARK = "V3-05E3-PROBE "
+#: The result mark of the separate V3-07A rollback-probe child.
+ROLLBACK_PROBE_RESULT_MARK = "V3-07A-ROLLBACK-PROBE "
 
 #: The caller's cwd at module import: every child owns its own cwd, so
 #: no boundary here can leave the process running from the temp root.
@@ -166,6 +199,13 @@ _POC_REQUIRED_PYDOCKET_KEY = (0, 27, 1)
 #: migrations, the 60 s worker deadline, the successor window, and the
 #: reader child) and the temporary-root removal retry window.
 _PROBE_CHILD_DEADLINE_SECONDS = 300.0
+#: The bounded monotonic deadline of the V3-07A rollback probe child:
+#: the same import/migration/reader budget as the 05E3 probe plus the
+#: second bounded 60 s worker window, the second enqueue, and the
+#: model-update transaction between the two cycles.
+_ROLLBACK_CHILD_DEADLINE_SECONDS = 420.0
+#: The temporary-root directory name of the V3-07A rollback scenario.
+_ROLLBACK_STATE_ROOT_DIR_NAME = "v3-07a-rollback-probe-root"
 _CLEANUP_RETRY_SECONDS = 10.0
 #: The bounded second-chance reap window after killing the exact probe
 #: handle on the timeout path — cleanup waits are never unbounded.
@@ -683,6 +723,72 @@ def _read_only_flow_run(db_path: Path) -> dict:
     }
 
 
+def _read_only_flow_runs_two(db_path: Path) -> list[dict]:
+    """Independent read-only verification of the two rollback rows.
+
+    The V3-07A parent-side twin of ``_read_only_flow_run``: reads both
+    persisted flow-run rows directly with the same fixed field set
+    (identifiers, schedule attribution via the normalized
+    ``created_by`` origin fields, state type, the UTC timestamp, and
+    ``auto_scheduled``), normalized under the same rules, in a
+    deterministic order.
+    """
+
+    connection = sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)
+    try:
+        rows = connection.execute(
+            "SELECT id, deployment_id, state_type, expected_start_time,"
+            " auto_scheduled, created_by FROM flow_run"
+        ).fetchall()
+    finally:
+        connection.close()
+    assert len(rows) == 2, f"expected exactly two flow_run rows: {rows!r}"
+    records: list[dict] = []
+    for (
+        flow_run_id,
+        deployment_id,
+        state_type,
+        expected_start,
+        auto_scheduled,
+        created_by_text,
+    ) in rows:
+        created_by_raw = (
+            json.loads(created_by_text)
+            if isinstance(created_by_text, str)
+            else created_by_text
+        )
+        created_by = (
+            None
+            if created_by_raw is None
+            else {
+                "type": created_by_raw.get("type"),
+                "id": created_by_raw.get("id"),
+            }
+        )
+        scheduled = datetime.fromisoformat(str(expected_start))
+        if scheduled.utcoffset() is None:
+            scheduled = scheduled.replace(tzinfo=UTC)
+        else:
+            scheduled = scheduled.astimezone(UTC)
+        records.append(
+            {
+                "flow_run_id": str(flow_run_id),
+                "deployment_id": str(deployment_id),
+                "state_type": str(state_type),
+                "scheduled_time_utc": scheduled.isoformat(),
+                "auto_scheduled": bool(auto_scheduled),
+                "created_by": created_by,
+            }
+        )
+    return sorted(
+        records,
+        key=lambda record: (
+            record["scheduled_time_utc"],
+            record["flow_run_id"],
+        ),
+    )
+
+
 def _reap_after_kill(process: subprocess.Popen) -> None:
     """Bounded kill-reap of the exact probe handle; never unbounded.
 
@@ -771,6 +877,34 @@ def _probe_child_failure_report(
     )
 
 
+def _rollback_child_failure_report(returncode: int) -> str:
+    """Safe V3-07A failure report: return code and fixed text only.
+
+    The rollback scenario's failure reporting never includes the
+    child's raw stdout/stderr, a traceback, an exception message, an
+    environment value, a filesystem path, a business payload, or logs
+    — only the exact return code (with its signal note, for a killed
+    or natively crashed child that can emit no result line) and this
+    fixed text. Any in-child failure detail is carried by the child's
+    own safe error record: its fixed stage label and exception class.
+    """
+
+    if returncode < 0:
+        code_note = (
+            f"returncode={returncode} "
+            f"(terminated by signal {-returncode}: killed or native "
+            "crash, so no Python traceback can exist for it)"
+        )
+    else:
+        code_note = f"returncode={returncode} (exit with no result line)"
+    return (
+        "V3-07A rollback probe child failure: "
+        + code_note
+        + "; the child's safe error record carries only its fixed "
+        "stage label and exception class"
+    )
+
+
 def _parse_probe_payload(
     stdout: str, failure_context: str
 ) -> dict:
@@ -779,6 +913,18 @@ def _parse_probe_payload(
             return json.loads(line[len(PROBE_RESULT_MARK):])
     raise AssertionError(
         "missing V3-05E3-PROBE result line in child output; "
+        + failure_context
+    )
+
+
+def _parse_rollback_payload(
+    stdout: str, failure_context: str
+) -> dict:
+    for line in stdout.splitlines():
+        if line.startswith(ROLLBACK_PROBE_RESULT_MARK):
+            return json.loads(line[len(ROLLBACK_PROBE_RESULT_MARK):])
+    raise AssertionError(
+        "missing V3-07A-ROLLBACK-PROBE result line in child output; "
         + failure_context
     )
 
@@ -1089,6 +1235,119 @@ def test_dependency_window_accepts_only_the_pinned_quartet() -> None:
         (None, None, None, None),
     ):
         assert _dependencies_in_window(*versions) is False, versions
+
+
+def test_probe_helper_never_imports_the_prefect_api_package() -> None:
+    # Static companion of the runtime ``FORBIDDEN_MODULES`` check
+    # (which observes only two exact names in ``sys.modules``): no
+    # child mode of this harness — the 05E3 modes or the V3-07A
+    # rollback modes — may import ANY module of the
+    # ``prefect.server.api`` package anywhere in its source. The
+    # V3-07A model-layer update path must never reach an API handler,
+    # whose transaction additionally deletes future auto-scheduled
+    # runs.
+    source = PROBE_HELPER_PATH.read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=PROBE_HELPER_PATH.name)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            names = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            names = [node.module or ""]
+        else:
+            continue
+        for name in names:
+            assert not (
+                name == "prefect.server.api"
+                or name.startswith("prefect.server.api.")
+            ), name
+
+
+def test_probe_helper_never_deletes_flow_runs_or_schedules() -> None:
+    # Structural guard for the V3-07A "never delete a run" rule: no
+    # call anywhere in the harness may invoke a deletion entry point
+    # (the pinned model layer's ``_delete_scheduled_runs`` and its
+    # wrappers, ``session.delete``, or an ``sa.delete`` statement
+    # builder), and no SQL the harness executes may carry a DELETE
+    # statement — the read-only readers issue SELECTs only, through
+    # ``mode=ro`` URIs.
+    source = PROBE_HELPER_PATH.read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=PROBE_HELPER_PATH.name)
+    refused_calls = {
+        "delete",
+        "_delete_scheduled_runs",
+        "delete_deployment_schedule",
+        "delete_schedules_for_deployment",
+    }
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        if isinstance(node.func, ast.Attribute):
+            callee = node.func.attr
+        elif isinstance(node.func, ast.Name):
+            callee = node.func.id
+        else:
+            continue
+        assert callee not in refused_calls, ast.unparse(node)
+        if callee == "execute":
+            for argument in node.args:
+                if isinstance(argument, ast.Constant) and isinstance(
+                    argument.value, str
+                ):
+                    assert "delete" not in argument.value.lower(), (
+                        argument.value
+                    )
+
+
+def test_probe_helper_freezes_the_expected_rollback_constants() -> None:
+    # Drift guard over the frozen V3-07A rollback constants: the two
+    # schedule slugs, the four store-shape observation points, the
+    # fixed allow-listed reader fields/counts, and the pinned
+    # model-update field list (the exact update-value fields the typed
+    # action submits at the pinned SHA).
+    helper = _load_probe_helper()
+    assert helper.ROLLBACK_TARGET_SCHEDULE_SLUG == (
+        "fixture-rollback-target-schedule-v3-07a"
+    )
+    assert helper.ROLLBACK_CONTROL_SCHEDULE_SLUG == (
+        "fixture-rollback-control-schedule-v3-07a"
+    )
+    assert helper.ROLLBACK_MODEL_UPDATE_FIELDS == ("active", "parameters")
+    assert helper.EXPECTED_COUNTS_ROLLBACK_FIXTURE == {
+        "flow": 1,
+        "deployment": 1,
+        "deployment_schedule": 2,
+        "flow_run": 0,
+        "task_run": 0,
+    }
+    assert helper.EXPECTED_COUNTS_ROLLBACK_AFTER_FIRST_CYCLE == {
+        "flow": 1,
+        "deployment": 1,
+        "deployment_schedule": 2,
+        "flow_run": 1,
+        "task_run": 0,
+    }
+    assert helper.EXPECTED_COUNTS_ROLLBACK_AFTER_MODEL_UPDATE == {
+        "flow": 1,
+        "deployment": 1,
+        "deployment_schedule": 2,
+        "flow_run": 1,
+        "task_run": 0,
+    }
+    assert helper.EXPECTED_COUNTS_ROLLBACK_AFTER_SECOND_CYCLE == {
+        "flow": 1,
+        "deployment": 1,
+        "deployment_schedule": 2,
+        "flow_run": 2,
+        "task_run": 0,
+    }
+    assert helper.ROLLBACK_READER_ROW_FIELDS == (
+        "flow_run_id",
+        "deployment_id",
+        "schedule_id",
+        "state_type",
+        "scheduled_time_utc",
+    )
+    assert helper.ROLLBACK_READER_COUNT_FIELDS == ("flow_run", "task_run")
 
 
 # -- the bounded Linux scenario ------------------------------------------------
@@ -1403,3 +1662,492 @@ def test_one_docket_worker_scheduler_materializes_one_scheduled_run(
     assert _semantic_sentinel_snapshot() == semantic_before
     # The caller's cwd never moved into (or stayed inside) the root.
     assert Path.cwd() == _MODULE_IMPORT_CWD
+
+
+# -- the separate bounded Linux rollback scenario (V3-07A) ---------------------
+
+
+@requires_prefect_poc
+def test_pinned_model_schedule_active_transition_rolls_back_attribution(
+    tmp_path,
+    external_network_guard,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The frozen V3-07A fixture-only rollback scenario, as one isolated
+    # two-child proof with the exact 05E3 guards under the rollback
+    # safe-output mode: the test-owned rollback-probe child (fresh temp
+    # root, empty cwd, scrubbed env, pinned settings, direct-ORM
+    # fixture of one flow, one unpaused deployment, and two same-shape
+    # UTC cron schedules — target initially active, equivalent control
+    # initially inactive) materializes exactly one future SCHEDULED
+    # flow run attributable to the target schedule in one bounded
+    # Worker(concurrency=1, schedule_automatic_tasks=False) /
+    # run_at_most({key: 1}) cycle, then calls the pinned models-layer
+    # ``update_deployment_schedule`` with a typed
+    # ``DeploymentScheduleUpdate`` inside one explicit bounded
+    # transaction to deactivate the target and activate the control —
+    # the submitted update-value fields being ``active`` plus the
+    # action's non-None empty ``parameters`` default, with the stored
+    # ``parameters`` value proven identical-empty before and after as
+    # a boolean only — reads both active flags back, and runs the same
+    # bounded scheduler cycle again: the fresh row is attributable only
+    # to the now-active control schedule while the target's
+    # already-existing SCHEDULED row is still present and unchanged —
+    # exactly two flow_run rows, one per exact schedule ID, zero
+    # task_run rows, exactly two genuine scheduler function entries. A
+    # fresh read-only reader child re-reads only the fixed
+    # allow-listed safe fields and safe-output metadata without
+    # mutating the store. Every assertion of this scenario carries a
+    # path/value-free argument: a failed assertion never serializes a
+    # filesystem path or an environment value. The pinned API handler
+    # and its future-run deletion are never invoked. This
+    # characterization claims only that pinned model
+    # active-transition observation — no cadence, recovery, readiness,
+    # production, or semantic claim.
+    occurrence = _fixture_occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    business_before = _business_snapshot(
+        occurrence.parent_job, occurrence.checkpoints
+    )
+    domain_before = (_digest(occurrence), _digest(projection))
+    semantic_before = _semantic_sentinel_snapshot()
+
+    helper = _load_probe_helper()
+    state_root = (tmp_path / _ROLLBACK_STATE_ROOT_DIR_NAME).resolve()
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only: inside the OS temp directory, outside the checkout —
+    # disjoint from the repo data/ tree and the domain DB without
+    # enumerating, statting, or opening anything inside them. Both
+    # assertion arguments are fixed labels: no path is ever serialized
+    # into a failure message of this scenario.
+    assert state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), "rollback state root must live inside the OS temp directory"
+    assert not state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), "rollback state root must live outside the checkout"
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    reader_cwd = state_root / _READER_CWD_DIR_NAME
+    reader_cwd.mkdir()
+    db_path = state_root / _DB_FILE_NAME
+    expected_env_pins = helper.probe_env_pins(state_root, db_path)
+
+    # The first explicit allowlist boundary of this scenario: the
+    # rollback probe child receives only the structural names, with
+    # HOME/TMPDIR redirected to its own temporary root — nothing else
+    # is inherited, and the builder itself refuses any credential-like
+    # entry without ever recording a value.
+    child_environment = helper.minimal_child_environment(
+        home=state_root, tmpdir=state_root
+    )
+    process = subprocess.Popen(
+        [
+            sys.executable,
+            str(PROBE_HELPER_PATH),
+            "rollback",
+            str(state_root),
+            FIXTURE_SECRET,
+        ],
+        cwd=str(state_root),
+        env=child_environment,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        try:
+            stdout, stderr = process.communicate(
+                timeout=_ROLLBACK_CHILD_DEADLINE_SECONDS
+            )
+        except subprocess.TimeoutExpired:
+            process.kill()
+            _reap_after_kill(process)
+            pytest.fail(
+                "rollback probe child exceeded the bounded "
+                f"{_ROLLBACK_CHILD_DEADLINE_SECONDS} s monotonic deadline "
+                f"(reaped={process.poll() is not None})"
+            )
+        assert process.poll() is not None, "rollback probe child not reaped"
+        # Return code first, under this scenario's safe-output failure
+        # discipline: the exact return code (with its signal note) and
+        # fixed text only — never the child's raw stdout/stderr, a
+        # traceback, an exception message, an environment value, a
+        # path, a business payload, or logs. Any in-child failure
+        # detail arrives only through the payload's safe error record
+        # (fixed stage label plus exception class), asserted absent
+        # below.
+        assert process.returncode == 0, _rollback_child_failure_report(
+            process.returncode
+        )
+        payload = _parse_rollback_payload(
+            stdout, _rollback_child_failure_report(process.returncode)
+        )
+        assert "error" not in payload, payload["error"]
+
+        # Independent parent-side store verification, before any
+        # cleanup: the exact five-table shape of the rollback endpoint
+        # and both persisted rows with their schedule origins.
+        counts = _read_only_store_counts(db_path)
+        assert counts == {
+            "flow": 1,
+            "deployment": 1,
+            "deployment_schedule": 2,
+            "flow_run": 2,
+            "task_run": 0,
+        }, counts
+        store_runs = _read_only_flow_runs_two(db_path)
+    finally:
+        # Every worker/task/Docket/DB/loop resource is closed (asserted
+        # in the payload below), the reader child is reaped, and this
+        # exact probe handle is reaped — only then is the root removed,
+        # within a finite monotonic bound, and nothing may survive it.
+        # The bounded cleanup call itself is exact and unchanged; any
+        # exception it raises is re-raised as this fixed path-free text
+        # with its cause and context suppressed, so an OS cleanup
+        # failure can never serialize a path onto any output surface.
+        try:
+            _remove_state_root_bounded(state_root)
+        except Exception:
+            raise AssertionError(
+                "rollback temporary-root cleanup failed within its "
+                "bounded retry window"
+            ) from None
+
+    # -- child-environment and protocol evidence: the rollback
+    # safe-output boundary recorder emitted only approved names and
+    # booleans — never an environment value or filesystem path
+    assert payload["platform"] == "linux", payload["platform"]
+    assert payload["cwd_isolated"] is True, payload
+    # Interpreter identity at the probe boundary (the same fail-closed
+    # guard as the 05E3 scenario).
+    assert payload["python"] == sys.version, (
+        payload["python"],
+        sys.version,
+    )
+    allowlist = set(helper.CHILD_ENV_ALLOWLIST_NAMES)
+    assert set(payload["inherited_env_names"]) <= allowlist, payload
+    assert payload["cleared_env_names"] == [], payload
+    assert payload["scrubbed_prefect_vars"] == [], payload
+    # The pin NAMES only, plus the boolean that the exact pin contract
+    # held inside the child — the path-bearing pin values stay inside
+    # the child and are never emitted.
+    assert payload["env_pin_names"] == sorted(expected_env_pins), payload
+    assert payload["env_pins_held"] is True, payload
+    assert payload["api_url_unset"] is True, payload
+    assert payload["db_url_is_expected_temp_sqlite"] is True, payload
+
+    # -- passive import-time Prefect service metadata (never executed)
+    assert payload["perpetual_service_count"] == 14, payload
+    assert payload["perpetual_services"] == list(
+        helper.EXPECTED_PERPETUAL_SERVICES
+    ), payload["perpetual_services"]
+    assert payload["prohibited_entry_points_patched"] is True, payload
+    assert payload["forbidden_modules_present"] == [], payload
+    assert payload["events_client_trap_modules"], payload
+    assert payload["events_client_instantiations"] == 0, payload
+
+    # -- fixture identity and the store shape at each observation point
+    fixture_ids = payload["fixture_ids"]
+    assert set(fixture_ids) == {
+        "flow_id",
+        "deployment_id",
+        "target_schedule_id",
+        "control_schedule_id",
+    }, fixture_ids
+    assert (
+        fixture_ids["target_schedule_id"]
+        != fixture_ids["control_schedule_id"]
+    ), fixture_ids
+    assert payload["counts_fixture"] == dict(
+        helper.EXPECTED_COUNTS_ROLLBACK_FIXTURE
+    ), payload
+    assert payload["counts_after_first_cycle"] == dict(
+        helper.EXPECTED_COUNTS_ROLLBACK_AFTER_FIRST_CYCLE
+    ), payload
+    assert payload["counts_after_model_update"] == dict(
+        helper.EXPECTED_COUNTS_ROLLBACK_AFTER_MODEL_UPDATE
+    ), payload
+    assert payload["counts_after_second_cycle"] == dict(
+        helper.EXPECTED_COUNTS_ROLLBACK_AFTER_SECOND_CYCLE
+    ), payload
+
+    # -- Docket registry/queue/worker boundary (both cycles use the
+    # exact 05E3 seam)
+    assert payload["docket_builtin_tasks"] == ["fail", "sleep", "trace"], payload
+    assert payload["docket_registry_after"] == ["schedule_deployments"], payload
+    assert payload["docket_registry_final"] == ["schedule_deployments"], payload
+    cycles = (payload["cycle_one"], payload["cycle_two"])
+    for cycle in cycles:
+        assert cycle["queued_key"], cycle
+        assert cycle["queued_result_type"], cycle
+        assert (
+            cycle["queued_disposition"].upper() == "SCHEDULED"
+        ), cycle["queued_disposition"]
+        assert cycle["worker_concurrency"] == 1, cycle
+        assert cycle["run_at_most_form"] in {
+            "async-context-manager",
+            "coroutine",
+        }, cycle
+        assert cycle["run_at_most_exited"] is True, cycle
+        assert cycle["worker_task_done"] is True, cycle
+        assert cycle["worker_closed"] is True, cycle
+        # Exactly one genuine entry of the raw function per window,
+        # with the await-resumes recorded and never counted.
+        assert cycle["scheduler_starts"] == 1, cycle
+        assert cycle["scheduler_invocations"] == 1, cycle
+        assert cycle["scheduler_resumes"] >= 0, cycle
+        assert cycle["run_at_most_ran_task"] is True, cycle
+        assert cycle["scheduler_invocation_entry_offset"] >= 0, cycle
+        assert cycle["scheduler_invocation_settings"] == dict(
+            helper.EXPECTED_SCHEDULER_SETTINGS
+        ), cycle
+        assert cycle["scheduler_invocation_thread_ids"] == [
+            payload["profile_thread_id"]
+        ], cycle
+    assert cycles[0]["queued_key"] != cycles[1]["queued_key"], cycles
+    assert cycles[1]["queued_key_distinct"] is True, cycles[1]
+
+    # -- the six scheduler controls plus the loop interval at start
+    assert payload["scheduler_settings_at_start"] == dict(
+        helper.EXPECTED_SCHEDULER_SETTINGS
+    ), payload
+
+    # -- exactly two genuine scheduler entries with no surviving
+    # successor after the second cycle
+    assert payload["scheduler_starts"] == 2, payload
+    assert payload["scheduler_invocations"] == 2, payload
+    assert payload["scheduler_resumes"] >= 0, payload
+    assert payload["successor_check"] == {
+        "window_seconds": helper.SUCCESSOR_WINDOW_SECONDS,
+        "scheduler_invocations": 2,
+        "flow_run_rows": 2,
+    }, payload["successor_check"]
+
+    # -- the pinned model active transition itself: exactly the two
+    # scoped updates, the actual update-value fields of the pinned
+    # dump (``active`` plus the action's non-None empty ``parameters``
+    # default), both reporting a row updated, the stored
+    # ``parameters`` value identical (empty) before and after —
+    # recorded as a boolean only — and the exact flag read-back before
+    # the second cycle
+    assert payload["model_update"] == {
+        "target_deactivated": True,
+        "control_activated": True,
+        "fields": list(helper.ROLLBACK_MODEL_UPDATE_FIELDS),
+        "parameters_value_identical": True,
+    }, payload["model_update"]
+    assert payload["active_flags_after_model_update"] == {
+        "target": False,
+        "control": True,
+    }, payload["active_flags_after_model_update"]
+
+    # -- first cycle: exactly one row, attributed to the target only,
+    # inside its dynamic window
+    first_run = payload["first_cycle_run"]
+    assert set(first_run) == {
+        "flow_run_id",
+        "deployment_id",
+        "state_type",
+        "scheduled_time_utc",
+        "next_scheduled_start_time_utc",
+        "created_by",
+        "auto_scheduled",
+    }, first_run
+    assert first_run["state_type"] == "SCHEDULED", first_run
+    assert (
+        first_run["deployment_id"] == fixture_ids["deployment_id"]
+    ), first_run
+    assert first_run["created_by"] == {
+        "type": "SCHEDULE",
+        "id": fixture_ids["target_schedule_id"],
+    }, first_run
+    assert first_run["auto_scheduled"] is True, first_run
+    assert (
+        payload["cycle_one"]["scheduled_time_bounds_ok"] is True
+    ), payload["cycle_one"]
+    snapshot_one = datetime.fromisoformat(payload["cycle_one"]["snapshot_utc"])
+    scheduled_one = datetime.fromisoformat(first_run["scheduled_time_utc"])
+    assert snapshot_one.tzinfo is not None and scheduled_one.tzinfo is not None
+    assert snapshot_one < scheduled_one, (snapshot_one, scheduled_one)
+    assert scheduled_one <= snapshot_one + timedelta(
+        seconds=_SCHEDULED_TIME_WINDOW_SECONDS
+    ), (snapshot_one, scheduled_one)
+
+    # -- second cycle: the fresh control row inside its dynamic window,
+    # the target row still present and unchanged
+    assert payload["target_row_unchanged"] is True, payload
+    assert (
+        payload["cycle_two"]["scheduled_time_bounds_ok"] is True
+    ), payload["cycle_two"]
+    snapshot_two = datetime.fromisoformat(payload["cycle_two"]["snapshot_utc"])
+    rows = payload["scheduled_runs"]
+    assert len(rows) == 2, rows
+    by_schedule = {row["schedule_id"]: row for row in rows}
+    assert set(by_schedule) == {
+        fixture_ids["target_schedule_id"],
+        fixture_ids["control_schedule_id"],
+    }, sorted(by_schedule)
+    target_row = by_schedule[fixture_ids["target_schedule_id"]]
+    control_row = by_schedule[fixture_ids["control_schedule_id"]]
+    for row in rows:
+        assert set(row) == {
+            "flow_run_id",
+            "deployment_id",
+            "schedule_id",
+            "state_type",
+            "scheduled_time_utc",
+            "next_scheduled_start_time_utc",
+            "auto_scheduled",
+        }, row
+        assert row["state_type"] == "SCHEDULED", row
+        assert row["deployment_id"] == fixture_ids["deployment_id"], row
+        assert row["auto_scheduled"] is True, row
+    assert target_row["flow_run_id"] == first_run["flow_run_id"], target_row
+    assert target_row["state_type"] == first_run["state_type"], target_row
+    assert (
+        target_row["scheduled_time_utc"]
+        == first_run["scheduled_time_utc"]
+    ), target_row
+    assert (
+        target_row["next_scheduled_start_time_utc"]
+        == first_run["next_scheduled_start_time_utc"]
+    ), target_row
+    assert (
+        target_row["auto_scheduled"] == first_run["auto_scheduled"]
+    ), target_row
+    assert target_row["flow_run_id"] != control_row["flow_run_id"], rows
+    scheduled_two = datetime.fromisoformat(control_row["scheduled_time_utc"])
+    assert scheduled_two.tzinfo is not None
+    assert snapshot_two < scheduled_two, (snapshot_two, scheduled_two)
+    assert scheduled_two <= snapshot_two + timedelta(
+        seconds=_SCHEDULED_TIME_WINDOW_SECONDS
+    ), (snapshot_two, scheduled_two)
+
+    # -- the fresh read-only reader child: exactly the fixed
+    # allow-listed fields, identical values, a clean network record,
+    # and a store left unchanged by the read
+    assert payload["reader_returncode"] == 0, payload
+    assert payload["reader_reaped"] is True, payload
+    reader_record = payload["reader_record"]
+    assert set(reader_record) == {"rows", "counts"}, reader_record
+    assert reader_record["counts"] == {"flow_run": 2, "task_run": 0}, (
+        reader_record
+    )
+    assert len(reader_record["rows"]) == 2, reader_record
+    for row in reader_record["rows"]:
+        assert set(row) == set(helper.ROLLBACK_READER_ROW_FIELDS), row
+    assert reader_record["rows"] == [
+        {field: row[field] for field in helper.ROLLBACK_READER_ROW_FIELDS}
+        for row in rows
+    ], reader_record["rows"]
+    reader_meta = payload["reader_meta"]
+    # Safe-output reader metadata only: the boolean clean-network flag,
+    # the allowlisted environment NAMES, the cwd-isolation boolean
+    # (checked inside the reader against its own redirected
+    # HOME/TMPDIR — the path itself never emitted), and the
+    # interpreter version.
+    assert reader_meta["network_clean"] is True, reader_meta
+    assert set(reader_meta["inherited_env_names"]) <= allowlist, reader_meta
+    assert reader_meta["cwd_isolated"] is True, reader_meta
+    # The same interpreter-identity guard at the second child boundary.
+    assert reader_meta["python"] == sys.version, (
+        reader_meta["python"],
+        sys.version,
+    )
+    assert payload["counts_before_reader"] == dict(
+        helper.EXPECTED_COUNTS_ROLLBACK_AFTER_SECOND_CYCLE
+    ), payload
+    assert payload["counts_after_reader"] == dict(
+        helper.EXPECTED_COUNTS_ROLLBACK_AFTER_SECOND_CYCLE
+    ), payload
+
+    # -- the independent parent-side read agrees on both rows and both
+    # schedule attributions, including the unchanged target row
+    parent_by_schedule = {
+        record["created_by"]["id"]: record for record in store_runs
+    }
+    assert set(parent_by_schedule) == set(by_schedule), sorted(
+        parent_by_schedule
+    )
+    for schedule_id, row in by_schedule.items():
+        parent_row = parent_by_schedule[schedule_id]
+        assert parent_row["flow_run_id"] == row["flow_run_id"], (
+            parent_row,
+            row,
+        )
+        assert parent_row["deployment_id"] == row["deployment_id"], (
+            parent_row,
+            row,
+        )
+        assert parent_row["state_type"] == "SCHEDULED", parent_row
+        assert parent_row["auto_scheduled"] is True, parent_row
+        assert parent_row["created_by"] == {
+            "type": "SCHEDULE",
+            "id": schedule_id,
+        }, parent_row["created_by"]
+        assert datetime.fromisoformat(
+            parent_row["scheduled_time_utc"]
+        ) == datetime.fromisoformat(row["scheduled_time_utc"]), (
+            parent_row,
+            row,
+        )
+    parent_target = parent_by_schedule[fixture_ids["target_schedule_id"]]
+    assert parent_target["flow_run_id"] == first_run["flow_run_id"], (
+        parent_target
+    )
+    assert datetime.fromisoformat(
+        parent_target["scheduled_time_utc"]
+    ) == scheduled_one, (parent_target, scheduled_one)
+
+    # -- resource closure before the (already performed) root removal
+    assert payload["docket_closed"] is True, payload
+    assert payload["engine_disposed"] is True, payload
+    assert payload["loop_cancel_cleanup"]["deadline_seconds"] > 0, payload
+    assert payload["loop_is_closed"] is True, payload
+    assert payload["non_daemon_stragglers"] == [], payload
+    assert payload["network_violations"] == [], payload
+    assert not state_root.exists(), "temporary root still present"
+
+    # -- no secret, semantic claim, environment value, or path on any
+    # scenario surface: every check reports a fixed label only, so a
+    # failed check never prints the forbidden value itself. The
+    # path-bearing pin values are covered by the temp-path tokens; the
+    # SQLite URL prefix and the two ISO-8601 timer pin values are
+    # banned directly (the numeric/boolean pin values are
+    # indistinguishable from legitimate numeric evidence and are
+    # covered by the boolean-only boundary recorder instead).
+    scenario_surfaces = stdout + stderr + json.dumps(payload)
+    for surface_label, forbidden in (
+        ("temporary state-root path", str(state_root)),
+        ("temporary parent path", str(tmp_path)),
+        ("temporary SQLite URL prefix", "sqlite+aiosqlite:///"),
+        ("scheduler minimum-time pin value", "PT0S"),
+        ("scheduler maximum-time pin value", "PT5M"),
+        ("fixture secret", FIXTURE_SECRET),
+        ("semantic GREEN token", "GREEN"),
+    ):
+        assert forbidden not in scenario_surfaces, surface_label
+
+    # -- domain separation: the fixture DomainJob, checkpoint prefix,
+    # occurrence/projection digests, and the semantic-outcome sentinel
+    # stay byte/value-identical around the whole scenario.
+    assert _business_snapshot(
+        occurrence.parent_job, occurrence.checkpoints
+    ) == business_before
+    assert domain_before == (
+        _digest(occurrence),
+        _digest(project_daily_review_sidecar_continuation(occurrence)),
+    )
+    assert _semantic_sentinel_snapshot() == semantic_before
+    # The caller's cwd never moved into (or stayed inside) the root:
+    # the comparison is reduced to a boolean against fixed text only,
+    # so a failed assertion can never serialize either absolute path.
+    assert (Path.cwd() == _MODULE_IMPORT_CWD) is True, (
+        "rollback scenario must leave the caller's cwd unchanged"
+    )
