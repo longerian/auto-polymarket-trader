@@ -5648,7 +5648,8 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         # RUNNING child, both immutable registration
                         # bindings, the checkpoint chain, and the C5B
                         # evidence rows compare equal as complete row
-                        # contents — not only counts — the jobs table
+                        # contents — not only counts — the untouched
+                        # sibling stays byte-for-byte equal, the jobs table
                         # changed exactly the named child's row, the
                         # whole-row event table is the exact prior
                         # prefix plus exactly appended_event_count
@@ -5682,9 +5683,16 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         appended_events = after_events[
                             len(before_events):
                         ]
+                        unchanged_job_index = (
+                            5
+                            if named_job_id
+                            == selected_candidate.child_job_id
+                            else 4
+                        )
                         if (
                             after_state[3] != before_state[3]
-                            or after_state[4] != before_state[4]
+                            or after_state[unchanged_job_index]
+                            != before_state[unchanged_job_index]
                             or after_state[0]
                             != (
                                 before_state[0][0],
@@ -6200,6 +6208,240 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                             "performed any additional port or provider "
                             "call"
                         ) from None
+                    # V3-06X: continue the same registered-child scene
+                    # only after the frozen 06R/06S assertions have
+                    # completed. D4C6B observes the genuine START head
+                    # once; its immutable observation is never passed
+                    # to D4C7A or any consumer. The unchanged D4C7A seam
+                    # receives only the selected RUNNING child's exact
+                    # current lease coordinates and a fixed legal
+                    # extension, then the identical request replays
+                    # without writes. A request exactly at the new
+                    # lease expiry is the controlled typed zero-write
+                    # failure. The strict chain reader proves the new
+                    # persistent event head differs while the original
+                    # observation remains unchanged. All proof values,
+                    # lease coordinates, tokens, and fingerprints stay
+                    # inside this process.
+                    from trader.application.sidecar_child_chain_proof import (
+                        prove_sidecar_child_job_chains,
+                    )
+                    from trader.application.sidecar_child_renew import (
+                        SidecarChildRenewCommand,
+                        renew_sidecar_child_job,
+                    )
+                    from trader.application.sidecar_started_child_binding_capability import (  # noqa: E501
+                        mint_started_sidecar_child_binding_capability,
+                    )
+                    from trader.persistence.errors import (
+                        SidecarChildRenewStoreRejection,
+                    )
+                    from trader.persistence.sidecar_child_renew_store import (
+                        SidecarChildRenewDisposition,
+                    )
+
+                    selected_id = selected_candidate.child_job_id
+                    renew_baseline = _projection_state()
+                    minted = mint_started_sidecar_child_binding_capability(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        selected_id,
+                    )
+                    original_capability = minted.capability
+                    if (
+                        original_capability.child_job_id != selected_id
+                        or original_capability.unit_ordinal != 1
+                        or original_capability.transition_event_count != 2
+                    ):
+                        raise ValueError(
+                            "the V3-06X mint did not observe the exact "
+                            "selected STARTED child head"
+                        ) from None
+                    selected_before_renew = store.job_repository().get(
+                        selected_id
+                    )
+                    if (
+                        selected_before_renew != started.result.job
+                        or selected_before_renew.status.value != "running"
+                        or selected_before_renew.attempt_count != 1
+                        or selected_before_renew.lease_owner is None
+                        or selected_before_renew.claim_token is None
+                        or selected_before_renew.lease_until is None
+                        or selected_before_renew.started_at is None
+                    ):
+                        raise ValueError(
+                            "the V3-06X renewal source is not the exact "
+                            "leased RUNNING child"
+                        ) from None
+                    renew_at = selected_before_renew.started_at + (
+                        selected_before_renew.lease_until
+                        - selected_before_renew.started_at
+                    ) / 2
+                    renewed_lease_until = (
+                        selected_before_renew.lease_until
+                        + (
+                            selected_before_renew.deadline_at
+                            - selected_before_renew.lease_until
+                        )
+                        / 2
+                    )
+                    renew_command = SidecarChildRenewCommand(
+                        child_job_id=selected_id,
+                        idempotency_key="v3-06x-renew-ordinal-1",
+                        expected_attempt_count=(
+                            selected_before_renew.attempt_count
+                        ),
+                        occurred_at=renew_at,
+                        lease_owner=selected_before_renew.lease_owner,
+                        claim_token=selected_before_renew.claim_token,
+                        lease_until=renewed_lease_until,
+                    )
+                    renewed = renew_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        renew_command,
+                    )
+                    if (
+                        renewed.disposition
+                        is not SidecarChildRenewDisposition.RENEWED
+                        or renewed.child_job_id != selected_id
+                        or renewed.result.prior_status.value != "running"
+                        or renewed.result.result_status.value != "running"
+                        or renewed.result.prior_attempt_count != 1
+                        or renewed.result.result_attempt_count != 1
+                        or renewed.result.job.status.value != "running"
+                        or renewed.result.job.attempt_count != 1
+                        or renewed.result.job.lease_owner
+                        != selected_before_renew.lease_owner
+                        or renewed.result.job.claim_token
+                        != selected_before_renew.claim_token
+                        or renewed.result.job.started_at
+                        != selected_before_renew.started_at
+                        or renewed.result.job.lease_until
+                        != renewed_lease_until
+                    ):
+                        raise ValueError(
+                            "the V3-06X renewal changed a frozen child "
+                            "field or failed to extend its lease"
+                        ) from None
+                    renewed_state = _projection_state()
+                    _assert_prestart_step_isolated(
+                        renew_baseline, renewed_state, selected_id, 1
+                    )
+                    renewed_replay = renew_sidecar_child_job(
+                        store,
+                        publication_root,
+                        completion_result,
+                        occurrence.parent_job,
+                        registration_policy,
+                        renew_command,
+                    )
+                    if (
+                        renewed_replay.disposition
+                        is not SidecarChildRenewDisposition.EXACT_REPLAY
+                        or renewed_replay.result != renewed.result
+                        or _projection_state() != renewed_state
+                    ):
+                        raise ValueError(
+                            "the V3-06X exact renewal replay wrote or "
+                            "changed its recorded result"
+                        ) from None
+                    expired_at_command = SidecarChildRenewCommand(
+                        child_job_id=selected_id,
+                        idempotency_key="v3-06x-expiry-equality",
+                        expected_attempt_count=renewed.result.job.attempt_count,
+                        occurred_at=renewed.result.job.lease_until,
+                        lease_owner=renewed.result.job.lease_owner,
+                        claim_token=renewed.result.job.claim_token,
+                        lease_until=(
+                            renewed.result.job.lease_until
+                            + (
+                                renewed.result.job.deadline_at
+                                - renewed.result.job.lease_until
+                            )
+                            / 2
+                        ),
+                    )
+                    try:
+                        renew_sidecar_child_job(
+                            store,
+                            publication_root,
+                            completion_result,
+                            occurrence.parent_job,
+                            registration_policy,
+                            expired_at_command,
+                        )
+                    except SidecarChildRenewStoreRejection as error:
+                        rendered = str(error)
+                        if (
+                            not rendered
+                            or selected_before_renew.claim_token in rendered
+                            or selected_id in rendered
+                            or selected_before_renew.claim_token in repr(error)
+                            or error.__cause__ is not None
+                            or error.__context__ is not None
+                            or not error.__suppress_context__
+                        ):
+                            raise ValueError(
+                                "the V3-06X old-expiry equality rejection "
+                                "was not typed and value-free"
+                            ) from None
+                    else:
+                        raise ValueError(
+                            "the V3-06X old-expiry equality request "
+                            "unexpectedly succeeded"
+                        ) from None
+                    if _projection_state() != renewed_state:
+                        raise ValueError(
+                            "the V3-06X rejected expiry-equality "
+                            "request changed durable state"
+                        ) from None
+                    renewed_chain = prove_sidecar_child_job_chains(
+                        store.child_job_chain_read_repository(),
+                        completion_result,
+                    )
+                    if (
+                        renewed_chain is None
+                        or len(renewed_chain.children) != 2
+                        or renewed_chain.children[0].unit_ordinal != 1
+                        or renewed_chain.children[0].transition_event_count != 3
+                        or renewed_chain.children[0].current_status.value
+                        != "running"
+                        or renewed_chain.children[0].event_head_fingerprint
+                        == original_capability.event_head_fingerprint
+                        or original_capability.event_head_fingerprint
+                        != minted.capability.event_head_fingerprint
+                        or original_capability.transition_event_count != 2
+                        or len(store.job_repository().events(selected_id)) != 3
+                        or store.job_repository().events(selected_id)[-1].command.kind
+                        is not JobTransitionKind.RENEW
+                    ):
+                        raise ValueError(
+                            "the V3-06X strict chain did not prove one "
+                            "new RENEW head while retaining the old "
+                            "immutable observation"
+                        ) from None
+                    _assert_prestart_step_isolated(
+                        renew_baseline, _projection_state(), selected_id, 1
+                    )
+                    if prestart_port_calls != (
+                        stub_provider.spawn_calls,
+                        second_stub.spawn_calls,
+                        tuple(completion_source.calls),
+                        completion_source.append_calls,
+                        tuple(replay_source.calls),
+                        replay_source.append_calls,
+                    ):
+                        raise ValueError(
+                            "the V3-06X fixture proof invoked an extra "
+                            "provider or source port"
+                        ) from None
                     # V3-06T: one additive same-process read-only durable
                     # sidecar audit step at the very end of this exact
                     # lifecycle, after all the 06S synthetic writes. The
@@ -6365,11 +6607,11 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         != "running"
                         or durable_audit_chains[0].attempt_count != 1
                         or durable_audit_chains[0].transition_event_count
-                        != 2
+                        != 3
                         or durable_audit_chains[0].lease_owner
                         != started.result.job.lease_owner
                         or durable_audit_chains[0].lease_until
-                        != started.result.job.lease_until
+                        != renewed.result.job.lease_until
                         # The one never-STARTed EXPIRED child of the 06S
                         # recovery: its audited current projection is
                         # exactly the cleared durable final status.
@@ -6445,6 +6687,11 @@ def _spawn_provider_outcome_once(request: dict) -> tuple:
                         "expired",
                         "exact_replay",
                         durable_audit_classification,
+                        "observed",
+                        "renewed",
+                        "exact_replay",
+                        "rejected",
+                        renewed_chain.children[0].transition_event_count,
                     )
 
                 # The publication steps add no port call through either

@@ -14709,6 +14709,16 @@ def test_v3_06a_fixture_module_boundary_is_frozen() -> None:
         "trader.persistence.sidecar_child_reclaim_store",
         "trader.application.sidecar_child_expire",
         "trader.persistence.sidecar_child_expire_store",
+        # The four additional V3-06X module paths, called only after the
+        # existing 06R/06S branches in this same child-registration
+        # lifecycle: the immutable D4C6B mint, strict chain read,
+        # D4C7A renewal application, and its typed persistence contract.
+        # The typed persistence error namespace was already admitted by
+        # the 06O registration seam above.
+        "trader.application.sidecar_started_child_binding_capability",
+        "trader.application.sidecar_child_chain_proof",
+        "trader.application.sidecar_child_renew",
+        "trader.persistence.sidecar_child_renew_store",
         # The one additive V3-06T module, called only inside the same
         # combined child-registration fixture branch: the unchanged
         # strictly read-only e1d/e1e2 full-batch prepare/spawn audit
@@ -15040,6 +15050,12 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
     new_06t_modules = {
         "trader.application.sidecar_prepare_spawn_audit",
     }
+    new_06x_modules = {
+        "trader.application.sidecar_child_chain_proof",
+        "trader.application.sidecar_child_renew",
+        "trader.application.sidecar_started_child_binding_capability",
+        "trader.persistence.sidecar_child_renew_store",
+    }
     assert new_06b_modules <= trader_imports, sorted(trader_imports)
     assert trader_imports == new_06b_modules | new_06c_modules | (
         new_06d_modules
@@ -15055,14 +15071,14 @@ def test_v3_06b_fixture_boundary_is_frozen() -> None:
         | new_06r_modules
         | new_06s_modules
         | new_06t_modules
+        | new_06x_modules
     ) | {
         "trader.jobs",
         "trader.application.sidecar_intent_issuance",
         "trader.persistence.store",
     }, sorted(trader_imports)
     # No trader import ever sits at module level: every one of the
-    # twenty-eight approved exact-module imports lives inside a
-    # function.
+    # thirty-two approved exact-module imports lives inside a function.
     for node in tree.body:
         if isinstance(node, ast.Import):
             names = [alias.name for alias in node.names]
@@ -21687,11 +21703,9 @@ async def _main():
                                 )
                             )
                         )
-                publication_result = (
-                    await publication_flow_run.state.result()
-                )
+                publication_result = await publication_flow_run.state.result()
                 expected_result_length = (
-                    27
+                    32
                     if mode == "provider-completion-child-registration"
                     else 6
                 )
@@ -21707,8 +21721,12 @@ async def _main():
                         mode == "provider-completion-child-registration"
                         and any(
                             type(publication_item) is not str
-                            for publication_item in publication_result[6:]
+                            for publication_item in publication_result[6:-1]
                         )
+                    )
+                    or (
+                        mode == "provider-completion-child-registration"
+                        and type(publication_result[-1]) is not int
                     )
                 ):
                     raise RuntimeError(
@@ -21845,6 +21863,11 @@ async def _main():
                         expire_classification,
                         expire_replay_classification,
                         durable_audit_classification,
+                        capability_observation_classification,
+                        renew_classification,
+                        renew_replay_classification,
+                        renew_rejection_classification,
+                        renewed_event_count,
                     ) = publication_result[6:]
                     if (
                         registration_classification != "registered"
@@ -21867,6 +21890,11 @@ async def _main():
                         or expire_replay_classification != "exact_replay"
                         or durable_audit_classification
                         != _V3_06T_FULL_BATCH_AUDIT_VERIFIED
+                        or capability_observation_classification != "observed"
+                        or renew_classification != "renewed"
+                        or renew_replay_classification != "exact_replay"
+                        or renew_rejection_classification != "rejected"
+                        or renewed_event_count != 3
                         or not first_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or not second_child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
                         or len(first_child_id) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
@@ -21923,6 +21951,17 @@ async def _main():
                         "durable_audit_classification": (
                             durable_audit_classification
                         ),
+                        "capability_observation_classification": (
+                            capability_observation_classification
+                        ),
+                        "renew_classification": renew_classification,
+                        "renew_replay_classification": (
+                            renew_replay_classification
+                        ),
+                        "renew_rejection_classification": (
+                            renew_rejection_classification
+                        ),
+                        "renewed_event_count": renewed_event_count,
                     }
             if mode == "provider-outcome":
                 # The one V3-06G operational observation window over the
@@ -25532,6 +25571,11 @@ def _run_v3_06a_typed_port_scenario(
                 "expire_classification",
                 "expire_replay_classification",
                 "durable_audit_classification",
+                "capability_observation_classification",
+                "renew_classification",
+                "renew_replay_classification",
+                "renew_rejection_classification",
+                "renewed_event_count",
             }
             assert registration_summary["registration_classification"] == ("registered")
             assert registration_summary["replay_classification"] == ("exact_replay")
@@ -25592,6 +25636,17 @@ def _run_v3_06a_typed_port_scenario(
             assert registration_summary["durable_audit_classification"] == (
                 _V3_06T_DURABLE_FULL_BATCH_AUDIT_VERIFIED
             )
+            assert registration_summary["capability_observation_classification"] == (
+                "observed"
+            )
+            assert registration_summary["renew_classification"] == "renewed"
+            assert registration_summary["renew_replay_classification"] == (
+                "exact_replay"
+            )
+            assert registration_summary["renew_rejection_classification"] == (
+                "rejected"
+            )
+            assert registration_summary["renewed_event_count"] == 3
             assert (
                 registration_summary["first_child_job_id"]
                 != (registration_summary["second_child_job_id"])
@@ -29296,6 +29351,11 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
             "expire_classification",
             "expire_replay_classification",
             "durable_audit_classification",
+            "capability_observation_classification",
+            "renew_classification",
+            "renew_replay_classification",
+            "renew_rejection_classification",
+            "renewed_event_count",
         }
         assert observation["registration_classification"] == "registered"
         assert observation["replay_classification"] == "exact_replay"
@@ -29339,6 +29399,11 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
         assert observation["prestart_expire_rejection_classification"] == "rejected"
         assert observation["expire_classification"] == "expired"
         assert observation["expire_replay_classification"] == "exact_replay"
+        assert observation["capability_observation_classification"] == "observed"
+        assert observation["renew_classification"] == "renewed"
+        assert observation["renew_replay_classification"] == "exact_replay"
+        assert observation["renew_rejection_classification"] == "rejected"
+        assert observation["renewed_event_count"] == 3
         # The one additive V3-06T fixed classification: at the very end
         # of this same lifecycle — still inside the same task process,
         # before it exited — the unchanged strictly read-only e1d/e1e2
@@ -29364,7 +29429,7 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
                 observation["second_child_job_id"],
             ),
         )
-        assert strict["counts"] == [3, 7, 2, 4, 1]
+        assert strict["counts"] == [3, 8, 2, 4, 1]
         assert strict["sibling_events"] == ["claimed", "reclaimed", "expired"]
         post_exit_audit = _v3_06u_post_exit_full_batch_audit(
             db_path=v3_db_path,
@@ -29399,7 +29464,7 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
                 _V3_06U_POST_EXIT_FULL_BATCH_AUDIT_VERIFIED
             ),
             "child_attempts": [1, 2],
-            "child_event_counts": [2, 3],
+            "child_event_counts": [3, 3],
             "child_job_ids": [
                 observation["first_child_job_id"],
                 observation["second_child_job_id"],
@@ -29407,7 +29472,7 @@ def test_v3_06n_06o_06p_prefect_claims_and_starts_one_registered_child(
             "child_lease_states": [True, False],
             "child_statuses": ["running", "expired"],
             "checkpoint_head_sequence": 4,
-            "counts": [3, 7, 2, 4, 1],
+            "counts": [3, 8, 2, 4, 1],
             "expected_task_count": 2,
             "observed_spawn_unit_count": 2,
             "parent_attempt_count": 1,
@@ -29483,7 +29548,7 @@ try:
             ).fetchone()[0],
         )
     before = counts()
-    if before != (3, 7, 2, 4, 1):
+    if before != (3, 8, 2, 4, 1):
         raise SystemExit("invalid child transition counts")
     rows = conn.execute(
         "SELECT * FROM daily_review_sidecar_child_job_bindings "
@@ -29565,15 +29630,23 @@ try:
             (child_id,),
         ).fetchall()
         if ordinal == 1:
-            if len(events) != 2:
+            if len(events) != 3:
                 raise SystemExit("selected child event count differs")
-            claim, start = events
+            claim, start, renew = events
             prior_claim = json.loads(claim["prior_job_json"])
             claim_cmd = json.loads(claim["command_json"])
             claim_result = json.loads(claim["result_json"])
             prior_start = json.loads(start["prior_job_json"])
             start_cmd = json.loads(start["command_json"])
             start_result = json.loads(start["result_json"])
+            prior_renew = json.loads(renew["prior_job_json"])
+            renew_cmd = json.loads(renew["command_json"])
+            renew_result = json.loads(renew["result_json"])
+            renewed_job = dict(prior_renew)
+            renewed_job["lease_until"] = renew_cmd["lease_until"]
+            selected_deadline = datetime.fromisoformat(
+                binding["child_deadline_at"].replace("Z", "+00:00")
+            )
             checks = {
                 "claim_prior_identity": (
                     prior_claim.get("job_id") == child_id
@@ -29650,12 +29723,39 @@ try:
                     and start_result["job"].get("lease_until")
                     == claim_result["job"].get("lease_until")
                 ),
+                "renew_event": (
+                    renew["sequence"] == 3
+                    and renew["idempotency_key"] == "v3-06x-renew-ordinal-1"
+                    and renew["prior_status"] == "running"
+                    and renew["result_status"] == "running"
+                    and renew["prior_attempt_count"] == 1
+                    and renew["result_attempt_count"] == 1
+                ),
+                "renew_command": (
+                    renew_cmd.get("kind") == "renew"
+                    and renew_cmd.get("idempotency_key") == renew["idempotency_key"]
+                    and renew_cmd.get("expected_attempt_count") == 1
+                    and renew_cmd.get("lease_owner") == claim_cmd.get("lease_owner")
+                    and renew_cmd.get("claim_token") == claim_cmd.get("claim_token")
+                    and utc(renew_cmd["occurred_at"]) > utc(start_cmd["occurred_at"])
+                    and utc(renew_cmd["occurred_at"])
+                    < utc(start_result["job"]["lease_until"])
+                    and utc(renew_cmd["lease_until"])
+                    > utc(start_result["job"]["lease_until"])
+                    and utc(renew_cmd["lease_until"]) < selected_deadline
+                ),
+                "renew_result": (
+                    canonical(prior_renew) == canonical(start_result["job"])
+                    and renew_result.get("result_status") == "running"
+                    and renew_result.get("result_attempt_count") == 1
+                    and canonical(renew_result.get("job")) == canonical(renewed_job)
+                ),
                 "running_projection": (
                     job["status"] == "running"
                     and job["attempt_count"] == 1
                     and job["lease_owner"] == claim_cmd["lease_owner"]
                     and job["claim_token"] == claim_cmd["claim_token"]
-                    and job["lease_until"] == claim_cmd["lease_until"]
+                    and job["lease_until"] == renew_cmd["lease_until"]
                     and job["started_at"] == start_cmd["occurred_at"]
                     and job["completed_at"] is None
                     and job["runtime_ref"] is None
@@ -29664,6 +29764,8 @@ try:
                     canonical(prior_start) == canonical(claim_result["job"])
                     and canonical(json.loads(start["result_json"])["job"])
                     == canonical(start_result["job"])
+                    and canonical(prior_renew) == canonical(start_result["job"])
+                    and canonical(renew_result["job"]) == canonical(renewed_job)
                 ),
             }
             if not all(checks.values()):
@@ -29875,7 +29977,7 @@ try:
         "child_job_ids": [item[1] for item in bindings],
         "binding_ids": [item[0] for item in bindings],
         "registered_at": registered_at,
-        "selected_events": ["claimed", "started"],
+        "selected_events": ["claimed", "started", "renewed"],
         "sibling_events": ["claimed", "reclaimed", "expired"],
         "durable_audit_facts": {
             "parent_status": audited_parent["status"],
@@ -29918,7 +30020,7 @@ finally:
     assert result["ordinals"] == [1, 2]
     assert tuple(result["child_job_ids"]) == child_job_ids
     assert len(result["binding_ids"]) == 2
-    assert result["selected_events"] == ["claimed", "started"]
+    assert result["selected_events"] == ["claimed", "started", "renewed"]
     assert result["sibling_events"] == ["claimed", "reclaimed", "expired"]
     # The additive V3-06T durable-fact re-proof: independently of the
     # same-process full-batch composition (which ran at the end of the
@@ -29942,7 +30044,7 @@ finally:
     # V3-06S pre-START recovery branch untouched.
     assert result["checkpoint_count"] == 4
     assert result["evidence_count"] == 1
-    assert result["counts"] == [3, 7, 2, 4, 1]
+    assert result["counts"] == [3, 8, 2, 4, 1]
     return result
 
 
@@ -30105,7 +30207,7 @@ if (
     or [chain.unit_ordinal for chain in chains] != [1, 2]
     or chains[0].current_status.value != "running"
     or chains[0].attempt_count != 1
-    or chains[0].transition_event_count != 2
+    or chains[0].transition_event_count != 3
     or chains[0].lease_owner is None
     or chains[0].lease_until is None
     or chains[1].current_status.value != "expired"
@@ -30126,7 +30228,7 @@ if (
     or before_siblings != after_siblings
     or before_store_digests != after_store_digests
     or before_root_files != after_root_files
-    or after_counts != [3, 7, 2, 4, 1]
+    or after_counts != [3, 8, 2, 4, 1]
 ):
     raise SystemExit(
         "the post-exit full-batch audit changed durable or published state"
