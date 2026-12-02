@@ -1,6 +1,6 @@
 # V3-06X: Prefect started-child lease proof
 
-Status: **Codex implementation takeover after configured GLM quota exhaustion; local validation passed; independent exact-head review and CI pending**
+Status: **Codex implementation takeover after configured GLM quota exhaustion; local validation passed; independent review passed on implementation head; exact-head CI pending**
 Date: 2026-12-02
 Parent / semantic ledger: #143 / #181
 Base and sole merge target: `v3` at `ed88ed667db3999fffbd4980d2a3ec409d4bd447`
@@ -34,5 +34,5 @@ Change only this ADR, the existing test-owned 06A fixture's 06N–U composition,
 - Linux local validation in the isolated task environment: **351 passed, 3 skipped** across the D4C6B capability, D4C7A renewal, strict chain proof, and prepare/spawn audit suites; combined 06N–U Prefect lifecycle **1 passed**; independent 06V interruption lifecycle **1 passed**; scope/read-only opener guards **35 passed**. Linux `py_compile`, Ruff, and `git diff --check` passed.
 - The 06N–U run first exposed that the inherited isolation helper froze the selected RUNNING child even when that child was the named renewal target. The fixture now checks the other child remains unchanged and retains the full-row, event-prefix, and exact one-row/one-event mutation assertions. The final rerun passed.
 - Focused-CI elapsed-time estimate: **about 34 minutes**, based on the prior exact-head V3-06V `focused-tests` job (33m53s, CI run 46884714397). The prior `v3-characterization` job took 55s and `full-suite` took 35m42s. Final CI remains required on the exact feature SHA.
-- Independent exact-head review: pending; the implementer will not self-approve.
+- Independent exact-head review: **PASS** for implementation commit `927a1b92667217c406b8cb3ca823eeb1ffad82a8`; no blocking findings. The final review record will also identify the final PR head.
 - Exact-head CI and merge: pending.
