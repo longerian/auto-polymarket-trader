@@ -6308,5 +6308,71 @@
     "case_hash": "sha256:d8065bdd3fa073f1",
     "template_version": "1",
     "completed_at": "2026-10-30T04:53:22.289547+00:00"
+  },
+  "daily-20260918T000408Z-m011-t2-2002ad6d1784_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:b75130c264fec942",
+    "template_version": "1",
+    "completed_at": "2026-12-02T02:54:40.460603+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-02T03:02:28.987013+00:00",
+    "adjudication_note": "双 judge 标签一致 CLEAR（0.72/0.78，仅低于 0.75 自动线）。材料证据三条均可多源交叉验证（Yahoo/Playmakerstats 赛果聚合、Sports Mole 伤停、Onze Mondial 法语首发），contrary case（平局风险）已被原研究计入 medium confidence 且 judges 复核认可该降级处理。无证据造假、无 source 可靠性缺口、无推理漏洞。采信一致结论，定 CLEAR。;longerian"
+  },
+  "daily-20260918T000408Z-m019-t2-dff29c596c62_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:bbe3400722735e46",
+    "template_version": "1",
+    "completed_at": "2026-12-02T02:54:40.476019+00:00"
+  },
+  "daily-20260918T000408Z-m021-t2-fe1d0aef5491_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:abf50501bf3a6611",
+    "template_version": "1",
+    "completed_at": "2026-12-02T02:54:40.482036+00:00"
+  },
+  "daily-20260920T000421Z-m001_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:51c86a61b0f9b101",
+    "template_version": "1",
+    "completed_at": "2026-12-02T02:54:40.487352+00:00"
+  },
+  "daily-20260920T000421Z-m002_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:e3cf73361f4df265",
+    "template_version": "1",
+    "completed_at": "2026-12-02T02:54:40.493662+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-02T03:02:28.997027+00:00",
+    "adjudication_note": "双 judge 标签一致 CLEAR（0.72/0.78，仅低于 0.75 自动线）。核心证据可交叉验证：积分榜（多源一致）、马拉加进球荒（官方赛果+feature snapshot 双证）、伤停清单（FotMob/SportsMole/BeSoccer 三源）、H2H 与 Elo。contrary case（近同 Elo+双方状态差）已被原研究计入并反映在 medium confidence。无 veto 触发、无泄漏。采信一致结论，定 CLEAR。;longerian"
+  },
+  "daily-20260920T000421Z-m005_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:8cb2cf82522f9d3a",
+    "template_version": "1",
+    "completed_at": "2026-12-02T02:54:40.499229+00:00"
   }
 }

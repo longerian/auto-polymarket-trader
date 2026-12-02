@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260918T000408Z-m021-t2-fe1d0aef5491",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:be6188fd847c7186ab95327cdf466135c69ac8558f82f5ea17be339f8a2faf58",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "证据结构完整且多源交叉可验证：evidence-0（Mundo Deportivo，积分/状态，可经 Sports Mole 交叉核对）、evidence-1（ESPN Deportes 报道的官方 23 人名单，T-2 当日确认）、evidence-2（Sport，塞维利亚伤停，多源一致）分别覆盖实力差、巴萨阵容变动与塞维利亚伤停，时效均在 cutoff 之内。evidence-3 正确登记为 supports=home 的反向最强证据（主场气势+约 5 天休整差+欧战夹击），evidence-4 天气核查明确标注为非单边因素并计入 limitations 而非决定性证据，处理审慎。排序 away>home>draw 与证据方向一致；medium confidence 的降级理由（高温、客场、欧战负荷不满足 high 门槛）明确且与 contrary_case 一致，无 missing-signal 未披露项，无市场对齐冲突。局限性处理得当：首发未确认、H2H 赛果存疑时未计入决定性证据。未发现证据造假迹象、来源可靠性问题或推理缺口，判 CLEAR。material_evidence_ids 为对裁决有实质贡献的四条；evidence-4 属常规核查性非决定性证据，不列为 material。",
+  "packet_digest_note": "packet_digest 依约逐字复制：sha256:be6188fd847c7186ab95327cdf466135c69ac8558f82f5ea17be339f8a2faf58",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d1f564f1-6b3a-4d4e-a6fc-497bd566a4e3",
+    "run_id": "d1f564f1-6b3a-4d4e-a6fc-497bd566a4e3",
+    "model": "glm-5.2"
+  }
+}

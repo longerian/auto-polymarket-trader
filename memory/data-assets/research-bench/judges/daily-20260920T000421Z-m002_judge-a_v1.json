@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m002",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:2cbbdcc99c20bae8aa267c5d668e5ab6050bbccbf0002d1ff626d34bcf688606",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research is coherent, internally consistent, and adequately sourced for a medium-confidence pick. Key home-supporting evidence is corroborated across independent sources: standings (evidence-0, multiple outlets), Málaga's goal drought (evidence-1, cross-checked against feature snapshot data), and the injury crisis (evidence-2, FotMob/Sports Mole/BeSoccer), plus H2H (evidence-4). The near-identical Elo (evidence-5) and Getafe's own poor form (evidence-6) are honestly weighed to keep confidence at medium rather than high. A contrary case is articulated, limitations (missing injury/lineup fields, small 6-match sample) are disclosed, and the market-consistency check is 'aligned' with no veto reasons. Reasoning explicitly derives the home/draw/away ranking from the evidence rather than asserting it. Minor weaknesses — the AiScore H2H source is lower-tier, and form samples are small — justify not scoring higher, but nothing rises to a WATCH or VETO concern.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9e3a263c-7267-46b3-b3c0-ab9f92d8fbae",
+    "run_id": "9e3a263c-7267-46b3-b3c0-ab9f92d8fbae",
+    "model": "glm-5.2"
+  }
+}

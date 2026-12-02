@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260918T000408Z-m011-t2-2002ad6d1784",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:8daa2d04f705f417c7c7304f39220d44b1015e13bf6f6b7fbfd0cefdc50fff5c",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "rationale": "研究质量良好：排序 home > draw > away 有三条相互独立、相互印证的证据支撑——(1) Paris FC 主场不败零失球、联赛第一防守（Yahoo/Playmakerstats，聚合官方数据，可靠性高）；(2) Strasbourg 缺阵严重且 4 轮连续失球、客场防守脆弱（Sports Mole 英文主流预览，逐人列明伤停并与法语源交叉一致）；(3) Onze Mondial 开赛日 probable lineup 确认 Paris FC 主力框架完整。证据链覆盖近况、伤停、首发三个关键维度，来源跨语言（英/法）交叉验证，发布时间均在 cutoff 前，market_consistency 为 aligned。反向意见（多家预览倾向平局）被诚实登记于 contrary_case 与 limitations，confidence 相应降为 medium，体现了恰当的自校准。无编造数据、无越权引用、无内部矛盾。唯一轻微保留是 probable lineup 非 official XI（研究自己也如实披露），不足以影响结论。综合评定 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:dddc5d71-da36-4528-a684-d5659bc28e99",
+    "run_id": "dddc5d71-da36-4528-a684-d5659bc28e99",
+    "model": "glm-5.2"
+  }
+}

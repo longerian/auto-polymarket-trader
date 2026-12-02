@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:aff0682731dfbd4cf3e2df7b36bd1dd7a85755dd44bebe612f19e94dbeae0333",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The assessment is well-grounded and internally coherent. Material evidence: (evidence-0) Napoli's injury crisis from consistent multi-outlet squad-list reporting (Meret, McTominay, Buongiorno, Spinazzola, etc.), which directly shapes the draw/home probability uplift; (evidence-1) verifiable historical H2H (5 losses in 6, 2+ conceded each) and Fiorentina's weak home record supporting the away ranking; (evidence-4) computed Elo gap (~177 points, no market content) establishing the baseline quality edge; (evidence-5) Fiorentina's defensive fragility (12 conceded in last five), corroborated by the feature snapshot. Evidence-2 (Fiorentina form revival) and evidence-3 (Napoli form) are corroborating but secondary to the core probability structure. Reasoning is balanced: it correctly weighs Napoli's structural edge against the absences, provides a plausible contrary case, lists concrete limitations (no confirmed lineups, media-sourced injury data, unmeasured fatigue), and the probability allocation (away ~0.45, draw ~0.28, home ~0.27) is a defensible modal ranking with no vetoes. Market consistency is reported as aligned and no evidence of hindsight leakage or market-price contamination is present. Minor deduction for reliance on pre-kickoff media injury reporting rather than official feeds, but this is disclosed in limitations.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ed28adff-aad7-4738-a13d-61ed9907b0f1",
+    "run_id": "ed28adff-aad7-4738-a13d-61ed9907b0f1",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "daily-20260920T000421Z-m002",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-4",
+          "evidence-5"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-4",
+          "evidence-5"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-12-02T03:02:28.997027+00:00",
+      "final_label": "CLEAR",
+      "method": "delegated-review",
+      "authorized": "longerian",
+      "note": "双 judge 标签一致 CLEAR（0.72/0.78，仅低于 0.75 自动线）。核心证据可交叉验证：积分榜（多源一致）、马拉加进球荒（官方赛果+feature snapshot 双证）、伤停清单（FotMob/SportsMole/BeSoccer 三源）、H2H 与 Elo。contrary case（近同 Elo+双方状态差）已被原研究计入并反映在 medium confidence。无 veto 触发、无泄漏。采信一致结论，定 CLEAR。"
+    }
+  }
+]

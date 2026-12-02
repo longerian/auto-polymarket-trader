@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260918T000408Z-m019-t2-dff29c596c62",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:4b50cd2c834e4fefb79d2cc2966b31a5d57edf152843f78ab406d7e1f484cdec",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-0"
+  ],
+  "rationale": "The home-first ranking is well supported by material, checkable evidence: cross-corroborated injury lists showing a substantially weaker Le Havre squad (evidence-2, WhoScored corroborated), Le Havre's league-worst attack metrics (evidence-1, Sports Mole corroborated by Yahoo/OneFootball), Toulouse's stable core XI and milder absences (evidence-3, triple-corroborated), and market alignment with ~57% implied home win probability (evidence-4, used appropriately for consistency rather than as probative evidence). The winless-standings context (evidence-0) is properly priced in rather than ignored, and the draw is correctly ranked second with both teams' draw-heavy profiles. Contrary signals (H2H away win, evidence-5) are acknowledged but appropriately weighted; weather (evidence-6) is non-material. Reasoning is honest about limitations (unconfirmed lineups at T-2h, poor home form), and confidence is sensibly capped at medium. No schema, market_id, or market-blind violations detected; no veto grounds. Minor deductions: odds source is a pick-seller site rather than a primary sportsbook feed, and lineup uncertainty is unresolved at cutoff — hence CLEAR with confidence below maximum.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:131367af-e945-4d13-9b5b-3a12d81a2cbf",
+    "run_id": "131367af-e945-4d13-9b5b-3a12d81a2cbf",
+    "model": "glm-5.2"
+  }
+}

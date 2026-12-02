@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m005",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f919391496259517d9cf56651143c08f46920f74b51a1ba956574376cbdad510",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4",
+    "evidence-6"
+  ],
+  "rationale": "The assessment's home-lean conclusion is well supported and internally coherent. Core facts rest on high-reliability sources: league standings and results (ESPN UK, The Athletic, ESPN) confirm City's perfect 4-0-0 record, Sunderland's lower-table position and Arsenal loss, and the midweek Europa League fixture creating a rest disadvantage. Independent quantitative models (Football Meister ~73%, Stats Insider ~72.5% for City) cross-check the researcher's 0.74 probability, which is consistent with the model cluster and not an aggressive outlier. The H2H streak (evidence-1, AceFootball, moderate-high) and injury status (evidence-2, dated Sep 14, possibly stale) are corroborative but secondary. Limitations are candidly stated: early-season sample, one fewer rest day for Sunderland, and residual City availability uncertainty — none undermine the ranking. The contrary case is genuinely articulated with away-attack stats (evidence-5, moderate reliability) and appropriately prices draw ~16% / away ~10% rather than treating them as impossible. No sign of market-blindness violation, no schema inconsistency, no overreach of evidence: confidence 'high' is slightly generous given the small early-season sample, but the probability split itself is calibrated. No veto triggers. Minor deduction for reliance on aggregator/AI-preview sources for secondary stats and the five-day-old injury tracker, keeping this a CLEAR rather than a borderline call.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9c858695-2214-43dc-adc9-9a41f0f66efe",
+    "run_id": "9c858695-2214-43dc-adc9-9a41f0f66efe",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260918T000408Z-m019-t2-dff29c596c62",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:4b50cd2c834e4fefb79d2cc2966b31a5d57edf152843f78ab406d7e1f484cdec",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6"
+  ],
+  "rationale": "The research is well-constructed and adequately supported. Evidence quality is strong: standings (evidence-0) come from ESPN's authoritative table; team news and injury lists (evidence-1, evidence-2) from Sports Mole are cross-corroborated by WhoScored and Yahoo/OneFootball playmakerstats previews, including named sources and specific corroboration notes. The odds item (evidence-4) is explicitly flagged as a market-consistency check rather than probative evidence — proper handling. H2H (evidence-5) and weather (evidence-6) are minor contextual items handled appropriately. Reasoning is coherent: home-first ranking rests on differential squad availability (Toulouse's milder absentee list vs Le Havre's extensive injuries), superior underlying shot/creative volume, and alignment with market favoritism (~57% implied); draw ranked second on both sides' draw-heavy winless profiles, matching the research's own ranking and 'medium' confidence. Limitations are candid and material: lineups unconfirmed at T-2h with conflicting predicted XIs (Toulouse GK, Le Havre midfield shape), poor home form, and elevated draw risk — these justify the medium confidence cap rather than undermining the conclusion. Market consistency is 'aligned' and the ranking (home > draw > away) logically follows the evidence. The contrary case (Le Havre H2H win, settled back five) is acknowledged and weighed. No hindsight contamination signals, no fabricated or unverifiable sources, no veto grounds. Minor deduction for reliance on aggregator previews over local beat reporting and unresolved lineup uncertainty, but these do not rise to WATCH level given transparent disclosure.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e0fefe9d-df40-4494-8c03-355a3fb3d597",
+    "run_id": "e0fefe9d-df40-4494-8c03-355a3fb3d597",
+    "model": "glm-5.2"
+  }
+}

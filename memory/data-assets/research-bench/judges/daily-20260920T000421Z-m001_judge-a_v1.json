@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:aff0682731dfbd4cf3e2df7b36bd1dd7a85755dd44bebe612f19e94dbeae0333",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-4",
+    "evidence-1",
+    "evidence-5"
+  ],
+  "rationale": "The assessment is well-grounded and internally consistent. Evidence quality is adequate: squad news (evidence-0) is cross-corroborated across multiple outlets, H2H and home-record stats (evidence-1) are verifiable historical record, computed Elo (evidence-4) is an internal point-in-time feature with no market leakage, and defensive fragility (evidence-5) is confirmed by official match results and the feature snapshot. The reasoning correctly weighs both sides: Napoli's Elo/H2H edge is balanced against a genuine injury crisis and travel workload, and Fiorentina's form revival is tempered by their poor defensive record. The final ranking (away > draw > home) with moderate probabilities (~0.45/0.28/0.27) follows plausibly from the evidence, and the contrary case is articulated rather than ignored. Limitations are honestly disclosed (no confirmed lineups, media-sourced injury data, estimated fatigue effects) and are reflected in the 'medium' confidence. No overconfidence, no leakage of post-cutoff information, no unsupported claims. Minor caveat: probability gap between draw (0.28) and home (0.27) is within noise and the source set is mainstream media rather than an official feed, but neither rises to WATCH. Label CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:4f5d5eba-2b87-441e-a7ea-f0b9c960b66a",
+    "run_id": "4f5d5eba-2b87-441e-a7ea-f0b9c960b66a",
+    "model": "glm-5.2"
+  }
+}

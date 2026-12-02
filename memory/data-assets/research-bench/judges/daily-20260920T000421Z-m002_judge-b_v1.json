@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m002",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:2cbbdcc99c20bae8aa267c5d668e5ab6050bbccbf0002d1ff626d34bcf688606",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research demonstrates adequate evidence quality, source reliability, and reasoning. The core home-supporting claims are corroborated across independent sources: standings (evidence-0, consistent across Sports Mole/Playmakerstats), Málaga's goal drought corroborated by computed feature-snapshot data (evidence-1), and the injury crisis cross-checked across FotMob/Sports Mole/BeSoccer (evidence-2). The H2H record (evidence-4) and near-identical Elo (evidence-5) were properly incorporated — the Elo evidence itself labels as supporting 'draw' and the research correctly kept draw ranked second with medium confidence rather than overstating the home case. A genuine contrary_case was articulated (Málaga's draw capability, Getafe's own absences per evidence-3 and poor form per evidence-6), showing non-one-sided reasoning. Limitations are honestly disclosed (no lineup/official injury data in snapshot, small 6-match sample). Ranking (home > draw > away) is consistent with the evidence mix; nothing exceeds what the evidence supports. No veto triggers: no fabricated or unverifiable material claims, no hindsight leakage, no overconfident certainty. Minor caveat: H2H sample is small (6 meetings) and Getafe's own poor form was appropriately reflected in the medium confidence. Verdict: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f3a177ac-7247-48b3-99c2-596b36e38e1d",
+    "run_id": "f3a177ac-7247-48b3-99c2-596b36e38e1d",
+    "model": "glm-5.2"
+  }
+}

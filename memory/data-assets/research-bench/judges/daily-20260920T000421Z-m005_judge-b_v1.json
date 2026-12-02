@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260920T000421Z-m005",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:f919391496259517d9cf56651143c08f46920f74b51a1ba956574376cbdad510",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3",
+    "evidence-4",
+    "evidence-6"
+  ],
+  "rationale": "The research is well-structured and internally consistent. The evidence base mixes high-reliability official/aggregator sources (ESPN league table, The Athletic standings, official Europa League result) with moderate-reliability secondary sources (AceFootball H2H streak, injury tracker, model outputs), each with candid reliability notes. The core thesis — City as heavy home favorites (~72-74%) — is supported by converging independent quantitative models (evidence-6), the standings gap (evidence-0 vs evidence-3), the 8-match H2H streak (evidence-1), and Sunderland's rest disadvantage after a midweek European tie (evidence-4). The probability split (0.74/0.16/0.10) closely tracks the model consensus and the stated market alignment, and 'high' confidence is proportionate given an early-season sample and acknowledged availability caveats. Contrary-case reasoning is explicitly documented (evidence-5, transitions via Brobbey, City finishing inefficiency), showing the analysis was not one-sided, though evidence-5's moderate reliability limits its weight. Limitations are honestly stated, veto_reasons are empty and no contraindication warrants one. Market-blind compliance is respected: no price/odds leakage appears in the evidence, and model outputs are used only as probability cross-checks. Residual weaknesses are minor — a 4-game early-season sample, a potentially stale injury tracker, and light dependence on a betting-preview aggregator for the H2H streak — none rising to WATCH. Verdict: CLEAR.",
+  "packet_digest_echo": "sha256:f919391496259517d9cf56651143c08f46920f74b51a1ba956574376cbdad510",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:ae7bb690-090f-490e-a864-010300f863f1",
+    "run_id": "ae7bb690-090f-490e-a864-010300f863f1",
+    "model": "glm-5.2"
+  }
+}
