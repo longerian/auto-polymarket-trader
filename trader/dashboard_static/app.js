@@ -105,21 +105,21 @@ const routeCopy = {
     endpoint: "/api/research",
   },
   delegationDetail: {
-    title: "' + chr(0x59d4)+chr(0x6d3e)+chr(0x8be6)+chr(0x60c5) + '",
+    title: "委派详情",
     kicker: "SYSTEM / DELEGATION DETAIL",
-    summary: "' + chr(0x5355)+chr(0x6b21)+chr(0x59d4)+chr(0x6d3e)+chr(0x5168)+chr(0x91cf)+chr(0x8bb0)+chr(0x5f55)+chr(0xff1a)+chr(0x6a21)+chr(0x578b)+chr(0x8c03)+chr(0x7528)+chr(0x3001)+chr(0x964d)+chr(0x7ea7)+chr(0x3001)+chr(0x7814)+chr(0x7a76)+chr(0x8f93)+chr(0x51fa)+chr(0x539f)+chr(0x6587)+chr(0x3002) + '",
+    summary: "单次委派全量记录：模型调用、降级、研究输出原文。",
     endpoint: "/api/delegations",
   },
   automationRunDetail: {
-    title: "' + chr(0x81ea)+chr(0x52a8)+chr(0x5316)+chr(0x8fd0)+chr(0x884c)+chr(0x8be6)+chr(0x60c5) + '",
+    title: "自动化运行详情",
     kicker: "SYSTEM / RUN DETAIL",
-    summary: "' + chr(0x5355)+chr(0x6b21)+chr(0x8fd0)+chr(0x884c)+chr(0x5b8c)+chr(0x6574)+chr(0x5c5e)+chr(0x6027)+chr(0x4e0e)+chr(0x7ed3)+chr(0x679c)+chr(0x3002) + '",
+    summary: "单次运行完整属性与结果。",
     endpoint: "/api/automation",
   },
   cronJobDetail: {
-    title: "' + chr(0x5b9a)+chr(0x65f6)+chr(0x4efb)+chr(0x52a1)+chr(0x8be6)+chr(0x60c5) + '",
+    title: "定时任务详情",
     kicker: "SYSTEM / CRON DETAIL",
-    summary: "' + chr(0x4efb)+chr(0x52a1)+chr(0x8fd0)+chr(0x884c)+chr(0x6001)+chr(0x3001)+chr(0x6700)+chr(0x8fd1)+chr(0x5b9e)+chr(0x4f8b)+chr(0x4e0e)+chr(0x5c5e)+chr(0x6027)+chr(0x3002) + '",
+    summary: "任务运行态、最近实例与属性。",
     endpoint: "/api/cron-gateway",
   },
   predictions: {
