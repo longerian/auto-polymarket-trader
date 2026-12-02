@@ -3,7 +3,7 @@
 Status: **Characterization ADR — adds one deterministic fixture test and this ADR only; no production, schema, CI, runtime, or configuration change; validation, review, and merge outcomes are owned by Codex and tracked in the PR and issue handoffs — none is claimed here**
 Date: 2026-12-03
 Parent / semantic ledger: #143 / #181
-Sample source: #158 — the separate, factual V2 T-24 production dense-cohort incident (serial service plus a whole-run budget meant some tasks of a dense cohort finished only T-12.7h–T-18.6h into the 24-hour window). #158 is already closed after its V2 fix and production observation; nothing here reopens, re-fixes, or re-litigates it. This slice is deliberately distinct from #131/V3-06Y, the V3 T-2 characterization (a dense cohort whose last opportunity was never started before its tighter T-2 deadline): different incident, different window, different fixture. No #158 V2 remedy — in particular the fixed V2 `lane=2` (concurrency=2) service mechanics — is transferred, ported, or implied, and no production capacity is claimed.
+Sample source: #158 — the separate, factual V2 T-24 production dense-cohort incident (serial service plus a whole-run budget meant the affected research of a dense cohort completed only 12.7–18.6 hours before kickoff — T-12.7h–T-18.6h — rather than around the T-24 mark 24 hours before kickoff). #158 is already closed after its V2 fix and production observation; nothing here reopens, re-fixes, or re-litigates it. This slice is deliberately distinct from #131/V3-06Y, the V3 T-2 characterization (a dense cohort whose last opportunity was never started before its tighter T-2 deadline): different incident, different window, different fixture. No #158 V2 remedy — in particular the fixed V2 `lane=2` (concurrency=2) service mechanics — is transferred, ported, or implied, and no production capacity is claimed.
 Implementation base: the `codex/v3-06z-t24-dense-deadline-evidence` working checkout of `v3` at `d006389` (V3-06Y, PR #626); sole merge target: `v3`
 Implementation author: Claude Code, using the operator-configured model (no model override)
 Changed paths: `tests/test_v3_job_due_selection.py` (one added test) and this ADR
@@ -222,23 +222,27 @@ This characterization does not prove, and no claim is made for:
 - any production, V2, or live observation — everything above is
   isolated synthetic `tmp_path` SQLite state.
 
-## #158 acceptance still missing here
+## #158-shaped acceptance not established by this V3 fixture
 
-#158 is a closed V2 production incident; this fixture does not resolve
-it and must not be cited as its resolution. The #158-shaped acceptance
-that remains unimplemented and needs its own design and evidence
-before any claim:
+#158 is closed: its historical V2 fixes and a real production
+observation exist and stand on their own as V2 evidence. Nothing here
+reopens, re-litigates, or diminishes that closed V2 issue, and this
+fixture must not be cited as its resolution. The items below are the
+#158-shaped properties that this V3 fixture does not establish and
+that the V3 port has not yet evidenced in any form — the historical
+V2 fix and production observation are not V3 evidence. Each needs its
+own V3 design and evidence before any claim:
 
-- a capacity/latency/budget envelope for dense cohorts (how many
+- a V3 capacity/latency/budget envelope for dense cohorts (how many
   opportunities fit in a window, at what latency cost, under what
   budget governance);
-- admission and overload diagnosis (detecting and reporting that a
+- V3 admission and overload diagnosis (detecting and reporting that a
   dense cohort will not be served in time);
-- concurrency/reservation/worker behavior (how many rows may be
+- V3 concurrency/reservation/worker behavior (how many rows may be
   concurrently claimed and actually started, and what a reservation
   guarantees);
-- production observation or canary evidence under a real dense T-24
-  cohort.
+- V3 production observation or canary evidence under a real dense
+  T-24 cohort.
 
 ## Semantic disposition: #181 L-002
 
