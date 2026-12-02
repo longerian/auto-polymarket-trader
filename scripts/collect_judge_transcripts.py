@@ -403,7 +403,7 @@ def main(argv=None):
         "--since",
         type=str,
         default=None,
-        help="ISO datetime; transcripts older than this are ignored. Default: the plan file's own mtime.",
+        help="ISO datetime; transcripts older than this are ignored. Default: spawn-receipt written_at -60s (plan_sha256-bound); falls back to the plan file's own mtime.",
     )
     ap.add_argument(
         "--include-topic",
@@ -452,11 +452,18 @@ def main(argv=None):
                         " (-60s tolerance)",
                         file=sys.stderr,
                     )
-            except (json.JSONDecodeError, KeyError, ValueError, OSError):
+            except (json.JSONDecodeError, KeyError, TypeError, ValueError, OSError, AttributeError):
                 pass
         if since is None:
             # Legacy fallback: the plan's own mtime (Run 1 spawn post-prepare
             # wrote it before spawning; receipt alerting covers absence).
+            reason = (
+                "missing" if not receipt_path.is_file() else "unreadable/hash-mismatch"
+            )
+            print(
+                f"SINCE: fallback plan mtime (receipt {reason})",
+                file=sys.stderr,
+            )
             since = datetime.fromtimestamp(
                 plan_path.stat().st_mtime, tz=timezone.utc
             )

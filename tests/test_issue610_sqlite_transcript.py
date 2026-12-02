@@ -428,16 +428,50 @@ def test_since_defaults_to_receipt_written_at(tmp_path, capsys):
     collected, missing, problems = cj.collect(
         plan, agents, datetime.now(tz=timezone.utc) - timedelta(hours=1)
     )
-    # simulate main(): default since logic
-    import scripts.collect_judge_transcripts as m
-    r = json.loads((tmp_path / "judge-spawn-receipt.json").read_text())
-    assert r["plan_sha256"] == plan_sha
-    # with receipt-based since (written_at - 60s), the 30s-old transcript is in window
-    since_receipt = datetime.fromisoformat(r["written_at"]) - timedelta(seconds=60)
-    collected2, _, _ = cj.collect(plan, agents, since_receipt)
-    assert len(collected2) == 1
-    # with plan mtime (future), nothing collected — proves the bug shape
-    since_mtime = datetime.fromtimestamp(plan.stat().st_mtime, tz=timezone.utc)
-    collected3, missing3, _ = cj.collect(plan, agents, since_mtime)
-    assert collected3 == []
-    assert len(missing3) == 2
+    # Drive main() itself: the receipt-based default since branch must
+    # actually execute (stderr SINCE line + collected output JSON).
+    out_file = tmp_path / "collected.json"
+    rc_code = cj.main(
+        ["--plan", str(plan), "--output", str(out_file), "--sessions-root", str(agents)]
+    )
+    assert rc_code == 0
+    captured = capsys.readouterr()
+    assert "SINCE: receipt.written_at" in captured.err
+    collected_main = json.loads(out_file.read_text(encoding="utf-8"))
+    assert len(collected_main) == 1
+    assert collected_main[0]["case_id"] == case_id
+    assert collected_main[0]["provenance"]["source"] == "transcript-collect:sqlite"
+
+
+def test_non_dict_receipt_falls_back_without_crash(tmp_path, capsys):
+    """F1 (post-review): a valid-JSON non-dict receipt must fall back to the
+    plan-mtime path, never crash main()."""
+    case_id = "daily-20260920T000421Z-m001"
+    now_ms = int(datetime.now(tz=timezone.utc).timestamp() * 1000)
+    agents = tmp_path / "agents"
+    d = agents / "polymarket-judge-a" / "agent"
+    d.mkdir(parents=True)
+    _mk_agent_sqlite(
+        d / "openclaw-agent.sqlite",
+        [
+            (
+                "agent:polymarket-judge-a:subagent:eeeeeeee-eeee",
+                "sess-nd",
+                now_ms,
+                [
+                    _user_event(case_id, "judge-a"),
+                    _assistant_event(_output_json(case_id, "judge-a")),
+                    _model_event(),
+                ],
+            )
+        ],
+    )
+    plan = _plan(tmp_path, case_id)
+    (tmp_path / "judge-spawn-receipt.json").write_text("[1, 2, 3]", encoding="utf-8")
+    out_file = tmp_path / "collected.json"
+    rc_code = cj.main(
+        ["--plan", str(plan), "--output", str(out_file), "--sessions-root", str(agents)]
+    )
+    assert rc_code == 0
+    captured = capsys.readouterr()
+    assert "SINCE: fallback plan mtime (receipt unreadable/hash-mismatch)" in captured.err
