@@ -46,11 +46,13 @@ def _iter_sqlite_events(sqlite_path: Path):
     """
     import sqlite3
 
+    zstd_issues = []
     try:
         import zstandard as _zstd
         _dctx = _zstd.ZstdDecompressor()
     except ImportError:  # pragma: no cover - venv ships zstandard
         _dctx = None
+        zstd_issues.append(f"ZSTD-UNAVAILABLE: {sqlite_path}")
 
     db = sqlite3.connect(f"file:{sqlite_path}?mode=ro", uri=True)
     try:
@@ -77,12 +79,17 @@ def _iter_sqlite_events(sqlite_path: Path):
                         events.append(json.loads(ej))
                     except json.JSONDecodeError:
                         continue
-                elif ez and _dctx is not None:
+                elif ez:
+                    if _dctx is None:
+                        continue  # ZSTD-UNAVAILABLE already recorded
                     try:
                         events.append(json.loads(_dctx.decompress(ez).decode("utf-8")))
                     except Exception:
+                        zstd_issues.append(
+                            f"ZSTD-DECODE-FAIL: {sqlite_path} session {sid}"
+                        )
                         continue
-            yield session_key, sid, updated_ms, events
+            yield session_key, sid, updated_ms, events, zstd_issues
     finally:
         db.close()
 
@@ -246,10 +253,36 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime, include_topic
         sqlite_path = agent_dir / "agent" / "openclaw-agent.sqlite"
         if sqlite_path.is_file():
             try:
-                for session_key, _sid, updated_ms, events in _iter_sqlite_events(
-                    sqlite_path
-                ):
+                for (
+                    session_key,
+                    _sid,
+                    updated_ms,
+                    events,
+                    zstd_issues,
+                ) in _iter_sqlite_events(sqlite_path):
+                    for issue in zstd_issues:
+                        problems.append(issue)
                     if not events:
+                        continue
+                    # P2-1 (review): same shape validation as the jsonl
+                    # trajectory path (issue #256 trust boundary) — only
+                    # 'agent:<name>:subagent:<uuid>' keys bound to THIS
+                    # judge agent are accepted.
+                    sk_parts = session_key.split(":")
+                    if (
+                        len(sk_parts) != 4
+                        or sk_parts[0] != "agent"
+                        or sk_parts[2] != "subagent"
+                        or sk_parts[1] != f"polymarket-{judge_id}"
+                    ):
+                        problems.append(
+                            f"BAD-SESSION-KEY: {session_key} ({judge_id} scan)"
+                        )
+                        continue
+                    # P3-2 (review): no window row means no freshness
+                    # evidence; skip loudly instead of trusting stale data.
+                    if updated_ms is None:
+                        problems.append(f"NO-FRESHNESS: {session_key}")
                         continue
                     if updated_ms is not None:
                         mtime = datetime.fromtimestamp(
@@ -314,12 +347,18 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime, include_topic
                 continue
             seen[key] = (mtime_ts, sf, text, model, None)
     for (case_id, judge_id), (mtime_ts, sf, text, model, known_session_key) in sorted(seen.items()):
+        # P1-1 (review): sf is None for sqlite-sourced entries; never touch
+        # sf.name before the source is known to be a jsonl file.
+        if sf is not None:
+            source_desc = sf.name
+        else:
+            source_desc = f"sqlite:{known_session_key or 'unknown'}"
         parsed_json = _extract_json(text)
         if parsed_json is None:
-            problems.append(f"NO-JSON: {case_id}/{judge_id} ({sf.name})")
+            problems.append(f"NO-JSON: {case_id}/{judge_id} ({source_desc})")
             continue
         if not model:
-            problems.append(f"NO-MODEL: {case_id}/{judge_id} ({sf.name})")
+            problems.append(f"NO-MODEL: {case_id}/{judge_id} ({source_desc})")
             continue
         # agent identity: sqlite source records the real sessionKey
         # directly (issue #610); legacy jsonl resolves it from the sibling

@@ -230,3 +230,152 @@ def test_sqlite_error_falls_through_to_jsonl(tmp_path):
     )
     assert len(collected) == 1
     assert any("SQLITE-ERROR" in p for p in problems)
+
+
+def test_sqlite_no_json_text_no_crash(tmp_path):
+    """P1-1 (review): sqlite entry whose assistant text has no JSON must
+    produce a NO-JSON problem, not an AttributeError crash."""
+    case_id = "daily-20260920T000421Z-m001"
+    now_ms = int(datetime.now(tz=timezone.utc).timestamp() * 1000)
+    agents = tmp_path / "agents"
+    d = agents / "polymarket-judge-a" / "agent"
+    d.mkdir(parents=True)
+    _mk_agent_sqlite(
+        d / "openclaw-agent.sqlite",
+        [
+            (
+                "agent:polymarket-judge-a:subagent:88888888-8888",
+                "sess-x",
+                now_ms,
+                [
+                    _user_event(case_id, "judge-a"),
+                    _assistant_event("no json here at all"),
+                ],
+            )
+        ],
+    )
+    plan = _plan(tmp_path, case_id)
+    collected, missing, problems = cj.collect(
+        plan, agents, datetime.now(tz=timezone.utc) - timedelta(hours=1)
+    )
+    assert collected == []
+    assert missing == [f"{case_id}/judge-a", f"{case_id}/judge-b"]
+    assert any("NO-JSON" in p and "sqlite:" in p for p in problems)
+    assert not any("AttributeError" in p for p in problems)
+
+
+def test_sqlite_rejects_non_subagent_session_key(tmp_path):
+    """P2-1 (review): 'recovered:' or cross-judge session keys must be
+    rejected with a BAD-SESSION-KEY problem (issue #256 trust boundary)."""
+    case_id = "daily-20260920T000421Z-m002"
+    now_ms = int(datetime.now(tz=timezone.utc).timestamp() * 1000)
+    agents = tmp_path / "agents"
+    d = agents / "polymarket-judge-a" / "agent"
+    d.mkdir(parents=True)
+    _mk_agent_sqlite(
+        d / "openclaw-agent.sqlite",
+        [
+            (
+                "agent:polymarket-judge-a:recovered:99999999-9999",
+                "sess-rec",
+                now_ms,
+                [
+                    _user_event(case_id, "judge-a"),
+                    _assistant_event(_output_json(case_id, "judge-a")),
+                ],
+            ),
+            (
+                "agent:polymarket-judge-b:subagent:aaaaaaaa-aaaa",
+                "sess-cross",
+                now_ms,
+                [
+                    _user_event(case_id, "judge-a"),
+                    _assistant_event(_output_json(case_id, "judge-a")),
+                ],
+            ),
+        ],
+    )
+    plan = _plan(tmp_path, case_id)
+    collected, missing, problems = cj.collect(
+        plan, agents, datetime.now(tz=timezone.utc) - timedelta(hours=1)
+    )
+    assert collected == []
+    assert any("BAD-SESSION-KEY" in p and "recovered" in p for p in problems)
+    assert any("BAD-SESSION-KEY" in p and "judge-b" in p for p in problems)
+
+
+def test_sqlite_missing_window_row_skips_loudly(tmp_path):
+    """P3-2 (review): session without a session_windows row has no freshness
+    evidence; it must be skipped with a NO-FRESHNESS problem."""
+    case_id = "daily-20260920T000421Z-m005"
+    agents = tmp_path / "agents"
+    d = agents / "polymarket-judge-a" / "agent"
+    d.mkdir(parents=True)
+    db = sqlite3.connect(d / "openclaw-agent.sqlite")
+    db.execute(
+        "CREATE TABLE session_nodes (session_key TEXT, current_session_id TEXT, status TEXT)"
+    )
+    db.execute(
+        "CREATE TABLE session_windows (session_id TEXT, transcript_updated_at INTEGER)"
+    )
+    db.execute(
+        "CREATE TABLE transcript_events (session_id TEXT, seq INTEGER,"
+        " event_json TEXT, event_zstd BLOB)"
+    )
+    sk = "agent:polymarket-judge-a:subagent:bbbbbbbb-bbbb"
+    db.execute("INSERT INTO session_nodes VALUES (?,?,?)", (sk, "sess-nw", "done"))
+    # no session_windows row
+    db.execute(
+        "INSERT INTO transcript_events VALUES (?,?,?,?)",
+        ("sess-nw", 0, json.dumps(_user_event(case_id, "judge-a")), None),
+    )
+    db.execute(
+        "INSERT INTO transcript_events VALUES (?,?,?,?)",
+        ("sess-nw", 1, json.dumps(_assistant_event(_output_json(case_id, "judge-a"))), None),
+    )
+    db.commit()
+    db.close()
+    plan = _plan(tmp_path, case_id)
+    collected, missing, problems = cj.collect(
+        plan, agents, datetime.now(tz=timezone.utc) - timedelta(hours=1)
+    )
+    assert collected == []
+    assert any("NO-FRESHNESS" in p and sk in p for p in problems)
+
+
+def test_sqlite_zstd_unavailable_reports(tmp_path, monkeypatch):
+    """P2-2 (review): zstandard missing must surface ZSTD-UNAVAILABLE."""
+    case_id = "daily-20260920T000421Z-m001"
+    now_ms = int(datetime.now(tz=timezone.utc).timestamp() * 1000)
+    agents = tmp_path / "agents"
+    d = agents / "polymarket-judge-a" / "agent"
+    d.mkdir(parents=True)
+    _mk_agent_sqlite(
+        d / "openclaw-agent.sqlite",
+        [
+            (
+                "agent:polymarket-judge-a:subagent:cccccccc-cccc",
+                "sess-z",
+                now_ms,
+                [
+                    _user_event(case_id, "judge-a"),
+                    _assistant_event(_output_json(case_id, "judge-a")),
+                ],
+            )
+        ],
+    )
+    import builtins
+
+    real_import = builtins.__import__
+
+    def fake_import(name, *a, **k):
+        if name == "zstandard":
+            raise ImportError("no zstandard")
+        return real_import(name, *a, **k)
+
+    monkeypatch.setattr(builtins, "__import__", fake_import)
+    plan = _plan(tmp_path, case_id)
+    collected, missing, problems = cj.collect(
+        plan, agents, datetime.now(tz=timezone.utc) - timedelta(hours=1)
+    )
+    assert any("ZSTD-UNAVAILABLE" in p for p in problems)
