@@ -304,6 +304,8 @@
   # Issue #602：C1 spawn-receipt 判定子步骤已入 prompt（缺失/陈旧 →
   # SPAWN-RECEIPT-MISSING 告警；<10min 延迟护栏；跳过 respawn）。合并后
   # 需同步 live job message（以本 prompt 文件为 SSOT 重注册）。
+  # Issue #623：C2.5/C3.5 有界等待 exec 禁止让渡参数（yieldMs 等）——
+  # cron isolated run 让渡即收尾。合并后同样需重注册 live job message。
   description: >
     Issue #226 方案 B / b4c564a 拆分的 Run 2：从 judge subagent transcript
     确定性采集输出 → finalize → SpawnAudit → 投递闸门 → #evolve 投递 →
