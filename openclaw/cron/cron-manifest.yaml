@@ -248,7 +248,7 @@
     大标题：# 📊 每日复盘
 
 - name: "Polymarket 每日复盘 Eval Sidecar（eval/judge，Issue #142 P0-A）"
-  id: "daily-review-sidecar"  # operator-assigned UUID on registration
+  id: "08e428b0-7ad5-4d96-9762-9e2af1e5a96e"  # live gateway job id（2026-12-02 #602 部署重注册）
   schedule:
     kind: cron
     expr: "30 21 * * *"  # 每天晚上 21:30 北京时间（core 21:00 后 30 分钟）
@@ -283,7 +283,7 @@
     编排器只负责 judge subagent spawn 与投递。
 
 - name: "Polymarket Judge Collect (Run 2)"
-  id: "5f498581-6ebf-40c2-ab31-d859915ab1f3"  # live gateway job id（Issue #363 首次补录 manifest）
+  id: "63160a4b-58d3-4a7f-ab35-7920a106c0c1"  # live gateway job id（2026-12-02 #602 部署重注册；旧 5f498581 无 owner 无法改 message，remove+add 重建）
   schedule:
     kind: cron
     expr: "15 22 * * *"  # 每天晚 22:15（Run 1 21:30 spawn 后留 45 分钟 judge 窗口）
