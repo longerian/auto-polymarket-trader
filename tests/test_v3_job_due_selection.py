@@ -1908,6 +1908,272 @@ def test_c3c_selection_never_issues_retry_or_recovery_kinds(tmp_path):
         assert kinds == {JobTransitionKind.CLAIM, JobTransitionKind.EXPIRE}
 
 
+# -- V3-06Y: dense t2.research cohort deadline evidence ---------------------------
+
+
+def test_dense_t2_cohort_last_opportunity_never_started_expires_at_deadline(
+    tmp_path,
+):
+    """V3-06Y: a dense t2.research cohort whose last opportunity is
+    never started before its deadline (the public #131 shape only).
+
+    One deterministic end-to-end characterization over the frozen C3c
+    seams in an isolated tmp_path store: three real ``t2.research``
+    snapshots inserted in reverse selection order, two explicit
+    pre-deadline selection opportunities claiming the shared-timestamp
+    siblings under the ``(deadline_at, scheduled_at, job_id)`` total
+    order, the read-only scan excluding those claimed siblings despite
+    their stale leases once the later-scheduled but tighter-deadline
+    third row becomes due, one real atomic deadline expiry for that
+    third row, and an exact replay of the same expiry request after
+    reopening the same store. The two fixture-supplied opportunities are
+    a scenario choice, not a runtime limit or capacity policy: this seam
+    has no scheduler, worker, lane, fairness, or recovery authority.
+    """
+    # The synthetic timeline (every value fictional):
+    #   cohort_scheduled    01/02 scheduled_at, NOW+10m
+    #   opportunity_1/_2    the two explicit selection instants
+    #   claim_lease_until   both claims' lease expiry, NOW+20m
+    #   last_scheduled      03 scheduled_at, NOW+30m (later than 01/02)
+    #   last_deadline       03 deadline_at, NOW+40m (tighter than 01/02)
+    #   sibling_deadline    01/02 deadline_at, NOW+90m
+    cohort_scheduled = NOW + timedelta(minutes=10)
+    opportunity_1 = NOW + timedelta(minutes=12)
+    opportunity_2 = NOW + timedelta(minutes=15)
+    claim_lease_until = NOW + timedelta(minutes=20)
+    last_scheduled = NOW + timedelta(minutes=30)
+    last_deadline = NOW + timedelta(minutes=40)
+    sibling_deadline = NOW + timedelta(minutes=90)
+
+    # The scenario's own timeline invariants, asserted so the fixture
+    # cannot silently drift: 03 is not yet scheduled at either
+    # opportunity, its schedule is later but its deadline tighter than
+    # the siblings', and both claim leases are stale before 03's
+    # deadline while the siblings' own deadlines stay later still.
+    assert cohort_scheduled < opportunity_1 < opportunity_2 < claim_lease_until
+    assert claim_lease_until < last_scheduled < last_deadline < sibling_deadline
+
+    path = tmp_path / "v3-06y-dense-t2.db"
+    with _open(tmp_path, "v3-06y-dense-t2.db") as store:
+        repo = store.job_repository()
+        # Three real snapshots inserted in reverse selection order. 01
+        # and 02 share the exact scheduled_at and deadline_at, so the
+        # frozen total order resolves their tie by job_id alone.
+        for job in (
+            _scheduled_job(
+                "synthetic-t2-03",
+                scheduled_at=last_scheduled,
+                deadline_at=last_deadline,
+            ),
+            _scheduled_job(
+                "synthetic-t2-02",
+                scheduled_at=cohort_scheduled,
+                deadline_at=sibling_deadline,
+            ),
+            _scheduled_job(
+                "synthetic-t2-01",
+                scheduled_at=cohort_scheduled,
+                deadline_at=sibling_deadline,
+            ),
+        ):
+            repo.create(job)
+
+        # Opportunity one: the scan sees exactly the two cohort rows in
+        # total order (03 is not yet scheduled), and the one atomic
+        # selection claims the job-id tie-break head.
+        assert [job.identity.job_id for job in repo.due_jobs(opportunity_1)] == [
+            "synthetic-t2-01",
+            "synthetic-t2-02",
+        ]
+        first_request = _selection_request(
+            "sel-06y-o1", occurred_at=opportunity_1, lease_until=claim_lease_until
+        )
+        first = repo.select_due(first_request)
+        assert first.kind is JobTransitionKind.CLAIM
+        assert first.prior_status is JobStatus.SCHEDULED
+        assert first.result_status is JobStatus.CLAIMED
+        assert first.job.identity.job_id == "synthetic-t2-01"
+        assert first.job.lease_owner == LEASE_OWNER
+        assert first.job.claim_token == CLAIM_TOKEN
+        assert first.job.lease_until == claim_lease_until
+        assert first.job.started_at is None
+
+        # Opportunity two — exactly these two pre-deadline opportunities
+        # exist in this fixture. The still-scheduled sibling 02 is now
+        # the deterministic head; the claimed 01 is excluded.
+        assert [job.identity.job_id for job in repo.due_jobs(opportunity_2)] == [
+            "synthetic-t2-02"
+        ]
+        second_request = _selection_request(
+            "sel-06y-o2",
+            occurred_at=opportunity_2,
+            lease_until=claim_lease_until,
+            claim_token=SECOND_TOKEN,
+        )
+        second = repo.select_due(second_request)
+        assert second.kind is JobTransitionKind.CLAIM
+        assert second.result_status is JobStatus.CLAIMED
+        assert second.job.identity.job_id == "synthetic-t2-02"
+        assert second.job.claim_token == SECOND_TOKEN
+        assert second.job.lease_until == claim_lease_until
+        assert second.job.started_at is None
+        # The first claim survived the second selection untouched.
+        assert repo.get("synthetic-t2-01") == first.job
+
+        # 03 becomes scheduled while both sibling leases are stale. The
+        # read-only scan returns only 03: the pre-deadline claimed
+        # siblings stay excluded despite their expired leases — exact-job
+        # reclaim remains the sole recovery authority — and their later
+        # deadlines do not yet make them expiration-eligible.
+        assert [job.identity.job_id for job in repo.due_jobs(last_scheduled)] == [
+            "synthetic-t2-03"
+        ]
+        siblings = ("synthetic-t2-01", "synthetic-t2-02")
+        for sibling in siblings:
+            claimed = repo.get(sibling)
+            assert claimed.status is JobStatus.CLAIMED
+            assert claimed.lease_until == claim_lease_until
+            assert claimed.started_at is None
+
+        # The complete sibling evidence in place before 03's expiry.
+        siblings_before = {sibling: repo.get(sibling) for sibling in siblings}
+        chains_before = {sibling: repo.events(sibling) for sibling in siblings}
+
+        # At 03's exact UTC deadline the last opportunity — never
+        # started, never claimed — is terminalized by one real atomic
+        # expiry selection carrying the existing DEADLINE_EXPIRED
+        # classification.
+        expiry_request = _selection_request(
+            "sel-06y-exp", occurred_at=last_deadline, lease_until=sibling_deadline
+        )
+        expired = repo.select_due(expiry_request)
+        assert expired.kind is JobTransitionKind.EXPIRE
+        assert expired.prior_status is JobStatus.SCHEDULED
+        assert expired.result_status is JobStatus.EXPIRED
+        assert expired.job.identity.job_id == "synthetic-t2-03"
+        assert expired.job.error_classification == DEADLINE_OCCURRENCE
+        assert (
+            expired.job.error_classification.error_class
+            is ErrorClass.DEADLINE_EXPIRED
+        )
+        # Never served and never claimed: no owner, token, lease, or
+        # start survives the tokenless expiry.
+        assert expired.job.claim_token is None
+        assert expired.job.lease_owner is None
+        assert expired.job.lease_until is None
+        assert expired.job.started_at is None
+        assert repo.get("synthetic-t2-03") == expired.job
+
+        # Exactly one real EXPIRE event backs the outcome.
+        chain = repo.events("synthetic-t2-03")
+        assert len(chain) == 1
+        assert chain[0].command.kind is JobTransitionKind.EXPIRE
+        assert chain[0].command.error_classification == DEADLINE_OCCURRENCE
+        assert chain[0].command.idempotency_key == "sel-06y-exp"
+        assert chain[0].result == expired
+
+        # The ledger holds exactly the three fixture selections — two
+        # claims and one expiry — every key unique, and each non-empty
+        # outcome linked to exactly its own job's single event.
+        event_id_by_job = {
+            job_id: event_id
+            for event_id, job_id in store.conn.execute(
+                "SELECT id, job_id FROM job_transition_events"
+            )
+        }
+        selection_rows = [
+            (
+                "sel-06y-o1",
+                job_due_selection_semantic_fingerprint(first_request),
+                "claimed",
+                event_id_by_job["synthetic-t2-01"],
+            ),
+            (
+                "sel-06y-o2",
+                job_due_selection_semantic_fingerprint(second_request),
+                "claimed",
+                event_id_by_job["synthetic-t2-02"],
+            ),
+            (
+                "sel-06y-exp",
+                job_due_selection_semantic_fingerprint(expiry_request),
+                "expired",
+                event_id_by_job["synthetic-t2-03"],
+            ),
+        ]
+        assert _selection_rows(store) == selection_rows
+        assert len({row[0] for row in selection_rows}) == 3
+        assert len({row[3] for row in selection_rows}) == 3
+
+        # The complete ledger rows as raw persisted bytes — every column
+        # of the table, not just the reduced projection above —
+        # snapshotted after the expiry and before the reopen.
+        selections_raw = [
+            tuple(row)
+            for row in store.conn.execute(
+                "SELECT * FROM job_due_selections ORDER BY id"
+            )
+        ]
+
+        # The claimed siblings' complete snapshots and event chains are
+        # unchanged by the expiry, and neither was ever STARTed.
+        for sibling in siblings:
+            assert repo.get(sibling) == siblings_before[sibling]
+            assert repo.events(sibling) == chains_before[sibling]
+            assert [record.command.kind for record in repo.events(sibling)] == [
+                JobTransitionKind.CLAIM
+            ]
+        assert not store.conn.in_transaction
+
+    # The committed rows before the reopen, as raw persisted bytes.
+    jobs_raw = _dump_jobs(path)
+    events_raw = _dump_events(path)
+
+    # Reopen the same tmp_path-backed store and exact-replay the
+    # identical expiry request.
+    with CandidateStore.open(path) as store:
+        repo = store.job_repository()
+        assert repo.select_due(expiry_request) == expired
+
+        # The persisted expiry result, ledger, job rows, and event rows
+        # stay unique and unchanged: the replay writes nothing.
+        rows_after = _selection_rows(store)
+        assert rows_after == selection_rows
+        assert len({row[0] for row in rows_after}) == len(rows_after) == 3
+        assert _dump_jobs(path) == jobs_raw
+        assert _dump_events(path) == events_raw
+        # The full raw ledger rows — every column, including the id,
+        # request_json, and recorded_at outside the projection — are
+        # exactly equal: the replay leaves the whole table untouched.
+        assert [
+            tuple(row)
+            for row in store.conn.execute(
+                "SELECT * FROM job_due_selections ORDER BY id"
+            )
+        ] == selections_raw
+
+        # 03 remains expired and was never served or claimed.
+        final = repo.get("synthetic-t2-03")
+        assert final.status is JobStatus.EXPIRED
+        assert final == expired.job
+        assert [record.command.kind for record in repo.events("synthetic-t2-03")] == [
+            JobTransitionKind.EXPIRE
+        ]
+
+        # The siblings remain exactly their claimed selves, never
+        # STARTed, with their single CLAIM chains intact.
+        assert repo.get("synthetic-t2-01") == first.job
+        assert repo.get("synthetic-t2-02") == second.job
+        for sibling in siblings:
+            persisted = repo.get(sibling)
+            assert persisted.status is JobStatus.CLAIMED
+            assert persisted.started_at is None
+            assert [record.command.kind for record in repo.events(sibling)] == [
+                JobTransitionKind.CLAIM
+            ]
+        assert not store.conn.in_transaction
+
+
 # -- selection ledger corruption fences -------------------------------------------
 
 
