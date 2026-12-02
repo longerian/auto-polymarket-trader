@@ -33,6 +33,60 @@ UUID_STEM_RE = re.compile(r"^[0-9a-fA-F-]{8,}$")
 SESSION_KEY_IN_TRAJECTORY_RE = re.compile(r'"sessionKey": ?"([^"]+)"')
 
 
+def _iter_sqlite_events(sqlite_path: Path):
+    """Yield decoded transcript event dicts for every session in an agent
+    sqlite (issue #610: OpenClaw 2026-11-28 migration moved transcripts from
+    sessions/*.jsonl into <agent>/agent/openclaw-agent.sqlite).
+
+    Events are stored in transcript_events(session_id, seq, event_json,
+    event_zstd). Small events are plain JSON in event_json; large events
+    (user task, assistant replies) are zstd-compressed in event_zstd.
+    Returns (session_id, session_key, transcript_updated_at_ms, events)
+    tuples: session_key from session_nodes, freshness from session_windows.
+    """
+    import sqlite3
+
+    try:
+        import zstandard as _zstd
+        _dctx = _zstd.ZstdDecompressor()
+    except ImportError:  # pragma: no cover - venv ships zstandard
+        _dctx = None
+
+    db = sqlite3.connect(f"file:{sqlite_path}?mode=ro", uri=True)
+    try:
+        nodes = db.execute(
+            "SELECT session_key, current_session_id, status FROM session_nodes"
+        ).fetchall()
+        for session_key, sid, _status in nodes:
+            if not sid or not session_key:
+                continue
+            row = db.execute(
+                "SELECT transcript_updated_at FROM session_windows WHERE session_id = ?",
+                (sid,),
+            ).fetchone()
+            updated_ms = row[0] if row and row[0] else None
+            ev_rows = db.execute(
+                "SELECT event_json, event_zstd FROM transcript_events"
+                " WHERE session_id = ? ORDER BY seq",
+                (sid,),
+            ).fetchall()
+            events = []
+            for ej, ez in ev_rows:
+                if ej:
+                    try:
+                        events.append(json.loads(ej))
+                    except json.JSONDecodeError:
+                        continue
+                elif ez and _dctx is not None:
+                    try:
+                        events.append(json.loads(_dctx.decompress(ez).decode("utf-8")))
+                    except Exception:
+                        continue
+            yield session_key, sid, updated_ms, events
+    finally:
+        db.close()
+
+
 def _trajectory_session_key(session_file: Path, agent: str | None = None) -> str | None:
     """Extract the REAL sessionKey from the sibling trajectory file.
 
@@ -124,21 +178,29 @@ def _balanced_objects(text: str):
 
 def _parse_session(path: Path):
     """Return (case_id, final_assistant_text, model) or None."""
-    case_id = None
-    final_text = None
-    model = None
     try:
         lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     except OSError:
         return None
+    return _parse_lines(lines)
+
+
+def _parse_lines(lines):
+    """Parse transcript lines (jsonl text or decoded sqlite events)."""
+    case_id = None
+    final_text = None
+    model = None
     for line in lines:
-        line = line.strip()
-        if not line:
-            continue
-        try:
-            rec = json.loads(line)
-        except json.JSONDecodeError:
-            continue
+        if isinstance(line, dict):
+            rec = line
+        else:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:
+                continue
         rtype = rec.get("type")
         if rtype == "custom":
             data = rec.get("data") or {}
@@ -177,9 +239,48 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime, include_topic
         ("judge-a", sessions_root / "polymarket-judge-a"),
         ("judge-b", sessions_root / "polymarket-judge-b"),
     ):
+        # issue #610: OpenClaw >= 2026-11-28 stores transcripts in the agent
+        # sqlite; scan it as a first-class source BEFORE the legacy jsonl
+        # tree (fresh events live there). jsonl files (manual exports or
+        # legacy installs) are still honored as a fallback source.
+        sqlite_path = agent_dir / "agent" / "openclaw-agent.sqlite"
+        if sqlite_path.is_file():
+            try:
+                for session_key, _sid, updated_ms, events in _iter_sqlite_events(
+                    sqlite_path
+                ):
+                    if not events:
+                        continue
+                    if updated_ms is not None:
+                        mtime = datetime.fromtimestamp(
+                            updated_ms / 1000.0, tz=timezone.utc
+                        )
+                        if mtime < since:
+                            continue
+                    parsed = _parse_lines(events)
+                    if parsed is None:
+                        continue
+                    case_id, text, model = parsed
+                    key = (case_id, judge_id)
+                    if key not in expected:
+                        continue
+                    prev = seen.get(key)
+                    if prev is not None and prev[0] >= (updated_ms or 0) / 1000.0:
+                        continue
+                    # provenance string uses the real sessionKey uuid stem
+                    seen[key] = (
+                        (updated_ms or 0) / 1000.0,
+                        None,
+                        text,
+                        model,
+                        session_key,
+                    )
+            except Exception as exc:  # sqlite unreadable: log, fall through
+                problems.append(f"SQLITE-ERROR: {sqlite_path}: {exc}")
         sdir = agent_dir / "sessions"
         if not sdir.is_dir():
-            problems.append(f"MISSING-DIR: {sdir}")
+            if not sqlite_path.is_file():
+                problems.append(f"MISSING-DIR: {sdir}")
             continue
         for sf in sorted(sdir.glob("*.jsonl")):
             if sf.name.endswith(".trajectory.jsonl"):
@@ -205,13 +306,14 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime, include_topic
             key = (case_id, judge_id)
             if key not in expected:
                 continue
+            mtime_ts = mtime.timestamp()
             prev = seen.get(key)
             # latest mtime wins; on exact ties keep the first in sorted order
             # (deterministic tie-break)
-            if prev is not None and prev[0] >= mtime:
+            if prev is not None and prev[0] >= mtime_ts:
                 continue
-            seen[key] = (mtime, sf, text, model)
-    for (case_id, judge_id), (mtime, sf, text, model) in sorted(seen.items()):
+            seen[key] = (mtime_ts, sf, text, model, None)
+    for (case_id, judge_id), (mtime_ts, sf, text, model, known_session_key) in sorted(seen.items()):
         parsed_json = _extract_json(text)
         if parsed_json is None:
             problems.append(f"NO-JSON: {case_id}/{judge_id} ({sf.name})")
@@ -219,9 +321,15 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime, include_topic
         if not model:
             problems.append(f"NO-MODEL: {case_id}/{judge_id} ({sf.name})")
             continue
-        # agent identity from judge_id (the reporting loop runs after the
-        # per-judge scan loop; agent_dir would be stale here)
-        session_key = _trajectory_session_key(sf, f"polymarket-{judge_id}")
+        # agent identity: sqlite source records the real sessionKey
+        # directly (issue #610); legacy jsonl resolves it from the sibling
+        # trajectory pointer file.
+        session_key = known_session_key
+        if session_key:
+            source_name = "transcript-collect:sqlite"
+        else:
+            session_key = _trajectory_session_key(sf, f"polymarket-{judge_id}")
+            source_name = f"transcript-collect:{sf.name}"
         if not session_key:
             problems.append(
                 f"NO-TRAJECTORY-KEY: {case_id}/{judge_id} ({sf.name})"
@@ -238,7 +346,7 @@ def collect(plan_path: Path, sessions_root: Path, since: datetime, include_topic
                     "session_key": session_key,
                     "run_id": subagent_uuid,
                     "model": model,
-                    "source": f"transcript-collect:{sf.name}",
+                    "source": source_name,
                 },
             }
         )
