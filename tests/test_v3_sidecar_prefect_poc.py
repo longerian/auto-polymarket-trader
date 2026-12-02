@@ -30336,8 +30336,9 @@ def _v3_06v_child_environment(
     Neither test-owned child inherits the ambient environment: the
     writer and the reader each start from exactly the one required
     executable/runtime value (``PATH``), task-owned ``HOME``/``TMPDIR``
-    roots beneath this scenario's own state root, and bytecode
-    suppression — no ambient credential, API, token, private-key,
+    roots beneath this scenario's own state root, bytecode
+    suppression, and (when present) the parent interpreter's structural
+    ``LD_LIBRARY_PATH`` — no ambient credential, API, token, private-key,
     proxy, cloud, shell-history, or user-config variable can cross
     into either child, and no ``PREFECT_`` value arrives from outside.
     ``prefect_isolated`` adds exactly the five fixed 05A/06U isolated
@@ -30355,6 +30356,16 @@ def _v3_06v_child_environment(
     ambient_path = os.environ.get("PATH")
     if ambient_path:
         environment["PATH"] = ambient_path
+    # Keep the loader selecting the same CPython shared core as this
+    # parent. On the self-hosted setup-python runner, dropping this
+    # structural path makes a 3.12.14 executable load the distro 3.12.3
+    # core beside its 3.12.14 stdlib/extensions; the child can then
+    # SIGSEGV on its first deferred Prefect import before Python emits
+    # any failure marker. This is a loader path, not configuration or
+    # credential data, and matches the existing 05E3 child boundary.
+    ambient_loader_path = os.environ.get("LD_LIBRARY_PATH")
+    if ambient_loader_path:
+        environment["LD_LIBRARY_PATH"] = ambient_loader_path
     environment["HOME"] = str(child_home)
     environment["TMPDIR"] = str(child_tmp)
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -30369,6 +30380,24 @@ def _v3_06v_child_environment(
     else:
         environment["PYTHONPATH"] = str(PROJECT_ROOT)
     return environment
+
+
+def test_v3_06v_child_environment_preserves_interpreter_loader_path(
+    tmp_path, monkeypatch
+) -> None:
+    expected_loader_path = "/v3-06v-test-loader-path"
+    monkeypatch.setenv("LD_LIBRARY_PATH", expected_loader_path)
+    state_root = tmp_path / "loader-environment-root"
+    state_root.mkdir()
+
+    environment = _v3_06v_child_environment(
+        state_root, prefect_isolated=True
+    )
+
+    assert environment.get("LD_LIBRARY_PATH") == expected_loader_path, (
+        "V3-06V child environment must retain the parent's interpreter "
+        "loader path"
+    )
 
 
 #: The one V3-06V lightweight isolated writer child program (plain
@@ -31770,21 +31799,6 @@ def test_v3_06v_interrupted_durable_child_start_audited_read_only_after_reap(
     environment = _v3_06v_child_environment(
         state_root, prefect_isolated=True
     )
-    # This scenario runs late in the focused CI sequence, after hundreds
-    # of subprocess-heavy tests. Release unreachable Python objects and
-    # free glibc heap pages before starting the isolated Prefect-capable
-    # writer, so the test-owned child retains headroom on the constrained
-    # self-hosted runner. This touches no store, evidence root, or child
-    # process state and does not relax any timeout or ownership proof.
-    import ctypes
-    import gc
-
-    gc.collect()
-    trim_heap = getattr(ctypes.CDLL(None), "malloc_trim", None)
-    if trim_heap is not None:
-        trim_heap.argtypes = [ctypes.c_size_t]
-        trim_heap.restype = ctypes.c_int
-        trim_heap(0)
     writer_stdout = open(
         writer_stdout_path, "w", encoding="utf-8", errors="replace"
     )

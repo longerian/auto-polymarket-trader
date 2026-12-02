@@ -1,6 +1,6 @@
 # V3-06V controlled interruption after durable child START
 
-Status: **CODEX PLAN APPROVED — REVISED IMPLEMENTATION AWAITS REVIEW; CI FAILURE UNRESOLVED**
+Status: **CODEX PLAN APPROVED — LOADER-PATH FIX AWAITS REVIEW AND EXACT-HEAD CI**
 Date: 2026-12-02
 Parent / semantic ledger: #143 / #181
 Base: `v3` at `944dc52dfc2954286440ea13d29e7468a486202a`
@@ -750,30 +750,56 @@ the observed local failure from the CI V3-06V failure but does not identify
 the CI child's exit cause. Resource pressure on the constrained runner is
 only a hypothesis, not a measured fact.
 
-The current uncommitted revision is limited to the same additive V3-06V
-test block. Immediately before launching its writer it collects unreachable
-Python objects and, where the host C library exposes it, calls glibc
-`malloc_trim(0)` to return free heap pages. This is a narrowly scoped
-headroom mitigation based on the resource-pressure hypothesis; it does
-not alter the writer, store, evidence, ownership inventory, timeout,
-interruption, reader, or acceptance assertions. If the writer still exits
-before the ready marker, the fixed assertion now includes only a
-classification (`running`, `signal`, or `exit`) and its numeric return code
-alongside the prior bounded marker facts. It does not include argv, paths,
-stderr, or raw child output. This telemetry should make any future exact-SHA
-failure diagnostic; it is not itself evidence of root cause.
+Commit `348160ecd8bf40ee7518d7dc3ab365c985fd0429` added a pre-launch
+`gc.collect()` / optional glibc `malloc_trim(0)` headroom attempt and fixed
+exit telemetry. The subsequent exact-head CI run (`46877875325`) disproved
+the resource-pressure hypothesis: the V3-06V writer again exited before
+the ready marker with `writer_exit_class=signal`,
+`writer_exit_code=-11` (SIGSEGV), no failure marker, and empty stderr. The
+same run completed 581 other focused tests; `v3-characterization` and
+`full-suite` were still pending at the time of this record. The fixed
+telemetry was useful, but heap trimming did not fix the failure.
 
-Current validation after this revision: Python 3.12.14 py_compile and Ruff
-passed, `git diff --check` passed, and the V3-06V test alone passed (1 test).
-The in-progress exact-order run's final result was not retained by the
-execution tool and is deliberately not counted as validation evidence. The
-previous completed exact-order local run did record V3-06V passing and the
-unrelated V3-06H failure noted above, but it predates this headroom change.
+The focused job log identifies the runner as the self-hosted
+`auto-polymarket-v3-ci-wsl01`, running setup-python CPython 3.12.14. Its
+`LD_LIBRARY_PATH` points at the tool-cache Python `lib` directory. The
+V3-06V allowlist child environment copied `PATH` but omitted this loader
+path, while launching that same tool-cache executable with its 3.12.14
+stdlib and extension modules. The existing 05E3 scheduler ADR and probe
+document this exact runner failure mode: without `LD_LIBRARY_PATH`, the
+3.12.14 executable falls back to the distribution's 3.12.3 shared core,
+and the child can SIGSEGV on the first deferred Prefect import before any
+Python traceback or marker exists. V3-06V's missing loader-path passthrough
+matches that documented mechanism and the observed signal exactly. This is
+the diagnosed cause, unlike the superseded memory-pressure hypothesis.
 
-The previous independent working-tree PASS applies only to the prior
-revision ending with datagram guards. It does not cover this new
-headroom/telemetry diff. A fresh independent review of the current working
-tree, then review of the exact committed SHA, is required. No CI gate is
-green on the current uncommitted revision; fresh exact-head
-`focused-tests`, `v3-characterization`, and `full-suite` runs are required
-after review and commit. Do not merge while the focused test fails.
+The current uncommitted revision removes the ineffective garbage
+collection/heap-trim block. It preserves the fixed exit telemetry and
+changes only the V3-06V test child-environment builder: when the parent has
+`LD_LIBRARY_PATH`, the writer, reader, and production-free socket
+self-check carry that same structural loader path alongside the existing
+`PATH` and task-owned environment. No other ambient variables pass through.
+A focused environment-builder regression checks preservation of that
+loader path without starting a child. The existing read-only/audit,
+ownership, preservation, transport, and deadline behavior is unchanged.
+
+Current validation for the loader-path revision remains pending. Prior
+validation on commit 348160 included Python 3.12.14 py_compile, Ruff,
+`git diff --check`, the standalone V3-06V test, and the two-case V3-06V plus
+32-test 06U opener run (34 passed); those results predate the loader-path
+change. The final result of an earlier local exact-order run was not
+retained by the execution tool and is not counted. The completed earlier
+exact-order run did record V3-06V passing and the unrelated V3-06H
+process-census failure noted above; it predates both the headroom and
+loader-path revisions.
+
+The independent working-tree PASS and exact-commit PASS on 348160 apply to
+that reviewed commit only. They do not cover this loader-path correction.
+A fresh independent review of the current working tree, followed by review
+of its exact committed SHA, is required. The current PR head's
+`focused-tests` check failed with the documented missing-loader-path
+SIGSEGV; `v3-characterization` and `full-suite` were still in progress or
+queued when this record was updated. After review and commit, push the
+loader-path fix once and wait for fresh exact-head
+`focused-tests`, `v3-characterization`, and `full-suite` results. Do not
+merge while any required check is failing or incomplete.
