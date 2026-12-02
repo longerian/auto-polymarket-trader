@@ -64,6 +64,32 @@
 - plan 存在且新鲜 → 继续。plan 的 `cases` 为空列表（prepare NOOP）→ 同样
   `NO_REPLY` 结束。
 
+#### Spawn-receipt 判定（Issue #602，C1 强制子步骤）
+在「plan 新鲜且 cases 非空」与进入 C2 之间，读取
+`data/research-bench/judge-spawn-receipt.json`（用 OpenClaw 的 `read` 工具，
+禁止 exec/jq）并判定：
+- **receipt 存在且 `plan_sha256` 与当前 plan 一致且 `spawned_ok` 达
+  `expected_spawn_count`** → 正常形态，继续 C2。
+- **receipt 缺失或损坏（半写 JSON）且 plan mtime 距本 run 启动 < 10 分钟**
+  → Run 1 仍在进行或刚落盘即延迟（429 重试可拖至 22:17+ 的实证形态）→
+  视为 Run 1 进行中：**本 run 不告警、不 respawn**，输出状态汇总轻量
+  标注「Run 1 延迟（receipt 未落盘）」后收尾（不 NO_REPLY——spawn 状态
+  未知属应报形态，但只是一行说明，非告警级）。
+- **receipt 缺失/损坏且 plan mtime 距本 run 启动 ≥ 10 分钟** → 真实
+  「plan 新鲜但 Run 1 未完成自检落盘」形态（2026-11-30 额度事故形态）
+  → **禁止静默 NO_REPLY**：输出状态汇总（含 `SPAWN-RECEIPT-MISSING`
+  标记与 plan cases 数），**跳过 C2.5 respawn**（spawn 状态未知，补发
+  会与可能仍在途的 Run 1 spawn 并发双倍消耗预算），只做只读 C2 采集
+  报告 ok/missing，随后状态汇总收尾；留明晚 Run 1 自然重试。
+- **receipt 存在但 `spawned_ok < expected_spawn_count`**（含
+  plan_sha256 不一致的陈旧 receipt）→ Run 1 已显式记 mismatch（其状态
+  汇总应已报 SPAWN-COUNT-MISMATCH）→ 继续走 C2 采集 + C2.5 respawn
+  补发既有链路（respawn 适配器 #331 已有；陈旧 receipt 视同缺失但
+  spawn 已发生且已收口，respawn 走正常预算），本 run 不重复告警形态、
+  只在状态汇总中附 receipt 摘要（spawned_ok/expected）。
+红线不变：receipt 只由 Run 1 写、本 run 只读；不改 spawn-即-收尾契约
+（不等待、不轮询）；C1 其余出口的零噪音语义不变。
+
 ### Step C2 — 采集（确定性 CLI，Issue #226 方案 B 新增适配器）
 - 单命令运行：
   .venv/bin/python scripts/collect_judge_transcripts.py --plan data/research-bench/judge-plan.json --output data/research-bench/judge-outputs-collected.json

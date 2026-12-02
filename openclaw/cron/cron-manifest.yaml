@@ -266,6 +266,9 @@
     to: "1535132427918385212"  # #polymarket（sidecar 失败告警走 ops 频道）
     cooldownMs: 3600000
   prompt_file: prompts/daily-review-sidecar.md
+  # Issue #602：spawn-receipt 落盘子步骤已入 prompt（Run 1 唯一写方
+  # judge-spawn-receipt.json）。合并后需同步 live job message（以本
+  # prompt 文件为 SSOT 重注册），否则修复静默不生效——#363 前科。
   description: >
     Issue #142 P0-A 物理拆分：原 daily-review Step 5/5b/5c（Continuous
     Eval / Dual-Judge / Human-review 通知；原 5a Trace Normalization 已于
@@ -298,6 +301,9 @@
     to: "1535132427918385212"  # #polymarket（ops 频道，与 sidecar 同策略）
     cooldownMs: 3600000
   prompt_file: prompts/daily-review-judge-collect.md
+  # Issue #602：C1 spawn-receipt 判定子步骤已入 prompt（缺失/陈旧 →
+  # SPAWN-RECEIPT-MISSING 告警；<10min 延迟护栏；跳过 respawn）。合并后
+  # 需同步 live job message（以本 prompt 文件为 SSOT 重注册）。
   description: >
     Issue #226 方案 B / b4c564a 拆分的 Run 2：从 judge subagent transcript
     确定性采集输出 → finalize → SpawnAudit → 投递闸门 → #evolve 投递 →
