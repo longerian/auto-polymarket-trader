@@ -110,6 +110,18 @@ const routeCopy = {
     summary: "' + chr(0x5355)+chr(0x6b21)+chr(0x59d4)+chr(0x6d3e)+chr(0x5168)+chr(0x91cf)+chr(0x8bb0)+chr(0x5f55)+chr(0xff1a)+chr(0x6a21)+chr(0x578b)+chr(0x8c03)+chr(0x7528)+chr(0x3001)+chr(0x964d)+chr(0x7ea7)+chr(0x3001)+chr(0x7814)+chr(0x7a76)+chr(0x8f93)+chr(0x51fa)+chr(0x539f)+chr(0x6587)+chr(0x3002) + '",
     endpoint: "/api/delegations",
   },
+  automationRunDetail: {
+    title: "' + chr(0x81ea)+chr(0x52a8)+chr(0x5316)+chr(0x8fd0)+chr(0x884c)+chr(0x8be6)+chr(0x60c5) + '",
+    kicker: "SYSTEM / RUN DETAIL",
+    summary: "' + chr(0x5355)+chr(0x6b21)+chr(0x8fd0)+chr(0x884c)+chr(0x5b8c)+chr(0x6574)+chr(0x5c5e)+chr(0x6027)+chr(0x4e0e)+chr(0x7ed3)+chr(0x679c)+chr(0x3002) + '",
+    endpoint: "/api/automation",
+  },
+  cronJobDetail: {
+    title: "' + chr(0x5b9a)+chr(0x65f6)+chr(0x4efb)+chr(0x52a1)+chr(0x8be6)+chr(0x60c5) + '",
+    kicker: "SYSTEM / CRON DETAIL",
+    summary: "' + chr(0x4efb)+chr(0x52a1)+chr(0x8fd0)+chr(0x884c)+chr(0x6001)+chr(0x3001)+chr(0x6700)+chr(0x8fd1)+chr(0x5b9e)+chr(0x4f8b)+chr(0x4e0e)+chr(0x5c5e)+chr(0x6027)+chr(0x3002) + '",
+    endpoint: "/api/cron-gateway",
+  },
   predictions: {
     title: "预测 vs 结果",
     kicker: "命中复盘 / PREDICTION REVIEW",
@@ -2920,6 +2932,166 @@ async function renderDelegationDetailPage(taskId) {
 }
 
 
+
+// ---- i556-sysdetail: automation run / cron job FULL pages ----
+
+async function renderAutomationRunDetailRoute() {
+  const runId = decodeURIComponent(
+    window.location.hash.replace(/^#\//, "").split("?")[0].slice("automation-run/".length),
+  );
+  if (!runId) { renderSystem(); return; }
+  await renderAutomationRunPage(runId);
+}
+
+async function renderCronJobDetailRoute() {
+  const jobId = decodeURIComponent(
+    window.location.hash.replace(/^#\//, "").split("?")[0].slice("cron-job/".length),
+  );
+  if (!jobId) { renderSystem(); return; }
+  await renderCronJobPage(jobId);
+}
+
+async function renderAutomationRunPage(runId) {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState("读取运行详情", runId, { code: "GET / AUTOMATION" }));
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api("/api/automation?limit=200", activeRequest.signal);
+    const row = (data.rows || []).find((r) => r.id === runId);
+    if (!row) {
+      app.replaceChildren(emptyState("未找到该运行", runId + " 不在最近 200 条窗口内。", { code: "AUTOMATION / NOT_FOUND", state: "error" }));
+      return;
+    }
+    const wrap = node("div", { className: "page-stack" });
+    const back = node("div", { className: "command-toolbar", children: [
+      node("button", { className: "command-action", text: "返回系统运行", attrs: { type: "button" } }),
+    ] });
+    back.querySelector("button").addEventListener("click", () => { window.location.hash = "#/system"; });
+    wrap.append(back);
+    wrap.append(node("p", { className: "ledger-note", text: row.id + " | kind " + row.kind + " | " + row.status }));
+    const cards = node("div", { className: "metric-grid", children: [
+      metric("状态", row.status, row.kind + " 运行"),
+      metric("耗时", row.elapsed_seconds != null ? row.elapsed_seconds.toFixed(1) + " 秒" : "未开始", "开始至完成墙钟时间"),
+      metric("失败次数", String(row.failure_count), "claim " + row.claim_count + " 次"),
+    ] });
+    wrap.append(cards);
+    const kv = node("pre", { text: [
+      "run_id: " + row.id,
+      "kind: " + row.kind,
+      "workflow: " + row.workflow_id,
+      "scope: " + row.scope_key,
+      "scheduled_for: " + (row.scheduled_for || "-"),
+      "started_at: " + (row.started_at || "-"),
+      "completed_at: " + (row.completed_at || "-"),
+      "elapsed: " + (row.elapsed_seconds != null ? row.elapsed_seconds.toFixed(1) + "s" : "-"),
+      "failures: " + row.failure_count + "  claims: " + row.claim_count,
+    ].join("\n") });
+    kv.style.whiteSpace = "pre-wrap";
+    kv.style.fontSize = "12px";
+    wrap.append(node("section", { className: "section-block", children: [
+      sectionHeading("运行属性", "automation_runs 行（只读）"),
+      kv,
+    ] }));
+    if (row.finding) {
+      const pre = node("pre", { text: JSON.stringify(row.finding, null, 2) });
+      pre.style.whiteSpace = "pre-wrap";
+      pre.style.fontSize = "11px";
+      wrap.append(node("section", { className: "section-block", children: [
+        sectionHeading("finding（运行结构化结果）", "每次运行写入的结构化 JSON"),
+        pre,
+      ] }));
+    }
+    app.replaceChildren(wrap);
+    dataFreshness.dataset.state = "fresh";
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    app.replaceChildren(emptyState("运行数据暂时不可用", "请稍后重试。", { code: "AUTOMATION / UNAVAILABLE", state: "error" }));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+async function renderCronJobPage(jobId) {
+  app.setAttribute("aria-busy", "true");
+  app.replaceChildren(emptyState("读取任务详情", jobId, { code: "GET / CRON" }));
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api("/api/cron-gateway?limit=30", activeRequest.signal);
+    const job = (data.jobs || []).find((j) => j.job_id === jobId);
+    const manifest = await api("/api/cron", activeRequest.signal).catch(() => null);
+    const manifestJob = manifest ? (manifest.jobs || []).find((j) => j.job_id === jobId) : null;
+    if (!job && !manifestJob) {
+      app.replaceChildren(emptyState("未找到该任务", jobId, { code: "CRON / NOT_FOUND", state: "error" }));
+      return;
+    }
+    const wrap = node("div", { className: "page-stack" });
+    const back = node("div", { className: "command-toolbar", children: [
+      node("button", { className: "command-action", text: "返回系统运行", attrs: { type: "button" } }),
+    ] });
+    back.querySelector("button").addEventListener("click", () => { window.location.hash = "#/system"; });
+    wrap.append(back);
+    const name = job ? job.name : manifestJob.name;
+    wrap.append(node("p", { className: "ledger-note", text: name + " | " + (job && job.enabled ? "已启用" : "已停用") }));
+    const last = job ? job.last_run_at : null;
+    const cards = node("div", { className: "metric-grid", children: [
+      metric("状态", job ? (job.last_run_status || "-") : "未知", job && job.enabled ? "已启用" : "已停用", job && job.last_run_status === "error" ? "stop" : "fresh"),
+      metric("上次运行", last ? beijingTime(last) : "—", job && job.consecutive_errors != null ? "连续错误 " + job.consecutive_errors : ""),
+      metric("下次运行", job && job.next_run_at ? beijingTime(job.next_run_at) : "—", "网关运行态"),
+      metric("上次耗时", job && job.last_duration_ms != null ? (job.last_duration_ms / 1000).toFixed(1) + " 秒" : "—", "delivery " + (job && job.last_delivery_status || "-")),
+    ] });
+    wrap.append(cards);
+    const kv = node("pre", { text: [
+      "job_id: " + jobId,
+      "name: " + name,
+      "schedule(manifest): " + (manifestJob ? manifestJob.schedule_expr + " (" + manifestJob.schedule_tz + ")" : "(不在仓库 manifest，仅网关)"),
+      "delivery(manifest): " + (manifestJob ? manifestJob.delivery_channel + " -> " + manifestJob.delivery_target : "-"),
+      "prompt_file: " + (manifestJob ? manifestJob.prompt_file : "-"),
+      "timeout: " + (manifestJob ? manifestJob.timeout_seconds + "s" : "-"),
+      "last_run_at: " + (last || "-"),
+      "last_run_status: " + (job ? job.last_run_status : "-"),
+      "next_run_at: " + (job && job.next_run_at || "-"),
+    ].join("\n") });
+    kv.style.whiteSpace = "pre-wrap";
+    kv.style.fontSize = "12px";
+    wrap.append(node("section", { className: "section-block", children: [
+      sectionHeading("任务属性", "网关运行态 + 仓库 manifest 合并"),
+      kv,
+    ] }));
+    // recent receipts for this job
+    const recs = (data.receipts || []).filter((r) => r.job_id === jobId).slice(0, 20);
+    if (recs.length) {
+      wrap.append(node("section", { className: "section-block", children: [
+        sectionHeading("最近运行实例", "cron_run_receipts（网关账本）"),
+        dataTable(
+          [
+            { label: "状态", key: "st" },
+            { label: "开始时间", key: "t" },
+            { label: "耗时", key: "el" },
+            { label: "错误", key: "err" },
+          ],
+          recs.map((r) => ({
+            st: statusBadge(r.status, r.status === "ok" ? "completed" : (r.status === "error" ? "blocked" : "unknown")),
+            t: r.started_at ? beijingTime(r.started_at) : "—",
+            el: r.elapsed_seconds != null ? r.elapsed_seconds + " 秒" : "—",
+            err: r.error_text ? String(r.error_text).slice(0, 80) : "—",
+          })),
+          "最近运行实例",
+        ),
+      ] }));
+    }
+    app.replaceChildren(wrap);
+    dataFreshness.dataset.state = "fresh";
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    app.replaceChildren(emptyState("任务数据暂时不可用", "请稍后重试。", { code: "CRON / UNAVAILABLE", state: "error" }));
+  } finally {
+    app.setAttribute("aria-busy", "false");
+  }
+}
+
+
 const routes = {
   overview: renderOverview,
   performance: renderPerformance,
@@ -2932,6 +3104,8 @@ const routes = {
   lessons: renderLessons,
   sportsdata: renderSportsData,
   delegationDetail: renderDelegationDetailRoute,
+  automationRunDetail: renderAutomationRunDetailRoute,
+  cronJobDetail: renderCronJobDetailRoute,
 };
 
 function activeRoute() {
@@ -2941,6 +3115,8 @@ function activeRoute() {
   if (route.startsWith("research/")) return "researchDetail";
   // i556-sysdetail: #/delegation/<task_id> full-page detail (replaces drawer)
   if (route.startsWith("delegation/")) return "delegationDetail";
+  if (route.startsWith("automation-run/")) return "automationRunDetail";
+  if (route.startsWith("cron-job/")) return "cronJobDetail";
   return "overview";
 }
 
@@ -2962,7 +3138,10 @@ async function renderCurrentRoute({ moveFocus = false } = {}) {
     refreshTimer = null;
   }
   const targetHash =
-    route === "researchDetail" || route === "delegationDetail"
+    route === "researchDetail" ||
+      route === "delegationDetail" ||
+      route === "automationRunDetail" ||
+      route === "cronJobDetail"
       ? window.location.hash
       : `#/${route}`;
   if (window.location.hash !== targetHash) {
@@ -3710,9 +3889,10 @@ async function renderSystemAutomation() {
     const data = await api(`/api/automation?${params}`, activeRequest.signal);
     updateOperationsStrip({ ...data, freshness: "fresh", next_automation_at: null });
 
-    const [delegations, cron, diagnosticsData] = await Promise.all([
+    const [delegations, cron, diagnosticsData, gatewayCron] = await Promise.all([
       api("/api/delegations?limit=50", activeRequest.signal).catch(() => null),
       api("/api/cron", activeRequest.signal).catch(() => null),
+      api("/api/cron-gateway?limit=30", activeRequest.signal).catch(() => null),
       api("/api/diagnostics", activeRequest.signal).catch(() => null),
     ]);
 
@@ -3746,14 +3926,16 @@ async function renderSystemAutomation() {
           className: "command-toolbar",
           children: [
             node("select", {
+              className: "command-action",
               attrs: { "aria-label": "按 kind 过滤" },
               children: [
-                node("option", { text: "全部 kind", attrs: { value: "" } }),
-                node("option", { text: "base", attrs: { value: "base" } }),
-                node("option", { text: "t2", attrs: { value: "t2" } }),
+                node("option", { text: "全部类型", attrs: { value: "" } }),
+                node("option", { text: "基础巡检 base", attrs: { value: "base" } }),
+                node("option", { text: "T-2复核 t2", attrs: { value: "t2" } }),
               ],
             }),
             node("select", {
+              className: "command-action",
               attrs: { "aria-label": "按状态过滤" },
               children: [
                 node("option", { text: "全部状态", attrs: { value: "" } }),
@@ -3836,7 +4018,7 @@ async function renderSystemAutomation() {
         tr.classList.add("row-link");
         tr.addEventListener("click", (event) => {
           if (event.target.closest("button, a, select")) return;
-          _showAutomationRunDetail(row);
+          window.location.hash = "#/automation-run/" + encodeURIComponent(row.id);
         });
       });
     }
@@ -3959,7 +4141,34 @@ async function renderSystemAutomation() {
       }));
     }
 
-    // --- 子区3：cron 定时任务全景 ---
+    // i556-sysdetail: gateway live cron jobs (all automations)
+    if (gatewayCron && gatewayCron.available) {
+      const gwJobs = (gatewayCron.jobs || []).slice();
+      children.push(node("section", {
+        className: "section-block",
+        children: [
+          sectionHeading("定时任务 (live) · " + gwJobs.length + " 个任务", "所有网关任务(含复盘/judge/进化/ingest)的上次下次运行与连续错误；点行看详情"),
+          dataTable(
+            [
+              { label: "名称", key: "name" },
+              { label: "状态", key: "st" },
+              { label: "上次运行", key: "last" },
+              { label: "下次运行", key: "next" },
+              { label: "连续错误", key: "errs" },
+            ],
+            gwJobs.map((j) => ({
+              name: j.name + (j.enabled ? "" : " (已停)"),
+              st: j.last_run_status || "—",
+              last: j.last_run_at ? beijingTime(j.last_run_at) : "—",
+              next: j.next_run_at ? beijingTime(j.next_run_at) : "—",
+              errs: String(j.consecutive_errors ?? 0),
+            })),
+            "网关定时任务 (live)",
+          ),
+        ],
+      }));
+    }
+        // --- 子区3：cron 定时任务全景 ---
     if (cron) {
       const missing = cron.source !== "ok";
       children.push(node("section", {
@@ -4012,24 +4221,29 @@ async function renderSystemAutomation() {
         tr.classList.add("row-link");
         tr.addEventListener("click", (event) => {
           if (event.target.closest("button, a, select")) return;
-          const wrap = document.createElement("div");
-          const pre = document.createElement("pre");
-          pre.style.whiteSpace = "pre-wrap";
-          pre.style.fontSize = "12px";
-          pre.textContent = [
-            "name: " + job.name,
-            "job_id: " + job.job_id,
-            "schedule: " + job.schedule_expr + " (" + job.schedule_tz + ")",
-            "delivery: " + job.delivery_channel + " -> " + job.delivery_target,
-            "timeout: " + job.timeout_seconds + "s  failure_alert_after: " + job.failure_alert_after,
-            "prompt_file: " + job.prompt_file,
-          ].join("\n");
-          wrap.append(pre);
-          _openSysDrawer("cron job detail", wrap);
+          window.location.hash = "#/cron-job/" + encodeURIComponent(job.job_id);
         });
       });
     }
     app.replaceChildren(...children);
+
+    // i556-sysdetail: gateway cron rows clickable -> full page
+    if (gatewayCron && gatewayCron.available) {
+      for (const t of app.querySelectorAll("table")) {
+        if ((t.querySelector("caption") || {}).textContent !== "网关定时任务 (live)") continue;
+        const trs = [...t.querySelectorAll("tbody tr")];
+        const jobs = (gatewayCron.jobs || []).slice();
+        trs.forEach((tr, i) => {
+          const job = jobs[i];
+          if (!job) return;
+          tr.classList.add("row-link");
+          tr.addEventListener("click", (event) => {
+            if (event.target.closest("button, a, select")) return;
+            window.location.hash = "#/cron-job/" + encodeURIComponent(job.job_id);
+          });
+        });
+      }
+    }
     // 数据更新频率低（自动化事件/委派落盘均为分钟级以上），5 分钟刷新。
     scheduleRefresh(renderSystem, 300_000);
   } catch (error) {

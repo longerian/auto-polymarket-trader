@@ -6,7 +6,7 @@ import threading
 
 _LOGGER = logging.getLogger(__name__)
 from collections.abc import Mapping
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Self
@@ -1068,6 +1068,106 @@ class DashboardReadStore:
             if file:
                 return Path(str(file)).resolve().parent
         return None
+
+    # i556-sysdetail: gateway live cron state (read-only, same-user file)
+    _GATEWAY_STATE_DB = Path.home() / ".openclaw" / "state" / "openclaw.sqlite"
+
+    def gateway_cron_page(self, now: datetime, *, limit: int = 30) -> dict:
+        """All gateway automations with live last/next run + recent receipts.
+
+        Read-only: opens the gateway state sqlite in ro URI mode. The
+        dashboard server and the gateway run as the same user, so file
+        permissions permit the read; any failure degrades to an honest
+        error dict instead of raising (the rest of the page stays up).
+        """
+        import sqlite3 as _sq
+        import json as _json
+
+        now = _utc(now)
+        db = self._GATEWAY_STATE_DB
+        if not db.is_file():
+            return {"available": False, "reason": "gateway state db not found", "jobs": [], "receipts": []}
+        try:
+            conn = _sq.connect(f"file:{db}?mode=ro", uri=True, timeout=2.0)
+            conn.row_factory = _sq.Row
+        except _sq.Error as exc:
+            return {"available": False, "reason": f"open failed: {exc}", "jobs": [], "receipts": []}
+        try:
+            job_rows = conn.execute(
+                "SELECT job_id, name, enabled, agent_id, state_json, runtime_updated_at_ms"
+                " FROM cron_jobs ORDER BY name"
+            ).fetchall()
+        except _sq.Error as exc:
+            conn.close()
+            return {"available": False, "reason": f"read failed: {exc}", "jobs": [], "receipts": []}
+        jobs = []
+        for row in job_rows:
+            try:
+                state = _json.loads(row["state_json"] or "{}")
+            except ValueError:
+                state = {}
+            last_ms = state.get("lastRunAtMs")
+            next_ms = state.get("nextRunAtMs")
+            last_dt = (
+                datetime.fromtimestamp(last_ms / 1000, tz=timezone.utc).isoformat()
+                if isinstance(last_ms, int)
+                else None
+            )
+            next_dt = (
+                datetime.fromtimestamp(next_ms / 1000, tz=timezone.utc).isoformat()
+                if isinstance(next_ms, int)
+                else None
+            )
+            jobs.append({
+                "job_id": str(row["job_id"]),
+                "name": str(row["name"]),
+                "enabled": bool(row["enabled"]),
+                "agent_id": str(row["agent_id"]),
+                "last_run_at": last_dt,
+                "last_run_status": state.get("lastRunStatus"),
+                "last_duration_ms": state.get("lastDurationMs"),
+                "last_delivery_status": state.get("lastDeliveryStatus"),
+                "consecutive_errors": state.get("consecutiveErrors"),
+                "next_run_at": next_dt,
+            })
+        receipts = []
+        try:
+            receipt_rows = conn.execute(
+                "SELECT job_id, status, started_at_ms, finished_at_ms, error_text"
+                " FROM cron_run_receipts ORDER BY started_at_ms DESC LIMIT ?",
+                (int(limit) * 5,),
+            ).fetchall()
+            name_by_id = {str(r["job_id"]): str(r["name"]) for r in job_rows}
+            for rr in receipt_rows:
+                started_ms = rr["started_at_ms"]
+                finished_ms = rr["finished_at_ms"]
+                receipts.append({
+                    "job_id": str(rr["job_id"]),
+                    "job_name": name_by_id.get(str(rr["job_id"]), str(rr["job_id"])),
+                    "status": str(rr["status"]),
+                    "started_at": (
+                        datetime.fromtimestamp(started_ms / 1000, tz=timezone.utc).isoformat()
+                        if isinstance(started_ms, int)
+                        else None
+                    ),
+                    "elapsed_seconds": (
+                        round((finished_ms - started_ms) / 1000, 1)
+                        if isinstance(finished_ms, int) and isinstance(started_ms, int)
+                        else None
+                    ),
+                    "error_text": rr["error_text"],
+                })
+        except _sq.Error:
+            pass
+        finally:
+            conn.close()
+        return {
+            "available": True,
+            "generated_at": now.isoformat(),
+            "gateway_state_db": str(db),
+            "jobs": jobs,
+            "receipts": receipts,
+        }
 
     def cron_manifest(self, now: datetime) -> CronManifestView:
         """Render the repository-side cron manifest (read-only, no gateway).

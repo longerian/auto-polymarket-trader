@@ -132,6 +132,23 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 return self._respond(self._automation_page())
             if path == "/api/delegations":
                 return self._respond(self._delegations_page())
+            if path == "/api/cron-gateway":
+                from urllib.parse import parse_qs as _pq
+                from urllib.parse import urlsplit as _us
+
+                _q = _pq(_us(self.path).query, keep_blank_values=True)
+                try:
+                    _limit = max(10, min(200, int(_q.get("limit", ["30"])[0])))
+                except (TypeError, ValueError):
+                    _limit = 30
+                store = self.server.dashboard_store
+                return self._json(
+                    HTTPStatus.OK,
+                    store.gateway_cron_page(
+                        self.server.dashboard_clock(),
+                        limit=_limit,
+                    ),
+                )
             if path == "/api/cron":
                 return self._json(
                     HTTPStatus.OK,
