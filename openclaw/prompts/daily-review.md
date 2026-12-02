@@ -248,6 +248,14 @@ OpenClaw 的共享 workspace 不会因为 `cd` 到任意 Git 仓库就自动加�
          相对路径被 specialist 沙盒解析到 workspace-polymarket-specialist，
          staging 滞留沙盒无法 promote）；specialist 写入后必须回读该绝对
          路径断言文件存在
+       - **spawn 调用正确形态（#618 修复，2026-12-02）**：编排层 code-mode 的
+         子代理 spawn API 是 `agents.run(promptString, {label})`——
+         **第一个参数必须是非空字符串 prompt**（完整委派信封全文：
+         结算事实 JSON 逐字 + staging 绝对路径 + research artifact 路径 +
+         任务指令全部拼进这个字符串），第二个参数是可选 options 对象。
+         禁止传 `{to, goal, context}`、`{prompt:...}` 包装对象或
+         undefined——都会抛 TypeError: prompt must be a non-empty string
+         （12/02 21:00 run 三连败根因）。
        - spawn → specialist 写 staging（绝对路径）→ 编排层确定性验证 →
          promote 到 `data/hindsight-gaps/attributions/<market_id>.json`
          （spawn 时只指定 agentId=polymarket-specialist，**不传显式
