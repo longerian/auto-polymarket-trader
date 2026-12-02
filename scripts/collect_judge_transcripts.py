@@ -426,9 +426,40 @@ def main(argv=None):
         if since.tzinfo is None:
             since = since.replace(tzinfo=timezone.utc)
     else:
-        # Judges finish after the plan is written (Run 1 spawn post-prepare),
-        # so the plan's own mtime is the natural window start (review P3-2).
-        since = datetime.fromtimestamp(plan_path.stat().st_mtime, tz=timezone.utc)
+        # Issue #615: Run 1's closing steps may rewrite the plan in place
+        # (same content, later mtime), which would put the window start
+        # AFTER the judges finished. The spawn-receipt (#602) records the
+        # authoritative "spawn done" moment (written_at) bound to the plan
+        # by plan_sha256; when a matching receipt exists, prefer its
+        # written_at minus a 60s tolerance. Fall back to the plan mtime
+        # only when the receipt is missing (Run 2 C1 already alerts on
+        # that shape) or its hash does not match the current plan.
+        since = None
+        receipt_path = plan_path.parent / "judge-spawn-receipt.json"
+        if receipt_path.is_file():
+            try:
+                receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+                import hashlib
+
+                plan_sha = hashlib.sha256(plan_path.read_bytes()).hexdigest()
+                if receipt.get("plan_sha256") == plan_sha:
+                    since = datetime.fromisoformat(receipt["written_at"])
+                    if since.tzinfo is None:
+                        since = since.replace(tzinfo=timezone.utc)
+                    since -= timedelta(seconds=60)
+                    print(
+                        f"SINCE: receipt.written_at {receipt['written_at']}"
+                        " (-60s tolerance)",
+                        file=sys.stderr,
+                    )
+            except (json.JSONDecodeError, KeyError, ValueError, OSError):
+                pass
+        if since is None:
+            # Legacy fallback: the plan's own mtime (Run 1 spawn post-prepare
+            # wrote it before spawning; receipt alerting covers absence).
+            since = datetime.fromtimestamp(
+                plan_path.stat().st_mtime, tz=timezone.utc
+            )
 
     collected, missing, problems = collect(
         plan_path, args.sessions_root, since, include_topic=args.include_topic
