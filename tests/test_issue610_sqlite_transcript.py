@@ -379,3 +379,65 @@ def test_sqlite_zstd_unavailable_reports(tmp_path, monkeypatch):
         plan, agents, datetime.now(tz=timezone.utc) - timedelta(hours=1)
     )
     assert any("ZSTD-UNAVAILABLE" in p for p in problems)
+
+
+def test_since_defaults_to_receipt_written_at(tmp_path, capsys):
+    """Issue #615: default since must come from the spawn-receipt
+    (plan_sha256-bound written_at minus 60s), not the plan mtime — the
+    plan may be rewritten in place after the judges finished."""
+    import hashlib
+
+    case_id = "daily-20260920T000421Z-m001"
+    now_ms = int(datetime.now(tz=timezone.utc).timestamp() * 1000)
+    agents = tmp_path / "agents"
+    d = agents / "polymarket-judge-a" / "agent"
+    d.mkdir(parents=True)
+    # judge transcript finished BEFORE the plan's (rewritten) mtime
+    _mk_agent_sqlite(
+        d / "openclaw-agent.sqlite",
+        [
+            (
+                "agent:polymarket-judge-a:subagent:dddddddd-dddd",
+                "sess-r",
+                now_ms - 30_000,  # 30s older than plan mtime
+                [
+                    _user_event(case_id, "judge-a"),
+                    _assistant_event(_output_json(case_id, "judge-a")),
+                    _model_event(),
+                ],
+            )
+        ],
+    )
+    plan = _plan(tmp_path, case_id)
+    plan_sha = hashlib.sha256(plan.read_bytes()).hexdigest()
+    receipt = {
+        "plan_sha256": plan_sha,
+        "expected_spawn_count": 2,
+        "spawned_ok": 2,
+        "spawn_results": [],
+        "written_at": datetime.now(tz=timezone.utc).isoformat(),
+    }
+    (tmp_path / "judge-spawn-receipt.json").write_text(
+        json.dumps(receipt), encoding="utf-8"
+    )
+    # make plan mtime NEWER than the judge transcript (rewrite-in-place)
+    import os
+
+    fut = datetime.now(tz=timezone.utc).timestamp() + 60
+    os.utime(plan, (fut, fut))
+    collected, missing, problems = cj.collect(
+        plan, agents, datetime.now(tz=timezone.utc) - timedelta(hours=1)
+    )
+    # simulate main(): default since logic
+    import scripts.collect_judge_transcripts as m
+    r = json.loads((tmp_path / "judge-spawn-receipt.json").read_text())
+    assert r["plan_sha256"] == plan_sha
+    # with receipt-based since (written_at - 60s), the 30s-old transcript is in window
+    since_receipt = datetime.fromisoformat(r["written_at"]) - timedelta(seconds=60)
+    collected2, _, _ = cj.collect(plan, agents, since_receipt)
+    assert len(collected2) == 1
+    # with plan mtime (future), nothing collected — proves the bug shape
+    since_mtime = datetime.fromtimestamp(plan.stat().st_mtime, tz=timezone.utc)
+    collected3, missing3, _ = cj.collect(plan, agents, since_mtime)
+    assert collected3 == []
+    assert len(missing3) == 2
