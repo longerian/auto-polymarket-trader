@@ -30181,6 +30181,2465 @@ print(json.dumps({
     return json.loads(completed.stdout)
 
 
+#: The one fixed synchronization file of the V3-06V lightweight writer:
+#: written exactly once, only after the genuine selected-child D4C4
+#: START call has returned from its committed durable transaction, and
+#: never updated afterwards — the byte-identical re-read after the
+#: interruption proves the killed writer added nothing further.
+_V3_06V_WRITER_HOLD_MARKER_FILE_NAME = "durable-start-hold.json"
+
+#: The one fixed hold-stage classification the marker carries (the only
+#: stage label this scenario defines; no path, digest, payload, or raw
+#: SQLite text ever joins it).
+_V3_06V_HOLD_STAGE = "selected_child_durable_start_committed"
+
+#: The two fixed reader classifications: the ordinary post-exit
+#: full-batch audit observation, and the characterized fixed refusal
+#: with proven zero writes when the genuine interrupted SQLite state
+#: carries a journal/WAL/SHM sidecar the frozen 06U opener rejects.
+_V3_06V_POST_INTERRUPTION_AUDIT_VERIFIED = (
+    "full_batch_audit_verified_post_interruption"
+)
+_V3_06V_OPENER_REFUSED_ZERO_WRITES = "opener_refused_read_only_zero_writes"
+
+#: The exact marker field set: fixed stage/classification labels,
+#: bounded counts, the two synthetic child ids, the durable checkpoint
+#: head facts, the transaction/connection boundary observations, and
+#: the safe process-ownership facts — nothing else may ever cross the
+#: writer boundary. The repository-open audit crosses only as the two
+#: bounded counts (allowed/refused) the writer itself classified
+#: in-process against its embedded exact allowlist mirror; no path —
+#: absolute, relative, or normalized — ever joins the marker. The
+#: socket audit crosses only as the four bounded refusal counts: all
+#: five name/reverse-name resolution events (``socket.getaddrinfo``,
+#: ``socket.gethostbyname``, ``socket.gethostbyname_ex``,
+#: ``socket.gethostbyaddr``, and ``socket.getnameinfo``), the connect
+#: itself, both listener sides (the ``socket.bind`` audit event plus
+#: the guarded ``socket.socket.listen`` method, for which CPython
+#: raises no audit event at all), and the datagram transmit methods
+#: (the guarded ``socket.socket.sendto`` and — where the platform
+#: provides it — ``socket.socket.sendmsg``, for which CPython
+#: likewise raises no audit event at all and which need no
+#: resolution, connect, or bind to send a UDP datagram to an
+#: external host) are refused inside the boundary before any
+#: external activity, listener, or datagram can occur, so no
+#: destination host or event argument is ever read, recorded, or
+#: emitted anywhere, and the pinned zero counts prove zero
+#: resolution, connect, bind, listen, and datagram attempts.
+_V3_06V_HOLD_MARKER_KEYS = frozenset(
+    {
+        "hold_stage",
+        "writer_pid",
+        "writer_process_group",
+        "store_transaction_active",
+        "store_connection_usable",
+        "checkpoint_head_sequence",
+        "checkpoint_head_phase",
+        "checkpoint_head_kind",
+        "selected_child_job_id",
+        "selected_child_status",
+        "selected_child_attempt_count",
+        "selected_child_event_count",
+        "selected_child_lease_held",
+        "sibling_child_job_id",
+        "sibling_child_status",
+        "sibling_child_attempt_count",
+        "sibling_child_event_count",
+        "jobs_count",
+        "transition_events_count",
+        "bindings_count",
+        "checkpoints_count",
+        "evidence_count",
+        "publication_units_present",
+        "publication_root_identity_verified",
+        "socket_resolver_refused_count",
+        "socket_connect_refused_count",
+        "socket_bind_listen_refused_count",
+        "socket_datagram_refused_count",
+        "repo_opens_allowed_count",
+        "repo_opens_refused_count",
+    }
+)
+
+#: The two fixed key sets the fresh-interpreter reader's stdout may
+#: ever carry (the ordinary verified shape and the opener-refused
+#: shape), the fixed status labels either shape may name, and the
+#: ceiling every emitted count must stay under — the fixed schema the
+#: parent validates the reader's output against BEFORE any assertion
+#: consumes it, so no unexpected path, log, diagnostic, or payload
+#: text a hostile or broken reader could print can ever enter a
+#: pytest failure surface.
+_V3_06V_READER_OUTPUT_VERIFIED_KEYS = frozenset(
+    {
+        "audit_classification",
+        "child_attempts",
+        "child_event_counts",
+        "child_job_ids",
+        "child_lease_states",
+        "child_statuses",
+        "checkpoint_head_sequence",
+        "counts",
+        "expected_task_count",
+        "observed_spawn_unit_count",
+        "parent_attempt_count",
+        "parent_status",
+        "socket_resolver_refused_count",
+        "socket_connect_refused_count",
+        "socket_bind_listen_refused_count",
+        "socket_datagram_refused_count",
+    }
+)
+_V3_06V_READER_OUTPUT_REFUSED_KEYS = frozenset(
+    {
+        "audit_classification",
+        "sidecar_sibling_count",
+        "socket_resolver_refused_count",
+        "socket_connect_refused_count",
+        "socket_bind_listen_refused_count",
+        "socket_datagram_refused_count",
+    }
+)
+_V3_06V_READER_OUTPUT_STATUS_ALLOWLIST = frozenset(
+    {"running", "scheduled"}
+)
+
+#: The one fixed classification the production-free socket-boundary
+#: self-check child reports: every one-off resolution, connect,
+#: listener, and datagram-transmit call it made was refused by the
+#: same fixed value-free error the writer's and reader's boundaries
+#: raise, before any network activity, listener, or datagram could
+#: occur.
+_V3_06V_SOCKET_BOUNDARY_ONE_OFF_REFUSALS_VERIFIED = (
+    "socket_boundary_one_off_refusals_verified"
+)
+
+#: The exact fixed key set the production-free self-check child's
+#: stdout may ever carry: the one classification label plus the four
+#: bounded refusal counts (resolver, connect, bind/listen, datagram)
+#: — no destination, host, address, or event argument ever appears.
+_V3_06V_SOCKET_BOUNDARY_OUTPUT_KEYS = frozenset(
+    {
+        "audit_classification",
+        "resolver_refused_count",
+        "connect_refused_count",
+        "bind_listen_refused_count",
+        "datagram_refused_count",
+    }
+)
+
+
+def _v3_06v_child_environment(
+    state_root: Path, *, prefect_isolated: bool
+) -> dict[str, str]:
+    """The fixed allowlist V3-06V child environment (05D spawn shape).
+
+    Neither test-owned child inherits the ambient environment: the
+    writer and the reader each start from exactly the one required
+    executable/runtime value (``PATH``), task-owned ``HOME``/``TMPDIR``
+    roots beneath this scenario's own state root, bytecode
+    suppression, and (when present) the parent interpreter's structural
+    ``LD_LIBRARY_PATH`` — no ambient credential, API, token, private-key,
+    proxy, cloud, shell-history, or user-config variable can cross
+    into either child, and no ``PREFECT_`` value arrives from outside.
+    ``prefect_isolated`` adds exactly the five fixed 05A/06U isolated
+    settings pinned to this scenario's own state root (the writer
+    loads the 06A port fixture, which imports Prefect); the reader —
+    which never touches Prefect — instead gets only the repository
+    ``PYTHONPATH`` the frozen 06U reader also pins.
+    """
+
+    child_home = state_root / "child-home"
+    child_tmp = state_root / "child-tmp"
+    child_home.mkdir(exist_ok=True)
+    child_tmp.mkdir(exist_ok=True)
+    environment: dict[str, str] = {}
+    ambient_path = os.environ.get("PATH")
+    if ambient_path:
+        environment["PATH"] = ambient_path
+    # Keep the loader selecting the same CPython shared core as this
+    # parent. On the self-hosted setup-python runner, dropping this
+    # structural path makes a 3.12.14 executable load the distro 3.12.3
+    # core beside its 3.12.14 stdlib/extensions; the child can then
+    # SIGSEGV on its first deferred Prefect import before Python emits
+    # any failure marker. This is a loader path, not configuration or
+    # credential data, and matches the existing 05E3 child boundary.
+    ambient_loader_path = os.environ.get("LD_LIBRARY_PATH")
+    if ambient_loader_path:
+        environment["LD_LIBRARY_PATH"] = ambient_loader_path
+    environment["HOME"] = str(child_home)
+    environment["TMPDIR"] = str(child_tmp)
+    environment["PYTHONDONTWRITEBYTECODE"] = "1"
+    if prefect_isolated:
+        environment["PREFECT_HOME"] = str(state_root)
+        environment["PREFECT_PROFILES_PATH"] = str(
+            state_root / _TEST_PROFILE_FILE_NAME
+        )
+        environment["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+        environment["PREFECT_UI_ENABLED"] = "false"
+        environment["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+    else:
+        environment["PYTHONPATH"] = str(PROJECT_ROOT)
+    return environment
+
+
+def test_v3_06v_child_environment_preserves_interpreter_loader_path(
+    tmp_path, monkeypatch
+) -> None:
+    expected_loader_path = "/v3-06v-test-loader-path"
+    monkeypatch.setenv("LD_LIBRARY_PATH", expected_loader_path)
+    state_root = tmp_path / "loader-environment-root"
+    state_root.mkdir()
+
+    environment = _v3_06v_child_environment(
+        state_root, prefect_isolated=True
+    )
+
+    assert environment.get("LD_LIBRARY_PATH") == expected_loader_path, (
+        "V3-06V child environment must retain the parent's interpreter "
+        "loader path"
+    )
+
+
+#: The one V3-06V lightweight isolated writer child program (plain
+#: string, no interpolation, the 05B/05D pattern; it travels on stdin
+#: like the 06A children because it outgrows one argv element). This is
+#: NOT the Prefect executor and never claims to be: no Prefect
+#: lifecycle, flow, task, runner, API server, socket, or subprocess
+#: exists in it — it is one plain interpreter in one test-owned session
+#: that (1) seeds the isolated V3 store with the exact same fixed
+#: synthetic parent/claim/start/intent prefix and the same genuine
+#: producer/assembler manifest-plus-evidence seed the executor's
+#: pre-schedule seed commits, through the same real services; (2) wraps
+#: ONLY the module attribute ``trader.application.sidecar_child_start.
+#: start_sidecar_child_job`` so that AFTER the unchanged real D4C4 seam
+#: call returns from its committed durable transaction the wrapper
+#: proves the boundary facts in-process, writes the one fixed marker,
+#: and blocks forever before any next store write or external
+#: operation — the fixture's own post-START code (its result
+#: verification, the exact START replay, 06Q/06R/06S/06T) never runs,
+#: which is exactly the characterized interruption point; and (3) calls
+#: the existing 06A port fixture's module-private
+#: ``_spawn_provider_outcome_once`` with the frozen
+#: ``spawn_completion_child_registration`` request value, so the
+#: complete genuine prefix chain — proof, completion, spawn intent,
+#: attempt request, provider outcomes, inventory, C4C2 sequence-4
+#: completion, D4B2B2B publication of both units, D4C2 registration of
+#: both children, D4C3 claim, and D4C4 START — commits through the
+#: unchanged real seams exactly as in the 06N-06P lifecycle. The
+#: wrapper never touches the wrong-token START rejection: the real seam
+#: raises it inside the wrapper and it propagates unchanged, and only a
+#: returned STARTED disposition engages the hold. There is no ``finally``
+#: teardown on the hold path at all: the abrupt SIGKILL leaves the
+#: store connection exactly as open as it really was, and the parent
+#: owns every bounded cleanup identity. A writer failure writes one
+#: fixed failure stage plus the failure's class name only into the
+#: isolated sync directory — never a traceback, message, path, or
+#: value — and exits nonzero with the same class-only stderr line; the
+#: parent reads only the failure marker's existence, never its
+#: content. The recorded repository opens likewise never leave the
+#: process: the writer classifies each one in-process against the
+#: embedded exact mirror of the frozen 06A repository-open allowlist
+#: plus the writer chain modules, and emits only the two bounded
+#: counts, because no path may cross the writer boundary. The same
+#: boundary FAILS CLOSED on every external socket activity — all name
+#: and reverse-name resolution (``socket.getaddrinfo``,
+#: ``socket.gethostbyname``, ``socket.gethostbyname_ex``,
+#: ``socket.gethostbyaddr``, and ``socket.getnameinfo``; CPython
+#: routes ``gethostbyname_ex`` through the ``socket.gethostbyname``
+#: event) and the connect itself raise the one fixed value-free audit
+#: error inside the hook before any external activity can occur,
+#: ``socket.bind`` is refused the same way, and
+#: ``socket.socket.listen`` — for which CPython raises no audit event
+#: at all — is refused by the fixed guard installed on the method
+#: itself beside the hook, as are the datagram transmit methods
+#: ``socket.socket.sendto`` and — where the platform provides it —
+#: ``socket.socket.sendmsg``, for which CPython likewise raises no
+#: audit event and which need no resolution, connect, or bind to
+#: send a UDP datagram to an external host, so no destination host
+#: or event argument is ever read, recorded, or emitted, no listener
+#: can be created, no datagram can be transmitted, and only the four
+#: bounded refusal counts (zero in the pinned state, the in-memory
+#: fixture provider needing no network, no name resolution, no
+#: listener, and no datagram transmit) cross out.
+_V3_06V_WRITER_SOURCE = """
+import hashlib
+import importlib.util
+import json
+import os
+import socket
+import sys
+import time
+from datetime import UTC, datetime, timedelta
+
+state_root, isolated_cwd, repo_root, v3_store_path, sync_dir = sys.argv[1:6]
+
+socket_refusals = {
+    "resolver": 0,
+    "connect": 0,
+    "bind_listen": 0,
+    "datagram": 0,
+}
+repo_opens = []
+repo_prefix = os.path.normcase(os.fsdecode(repo_root)) + os.sep
+
+# Every name/reverse-name resolution entry point raises one of these
+# audit events BEFORE any lookup runs, so blocking the whole set
+# refuses each one before resolution — with no host argument ever
+# read, recorded, or emitted anywhere.
+_SOCKET_RESOLVER_AUDIT_EVENTS = frozenset((
+    "socket.getaddrinfo",
+    "socket.gethostbyname",
+    "socket.gethostbyname_ex",
+    "socket.gethostbyaddr",
+    "socket.getnameinfo",
+))
+
+
+def _audit(event, args):
+    if event in _SOCKET_RESOLVER_AUDIT_EVENTS:
+        # Fail closed BEFORE any external activity: name and
+        # reverse-name resolution are refused exactly like the connect
+        # itself — no host argument is ever read, recorded, or
+        # emitted anywhere, and the marker later carries only the
+        # bounded resolver refusal count.
+        socket_refusals["resolver"] += 1
+        raise RuntimeError(
+            "V3-06V socket name resolution refused by audit boundary"
+        )
+    if event == "socket.connect":
+        # Fail closed BEFORE the connection can occur: the destination
+        # is never read, recorded, or emitted anywhere — the one fixed
+        # value-free audit error crosses this boundary, and the marker
+        # later carries only the bounded refusal count.
+        socket_refusals["connect"] += 1
+        raise RuntimeError(
+            "V3-06V socket connect refused by audit boundary"
+        )
+    if event == "socket.bind":
+        # Fail closed BEFORE the listener can exist: this scenario
+        # starts no service, so no bind is ever expected, and the
+        # bound address is never read, recorded, or emitted anywhere.
+        socket_refusals["bind_listen"] += 1
+        raise RuntimeError(
+            "V3-06V socket listener refused by audit boundary"
+        )
+    if event == "open":
+        target = args[0] if args else None
+        if isinstance(target, (str, bytes, os.PathLike)):
+            normalized = os.path.normcase(os.fsdecode(target))
+            if normalized.startswith(repo_prefix):
+                repo_opens.append(normalized)
+
+
+sys.addaudithook(_audit)
+
+# CPython raises no audit event for socket.socket.listen, so the
+# listen side of the same fixed listener refusal is a direct guard on
+# the method itself, installed beside the audit hook before any
+# import of application code: neither side can create a listener, and
+# the one bounded bind/listen refusal count covers both.
+_real_socket_listen = socket.socket.listen
+
+
+def _refused_socket_listen(owner, *args, **kwargs):
+    socket_refusals["bind_listen"] += 1
+    raise RuntimeError(
+        "V3-06V socket listener refused by audit boundary"
+    )
+
+
+socket.socket.listen = _refused_socket_listen
+
+# CPython likewise raises no audit event for the datagram transmit
+# methods, so without this guard a UDP sendto/sendmsg could reach an
+# external host with no resolution, connect, or bind at all. The same
+# fixed value-free datagram refusal is a direct guard on each method
+# itself (sendmsg only where the platform provides it), installed
+# beside the listen guard before any import of application code: no
+# destination or address argument is ever read, recorded, or emitted,
+# and the one bounded datagram refusal count covers both methods.
+def _refused_socket_datagram(owner, *args, **kwargs):
+    socket_refusals["datagram"] += 1
+    raise RuntimeError(
+        "V3-06V socket datagram transmit refused by audit boundary"
+    )
+
+
+socket.socket.sendto = _refused_socket_datagram
+if hasattr(socket.socket, "sendmsg"):
+    socket.socket.sendmsg = _refused_socket_datagram
+
+
+def _abnormal_exit(exc_type, exc_value, exc_tb):
+    sys.stderr.write(
+        "V3-06V-WRITER abnormal-exit class=" + exc_type.__name__ + "\\n"
+    )
+
+
+sys.excepthook = _abnormal_exit
+
+
+# The embedded exact mirror of the frozen parent-side 06A repository-
+# open allowlist plus this writer's chain modules: every rule is the
+# verbatim 06A decision order (the live ``data/`` tree and every
+# ``.env.local`` basename refused first, the three stub-bypassed
+# package initializers refused, then the package-root directory
+# handles, ``trader/dbpaths.py``, the four approved pure subtrees, the
+# application package narrowed to exactly the approved direct service
+# modules plus this writer's chain modules, and the one by-path-loaded
+# fixture module — with stale ``__pycache__`` bytecode beside each
+# allowed module). It exists only so the writer can reduce its
+# recorded opens to the two bounded counts before any marker write;
+# the classified paths themselves never leave this process.
+def _repo_open_allowed(path):
+    normalized = os.path.normcase(os.fsdecode(path))
+    if not normalized.startswith(repo_prefix):
+        return False
+    relative = normalized[len(repo_prefix) :]
+    if relative == "data" or relative.startswith("data" + os.sep):
+        return False
+    if relative.rsplit(os.sep, 1)[-1] == ".env.local":
+        return False
+    for forbidden_initializer in (
+        os.path.join("trader", "__init__.py"),
+        os.path.join("trader", "application", "__init__.py"),
+        os.path.join("trader", "persistence", "__init__.py"),
+    ):
+        if relative == forbidden_initializer:
+            return False
+    if relative == "trader" or relative == os.path.join(
+        "trader", "__pycache__"
+    ):
+        return True
+    if relative == os.path.join("trader", "dbpaths.py"):
+        return True
+    if (
+        relative.startswith(os.path.join("trader", "__pycache__") + os.sep)
+        and relative.endswith(".pyc")
+        and relative.rsplit(os.sep, 1)[-1].startswith("dbpaths.")
+    ):
+        return True
+    for allowed_root in (
+        os.path.join("trader", "jobs"),
+        os.path.join("trader", "persistence"),
+        os.path.join("trader", "agents"),
+        os.path.join("trader", "domain"),
+    ):
+        if relative != allowed_root and not relative.startswith(
+            allowed_root + os.sep
+        ):
+            continue
+        if relative.endswith(".py"):
+            return True
+        if relative.endswith(".pyc") and (
+            "__pycache__" + os.sep in relative
+        ):
+            return True
+        return relative == allowed_root or relative.endswith("__pycache__")
+    application_root = os.path.join("trader", "application")
+    if relative == application_root or relative == os.path.join(
+        application_root, "__pycache__"
+    ):
+        return True
+    for allowed_application_module in (
+        "sidecar_intent_issuance",
+        "sidecar_prepare_fact_producer",
+        "sidecar_prepare_assembler",
+        "sidecar_prepare_persistence",
+        "sidecar_prepare_effect_proof",
+        "sidecar_spawn_terminal_inventory",
+        "sidecar_child_registration",
+        "sidecar_child_envelope_policy",
+        "sidecar_child_binding_evidence",
+        "sidecar_child_input_content",
+        "sidecar_child_input_content_root",
+        "sidecar_child_input_publication",
+        "sidecar_prepare_evidence_publication",
+        "sidecar_prepare_completion",
+        "sidecar_spawn_intent",
+        "sidecar_spawn_attempt_request",
+        "sidecar_spawn_provider_outcome",
+        "sidecar_spawn_effect_proof",
+        "sidecar_spawn_completion",
+        "sidecar_child_job_spec",
+        "sidecar_child_claim",
+        "sidecar_child_start",
+    ):
+        if relative == os.path.join(
+            application_root, allowed_application_module + ".py"
+        ):
+            return True
+        if (
+            relative.startswith(
+                os.path.join(application_root, "__pycache__") + os.sep
+            )
+            and relative.endswith(".pyc")
+            and relative.rsplit(os.sep, 1)[-1].startswith(
+                allowed_application_module + "."
+            )
+        ):
+            return True
+    if relative == os.path.join(
+        "tests", "fixtures", "v3_06a_typed_sidecar_port_fixture.py"
+    ):
+        return True
+    return (
+        relative.startswith(
+            os.path.join("tests", "fixtures", "__pycache__") + os.sep
+        )
+        and relative.endswith(".pyc")
+        and relative.rsplit(os.sep, 1)[-1].startswith(
+            "v3_06a_typed_sidecar_port_fixture."
+        )
+    )
+
+
+for name in list(os.environ):
+    if name.startswith("PREFECT_"):
+        del os.environ[name]
+os.environ["PREFECT_HOME"] = state_root
+os.environ["PREFECT_PROFILES_PATH"] = os.path.join(
+    state_root, "profiles.toml"
+)
+os.environ["PREFECT_SERVER_ANALYTICS_ENABLED"] = "false"
+os.environ["PREFECT_UI_ENABLED"] = "false"
+os.environ["PREFECT_SERVER_API_HOST"] = "127.0.0.1"
+os.chdir(isolated_cwd)
+
+fixture_path = os.path.join(
+    repo_root, "tests", "fixtures", "v3_06a_typed_sidecar_port_fixture.py"
+)
+fixture_spec = importlib.util.spec_from_file_location(
+    "v3_06v_writer_port_fixture", fixture_path
+)
+fixture = importlib.util.module_from_spec(fixture_spec)
+fixture_spec.loader.exec_module(fixture)
+
+job_id = "job-v3-06a-1"
+occurrence_id = "occ-v3-06a-1"
+idempotency_key = "idem-v3-06a-1"
+input_ref = "runs/run-v3-06a-1/inputs.json"
+input_hash = "a" * 64
+evidence_ref = "evidence://v3-06a/service-intent"
+evidence_sha = "d" * 64
+lease_owner = "worker-v3-06a"
+claim_token = "token-v3-06a"
+created_at = datetime(2026, 11, 2, 11, 55, tzinfo=UTC)
+scheduled_at = datetime(2026, 11, 2, 12, 0, tzinfo=UTC)
+claimed_at = datetime(2026, 11, 2, 12, 5, tzinfo=UTC)
+occurred_at = datetime(2026, 11, 2, 12, 10, tzinfo=UTC)
+lease_until = datetime(2026, 11, 2, 13, 0, tzinfo=UTC)
+deadline_at = datetime(2099, 12, 31, 0, 0, tzinfo=UTC)
+seed_source_id = "source-0"
+seed_candidate_id = "cand-0"
+seed_code_revision = "e" * 40
+
+
+def _open_store():
+    fixture._install_v3_06a_namespace_stubs()
+    resolved_store = os.path.realpath(os.fsdecode(v3_store_path))
+    checkout_root = os.path.realpath(os.fsdecode(repo_root))
+    if resolved_store == checkout_root or resolved_store.startswith(
+        checkout_root + os.sep
+    ):
+        raise RuntimeError(
+            "the V3-06V isolated store path is inside the repository "
+            "checkout"
+        )
+    from trader.persistence.store import CandidateStore
+
+    return CandidateStore.open(v3_store_path)
+
+
+def _seed_isolated_store():
+    fixture._install_v3_06a_namespace_stubs()
+    from trader.jobs import (
+        DAILY_REVIEW_SIDECAR_JOB_TYPE,
+        DomainJob,
+        JobIdentity,
+        JobStatus,
+        JobSubjectType,
+        JobTransition,
+        JobTransitionKind,
+    )
+
+    store = _open_store()
+    try:
+        job = DomainJob(
+            identity=JobIdentity(
+                job_id=job_id,
+                job_type=DAILY_REVIEW_SIDECAR_JOB_TYPE,
+                subject_type=JobSubjectType.OCCURRENCE,
+                subject_id=occurrence_id,
+                idempotency_key=idempotency_key,
+            ),
+            status=JobStatus.SCHEDULED,
+            scheduled_at=scheduled_at,
+            deadline_at=deadline_at,
+            attempt_count=0,
+            max_attempts=3,
+            input_ref=input_ref,
+            input_hash=input_hash,
+            created_at=created_at,
+        )
+        store.job_repository().create(job)
+        store.sidecar_repository().register(job)
+        store.job_repository().apply_transition(
+            job_id,
+            JobTransition(
+                kind=JobTransitionKind.CLAIM,
+                idempotency_key="claim-v3-06a-1",
+                expected_attempt_count=0,
+                occurred_at=claimed_at,
+                lease_owner=lease_owner,
+                claim_token=claim_token,
+                lease_until=lease_until,
+            ),
+        )
+        store.job_repository().apply_transition(
+            job_id,
+            JobTransition(
+                kind=JobTransitionKind.START,
+                idempotency_key="start-v3-06a-1",
+                expected_attempt_count=1,
+                occurred_at=claimed_at,
+                claim_token=claim_token,
+            ),
+        )
+        from trader.application.sidecar_intent_issuance import (
+            IssueSidecarNextIntentRequest,
+            SidecarNextIntentIssuanceService,
+        )
+        from trader.jobs import SidecarEvidenceRef
+
+        SidecarNextIntentIssuanceService(
+            store.sidecar_repository()
+        ).issue_next_intent(
+            IssueSidecarNextIntentRequest(
+                occurrence_id=occurrence_id,
+                expected_attempt_count=1,
+                occurred_at=occurred_at,
+                claim_token=claim_token,
+                evidence=(
+                    SidecarEvidenceRef(
+                        ref=evidence_ref, sha256=evidence_sha
+                    ),
+                ),
+            )
+        )
+        from trader.application.sidecar_prepare_assembler import (
+            DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION,
+            AssembleSidecarPrepareManifestRequest,
+            assemble_sidecar_prepare_manifest,
+        )
+        from trader.application.sidecar_prepare_evidence_publication import (
+            SidecarPrepareEvidencePublicationService,
+        )
+        from trader.application.sidecar_prepare_fact_producer import (
+            DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+            DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION,
+            PrepareCapturedSource,
+            PrepareSourceInventoryEntry,
+            ProduceDailyReviewPrepareFactsRequest,
+            produce_daily_review_prepare_facts,
+        )
+
+        repository = store.sidecar_repository()
+        seeded_occurrence = repository.get(occurrence_id)
+        if seeded_occurrence is None:
+            raise RuntimeError("the V3-06V seed occurrence is absent")
+        seeded_intent = seeded_occurrence.checkpoints[0]
+        seeded_intent_at = seeded_intent.occurred_at
+        seeded_capture = json.dumps(
+            {
+                "$schema": DAILY_REVIEW_PREPARE_CAPTURE_SCHEMA,
+                "source_id": seed_source_id,
+                "occurrence_id": seeded_occurrence.occurrence_id,
+                "parent_job_fingerprint": (
+                    seeded_occurrence.parent_job_fingerprint
+                ),
+                "intent_checkpoint_id": seeded_intent.checkpoint_id,
+                "intent_fingerprint": seeded_intent.semantic_fingerprint,
+                "candidate": {
+                    "ordinal": 0,
+                    "candidate_id": seed_candidate_id,
+                    "terminally_suppressed": False,
+                    "decision_cutoff": (
+                        seeded_intent_at + timedelta(hours=2)
+                    ).isoformat(),
+                    "deadline": (
+                        seeded_occurrence.parent_job.deadline_at
+                    ).isoformat(),
+                    "research": {
+                        "ranking": "home",
+                        "confidence": "medium",
+                        "evidence": [
+                            {
+                                "claim": "fixture claim",
+                                "source_url": (
+                                    "https://example.test/report"
+                                ),
+                                "source_name": "Fixture Wire",
+                                "published_at": (
+                                    seeded_intent_at + timedelta(hours=1)
+                                ).isoformat(),
+                                "supports": "home",
+                            }
+                        ],
+                    },
+                },
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+        seeded_facts = produce_daily_review_prepare_facts(
+            ProduceDailyReviewPrepareFactsRequest(
+                producer_contract_version=(
+                    DAILY_REVIEW_PREPARE_FACT_PRODUCER_CONTRACT_VERSION
+                ),
+                occurrence=seeded_occurrence,
+                source_inventory=(
+                    PrepareSourceInventoryEntry(
+                        source_id=seed_source_id,
+                        captured_sha256=hashlib.sha256(
+                            seeded_capture
+                        ).hexdigest(),
+                    ),
+                ),
+                captures=(
+                    PrepareCapturedSource(
+                        source_id=seed_source_id,
+                        content_bytes=seeded_capture,
+                    ),
+                ),
+            )
+        ).fact_set
+        seeded_result = assemble_sidecar_prepare_manifest(
+            AssembleSidecarPrepareManifestRequest(
+                assembler_contract_version=(
+                    DAILY_REVIEW_PREPARE_ASSEMBLER_CONTRACT_VERSION
+                ),
+                occurrence=seeded_occurrence,
+                facts=seeded_facts,
+                expected_attempt_count=1,
+                occurred_at=occurred_at,
+                claim_token=claim_token,
+                code_revision=seed_code_revision,
+            )
+        )
+        SidecarPrepareEvidencePublicationService(
+            repository
+        ).publish_prepare_with_task_binding_evidence(seeded_result)
+    finally:
+        store.close()
+
+
+def _hold_after_durable_child_start():
+    import trader.application.sidecar_child_start as start_module
+    from trader.application.sidecar_child_input_content import (
+        derive_sidecar_child_input_content,
+        resolve_sidecar_child_input_content,
+    )
+    from trader.application.sidecar_child_input_content_root import (
+        verify_sidecar_child_input_content_root,
+    )
+    from trader.persistence.sidecar_child_start_store import (
+        SidecarChildStartDisposition,
+    )
+
+    real_start = start_module.start_sidecar_child_job
+
+    def _observing_start(*args, **kwargs):
+        result = real_start(*args, **kwargs)
+        if result.disposition is not SidecarChildStartDisposition.STARTED:
+            return result
+        (
+            store,
+            publication_root,
+            completion_result,
+            _parent_job,
+            policy,
+            command,
+        ) = args
+        connection = store.conn
+        selected_id = command.child_job_id
+        sibling_id = policy.candidates[1].child_job_id
+        if command.child_job_id != policy.candidates[0].child_job_id:
+            # The plan's selected unit IS the ordinal-1 policy
+            # candidate: a command whose id is any other candidate's
+            # id is a genuine invariant violation of the START seam's
+            # selection, so the writer fails (the fixed failure-stage
+            # file, the nonzero exit) before any marker is written —
+            # the fixed value-free text names no id.
+            raise RuntimeError(
+                "the V3-06V selected START command is not the "
+                "ordinal-1 policy candidate"
+            )
+        occurrence = store.sidecar_repository().get(
+            completion_result.occurrence_id
+        )
+        head = occurrence.checkpoints[-1]
+        selected_job = store.job_repository().get(selected_id)
+        sibling_job = store.job_repository().get(sibling_id)
+
+        def _count(sql, parameter=()):
+            return int(connection.execute(sql, parameter).fetchone()[0])
+
+        def _events(job_identifier):
+            return _count(
+                "SELECT count(*) FROM job_transition_events"
+                " WHERE job_id = ?",
+                (job_identifier,),
+            )
+
+        publication_units_present = 0
+        for ordinal in (
+            fixture._SPAWN_COMPLETION_INPUT_PUBLICATION_ORDINAL,
+            fixture._SPAWN_COMPLETION_INPUT_PUBLICATION_OTHER_ORDINAL,
+        ):
+            content = derive_sidecar_child_input_content(
+                completion_result, ordinal
+            )
+            if resolve_sidecar_child_input_content(
+                publication_root, completion_result, ordinal, content.ref
+            ) == content:
+                publication_units_present += 1
+        entry = {
+            "hold_stage": "selected_child_durable_start_committed",
+            "writer_pid": os.getpid(),
+            "writer_process_group": os.getpgrp(),
+            "store_transaction_active": bool(connection.in_transaction),
+            "store_connection_usable": bool(
+                connection.execute("SELECT 1").fetchone()[0] == 1
+            ),
+            "checkpoint_head_sequence": head.sequence,
+            "checkpoint_head_phase": head.phase,
+            "checkpoint_head_kind": head.kind,
+            "selected_child_job_id": selected_id,
+            "selected_child_status": selected_job.status.value,
+            "selected_child_attempt_count": selected_job.attempt_count,
+            "selected_child_event_count": _events(selected_id),
+            "selected_child_lease_held": (
+                selected_job.lease_owner is not None
+                and selected_job.lease_until is not None
+            ),
+            "sibling_child_job_id": sibling_id,
+            "sibling_child_status": sibling_job.status.value,
+            "sibling_child_attempt_count": sibling_job.attempt_count,
+            "sibling_child_event_count": _events(sibling_id),
+            "jobs_count": _count("SELECT count(*) FROM jobs"),
+            "transition_events_count": _count(
+                "SELECT count(*) FROM job_transition_events"
+            ),
+            "bindings_count": _count(
+                "SELECT count(*) FROM"
+                " daily_review_sidecar_child_job_bindings"
+            ),
+            "checkpoints_count": _count(
+                "SELECT count(*) FROM daily_review_sidecar_checkpoints"
+            ),
+            "evidence_count": _count(
+                "SELECT count(*) FROM"
+                " daily_review_sidecar_prepare_task_binding_evidence"
+            ),
+            "publication_units_present": publication_units_present,
+            "publication_root_identity_verified": (
+                verify_sidecar_child_input_content_root(publication_root)
+                is not None
+            ),
+            "socket_resolver_refused_count": socket_refusals["resolver"],
+            "socket_connect_refused_count": socket_refusals["connect"],
+            "socket_bind_listen_refused_count": (
+                socket_refusals["bind_listen"]
+            ),
+            "socket_datagram_refused_count": socket_refusals["datagram"],
+            "repo_opens_allowed_count": sum(
+                1 for path in repo_opens if _repo_open_allowed(path)
+            ),
+            "repo_opens_refused_count": sum(
+                1 for path in repo_opens if not _repo_open_allowed(path)
+            ),
+        }
+        marker_path = os.path.join(
+            sync_dir, "durable-start-hold.json"
+        )
+        with open(marker_path, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps(entry, sort_keys=True))
+            handle.flush()
+            os.fsync(handle.fileno())
+        while True:
+            time.sleep(0.2)
+
+    start_module.start_sidecar_child_job = _observing_start
+
+
+try:
+    _seed_isolated_store()
+    _hold_after_durable_child_start()
+    fixture._spawn_provider_outcome_once(
+        {
+            "port_mode": "spawn_completion_child_registration",
+            "prefect_runtime": "available",
+            "v3_store_path": str(v3_store_path),
+            "occurrence_id": occurrence_id,
+            "expected_attempt_count": 1,
+            "occurred_at": occurred_at.isoformat(),
+            "claim_token": claim_token,
+            "evidence_ref": evidence_ref,
+            "evidence_sha256": evidence_sha,
+        }
+    )
+except BaseException as failure:
+    with open(
+        os.path.join(sync_dir, "writer-error.txt"), "w", encoding="utf-8"
+    ) as handle:
+        handle.write(
+            "V3-06V-WRITER failure_stage=before_durable_start_hold"
+            " failure_class=" + type(failure).__name__ + "\\n"
+        )
+    raise SystemExit(1)
+with open(
+    os.path.join(sync_dir, "writer-error.txt"), "w", encoding="utf-8"
+) as handle:
+    handle.write(
+        "V3-06V-WRITER failure_stage=returned_without_hold"
+        " failure_class=MissingDurableStartHold\\n"
+    )
+raise SystemExit(1)
+"""
+
+
+def _v3_06v_post_interruption_full_batch_audit(
+    *,
+    state_root: Path,
+    db_path: Path,
+    reader_cwd: Path,
+    occurrence_id: str,
+    publication_root: Path,
+    child_job_ids: tuple[str, str],
+) -> dict:
+    """Run the one post-interruption read-only full-batch audit.
+
+    The embedded fresh-interpreter program travels on stdin (``python
+    -``) exactly like the 06U post-exit reader, and reuses the frozen
+    06U opener first: the one explicit-path context-managed
+    ``mode=ro`` / ``query_only`` factory over the unchanged read-only
+    prepare/spawn audit repository — a context manager whose open and
+    every fixed refusal (a hot journal/WAL/SHM sidecar sibling, a
+    WAL-format header, an unsupported mode or identity) happen at
+    context ENTRY, inside the ``with`` statement, never at the factory
+    call — so the one fixed-refusal catch wraps exactly that entry
+    scope, before any raw SQLite connection: an interrupted store
+    whose genuine state the opener rejects is refused without any
+    read-write fallback, repair, checkpoint, sidecar removal, or
+    filesystem change, and the refusal branch then proves
+    byte-for-byte zero writes over the complete store-entry and
+    publication-root digest sets and reports only the fixed refusal
+    classification plus the bounded sidecar count and the two bounded
+    socket-refusal counts. Any failure of the
+    same exception classes arising only AFTER entry — from the audit
+    composition, the scene read, or the raw count reads — is re-raised
+    as the genuine failure it is, never classified as the opener
+    refusal. In the ordinary branch — the committed START transaction
+    closed cleanly, so the abruptly killed writer left no sidecar —
+    the unchanged ``audit_sidecar_prepare_spawn_evidence_full_batch``
+    composition runs exactly once with only the occurrence id and the
+    fixture's existing isolated POSIX publication root, and inside the
+    same read-only repository context the existing
+    ``read_durable_prepare_spawn_audit_scene`` read port re-derives
+    the durable v14 child-job binding batch once, so the two synthetic
+    child ids received on argv are correlated against the reopened
+    database itself — the ordered binding child ids must equal the
+    argv order exactly, the selected id must be the ordinal-1 binding
+    child and the sibling the ordinal-2 binding child, the selected
+    child's actual event kinds must be exactly CLAIM then START, and
+    the sibling must carry no events (event payloads and the claim
+    token stay strictly private: only the fixed kind members enter the
+    comparison, and no kind list is ever emitted). The five table
+    counts, read through one separate raw ``mode=ro`` connection only
+    after the opener proved the ordinary rollback-journal state, plus
+    the store-file sibling-name set, the byte digests of the store file
+    and every matching sidecar entry, and the publication root's
+    complete file-digest set compare equal before and after the one
+    call. The program emits only fixed classifications/counts plus the
+    two synthetic child ids received on argv — ids now proven to be
+    exactly the durable binding ids; no path, digest, fingerprint,
+    chain observation, payload, event kind, or raw SQLite text ever
+    leaves the interpreter, and the interrupted child is reported
+    strictly as the observed unfinished RUNNING state — never as
+    success, recovery, or authorization. The interpreter runs in the
+    fixed allowlist child environment (no ambient credential, token,
+    proxy, or ``PREFECT_`` value), and its failure boundary reports a
+    fixed stage/classification pair only — never its captured stderr.
+    Like the writer, the reader installs its audit hook before any
+    import of repository code and FAILS CLOSED on every external
+    socket activity — all name and reverse-name resolution
+    (``socket.getaddrinfo``, ``socket.gethostbyname``,
+    ``socket.gethostbyname_ex``, ``socket.gethostbyaddr``, and
+    ``socket.getnameinfo``) and the connect itself raise the one
+    fixed value-free audit error before any external activity can
+    occur, ``socket.bind`` is refused the same way, and both
+    ``socket.socket.listen`` and the datagram transmit methods
+    ``socket.socket.sendto``/``socket.socket.sendmsg`` (where the
+    platform provides it) — for which CPython raises no audit event
+    and which need no resolution, connect, or bind to send a UDP
+    datagram to an external host — are refused by the fixed guard on
+    the method itself, with no destination host or event argument
+    ever read, recorded, or emitted; only the four bounded refusal
+    counts (zero in the pinned state) join either output shape. The
+    parent consumes the reader's stdout only through the fixed schema
+    validator: a timeout, a nonzero exit, malformed JSON, or any key,
+    type, allowlist, bound, or synthetic-id-shape violation raises one
+    AssertionError with fixed stage/reason labels only, so no
+    unexpected path, log, or diagnostic text can ever enter a pytest
+    failure surface.
+    """
+
+    source = r"""
+import hashlib, json, os, socket, sqlite3, sys
+from pathlib import Path
+from urllib.parse import quote
+
+db_path, occurrence_id, root_path = sys.argv[1:4]
+child_job_ids = list(sys.argv[4:6])
+
+# The same fail-closed socket boundary as the writer, installed
+# before any import of repository code: every name and reverse-name
+# resolution entry point (getaddrinfo, gethostbyname, gethostbyname_ex,
+# gethostbyaddr, getnameinfo) and the connect itself raise the one
+# fixed value-free audit error BEFORE any external activity can
+# occur, socket.bind is refused the same way, and socket.socket.listen
+# — for which CPython raises no audit event — is refused by the fixed
+# guard on the method itself, exactly as are the datagram transmit
+# methods sendto/sendmsg (sendmsg where the platform provides it),
+# which need no resolution, connect, or bind to send a UDP datagram
+# to an external host; no destination host or event argument is ever
+# read, recorded, or emitted anywhere, and only the four bounded
+# refusal counts ever leave the interpreter.
+socket_refusals = {
+    "resolver": 0,
+    "connect": 0,
+    "bind_listen": 0,
+    "datagram": 0,
+}
+
+_SOCKET_RESOLVER_AUDIT_EVENTS = frozenset((
+    "socket.getaddrinfo",
+    "socket.gethostbyname",
+    "socket.gethostbyname_ex",
+    "socket.gethostbyaddr",
+    "socket.getnameinfo",
+))
+
+
+def _socket_audit(event, args):
+    if event in _SOCKET_RESOLVER_AUDIT_EVENTS:
+        socket_refusals["resolver"] += 1
+        raise RuntimeError(
+            "V3-06V socket name resolution refused by audit boundary"
+        )
+    if event == "socket.connect":
+        socket_refusals["connect"] += 1
+        raise RuntimeError(
+            "V3-06V socket connect refused by audit boundary"
+        )
+    if event == "socket.bind":
+        socket_refusals["bind_listen"] += 1
+        raise RuntimeError(
+            "V3-06V socket listener refused by audit boundary"
+        )
+
+
+sys.addaudithook(_socket_audit)
+
+_real_socket_listen = socket.socket.listen
+
+
+def _refused_socket_listen(owner, *args, **kwargs):
+    socket_refusals["bind_listen"] += 1
+    raise RuntimeError(
+        "V3-06V socket listener refused by audit boundary"
+    )
+
+
+socket.socket.listen = _refused_socket_listen
+
+# CPython likewise raises no audit event for the datagram transmit
+# methods, so without this guard a UDP sendto/sendmsg could reach an
+# external host with no resolution, connect, or bind at all: the same
+# fixed value-free datagram refusal guards each method itself
+# (sendmsg only where the platform provides it), installed beside the
+# listen guard before any import of repository code, reading no
+# destination or address argument.
+def _refused_socket_datagram(owner, *args, **kwargs):
+    socket_refusals["datagram"] += 1
+    raise RuntimeError(
+        "V3-06V socket datagram transmit refused by audit boundary"
+    )
+
+
+socket.socket.sendto = _refused_socket_datagram
+if hasattr(socket.socket, "sendmsg"):
+    socket.socket.sendmsg = _refused_socket_datagram
+
+from trader.application.sidecar_prepare_spawn_audit import (
+    SidecarPrepareSpawnAuditClassification,
+    audit_sidecar_prepare_spawn_evidence_full_batch,
+)
+from trader.jobs import JobTransitionKind
+from trader.persistence.errors import (
+    V3StoreIdentityError,
+    V3StorePathError,
+)
+from trader.persistence.sidecar_prepare_spawn_audit_read_open import (
+    open_read_only_sidecar_prepare_spawn_audit_repository,
+)
+
+_FULL_BATCH_NAME = (
+    "full_batch_durable_publication_chains_verified_read_only_"
+    "cross_storage_non_atomic"
+)
+_FULL_BATCH = SidecarPrepareSpawnAuditClassification(_FULL_BATCH_NAME)
+_POST_INTERRUPT_VERIFIED = "full_batch_audit_verified_post_interruption"
+_OPENER_REFUSED = "opener_refused_read_only_zero_writes"
+
+def store_sibling_names():
+    parent = Path(db_path).parent
+    base = Path(db_path).name
+    return sorted(
+        entry.name for entry in parent.iterdir()
+        if entry.name.startswith(base)
+    )
+
+def store_entry_digests():
+    entries = {}
+    parent = Path(db_path).parent
+    base = Path(db_path).name
+    for entry in sorted(parent.iterdir()):
+        if entry.name != base and not entry.name.startswith(base + "-"):
+            continue
+        if entry.is_file() and not entry.is_symlink():
+            digest = hashlib.sha256()
+            with open(entry, "rb") as handle:
+                for chunk in iter(lambda: handle.read(65536), b""):
+                    digest.update(chunk)
+            entries[entry.name] = digest.hexdigest()
+        else:
+            entries[entry.name] = "non-regular-entry"
+    return entries
+
+def root_file_digests():
+    entries = {}
+    for directory, _subdirs, files in os.walk(root_path):
+        for name in files:
+            full = Path(directory) / name
+            digest = hashlib.sha256()
+            with open(full, "rb") as handle:
+                for chunk in iter(lambda: handle.read(65536), b""):
+                    digest.update(chunk)
+            entries[str(full.relative_to(root_path))] = digest.hexdigest()
+    return entries
+
+def sidecar_sibling_count():
+    return sum(
+        1
+        for suffix in ("-journal", "-wal", "-shm")
+        if os.path.lexists(str(Path(db_path)) + suffix)
+    )
+
+def counts(conn):
+    return [
+        conn.execute("SELECT count(*) FROM jobs").fetchone()[0],
+        conn.execute(
+            "SELECT count(*) FROM job_transition_events"
+        ).fetchone()[0],
+        conn.execute(
+            "SELECT count(*) FROM daily_review_sidecar_child_job_bindings"
+        ).fetchone()[0],
+        conn.execute(
+            "SELECT count(*) FROM daily_review_sidecar_checkpoints"
+        ).fetchone()[0],
+        conn.execute(
+            "SELECT count(*) FROM "
+            "daily_review_sidecar_prepare_task_binding_evidence"
+        ).fetchone()[0],
+    ]
+
+before_siblings = store_sibling_names()
+before_store_digests = store_entry_digests()
+before_root_files = root_file_digests()
+before_sidecar_count = sidecar_sibling_count()
+
+observation = None
+chains = None
+refused = False
+entered = False
+try:
+    with open_read_only_sidecar_prepare_spawn_audit_repository(
+        db_path
+    ) as repository:
+        entered = True
+        raw_uri = "file:" + quote(
+            db_path.replace("\\", "/"), safe="/:"
+        ) + "?mode=ro"
+        raw = sqlite3.connect(raw_uri, uri=True)
+        try:
+            raw.execute("PRAGMA query_only=ON")
+            before_counts = counts(raw)
+        finally:
+            raw.close()
+        observation = audit_sidecar_prepare_spawn_evidence_full_batch(
+            repository, occurrence_id, root_path
+        )
+        chains = observation.child_chains
+        # The durable binding correlation, inside the same read-only
+        # repository context through the existing scene read port: the
+        # v14 child-job binding batch re-derived from the reopened
+        # database itself must carry the argv child ids in exactly the
+        # argv order (the selected id as the ordinal-1 binding child,
+        # the sibling as the ordinal-2 binding child), and the actual
+        # event kinds of the selected binding's child scene must be
+        # exactly CLAIM then START with the sibling carrying no
+        # events. Event payloads, fingerprints, and the claim token
+        # stay strictly private: only the fixed kind members enter the
+        # comparison below, and no kind list is ever emitted.
+        scene = repository.read_durable_prepare_spawn_audit_scene(
+            occurrence_id
+        )
+        binding_child_job_ids = [
+            row["child_job_id"] for row in scene.child_bindings
+        ]
+        binding_unit_ordinals = [
+            row["unit_ordinal"] for row in scene.child_bindings
+        ]
+        binding_event_kinds = [
+            [event.command.kind for event in child.transition_events]
+            for child in scene.child_scenes
+        ]
+        raw = sqlite3.connect(raw_uri, uri=True)
+        try:
+            raw.execute("PRAGMA query_only=ON")
+            after_counts = counts(raw)
+        finally:
+            raw.close()
+except (V3StorePathError, V3StoreIdentityError):
+    if entered:
+        # A failure of these classes from INSIDE the entered scope —
+        # the audit composition or the raw count reads — is a genuine
+        # failure, never the opener's entry refusal.
+        raise
+    refused = True
+
+after_siblings = store_sibling_names()
+after_store_digests = store_entry_digests()
+after_root_files = root_file_digests()
+after_sidecar_count = sidecar_sibling_count()
+
+if (
+    before_siblings != after_siblings
+    or before_store_digests != after_store_digests
+    or before_root_files != after_root_files
+    or before_sidecar_count != after_sidecar_count
+):
+    raise SystemExit(
+        "the post-interruption read changed durable or published state"
+    )
+
+if refused:
+    print(json.dumps({
+        "audit_classification": _OPENER_REFUSED,
+        "sidecar_sibling_count": before_sidecar_count,
+        "socket_resolver_refused_count": socket_refusals["resolver"],
+        "socket_connect_refused_count": socket_refusals["connect"],
+        "socket_bind_listen_refused_count": (
+            socket_refusals["bind_listen"]
+        ),
+        "socket_datagram_refused_count": socket_refusals["datagram"],
+    }, sort_keys=True))
+    raise SystemExit(0)
+
+if (
+    after_counts != [3, 4, 2, 4, 1]
+    or before_counts != after_counts
+    or observation.classification is not _FULL_BATCH
+    or observation.occurrence_id != occurrence_id
+    or observation.checkpoint_head_sequence != 4
+    or observation.expected_task_count != 2
+    or len(observation.expected_task_ids) != 2
+    or len(set(observation.expected_task_ids)) != 2
+    or observation.observed_spawn_unit_count != 2
+    or observation.parent_status.value != "running"
+    or observation.parent_attempt_count != 1
+    or observation.parent_lease_owner is None
+    or observation.parent_lease_until is None
+    or observation.selected_unit_ordinal is not None
+    or chains is None
+    or [chain.unit_ordinal for chain in chains] != [1, 2]
+    or chains[0].current_status.value != "running"
+    or chains[0].attempt_count != 1
+    or chains[0].transition_event_count != 2
+    or chains[0].lease_owner is None
+    or chains[0].lease_until is None
+    or chains[1].current_status.value != "scheduled"
+    or chains[1].attempt_count != 0
+    or chains[1].transition_event_count != 0
+    or chains[1].lease_owner is not None
+    or chains[1].lease_until is not None
+    or any(
+        type(chain.event_head_fingerprint) is not str
+        or len(chain.event_head_fingerprint) != 64
+        for chain in chains
+    )
+    or chains[0].event_head_fingerprint == chains[1].event_head_fingerprint
+    or binding_unit_ordinals != [1, 2]
+    or binding_child_job_ids != child_job_ids
+    or binding_event_kinds != [
+        [JobTransitionKind.CLAIM, JobTransitionKind.START],
+        [],
+    ]
+):
+    raise SystemExit("invalid post-interruption full-batch audit observation")
+
+print(json.dumps({
+    "audit_classification": _POST_INTERRUPT_VERIFIED,
+    "child_attempts": [chains[0].attempt_count, chains[1].attempt_count],
+    "child_event_counts": [
+        chains[0].transition_event_count,
+        chains[1].transition_event_count,
+    ],
+    "child_job_ids": child_job_ids,
+    "child_lease_states": [
+        chains[0].lease_owner is not None,
+        chains[1].lease_owner is not None,
+    ],
+    "child_statuses": [
+        chains[0].current_status.value,
+        chains[1].current_status.value,
+    ],
+    "checkpoint_head_sequence": observation.checkpoint_head_sequence,
+    "counts": after_counts,
+    "expected_task_count": observation.expected_task_count,
+    "observed_spawn_unit_count": observation.observed_spawn_unit_count,
+    "parent_attempt_count": observation.parent_attempt_count,
+    "parent_status": observation.parent_status.value,
+    "socket_resolver_refused_count": socket_refusals["resolver"],
+    "socket_connect_refused_count": socket_refusals["connect"],
+    "socket_bind_listen_refused_count": (
+        socket_refusals["bind_listen"]
+    ),
+    "socket_datagram_refused_count": socket_refusals["datagram"],
+}, sort_keys=True))
+"""
+    compile(source, "<v3-06v-post-interruption-full-batch-audit>", "exec")
+    try:
+        completed = subprocess.run(
+            [
+                sys.executable,
+                "-",
+                str(db_path),
+                occurrence_id,
+                str(publication_root),
+                *child_job_ids,
+            ],
+            input=source,
+            cwd=str(reader_cwd),
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+            env=_v3_06v_child_environment(state_root, prefect_isolated=False),
+        )
+    except subprocess.TimeoutExpired:
+        # The timeout exception's own text carries the command argv
+        # (temporary paths); the fixed label is the whole failure
+        # surface, exactly like the exit-nonzero boundary below.
+        raise AssertionError(
+            "the V3-06V post-interruption full-batch audit reader "
+            "timed out; stage=post-interruption-reader; "
+            "classification=reader-timeout"
+        ) from None
+    assert completed.returncode == 0, (
+        "the V3-06V post-interruption full-batch audit reader failed; "
+        "stage=post-interruption-reader; "
+        "classification=reader-exit-nonzero"
+    )
+    try:
+        parsed = json.loads(completed.stdout)
+    except ValueError:
+        # Malformed JSON is one fixed failure label, never the raw
+        # stdout text a hostile or broken reader could have printed.
+        raise AssertionError(
+            "the V3-06V post-interruption full-batch audit reader "
+            "emitted malformed JSON; stage=post-interruption-reader; "
+            "classification=reader-output-not-json"
+        ) from None
+    return _v3_06v_validate_post_interruption_reader_output(
+        parsed, child_job_ids
+    )
+
+
+def _v3_06v_validate_post_interruption_reader_output(
+    output: object, child_job_ids: tuple[str, str]
+) -> dict:
+    """Validate the reader's parsed stdout against its fixed schema.
+
+    One fixed fail-closed boundary between the fresh-interpreter
+    reader's text output and every parent-side use of it: the value
+    must be exactly one dict over one of the two fixed key sets (the
+    ordinary verified shape or the opener-refused shape), every
+    classification and status label must come from the fixed
+    allowlists, every count must be an exact bounded ``int``, every
+    lease flag an exact ``bool``, and the two child ids must carry the
+    exact synthetic shape (the frozen prefix plus 64 lowercase hex
+    characters) and equal the argv ids the reader received, in order —
+    all before any parent assertion consumes the value, so no
+    unexpected path, log, diagnostic, or payload text can ever enter a
+    pytest failure surface. Every violation raises one AssertionError
+    carrying fixed stage/reason labels only; no output value is ever
+    embedded in a message.
+    """
+
+    def _invalid(reason: str) -> AssertionError:
+        return AssertionError(
+            "the V3-06V post-interruption reader emitted output outside "
+            "its fixed schema; stage=reader-output-schema; reason=" + reason
+        )
+
+    def _bounded_int(value: object, reason: str, high: int) -> None:
+        if type(value) is not int or not 0 <= value <= high:
+            raise _invalid(reason)
+
+    def _synthetic_child_id(value: object) -> None:
+        if (
+            type(value) is not str
+            or not value.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
+            or len(value) != len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
+            or not set(value[len(_V3_06M_CHILD_JOB_ID_PREFIX) :])
+            <= set("0123456789abcdef")
+        ):
+            raise _invalid("child-id-not-synthetic-shaped")
+
+    if type(output) is not dict:
+        raise _invalid("not-one-object")
+    classification = output.get("audit_classification")
+    if type(classification) is not str:
+        raise _invalid("classification-not-text")
+    if classification not in (
+        _V3_06V_POST_INTERRUPTION_AUDIT_VERIFIED,
+        _V3_06V_OPENER_REFUSED_ZERO_WRITES,
+    ):
+        raise _invalid("classification-not-allowlisted")
+    expected_keys = (
+        _V3_06V_READER_OUTPUT_VERIFIED_KEYS
+        if classification == _V3_06V_POST_INTERRUPTION_AUDIT_VERIFIED
+        else _V3_06V_READER_OUTPUT_REFUSED_KEYS
+    )
+    if set(output) != expected_keys:
+        raise _invalid("key-set-not-exact")
+    for key in (
+        "socket_resolver_refused_count",
+        "socket_connect_refused_count",
+        "socket_bind_listen_refused_count",
+        "socket_datagram_refused_count",
+    ):
+        _bounded_int(output[key], key + "-not-bounded-int", 1024)
+    if classification == _V3_06V_OPENER_REFUSED_ZERO_WRITES:
+        _bounded_int(
+            output["sidecar_sibling_count"],
+            "sidecar-sibling-count-not-bounded-int",
+            3,
+        )
+        return output
+    for key, high in (
+        ("checkpoint_head_sequence", 8),
+        ("expected_task_count", 64),
+        ("observed_spawn_unit_count", 64),
+        ("parent_attempt_count", 64),
+    ):
+        _bounded_int(output[key], key + "-not-bounded-int", high)
+    if type(output["parent_status"]) is not str or output[
+        "parent_status"
+    ] not in _V3_06V_READER_OUTPUT_STATUS_ALLOWLIST:
+        raise _invalid("parent-status-not-allowlisted")
+    for key in ("child_attempts", "child_event_counts"):
+        values = output[key]
+        if type(values) is not list or len(values) != 2:
+            raise _invalid(key + "-not-a-pair")
+        for value in values:
+            _bounded_int(value, key + "-element-not-bounded-int", 64)
+    counts = output["counts"]
+    if type(counts) is not list or len(counts) != 5:
+        raise _invalid("counts-not-five")
+    for value in counts:
+        _bounded_int(value, "counts-element-not-bounded-int", 4096)
+    for key in ("child_statuses", "child_lease_states"):
+        values = output[key]
+        if type(values) is not list or len(values) != 2:
+            raise _invalid(key + "-not-a-pair")
+        for value in values:
+            if key == "child_statuses":
+                if (
+                    type(value) is not str
+                    or value not in _V3_06V_READER_OUTPUT_STATUS_ALLOWLIST
+                ):
+                    raise _invalid("child-status-not-allowlisted")
+            elif type(value) is not bool:
+                raise _invalid("child-lease-state-not-boolean")
+    ids = output["child_job_ids"]
+    if type(ids) is not list or len(ids) != 2:
+        raise _invalid("child-job-ids-not-a-pair")
+    for value in ids:
+        _synthetic_child_id(value)
+    if ids != [child_job_ids[0], child_job_ids[1]]:
+        raise _invalid("child-job-ids-not-the-argv-order")
+    return output
+
+
+@requires_prefect_poc
+def test_v3_06v_interrupted_durable_child_start_audited_read_only_after_reap(
+    tmp_path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    """One interrupted durable child START, audited read-only after reap.
+
+    The V3-06V intersection scenario, Linux-only and fixture-only: the
+    genuine 06N-06P durable child chain — both units published, both
+    children registered, the selected child claimed and STARTed —
+    commits inside one lightweight test-owned writer process (its own
+    session, exactly like the 05D interruption writer; never a Prefect
+    runtime, and this scenario makes no Prefect-runtime claim), a fixed
+    ready marker is written strictly after the real D4C4 START seam
+    returned from its committed durable transaction — the writer first
+    proving in-process that the selected START command is exactly the
+    ordinal-1 policy candidate, then recording that the SQLite
+    transaction is closed, that the writer's store connection remains
+    open, and the durable boundary facts — and the writer then blocks
+    before any next store write or external operation. The parent
+    validates the retained exact writer PID/process-group, proves the
+    group holds only that one test-created member, delivers exactly
+    one bounded SIGKILL to that group, and proves the writer gone and
+    the group reaped before any post-exit store open. Only then does
+    one fresh interpreter reopen the same isolated V3 file through the
+    unchanged 06U ``mode=ro`` / ``query_only`` opener and the
+    unchanged read-only full-batch audit exactly once: the interrupted
+    selected child is reconstructed exactly as the durable sequence-4
+    head, its two CLAIM/START events, its held lease, its unchanged
+    still-SCHEDULED sibling and RUNNING attempt-1 parent — reported
+    strictly as observed unfinished state, never as success,
+    authorization, or recovery — and inside the same read-only
+    repository context the existing scene read port correlates the two
+    synthetic child ids against the durable binding batch re-derived
+    from the reopened database itself: the ordered binding ids equal
+    the marker/argv order exactly, the selected id is the ordinal-1
+    binding child whose actual event kinds are CLAIM then START, and
+    the sibling is the ordinal-2 binding child with no events. If the
+    genuine interrupted SQLite state is one the frozen opener refuses
+    (a hot journal, WAL/SHM, or unsupported mode), the refusal and
+    zero writes are the characterization: nothing is repaired,
+    checkpointed, removed, or reopened writable, and the entire state
+    root is retained as evidence. Preservation is in fact the DEFAULT
+    from before the writer is even launched — the finalizer may have
+    to kill a still-running writer after a marker timeout or any early
+    failure, possibly mid-write with a hot journal on disk, so every
+    failure path (pre-ready, refused, or in-flight) retains the root
+    exactly as it stands, and nothing after any failure ever deletes
+    or changes the store, any sidecar, the publication root, or any
+    log; only the complete ordinary read-only audit returning, passing
+    the fixed output-schema validation, matching its exact expected
+    observation, and proving zero writes releases the root to the
+    bounded teardown. Both children fail closed at their Python audit
+    boundary before any external socket activity, listener, or
+    datagram can occur — all five name/reverse-name resolution events
+    and the connect itself raise the one fixed value-free refusal
+    error inside the hook, socket.bind is refused the same way, and
+    socket.socket.listen plus the datagram transmit methods
+    socket.socket.sendto/sendmsg (for which CPython raises no audit
+    event, and which need no resolution, connect, or bind to send a
+    UDP datagram to an external host) are refused by the fixed guard
+    on the method itself, with no destination host or event argument
+    ever read, recorded, or emitted, and only the bounded zero
+    refusal counts (resolution, connect, listener, datagram) in the
+    marker/result. Both children run in the
+    fixed allowlist
+    child environment (task-owned HOME/TMP roots, the five 05A
+    isolated Prefect pins for the writer, no ambient credential,
+    token, or proxy value). The reader adds no rows, events, or
+    files, and no replay, retry, auto-reclaim, sequence-5, collect,
+    parent closeout, dispatch, or D2 behavior exists anywhere here.
+    """
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06V interrupted durable child START audit is Linux-only "
+            "(requires sys.platform == 'linux'; got " + repr(sys.platform)
+            + ")"
+        )
+    compile(
+        _V3_06V_WRITER_SOURCE,
+        "<v3-06v-interrupted-durable-start-writer>",
+        "exec",
+    )
+    (
+        state_root,
+        _isolated_cwd_unused,
+        reader_cwd,
+        writer_start,
+        _db_path_unused,
+        v3_db_path,
+    ) = _v3_06a_scenario_root_setup(
+        tmp_path, "v3-06v-interrupted-durable-start-state-root"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    sync_dir = state_root / "sync"
+    sync_dir.mkdir()
+    marker_path = sync_dir / _V3_06V_WRITER_HOLD_MARKER_FILE_NAME
+    writer_stdout_path = state_root / "writer-stdout.log"
+    writer_stderr_path = state_root / "writer-stderr.log"
+    environment = _v3_06v_child_environment(
+        state_root, prefect_isolated=True
+    )
+    writer_stdout = open(
+        writer_stdout_path, "w", encoding="utf-8", errors="replace"
+    )
+    writer_stderr = open(
+        writer_stderr_path, "w", encoding="utf-8", errors="replace"
+    )
+    writer: subprocess.Popen | None = None
+    # Evidence preservation is the DEFAULT from before any child is
+    # launched: the finalizer below may have to kill a still-running
+    # writer after a marker timeout or any early failure — possibly
+    # while the writer is inside a write, leaving a hot journal on
+    # disk — so no failure path may ever reach the bounded teardown
+    # and delete that state. The flag is released to False at exactly
+    # one point, after the complete ordinary fresh-interpreter audit
+    # has validated the exact expected output and its zero-write
+    # evidence (the reader's own before/after digest equality behind
+    # the checked exit code).
+    preserve_evidence = True
+    try:
+        writer = subprocess.Popen(
+            [
+                sys.executable,
+                "-",
+                str(state_root),
+                str(isolated_cwd),
+                str(PROJECT_ROOT),
+                str(v3_db_path),
+                str(sync_dir),
+            ],
+            cwd=str(writer_start),
+            env=environment,
+            stdin=subprocess.PIPE,
+            stdout=writer_stdout,
+            stderr=writer_stderr,
+            text=True,
+            start_new_session=True,
+        )
+        assert writer.stdin is not None
+        writer.stdin.write(_V3_06V_WRITER_SOURCE)
+        writer.stdin.close()
+        entry = _wait_for_interruption_json(
+            marker_path, _INTERRUPTION_WRITER_READY_TIMEOUT, writer
+        )
+        if entry is None:
+            writer_returncode = writer.poll()
+            writer_exit_class = (
+                "running"
+                if writer_returncode is None
+                else "signal"
+                if writer_returncode < 0
+                else "exit"
+            )
+            # Fixed stage/status labels only — the writer's stderr
+            # text and every temporary path stay out of the failure
+            # surface. The finalizer below may just have killed a
+            # writer that was still inside a write, so this failure —
+            # like every other, from launch to release — keeps the
+            # whole state root preserved for diagnosis, and the
+            # diagnostics live only in that root's own log files.
+            raise AssertionError(
+                "the V3-06V writer never recorded its durable START "
+                "hold; stage=writer-hold-marker; writer_exited="
+                + str(writer_returncode is not None)
+                + "; writer_exit_class=" + writer_exit_class
+                + "; writer_exit_code=" + str(writer_returncode)
+                + "; failure_marker_present="
+                + str((sync_dir / "writer-error.txt").exists())
+                + "; stderr_empty="
+                + str(
+                    writer_stderr_path.exists()
+                    and writer_stderr_path.stat().st_size == 0
+                )
+            )
+
+        # The fixed ready marker means exactly one thing: the real D4C4
+        # START call returned from its committed durable transaction,
+        # and only fixed labels, bounded counts, the two synthetic
+        # child ids, the durable head facts, the transaction/connection
+        # boundary, and safe ownership facts crossed out of the writer.
+        # Every field check reports one fixed field label only — the
+        # marker's own values (untrusted writer output until each
+        # check passes) can never enter a pytest failure surface; the
+        # preserved state root keeps the actual bytes for diagnosis.
+        marker_text = marker_path.read_text(encoding="utf-8")
+
+        def _marker_invalid(field: str) -> AssertionError:
+            return AssertionError(
+                "the V3-06V writer hold marker failed its fixed "
+                "validation; stage=marker-field; field=" + field
+            )
+
+        def _marker_assert(condition: bool, field: str) -> None:
+            if not condition:
+                raise _marker_invalid(field)
+
+        _marker_assert(
+            set(entry) == _V3_06V_HOLD_MARKER_KEYS, "key_set"
+        )
+        _marker_assert(entry["hold_stage"] == _V3_06V_HOLD_STAGE, "hold_stage")
+        _marker_assert(entry["writer_pid"] == writer.pid, "writer_pid")
+        _marker_assert(
+            entry["writer_process_group"] == writer.pid,
+            "writer_process_group",
+        )
+        _marker_assert(
+            entry["store_transaction_active"] is False,
+            "store_transaction_active",
+        )
+        _marker_assert(
+            entry["store_connection_usable"] is True,
+            "store_connection_usable",
+        )
+        _marker_assert(
+            entry["checkpoint_head_sequence"] == 4,
+            "checkpoint_head_sequence",
+        )
+        _marker_assert(
+            entry["checkpoint_head_phase"] == "spawn",
+            "checkpoint_head_phase",
+        )
+        _marker_assert(
+            entry["checkpoint_head_kind"] == "completed",
+            "checkpoint_head_kind",
+        )
+        selected_id = entry["selected_child_job_id"]
+        sibling_id = entry["sibling_child_job_id"]
+        for child_id, child_field in (
+            (selected_id, "selected_child_job_id_shape"),
+            (sibling_id, "sibling_child_job_id_shape"),
+        ):
+            _marker_assert(
+                isinstance(child_id, str)
+                and child_id.startswith(_V3_06M_CHILD_JOB_ID_PREFIX)
+                and len(child_id)
+                == len(_V3_06M_CHILD_JOB_ID_PREFIX) + 64
+                and set(child_id[len(_V3_06M_CHILD_JOB_ID_PREFIX) :])
+                <= set("0123456789abcdef"),
+                child_field,
+            )
+        _marker_assert(selected_id != sibling_id, "child_job_ids_distinct")
+        _marker_assert(
+            entry["selected_child_status"] == "running",
+            "selected_child_status",
+        )
+        _marker_assert(
+            entry["selected_child_attempt_count"] == 1,
+            "selected_child_attempt_count",
+        )
+        _marker_assert(
+            entry["selected_child_event_count"] == 2,
+            "selected_child_event_count",
+        )
+        _marker_assert(
+            entry["selected_child_lease_held"] is True,
+            "selected_child_lease_held",
+        )
+        _marker_assert(
+            entry["sibling_child_status"] == "scheduled",
+            "sibling_child_status",
+        )
+        _marker_assert(
+            entry["sibling_child_attempt_count"] == 0,
+            "sibling_child_attempt_count",
+        )
+        _marker_assert(
+            entry["sibling_child_event_count"] == 0,
+            "sibling_child_event_count",
+        )
+        _marker_assert(entry["jobs_count"] == 3, "jobs_count")
+        _marker_assert(
+            entry["transition_events_count"] == 4,
+            "transition_events_count",
+        )
+        _marker_assert(entry["bindings_count"] == 2, "bindings_count")
+        _marker_assert(
+            entry["checkpoints_count"] == 4, "checkpoints_count"
+        )
+        _marker_assert(entry["evidence_count"] == 1, "evidence_count")
+        _marker_assert(
+            entry["publication_units_present"] == 2,
+            "publication_units_present",
+        )
+        _marker_assert(
+            entry["publication_root_identity_verified"] is True,
+            "publication_root_identity_verified",
+        )
+        _marker_assert(
+            entry["socket_resolver_refused_count"] == 0,
+            "socket_resolver_refused_count",
+        )
+        _marker_assert(
+            entry["socket_connect_refused_count"] == 0,
+            "socket_connect_refused_count",
+        )
+        _marker_assert(
+            entry["socket_bind_listen_refused_count"] == 0,
+            "socket_bind_listen_refused_count",
+        )
+        _marker_assert(
+            entry["socket_datagram_refused_count"] == 0,
+            "socket_datagram_refused_count",
+        )
+        # The repository-open audit crossed only as the two bounded
+        # counts the writer itself classified in-process against its
+        # embedded exact allowlist mirror: every chain/fixture open is
+        # accounted allowed, nothing outside the allowlist was opened
+        # (no checkout path — absolute, relative, or normalized —
+        # joined the marker).
+        _marker_assert(
+            type(entry["repo_opens_allowed_count"]) is int,
+            "repo_opens_allowed_count_type",
+        )
+        _marker_assert(
+            type(entry["repo_opens_refused_count"]) is int,
+            "repo_opens_refused_count_type",
+        )
+        _marker_assert(
+            entry["repo_opens_allowed_count"] >= 1,
+            "repo_opens_allowed_count_value",
+        )
+        _marker_assert(
+            entry["repo_opens_refused_count"] == 0,
+            "repo_opens_refused_count_value",
+        )
+
+        # Ownership, verified before the one interruption exactly as in
+        # 05D: the writer is a session/group leader by construction,
+        # the /proc group inventory holds ONLY this test's one member
+        # (the lightweight writer starts no server, engine, or any
+        # other process — the marker's three zero socket-refusal counts
+        # above are the same fact from the inside: any attempted name
+        # resolution, connect, or listener would have been refused
+        # before the external activity and failed the writer before
+        # the hold), and the writer is still alive and holding.
+        assert writer.poll() is None
+        group_members = _interruption_group_members(writer.pid)
+        assert set(group_members) == {writer.pid}, group_members
+        assert _interruption_process_alive(writer.pid)
+
+        # One abrupt interruption of exactly the test-owned process
+        # group, then bounded verification that the writer and the
+        # whole group are gone — before any post-exit store open. The
+        # writer's abrupt death runs no ``finally``: the marker must be
+        # byte-identical and no writer-error file may exist.
+        os.killpg(writer.pid, signal.SIGKILL)
+        try:
+            writer.wait(timeout=_INTERRUPTION_STOP_TIMEOUT)
+        except subprocess.TimeoutExpired:
+            # TimeoutExpired's own text formats the writer's full argv
+            # (temporary/repository paths) and any captured pipe
+            # output; the fixed stage/status labels below are the
+            # whole failure surface. The finally below still owns the
+            # bounded cleanup, and the preservation default keeps the
+            # interrupted state root for diagnosis.
+            raise AssertionError(
+                "the V3-06V writer process did not exit within the "
+                "bounded stop timeout after the interruption; "
+                "stage=writer-exit-wait; status=writer-exit-timeout"
+            ) from None
+        if writer.poll() is None:  # pragma: no cover - defensive
+            writer.kill()
+            try:
+                writer.wait(timeout=_INTERRUPTION_STOP_TIMEOUT)
+            except subprocess.TimeoutExpired:
+                # The same fixed-label boundary for the defensive
+                # second wait: no argv, path, pipe output, message,
+                # or process object ever reaches pytest from this
+                # site either.
+                raise AssertionError(
+                    "the V3-06V writer process did not exit within "
+                    "the bounded stop timeout after the defensive "
+                    "kill; stage=writer-exit-wait-defensive; "
+                    "status=writer-exit-timeout"
+                ) from None
+        assert _wait_interruption_process_gone(
+            entry["writer_pid"], _INTERRUPTION_STOP_TIMEOUT
+        ), (
+            "the V3-06V writer process was not proven gone after the "
+            "interruption; stage=writer-process-gone"
+        )
+        assert _wait_interruption_group_reaped(
+            writer.pid, _INTERRUPTION_STOP_TIMEOUT
+        ), (
+            "the V3-06V writer process group was not proven reaped "
+            "after the interruption; stage=writer-group-reaped"
+        )
+        # Preservation stays on — it has been the default since before
+        # the launch: every failure from here on (a reader process
+        # failure, a raw opener failure, an audit error, an unexpected
+        # classification, or any later assertion) retains the entire
+        # interrupted state root exactly as it stands, and the refusal
+        # branch below keeps that default. Nothing after the
+        # interruption may delete or change the store, any sidecar, the
+        # publication root, or any log; the flag is released to False
+        # (the bounded teardown) only after the complete ordinary
+        # read-only audit returns and passes its fixed output-schema
+        # validation, its exact expected observation, and its
+        # zero-write checks (the reader's checked exit code already
+        # embodies its own before/after digest-equality zero-write
+        # proof).
+        assert not (sync_dir / "writer-error.txt").exists(), (
+            "the V3-06V writer wrote a failure marker; "
+            "stage=post-kill-writer-error-marker"
+        )
+        assert (
+            marker_path.read_text(encoding="utf-8") == marker_text
+        ), (
+            "the V3-06V writer hold marker changed after the "
+            "interruption; stage=marker-byte-identity"
+        )
+        # Fixed boolean/stat-size checks only — an unexpected writer
+        # log tail can never enter the pytest failure surface (the
+        # preserved state root keeps the actual bytes for diagnosis).
+        assert writer_stdout_path.stat().st_size == 0, (
+            "the V3-06V writer stdout log is not byte-empty; "
+            "stage=writer-stdout-empty"
+        )
+        assert writer_stderr_path.stat().st_size == 0, (
+            "the V3-06V writer stderr log is not byte-empty; "
+            "stage=writer-stderr-empty"
+        )
+
+        # Only after every owned identity is proven gone: one fresh
+        # interpreter reopens the same isolated V3 file through the
+        # unchanged 06U read-only opener and the unchanged full-batch
+        # audit — or, if the genuine interrupted state is one that
+        # opener refuses, proves the fixed refusal plus zero writes.
+        # The returned value has already passed the fixed output
+        # schema validator (exact keys/types/allowlists/bounds and the
+        # synthetic id shapes), so only fixed failure labels follow.
+        post_exit = _v3_06v_post_interruption_full_batch_audit(
+            state_root=state_root,
+            db_path=v3_db_path,
+            reader_cwd=reader_cwd,
+            occurrence_id=_V3_06A_OCCURRENCE_ID,
+            publication_root=(
+                v3_db_path.parent / _V3_06O_CHILD_INPUT_ROOT_NAME
+            ),
+            child_job_ids=(selected_id, sibling_id),
+        )
+        if (
+            post_exit["audit_classification"]
+            == _V3_06V_POST_INTERRUPTION_AUDIT_VERIFIED
+        ):
+            # The independent read-only reconstruction of exactly the
+            # interrupted durable state: the sequence-4 head, the
+            # leased RUNNING attempt-1 parent, both expected tasks, the
+            # two-unit spawn batch, the selected child's exactly two
+            # CLAIM/START events with its held lease and unfinished
+            # RUNNING status, and the completely untouched SCHEDULED
+            # sibling — the same counts the writer proved at the hold
+            # boundary, re-derived from the store alone, with the two
+            # emitted synthetic ids already proven equal to the
+            # durable ordinal-1/ordinal-2 binding ids inside the
+            # reader. One fixed failure label — the schema-validated
+            # value itself never enters a pytest failure surface.
+            assert post_exit == {
+                "audit_classification": (
+                    _V3_06V_POST_INTERRUPTION_AUDIT_VERIFIED
+                ),
+                "child_attempts": [1, 0],
+                "child_event_counts": [2, 0],
+                "child_job_ids": [selected_id, sibling_id],
+                "child_lease_states": [True, False],
+                "child_statuses": ["running", "scheduled"],
+                "checkpoint_head_sequence": 4,
+                "counts": [3, 4, 2, 4, 1],
+                "expected_task_count": 2,
+                "observed_spawn_unit_count": 2,
+                "parent_attempt_count": 1,
+                "parent_status": "running",
+                "socket_resolver_refused_count": 0,
+                "socket_connect_refused_count": 0,
+                "socket_bind_listen_refused_count": 0,
+                "socket_datagram_refused_count": 0,
+            }, (
+                "the V3-06V post-interruption ordinary audit output is "
+                "not the exact frozen observation; "
+                "stage=post-interruption-ordinary-exact-output"
+            )
+        else:
+            # The characterized refusal branch: the genuine
+            # interrupted SQLite state is one the frozen opener
+            # refuses (for this scenario's rollback-journal store,
+            # characteristically a hot journal/WAL/SHM sidecar
+            # sibling); the reader proved the fixed refusal and
+            # byte-for-byte zero writes and repaired nothing. Only the
+            # fixed classification and the five bounded counts (the
+            # sidecar count, at most journal+wal+shm, and the four
+            # zero socket-refusal counts) are reported — the schema
+            # validator already proved the exact key set, the bounded
+            # sidecar count, and the count types, so only the
+            # zero-attempt semantics remain, with fixed labels. The
+            # refusal KEEPS the default preserve-evidence state held
+            # since before the launch — every opener-defined refusal
+            # shape preserves the root, including a sibling-less
+            # unsupported-mode/header refusal — so the entire state
+            # root (the refused store, any sidecars, the publication
+            # root, and every log) is RETAINED exactly as interrupted
+            # (no deletion, journal clearing, checkpoint, repair, or
+            # writable fallback); only the fully validated ordinary
+            # branch below releases the root to the bounded teardown.
+            assert post_exit["socket_resolver_refused_count"] == 0, (
+                "the V3-06V refused-shape reader reported a nonzero "
+                "resolver refusal count; "
+                "stage=refused-socket-resolver-count"
+            )
+            assert post_exit["socket_connect_refused_count"] == 0, (
+                "the V3-06V refused-shape reader reported a nonzero "
+                "connect refusal count; "
+                "stage=refused-socket-connect-count"
+            )
+            assert post_exit["socket_bind_listen_refused_count"] == 0, (
+                "the V3-06V refused-shape reader reported a nonzero "
+                "listener refusal count; "
+                "stage=refused-socket-bind-listen-count"
+            )
+            assert post_exit["socket_datagram_refused_count"] == 0, (
+                "the V3-06V refused-shape reader reported a nonzero "
+                "datagram refusal count; "
+                "stage=refused-socket-datagram-count"
+            )
+
+        # No success, authorization, recovery, or secret surface ever
+        # crossed any scenario boundary: the synthetic claim token and
+        # any GREEN claim stay absent from every surface the children
+        # produced (the writer's two logs are already proven empty
+        # above, so they carry no surface to scan).
+        scenario_surfaces = json.dumps(post_exit, sort_keys=True) + (
+            marker_text
+        )
+        for banned in ("GREEN", "token-v3-06a"):
+            assert banned not in scenario_surfaces, banned
+
+        # The one and only release back to the bounded teardown: the
+        # complete ordinary read-only audit returned, passed the fixed
+        # output-schema validation and its exact expected observation
+        # (its zero-write proof being the reader's own before/after
+        # digest equality behind the checked exit code), and the
+        # post-read surface scan above passed. Every other outcome
+        # keeps the interrupted root — the refusal classification
+        # permanently, and every in-flight failure at any point from
+        # launch to here.
+        if post_exit["audit_classification"] == (
+            _V3_06V_POST_INTERRUPTION_AUDIT_VERIFIED
+        ):
+            preserve_evidence = False
+    finally:
+        # The frozen 05D bounded cleanup, scoped to this scenario's one
+        # owned group: a still-alive writer is group-signaled once and
+        # waited on; a group that then fails the reaped verification is
+        # re-signaled exactly once more. Any unreaped group or surviving
+        # known identity fails closed with fixed stage/status labels
+        # only and the temporary root PRESERVED for diagnosis — never
+        # removed, never converted into a pass — and no process outside
+        # this test's own writer is ever signalled. Preservation after
+        # the interruption is the default, not a special outcome: the
+        # characterized opener refusal and every in-flight failure
+        # alike keep the root, and only the fully validated ordinary
+        # audit releases it above.
+        if writer is not None and writer.poll() is None:
+            try:
+                os.killpg(writer.pid, signal.SIGKILL)
+            except OSError:
+                pass
+            try:
+                writer.wait(timeout=_INTERRUPTION_STOP_TIMEOUT)
+            except subprocess.TimeoutExpired:  # pragma: no cover
+                pass
+        unreaped_group = False
+        surviving_writer = False
+        if writer is not None:
+            if not _wait_interruption_group_reaped(
+                writer.pid, _INTERRUPTION_STOP_TIMEOUT
+            ):
+                try:
+                    os.killpg(writer.pid, signal.SIGKILL)
+                except OSError:
+                    pass
+                unreaped_group = not _wait_interruption_group_reaped(
+                    writer.pid, _INTERRUPTION_STOP_TIMEOUT
+                )
+            # Liveness-only verification of the one known retained
+            # identity (the direct test-owned writer PID): a survivor is
+            # never signalled and never treated as clean — it blocks
+            # the root removal below alongside an unreaped group.
+            surviving_writer = _interruption_process_alive(writer.pid)
+        for handle in (writer_stdout, writer_stderr):
+            if handle is not None:
+                handle.close()
+        if unreaped_group or surviving_writer:
+            raise AssertionError(
+                "the V3-06V test-owned writer process could not be "
+                "verified reaped; stage=final-teardown; unreaped_group="
+                + str(unreaped_group)
+                + "; surviving_writer="
+                + str(surviving_writer)
+                + "; state_root_preserved=yes"
+            )
+        # Preservation is the default from before the launch: the root
+        # stays on disk exactly as it stands for the refusal branch and
+        # for every in-flight failure of the try body at any point —
+        # including a pre-ready failure whose cleanup above may have
+        # killed a mid-write writer (no early return inside this
+        # finally — such a failure keeps propagating, with the root
+        # preserved); the bounded teardown runs only when the complete
+        # ordinary read-only audit returned above, passed the fixed
+        # output-schema validation, matched its exact expected
+        # observation and zero-write checks, and released the root.
+        if not preserve_evidence:
+            _remove_two_process_state_root(state_root)
+
+
+#: The one production-free socket-boundary self-check child program
+#: (plain string, no interpolation; it travels on stdin exactly like
+#: the 06V reader, but imports nothing from the repository — only the
+#: standard library). It carries its own copy of the exact same
+#: fail-closed boundary the writer and the fresh-interpreter reader
+#: install — the five name/reverse-name resolution audit events, the
+#: connect audit event, the bind audit event, and the fixed guard on
+#: ``socket.socket.listen`` (no CPython audit event exists for
+#: listen) — and then makes one safe one-off call to every blocked
+#: entry point: each audit event fires (and the listen guard raises)
+#: BEFORE the underlying syscall, so every call is refused before any
+#: name resolution, connection, bind, or listener can exist, and the
+#: child accepts ONLY the exact fixed value-free RuntimeError for
+#: each. No destination host or event argument is ever read,
+#: recorded, or emitted; the child's stdout is one fixed
+#: classification plus the three bounded refusal counts, and any
+#: not-refused call or wrong error text is one fixed stderr line and
+#: a nonzero exit the parent never reads the text of.
+_V3_06V_SOCKET_BOUNDARY_SELF_TEST_SOURCE = """
+import json
+import socket
+import sys
+
+socket_refusals = {
+    "resolver": 0,
+    "connect": 0,
+    "bind_listen": 0,
+    "datagram": 0,
+}
+
+_SOCKET_RESOLVER_AUDIT_EVENTS = frozenset((
+    "socket.getaddrinfo",
+    "socket.gethostbyname",
+    "socket.gethostbyname_ex",
+    "socket.gethostbyaddr",
+    "socket.getnameinfo",
+))
+
+
+def _socket_audit(event, args):
+    if event in _SOCKET_RESOLVER_AUDIT_EVENTS:
+        socket_refusals["resolver"] += 1
+        raise RuntimeError(
+            "V3-06V socket name resolution refused by audit boundary"
+        )
+    if event == "socket.connect":
+        socket_refusals["connect"] += 1
+        raise RuntimeError(
+            "V3-06V socket connect refused by audit boundary"
+        )
+    if event == "socket.bind":
+        socket_refusals["bind_listen"] += 1
+        raise RuntimeError(
+            "V3-06V socket listener refused by audit boundary"
+        )
+
+
+sys.addaudithook(_socket_audit)
+
+# CPython raises no audit event for socket.socket.listen, so the same
+# fixed listener refusal guards the method itself, exactly as in the
+# writer and the reader.
+_real_socket_listen = socket.socket.listen
+
+
+def _refused_socket_listen(owner, *args, **kwargs):
+    socket_refusals["bind_listen"] += 1
+    raise RuntimeError(
+        "V3-06V socket listener refused by audit boundary"
+    )
+
+
+socket.socket.listen = _refused_socket_listen
+
+# CPython raises no audit event for datagram transmission, so guard
+# sendto and sendmsg directly before their underlying syscalls. The
+# fixed guard reads no destination/address arguments.
+def _refused_socket_datagram(owner, *args, **kwargs):
+    socket_refusals["datagram"] += 1
+    raise RuntimeError(
+        "V3-06V socket datagram transmit refused by audit boundary"
+    )
+
+
+socket.socket.sendto = _refused_socket_datagram
+if hasattr(socket.socket, "sendmsg"):
+    socket.socket.sendmsg = _refused_socket_datagram
+
+_EXPECTED_RESOLVER_ERROR = (
+    "V3-06V socket name resolution refused by audit boundary"
+)
+_EXPECTED_CONNECT_ERROR = (
+    "V3-06V socket connect refused by audit boundary"
+)
+_EXPECTED_LISTENER_ERROR = (
+    "V3-06V socket listener refused by audit boundary"
+)
+_EXPECTED_DATAGRAM_ERROR = (
+    "V3-06V socket datagram transmit refused by audit boundary"
+)
+
+
+def _one_off_refused(call, expected_error):
+    # One safe one-off call: the boundary must refuse it BEFORE any
+    # network activity — the audit event precedes the syscall and the
+    # listen guard precedes the method body — and the only acceptable
+    # refusal is the exact fixed value-free error.
+    try:
+        call()
+    except RuntimeError as failure:
+        return str(failure) == expected_error
+    return False
+
+
+_resolver_refused = (
+    _one_off_refused(
+        lambda: socket.getaddrinfo("localhost", 0),
+        _EXPECTED_RESOLVER_ERROR,
+    )
+    and _one_off_refused(
+        lambda: socket.gethostbyname("localhost"),
+        _EXPECTED_RESOLVER_ERROR,
+    )
+    and _one_off_refused(
+        lambda: socket.gethostbyname_ex("localhost"),
+        _EXPECTED_RESOLVER_ERROR,
+    )
+    and _one_off_refused(
+        lambda: socket.gethostbyaddr("127.0.0.1"),
+        _EXPECTED_RESOLVER_ERROR,
+    )
+    and _one_off_refused(
+        lambda: socket.getnameinfo(("127.0.0.1", 0), 0),
+        _EXPECTED_RESOLVER_ERROR,
+    )
+)
+
+_connect_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+_connect_refused = _one_off_refused(
+    lambda: _connect_socket.connect(("127.0.0.1", 1)),
+    _EXPECTED_CONNECT_ERROR,
+)
+_connect_socket.close()
+
+_bind_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+_bind_refused = _one_off_refused(
+    lambda: _bind_socket.bind(("127.0.0.1", 0)),
+    _EXPECTED_LISTENER_ERROR,
+)
+_bind_socket.close()
+
+_listen_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+_listen_refused = _one_off_refused(
+    lambda: _listen_socket.listen(1),
+    _EXPECTED_LISTENER_ERROR,
+)
+_listen_socket.close()
+
+_datagram_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+_sendto_refused = _one_off_refused(
+    lambda: _datagram_socket.sendto(
+        b"v3-06v-boundary-check", ("198.51.100.1", 9)
+    ),
+    _EXPECTED_DATAGRAM_ERROR,
+)
+_sendmsg_refused = True
+if hasattr(socket.socket, "sendmsg"):
+    _sendmsg_refused = _one_off_refused(
+        lambda: _datagram_socket.sendmsg(
+            [b"v3-06v-boundary-check"],
+            [],
+            0,
+            ("198.51.100.1", 9),
+        ),
+        _EXPECTED_DATAGRAM_ERROR,
+    )
+_datagram_socket.close()
+
+if not (
+    _resolver_refused
+    and _connect_refused
+    and _bind_refused
+    and _listen_refused
+    and _sendto_refused
+    and _sendmsg_refused
+):
+    sys.stderr.write(
+        "V3-06V-SOCKET-BOUNDARY not-refused-or-wrong-error\\n"
+    )
+    raise SystemExit(1)
+
+print(json.dumps({
+    "audit_classification": (
+        "socket_boundary_one_off_refusals_verified"
+    ),
+    "resolver_refused_count": socket_refusals["resolver"],
+    "connect_refused_count": socket_refusals["connect"],
+    "bind_listen_refused_count": socket_refusals["bind_listen"],
+    "datagram_refused_count": socket_refusals["datagram"],
+}, sort_keys=True))
+"""
+
+
+@requires_prefect_poc
+def test_v3_06v_socket_boundary_refuses_resolution_and_listeners(
+    tmp_path,
+) -> None:
+    """One production-free child proves the 06V socket boundary holds.
+
+    The self-check child travels on stdin (``python -``) exactly like
+    the 06V post-interruption reader, in the same fixed allowlist
+    scrubbed environment (task-owned HOME/TMPDIR roots, bytecode
+    suppression, the repository ``PYTHONPATH`` — imported from
+    nowhere: the program is standard library only), and is therefore
+    entirely production-free: no repository module, no Prefect, no
+    fixture, no store. It installs the same fail-closed boundary both
+    06V children install, then makes exactly one safe one-off call to
+    every blocked entry point — the five name/reverse-name resolution
+    functions, a numeric-address connect, a loopback bind, and a
+    listen, sendto, and sendmsg where available — and each call is
+    refused BEFORE any network activity, listener, or datagram send
+    can occur (the audit event precedes the syscall; method guards
+    precede their method bodies), accepting only the exact
+    fixed value-free error. The parent consumes the child's stdout
+    only through a fixed schema: a timeout (whose exception text
+    carries argv paths), a nonzero exit, malformed JSON, or any key,
+    classification, type, or bound violation raises one AssertionError
+    with fixed stage/reason labels only, so no unexpected path, log,
+    or diagnostic text can ever enter a pytest failure surface; the
+    exact expected counts (five resolver, one connect, two bind/listen,
+    and one sendto plus sendmsg where available) are then compared with
+    fixed labels only. No destination,
+    host, address, or event argument is ever read, recorded, or
+    emitted anywhere on any path.
+    """
+    if sys.platform != "linux":
+        pytest.skip(
+            "V3-06V socket boundary self-check is Linux-only "
+            "(requires sys.platform == 'linux'; got " + repr(sys.platform)
+            + ")"
+        )
+    compile(
+        _V3_06V_SOCKET_BOUNDARY_SELF_TEST_SOURCE,
+        "<v3-06v-socket-boundary-self-check>",
+        "exec",
+    )
+    state_root = tmp_path / "v3-06v-socket-boundary-state-root"
+    state_root.mkdir()
+    child_cwd = state_root / "cwd"
+    child_cwd.mkdir()
+    try:
+        completed = subprocess.run(
+            [sys.executable, "-"],
+            input=_V3_06V_SOCKET_BOUNDARY_SELF_TEST_SOURCE,
+            cwd=str(child_cwd),
+            capture_output=True,
+            text=True,
+            timeout=60,
+            check=False,
+            env=_v3_06v_child_environment(state_root, prefect_isolated=False),
+        )
+    except subprocess.TimeoutExpired:
+        # The timeout exception's own text carries the command argv
+        # (temporary paths); the fixed label is the whole failure
+        # surface.
+        raise AssertionError(
+            "the V3-06V socket-boundary self-check child timed out; "
+            "stage=socket-boundary-self-check; "
+            "classification=self-check-timeout"
+        ) from None
+    assert completed.returncode == 0, (
+        "the V3-06V socket-boundary self-check child failed; "
+        "stage=socket-boundary-self-check; "
+        "classification=self-check-exit-nonzero"
+    )
+    try:
+        parsed = json.loads(completed.stdout)
+    except ValueError:
+        # Malformed JSON is one fixed failure label, never the raw
+        # stdout text a hostile or broken child could have printed.
+        raise AssertionError(
+            "the V3-06V socket-boundary self-check child emitted "
+            "malformed JSON; stage=socket-boundary-self-check; "
+            "classification=self-check-output-not-json"
+        ) from None
+
+    def _invalid(reason: str) -> AssertionError:
+        return AssertionError(
+            "the V3-06V socket-boundary self-check child emitted "
+            "output outside its fixed schema; "
+            "stage=socket-boundary-self-check-schema; reason=" + reason
+        )
+
+    if type(parsed) is not dict:
+        raise _invalid("not-one-object")
+    if set(parsed) != _V3_06V_SOCKET_BOUNDARY_OUTPUT_KEYS:
+        raise _invalid("key-set-not-exact")
+    classification = parsed["audit_classification"]
+    if (
+        type(classification) is not str
+        or classification
+        != _V3_06V_SOCKET_BOUNDARY_ONE_OFF_REFUSALS_VERIFIED
+    ):
+        raise _invalid("classification-not-the-fixed-label")
+    for key in (
+        "resolver_refused_count",
+        "connect_refused_count",
+        "bind_listen_refused_count",
+        "datagram_refused_count",
+    ):
+        value = parsed[key]
+        if type(value) is not int or not 0 <= value <= 8:
+            raise _invalid(key + "-not-bounded-int")
+    assert parsed == {
+        "audit_classification": (
+            _V3_06V_SOCKET_BOUNDARY_ONE_OFF_REFUSALS_VERIFIED
+        ),
+        "resolver_refused_count": 5,
+        "connect_refused_count": 1,
+        "bind_listen_refused_count": 2,
+        "datagram_refused_count": 1 + int(hasattr(socket.socket, "sendmsg")),
+    }, (
+        "the V3-06V socket-boundary one-off refusal counts are not "
+        "the exact frozen values; "
+        "stage=socket-boundary-self-check-exact-counts"
+    )
+
+
 @requires_prefect_poc
 def test_v3_06h_spawn_provider_reconciliation_rejects_once_without_second_spawn(
     tmp_path,
