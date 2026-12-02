@@ -497,6 +497,68 @@ def test_a_live_v2_symlink_alias_is_rejected_by_the_real_boundary(
     assert _tree_snapshot(tmp_path) == before
 
 
+def test_a_symlink_loop_path_is_refused_value_free(
+    tmp_path, monkeypatch
+) -> None:
+    # A cyclic pair of synthetic aliases — each pointing at the
+    # other, so ``Path.resolve()`` raises its path-bearing
+    # RuntimeError — is refused with the one fixed value-free
+    # unsafe-path error at each resolution boundary separately: first
+    # through the real reused live-V2 boundary (whose internal
+    # resolution raises the loop error), then, with that boundary
+    # neutralized by a no-op monkeypatch, through the opener's own
+    # canonicalization. Both refusals carry no path text, no cause,
+    # no context, no live-database claim, no connection attempt, and
+    # no filesystem or file-content change. The real live path is
+    # never constructed, resolved, or probed.
+    if sys.platform != "linux":
+        pytest.skip(
+            "the symlink-loop unsafe-path proof is Linux-only "
+            "(requires sys.platform == 'linux'; got "
+            + repr(sys.platform)
+            + ")"
+        )
+    first = tmp_path / "loop-first.db"
+    second = tmp_path / "loop-second.db"
+    os.symlink(str(first), str(second))
+    os.symlink(str(second), str(first))
+    before = _tree_snapshot(tmp_path)
+    captured = _capturing_connect_factory(monkeypatch)
+    # Boundary one: the genuine reused live-V2 boundary resolves the
+    # loop internally and its RuntimeError is refused value-free.
+    with pytest.raises(V3StorePathError) as excinfo:
+        with open_read_only_sidecar_prepare_spawn_audit_repository(first):
+            pass
+    message = str(excinfo.value)
+    assert message == opener_module._UNSAFE_PATH_TEXT
+    assert excinfo.value.__cause__ is None
+    assert excinfo.value.__context__ is None
+    assert str(first) not in message
+    assert str(second) not in message
+    assert captured == {}
+    # Boundary two, in isolation: with the reused boundary neutralized
+    # by a no-op monkeypatch, the same synthetic loop reaches the
+    # opener's own canonicalization, whose ``Path.resolve()`` raises
+    # the same path-bearing RuntimeError — refused the same fixed
+    # value-free way.
+    monkeypatch.setattr(
+        opener_module, "_reject_live_v2_path", lambda path: None
+    )
+    with pytest.raises(V3StorePathError) as second_excinfo:
+        with open_read_only_sidecar_prepare_spawn_audit_repository(first):
+            pass
+    second_message = str(second_excinfo.value)
+    assert second_message == opener_module._UNSAFE_PATH_TEXT
+    assert second_excinfo.value.__cause__ is None
+    assert second_excinfo.value.__context__ is None
+    assert str(first) not in second_message
+    assert str(second) not in second_message
+    assert captured == {}
+    assert first.is_symlink()
+    assert second.is_symlink()
+    assert _tree_snapshot(tmp_path) == before
+
+
 def test_a_guard_pragma_failure_becomes_the_fixed_error_and_closes(
     tmp_path, monkeypatch
 ) -> None:

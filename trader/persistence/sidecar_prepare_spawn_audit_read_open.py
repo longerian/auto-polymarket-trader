@@ -17,7 +17,9 @@ and live-V2 refusal boundary of ``trader.persistence.store``
 verbatim — blank or malformed input, SQLite URI text, in-memory
 names, and other aliases never reach a connection — then
 canonicalizes the path and connects through the percent-safe absolute
-``Path.as_uri() + "?mode=ro"`` URI; ``immutable=1`` is never used. It
+``Path.as_uri() + "?mode=ro"`` URI; ``immutable=1`` is never used. An
+unresolvable or cyclic path — a symlink loop included — is refused
+with one fixed value-free unsafe-path error at the same boundary. It
 calls no initialization and no migration, reusing only
 ``schema.validate_existing_store`` and the existing V3 identity/path
 validation, and rejects a non-SQLite file, a foreign/V2 identity, an
@@ -127,6 +129,18 @@ _LIVE_V2_REFUSED_TEXT = (
     "required"
 )
 
+#: The refusal for any path whose canonicalization fails — a symlink
+#: loop (``Path.resolve`` raises a path-bearing ``RuntimeError``),
+#: or any other resolution failure escaping the reused boundary's own
+#: ``OSError`` fallback. The refusal names no path and never claims a
+#: live database: it is exactly an unresolvable/unsafe-path
+#: observation.
+_UNSAFE_PATH_TEXT = (
+    "the read-only prepare/spawn audit opener could not resolve the "
+    "explicit path to one regular isolated V3 store file; an "
+    "unresolvable or cyclic path is refused and never opened"
+)
+
 #: The refusal for any journal mode other than the ordinary
 #: closed-writer rollback-journal mode: a WAL or otherwise
 #: non-ordinary journaling state is outside the opener's bounded
@@ -208,22 +222,30 @@ def _require_plain_store_file_path(path: str | Path) -> Path:
 def _canonical_regular_file(store_path: Path) -> Path:
     """Canonicalize the path and require one existing regular file.
 
-    Never creates anything: an unresolvable or missing path, and any
-    entry that is not one regular file, is refused with fixed
-    value-free text before a connection is attempted. The refusal is
-    raised only after the handler has finished, so no underlying
-    OSError — and no path it carries — can survive as a hidden
-    ``__context__``.
+    Never creates anything: an unresolvable, missing, or cyclic path,
+    and any entry that is not one regular file, is refused with fixed
+    value-free text before a connection is attempted. The refusals
+    are raised only after the handler has finished, so no underlying
+    ``OSError`` or symlink-loop ``RuntimeError`` — and no path either
+    carries — can survive as a hidden ``__context__``.
     """
 
     canonical = store_path
     info = None
     stat_failed = False
+    resolve_failed = False
     try:
         canonical = store_path.resolve()
         info = os.stat(canonical)
     except OSError:
         stat_failed = True
+    except RuntimeError:
+        # ``Path.resolve()`` raises a path-bearing RuntimeError for a
+        # symlink loop; it is the fixed unsafe-path refusal, never a
+        # missing-file claim and never a leaked path.
+        resolve_failed = True
+    if resolve_failed:
+        raise V3StorePathError(_UNSAFE_PATH_TEXT)
     if stat_failed:
         raise V3StorePathError(_MISSING_FILE_TEXT)
     if not stat.S_ISREG(info.st_mode):
@@ -435,10 +457,18 @@ def open_read_only_sidecar_prepare_spawn_audit_repository(
 
     store_path = _require_plain_store_file_path(path)
     live_guard_failed = False
+    resolution_failed = False
     try:
         _reject_live_v2_path(store_path)
     except V3StorePathError:
         live_guard_failed = True
+    except (OSError, RuntimeError):
+        # ``Path.resolve()`` inside the reused boundary raises a
+        # path-bearing ``RuntimeError`` for a symlink loop (the
+        # boundary's own ``OSError`` fallback covers only the OSError
+        # shapes); the loop is an unsafe-path observation here, never
+        # a live-database claim and never a leaked path.
+        resolution_failed = True
     if live_guard_failed:
         # Raised only after the handler has finished: the reused
         # boundary's own rejection names the live V2 path, so neither
@@ -446,6 +476,10 @@ def open_read_only_sidecar_prepare_spawn_audit_repository(
         # value-bearing error and only the fresh fixed value-free
         # refusal of the same category survives.
         raise V3StorePathError(_LIVE_V2_REFUSED_TEXT)
+    if resolution_failed:
+        # Raised only after the handler has finished, with no path,
+        # cause, or context of the resolution failure.
+        raise V3StorePathError(_UNSAFE_PATH_TEXT)
     canonical = _canonical_regular_file(store_path)
     _require_no_sidecar_sibling(canonical)
     _require_rollback_journal_header(canonical)

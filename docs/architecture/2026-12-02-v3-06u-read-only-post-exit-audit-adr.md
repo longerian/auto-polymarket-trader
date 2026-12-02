@@ -76,12 +76,16 @@ Do not change the E1D/E1E2 audit/repository implementation, schema, migrations, 
   - this ADR.
 - Primary Codex review: **PASS** on the complete isolated working-tree
   diff based on `10f4ad2cee10af1d369e6d741a7cecc17739797a`, after
-  six concrete findings were implemented and re-reviewed: value-free
-  live-V2 refusal, fixed guard-pragma SQLite failures, dangling-
-  symlink sidecar rejection, byte-digest DB/sidecar evidence,
-  fixed construction-stage SQLite failures, and a real-boundary
-  symlink-alias test using only a synthetic live-path locator.
-  Claude Code (GLM) did not self-approve.
+  seven concrete findings were implemented and re-reviewed: value-
+  free live-V2 refusal, fixed guard-pragma SQLite failures, dangling-
+  symlink sidecar rejection, byte-digest DB/sidecar evidence, fixed
+  construction-stage SQLite failures, a real-boundary live-V2
+  symlink-alias proof using only a synthetic live-path locator, and
+  fixed value-free rejection of `Path.resolve()` symlink-loop
+  ``RuntimeError`` at both resolution boundaries. The Linux-only
+  loop test exercises each boundary separately, proves no connection
+  attempt and no filesystem change, and does not construct or probe
+  the real live path. Claude Code (GLM) did not self-approve.
 - Independent exact-head Codex review: **PENDING**. Merge remains
   gated on that review's PASS plus green exact-head
   `focused-tests`, `v3-characterization`, and `full-suite` CI; no CI
@@ -102,7 +106,7 @@ and pytest's cache provider was disabled.
   focused opener suite, the E1D/E1E2 audit contract regression suite,
   the one combined 06N–T lifecycle with the additive post-exit step,
   and the four frozen fixture import/scope/honesty/stdin guards —
-  **225 passed, 2 skipped in 149.87 seconds** (the skips are the two
+  **226 passed, 2 skipped in 141.04 seconds** (the skips are the two
   platform-scoped Windows durability refusal cases of the audit
   contract suite).
 - `git diff --check` — passed.
