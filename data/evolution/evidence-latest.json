@@ -86,7 +86,7 @@
         ],
         "researchbench_metrics": {
           "error_count": 0,
-          "generated_at": "2026-11-30T14:17:23.940910+00:00",
+          "generated_at": "2026-12-01T14:11:21.944116+00:00",
           "pending_judge_cases": 20,
           "review_count": 425,
           "silver_count": 178,
@@ -163,7 +163,7 @@
       "shadow_version": "1.4.0",
       "status": "hold",
       "strategy_key": "football_1x2_bounded_loss",
-      "updated_at": "2026-11-30T14:17:26.863560+00:00"
+      "updated_at": "2026-12-01T14:11:24.369414+00:00"
     }
   ],
   "config_summary": {
@@ -209,7 +209,7 @@
     "repeating_pattern_fingerprint": null,
     "repeating_patterns_detected": [],
     "repeating_patterns_is_new": false,
-    "researchbench_fingerprint": "8bfdc32147d3fc5e312afecfd29ccfa2fcf1bd8de850bf4c4caf4cff185a0665",
+    "researchbench_fingerprint": "fd54db7ed962b46df1339128bea91e6f36d56bbc963e2a7e9142a13e4f263b26",
     "researchbench_is_new": true,
     "resolved_sample_count": 692,
     "sufficient_evidence": false,
@@ -1505,7 +1505,7 @@
         },
         "researchbench_metrics": {
           "error_count": 0,
-          "generated_at": "2026-11-30T14:17:23.940910+00:00",
+          "generated_at": "2026-12-01T14:11:21.944116+00:00",
           "pending_judge_cases": 20,
           "review_count": 425,
           "silver_count": 178,
@@ -3807,7 +3807,7 @@
     "pending_content_hash": "e7e1cd7e9ee92ab0",
     "pending_judge_cases": 20,
     "pending_provenance": "data/research-bench/pending-judge-cases.json",
-    "review_count": 119,
+    "review_count": 121,
     "review_items": [
       {
         "content_hash": "0818eba01bf9ccac",
@@ -4206,6 +4206,10 @@
         "id": "daily-20260918T000408Z-m010_v1"
       },
       {
+        "content_hash": "d4c1e3c687f446a0",
+        "id": "daily-20260918T000408Z-m011-t2-2002ad6d1784_v1"
+      },
+      {
         "content_hash": "9f80758e77768e49",
         "id": "daily-20260918T000408Z-m014_v1"
       },
@@ -4220,6 +4224,10 @@
       {
         "content_hash": "3893dd52278ef733",
         "id": "daily-20260918T000408Z-m019_v1"
+      },
+      {
+        "content_hash": "cacd4f108c48ff2a",
+        "id": "daily-20260920T000421Z-m002_v1"
       },
       {
         "content_hash": "b97bec6e5508730f",
@@ -4287,7 +4295,7 @@
       }
     ],
     "review_provenance": "data/research-bench/review",
-    "silver_count": 134,
+    "silver_count": 138,
     "silver_items": [
       {
         "content_hash": "620ce1480a43ba6a",
@@ -4822,8 +4830,24 @@
         "id": "daily-20260918T000408Z-m009_v1"
       },
       {
+        "content_hash": "e2e001c8757e9ec9",
+        "id": "daily-20260918T000408Z-m019-t2-dff29c596c62_v1"
+      },
+      {
+        "content_hash": "816b2af87fcf4f23",
+        "id": "daily-20260918T000408Z-m021-t2-fe1d0aef5491_v1"
+      },
+      {
         "content_hash": "4b82d82a06a05c3e",
         "id": "daily-20260918T000408Z-m021_v1"
+      },
+      {
+        "content_hash": "1a7ded862fe0c78a",
+        "id": "daily-20260920T000421Z-m001_v1"
+      },
+      {
+        "content_hash": "bfebb6dc5b1fe68e",
+        "id": "daily-20260920T000421Z-m005_v1"
       }
     ],
     "silver_provenance": "data/research-bench/silver"
