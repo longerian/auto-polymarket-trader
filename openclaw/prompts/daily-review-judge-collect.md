@@ -132,7 +132,11 @@
   - 确认完成后进入**有界等待**：等待约 15 分钟（例如单 exec `sleep 900`，
     该 exec **必须显式设置 timeout 预算 ≥960s（如 1000s）**，避免默认超时
     截断有界等待——与 #322 prompt 硬化先例一致；不等任何事件、不轮询
-    sessions_yield），随后**单命令重跑一次 C2 的
+    sessions_yield。**⚠️ Issue #623 硬禁令（2026-12-02 实证）：该等待 exec
+    必须前台同步执行——禁止 yieldMs、awaitResults、background、durable 等
+    任何让渡/后台参数；cron isolated run 一旦让渡（yield）即被调度器视为
+    run 可收尾，15 分钟等待会退化成 9.5 秒，后续重采集与 finalize 将被
+    整体跳过**），随后**单命令重跑一次 C2 的
     collect CLI（同一命令、同一输出文件）**，再单命令重跑一次本步 respawn
     CLI——若仍 missing 且预算未尽，只允许再补发一轮、再等待一轮，此后无论
     结果如何照常进入 C3（总等待硬上限 45 分钟，超限立即停止等待进 C3）。
@@ -180,7 +184,8 @@
     每条以 `sessions_spawn` 补发（task 正文 = 条目 `spawn_task_text` **逐字
     复制**，禁止拼装/摘要/截断/改写/重新生成；禁止 attachments）；随后运行
     `--confirm-emitted` 确认子命令（同 C2.5）；有界等待约 15 分钟（单 exec
-    `sleep 900`，exec timeout 预算 ≥1000s）；然后**各重跑一次** C2 collect
+    `sleep 900`，exec timeout 预算 ≥1000s，**同样受 #623 硬禁令约束：前台
+    同步执行，禁止任何让渡/后台参数**）；然后**各重跑一次** C2 collect
     与 C3 finalize；**只允许一轮**，无论结果照常进 C4（与 C2.5 共享 45 分钟
     总等待硬上限，超限立即停止等待进 C4）。
 - planner exit ≠ 0（PLAN-MISSING）：记入状态汇总，照常进 C4。
