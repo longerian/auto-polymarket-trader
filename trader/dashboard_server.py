@@ -200,7 +200,7 @@ def _hindsight_parse_match(raw: dict) -> dict:
         m = {}
     if isinstance(raw.get("match"), str):
         m = {"fixture": str(raw["match"])}
-    return {
+    parsed = {
         "fixture": m.get("fixture"),
         "final_score": m.get("final_score") or raw.get("final_score"),
         "winning_outcome": (
@@ -214,6 +214,13 @@ def _hindsight_parse_match(raw: dict) -> dict:
         ),
         "kickoff_at": m.get("kickoff_at"),
     }
+    # i596b: old files may carry no structured score/outcome at all
+    # (attribution_class + evidence only). Flag it so the UI says so
+    # instead of rendering blank rows as if data were lost.
+    parsed["partial"] = not bool(
+        parsed["final_score"] or parsed["winning_outcome"]
+    )
+    return parsed
 
 
 class DashboardHandler(BaseHTTPRequestHandler):

@@ -3547,9 +3547,7 @@ function hindsightDetailBlock(hs) {
     node("h3", { text: "赛后复盘" }),
     node("p", {
       className: "ledger-note",
-      text: `${clsCopy[hs.attribution_class] || hs.attribution_class || "—"}${
-        hs.match ? ` · 比分 ${hs.match.final_score || "—"} · 赛果 ${OUTCOME_LABELS[hs.match.winning_outcome] || hs.match.winning_outcome || "—"} · 预测排序 ${(hs.match.decision_ranking || []).map((o) => OUTCOME_LABELS[o] || o).join(">") || "—"}` : ""
-      }`,
+      text: `${clsCopy[hs.attribution_class] || hs.attribution_class || "—"}${hs.match ? (hs.match.partial ? " · 老格式归因：比分未结构化，见赛后证据" : ` · 比分 ${hs.match.final_score || "—"} · 赛果 ${OUTCOME_LABELS[hs.match.winning_outcome] || hs.match.winning_outcome || "—"} · 预测排序 ${(hs.match.decision_ranking || []).map((o) => OUTCOME_LABELS[o] || o).join(">") || "—"}`) : ""}`,
     }),
     hs.attribution_rationale ? node("p", { className: "ledger-note", text: hs.attribution_rationale }) : null,
   ];
