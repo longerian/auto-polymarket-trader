@@ -1055,6 +1055,35 @@ class FootballWarehouse:
         ).fetchone()
         if duplicate is not None:
             return  # exact same acquisition — idempotent NOOP
+        # i597-f: value-level dedup. Re-fetches of the SAME observed value
+        # (same entity/feature/observed_at/provider/value) must not insert
+        # a second row just because fetched_at or the whole-payload hash
+        # moved — the observation itself is unchanged, so the extra row is
+        # pure duplicate noise (2026-12-01 football-data double batch:
+        # 15s apart, identical value_json, 2 rows per match). A genuinely
+        # NEW value (or a corrected one) still inserts as before, keeping
+        # the append-only PIT contract for real acquisition changes.
+        value_dup = self.conn.execute(
+            """
+            SELECT id FROM feature_observations
+            WHERE entity_type = ? AND entity_id = ? AND feature_key = ?
+              AND observed_at = ? AND provider = ?
+              AND COALESCE(value_json, ?) = COALESCE(?, ?)
+            LIMIT 1
+            """,
+            (
+                entity_type,
+                entity_id,
+                feature_key,
+                observed_utc,
+                provider,
+                _NULL_SENTINEL,
+                value_json,
+                _NULL_SENTINEL,
+            ),
+        ).fetchone()
+        if value_dup is not None:
+            return  # same observed value already recorded — skip dup fetch
         self.conn.execute(
             """
             INSERT INTO feature_observations (

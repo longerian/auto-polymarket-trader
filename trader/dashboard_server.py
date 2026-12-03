@@ -192,6 +192,30 @@ def _delegation_transcript_lookup(repo: "Path", task_id: str) -> dict:
     return {"found": True, "session_key": session_key, "messages": messages}
 
 
+def _hindsight_parse_match(raw: dict) -> dict:
+    """i596b: normalize match info across the 3 historical attribution formats."""
+    m = raw.get("match")
+    decision = raw.get("decision") or {}
+    if not isinstance(m, dict):
+        m = {}
+    if isinstance(raw.get("match"), str):
+        m = {"fixture": str(raw["match"])}
+    return {
+        "fixture": m.get("fixture"),
+        "final_score": m.get("final_score") or raw.get("final_score"),
+        "winning_outcome": (
+            m.get("winning_outcome")
+            or raw.get("winning_outcome")
+            or decision.get("actual_winning_outcome")
+        ),
+        "decision_ranking": (
+            m.get("decision_ranking")
+            or decision.get("ranking")
+        ),
+        "kickoff_at": m.get("kickoff_at"),
+    }
+
+
 class DashboardHandler(BaseHTTPRequestHandler):
     server: DashboardHTTPServer
 
@@ -730,14 +754,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             payload["attribution_class"] = raw.get("attribution_class")
             payload["attribution_rationale"] = raw.get("attribution_rationale")
             payload["notes"] = raw.get("notes")
-            m = raw.get("match") or {}
-            payload["match"] = {
-                "fixture": m.get("fixture"),
-                "final_score": m.get("final_score"),
-                "winning_outcome": m.get("winning_outcome"),
-                "decision_ranking": m.get("decision_ranking"),
-                "kickoff_at": m.get("kickoff_at"),
-            }
+            payload["match"] = _hindsight_parse_match(raw)
             payload["post_match_evidence"] = [
                 {
                     "source_name": e.get("post_match_source_name"),
