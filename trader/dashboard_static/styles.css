@@ -2494,3 +2494,13 @@ main table { margin-top: 1.25rem; margin-bottom: 1.5rem; }
 /* SPORTS-LAYOUT-V2: data source card selected state */
 .metric.provider-selected { outline: 3px solid rgba(59,130,246,0.75); outline-offset: 2px; background: rgba(59,130,246,0.12); }
 .metric.row-link { cursor: pointer; }
+
+/* i556-systabs: system page tab strip */
+.system-tab-strip {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.system-tab-chip {
+  font-size: 14px;
+}

@@ -173,6 +173,7 @@ let sportsPlayedOnly = true; // FIXTURE-PLAYED-FILTER: 赛程默认只看已完�
 let predictionLeagueFilter = null; // 联赛下钻过滤（null = 全部）
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
+let systemPageTab = "jobs"; // i556-systabs: runs | delegations | jobs | manifest
 let _sysDrawerEl = null;
 function _openSysDrawer(titleText, bodyNode) {
   let drawer = document.getElementById("sys-drawer");
@@ -4195,7 +4196,46 @@ async function renderSystemAutomation() {
       }));
     }
 
-    app.replaceChildren(...children);
+    // i556-systabs: tab strip + section filtering
+    const tabParam = new URLSearchParams(window.location.hash.split("?")[1] || "").get("tab");
+    if (tabParam) systemPageTab = tabParam;
+    const systemTabs = [
+      { key: "jobs", label: "定时任务 (live)" },
+      { key: "runs", label: "自动化运行" },
+      { key: "delegations", label: "模型轨迹" },
+      { key: "manifest", label: "cron 清单 (仓库)" },
+    ];
+    const tabStrip = node("div", {
+      className: "paper-strategy-chips system-tab-strip",
+      attrs: { role: "tablist", "aria-label": "系统运行分区切换" },
+      children: systemTabs.map((t) => {
+        const chip = node("button", {
+          className: "strategy-chip paper-strategy-chip system-tab-chip",
+          text: t.label,
+          attrs: {
+            type: "button",
+            role: "tab",
+            "aria-selected": systemPageTab === t.key ? "true" : "false",
+          },
+        });
+        chip.addEventListener("click", () => {
+          systemPageTab = t.key;
+          renderSystemAutomation();
+        });
+        return chip;
+      }),
+    });
+    const tabOf = (section) => {
+      const h = (section && section.querySelector && section.querySelector("h2, h3")) || {};
+      const text = (h.textContent || "") + " " + ((section && section.textContent) || "").slice(0, 200);
+      if (text.includes("模型调用轨迹") || text.includes("模型对照")) return "delegations";
+      if (text.includes("自动化运行时间线")) return "runs";
+      if (text.includes("cron 定时任务清单") || text.includes("manifest")) return "manifest";
+      return "jobs";
+    };
+    const visible = children.filter((c) => c && tabOf(c) === systemPageTab);
+    app.replaceChildren(tabStrip, ...visible);
+    
         // i556-sysdetail: delegation row click -> drawer detail (model I/O)
     for (const t of app.querySelectorAll("table")) {
       if ((t.querySelector("caption") || {}).textContent !== "模型调用轨迹表") continue;
