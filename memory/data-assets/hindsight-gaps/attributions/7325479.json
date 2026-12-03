@@ -1,0 +1,126 @@
+{
+  "market_id": "7325479",
+  "run_id": "20261201T055912Z",
+  "candidate_key": "m006",
+  "winning_outcome": "draw",
+  "decision_cutoff_at": "2026-12-02T00:10:20.542212Z",
+  "attribution_rationale": "Research correctly captured form, standings and availability, but weighted Brighton's back-to-back scoreless defeats purely as decline (home 0.52 / draw 0.25). Pre-cutoff reporting existed showing Brighton's underlying shot volume stayed high (25 shots vs Newcastle, Hurzeler quotes) - i.e. the slump was finishing variance, not performance collapse - which was not searched or was drowned out by result-based framing. The drawn match (0-0, Brighton 15 shots, Bournemouth big misses) is consistent with that underweighted signal; Kroupi one-on-one misses and a non-given handball were within normal match variance but the draw itself was systematically underpriced.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Bournemouth's 11-game winning run ended with a 0-0 draw at home to Brighton; Brighton's best chance was Luka Vuskovic rattling the crossbar, while Bournemouth's Eli Junior Kroupi twice shot straight at Bart Verbruggen when through on goal (26' and 61'), and Verbruggen also denied Adli.",
+      "post_match_source_url": "https://www.skysports.com/football/bmouth-vs-brighton/report/559565",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-02T22:29:00Z",
+      "reliability_note": "High reliability; full match report retrieved, timeline of key chances included.",
+      "observed_match_fact": "Final score 0-0; both teams missed clear chances."
+    },
+    {
+      "post_match_claim": "The Seagulls took 15 shots at Vitality Stadium, taking their total across their past three Premier League games to 56.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/c6x2wjl9m9y0t",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-02T23:18:02Z",
+      "reliability_note": "High reliability; structured shot-volume stat cited in BBC live report.",
+      "observed_match_fact": "Brighton 15 shots; 56 shots over last three PL games, all without scoring."
+    },
+    {
+      "post_match_claim": "Brighton boss Fabian Hurzeler bemoaned unclear handball rules after a potential penalty when Antonio Silva appeared to block Jack Hinshelwood's close-range effort with an arm; Hurzeler has now gone 13 games without a December victory, and Brighton failed to score for a third consecutive league game.",
+      "post_match_source_url": "https://www.independent.co.uk/sport/football/bournemouth-brighton-handball-var-score-result-b3095824.html",
+      "post_match_source_name": "The Independent",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-03T07:37:25Z",
+      "reliability_note": "High reliability; full article retrieved including quotes and VAR incident.",
+      "observed_match_fact": "Controversial non-penalty; Hurzeler's December winless run extended."
+    },
+    {
+      "post_match_claim": "AFC Bournemouth's historic club record run of 11 successive wins came to an end following a 0-0 draw with Brighton & Hove Albion at Vitality Stadium on Wednesday.",
+      "post_match_source_url": "https://www.afcb.co.uk/news/2026/december/02/match-report-v-brighton",
+      "post_match_source_name": "AFC Bournemouth (official club site)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-02T23:00:00Z",
+      "reliability_note": "Club official match report; surfaced in search index, direct fetch blocked; timestamp approximate from search index.",
+      "observed_match_fact": "0-0; 11-match winning run ended."
+    },
+    {
+      "post_match_claim": "Bart Verbruggen made five saves as Brighton drew 0-0 with Bournemouth in Round 13 of the Premier League at Vitality Stadium.",
+      "post_match_source_url": "https://www.sofascore.com/news/verbruggen-keeps-bournemouth-out-as-brighton-earn-a-0-0-draw",
+      "post_match_source_name": "Sofascore News",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-02T23:27:03Z",
+      "reliability_note": "Structured data outlet; save count consistent with Sky report of multiple big Verbruggen stops.",
+      "observed_match_fact": "Verbruggen 5 saves."
+    },
+    {
+      "post_match_claim": "Fabian Hurzeler's post-match press conference: 'we are frustrated about the result because we want to win every game' and he described the away point as 'a small step' forward, with the effort as the foundation.",
+      "post_match_source_url": "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-post-bournemouth-press-conference",
+      "post_match_source_name": "Brighton & Hove Albion (official club site)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-12-02T22:33:00Z",
+      "reliability_note": "Official full press-conference transcript; local-language official source.",
+      "observed_match_fact": "Hurzeler framed the draw as an away-point response after back-to-back defeats."
+    }
+  ],
+  "evidence_diffs": [
+    {
+      "original_evidence_ref": "evidence[0]",
+      "claim_excerpt": "Bournemouth 11 successive wins in all competitions, fifth place.",
+      "post_match_claim": "Bournemouth's 11-game winning run ended with a 0-0 draw at home to Brighton; Brighton's best chance was Luka Vuskovic rattling the crossbar, while Bournemouth's Eli Junior Kroupi twice shot straight at Bart Verbruggen when through on goal (26' and 61'), and Verbruggen also denied Adli.",
+      "evidence_diff_class": "observation",
+      "note": "Streak fact accurate; its regression risk was explicitly flagged in contrary_case; the streak ending in a draw is outcome, not missing pre-match information."
+    },
+    {
+      "original_evidence_ref": "evidence[2]",
+      "claim_excerpt": "Brighton lost 1-0 to Newcastle and 2-0 at Hull, failing to score in both.",
+      "post_match_claim": "The Seagulls took 15 shots at Vitality Stadium, taking their total across their past three Premier League games to 56.",
+      "evidence_diff_class": "drowned",
+      "note": "Research framed the scoreless defeats purely as attacking decline; pre-cutoff reporting (Hurzeler: 25 shots vs Newcastle, 2026-11-30) showed Brighton's underlying shot volume stayed high, i.e. the slump was finishing variance rather than performance collapse. Available before cutoff but result-based framing drowned it."
+    },
+    {
+      "original_evidence_ref": "evidence[4]",
+      "claim_excerpt": "Brighton availability crisis: Boscagli suspended, Dunk out, Mitoma/Ferguson/O'Riley etc. out, Vuskovic/Wieffer doubtful.",
+      "post_match_claim": "Brighton boss Fabian Hurzeler bemoaned unclear handball rules after a potential penalty when Antonio Silva appeared to block Jack Hinshelwood's close-range effort with an arm; Hurzeler has now gone 13 games without a December victory, and Brighton failed to score for a third consecutive league game.",
+      "evidence_diff_class": "observation",
+      "note": "Injury facts correct; Vuskovic played and hit the crossbar. Late fitness tests were a known unresolved item flagged in limitations, resolved only at lineups after cutoff."
+    },
+    {
+      "original_evidence_ref": "evidence[5]",
+      "claim_excerpt": "Dunk misses a second successive match; Brighton short in central defence.",
+      "post_match_claim": "AFC Bournemouth's historic club record run of 11 successive wins came to an end following a 0-0 draw with Brighton & Hove Albion at Vitality Stadium on Wednesday.",
+      "evidence_diff_class": "source_quality",
+      "note": "The Athletic fact was accurate, but research treated the absentees as raising Bournemouth's win chance; the same reporting implied Brighton's defensive organisation remained sound, underweighted in the probability distribution."
+    },
+    {
+      "original_evidence_ref": "evidence[6]",
+      "claim_excerpt": "Hurzeler winless in 12 PL December matches (D7 L5).",
+      "post_match_claim": "Brighton boss Fabian Hurzeler bemoaned unclear handball rules after a potential penalty when Antonio Silva appeared to block Jack Hinshelwood's close-range effort with an arm; Hurzeler has now gone 13 games without a December victory, and Brighton failed to score for a third consecutive league game.",
+      "evidence_diff_class": "not_searched",
+      "note": "The December winless pattern was in evidence but weighted 'small sample, moderate' and home still 0.52; no additional pre-match search on the pattern's strength was performed."
+    },
+    {
+      "original_evidence_ref": "evidence[8]",
+      "claim_excerpt": "Kluivert suspended; Alex Scott expected back.",
+      "post_match_claim": "Bart Verbruggen made five saves as Brighton drew 0-0 with Bournemouth in Round 13 of the Premier League at Vitality Stadium.",
+      "evidence_diff_class": "observation",
+      "note": "Kluivert's absence was known and cited as contrary-case support; his creative absence materialising (Bournemouth's clearest chances falling to Kroupi) is a known-risk execution, not a hindsight gap."
+    },
+    {
+      "original_evidence_ref": "evidence[9]",
+      "claim_excerpt": "Recent H2H balanced and high-scoring.",
+      "post_match_claim": "Bournemouth's 11-game winning run ended with a 0-0 draw at home to Brighton; Brighton's best chance was Luka Vuskovic rattling the crossbar, while Bournemouth's Eli Junior Kroupi twice shot straight at Bart Verbruggen when through on goal (26' and 61'), and Verbruggen also denied Adli.",
+      "evidence_diff_class": "match_variance",
+      "note": "H2H balance captured; the first goalless H2H in the sample plus woodwork/one-on-one/penalty-luck variance dominates the residual outcome gap."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "The Seagulls took 15 shots at Vitality Stadium, taking their total across their past three Premier League games to 56.",
+      "pre_match_source_url": "https://ca.sports.yahoo.com/news/play-higher-level-fabian-hurzeler-083053038.html",
+      "pre_match_published_at": "2026-11-30T08:57:39Z",
+      "decision_cutoff_at": "2026-12-02T00:10:20.542212Z",
+      "evidence_diff_class": "被淹没",
+      "original_evidence_ref": "evidence[2]"
+    }
+  ],
+  "attribution_class": "research_gap"
+}

@@ -1,0 +1,79 @@
+{
+  "market_id": "6757504",
+  "attribution_class": "research_gap",
+  "decision_cutoff_at": "2026-11-25T18:19:46.782340Z",
+  "match": "Lille OSC vs. FC Bayern München, UEFA Champions League league phase, 2026-11-25, final 2-1 (home win; goals: Upamecano 15' 0-1, Ueda 62' 1-1, Pavlovic 65' o.g. 2-1)",
+  "research_overview": "Pre-match forecast away 0.60 / draw 0.22 / home 0.18 based on FootballFeatureSnapshotV1 only: computed-elo gap (Bayern 1875.44 vs Lille 1660.44), Bayern domestic form 6W-4D-0L, Lille 5W-3D-2L. Research explicitly noted 'No injuries observation available at decision_at' as a limitation but made no external attempt to retrieve publicly available injury news.",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Injury-hit Bayern were without the likes of Harry Kane, Michael Olise and Manuel Neuer, and with Gnabry, Davies and Saibari also sidelined they fielded a makeshift attack (Nathaniel Brown left wing, Tim Binder right, Tom Bischof at No.10, Lennart Karl at centre-forward) before surrendering an early lead to lose 2-1 at Lille.",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401915377",
+      "post_match_source_name": "ESPN match report: 'Injury-hit Bayern beaten by Lille to suffer 1st UCL loss'",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-11-26T04:23:26Z",
+      "reliability_note": "ESPN wire-service match report (agency copy, PA/Reuters style); corroborated by Yahoo Sports ('first defeat of the 2026-27 campaign') and FC Bayern's own match report page title. Published post-match; contents verified via extract on 2026-12-03.",
+      "observed_match_fact": "Final 2-1; Upamecano 15' opener for Bayern, Ueda 62' equalizer, Pavlovic 65' own goal; Bayern's first defeat of the season in any competition."
+    },
+    {
+      "post_match_claim": "Bayern's makeshift attack had been planned well before the match: Bild-reported line-up of Brown, Binder, Bischof and academy striker Lennart Karl was forced by injuries to Kane (torn ankle syndesmosis, surgery, ~3 months out), Olise (foot bruise, on crutches Saturday), Gnabry and Saibari (out until end of year), Davies and Neuer (out until new year).",
+      "post_match_source_url": "https://www.newsy-today.com/bayern-face-lille-with-makeshift-attack-as-kane-olise-gnabry-davies-saibari-injured/",
+      "post_match_source_name": "Newsy Today (aggregating Bild, Bavarian Football Works, Bulinews, Khel Now, DAZN): 'Bayern Face Lille With Makeshift Attack as Kane, Olise, Gnabry, Davies, Saibari Injured'",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-11-23T19:39:42Z",
+      "reliability_note": "Published 2026-11-23, ~2 days BEFORE decision_cutoff_at. Aggregator citing Bild (the primary German source for the projected line-up), Bavarian Football Works, Bulinews and Khel Now; the same injury list was independently confirmed post-match by ESPN's report. Beat-reporter-grade sourcing chain."
+    },
+    {
+      "post_match_claim": "Michael Olise, Bayern's leading scorer with 12 goals in 16 games this season, was ruled out of the Lille trip after a bruised foot against Köln; Kompany and club president Herbert Hainer both signaled pre-match that Olise would not be ready, with a possible return against Hamburg on 28 November.",
+      "post_match_source_url": "https://www.livescore.com/en/news/football/ligue-1/kane-shock-and-olises-crutches-force-an-unusual-bayern-munich-line-up-against-lille-goal/",
+      "post_match_source_name": "Livescore News: 'Kane shock and Olise's crutches force an unusual Bayern Munich line-up against Lille'",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-11-22T11:17:28Z",
+      "reliability_note": "Published 2026-11-22, ~3 days BEFORE decision_cutoff_at. Quotes Kompany (press conference) and Hainer directly, cites Bild; injury facts confirmed post-match by ESPN. Highly reliable pre-match beat coverage."
+    }
+  ],
+  "evidence_diff": [
+    {
+      "original_evidence_ref": "evidence[0] computed-elo claim (Bayern 1875.44 vs Lille 1660.44, ~215-point gap)",
+      "related_post_match_claim": "Injury-hit Bayern were without the likes of Harry Kane, Michael Olise and Manuel Neuer, and with Gnabry, Davies and Saibari also sidelined they fielded a makeshift attack (Nathaniel Brown left wing, Tim Binder right, Tom Bischof at No.10, Lennart Karl at centre-forward) before surrendering an early lead to lose 2-1 at Lille.",
+      "evidence_diff_class": "未查",
+      "note": "The Elo gap was real but was computed on 2026-09-13 ratings and measures squads at full strength. The absence of Kane/Neuer/Olise/Gnabry/Davies removes roughly 4-5 of Bayern's 5 most valuable players; the research's own reliability note warned 'may overstate Bayern's current edge if injuries or rotation are present (both unknown at decision_at)' yet no search for injury news was performed — publicly available beat-reporter coverage existed since 2026-11-22."
+    },
+    {
+      "original_evidence_ref": "evidence[1] away.recent_form claim (Bayern 6W-4D-0L, 3.0 GF/match)",
+      "related_post_match_claim": "Injury-hit Bayern were without the likes of Harry Kane, Michael Olise and Manuel Neuer, and with Gnabry, Davies and Saibari also sidelined they fielded a makeshift attack (Nathaniel Brown left wing, Tim Binder right, Tom Bischof at No.10, Lennart Karl at centre-forward) before surrendering an early lead to lose 2-1 at Lille.",
+      "evidence_diff_class": "被淹没",
+      "note": "Bayern's unbeaten domestic form in the snapshot window was largely produced by the now-injured attacking core (Olise 12 goals in 16 games, Kane, Gnabry). Lille also lost their two attacking-right-side players (Tiago Santos, Igamane) pre-match, but Bayern's absences were far more consequential. The form signal was drowned by the unexamined squad-availability change."
+    },
+    {
+      "original_evidence_ref": "evidence[2] home.recent_form claim (Lille 5W-3D-2L, 0-1 loss to Lyon)",
+      "related_post_match_claim": "Injury-hit Bayern were without the likes of Harry Kane, Michael Olise and Manuel Neuer, and with Gnabry, Davies and Saibari also sidelined they fielded a makeshift attack (Nathaniel Brown left wing, Tim Binder right, Tom Bischof at No.10, Lennart Karl at centre-forward) before surrendering an early lead to lose 2-1 at Lille.",
+      "evidence_diff_class": "未查",
+      "note": "Lille's defensive solidity (0.8 GA/match) was correctly captured but its predictive value against a full-strength Bayern vs a Kane/Neuer/Olise-less Bayern differs enormously. The research treated this symmetric; the asymmetry only surfaces once the injury news (available since 2026-11-22) is incorporated."
+    },
+    {
+      "original_evidence_ref": "evidence[3] draw-rate claim (Bayern 40% domestic draw rate, Lille 3 draws in 10)",
+      "related_post_match_claim": "Injury-hit Bayern were without the likes of Harry Kane, Michael Olise and Manuel Neuer, and with Gnabry, Davies and Saibari also sidelined they fielded a makeshift attack (Nathaniel Brown left wing, Tim Binder right, Tom Bischof at No.10, Lennart Karl at centre-forward) before surrendering an early lead to lose 2-1 at Lille.",
+      "evidence_diff_class": "被淹没",
+      "note": "The research did correctly identify that Bayern's dominance was not converting into wins (draws vs Köln, Dortmund, Augsburg, Schalke; conceding in 7 of 10). With a makeshift attack the residual home-win probability (0.18) was materially understated — this signal was present in the snapshot but its weight was not adjusted because injury context was missing."
+    }
+  ],
+  "attribution_rationale": "The research itself flagged 'No injuries observation available at decision_at (reason: no_injuries_observation_visible_at_decision_at); injury/absence impact unknown' as a limitation, yet did not attempt to search for publicly available injury news. Comprehensive beat coverage (Bild via Livescore News on 2026-11-22, Newsy Today/Bavarian Football Works on 2026-11-23, Yahoo Sports on 2026-11-25T07:29Z — all before the 2026-11-25T18:19:46Z cutoff) reported Bayern missing Kane, Olise, Gnabry, Davies, Saibari and Neuer, with a projected makeshift front line. ESPN's post-match report directly attributes the shock result to this injury crisis ('Injury-hit Bayern beaten by Lille'). This is not execution_of_known_risk: the research knew the category was unknown but never priced a plausible value; not match_variance: the loss was causally explained by the absences; not post_decision_information: all injury facts were public before the cutoff. Therefore attribution_class = research_gap, with missing injury/lineup retrieval as the gap.",
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Injury-hit Bayern were without the likes of Harry Kane, Michael Olise and Manuel Neuer, and with Gnabry, Davies and Saibari also sidelined they fielded a makeshift attack (Nathaniel Brown left wing, Tim Binder right, Tom Bischof at No.10, Lennart Karl at centre-forward) before surrendering an early lead to lose 2-1 at Lille.",
+      "pre_match_source_url": "https://www.newsy-today.com/bayern-face-lille-with-makeshift-attack-as-kane-olise-gnabry-davies-saibari-injured/",
+      "pre_match_published_at": "2026-11-23T19:39:42+00:00",
+      "decision_cutoff_at": "2026-11-25T18:19:46.782340Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "evidence[0] computed-elo claim (Bayern 1875.44 vs Lille 1660.44, ~215-point gap favoring away)"
+    },
+    {
+      "post_match_claim": "Michael Olise, Bayern's leading scorer with 12 goals in 16 games this season, was ruled out of the Lille trip after a bruised foot against Köln; Kompany and club president Herbert Hainer both signaled pre-match that Olise would not be ready, with a possible return against Hamburg on 28 November.",
+      "pre_match_source_url": "https://www.livescore.com/en/news/football/ligue-1/kane-shock-and-olises-crutches-force-an-unusual-bayern-munich-line-up-against-lille-goal/",
+      "pre_match_published_at": "2026-11-22T11:17:28+00:00",
+      "decision_cutoff_at": "2026-11-25T18:19:46.782340Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "evidence[1] away.recent_form claim (Bayern 6W-4D-0L, 3.0 GF/1.0 GA per match)"
+    }
+  ]
+}

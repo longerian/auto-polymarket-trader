@@ -1,0 +1,119 @@
+{
+  "market_id": "7325485",
+  "match": "Brentford FC vs. Arsenal FC (Premier League, round 13, 2026-12-02 20:15 UTC, Gtech Community Stadium)",
+  "winning_outcome": "draw",
+  "resolved_at": "2026-12-02T22:23:14Z",
+  "score": "1-1",
+  "decision_cutoff_at": "2026-12-01T16:27:21.326436Z",
+  "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research/m008.json",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Dango Ouattara equalised in the 88th minute to earn Brentford a 1-1 draw against Premier League leaders Arsenal, cancelling out Eberechi Eze's 30th-minute opener; Arsenal dropped points for the third straight league game.",
+      "post_match_source_url": "https://www.skysports.com/football/brentford-vs-arsenal/report/559566",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-02T22:17:26Z",
+      "reliability_note": "Established broadcaster match report; goal scorers and timing corroborated by Guardian, ESPN and BBC live coverage.",
+      "observed_match_fact": "Final score 1-1; Eze 30' (Arsenal), Ouattara 88' (Brentford)."
+    },
+    {
+      "post_match_claim": "Arsenal generated 3.18 xG to Brentford's 1.01 but converted only once, meaning Arteta would reflect on this as another two points dropped rather than a deserved failure.",
+      "post_match_source_url": "https://www.espn.co.uk/football/match/_/gameId/401878750",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-02T20:18:25Z",
+      "reliability_note": "xG figure independently repeated by Sky Sports (3.18), Arsenal Insider and Sofascore news; the dominant-Arsenal-chances reading is consistent across outlets.",
+      "observed_match_fact": "Match xG approximately 3.18 (Arsenal) vs 1.01 (Brentford)."
+    },
+    {
+      "post_match_claim": "Arsenal generated 1.78 xG in the second half to Brentford's 0.36, and Brentford goalkeeper Caoimhín Kelleher made three saves after the interval to keep the deficit at one before Ouattara's late leveller.",
+      "post_match_source_url": "https://www.sofascore.com/news/brentford-1-1-arsenal-ouattara-strikes-late-to-rescue-a-point",
+      "post_match_source_name": "Sofascore News",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-02T23:33:29Z",
+      "reliability_note": "Structured match-data provider; second-half xG split and goalkeeper saves consistent with the aggregate xG reported by ESPN and Sky.",
+      "observed_match_fact": "Second-half xG 1.78 vs 0.36 in Arsenal's favour; Kelleher 3 second-half saves."
+    },
+    {
+      "post_match_claim": "Brentford head coach's post-match framing: Brentford came from behind to earn a 'deserved' 1-1 draw with the league leaders at the Gtech Community Stadium, with Ouattara's late equaliser the reward for sustained pressure.",
+      "post_match_source_url": "https://www.brentfordfc.com/en/matches/mens/brentford-v-arsenal-premier-league-20261202?tab=post-match",
+      "post_match_source_name": "Brentford FC official website",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-02T23:59:00Z",
+      "reliability_note": "Official club match page; 'deserved' is the club's own framing and should be weighed against the xG data that heavily favoured Arsenal. Publication timestamp approximate (post-match page).",
+      "observed_match_fact": "Brentford official match record: 1-1, Ouattara late equaliser."
+    },
+    {
+      "post_match_claim": "Mikel Arteta was 'very disappointed' with his players after Arsenal conceded a late equaliser, Arsenal's fourth draw in a row extending their slump in converting dominance into wins.",
+      "post_match_source_url": "https://www.theguardian.com/football/2026/dec/02/brentford-v-arsenal-premier-league-match-report",
+      "post_match_source_name": "The Guardian",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-03T08:20:08Z",
+      "reliability_note": "Guardian match report with direct Arteta quotes from the post-match media availability; consistent with ESPN and Sky reporting of Arteta's reaction.",
+      "observed_match_fact": "Arteta post-match presser expressed disappointment; Arsenal extended their draw run."
+    },
+    {
+      "post_match_claim": "Declan Rice was passed fit and named among Arsenal's substitutes (not in the starting XI), with William Saliba making his first start of the season; Rice was a game-time decision resolved only at lineup release.",
+      "post_match_source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-brentford-starting-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307069.html",
+      "post_match_source_name": "The Standard",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-02T19:04:23Z",
+      "reliability_note": "Confirmed-lineups report; corroborated by dave.sport lineup confirmation (Rice among substitutes, Schade starting for Brentford) and Brit Brief.",
+      "observed_match_fact": "Rice on the bench; Saliba first start of the season; Schade started for Brentford."
+    },
+    {
+      "post_match_claim": "Brentford's confirmed XI featured Kelleher in goal with Anthony, Sangaré, Janelt, Damsgaard and a front line of Ouattara and Schade — the same attacking personnel whose form drove the pre-match home/draw case.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/cw7v215qdq8yt",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-02T23:43:02Z",
+      "reliability_note": "BBC live page pitch-formation data; formation corroborated by Sky's reported lineups.",
+      "observed_match_fact": "Brentford starting XI as listed; Ouattara and Schade started up front."
+    }
+  ],
+  "evidence_diff": [
+    {
+      "original_evidence_ref": "evidence[1] (101 Great Goals, Arsenal top with 29 pts, six clear)",
+      "evidence_diff_class": "观察",
+      "note": "Fact was correct and used correctly; Arsenal were indeed league leaders. Post-match, the lead was cut to four points, but at decision time the standing was accurate. No pre-match signal was missing or misjudged here."
+    },
+    {
+      "original_evidence_ref": "evidence[2] (AllFootball, Arsenal three-game draw run, winless in three)",
+      "evidence_diff_class": "观察",
+      "note": "Signal was known, correctly sourced pre-match, and even tilted toward draw. It was a continuation signal, not a new one: the draw extended to four. The research already accounted for it in the 0.27 draw probability; the outcome did not diverge because this was missed."
+    },
+    {
+      "original_evidence_ref": "evidence[3] (Guardian, Brentford back-to-back 4-0 wins, opposition-inflated caveat)",
+      "evidence_diff_class": "观察",
+      "note": "The caveat was correct: Brentford generated only ~1.01 xG and needed an 88th-minute goal to equalise. Pre-match assessment of Brentford's form quality was accurate and already discounted."
+    },
+    {
+      "original_evidence_ref": "evidence[4] (Goal.com, Brentford absences: Igor Thiago suspended, Callum Wilson doubtful, Ouattara to lead line)",
+      "evidence_diff_class": "观察",
+      "note": "Ouattara did lead the line and scored the equaliser; the Wilson doubt resolved as expected. Prediction of Brentford's attacking setup was accurate."
+    },
+    {
+      "original_evidence_ref": "evidence[5] (The Short Fuse, Arsenal injuries: Saka, Zubimendi out, Rice doubtful, Raya returned)",
+      "evidence_diff_class": "观察",
+      "note": "Rice's game-time decision was a known, explicitly-logged uncertainty (also in limitations). It resolved to 'fit, on the bench' at lineup release — after the decision cutoff, and modestly pro-Arsenal. Its resolution did not cause the misprediction."
+    },
+    {
+      "original_evidence_ref": "evidence[6] (Sports Mole, Arteta touchline suspension)",
+      "evidence_diff_class": "观察",
+      "note": "Known pre-match; Arteta indeed was not on the touchline and expressed post-match disappointment. No divergence from research."
+    },
+    {
+      "original_evidence_ref": "evidence[7] (FootyStats, H2H 8W-3D-1L Arsenal, last Gtech meeting 1-1)",
+      "evidence_diff_class": "观察",
+      "note": "H2H was accurate; the last Gtech meeting had also ended 1-1, which was already noted as tempering Arsenal's edge."
+    },
+    {
+      "original_evidence_ref": "evidence[8] (VAVEL, derby lookahead/rotation risk for fatigued, depleted squad)",
+      "evidence_diff_class": "观察",
+      "note": "Speculative rotation-risk framing that proved directionally relevant (draw), but it was already cited pre-match and reflected in the draw probability; no new post-match signal shows it was understated by the research."
+    }
+  ],
+  "attribution_class": "match_variance",
+  "attribution_rationale": "The pre-match research direction was reasonable and the missing-information set was essentially empty: lineups, injuries, form, H2H, fixture congestion and both teams' key absences were all captured before the cutoff, with the only open items (Rice, Wilson) explicitly logged as game-time decisions. Post-match data shows Arsenal dominated chance creation (3.18 xG vs 1.01; 1.78 vs 0.36 in the second half) and led through Eze's 30th-minute goal, but converted only once, with Kelleher's saves and an 88th-minute Ouattara equaliser after a late ball-loss producing the 1-1. A draw/loss on ~3.18 xG is precisely finishing-conversion variance, not an information gap: Arsenal's 0.45 win probability implied a materially non-zero chance of not winning, and the draw branch (0.27) materialised through in-match events rather than any un-researched pre-match signal. Even a perfect pre-match dossier with the same expected xG profile would have priced this as an Arsenal favourite. This is therefore match variance (underperformance of a dominant favourite within a correctly-modelled probability distribution), not research_gap, not execution_of_known_risk (no known risk factor was under-weighted relative to the evidence available), and not post_decision_information (Rice/Wilson lineup resolution post-dated the cutoff but was pro-Arsenal and immaterial to the outcome).",
+  "missing_signal_candidates": []
+}

@@ -200,36 +200,36 @@
       }
     ],
     "eval_failures_is_new": true,
-    "hindsight_pattern_fingerprint": "60fd42576c79068bde270f13c179aa384338717ce08b4b53228d5f60a8d44cbe",
+    "hindsight_pattern_fingerprint": "d4d8887cbfd77982c268e0442f26f793b3e0e059c5582dc227ad905e2395ff92",
     "hindsight_patterns_is_new": true,
     "last_proposal_timestamp": "2026-11-08T14:10:20.742237+00:00",
     "min_new_samples_required": 30,
-    "new_samples_since_last": 8,
+    "new_samples_since_last": 15,
     "recommendation": "active_shadow_exists_no_new_proposal",
     "repeating_pattern_fingerprint": null,
     "repeating_patterns_detected": [],
     "repeating_patterns_is_new": false,
-    "researchbench_fingerprint": "fd54db7ed962b46df1339128bea91e6f36d56bbc963e2a7e9142a13e4f263b26",
+    "researchbench_fingerprint": "292dcc130d84e37b1b2f86765437bd41efd0536d88eaf1da7bad79b13d2d68a1",
     "researchbench_is_new": true,
-    "resolved_sample_count": 692,
+    "resolved_sample_count": 699,
     "sufficient_evidence": false,
     "trigger_reason": [
-      "only 8 new resolved samples since last proposal (need \u226530)"
+      "only 15 new resolved samples since last proposal (need \u226530)"
     ],
     "trigger_sources": []
   },
   "hindsight_patterns": {
-    "attribution_count": 62,
+    "attribution_count": 65,
     "available": true,
     "provenance": "data/hindsight-gaps/attributions",
     "signal_category_breakdown": {
       "\u672a\u67e5": {
-        "count": 26,
-        "distinct_markets": 14,
+        "count": 28,
+        "distinct_markets": 15,
         "first_decision_cutoff_at": "2026-09-12T12:24:00+00:00",
         "last_decision_cutoff_at": "2026-11-28T12:15:39+00:00",
         "leagues": {
-          "unknown": 26
+          "unknown": 28
         },
         "market_ids": [
           "3989310",
@@ -245,32 +245,34 @@
           "6060674",
           "6090801",
           "6757458",
+          "6757504",
           "7196186"
         ]
       },
       "\u88ab\u6df9\u6ca1": {
-        "count": 4,
-        "distinct_markets": 2,
+        "count": 5,
+        "distinct_markets": 3,
         "first_decision_cutoff_at": "2026-09-12T12:24:00+00:00",
-        "last_decision_cutoff_at": "2026-09-20T12:03:58+00:00",
+        "last_decision_cutoff_at": "2026-12-02T00:10:20.542212+00:00",
         "leagues": {
-          "unknown": 4
+          "unknown": 5
         },
         "market_ids": [
           "3989310",
-          "4323343"
+          "4323343",
+          "7325479"
         ]
       }
     },
     "win_loss_correlation": {
       "\u672a\u67e5": {
         "loss_markets": 0,
-        "unknown_outcome_markets": 14,
+        "unknown_outcome_markets": 15,
         "win_markets": 0
       },
       "\u88ab\u6df9\u6ca1": {
         "loss_markets": 0,
-        "unknown_outcome_markets": 2,
+        "unknown_outcome_markets": 3,
         "win_markets": 0
       }
     }
@@ -2561,7 +2563,7 @@
       },
       "cases": [
         {
-          "case_id": "production:wf-20261201T055912Z-073247cc8842",
+          "case_id": "production:wf-20261202T120932Z-203462041aad",
           "category": "production",
           "checks": [
             {
@@ -2569,6 +2571,68 @@
               "name": "fact:workflow.unrecovered_failed_stages",
               "passed": true,
               "required": true
+            },
+            {
+              "message": "t2_runs=1, completed=0, scheduled=1, running=0; pending T2 execution (not overdue)",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261201T055912Z-073247cc8842",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
             },
             {
               "message": "t2_runs=10, completed=0, scheduled=10, running=0; pending T2 execution (not overdue)",
@@ -3731,68 +3795,6 @@
           ],
           "passed": true,
           "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261016T000631Z-71bf46965592",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=25, completed=24, scheduled=0, running=0, failed=1, missed=0",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=3; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": false,
-              "required": false
-            },
-            {
-              "message": "actual=1; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": false,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
         }
       ],
       "pass_rate": 0.5,
@@ -4295,7 +4297,7 @@
       }
     ],
     "review_provenance": "data/research-bench/review",
-    "silver_count": 138,
+    "silver_count": 139,
     "silver_items": [
       {
         "content_hash": "620ce1480a43ba6a",
@@ -4848,11 +4850,15 @@
       {
         "content_hash": "bfebb6dc5b1fe68e",
         "id": "daily-20260920T000421Z-m005_v1"
+      },
+      {
+        "content_hash": "f99d1c5f18123b45",
+        "id": "daily-20260920T000421Z-m007_v1"
       }
     ],
     "silver_provenance": "data/research-bench/silver"
   },
-  "resolved_sample_count": 692,
+  "resolved_sample_count": 699,
   "skipped_inactive_experiments": [],
   "strategy_keys": [
     "football_1x2_bounded_loss"
@@ -4890,15 +4896,15 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.612717,
-      "hits": 424,
+      "hit_rate": 0.613734,
+      "hits": 429,
       "league_breakdown": {
         "bra": 28,
         "bun": 71,
-        "epl": 82,
+        "epl": 87,
         "fl1": 73,
         "kor": 4,
-        "lal": 109,
+        "lal": 111,
         "mex": 19,
         "mls": 34,
         "sea": 93,
@@ -4906,7 +4912,7 @@
         "uel": 93
       },
       "lifecycle": "live",
-      "samples": 692,
+      "samples": 699,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0.0,
       "total_pnl": 0.0,
@@ -4953,15 +4959,16 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.625,
-      "hits": 5,
+      "hit_rate": 0.714286,
+      "hits": 10,
       "league_breakdown": {
-        "lal": 2,
+        "epl": 4,
+        "lal": 4,
         "sea": 1,
         "ucl": 5
       },
       "lifecycle": "shadow",
-      "samples": 8,
+      "samples": 14,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0,
       "total_pnl": 0,
