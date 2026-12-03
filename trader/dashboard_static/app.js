@@ -140,6 +140,18 @@ const routeCopy = {
     summary: "实验生命周期、参数 diff、eval 报告卡片与 production 失败用例。",
     endpoint: "/api/experiments",
   },
+  experimentDetail: {
+    title: "实验详情",
+    kicker: "EVOLUTION / EXPERIMENT DETAIL",
+    summary: "假设全文、promotion gate 检查明细、配对评测与参数。",
+    endpoint: "/api/experiment",
+  },
+  evalReportDetail: {
+    title: "评测报告详情",
+    kicker: "EVOLUTION / EVAL REPORT DETAIL",
+    summary: "逐用例结果（评测轨迹）与报告全文。",
+    endpoint: "/api/eval-report",
+  },
   lessons: {
     title: "经验沉淀",
     kicker: "经验注册表 / LESSON REGISTRY",
@@ -2191,6 +2203,8 @@ function failedCasesTable(cases) {
 
 async function renderEvolution() {
   app.setAttribute("aria-busy", "true");
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
   try {
     const [experimentsData, evalData] = await Promise.all([
       api("/api/experiments", activeRequest.signal),
@@ -2237,8 +2251,36 @@ async function renderEvolution() {
       node("div", { className: "page-stack", children: sections }),
     );
     scheduleRefresh(renderEvolution, 60_000);
+    // i556-eval: experiment rows clickable
+    {
+      for (const t of app.querySelectorAll("table")) {
+        if ((t.querySelector("caption") || {}).textContent !== "实验生命周期表") continue;
+        const trs = [...t.querySelectorAll("tbody tr")];
+        const exps = experimentsData.experiments || [];
+        trs.forEach((tr, i) => {
+          const exp = exps[i];
+          if (!exp) return;
+          tr.classList.add("row-link");
+          tr.addEventListener("click", (event) => {
+            if (event.target.closest("button, a, select")) return;
+            window.location.hash = "#/experiment/" + encodeURIComponent(exp.experiment_id);
+          });
+        });
+      }
+    }
+    // i556-eval: eval report cards clickable
+    for (const card of app.querySelectorAll(".metric")) {
+      const label = (card.querySelector("h3.metric__label") || {textContent: ""}).textContent;
+      const rid = (evalData.reports || []).find((r) => String(r.report_id) === (label || "").trim());
+      if (!rid) continue;
+      card.classList.add("row-link");
+      card.addEventListener("click", () => {
+        window.location.hash = "#/eval-report/" + encodeURIComponent(rid.report_id);
+      });
+    }
   } catch (error) {
     if (error.name === "AbortError") return;
+    window.__evolutionDebug = error.name + ": " + error.message;
     app.replaceChildren(emptyState(
       "实验与评测数据暂时不可用",
       "本页仅读取 data/evolution 与 data/eval-reports，不执行任何写操作。",
@@ -2308,6 +2350,45 @@ function lessonDetails(lessons) {
   });
 }
 
+function lessonEventsTable(events) {
+  return dataTable(
+    [
+      { label: 'ID', key: 'eid' },
+      { label: '类型', key: 'etype' },
+      { label: 'lesson', key: 'lid' },
+      { label: '时间', key: 'at' },
+      { label: '证据', key: 'payload' },
+    ],
+    (events || []).map((e) => ({
+      eid: String(e.event_id ?? '-'),
+      etype: e.event_type || '-',
+      lid: e.lesson_id || '-',
+      at: e.at ? beijingTime(e.at) : '-',
+      payload: (function () {
+        try { return JSON.stringify(e.payload).slice(0, 120); } catch (err) { return '-'; }
+      })(),
+    })),
+    'lesson 事件流表',
+  );
+}
+
+function lineageTable(lineage) {
+  return dataTable(
+    [
+      { label: '提案', key: 'pid' },
+      { label: '类型', key: 'rtype' },
+      { label: '关联 lesson', key: 'refs' },
+      { label: '时间', key: 'at' },
+    ],
+    (lineage || []).map((l) => ({
+      pid: l.proposal_id || '-',
+      rtype: l.record_type || '-',
+      refs: (l.lesson_refs || []).join(', ') || '-',
+      at: l.at ? beijingTime(l.at) : '-',
+    })),
+    '进化血缘表',
+  );
+}
 function snapshotCard(snapshot, source, note) {
   const entries = Object.entries(snapshot || {});
   if (!entries.length) {
@@ -2332,7 +2413,10 @@ function snapshotCard(snapshot, source, note) {
 async function renderLessons() {
   app.setAttribute("aria-busy", "true");
   try {
-    const data = await api("/api/lessons", activeRequest.signal);
+    const [data, eventData] = await Promise.all([
+      api("/api/lessons", activeRequest.signal),
+      api("/api/lesson-events", activeRequest.signal).catch(() => null),
+    ]);
     app.replaceChildren(
       node("div", {
         className: "page-stack",
@@ -2344,11 +2428,32 @@ async function renderLessons() {
           lessonsTable(data.lessons),
           sectionHeading("lesson 详情", "fingerprint 与完整假设参数"),
           ...lessonDetails(data.lessons),
+          sectionHeading("事件流（lesson 轨迹）", (eventData && eventData.events || []).length + " 条 · 按时间倒序（含验证证据）"),
+          lessonEventsTable((eventData && eventData.events) || []),
+          sectionHeading("进化血缘", (eventData && eventData.lineage || []).length + " 条提案↔lesson 关联"),
+          lineageTable((eventData && eventData.lineage) || []),
           snapshotCard(data.parameter_snapshot, data.snapshot_source, data.snapshot_note),
         ],
       }),
     );
     scheduleRefresh(renderLessons, 60_000);
+    // i556-lessons: lesson row click -> toggle matching detail block
+    {
+      const t = [...app.querySelectorAll("table")].find((x) => (x.querySelector("caption") || {}).textContent === "lesson 注册表");
+      if (t) {
+        const trs = [...t.querySelectorAll("tbody tr")];
+        const lessons = data.lessons || [];
+        trs.forEach((tr, i) => {
+          const lesson = lessons[i];
+          if (!lesson) return;
+          tr.classList.add("row-link");
+          tr.addEventListener("click", () => {
+            const details = [...app.querySelectorAll("details.lesson-detail")].find((d) => (d.querySelector("summary") || {textContent: ""}).textContent.startsWith(lesson.lesson_id));
+            if (details) details.open = !details.open;
+          });
+        });
+      }
+    }
   } catch (error) {
     if (error.name === "AbortError") return;
     app.replaceChildren(emptyState(
@@ -2809,7 +2914,7 @@ async function renderDelegationDetailPage(taskId) {
       );
       return;
     }
-    const wrap = node('div', { className: 'page-stack' });
+const wrap = node('div', { className: 'page-stack' });
     const backRow = node('div', {
       className: 'command-toolbar',
       children: [
@@ -2921,7 +3026,6 @@ async function renderDelegationDetailPage(taskId) {
         const att = await fetch('/api/delegation-input?task=' + encodeURIComponent(row.task_id)).then((r) => r.json());
         if (att.found && att.message_path_rel) {
           const d = await fetch('/api/delegation-artifact?path=' + encodeURIComponent(att.message_path_rel)).then((r) => r.json());
-          const rawInput = (d.content || '').replace(/\\n/g, String.fromCharCode(10)).slice(0, 12000);
           const pre = node('pre', { text: rawInput });
           pre.style.whiteSpace = 'pre-wrap';
           pre.style.fontSize = '11px';
@@ -2971,7 +3075,7 @@ async function renderDelegationDetailPage(taskId) {
       } catch (e) { /* fail-soft */ }
     })();
 
-    app.replaceChildren(wrap);
+app.replaceChildren(wrap);
     updateOperationsStrip({ freshness: 'fresh' });
     dataFreshness.dataset.state = 'fresh';
     dataFreshness.textContent = freshnessCopy.fresh;
@@ -2994,16 +3098,22 @@ async function renderDelegationDetailPage(taskId) {
 // ---- i556-sysdetail: automation run / cron job FULL pages ----
 
 async function renderAutomationRunDetailRoute() {
-  const runId = decodeURIComponent(
-    window.location.hash.replace(/^#\//, "").split("?")[0].slice("automation-run/".length),
+  const taskId = decodeURIComponent(
+    window.location.hash
+      .replace(/^#\//, '')
+      .split('?')[0]
+      .slice('automation-run/'.length),
   );
   if (!runId) { renderSystem(); return; }
   await renderAutomationRunPage(runId);
 }
 
 async function renderCronJobDetailRoute() {
-  const jobId = decodeURIComponent(
-    window.location.hash.replace(/^#\//, "").split("?")[0].slice("cron-job/".length),
+  const taskId = decodeURIComponent(
+    window.location.hash
+      .replace(/^#\//, '')
+      .split('?')[0]
+      .slice('cron-job/'.length),
   );
   if (!jobId) { renderSystem(); return; }
   await renderCronJobPage(jobId);
@@ -3175,13 +3285,170 @@ async function renderCronJobPage(jobId) {
     });
     dataFreshness.dataset.state = "fresh";
   } catch (error) {
-    if (error.name === "AbortError") return;
+if (error.name === "AbortError") return;
     app.replaceChildren(emptyState("任务数据暂时不可用", "请稍后重试。", { code: "CRON / UNAVAILABLE", state: "error" }));
   } finally {
     app.setAttribute("aria-busy", "false");
   }
 }
 
+
+// ---- i556-eval: experiment / eval-report detail pages ----
+
+async function renderExperimentDetailRoute() {
+  const taskId = decodeURIComponent(
+    window.location.hash
+      .replace(/^#\//, '')
+      .split('?')[0]
+      .slice('experiment/'.length),
+  );
+  if (!taskId) { renderEvolution(); return; }
+  await renderExperimentPage(taskId);
+}
+
+async function renderEvalReportDetailRoute() {
+  const taskId = decodeURIComponent(
+    window.location.hash
+      .replace(/^#\//, '')
+      .split('?')[0]
+      .slice('eval-report/'.length),
+  );
+  if (!taskId) { renderEvolution(); return; }
+  await renderEvalReportPage(taskId);
+}
+
+function _gateBadge(ok) { return ok ? statusBadge('PASS', 'completed') : statusBadge('FAIL', 'blocked'); }
+
+async function renderExperimentPage(experimentId) {
+  app.setAttribute('aria-busy', 'true');
+app.replaceChildren(emptyState('读取实验详情', experimentId, { code: 'GET / EXPERIMENT' }));
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+const data = await api('/api/experiment/' + encodeURIComponent(experimentId));
+    if (!data.found) {
+      app.replaceChildren(emptyState('未找到该实验', data.reason || experimentId, { code: 'EXPERIMENT / NOT_FOUND', state: 'error' }));
+      return;
+    }
+    const wrap = node('div', { className: 'page-stack' });
+    const back = node('div', { className: 'command-toolbar', children: [
+      node('button', { className: 'command-action', text: '返回实验与评测', attrs: { type: 'button' } }),
+    ] });
+    back.querySelector('button').addEventListener('click', () => { window.location.hash = '#/evolution'; });
+    wrap.append(back);
+    const tracker = data.tracker || {};
+    wrap.append(node('p', { className: 'ledger-note', text: experimentId + ' | ' + (tracker.status || '-') + ' | 创建 ' + (tracker.created_at || '-') }));
+    // hypothesis & falsification full text
+    const kv = node('pre', { text: [
+      '假设: ' + (tracker.hypothesis || '(未记录)'),
+      '',
+      '证伪条件: ' + (tracker.falsification || '(未记录)'),
+      '',
+      '结论: ' + (tracker.conclusion || '(尚未关闭)'),
+    ].join('\n') });
+    kv.style.whiteSpace = 'pre-wrap'; kv.style.fontSize = '12px';
+    wrap.append(node('section', { className: 'section-block', children: [
+      sectionHeading('实验假设与结论', 'tracker 全文（未截断）'), kv,
+    ] }));
+    // promotion gate
+    const pe = data.paired_eval || {};
+const gate = pe.promotion_gate || {};
+    if (gate.outcome) {
+      const checks = gate.checks || {};
+      wrap.append(node('section', { className: 'section-block', children: [
+        sectionHeading('Promotion Gate', 'outcome: ' + gate.outcome + (gate.reasons ? ' · 未通过原因: ' + gate.reasons.join(', ') : '')),
+        dataTable(
+          [{ label: '检查项', key: 'name' }, { label: '结果', key: 'ok' }],
+          Object.entries(checks).map(([name, ok]) => ({ name, ok: _gateBadge(ok) })),
+          'promotion gate 检查明细',
+        ),
+      ] }));
+      // paired metrics
+      const pm = (pe.evidence_bundle || {}).paired_metrics || {};
+      if (Object.keys(pm).length) {
+        const pmPre = node('pre', { text: JSON.stringify(pm, null, 2) });
+        pmPre.style.whiteSpace = 'pre-wrap'; pmPre.style.fontSize = '11px';
+        wrap.append(node('section', { className: 'section-block', children: [
+          sectionHeading('配对评测指标', 'shadow vs baseline 对照'), pmPre,
+        ] }));
+      }
+    } else {
+      wrap.append(node('p', { className: 'ledger-note', text: '(该实验暂无 paired-eval / promotion gate 记录)' }));
+    }
+    // receipts parameter diff
+    const rkv = node('pre', { text: JSON.stringify(data.receipts || {}, null, 2).slice(0, 8000) });
+    rkv.style.whiteSpace = 'pre-wrap'; rkv.style.fontSize = '11px';
+    wrap.append(node('section', { className: 'section-block', children: [
+      sectionHeading('参数与 receipts', 'parameter diff / resolved parameters'), rkv,
+    ] }));
+    app.replaceChildren(wrap);
+    dataFreshness.dataset.state = 'fresh';
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    app.replaceChildren(emptyState('实验数据暂时不可用', '请稍后重试', { code: 'EXPERIMENT / UNAVAILABLE', state: 'error' }));
+  } finally { app.setAttribute('aria-busy', 'false'); }
+}
+
+async function renderEvalReportPage(reportId) {
+  app.setAttribute('aria-busy', 'true');
+  app.replaceChildren(emptyState('读取评测报告', reportId, { code: 'GET / EVAL' }));
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api('/api/eval-report/' + encodeURIComponent(reportId), activeRequest.signal);
+    if (!data.found) {
+      app.replaceChildren(emptyState('未找到该报告', data.reason || reportId, { code: 'EVAL / NOT_FOUND', state: 'error' }));
+      return;
+    }
+    const rep = data.report || {};
+    const wrap = node('div', { className: 'page-stack' });
+    const back = node('div', { className: 'command-toolbar', children: [
+      node('button', { className: 'command-action', text: '返回实验与评测', attrs: { type: 'button' } }),
+    ] });
+    back.querySelector('button').addEventListener('click', () => { window.location.hash = '#/evolution'; });
+    wrap.append(back);
+    wrap.append(node('p', { className: 'ledger-note', text: reportId + ' | pass_rate ' + rep.pass_rate + ' | eval_run ' + (rep.eval_run_id || '-') }));
+    // case results
+    const cases = rep.case_results || [];
+    if (cases.length) {
+      wrap.append(node('section', { className: 'section-block', children: [
+        sectionHeading('用例结果', cases.length + ' 个用例（评测轨迹）'),
+        dataTable(
+          [
+            { label: '用例', key: 'case_id' },
+            { label: '类别', key: 'category' },
+            { label: '期望', key: 'expected' },
+            { label: '实际', key: 'actual' },
+            { label: '符合', key: 'ok' },
+            { label: '错误', key: 'error' },
+          ],
+          cases.map((c) => ({
+            case_id: c.case_id,
+            category: c.category || '-',
+            expected: c.expected_decision || '-',
+            actual: c.actual_outcome || '-',
+            ok: _gateBadge(c.conformance_passed),
+            error: c.error ? String(c.error).slice(0, 80) : '-',
+          })),
+          '评测用例明细',
+        ),
+      ] }));
+    } else {
+      wrap.append(node('p', { className: 'ledger-note', text: '(该报告无逐用例结果)' }));
+    }
+    // full report raw
+    const raw = node('pre', { text: JSON.stringify(rep, null, 2).slice(0, 10000) });
+    raw.style.whiteSpace = 'pre-wrap'; raw.style.fontSize = '11px';
+    wrap.append(node('section', { className: 'section-block', children: [
+      sectionHeading('报告全文', 'hashes / parameters / revisions'), raw,
+    ] }));
+    app.replaceChildren(wrap);
+    dataFreshness.dataset.state = 'fresh';
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    app.replaceChildren(emptyState('评测报告暂时不可用', '请稍后重试', { code: 'EVAL / UNAVAILABLE', state: 'error' }));
+  } finally { app.setAttribute('aria-busy', 'false'); }
+}
 
 const routes = {
   overview: renderOverview,
@@ -3192,6 +3459,8 @@ const routes = {
   predictions: renderPredictions,
   system: renderSystem,
   evolution: renderEvolution,
+  experimentDetail: renderExperimentDetailRoute,
+  evalReportDetail: renderEvalReportDetailRoute,
   lessons: renderLessons,
   sportsdata: renderSportsData,
   delegationDetail: renderDelegationDetailRoute,
@@ -3208,12 +3477,17 @@ function activeRoute() {
   if (route.startsWith("delegation/")) return "delegationDetail";
   if (route.startsWith("automation-run/")) return "automationRunDetail";
   if (route.startsWith("cron-job/")) return "cronJobDetail";
+  if (route.startsWith("experiment/")) return "experimentDetail";
+  if (route.startsWith("eval-report/")) return "evalReportDetail";
   return "overview";
 }
 
 async function renderResearchDetailRoute() {
   const marketId = decodeURIComponent(
-    window.location.hash.replace(/^#\//, "").split("?")[0].slice("research/".length),
+    window.location.hash
+      .replace(/^#\//, '')
+      .split('?')[0]
+      .slice('research/'.length),
   );
   if (!marketId) {
     renderResearch();
@@ -3232,7 +3506,9 @@ async function renderCurrentRoute({ moveFocus = false } = {}) {
     route === "researchDetail" ||
       route === "delegationDetail" ||
       route === "automationRunDetail" ||
-      route === "cronJobDetail"
+      route === "cronJobDetail" ||
+      route === "experimentDetail" ||
+      route === "evalReportDetail"
       ? window.location.hash
       : `#/${route}`;
   if (window.location.hash !== targetHash) {
