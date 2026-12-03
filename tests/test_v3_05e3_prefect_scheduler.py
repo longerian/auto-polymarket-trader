@@ -3674,3 +3674,335 @@ def test_pinned_api_handler_schedule_update_deletes_only_eligible_future_auto_ru
     assert (Path.cwd() == _MODULE_IMPORT_CWD) is True, (
         "api-boundary scenario must leave the caller's cwd unchanged"
     )
+
+
+# -- the separate bounded SQLite scratch-restore scenario (V3-07D) ------------
+
+
+@requires_prefect_poc
+def test_prefect_operational_store_online_backup_restores_to_independent_scratch(
+    tmp_path,
+    external_network_guard,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    """Verify one committed Prefect schedule/run snapshot in a scratch backup.
+
+    The existing 05E3 probe is the only producer: its one bounded
+    scheduler call creates the test-owned SCHEDULED row. The scenario
+    then uses SQLite's online backup API, independently reads both
+    databases in read-only mode, and changes only the scratch schedule
+    as a negative isolation contrast. It says nothing about concurrent
+    writers or crash recovery.
+    """
+
+    helper = _load_probe_helper()
+    state_root = (tmp_path / "v3-07d-scratch-restore-root").resolve()
+    state_root.mkdir()
+    root_is_inside_os_temp = state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    )
+    root_is_outside_checkout = not state_root.is_relative_to(PROJECT_ROOT.resolve())
+    assert root_is_inside_os_temp, "V3-07D root was outside the OS temporary directory"
+    assert root_is_outside_checkout, "V3-07D root overlapped the checkout"
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    (state_root / _READER_CWD_DIR_NAME).mkdir()
+    db_path = state_root / _DB_FILE_NAME
+    scratch_path = state_root / "scratch-restore.db"
+    expected_env_pins = helper.probe_env_pins(state_root, db_path)
+    child_environment = helper.minimal_child_environment(
+        home=state_root, tmpdir=state_root
+    )
+    process: subprocess.Popen | None = None
+    source_connection: sqlite3.Connection | None = None
+
+    def read_snapshot(connection: sqlite3.Connection) -> dict:
+        counts = {
+            table: int(
+                connection.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+            )
+            for table in (
+                "flow",
+                "deployment",
+                "deployment_schedule",
+                "flow_run",
+                "task_run",
+            )
+        }
+        schedule_columns = tuple(
+            row[1]
+            for row in connection.execute("PRAGMA table_info(deployment_schedule)")
+        )
+        flow_run_columns = tuple(
+            row[1] for row in connection.execute("PRAGMA table_info(flow_run)")
+        )
+        schedules = tuple(
+            connection.execute(
+                "SELECT * FROM deployment_schedule ORDER BY id"
+            ).fetchall()
+        )
+        flow_runs = tuple(
+            connection.execute("SELECT * FROM flow_run ORDER BY id").fetchall()
+        )
+        return {
+            "counts": counts,
+            "schedule_columns": schedule_columns,
+            "flow_run_columns": flow_run_columns,
+            "schedules": schedules,
+            "flow_runs": flow_runs,
+        }
+
+    try:
+        process = subprocess.Popen(
+            [
+                sys.executable,
+                str(PROBE_HELPER_PATH),
+                "probe",
+                str(state_root),
+                FIXTURE_SECRET,
+            ],
+            cwd=str(isolated_cwd),
+            env=child_environment,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            stdout, _stderr = process.communicate(timeout=_PROBE_CHILD_DEADLINE_SECONDS)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            _reap_after_kill(process)
+            pytest.fail("V3-07D source producer exceeded its bounded deadline")
+        assert process.poll() is not None, "V3-07D source producer was not reaped"
+        assert process.returncode == 0, "V3-07D source producer failed"
+        records = [
+            line[len(PROBE_RESULT_MARK) :]
+            for line in stdout.splitlines()
+            if line.startswith(PROBE_RESULT_MARK)
+        ]
+        assert len(records) == 1, "V3-07D source evidence was incomplete"
+        try:
+            payload = json.loads(records[0])
+        except (TypeError, ValueError):
+            pytest.fail("V3-07D source evidence was malformed")
+        producer_reported_successfully = "error" not in payload
+        assert producer_reported_successfully, "V3-07D source producer reported failure"
+        producer_settings_match = payload["env_pins"] == dict(
+            sorted(expected_env_pins.items())
+        )
+        assert producer_settings_match, "V3-07D source producer settings did not match"
+        producer_network_is_clean = payload["network_violations"] == []
+        assert producer_network_is_clean, (
+            "V3-07D source producer recorded a network violation"
+        )
+        assert payload["worker_closed"] is True, "V3-07D source worker remained open"
+        assert payload["docket_closed"] is True, "V3-07D source Docket remained open"
+        assert payload["engine_disposed"] is True, "V3-07D source engine remained open"
+        assert payload["loop_is_closed"] is True, (
+            "V3-07D source event loop remained open"
+        )
+        assert payload["counts_after_scheduler"] == dict(
+            helper.EXPECTED_COUNTS_AFTER_SCHEDULER
+        ), "V3-07D source producer counts did not match"
+        run_evidence = payload["scheduled_run"]
+        fixture_ids = payload["fixture_ids"]
+        assert run_evidence["state_type"] == "SCHEDULED", (
+            "V3-07D source run was not pending"
+        )
+        assert run_evidence["deployment_id"] == fixture_ids["deployment_id"], (
+            "V3-07D source run deployment did not match"
+        )
+        assert run_evidence["schedule_id"] == fixture_ids["schedule_id"], (
+            "V3-07D source run schedule did not match"
+        )
+        assert run_evidence["created_by_type"] == "SCHEDULE", (
+            "V3-07D source run origin did not match"
+        )
+        assert run_evidence["created_by_id"] == fixture_ids["schedule_id"], (
+            "V3-07D source run origin ID did not match"
+        )
+        assert run_evidence["auto_scheduled"] is True, (
+            "V3-07D source run was not marked auto-scheduled"
+        )
+
+        # The source connection stays open across online backup. Its
+        # committed evidence came from the bounded Prefect scheduler
+        # producer above; this fixture makes no concurrent-write claim.
+        source_uri = db_path.as_uri() + "?mode=ro"
+        try:
+            source_connection = sqlite3.connect(source_uri, uri=True)
+            source_before = read_snapshot(source_connection)
+            assert source_before["counts"] == {
+                "flow": 1,
+                "deployment": 1,
+                "deployment_schedule": 1,
+                "flow_run": 1,
+                "task_run": 0,
+            }, "V3-07D source store counts did not match"
+            assert len(source_before["schedules"]) == 1, (
+                "V3-07D source schedule count did not match"
+            )
+            assert len(source_before["flow_runs"]) == 1, (
+                "V3-07D source run count did not match"
+            )
+            assert "schedule" in source_before["schedule_columns"], (
+                "V3-07D schedule expression was unavailable"
+            )
+            assert "active" in source_before["schedule_columns"], (
+                "V3-07D schedule state was unavailable"
+            )
+            assert "id" in source_before["schedule_columns"], (
+                "V3-07D schedule identity was unavailable"
+            )
+            assert "state_type" in source_before["flow_run_columns"], (
+                "V3-07D run state was unavailable"
+            )
+            assert "expected_start_time" in source_before["flow_run_columns"], (
+                "V3-07D run time was unavailable"
+            )
+            schedule_row = dict(
+                zip(
+                    source_before["schedule_columns"],
+                    source_before["schedules"][0],
+                    strict=True,
+                )
+            )
+            run_row = dict(
+                zip(
+                    source_before["flow_run_columns"],
+                    source_before["flow_runs"][0],
+                    strict=True,
+                )
+            )
+            schedule_value = schedule_row["schedule"]
+            if isinstance(schedule_value, str):
+                schedule_value = json.loads(schedule_value)
+            assert schedule_row["id"] == fixture_ids["schedule_id"], (
+                "V3-07D source schedule identity did not match"
+            )
+            assert schedule_row["deployment_id"] == fixture_ids["deployment_id"], (
+                "V3-07D source schedule deployment did not match"
+            )
+            assert schedule_row["active"] in (True, 1), (
+                "V3-07D source schedule was inactive"
+            )
+            assert schedule_value["cron"] == helper.FIXTURE_CRON, (
+                "V3-07D source schedule expression did not match"
+            )
+            assert schedule_value["timezone"] == helper.FIXTURE_TIMEZONE, (
+                "V3-07D source schedule timezone did not match"
+            )
+            assert run_row["id"] == run_evidence["flow_run_id"], (
+                "V3-07D source run identity did not match"
+            )
+            assert run_row["deployment_id"] == fixture_ids["deployment_id"], (
+                "V3-07D source run deployment did not match"
+            )
+            assert run_row["state_type"] == "SCHEDULED", (
+                "V3-07D source run was not pending"
+            )
+            assert run_row["auto_scheduled"] in (True, 1), (
+                "V3-07D source run was not marked auto-scheduled"
+            )
+            created_by = run_row["created_by"]
+            if isinstance(created_by, str):
+                created_by = json.loads(created_by)
+            assert created_by["type"] == "SCHEDULE", (
+                "V3-07D source run origin did not match"
+            )
+            assert created_by["id"] == fixture_ids["schedule_id"], (
+                "V3-07D source run origin ID did not match"
+            )
+            expected_start = datetime.fromisoformat(str(run_row["expected_start_time"]))
+            if expected_start.utcoffset() is None:
+                expected_start = expected_start.replace(tzinfo=UTC)
+            else:
+                expected_start = expected_start.astimezone(UTC)
+            assert expected_start.utcoffset() == timedelta(0), (
+                "V3-07D source run time was not UTC"
+            )
+            assert expected_start.isoformat() == run_evidence["scheduled_time_utc"], (
+                "V3-07D source run time did not match scheduler evidence"
+            )
+
+            # This is the SQLite online-backup API, never a file copy.
+            scratch_writer = sqlite3.connect(scratch_path)
+            try:
+                source_connection.backup(scratch_writer)
+            finally:
+                scratch_writer.close()
+
+            assert scratch_path.is_file(), "V3-07D scratch backup was not created"
+            source_and_scratch_are_distinct = not os.path.samefile(
+                db_path, scratch_path
+            )
+            assert source_and_scratch_are_distinct, (
+                "V3-07D scratch and source were the same file"
+            )
+            scratch_uri = scratch_path.as_uri() + "?mode=ro"
+            try:
+                scratch_reader = sqlite3.connect(scratch_uri, uri=True)
+                try:
+                    quick_check = tuple(
+                        row[0] for row in scratch_reader.execute("PRAGMA quick_check")
+                    )
+                    scratch_snapshot = read_snapshot(scratch_reader)
+                finally:
+                    scratch_reader.close()
+                assert quick_check == ("ok",), "V3-07D scratch quick_check failed"
+                scratch_matches_source = scratch_snapshot == source_before
+                assert scratch_matches_source, (
+                    "V3-07D source and scratch snapshots differed"
+                )
+            except sqlite3.Error:
+                raise AssertionError("V3-07D scratch read failed") from None
+
+            # Change only this test-created scratch DB after parity was
+            # established; the source's schedule remains active.
+            scratch_writer = sqlite3.connect(scratch_path)
+            try:
+                update = scratch_writer.execute(
+                    "UPDATE deployment_schedule SET active = 0 WHERE id = ?",
+                    (fixture_ids["schedule_id"],),
+                )
+                scratch_writer.commit()
+                assert update.rowcount == 1, "V3-07D scratch contrast missed"
+            finally:
+                scratch_writer.close()
+            source_reader = sqlite3.connect(source_uri, uri=True)
+            try:
+                source_after = read_snapshot(source_reader)
+            finally:
+                source_reader.close()
+            scratch_reader = sqlite3.connect(scratch_uri, uri=True)
+            try:
+                scratch_after = read_snapshot(scratch_reader)
+                quick_check_after = tuple(
+                    row[0] for row in scratch_reader.execute("PRAGMA quick_check")
+                )
+            finally:
+                scratch_reader.close()
+            source_unchanged = source_after == source_before
+            assert source_unchanged, "V3-07D scratch mutation changed the source"
+            assert scratch_after["schedules"][0][
+                source_after["schedule_columns"].index("active")
+            ] in (False, 0), "V3-07D scratch contrast was not isolated"
+            assert quick_check_after == ("ok",), (
+                "V3-07D scratch contrast damaged the DB"
+            )
+        except sqlite3.Error:
+            raise AssertionError("V3-07D SQLite operation failed") from None
+    finally:
+        if process is not None and process.poll() is None:
+            process.kill()
+            _reap_after_kill(process)
+        if source_connection is not None:
+            source_connection.close()
+        try:
+            _remove_state_root_bounded(state_root)
+        except Exception:
+            raise AssertionError("V3-07D temporary-root cleanup failed") from None
