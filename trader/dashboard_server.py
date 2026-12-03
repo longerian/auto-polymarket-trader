@@ -223,6 +223,89 @@ def _hindsight_parse_match(raw: dict) -> dict:
     return parsed
 
 
+
+
+def _experiment_detail(data_root: "Path", experiment_id: str) -> dict:
+    """i556-eval: full experiment detail incl. paired-eval promotion gate."""
+    import json as _json
+
+    root = Path(data_root) / "evolution" / "experiments" / experiment_id
+    if not root.is_dir():
+        return {"found": False, "reason": "experiment dir not found"}
+    payload: dict[str, Any] = {"found": True, "experiment_id": experiment_id}
+    tracker_dir = Path(data_root) / "evolution" / "experiments" / "tracker"
+    tracker = {}
+    if tracker_dir.is_dir():
+        tp = tracker_dir / (experiment_id + ".json")
+        if tp.is_file():
+            try:
+                tracker = _json.loads(tp.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                tracker = {}
+    payload["tracker"] = tracker
+    paired = root / "paired-eval.json"
+    if paired.is_file():
+        try:
+            payload["paired_eval"] = _json.loads(paired.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            payload["paired_eval"] = None
+    # receipts by fingerprint dir
+    receipts = {}
+    if root.is_dir():
+        for rp in sorted(root.glob("receipt*.json")):
+            try:
+                receipts[rp.name] = _json.loads(rp.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+    if receipts:
+        payload["receipts"] = receipts
+    return payload
+
+
+def _eval_report_detail(data_root: "Path", report_id: str) -> dict:
+    """i556-eval: full eval report incl. case_results."""
+    import json as _json
+
+    root = Path(data_root) / "eval-reports"
+    path = root / (report_id + ".json")
+    if not path.is_file():
+        return {"found": False, "reason": "report file not found"}
+    try:
+        doc = _json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return {"found": False, "reason": f"unreadable: {exc}"}
+    return {"found": True, "report_id": report_id, "report": doc}
+
+
+def _lesson_events_and_lineage(data_root: "Path") -> dict:
+    """i556-lessons: event stream + lineage from the lesson registry."""
+    import json as _json
+
+    root = Path(data_root) / "lesson-registry"
+    events: list[dict[str, Any]] = []
+    ev_path = root / "lesson-events.jsonl"
+    if ev_path.is_file():
+        for line in ev_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not line.strip():
+                continue
+            try:
+                events.append(_json.loads(line))
+            except ValueError:
+                continue
+    events.reverse()  # newest first
+    lineage: list[dict[str, Any]] = []
+    lin_path = root / "lineage.jsonl"
+    if lin_path.is_file():
+        for line in lin_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if not line.strip():
+                continue
+            try:
+                lineage.append(_json.loads(line))
+            except ValueError:
+                continue
+    return {"events": events[:200], "lineage": lineage[:50]}
+
+
 class DashboardHandler(BaseHTTPRequestHandler):
     server: DashboardHTTPServer
 
@@ -319,11 +402,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     HTTPStatus.OK,
                     self._eval_page(),
                 )
-            if path == "/api/lessons":
-                return self._json(
-                    HTTPStatus.OK,
-                    self._lessons_page(),
-                )
             if path == "/api/judge":
                 return self._json(HTTPStatus.OK, self._judge_page())
             if path == "/api/football/summary":
@@ -354,6 +432,29 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     return self._json(HTTPStatus.BAD_REQUEST, {"error": "missing_task"})
                 result = _delegation_transcript_lookup(_repo_root(), _task)
                 return self._json(HTTPStatus.OK, result)
+            experiment_detail_match = re.fullmatch(
+                r"/api/experiment/([A-Za-z0-9_-]+)", path
+            )
+            if experiment_detail_match:
+                return self._json(
+                    HTTPStatus.OK,
+                    _experiment_detail(self._data_root(), experiment_detail_match.group(1)),
+                )
+            eval_report_detail_match = re.fullmatch(
+                r"/api/eval-report/([A-Za-z0-9._-]+)", path
+            )
+            if eval_report_detail_match:
+                return self._json(
+                    HTTPStatus.OK,
+                    _eval_report_detail(self._data_root(), eval_report_detail_match.group(1)),
+                )
+            if path == "/api/lessons":
+                return self._respond(self._lessons_page())
+            if path == "/api/lesson-events":
+                return self._json(
+                    HTTPStatus.OK,
+                    _lesson_events_and_lineage(self._data_root()),
+                )
             if path == "/api/delegation-artifact":
                 from urllib.parse import parse_qs
                 from urllib.parse import urlsplit as _us
