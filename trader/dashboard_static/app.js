@@ -1056,7 +1056,7 @@ function actionRail(alerts, nextAutomationAt, workflow) {
             "行动与阻断",
             nextAutomationAt
               ? `已登记运行 ${beijingTime(nextAutomationAt)}`
-              : "基础巡检每 6 小时 · 暂无比赛专属运行",
+              : "基础巡检每 12 小时 · 暂无比赛专属运行",
             { id: "alerts-heading" },
           ),
           ...children,
@@ -1203,7 +1203,7 @@ function updateOperationsStrip(data) {
 
   const nextRun = data.next_automation_at || null;
   nextAutomation.dateTime = nextRun || "";
-  nextAutomation.textContent = nextRun ? beijingTime(nextRun) : "每 6 小时";
+  nextAutomation.textContent = nextRun ? beijingTime(nextRun) : "每 12 小时";
 }
 
 function freshnessState(data) {
@@ -4014,7 +4014,7 @@ async function renderSystemAutomation() {
       children: [
         sectionHeading(
           "自动化运行时间线",
-          "交易系统内部 T-2 调度器账本（非网关定时任务）：base = 每 6 小时基础巡检（全市场扫描）；t2 = 每场比赛 T-2 复核（开球前 2 小时的单场执行）。missed = fail-closed 未执行。",
+          "交易系统内部 T-2 调度器账本（非网关定时任务）：base = 每 12 小时基础巡检（全市场扫描）；t2 = 每场比赛 T-2 复核（开球前 2 小时的单场执行）。missed = fail-closed 未执行。",
           { id: "system-automation-heading" },
         ),
         node("div", {
