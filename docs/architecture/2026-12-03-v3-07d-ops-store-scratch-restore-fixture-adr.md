@@ -38,9 +38,9 @@ The fixture is a narrow input to future V3-09 planning; it is not L-014 completi
 
 Pinned Linux validation used Prefect 3.8.8, FastAPI 0.154.0, SQLAlchemy 2.0.44, and pydocket 0.27.1 in a fresh task-specific venv.
 
-- New scratch-restore scenario: **1 passed**; measured call time **9.02 s** in the complete existing 05E3/07A–C module run.
-- Existing focused entry and all its static guards: **21 passed in 52.79 s**.
-- Existing 05G restart-before-claim scenario: **1 passed in 40.27 s**.
+- New scratch-restore scenario: **1 passed**; measured call time **8.16 s** in the complete existing 05E3/07A–C module run.
+- Existing focused entry and all its static guards: **21 passed in 49.12 s**.
+- Existing 05G restart-before-claim scenario: **1 passed in 30.72 s**.
 - Targeted Ruff, Python compilation, and `git diff --check`: passed.
 
 No full suite, CI changes, or runner changes were made. Independent exact-head review, push, PR, and same-head CI remain pending.

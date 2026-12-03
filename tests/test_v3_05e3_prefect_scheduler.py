@@ -3699,12 +3699,12 @@ def test_prefect_operational_store_online_backup_restores_to_independent_scratch
     helper = _load_probe_helper()
     state_root = (tmp_path / "v3-07d-scratch-restore-root").resolve()
     state_root.mkdir()
-    assert state_root.is_relative_to(Path(tempfile.gettempdir()).resolve()), (
-        "V3-07D root was outside the OS temporary directory"
+    root_is_inside_os_temp = state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
     )
-    assert not state_root.is_relative_to(PROJECT_ROOT.resolve()), (
-        "V3-07D root overlapped the checkout"
-    )
+    root_is_outside_checkout = not state_root.is_relative_to(PROJECT_ROOT.resolve())
+    assert root_is_inside_os_temp, "V3-07D root was outside the OS temporary directory"
+    assert root_is_outside_checkout, "V3-07D root overlapped the checkout"
     (state_root / _TEST_PROFILE_FILE_NAME).write_text(
         _TEST_PROFILE_FILE_BODY, encoding="utf-8"
     )
@@ -3789,11 +3789,14 @@ def test_prefect_operational_store_online_backup_restores_to_independent_scratch
             payload = json.loads(records[0])
         except (TypeError, ValueError):
             pytest.fail("V3-07D source evidence was malformed")
-        assert "error" not in payload, "V3-07D source producer reported failure"
-        assert payload["env_pins"] == dict(sorted(expected_env_pins.items())), (
-            "V3-07D source producer settings did not match"
+        producer_reported_successfully = "error" not in payload
+        assert producer_reported_successfully, "V3-07D source producer reported failure"
+        producer_settings_match = payload["env_pins"] == dict(
+            sorted(expected_env_pins.items())
         )
-        assert payload["network_violations"] == [], (
+        assert producer_settings_match, "V3-07D source producer settings did not match"
+        producer_network_is_clean = payload["network_violations"] == []
+        assert producer_network_is_clean, (
             "V3-07D source producer recorded a network violation"
         )
         assert payload["worker_closed"] is True, "V3-07D source worker remained open"
@@ -3934,7 +3937,10 @@ def test_prefect_operational_store_online_backup_restores_to_independent_scratch
                 scratch_writer.close()
 
             assert scratch_path.is_file(), "V3-07D scratch backup was not created"
-            assert not os.path.samefile(db_path, scratch_path), (
+            source_and_scratch_are_distinct = not os.path.samefile(
+                db_path, scratch_path
+            )
+            assert source_and_scratch_are_distinct, (
                 "V3-07D scratch and source were the same file"
             )
             scratch_uri = scratch_path.as_uri() + "?mode=ro"
@@ -3948,7 +3954,8 @@ def test_prefect_operational_store_online_backup_restores_to_independent_scratch
                 finally:
                     scratch_reader.close()
                 assert quick_check == ("ok",), "V3-07D scratch quick_check failed"
-                assert scratch_snapshot == source_before, (
+                scratch_matches_source = scratch_snapshot == source_before
+                assert scratch_matches_source, (
                     "V3-07D source and scratch snapshots differed"
                 )
             except sqlite3.Error:
@@ -3979,9 +3986,8 @@ def test_prefect_operational_store_online_backup_restores_to_independent_scratch
                 )
             finally:
                 scratch_reader.close()
-            assert source_after == source_before, (
-                "V3-07D scratch mutation changed the source"
-            )
+            source_unchanged = source_after == source_before
+            assert source_unchanged, "V3-07D scratch mutation changed the source"
             assert scratch_after["schedules"][0][
                 source_after["schedule_columns"].index("active")
             ] in (False, 0), "V3-07D scratch contrast was not isolated"
