@@ -6374,5 +6374,15 @@
     "case_hash": "sha256:8cb2cf82522f9d3a",
     "template_version": "1",
     "completed_at": "2026-12-02T02:54:40.499229+00:00"
+  },
+  "daily-20260920T000421Z-m007_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:cfee15b5b4344117",
+    "template_version": "1",
+    "completed_at": "2026-12-02T15:11:23.381727+00:00"
   }
 }

@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m007",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:fb287c92eb1c2a445aab74a14586bf7dd11f0071e99ea49eaea1622ddb9d918f",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-6"
+  ],
+  "rationale": "The research is well-grounded and internally consistent. Multiple independent, established sources (Sportskeeda, Sportsmole, FotMob) cross-confirm core facts: Como's strong unbeaten start (10 pts, away wins at Napoli and Genoa, 4-1 UCL debut), a near-full-strength Como squad (only long-term absentee Addai), Frosinone's absences (Grillitsch out, Terzic doubtful), and a ~234-point Elo gap from a point-in-time internal snapshot. The reasoning properly balances the away-side case with a genuine contrary case (Frosinone's home form, dominant-but-stale H2H, Como fixture congestion), correctly downweights the pre-2023 head-to-head as limited predictive value, flags that rotation risk is an inference rather than confirmed lineups, and assigns moderate probabilities (away ~0.50) with medium confidence rather than overclaiming. Market consistency is reported as aligned, ranking matches probabilities, limitations are candidly listed, and no veto reasons apply. Evidence quality is adequate (reputable previews cross-confirmed, one internal snapshot), with minor caveats (no confirmed lineups, null injury data in snapshot, one-hour kickoff discrepancy) that are disclosed rather than hidden. No schema, market-binding, or market-blind violations are apparent. Label: CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:9a1a21b7-d799-48fd-a7d5-d0796e29c5a8",
+    "run_id": "9a1a21b7-d799-48fd-a7d5-d0796e29c5a8",
+    "model": "glm-5.2"
+  }
+}

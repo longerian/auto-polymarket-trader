@@ -1,68 +1,80 @@
 {
-  "plan_sha256": "6711efcc6bb8b0327609dbc1032fb3a3738031e53d1ab56d450239385e5b6685",
+  "plan_sha256": "4ba5cd147cccf3ae525df64e0fbb7be2ae197439c4377165005a6c82a80f3e7e",
   "expected_spawn_count": 12,
-  "spawned_ok": 12,
+  "spawned_ok": 5,
   "spawn_results": [
     {
-      "case_id": "daily-20260918T000408Z-m011-t2-2002ad6d1784",
+      "case_id": "daily-20260920T000421Z-m007",
       "judge_id": "judge-a",
-      "success": true
+      "success": true,
+      "error": null
     },
     {
-      "case_id": "daily-20260918T000408Z-m011-t2-2002ad6d1784",
+      "case_id": "daily-20260920T000421Z-m007",
       "judge_id": "judge-b",
-      "success": true
+      "success": true,
+      "error": null
     },
     {
-      "case_id": "daily-20260918T000408Z-m019-t2-dff29c596c62",
+      "case_id": "daily-20260920T000421Z-m016",
       "judge_id": "judge-a",
-      "success": true
+      "success": true,
+      "error": null
     },
     {
-      "case_id": "daily-20260918T000408Z-m019-t2-dff29c596c62",
+      "case_id": "daily-20260920T000421Z-m016",
       "judge_id": "judge-b",
-      "success": true
+      "success": true,
+      "error": null
     },
     {
-      "case_id": "daily-20260918T000408Z-m021-t2-fe1d0aef5491",
+      "case_id": "daily-20260920T000421Z-m018",
       "judge_id": "judge-a",
-      "success": true
+      "success": true,
+      "error": null
     },
     {
-      "case_id": "daily-20260918T000408Z-m021-t2-fe1d0aef5491",
+      "case_id": "daily-20260920T000421Z-m018",
       "judge_id": "judge-b",
-      "success": true
+      "success": false,
+      "error": "sessions_spawn forbidden: max active children 5/5 (agents.defaults.subagents.maxChildrenPerAgent)"
     },
     {
-      "case_id": "daily-20260920T000421Z-m001",
+      "case_id": "daily-20260920T000421Z-m019",
       "judge_id": "judge-a",
-      "success": true
+      "success": false,
+      "error": "sessions_spawn forbidden: max active children 5/5 (agents.defaults.subagents.maxChildrenPerAgent)"
     },
     {
-      "case_id": "daily-20260920T000421Z-m001",
+      "case_id": "daily-20260920T000421Z-m019",
       "judge_id": "judge-b",
-      "success": true
+      "success": false,
+      "error": "sessions_spawn forbidden: max active children 5/5 (agents.defaults.subagents.maxChildrenPerAgent)"
     },
     {
-      "case_id": "daily-20260920T000421Z-m002",
+      "case_id": "edge-sized-v2:20260920T000421Z:4319506",
       "judge_id": "judge-a",
-      "success": true
+      "success": false,
+      "error": "sessions_spawn forbidden: max active children 5/5 (agents.defaults.subagents.maxChildrenPerAgent)"
     },
     {
-      "case_id": "daily-20260920T000421Z-m002",
+      "case_id": "edge-sized-v2:20260920T000421Z:4319506",
       "judge_id": "judge-b",
-      "success": true
+      "success": false,
+      "error": "sessions_spawn forbidden: max active children 5/5 (agents.defaults.subagents.maxChildrenPerAgent)"
     },
     {
-      "case_id": "daily-20260920T000421Z-m005",
+      "case_id": "edge-sized-v2:20260920T000421Z:4312337",
       "judge_id": "judge-a",
-      "success": true
+      "success": false,
+      "error": "sessions_spawn forbidden: max active children 5/5 (agents.defaults.subagents.maxChildrenPerAgent)"
     },
     {
-      "case_id": "daily-20260920T000421Z-m005",
+      "case_id": "edge-sized-v2:20260920T000421Z:4312337",
       "judge_id": "judge-b",
-      "success": true
+      "success": false,
+      "error": "sessions_spawn forbidden: max active children 5/5 (agents.defaults.subagents.maxChildrenPerAgent)"
     }
   ],
-  "written_at": "2026-12-02T02:42:01.273Z"
+  "written_at": "2026-12-02T13:31:33.548Z"
 }

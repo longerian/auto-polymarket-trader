@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260920T000421Z-m007",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:fb287c92eb1c2a445aab74a14586bf7dd11f0071e99ea49eaea1622ddb9d918f",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-5",
+    "evidence-6"
+  ],
+  "rationale": "The research is well-sourced and internally consistent: Como's form and standings (evidence-0), squad availability (evidence-1), Frosinone absences (evidence-2) are each cross-confirmed across independent established outlets (Sportskeeda, Sportsmole, Goal, FotMob, BBC). The quantitative backbone (evidence-6, ~234-point Elo gap) is a point-in-time internal snapshot taken before cutoff, and fixture congestion (evidence-5) is verified schedule fact with the rotation impact honestly labeled as inference. Reasoning is adequate and well-calibrated: the away-favorite thesis is grounded in the Elo gap, unbeaten away form, and full-strength squad, while contrary factors (H2H dominance, Frosinone home form, congestion) are acknowledged and appropriately discounted — H2H is correctly down-weighted as stale (2014-2023, pre-Fabregas). Limitations are explicitly disclosed: no confirmed lineups, injury data from media rather than the null snapshot, and a one-hour kickoff discrepancy that is transparently resolved by assuming the delegation value. Probability estimates (0.50/0.27/0.23) with medium confidence match the evidence strength; no red flags, no schema or market-blinding violations detected.",
+  "packet_digest_echo": "sha256:fb287c92eb1c2a445aab74a14586bf7dd11f0071e99ea49eaea1622ddb9d918f",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e19cf4c3-2693-44c7-b606-e31219572f50",
+    "run_id": "e19cf4c3-2693-44c7-b606-e31219572f50",
+    "model": "glm-5.2"
+  }
+}

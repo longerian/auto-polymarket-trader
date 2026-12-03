@@ -1167,6 +1167,74 @@
     "judged": false,
     "market_id": "4319462"
   },
+  "daily-20260920T000421Z-m005|4319462|2026-09-20T11:22:00+00:00": {
+    "case": {
+      "case_hash": "sha256:1ddc97ad78c4158f",
+      "case_id": "daily-20260920T000421Z-m005-t2-191fd3876896",
+      "confidence": "medium",
+      "contrary_case": "Sunderland are a newly-promoted side with nothing to lose and several senior absentees meaning low expectations; City missing Foden's creativity for a second straight game and integrating a new manager (Maresca) could produce a slower attacking performance, and heavy favorites at short odds have dropped points in similar spots; a low-scoring draw remains the realistic downside scenario",
+      "created_at": "2026-09-20T11:16:01.313286Z",
+      "cutoff_at": "2026-09-20T11:22:00+00:00",
+      "evidence": [
+        {
+          "claim": "Sunderland will be without injured duo Habib Diarra and Romain Mundle, while Reinildo Mandava is suspended until October 10 after a Gameweek 4 red card, leaving the visitors with roughly seven unavailable players",
+          "published_at": "2026-09-19T12:00:00Z",
+          "reliability_note": "Aggregator, but suspension cross-confirmed by RotoWire ('Reinildo Mandava to Sunderland until October 10') and Sunderland Echo one-game left-back ban report",
+          "source_name": "Tips.GG (cross-corroborated by RotoWire suspension tracker and Sunderland Echo)",
+          "source_url": "https://tips.gg/article/manchester-city-vs-sunderland-predicted-lineups-team-news-2026/",
+          "supports": "home"
+        },
+        {
+          "claim": "Phil Foden serves the second of a three-game ban (violent conduct red card in the Manchester derby), while Jeremy Doku is likely to return from a calf injury after Maresca said he is 'quite close' and 'probably' available",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "Established UK outlet with direct manager quotes; Doku return also confirmed by Standard/Yahoo on matchday morning",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/man-city/preview/man-city-vs-sunderland-prediction-team-news-lineups_605357.html",
+          "supports": "home"
+        },
+        {
+          "claim": "Manchester City sit top of the Premier League with a perfect record (won all four league games including a 1-0 derby win over Manchester United despite being a man down), while newly-promoted Sunderland are heavy underdogs",
+          "published_at": "2026-09-15T00:00:00Z",
+          "reliability_note": "Independent statistics/form source; table position corroborated by multiple matchweek-5 reports",
+          "source_name": "Planet Football (table cross-checked with Premier League official standings)",
+          "source_url": "https://www.planetfootball.com/premier-league/premier-league-table-2026-calendar-year",
+          "supports": "home"
+        },
+        {
+          "claim": "Matchday reports (published ~3 hours before research) confirm no new late injury crisis for City beyond known absentees; Doku assessed and likely involved, no material lineup surprise reported",
+          "published_at": "2026-09-20T08:00:00Z",
+          "reliability_note": "Major London daily, matchday team-news desk report; consistent with heavy.com confirmed-lineup piece published minutes before research",
+          "source_name": "The Standard",
+          "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-sunderland-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1297413.html",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m005-t2-191fd3876896",
+      "limitations": [
+        "Official confirmed starting XIs not yet published at research time (~1.6h before kickoff); predicted lineups used",
+        "Coach head-to-head record (Maresca vs Sunderland's manager) not found in coverage — EPL coach-H2H missing-signal refresh could not be fully evidenced",
+        "Sunderland Echo mentions an additional left-back one-match ban (second yellow vs Saka) whose player identity could not be independently confirmed against the Reinildo suspension report — treated as possibly the same or one additional absence, either way worsening Sunderland's availability"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4319462",
+      "phase": "T2",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-09-20T11:22:00Z",
+      "status": "PENDING",
+      "summary": "City top the table with a 100% record under new boss Maresca and face a promoted Sunderland missing at least four first-team players (Diarra, Mundle injured; Reinildo and possibly a left-back suspended). City's only notable absence is Foden (ban), offset by Doku's likely return. Market ~0.72 home is broadly fair but not a value edge; ranking home > draw > away with medium confidence pending confirmed lineups.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:1ddc97ad78c4158f",
+    "case_id": "daily-20260920T000421Z-m005-t2-191fd3876896",
+    "cutoff_at": "2026-09-20T11:22:00+00:00",
+    "judged": false,
+    "market_id": "4319462"
+  },
   "daily-20260920T000421Z-m007|4312329|2026-09-20T00:10:45+00:00": {
     "case": {
       "case_hash": "sha256:cfee15b5b4344117",
@@ -1259,6 +1327,257 @@
     "cutoff_at": "2026-09-20T00:10:45.103288+00:00",
     "judged": false,
     "market_id": "4312329"
+  },
+  "daily-20260920T000421Z-m007|4312329|2026-09-20T11:45:00+00:00": {
+    "case": {
+      "case_hash": "sha256:fac51e4ab6154599",
+      "case_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f",
+      "confidence": "medium",
+      "contrary_case": "Frosinone 主场对 Como 的低级别联赛历史交锋占优（近 5 次 4 胜），且开局 7 分状态出色；Como 虽不败但客场对中下游球队也曾被 Udinese 逼平，平局风险不可忽视",
+      "created_at": "2026-09-20T11:31:22.554110Z",
+      "cutoff_at": "2026-09-20T11:45:00+00:00",
+      "evidence": [
+        {
+          "claim": "Como 无伤停、全员可用且开局不败（4 轮 10 分、5 名，进 9 失 4），Frosinone 则缺少中场 Grillitsch（大腿伤）与边卫 Terzic（腘绳肌伤），阵容深度受损",
+          "published_at": "2026-09-20T07:29:00Z",
+          "reliability_note": "意大利主流门户体育版，T-2 当日更新，含双方伤停与阵容细节",
+          "source_name": "Virgilio Sport",
+          "source_url": "https://sport.virgilio.it/frosinone-como-probabili-formazioni-indisponibili-arbitro-statistiche-972426",
+          "supports": "away"
+        },
+        {
+          "claim": "Frosinone 官方未征召 Grillitsch 与 Terzic（均为伤病），Alvini 被迫沿用近期首发框架；Eurosport 亦确认无停赛、Frosinone 另有 Addai 伤缺",
+          "published_at": "2026-09-19T19:30:00Z",
+          "reliability_note": "T-2 赛前一日 convocatoria 报道，与 Eurosport/Virgilio 交叉一致",
+          "source_name": "Pronostici Sportivi",
+          "source_url": "https://www.pronosticisportivi.it/notizie/notizie-calcio/frosinone/frosinone-prepartita-como-convocati-assenze/",
+          "supports": "away"
+        },
+        {
+          "claim": "Como 是 2026 年意甲客场机器：13 个客场 9 胜 3 平 1 负拿到 30 分，客场攻击力联赛顶级；本赛季客场已胜 Napoli 2-1、Genoa 4-1",
+          "published_at": "2026-09-20T07:29:00Z",
+          "reliability_note": "同一权威预览中的独立统计数据，多来源可验证",
+          "source_name": "Virgilio Sport",
+          "source_url": "https://sport.virgilio.it/frosinone-como-probabili-formazioni-indisponibili-arbitro-statistiche-972426",
+          "supports": "away"
+        },
+        {
+          "claim": "Frosinone 开局强势（7 分队史纪录平 2023/24），主场 3-2 胜 Venezia，反击与 Kvernadze/Schmid/Raimondo 的年轻攻击线有威胁，主场具备得分能力",
+          "published_at": "2026-09-19T20:00:00Z",
+          "reliability_note": "主流体育媒体赛前统计与预览",
+          "source_name": "Eurosport Italia",
+          "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/frosinone-como-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23338073/story.shtml",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f",
+      "limitations": [
+        "两队意甲历史上首次交手，缺少顶级联赛 H2H 样本（B/C 级历史交锋偏向 Frosinone）",
+        "比赛日当地天气晴好（26°C、无降雨、微风），无实质影响"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4312329",
+      "phase": "T2",
+      "ranking": [
+        "away",
+        "home",
+        "draw"
+      ],
+      "researched_at": "2026-09-20T11:45:00Z",
+      "status": "PENDING",
+      "summary": "T-2 复核：伤停一边倒利好 Como（Frosinone 缺 Grillitsch/Terzic/Addai，Como 全员健康）；Como 状态（不败、客场机器）与阵容完整度均优于 Frosinone，排序 away>home>draw，中等置信。轮换/伤停/首发信号已在开赛日刷新，无 missing-signals 登记表同场景命中。",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:fac51e4ab6154599",
+    "case_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f",
+    "cutoff_at": "2026-09-20T11:45:00+00:00",
+    "judged": false,
+    "market_id": "4312329"
+  },
+  "daily-20260920T000421Z-m011|4319487|2026-09-20T12:14:44+00:00": {
+    "case": {
+      "case_hash": "sha256:25844a4551c46959",
+      "case_id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b",
+      "confidence": "medium",
+      "contrary_case": "Nice are extreme draw machines (7 draws in last 10, winless but hard to beat: only 3 losses, several one-goal defeats), and the last H2H against Lille ended 0-0. Lille's away record over the sample shows only modest road dominance (per outside reporting, one away win in a recent away stretch), and Nice's poor results came against difficult opposition (PSG-era fixtures aside: Paris FC, Auxerre away). Home advantage at Allianz Riviera plus a defensive setup could easily produce another stalemate or narrow home result, making the away probability of 0.50 arguably too high.",
+      "created_at": "2026-09-20T12:18:53.073020Z",
+      "cutoff_at": "2026-09-20T12:14:44.975860+00:00",
+      "evidence": [
+        {
+          "claim": "OGC Nice are winless in their opening four Ligue 1 matches (2 points, 18th place), sitting bottom-region of the table after a 1-0 defeat at Auxerre",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "Match report-based preview, consistent with feature snapshot (0 wins in last 10)",
+          "source_name": "Yahoo Sports",
+          "source_url": "https://sports.yahoo.com/articles/preview-nice-vs-lille-team-152000239.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Nice have failed to win any of their last 12 Ligue 1 matches dating back to last season, and could go winless in their first five matches of a top-flight campaign for the first time since 2011-12",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "Preview statistics align with snapshot form window (0W-7D-3L last 10)",
+          "source_name": "Goal.com",
+          "source_url": "https://www.goal.mu/predictions/21581/nice-vs-lille-prediction-team-news-lineups-2026-09-20.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Computed Elo at 2026-09-13: Lille 1660.44 vs Nice 1481.29, a ~179-point gap strongly favoring Lille",
+          "published_at": "2026-09-13T03:24:18Z",
+          "reliability_note": "From delegated feature snapshot (payload_hash sha256:ebc8423c...), provider computed-elo",
+          "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+          "source_url": "https://github.com/longerian/auto-polymarket-trader",
+          "supports": "away"
+        },
+        {
+          "claim": "Lille recent form: 6W-3D-1L last 10 with 14 goals for / 5 against, including a 2-0 win over Troyes (9/13) and a 2-2 draw with PSG (8/28); Nice scored just 5 goals in 10 matches",
+          "published_at": "2026-09-13T14:00:00Z",
+          "reliability_note": "From delegated feature snapshot recent_form windows (both teams, window=10)",
+          "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+          "source_url": "https://github.com/longerian/auto-polymarket-trader",
+          "supports": "away"
+        },
+        {
+          "claim": "Most recent H2H (2026-04-18, Lille vs Nice) ended 0-0; historically this fixture has produced tight, low-scoring matches",
+          "published_at": "2026-04-18T20:05:00Z",
+          "reliability_note": "From delegated feature snapshot match record",
+          "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+          "source_url": "https://github.com/longerian/auto-polymarket-trader",
+          "supports": "draw"
+        },
+        {
+          "claim": "Nice's last 10 league matches include 7 draws, the highest draw propensity in the sample, with home 0-0 vs Lorient and 1-1 vs Le Mans this season",
+          "published_at": "2026-09-12T19:45:00Z",
+          "reliability_note": "From delegated feature snapshot recent_form",
+          "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+          "source_url": "https://github.com/longerian/auto-polymarket-trader",
+          "supports": "draw"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b",
+      "limitations": [
+        "No injury/lineup observations visible at decision_at; squad availability for both sides is unverified",
+        "Elo ratings observed 2026-09-13 (pre-matchweek) and may lag current strength",
+        "Market-blind contract: no decision-time price information used or inferred"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4319487",
+      "phase": "T24",
+      "ranking": [
+        "away",
+        "draw",
+        "home"
+      ],
+      "researched_at": "2026-09-20T12:14:44.975860Z",
+      "status": "PENDING",
+      "summary": "Ligue 1 T-24 market-blind assessment for OGC Nice vs Lille OSC (market 4319487, kickoff 2026-09-20). Lille are decisively stronger on every observable dimension: Elo gap ~179 points (1660 vs 1481), form contrast 6W-3D-1L with +9 goal difference vs Nice's 0W-7D-3L with -5, and Nice sit 18th and winless this season. Forecast: away 0.50 / draw 0.28 / home 0.22. Confidence is medium rather than high because Nice's draw propensity is extreme (7 draws in 10, last H2H 0-0), injuries/lineups were not observable at decision time, and Elo is one week stale. No veto conditions identified.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:25844a4551c46959",
+    "case_id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b",
+    "cutoff_at": "2026-09-20T12:14:44.975860+00:00",
+    "judged": false,
+    "market_id": "4319487"
+  },
+  "daily-20260920T000421Z-m015|4323357|2026-09-20T12:13:54+00:00": {
+    "case": {
+      "case_hash": "sha256:5bd011d75e14f7fb",
+      "case_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b",
+      "confidence": "medium",
+      "contrary_case": "Deportivo have adapted to La Liga far better than expected for a promoted side: unbeaten in their first five matches (2W-3D), 7th place, with in-form Aubameyang (5 goals in 5 games) and a strong Riazor home crowd behind their first home meeting with Betis in eight years. Betis are not dominant travellers — the -0.25 handicap line was not covered in 13 of their last 20 away games, their only defeat this season was a 5-2 collapse away at Levante, and they carry injuries (Ruibal, Barea, Llorente) plus a midweek fixture backlog (UCL + Getafe). A narrow home win or a draw is a live outcome.",
+      "created_at": "2026-09-20T12:18:53.073020Z",
+      "cutoff_at": "2026-09-20T12:13:54.371817+00:00",
+      "evidence": [
+        {
+          "claim": "Real Betis have won five of their first six matches of the 2026-27 season across all competitions and sit third in La Liga with 9 points from 4 league games",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "preview outlet aggregating league table data; consistent across multiple sources",
+          "source_name": "Football Whispers / Dailysports match previews",
+          "source_url": "https://footballwhispers.com/blog/deportivo-vs-real-betis-prediction-20-09-2026/",
+          "supports": "away"
+        },
+        {
+          "claim": "Real Betis won 1-0 at home to Getafe on 2026-09-17 (Ezzalzouli 45'), extending their winning run",
+          "published_at": "2026-09-17T21:00:00Z",
+          "reliability_note": "BBC live match page, high reliability",
+          "source_name": "BBC Sport",
+          "source_url": "https://www.bbc.com/sport/football/live/cqx2zy6r7dw0t",
+          "supports": "away"
+        },
+        {
+          "claim": "Real Betis won 2-1 away at Villarreal on 2026-09-14 in La Liga",
+          "published_at": "2026-09-14T21:00:00Z",
+          "reliability_note": "ESPN final score page, high reliability",
+          "source_name": "ESPN",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/401882877/real-betis-villarreal",
+          "supports": "away"
+        },
+        {
+          "claim": "Deportivo, newly promoted after an 8-year absence, are 7th with 9 points from 6 matches (2W-3D-1L, 9:7 goals) but lost their most recent match 0-1 at home to Sevilla on 2026-09-16, playing the finale with 10 men after Angelino's red card",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "Sports Mole preview plus BBC/FOX match reports, consistent",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Head-to-head: in the last five competitive meetings (up to Feb 2018, before Deportivo's relegation) Betis won three, drew one, lost one, including a 1-0 win at Riazor in Feb 2018",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": " Sports Mole preview; H2H data is old (2015-2018) and only weakly informative",
+          "source_name": "Sports Mole / ESPN historical match reports",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/490487",
+          "supports": "away"
+        },
+        {
+          "claim": "Betis injury list: Aitor Ruibal (meniscus) and Ismael Barea (ACL, long-term) out, Diego Llorente not expected back before the international break; Abde Ezzalzouli (knee) recovering and scored the winner vs Getafe",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "team news from preview; squad depth remains strong (Isco, Antony, Parrott, Bartra)",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+          "supports": null
+        },
+        {
+          "claim": "Independent model (Dimers) projects Deportivo win 28.7%, Betis win 46.4%, draw 24.9%",
+          "published_at": "2026-09-20T00:00:00Z",
+          "reliability_note": "third-party model used only as cross-check on own probability estimate",
+          "source_name": "Dimers.com",
+          "source_url": "https://www.dimers.com/la-liga/news/deportivo-la-coruna-vs-real-betis-prediction-09-20-2026-ac",
+          "supports": "away"
+        },
+        {
+          "claim": "Deportivo striker Pierre-Emerick Aubameyang has 5 goals and 2 assists in the first five league matches; Deportivo were unbeaten in their first five games (2W-3D) before the Sevilla loss",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "from preview statistics; supports the home/draw contrary case",
+          "source_name": "Telecomasia match preview",
+          "source_url": "https://www.telecomasia.net/sports-betting/tips/football/spain-la-liga/deportivo-la-coruna-vs-real-betis-match-prediction-20-september-2026/",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b",
+      "limitations": [
+        "feature_snapshot build_failed:fixture_unresolved; probabilities derived solely from web-sourced recent form, H2H and injury reporting, no structured feature snapshot",
+        "Betis exact away-match list for 2026-27 partially reconstructed from secondary reporting (5 wins from 6 in all competitions; away record 2W/1L cited by preview outlets)",
+        "no direct Elo ratings available at research time"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4323357",
+      "phase": "T24",
+      "ranking": [
+        "away",
+        "home",
+        "draw"
+      ],
+      "researched_at": "2026-09-20T12:13:54.371817Z",
+      "status": "PENDING",
+      "summary": "Newly promoted Deportivo (7th, 2W-3D-1L) host in-form Betis (3rd, 5 wins from 6 in all competitions including away wins at Villarreal and Lille). Betis are the clear quality and form edge despite away-day fragility and several injuries; Deportivo's unbeaten start, Aubameyang form and Riazor factor keep home/draw probability material. Estimate: home 0.28 / draw 0.27 / away 0.45, medium confidence, no veto.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:5bd011d75e14f7fb",
+    "case_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b",
+    "cutoff_at": "2026-09-20T12:13:54.371817+00:00",
+    "judged": false,
+    "market_id": "4323357"
   },
   "daily-20260920T000421Z-m016|4323350|2026-09-20T00:09:11+00:00": {
     "case": {
