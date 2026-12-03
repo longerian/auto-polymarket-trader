@@ -2869,7 +2869,7 @@ async function renderDelegationDetailPage(taskId) {
         'research_regime: ' + (row.research_regime || '-'),
         'error_class: ' + (row.error_class || 'none'),
         'output_artifact: ' + (row.output_artifact || '(none)'),
-      ].join("\\n"),
+      ].join("\n"),
     });
     kv.style.whiteSpace = 'pre-wrap';
     kv.style.fontSize = '12px';
@@ -2913,6 +2913,62 @@ async function renderDelegationDetailPage(taskId) {
           );
         });
     }
+
+    // i556: delegation INPUT - the envelope prompt (from the attempt file)
+    (async () => {
+      try {
+        const att = await fetch('/api/delegation-input?task=' + encodeURIComponent(row.task_id)).then((r) => r.json());
+        if (att.found && att.message_path_rel) {
+          const d = await fetch('/api/delegation-artifact?path=' + encodeURIComponent(att.message_path_rel)).then((r) => r.json());
+          const rawInput = (d.content || '').replace(/\\n/g, String.fromCharCode(10)).slice(0, 12000);
+          const pre = node('pre', { text: rawInput });
+          pre.style.whiteSpace = 'pre-wrap';
+          pre.style.fontSize = '11px';
+          wrap.append(node('section', {
+            className: 'section-block',
+            children: [
+              sectionHeading('INPUT 委托输入 (envelope prompt)', att.message_path_rel),
+              pre,
+            ],
+          }));
+        }
+      } catch (e) { /* fail-soft */ }
+    })();
+
+    // i556: session transcript (assistant messages + reasoning if persisted)
+    (async () => {
+      try {
+        const t = await fetch('/api/delegation-transcript?task=' + encodeURIComponent(row.task_id)).then((r) => r.json());
+        if (t.found && t.messages && t.messages.length) {
+          const list = node('div');
+          for (const m of t.messages) {
+            const body = node('pre', { text: (m.content || '').slice(0, 6000) });
+            body.style.whiteSpace = 'pre-wrap';
+            body.style.fontSize = '11px';
+            const item = node('details', {
+              children: [
+                node('summary', { text: (m.role || '?') + ' - ' + (m.timestamp || '') }),
+                body,
+              ],
+            });
+            if (m.reasoning) {
+              const rpre = node('pre', { text: '[reasoning]' + String.fromCharCode(10) + (m.reasoning || '').slice(0, 6000) });
+              rpre.style.whiteSpace = 'pre-wrap';
+              rpre.style.fontSize = '11px';
+              item.append(rpre);
+            }
+            list.append(item);
+          }
+          wrap.append(node('section', {
+            className: 'section-block',
+            children: [
+              sectionHeading('SESSION 会话轨迹 (transcript)', 'session: ' + (t.session_key || '-')),
+              list,
+            ],
+          }));
+        }
+      } catch (e) { /* fail-soft */ }
+    })();
 
     app.replaceChildren(wrap);
     updateOperationsStrip({ freshness: 'fresh' });

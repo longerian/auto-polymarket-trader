@@ -76,6 +76,122 @@ class DashboardHTTPServer(ThreadingHTTPServer):
                 self.football_store.close()
 
 
+def _repo_root() -> "Path":
+    return Path(__file__).resolve().parents[1]
+
+
+def _delegation_input_lookup(repo: "Path", task_id: str) -> dict:
+    """i556: find the newest delegation-attempt file for a task and return
+    its message_path (the envelope prompt = model INPUT). Read-only."""
+    import json as _json
+
+    run_id = task_id.rsplit("-t24-", 1)[0] if "-t24-" in task_id else task_id[:17]
+    attempts_dir = repo / "runs" / run_id / "delegation-attempts"
+    if not attempts_dir.is_dir():
+        return {"found": False, "reason": f"attempts dir missing for run {run_id}"}
+    best = None
+    for path in sorted(attempts_dir.glob(task_id + ".*.json")):
+        try:
+            doc = _json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        mp = doc.get("message_path") or ""
+        if mp and (best is None or str(path) > str(best[0])):
+            best = (path, mp, doc.get("session_key"))
+    if best is None:
+        return {"found": False, "reason": "no attempt with message_path"}
+    full = Path(best[1])
+    try:
+        rel = str(full.resolve().relative_to(repo.resolve()))
+    except ValueError:
+        return {"found": False, "reason": "message_path outside repo"}
+    return {
+        "found": True,
+        "message_path": str(full),
+        "message_path_rel": rel,
+        "session_key": best[2],
+    }
+
+
+def _delegation_transcript_lookup(repo: "Path", task_id: str) -> dict:
+    """i556: read the specialist agent session transcript for a delegation.
+
+    Same-user read-only sqlite on the polymarket-specialist agent store;
+    returns user/assistant messages (and reasoning when persisted).
+    """
+    BS = chr(92)  # SQL LIKE escape char
+    import json as _json
+    import sqlite3 as _sq
+
+    info = _delegation_input_lookup(repo, task_id)
+    session_key = info.get("session_key") or ""
+    if not info.get("found") or not session_key:
+        return {"found": False, "reason": info.get("reason", "no session")}
+    db = Path.home() / ".openclaw" / "agents" / "polymarket-specialist" / "agent" / "openclaw-agent.sqlite"
+    if not db.is_file():
+        return {"found": False, "reason": "specialist agent store missing", "session_key": session_key}
+    try:
+        conn = _sq.connect(f"file:{db}?mode=ro", uri=True, timeout=2.0)
+        conn.row_factory = _sq.Row
+    except _sq.Error as exc:
+        return {"found": False, "reason": f"open failed: {exc}", "session_key": session_key}
+    try:
+        # run-ids stored lowercase; LIKE is ASCII-case-insensitive
+        esc_key = (
+            session_key.replace('%', '!%').replace('_', '!_')
+        )
+        row = conn.execute(
+            "SELECT session_key, current_session_id FROM session_nodes"
+            " WHERE session_key LIKE ? ESCAPE '!'",
+            (esc_key + '%',),
+        ).fetchone()
+        if row is None:
+            return {"found": False, "reason": "session not in store", "session_key": session_key}
+        sid = str(row["current_session_id"])
+        events = conn.execute(
+            "SELECT seq, message_role, event_json, event_zstd FROM transcript_events"
+            " WHERE session_id = ? AND message_role IN ('user', 'assistant')"
+            " ORDER BY seq",
+            (sid,),
+        ).fetchall()
+    except _sq.Error as exc:
+        conn.close()
+        return {"found": False, "reason": f"read failed: {exc}", "session_key": session_key}
+    finally:
+        conn.close()
+    messages = []
+    for ev in events:
+        raw = ev["event_json"] or ""
+        if not raw and ev["event_zstd"]:
+            try:
+                import zstandard as _zstd
+
+                raw = _zstd.decompress(ev["event_zstd"]).decode("utf-8", errors="replace")
+            except Exception:
+                continue
+        try:
+            doc = _json.loads(raw)
+        except ValueError:
+            continue
+        msg = doc.get("message") or {}
+        content = msg.get("content")
+        if isinstance(content, list):
+            content = " ".join(
+                str(part.get("text", "")) for part in content if isinstance(part, dict)
+            )
+        messages.append({
+            "role": msg.get("role") or ev["message_role"],
+            "content": str(content) if content is not None else "",
+            "reasoning": (
+                str(msg.get("reasoning"))
+                if msg.get("reasoning")
+                else (str(msg.get("reasoning_content")) if msg.get("reasoning_content") else None)
+            ),
+            "timestamp": doc.get("timestamp") or "",
+        })
+    return {"found": True, "session_key": session_key, "messages": messages}
+
+
 class DashboardHandler(BaseHTTPRequestHandler):
     server: DashboardHTTPServer
 
@@ -183,6 +299,24 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     HTTPStatus.OK,
                     self._football_fixtures(),
                 )
+            if path == "/api/delegation-input":
+                from urllib.parse import parse_qs as _pq2
+                from urllib.parse import urlsplit as _us2
+
+                _task = (_pq2(_us2(self.path).query).get("task", [""])[0] or "").strip()
+                if not _task:
+                    return self._json(HTTPStatus.BAD_REQUEST, {"error": "missing_task"})
+                result = _delegation_input_lookup(_repo_root(), _task)
+                return self._json(HTTPStatus.OK, result)
+            if path == "/api/delegation-transcript":
+                from urllib.parse import parse_qs as _pq3
+                from urllib.parse import urlsplit as _us3
+
+                _task = (_pq3(_us3(self.path).query).get("task", [""])[0] or "").strip()
+                if not _task:
+                    return self._json(HTTPStatus.BAD_REQUEST, {"error": "missing_task"})
+                result = _delegation_transcript_lookup(_repo_root(), _task)
+                return self._json(HTTPStatus.OK, result)
             if path == "/api/delegation-artifact":
                 from urllib.parse import parse_qs
                 from urllib.parse import urlsplit as _us
