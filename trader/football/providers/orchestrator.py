@@ -69,6 +69,19 @@ _DRIFT_ERRORS = (
 )
 
 
+def _to_iso_date(date: str) -> str:
+    """Normalize YYYYMMDD (espn default window) to ISO YYYY-MM-DD.
+
+    BigBalls /v1/matches rejects compact dates with 400 ("Invalid date.
+    Use 'today' or an ISO date like 2026-06-11"). The espn default window
+    yields YYYYMMDD; BigBalls requires ISO. Idempotent on ISO input.
+    """
+    s = date.strip()
+    if len(s) == 8 and s.isdigit():
+        return f"{s[:4]}-{s[4:6]}-{s[6:]}"
+    return s
+
+
 def utc_now_iso() -> str:
     return datetime.now(UTC).isoformat()
 
@@ -389,7 +402,7 @@ def ingest_free_providers(
             bb_dates = (
                 list(bigballs_dates)
                 if bigballs_dates is not None
-                else espn.default_espn_dates()
+                else [_to_iso_date(d) for d in espn.default_espn_dates()]
             )
             for competition in bigballs_competitions:
                 if competition not in bigballs.BIGBALLS_COMPETITIONS:

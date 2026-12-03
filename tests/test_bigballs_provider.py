@@ -118,3 +118,9 @@ def test_unknown_competition_fails():
         raise AssertionError("should have raised")
     except KeyError:
         pass
+
+
+def test_matches_url_requires_iso_date():
+    """#597: BigBalls /v1/matches only accepts ISO YYYY-MM-DD (400 otherwise)."""
+    url = bigballs.matches_url("EPL", "2026-12-03")
+    assert "date=2026-12-03" in url
