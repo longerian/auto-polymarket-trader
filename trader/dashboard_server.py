@@ -257,12 +257,18 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     _limit = max(10, min(200, int(_q.get("limit", ["30"])[0])))
                 except (TypeError, ValueError):
                     _limit = 30
+                _rjob = _q.get("receipts_job", [""])[0] or None
+                _rlimit = max(10, min(300, int(_q.get("receipts_limit", ["100"])[0])))
+                _roffset = max(0, int(_q.get("receipts_offset", ["0"])[0]))
                 store = self.server.dashboard_store
                 return self._json(
                     HTTPStatus.OK,
                     store.gateway_cron_page(
                         self.server.dashboard_clock(),
                         limit=_limit,
+                        receipts_job=_rjob,
+                        receipts_limit=_rlimit,
+                        receipts_offset=_roffset,
                     ),
                 )
             if path == "/api/cron":

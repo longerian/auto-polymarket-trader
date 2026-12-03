@@ -173,7 +173,8 @@ let sportsPlayedOnly = true; // FIXTURE-PLAYED-FILTER: 赛程默认只看已完�
 let predictionLeagueFilter = null; // 联赛下钻过滤（null = 全部）
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
-let systemPageTab = "jobs"; // i556-systabs: runs | delegations | jobs | manifest
+let systemPageTab = "jobs";
+let cronJobReceiptsState = { offset: 0 }; // i556-systabs: runs | delegations | jobs | manifest
 let _sysDrawerEl = null;
 function _openSysDrawer(titleText, bodyNode) {
   let drawer = document.getElementById("sys-drawer");
@@ -3077,6 +3078,15 @@ async function renderCronJobPage(jobId) {
   try {
     const data = await api("/api/cron-gateway?limit=30", activeRequest.signal);
     const job = (data.jobs || []).find((j) => j.job_id === jobId);
+    // i556: paged receipts for THIS job
+    let receiptData = null;
+    try {
+      receiptData = await api(
+        "/api/cron-gateway?limit=10&receipts_job=" + encodeURIComponent(jobId) +
+          "&receipts_limit=20&receipts_offset=" + String(cronJobReceiptsState.offset),
+        activeRequest.signal,
+      );
+    } catch (e) { /* fail-soft */ }
     const manifest = await api("/api/cron", activeRequest.signal).catch(() => null);
     const manifestJob = manifest ? (manifest.jobs || []).find((j) => j.job_id === jobId) : null;
     if (!job && !manifestJob) {
@@ -3117,7 +3127,8 @@ async function renderCronJobPage(jobId) {
       kv,
     ] }));
     // recent receipts for this job
-    const recs = (data.receipts || []).filter((r) => r.job_id === jobId).slice(0, 20);
+    const recs = (receiptData && receiptData.receipts) || [];
+    const recTotal = (receiptData && receiptData.receipts_total) || 0;
     if (recs.length) {
       wrap.append(node("section", { className: "section-block", children: [
         sectionHeading("最近运行实例", "cron_run_receipts（网关账本）"),
@@ -3136,9 +3147,32 @@ async function renderCronJobPage(jobId) {
           })),
           "最近运行实例",
         ),
+        recTotal > 20
+          ? node("div", {
+              className: "command-toolbar",
+              children: [
+                node("button", { className: "command-action", text: "上一页",
+                  attrs: { type: "button", disabled: cronJobReceiptsState.offset <= 0 ? "" : undefined } }),
+                node("p", { text: (Math.floor(cronJobReceiptsState.offset / 20) + 1) + " / " + Math.ceil(recTotal / 20) + " 页（" + recTotal + " 条）" }),
+                node("button", { className: "command-action", text: "下一页",
+                  attrs: { type: "button", disabled: cronJobReceiptsState.offset + 20 >= recTotal ? "" : undefined } }),
+              ],
+            })
+          : null,
       ] }));
     }
     app.replaceChildren(wrap);
+    // i556: receipts pager wiring
+    const rbtns = [...wrap.querySelectorAll(".command-toolbar .command-action")]
+      .filter((b) => b.textContent === "上一页" || b.textContent === "下一页");
+    if (rbtns[0]) rbtns[0].addEventListener("click", () => {
+      cronJobReceiptsState.offset = Math.max(0, cronJobReceiptsState.offset - 20);
+      renderCronJobPage(jobId);
+    });
+    if (rbtns[1]) rbtns[1].addEventListener("click", () => {
+      cronJobReceiptsState.offset += 20;
+      renderCronJobPage(jobId);
+    });
     dataFreshness.dataset.state = "fresh";
   } catch (error) {
     if (error.name === "AbortError") return;
@@ -3978,7 +4012,11 @@ async function renderSystemAutomation() {
     const automationSection = node("section", {
       className: "section-block",
       children: [
-        sectionHeading("自动化运行时间线", "automation_runs 只读视图；missed = fail-closed 未执行。", { id: "system-automation-heading" }),
+        sectionHeading(
+          "自动化运行时间线",
+          "交易系统内部 T-2 调度器账本（非网关定时任务）：base = 每 6 小时基础巡检（全市场扫描）；t2 = 每场比赛 T-2 复核（开球前 2 小时的单场执行）。missed = fail-closed 未执行。",
+          { id: "system-automation-heading" },
+        ),
         node("div", {
           className: "command-toolbar",
           children: [

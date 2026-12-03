@@ -1072,7 +1072,15 @@ class DashboardReadStore:
     # i556-sysdetail: gateway live cron state (read-only, same-user file)
     _GATEWAY_STATE_DB = Path.home() / ".openclaw" / "state" / "openclaw.sqlite"
 
-    def gateway_cron_page(self, now: datetime, *, limit: int = 30) -> dict:
+    def gateway_cron_page(
+        self,
+        now: datetime,
+        *,
+        limit: int = 30,
+        receipts_job: str | None = None,
+        receipts_limit: int = 100,
+        receipts_offset: int = 0,
+    ) -> dict:
         """All gateway automations with live last/next run + recent receipts.
 
         Read-only: opens the gateway state sqlite in ro URI mode. The
@@ -1131,12 +1139,28 @@ class DashboardReadStore:
                 "next_run_at": next_dt,
             })
         receipts = []
+        receipt_total = None
         try:
-            receipt_rows = conn.execute(
-                "SELECT job_id, status, started_at_ms, finished_at_ms, error_text"
-                " FROM cron_run_receipts ORDER BY started_at_ms DESC LIMIT ?",
-                (int(limit) * 5,),
-            ).fetchall()
+            if receipts_job:
+                receipt_rows = conn.execute(
+                    "SELECT job_id, status, started_at_ms, finished_at_ms, error_text"
+                    " FROM cron_run_receipts WHERE job_id = ?"
+                    " ORDER BY started_at_ms DESC LIMIT ? OFFSET ?",
+                    (receipts_job, int(receipts_limit), int(receipts_offset)),
+                ).fetchall()
+                receipt_total = int(
+                    conn.execute(
+                        "SELECT COUNT(*) FROM cron_run_receipts WHERE job_id = ?",
+                        (receipts_job,),
+                    ).fetchone()[0]
+                )
+            else:
+                receipt_rows = conn.execute(
+                    "SELECT job_id, status, started_at_ms, finished_at_ms, error_text"
+                    " FROM cron_run_receipts ORDER BY started_at_ms DESC LIMIT ?",
+                    (int(limit) * 5,),
+                ).fetchall()
+                receipt_total = None
             name_by_id = {str(r["job_id"]): str(r["name"]) for r in job_rows}
             for rr in receipt_rows:
                 started_ms = rr["started_at_ms"]
@@ -1161,13 +1185,17 @@ class DashboardReadStore:
             pass
         finally:
             conn.close()
-        return {
+        result = {
             "available": True,
             "generated_at": now.isoformat(),
             "gateway_state_db": str(db),
             "jobs": jobs,
             "receipts": receipts,
         }
+        if receipt_total is not None:
+            result["receipts_total"] = receipt_total
+            result["receipts_job"] = receipts_job
+        return result
 
     def cron_manifest(self, now: datetime) -> CronManifestView:
         """Render the repository-side cron manifest (read-only, no gateway).
