@@ -1,10 +1,13 @@
-"""Isolated V3-05E3 child programs and their V3-07A rollback variants.
+"""Isolated V3-05E3 child programs and their V3-07A/V3-07B variants.
 
 Test-only harness of the active 2026-11-01 Linux-only amendment of
 ``docs/architecture/2026-10-28-v3-05e3-prefect-background-scheduler-adr.md``
 (the ``rollback`` and ``reader-rollback`` modes additionally implement the
 V3-07A slice of
-``docs/architecture/2026-12-03-v3-07a-sidecar-schedule-rollback-fixture-adr.md``).
+``docs/architecture/2026-12-03-v3-07a-sidecar-schedule-rollback-fixture-adr.md``,
+and the ``stop-resume`` and ``reader-stop-resume`` modes the V3-07B slice
+of
+``docs/architecture/2026-12-03-v3-07b-sidecar-schedule-stop-resume-fixture-adr.md``).
 Executed exclusively by ``tests/test_v3_05e3_prefect_scheduler.py`` as
 short-lived subprocesses; never imported by the parent test process
 except from its exact source path for pure pin checks, and this
@@ -104,6 +107,56 @@ HOME/TMPDIR — the path itself is never emitted), the allowlisted
 environment NAMES, a boolean clean-network flag, and the interpreter
 version; a failure records only a fixed stage label and the safe
 exception class.
+
+``stop-resume <state_root> <secret>`` — the separate V3-07B
+stop-and-resume probe child. It applies the exact 05E3 boundary
+protocol (the same scrubbed allowlisted environment, pin set,
+fail-closed network guard, isolated cwd, deferred Prefect imports,
+direct-ORM fixture creation, events-client trap, and retained
+teardown proofs) under the same rollback-style safe-output mode:
+only allowlisted environment NAMES and booleans, the interpreter
+version, fixed stage labels, and safe exception classes ever reach an
+output surface. It then answers one bounded paired question against
+one synthetic unpaused deployment carrying ONE fixed UTC cron
+schedule and no other schedule of any kind: the pinned model-layer
+``update_deployment_schedule`` first flips that exact schedule ID
+from active to inactive with a typed
+``DeploymentScheduleUpdate(active=False)`` inside one explicit
+bounded transaction (read back ``False``); one bounded scheduler
+cycle — the raw pinned ``schedule_deployments`` as the only
+Docket-registered task of exactly one retained ``Worker(concurrency=1,
+schedule_automatic_tasks=False)`` bounded by one retained
+``run_at_most({key: 1})`` task — genuinely enters the function once
+and materializes no flow-run row at all (no new row, no row
+attributed to this schedule, zero task-run rows). A separate
+explicit bounded transaction then reactivates the SAME schedule ID
+with a typed ``DeploymentScheduleUpdate(active=True)`` (read back
+``True``), and the identical bounded cycle under the same settings
+and the same eligible schedule shape materializes exactly one fresh
+future ``SCHEDULED`` flow run attributed to that same schedule ID
+(``created_by`` type ``SCHEDULE``, ``auto_scheduled`` true). The
+paired stage counts and snapshots exclude deduplication (nothing
+existed to deduplicate against), exhausted scheduler quota, and an
+absent eligible time window as explanations for the inactive-stage
+zero. The submitted update-value fields are the exact pinned dump of
+each typed action — ``active`` plus the action's non-None empty
+``parameters`` default — and the stored ``parameters`` value must
+stay value-identical (empty) across each transition, recorded as a
+boolean only. The pinned API handler and its future-run deletion are
+never invoked; no run is ever deleted, no flow is started, no task is
+dispatched or executed, and the rows are operational Prefect state
+only.
+
+``reader-stop-resume <db_path> <secret>`` — the single bounded
+read-only reader child of the stop-and-resume scenario: pure standard
+library, read-only SQLite URI, zero socket operations, and exactly
+the fixed allow-listed safe fields (the row identifiers, schedule
+attribution, state type, the UTC timestamp, and the two store
+counts) for its exactly one expected row; its metadata carries only
+the role name, the cwd-isolation boolean, the allowlisted
+environment NAMES, a boolean clean-network flag, and the interpreter
+version; a failure records only a fixed stage label and the safe
+exception class.
 """
 
 import asyncio
@@ -132,6 +185,11 @@ READER_META_MARK = "V3-05E3-READER-META "
 ROLLBACK_PROBE_RESULT_MARK = "V3-07A-ROLLBACK-PROBE "
 ROLLBACK_READER_RESULT_MARK = "V3-07A-ROLLBACK-READER "
 ROLLBACK_READER_META_MARK = "V3-07A-ROLLBACK-READER-META "
+#: The V3-07B stop-and-resume scenario result marks, with the same
+#: one-line emitted-evidence discipline as the marks above.
+STOP_RESUME_PROBE_RESULT_MARK = "V3-07B-STOP-RESUME-PROBE "
+STOP_RESUME_READER_RESULT_MARK = "V3-07B-STOP-RESUME-READER "
+STOP_RESUME_READER_META_MARK = "V3-07B-STOP-RESUME-READER-META "
 
 #: This module's own resolved source path, captured before any chdir:
 #: both child modes re-execute it directly and never import a package.
@@ -162,6 +220,12 @@ FIXTURE_DAY_OR = True
 #: scheduler attribution uses the exact schedule IDs, never the slugs.
 ROLLBACK_TARGET_SCHEDULE_SLUG = "fixture-rollback-target-schedule-v3-07a"
 ROLLBACK_CONTROL_SCHEDULE_SLUG = "fixture-rollback-control-schedule-v3-07a"
+
+#: The frozen synthetic stop-and-resume fixture schedule slug. The
+#: V3-07B scenario has exactly ONE schedule — no control schedule of
+#: any kind — and scheduler attribution uses its exact schedule ID,
+#: never the slug.
+STOP_RESUME_SCHEDULE_SLUG = "fixture-stop-resume-schedule-v3-07b"
 
 #: The exact sorted passive import-time ``_PERPETUAL_SERVICES`` name
 #: set of pinned Prefect 3.8.8 (fourteen service functions populated
@@ -248,6 +312,49 @@ EXPECTED_COUNTS_ROLLBACK_AFTER_SECOND_CYCLE = {
     "deployment": 1,
     "deployment_schedule": 2,
     "flow_run": 2,
+    "task_run": 0,
+}
+
+#: The exact store shape the V3-07B stop-and-resume scenario asserts at
+#: each of its five observation points: the one-schedule fixture, after
+#: the pinned deactivation (which may not change any row count), after
+#: the inactive-stage bounded cycle (the zero — still no flow-run row
+#: of any kind), after the separate pinned reactivation (again no row
+#: count change), and after the resumed bounded cycle (exactly one
+#: flow-run row, still exactly one schedule).
+EXPECTED_COUNTS_STOP_RESUME_FIXTURE = {
+    "flow": 1,
+    "deployment": 1,
+    "deployment_schedule": 1,
+    "flow_run": 0,
+    "task_run": 0,
+}
+EXPECTED_COUNTS_STOP_RESUME_AFTER_DEACTIVATION = {
+    "flow": 1,
+    "deployment": 1,
+    "deployment_schedule": 1,
+    "flow_run": 0,
+    "task_run": 0,
+}
+EXPECTED_COUNTS_STOP_RESUME_AFTER_INACTIVE_CYCLE = {
+    "flow": 1,
+    "deployment": 1,
+    "deployment_schedule": 1,
+    "flow_run": 0,
+    "task_run": 0,
+}
+EXPECTED_COUNTS_STOP_RESUME_AFTER_REACTIVATION = {
+    "flow": 1,
+    "deployment": 1,
+    "deployment_schedule": 1,
+    "flow_run": 0,
+    "task_run": 0,
+}
+EXPECTED_COUNTS_STOP_RESUME_AFTER_RESUMED_CYCLE = {
+    "flow": 1,
+    "deployment": 1,
+    "deployment_schedule": 1,
+    "flow_run": 1,
     "task_run": 0,
 }
 
@@ -827,6 +934,186 @@ def _queued_execution_disposition(queued: object) -> str:
     return str(getattr(disposition, "name", disposition) or "")
 
 
+class _SchedulerCycleHarness:
+    """The shared multi-cycle observation seam of the raw scheduler.
+
+    The exact 05E3 invocation-observation machinery, hoisted for reuse
+    by the multi-cycle V3-07 scenarios (rollback and stop-and-resume):
+    the RAW pinned function is the only thing registered, queued, and
+    executed in any cycle — no wrapper of any kind. Its genuine
+    invocations are counted and its resolved settings captured at entry
+    by a code-object-scoped PEP 669 ``sys.monitoring`` observer,
+    installed just for each worker window: LOCAL ``PY_START`` events on
+    exactly this function's code object fire once per genuine
+    invocation, and LOCAL ``PY_RESUME`` events distinguish the
+    coroutine's await-resumes from distinct entries — the fifth focused
+    run proved the point: ``sys.setprofile`` 'call' fires on every
+    resume (42 events for one invocation), and 3.12+ frame objects are
+    even reused across distinct invocations, so neither event counting
+    nor frame identity is a valid discriminator. No socket, event-loop,
+    or other CPython internals are inspected. All windows share one
+    accumulator so the whole scenario's genuine entries are provable.
+    """
+
+    def __init__(self, scheduler_function: object) -> None:
+        from sys import monitoring as sys_monitoring
+
+        self._monitoring = sys_monitoring
+        self.scheduler_code = scheduler_function.__code__
+        self.profile_thread_id = threading.get_ident()
+        self.scheduler_starts: list[dict] = []
+        self.scheduler_resumes: list[dict] = []
+        self._py_start = self._monitoring_event("PY_START")
+        self._py_resume = self._monitoring_event("PY_RESUME")
+        self._observer_tool_id = sys_monitoring.PROFILER_ID
+
+    def _monitoring_event(self, name: str) -> int:
+        value = getattr(self._monitoring, name, None)
+        if value is None:
+            value = getattr(self._monitoring.events, name)
+        return int(value)
+
+    def _on_scheduler_start(self, code, instruction_offset: int) -> None:
+        if code is not self.scheduler_code:
+            return
+        from prefect.settings import get_current_settings
+
+        self.scheduler_starts.append(
+            {
+                "settings": _scheduler_settings(get_current_settings()),
+                "thread_id": threading.get_ident(),
+                "instruction_offset": instruction_offset,
+            }
+        )
+
+    def _on_scheduler_resume(self, code, instruction_offset: int) -> None:
+        if code is not self.scheduler_code:
+            return
+        self.scheduler_resumes.append({"thread_id": threading.get_ident()})
+
+    async def queue_one_cycle(
+        self, docket: object, scheduler_function: object, window: dict
+    ) -> object:
+        # pydocket 0.27.1: each ``Docket.add`` call returns a fresh
+        # enqueue callable; awaiting one ``enqueue()`` performs the one
+        # explicit queue submission of that cycle, returning the queued
+        # execution whose disposition must be SCHEDULED and whose exact
+        # key is preserved verbatim (never stringified before use).
+        enqueue = docket.add(scheduler_function)
+        assert callable(enqueue), type(enqueue).__name__
+        queued = await enqueue()
+        window["queued_result_type"] = type(queued).__name__
+        disposition = _queued_execution_disposition(queued)
+        window["queued_disposition"] = disposition
+        assert disposition.upper() == "SCHEDULED", disposition
+        key = _queued_execution_key(queued)
+        window["queued_key"] = str(key)
+        return key
+
+    async def run_bounded_cycle(
+        self,
+        docket: object,
+        window: dict,
+        queued_key: object,
+        observer_label: str,
+    ) -> None:
+        # One bounded worker window, exactly the 05E3 seam: exactly one
+        # retained Worker(concurrency=1, schedule_automatic_tasks=False)
+        # bounded by one retained run_at_most({key: 1}) task, with the
+        # narrowly scoped invocation observer active only for the
+        # window.
+        from docket import Worker
+
+        worker = Worker(docket, concurrency=1, schedule_automatic_tasks=False)
+        async with worker:
+            window["worker_concurrency"] = getattr(worker, "concurrency", None)
+            self._monitoring.use_tool_id(
+                self._observer_tool_id, observer_label
+            )
+            self._monitoring.register_callback(
+                self._observer_tool_id, self._py_start, self._on_scheduler_start
+            )
+            self._monitoring.register_callback(
+                self._observer_tool_id, self._py_resume, self._on_scheduler_resume
+            )
+            self._monitoring.set_local_events(
+                self._observer_tool_id,
+                self.scheduler_code,
+                self._py_start | self._py_resume,
+            )
+            try:
+                worker_task = asyncio.create_task(
+                    _run_worker_once(worker, queued_key, window)
+                )
+                done, pending = await asyncio.wait(
+                    [worker_task], timeout=OBSERVATION_DEADLINE_SECONDS
+                )
+            finally:
+                self._monitoring.set_local_events(
+                    self._observer_tool_id, self.scheduler_code, 0
+                )
+                self._monitoring.register_callback(
+                    self._observer_tool_id, self._py_start, None
+                )
+                self._monitoring.register_callback(
+                    self._observer_tool_id, self._py_resume, None
+                )
+                self._monitoring.free_tool_id(self._observer_tool_id)
+            if pending:
+                worker_task.cancel()
+                with contextlib.suppress(BaseException):
+                    await asyncio.wait(
+                        [worker_task], timeout=_CANCEL_CLEANUP_SECONDS
+                    )
+                window["worker_task_done"] = worker_task.done()
+                raise TimeoutError(
+                    "the single run_at_most worker task did not finish "
+                    f"inside the {OBSERVATION_DEADLINE_SECONDS} s monotonic "
+                    "deadline"
+                )
+            assert worker_task.done(), "worker task not done"
+            window["worker_task_done"] = worker_task.done()
+            worker_task.result()  # re-raises any worker-task failure
+            window["worker_closed"] = True
+
+    def record_cycle_evidence(
+        self, window: dict, starts_before: int, resumes_before: int
+    ) -> None:
+        # Bounded proof that this cycle's run_at_most ran one task:
+        # exactly one genuine entry (PY_START) of the raw function
+        # inside the window, with the await-resumes (PY_RESUME)
+        # recorded as the distinguishing evidence — never counted as
+        # invocations.
+        starts_in_window = self.scheduler_starts[starts_before:]
+        window["scheduler_starts"] = len(starts_in_window)
+        window["scheduler_resumes"] = (
+            len(self.scheduler_resumes) - resumes_before
+        )
+        assert len(starts_in_window) >= 1, (
+            "the queued task never genuinely entered the scheduler "
+            "function inside the run_at_most window"
+        )
+        assert len(starts_in_window) == 1, starts_in_window
+        window["scheduler_invocations"] = len(starts_in_window)
+        window["run_at_most_ran_task"] = len(starts_in_window) == 1
+        window["scheduler_invocation_settings"] = starts_in_window[0][
+            "settings"
+        ]
+        assert (
+            window["scheduler_invocation_settings"]
+            == EXPECTED_SCHEDULER_SETTINGS
+        ), window["scheduler_invocation_settings"]
+        window["scheduler_invocation_entry_offset"] = starts_in_window[0][
+            "instruction_offset"
+        ]
+        window["scheduler_invocation_thread_ids"] = [
+            entry["thread_id"] for entry in starts_in_window
+        ]
+        assert window["scheduler_invocation_thread_ids"] == [
+            self.profile_thread_id
+        ], window["scheduler_invocation_thread_ids"]
+
+
 def _install_events_client_trap() -> tuple[list[str], list[bool]]:
     """Trap ``PrefectServerEventsClient`` construction (fail closed).
 
@@ -904,8 +1191,8 @@ def _run_probe_async_phase(payload: dict, db_path: Path, phase=None) -> None:
     executor shutdown included), and only then records — and asserts —
     ``loop.is_closed()``: the evidence never asserts closure without
     the proof. The default phase is the 05E3 scheduler probe; the
-    V3-07A rollback scenario passes its own coroutine function through
-    the same retained-loop discipline.
+    V3-07A rollback and V3-07B stop-and-resume scenarios pass their
+    own coroutine functions through the same retained-loop discipline.
     """
 
     if phase is None:
@@ -1372,7 +1659,7 @@ async def _rollback_async(payload: dict, db_path: Path) -> None:
     mode.
     """
 
-    from docket import Docket, Worker
+    from docket import Docket
     from prefect.server.database import provide_database_interface
     from prefect.server.models import deployments as deployment_models
     from prefect.server.schemas.actions import DeploymentScheduleUpdate
@@ -1425,45 +1712,14 @@ async def _rollback_async(payload: dict, db_path: Path) -> None:
     assert settings_at_start == EXPECTED_SCHEDULER_SETTINGS, settings_at_start
 
     # The RAW pinned function is the only thing registered, queued, and
-    # executed in either cycle — no wrapper of any kind. The same
-    # code-object-scoped PEP 669 observer discipline as the 05E3 probe
-    # counts genuine invocations per worker window; the two windows
-    # share one accumulator so exactly two genuine entries are proven
-    # across the whole scenario.
+    # executed in either cycle — no wrapper of any kind. The shared
+    # multi-cycle observation harness applies the exact 05E3
+    # code-object-scoped PEP 669 observer discipline per worker window;
+    # the two windows share one accumulator so exactly two genuine
+    # entries are proven across the whole scenario.
     schedule_deployments = scheduler_module.schedule_deployments
-    scheduler_code = schedule_deployments.__code__
-    profile_thread_id = threading.get_ident()
-    payload["profile_thread_id"] = profile_thread_id
-
-    from sys import monitoring as sys_monitoring
-
-    def _monitoring_event(name: str) -> int:
-        value = getattr(sys_monitoring, name, None)
-        if value is None:
-            value = getattr(sys_monitoring.events, name)
-        return int(value)
-
-    py_start = _monitoring_event("PY_START")
-    py_resume = _monitoring_event("PY_RESUME")
-    observer_tool_id = sys_monitoring.PROFILER_ID
-    scheduler_starts: list[dict] = []
-    scheduler_resumes: list[dict] = []
-
-    def _on_scheduler_start(code, instruction_offset: int) -> None:
-        if code is not scheduler_code:
-            return
-        scheduler_starts.append(
-            {
-                "settings": _scheduler_settings(get_current_settings()),
-                "thread_id": threading.get_ident(),
-                "instruction_offset": instruction_offset,
-            }
-        )
-
-    def _on_scheduler_resume(code, instruction_offset: int) -> None:
-        if code is not scheduler_code:
-            return
-        scheduler_resumes.append({"thread_id": threading.get_ident()})
+    cycles = _SchedulerCycleHarness(schedule_deployments)
+    payload["profile_thread_id"] = cycles.profile_thread_id
 
     # Constructor trap: Prefect's server events client may never even
     # be instantiated in this probe, before the first worker starts.
@@ -1559,136 +1815,22 @@ async def _rollback_async(payload: dict, db_path: Path) -> None:
                 "pinned scheduler function"
             )
 
-            async def _queue_one_cycle(window: dict) -> object:
-                # pydocket 0.27.1: each ``Docket.add`` call returns a
-                # fresh enqueue callable; awaiting one ``enqueue()``
-                # performs the one explicit queue submission of that
-                # cycle, returning the queued execution whose
-                # disposition must be SCHEDULED and whose exact key is
-                # preserved verbatim (never stringified before use).
-                enqueue = docket.add(schedule_deployments)
-                assert callable(enqueue), type(enqueue).__name__
-                queued = await enqueue()
-                window["queued_result_type"] = type(queued).__name__
-                disposition = _queued_execution_disposition(queued)
-                window["queued_disposition"] = disposition
-                assert disposition.upper() == "SCHEDULED", disposition
-                key = _queued_execution_key(queued)
-                window["queued_key"] = str(key)
-                return key
-
-            async def _run_bounded_cycle(
-                window: dict, queued_key: object
-            ) -> None:
-                # One bounded worker window, exactly the 05E3 seam:
-                # exactly one retained Worker(concurrency=1,
-                # schedule_automatic_tasks=False) bounded by one
-                # retained run_at_most({key: 1}) task, with the
-                # narrowly scoped invocation observer active only for
-                # the window.
-                worker = Worker(
-                    docket, concurrency=1, schedule_automatic_tasks=False
-                )
-                async with worker:
-                    window["worker_concurrency"] = getattr(
-                        worker, "concurrency", None
-                    )
-                    sys_monitoring.use_tool_id(
-                        observer_tool_id,
-                        "v3-07a-rollback-scheduler-invocation-observer",
-                    )
-                    sys_monitoring.register_callback(
-                        observer_tool_id, py_start, _on_scheduler_start
-                    )
-                    sys_monitoring.register_callback(
-                        observer_tool_id, py_resume, _on_scheduler_resume
-                    )
-                    sys_monitoring.set_local_events(
-                        observer_tool_id, scheduler_code, py_start | py_resume
-                    )
-                    try:
-                        worker_task = asyncio.create_task(
-                            _run_worker_once(worker, queued_key, window)
-                        )
-                        done, pending = await asyncio.wait(
-                            [worker_task], timeout=OBSERVATION_DEADLINE_SECONDS
-                        )
-                    finally:
-                        sys_monitoring.set_local_events(
-                            observer_tool_id, scheduler_code, 0
-                        )
-                        sys_monitoring.register_callback(
-                            observer_tool_id, py_start, None
-                        )
-                        sys_monitoring.register_callback(
-                            observer_tool_id, py_resume, None
-                        )
-                        sys_monitoring.free_tool_id(observer_tool_id)
-                    if pending:
-                        worker_task.cancel()
-                        with contextlib.suppress(BaseException):
-                            await asyncio.wait(
-                                [worker_task],
-                                timeout=_CANCEL_CLEANUP_SECONDS,
-                            )
-                        window["worker_task_done"] = worker_task.done()
-                        raise TimeoutError(
-                            "the single run_at_most worker task did not "
-                            "finish inside the "
-                            f"{OBSERVATION_DEADLINE_SECONDS} s monotonic "
-                            "deadline"
-                        )
-                    assert worker_task.done(), "worker task not done"
-                    window["worker_task_done"] = worker_task.done()
-                    worker_task.result()  # re-raises any worker-task failure
-                    window["worker_closed"] = True
-
-            def _record_cycle_evidence(
-                window: dict, starts_before: int, resumes_before: int
-            ) -> None:
-                # Bounded proof that this cycle's run_at_most ran one
-                # task: exactly one genuine entry (PY_START) of the raw
-                # function inside the window, with the await-resumes
-                # (PY_RESUME) recorded as the distinguishing evidence —
-                # never counted as invocations.
-                starts_in_window = scheduler_starts[starts_before:]
-                window["scheduler_starts"] = len(starts_in_window)
-                window["scheduler_resumes"] = (
-                    len(scheduler_resumes) - resumes_before
-                )
-                assert len(starts_in_window) >= 1, (
-                    "the queued task never genuinely entered the scheduler "
-                    "function inside the run_at_most window"
-                )
-                assert len(starts_in_window) == 1, starts_in_window
-                window["scheduler_invocations"] = len(starts_in_window)
-                window["run_at_most_ran_task"] = len(starts_in_window) == 1
-                window["scheduler_invocation_settings"] = starts_in_window[
-                    0
-                ]["settings"]
-                assert (
-                    window["scheduler_invocation_settings"]
-                    == EXPECTED_SCHEDULER_SETTINGS
-                ), window["scheduler_invocation_settings"]
-                window["scheduler_invocation_entry_offset"] = (
-                    starts_in_window[0]["instruction_offset"]
-                )
-                window["scheduler_invocation_thread_ids"] = [
-                    entry["thread_id"] for entry in starts_in_window
-                ]
-                assert window["scheduler_invocation_thread_ids"] == [
-                    profile_thread_id
-                ], window["scheduler_invocation_thread_ids"]
-
             # -- first bounded cycle: one target-attributed row only --
             cycle_one = payload["cycle_one"] = {}
-            queued_key_one = await _queue_one_cycle(cycle_one)
+            queued_key_one = await cycles.queue_one_cycle(
+                docket, schedule_deployments, cycle_one
+            )
             snapshot_one = datetime.now(UTC)
             cycle_one["snapshot_utc"] = snapshot_one.isoformat()
-            starts_before_one = len(scheduler_starts)
-            resumes_before_one = len(scheduler_resumes)
-            await _run_bounded_cycle(cycle_one, queued_key_one)
-            _record_cycle_evidence(
+            starts_before_one = len(cycles.scheduler_starts)
+            resumes_before_one = len(cycles.scheduler_resumes)
+            await cycles.run_bounded_cycle(
+                docket,
+                cycle_one,
+                queued_key_one,
+                "v3-07a-rollback-scheduler-invocation-observer",
+            )
+            cycles.record_cycle_evidence(
                 cycle_one, starts_before_one, resumes_before_one
             )
 
@@ -1864,7 +2006,9 @@ async def _rollback_async(payload: dict, db_path: Path) -> None:
 
             # -- second bounded cycle: control-attributed row only --
             cycle_two = payload["cycle_two"] = {}
-            queued_key_two = await _queue_one_cycle(cycle_two)
+            queued_key_two = await cycles.queue_one_cycle(
+                docket, schedule_deployments, cycle_two
+            )
             assert str(queued_key_two) != str(queued_key_one), (
                 payload["cycle_one"]["queued_key"],
                 payload["cycle_two"]["queued_key"],
@@ -1872,17 +2016,24 @@ async def _rollback_async(payload: dict, db_path: Path) -> None:
             cycle_two["queued_key_distinct"] = True
             snapshot_two = datetime.now(UTC)
             cycle_two["snapshot_utc"] = snapshot_two.isoformat()
-            starts_before_two = len(scheduler_starts)
-            resumes_before_two = len(scheduler_resumes)
-            await _run_bounded_cycle(cycle_two, queued_key_two)
-            _record_cycle_evidence(
+            starts_before_two = len(cycles.scheduler_starts)
+            resumes_before_two = len(cycles.scheduler_resumes)
+            await cycles.run_bounded_cycle(
+                docket,
+                cycle_two,
+                queued_key_two,
+                "v3-07a-rollback-scheduler-invocation-observer",
+            )
+            cycles.record_cycle_evidence(
                 cycle_two, starts_before_two, resumes_before_two
             )
 
-            payload["scheduler_starts"] = len(scheduler_starts)
-            payload["scheduler_resumes"] = len(scheduler_resumes)
-            payload["scheduler_invocations"] = len(scheduler_starts)
-            assert len(scheduler_starts) == 2, len(scheduler_starts)
+            payload["scheduler_starts"] = len(cycles.scheduler_starts)
+            payload["scheduler_resumes"] = len(cycles.scheduler_resumes)
+            payload["scheduler_invocations"] = len(cycles.scheduler_starts)
+            assert len(cycles.scheduler_starts) == 2, len(
+                cycles.scheduler_starts
+            )
 
             # Bounded post-close successor observation from the exact
             # retained handles alone (no process or port sweep): the
@@ -1897,10 +2048,12 @@ async def _rollback_async(payload: dict, db_path: Path) -> None:
             counts_after_second = sqlite_read_only_counts(db_path)
             payload["successor_check"] = {
                 "window_seconds": SUCCESSOR_WINDOW_SECONDS,
-                "scheduler_invocations": len(scheduler_starts),
+                "scheduler_invocations": len(cycles.scheduler_starts),
                 "flow_run_rows": counts_after_second["flow_run"],
             }
-            assert len(scheduler_starts) == 2, len(scheduler_starts)
+            assert len(cycles.scheduler_starts) == 2, len(
+                cycles.scheduler_starts
+            )
             payload["counts_after_second_cycle"] = counts_after_second
             assert (
                 counts_after_second
@@ -2014,6 +2167,495 @@ async def _rollback_async(payload: dict, db_path: Path) -> None:
         payload["engine_disposed"] = engine_disposed
 
 
+async def _stop_resume_async(payload: dict, db_path: Path) -> None:
+    """The one bounded V3-07B stop-and-resume scenario, inside one event loop.
+
+    The exact 05E3 deferred-import discipline: the caller has already
+    scrubbed, pinned, and entered the isolated cwd, so every Prefect
+    settings construction runs from the empty directory inside the
+    temporary root with only the pinned environment visible. One
+    synthetic flow and one unpaused deployment carry ONE fixed UTC cron
+    schedule — the only schedule that exists — created active. The
+    pinned model-layer ``update_deployment_schedule`` then flips that
+    exact schedule ID to inactive inside one explicit bounded
+    transaction (a fields-only update scoped by the exact deployment
+    and schedule IDs — the API handler and its future-run deletion are
+    never invoked); one bounded worker cycle genuinely enters the raw
+    pinned ``schedule_deployments`` once and materializes no flow-run
+    row at all. A separate explicit bounded transaction reactivates the
+    SAME schedule ID, and the identical bounded cycle — same resolved
+    settings, same eligible schedule shape — materializes exactly one
+    fresh future ``SCHEDULED`` row attributed to that same schedule ID.
+    Every settings value this function observes is checked here and
+    recorded only as a boolean, per the shared safe-output mode.
+    """
+
+    from docket import Docket
+    from prefect.server.database import provide_database_interface
+    from prefect.server.models import deployments as deployment_models
+    from prefect.server.schemas.actions import DeploymentScheduleUpdate
+    from prefect.server.schemas.schedules import CronSchedule
+    from prefect.server.services import perpetual_services
+    from prefect.server.services import scheduler as scheduler_module
+    from prefect.settings import (
+        PREFECT_API_DATABASE_CONNECTION_URL,
+        PREFECT_API_URL,
+        get_current_settings,
+    )
+    from sqlalchemy import select
+
+    deployment_model = _orm_model("Deployment")
+    deployment_schedule_model = _orm_model("DeploymentSchedule")
+    flow_model = _orm_model("Flow")
+    flow_run_model = _orm_model("FlowRun")
+
+    # Safe-output mode: both settings values are resolved, checked here
+    # against their exact expected forms, and reduced to booleans —
+    # never recorded — so neither an environment value nor a filesystem
+    # path can reach any output surface of this scenario.
+    payload["api_url_unset"] = PREFECT_API_URL.value() is None
+    payload["db_url_is_expected_temp_sqlite"] = (
+        str(PREFECT_API_DATABASE_CONNECTION_URL.value())
+        == "sqlite+aiosqlite:///" + str(db_path)
+    )
+    assert payload["api_url_unset"] is True
+    assert payload["db_url_is_expected_temp_sqlite"] is True
+
+    # Passive import-time Prefect service metadata: recorded and
+    # asserted, never executed, never Docket-registered.
+    registry = _perpetual_services_registry(perpetual_services)
+    service_names = sorted(_perpetual_service_names(registry))
+    payload["perpetual_service_count"] = len(service_names)
+    payload["perpetual_services"] = service_names
+    assert len(service_names) == EXPECTED_PERPETUAL_SERVICE_COUNT, service_names
+    assert service_names == list(EXPECTED_PERPETUAL_SERVICES), service_names
+
+    # Dependency injection: the broad registration entry point and the
+    # broad collection registration may never run in this probe.
+    perpetual_services.register_and_schedule_perpetual_services = _prohibited(
+        "prefect.server.services.perpetual_services"
+        ".register_and_schedule_perpetual_services"
+    )
+    payload["prohibited_entry_points_patched"] = True
+
+    settings_at_start = _scheduler_settings(get_current_settings())
+    payload["scheduler_settings_at_start"] = settings_at_start
+    assert settings_at_start == EXPECTED_SCHEDULER_SETTINGS, settings_at_start
+
+    # The RAW pinned function is the only thing registered, queued, and
+    # executed in either cycle — no wrapper of any kind. The shared
+    # multi-cycle observation harness applies the exact 05E3
+    # code-object-scoped PEP 669 observer discipline per worker window;
+    # the two windows share one accumulator so exactly two genuine
+    # entries are proven across the whole scenario.
+    schedule_deployments = scheduler_module.schedule_deployments
+    cycles = _SchedulerCycleHarness(schedule_deployments)
+    payload["profile_thread_id"] = cycles.profile_thread_id
+
+    # Constructor trap: Prefect's server events client may never even
+    # be instantiated in this probe, before the first worker starts.
+    events_client_trap_modules, events_client_instantiations = (
+        _install_events_client_trap()
+    )
+    payload["events_client_trap_modules"] = events_client_trap_modules
+
+    db = provide_database_interface()
+    await db.create_db()
+    engine = await db.engine()
+    engine_disposed = False
+    try:
+        flow_id = uuid.uuid4()
+        deployment_id = uuid.uuid4()
+        schedule_id = uuid.uuid4()
+        async with db.session_context(begin_transaction=True) as session:
+            # Direct SQLAlchemy ORM rows only — the permitted creation
+            # path: no model layer, no events client, no endpoint, no
+            # server lifecycle, no task registration. One flow, one
+            # unpaused deployment, and exactly ONE active same-shape UTC
+            # cron schedule — no control schedule of any kind. The
+            # stored ``parameters`` value is pinned empty here — the
+            # exact value each pinned update below re-submits as the
+            # action's non-None empty default — so the value-identity
+            # booleans reason about a deterministic before-state.
+            session.add(flow_model(id=flow_id, name=FIXTURE_FLOW_NAME))
+            session.add(
+                deployment_model(
+                    id=deployment_id,
+                    flow_id=flow_id,
+                    name=FIXTURE_DEPLOYMENT_NAME,
+                    paused=False,
+                )
+            )
+            session.add(
+                deployment_schedule_model(
+                    id=schedule_id,
+                    deployment_id=deployment_id,
+                    slug=STOP_RESUME_SCHEDULE_SLUG,
+                    active=True,
+                    parameters={},
+                    schedule=CronSchedule(
+                        cron=FIXTURE_CRON,
+                        timezone=FIXTURE_TIMEZONE,
+                        day_or=FIXTURE_DAY_OR,
+                    ),
+                )
+            )
+            await session.commit()
+        payload["fixture_ids"] = {
+            "flow_id": str(flow_id),
+            "deployment_id": str(deployment_id),
+            "schedule_id": str(schedule_id),
+        }
+        counts_fixture = sqlite_read_only_counts(db_path)
+        payload["counts_fixture"] = counts_fixture
+        assert counts_fixture == EXPECTED_COUNTS_STOP_RESUME_FIXTURE, (
+            counts_fixture
+        )
+
+        async def _read_schedule_state() -> dict:
+            # The one schedule row of this deployment, read back through
+            # a fresh session: its active flag, its stored parameters
+            # value (compared, never emitted), and its full stored shape
+            # (cron, timezone, day_or, slug, max_scheduled_runs — kept
+            # in-process so the shape-equality boolean is the only thing
+            # recorded).
+            async with db.session_context() as session:
+                rows = (
+                    (
+                        await session.execute(
+                            select(deployment_schedule_model).where(
+                                deployment_schedule_model.deployment_id
+                                == deployment_id
+                            )
+                        )
+                    )
+                    .scalars()
+                    .all()
+                )
+                assert len(rows) == 1, len(rows)
+                row = rows[0]
+                stored = row.schedule
+                return {
+                    "active": bool(row.active),
+                    "parameters": row.parameters,
+                    "shape": {
+                        "cron": getattr(stored, "cron", None),
+                        "timezone": getattr(stored, "timezone", None),
+                        "day_or": getattr(stored, "day_or", None),
+                        "slug": row.slug,
+                        "max_scheduled_runs": row.max_scheduled_runs,
+                    },
+                }
+
+        async def _apply_active_flip(active: bool) -> dict:
+            # One explicit bounded transaction flipping the ONE exact
+            # schedule ID with the exact pinned models-layer
+            # ``update_deployment_schedule`` and a typed
+            # ``DeploymentScheduleUpdate``. The submitted update-value
+            # fields are the exact pinned dump of the action — at the
+            # pinned SHA ``active`` plus the action's non-None empty
+            # ``parameters`` default (the remaining fields are
+            # None-optional and dropped, and ``replaces`` is excluded
+            # outright). The pinned function updates fields only; the
+            # API handler's additional future-run deletion is
+            # explicitly NOT invoked here (outside this slice's
+            # evidence). The flag and the stored ``parameters`` value
+            # are then read back exactly, through a fresh session,
+            # before any further cycle.
+            state_before = await _read_schedule_state()
+            async with db.session_context(begin_transaction=True) as session:
+                update = DeploymentScheduleUpdate(active=active)
+                update_fields = list(
+                    update.model_dump(
+                        exclude_none=True, exclude={"replaces"}
+                    )
+                )
+                assert update_fields == list(
+                    ROLLBACK_MODEL_UPDATE_FIELDS
+                ), update_fields
+                updated = await deployment_models.update_deployment_schedule(
+                    session=session,
+                    deployment_id=deployment_id,
+                    schedule=update,
+                    deployment_schedule_id=schedule_id,
+                )
+                await session.commit()
+            state_after = await _read_schedule_state()
+            # The action's empty ``parameters`` default rides along in
+            # the submitted UPDATE values, so the stored value must
+            # have stayed value-identical (empty) across the
+            # transition. Recorded as a boolean only — the stored
+            # mapping itself is never emitted.
+            parameters_value_identical = (
+                state_after["parameters"] == state_before["parameters"]
+                and not state_after["parameters"]
+            )
+            return {
+                "fields": update_fields,
+                "updated": bool(updated),
+                "active_read_back": state_after["active"],
+                "parameters_value_identical": parameters_value_identical,
+                "shape_after": state_after["shape"],
+            }
+
+        # -- initial read-back: the one schedule starts active --
+        state_initial = await _read_schedule_state()
+        payload["active_flag_initial"] = state_initial["active"]
+        assert state_initial["active"] is True, payload["active_flag_initial"]
+        fixture_shape = state_initial["shape"]
+
+        # -- stage one: the pinned deactivation, in one explicit
+        # bounded transaction, read back False before any cycle runs --
+        deactivation = await _apply_active_flip(active=False)
+        payload["deactivation"] = {
+            "fields": deactivation["fields"],
+            "updated": deactivation["updated"],
+            "parameters_value_identical": deactivation[
+                "parameters_value_identical"
+            ],
+        }
+        payload["active_flag_after_deactivation"] = deactivation[
+            "active_read_back"
+        ]
+        assert deactivation["updated"] is True, payload["deactivation"]
+        assert deactivation["active_read_back"] is False, payload
+        assert (
+            deactivation["parameters_value_identical"] is True
+        ), payload["deactivation"]
+        counts_after_deactivation = sqlite_read_only_counts(db_path)
+        payload["counts_after_deactivation"] = counts_after_deactivation
+        assert counts_after_deactivation == (
+            EXPECTED_COUNTS_STOP_RESUME_AFTER_DEACTIVATION
+        ), counts_after_deactivation
+
+        async with Docket(url="memory://") as docket:
+            docket.register_collection = _prohibited(
+                "Docket.register_collection"
+            )
+            seeded = sorted(docket.tasks)
+            payload["docket_builtin_tasks"] = seeded
+            assert seeded == list(DOCKET_BUILTIN_TASKS), seeded
+            docket.tasks.clear()
+            await _maybe_await(docket.register(schedule_deployments))
+            registry_after = sorted(docket.tasks)
+            payload["docket_registry_after"] = registry_after
+            assert registry_after == [SCHEDULER_TASK_NAME], registry_after
+            assert docket.tasks[SCHEDULER_TASK_NAME] is schedule_deployments, (
+                "the Docket registry must map the task name to the exact raw "
+                "pinned scheduler function"
+            )
+
+            # -- inactive-stage bounded cycle: the scheduler genuinely
+            # runs once and materializes nothing --
+            cycle_inactive = payload["cycle_inactive"] = {}
+            queued_key_one = await cycles.queue_one_cycle(
+                docket, schedule_deployments, cycle_inactive
+            )
+            snapshot_one = datetime.now(UTC)
+            cycle_inactive["snapshot_utc"] = snapshot_one.isoformat()
+            starts_before_one = len(cycles.scheduler_starts)
+            resumes_before_one = len(cycles.scheduler_resumes)
+            await cycles.run_bounded_cycle(
+                docket,
+                cycle_inactive,
+                queued_key_one,
+                "v3-07b-stop-resume-scheduler-invocation-observer",
+            )
+            cycles.record_cycle_evidence(
+                cycle_inactive, starts_before_one, resumes_before_one
+            )
+
+            counts_after_inactive = sqlite_read_only_counts(db_path)
+            payload["counts_after_inactive_cycle"] = counts_after_inactive
+            assert counts_after_inactive == (
+                EXPECTED_COUNTS_STOP_RESUME_AFTER_INACTIVE_CYCLE
+            ), counts_after_inactive
+            async with db.session_context() as session:
+                runs_inactive = (
+                    (await session.execute(select(flow_run_model)))
+                    .scalars()
+                    .all()
+                )
+            attributed_inactive = [
+                run
+                for run in runs_inactive
+                if _created_by_fields(run.created_by)["id"] == str(schedule_id)
+            ]
+            payload["flow_run_rows_after_inactive_cycle"] = len(runs_inactive)
+            payload["schedule_attributed_rows_after_inactive_cycle"] = len(
+                attributed_inactive
+            )
+            assert len(runs_inactive) == 0, len(runs_inactive)
+            assert len(attributed_inactive) == 0, len(attributed_inactive)
+
+            # -- stage two: the separate explicit bounded reactivation
+            # of the SAME schedule ID, read back True --
+            reactivation = await _apply_active_flip(active=True)
+            payload["reactivation"] = {
+                "fields": reactivation["fields"],
+                "updated": reactivation["updated"],
+                "parameters_value_identical": reactivation[
+                    "parameters_value_identical"
+                ],
+            }
+            payload["active_flag_after_reactivation"] = reactivation[
+                "active_read_back"
+            ]
+            assert reactivation["updated"] is True, payload["reactivation"]
+            assert reactivation["active_read_back"] is True, payload
+            assert (
+                reactivation["parameters_value_identical"] is True
+            ), payload["reactivation"]
+            # The eligible schedule shape is byte-for-byte the fixture's
+            # shape after both flips: same cron, timezone, day_or, slug,
+            # and max_scheduled_runs. Recorded as one boolean only.
+            payload["schedule_shape_after_reactivation_matches_fixture"] = (
+                reactivation["shape_after"] == fixture_shape
+            )
+            assert (
+                payload["schedule_shape_after_reactivation_matches_fixture"]
+                is True
+            ), payload
+            counts_after_reactivation = sqlite_read_only_counts(db_path)
+            payload["counts_after_reactivation"] = counts_after_reactivation
+            assert counts_after_reactivation == (
+                EXPECTED_COUNTS_STOP_RESUME_AFTER_REACTIVATION
+            ), counts_after_reactivation
+
+            # -- resumed bounded cycle: exactly one fresh row, attributed
+            # to the same schedule ID --
+            cycle_resumed = payload["cycle_resumed"] = {}
+            queued_key_two = await cycles.queue_one_cycle(
+                docket, schedule_deployments, cycle_resumed
+            )
+            assert str(queued_key_two) != str(queued_key_one), (
+                payload["cycle_inactive"]["queued_key"],
+                payload["cycle_resumed"]["queued_key"],
+            )
+            cycle_resumed["queued_key_distinct"] = True
+            snapshot_two = datetime.now(UTC)
+            cycle_resumed["snapshot_utc"] = snapshot_two.isoformat()
+            starts_before_two = len(cycles.scheduler_starts)
+            resumes_before_two = len(cycles.scheduler_resumes)
+            await cycles.run_bounded_cycle(
+                docket,
+                cycle_resumed,
+                queued_key_two,
+                "v3-07b-stop-resume-scheduler-invocation-observer",
+            )
+            cycles.record_cycle_evidence(
+                cycle_resumed, starts_before_two, resumes_before_two
+            )
+
+            payload["scheduler_starts"] = len(cycles.scheduler_starts)
+            payload["scheduler_resumes"] = len(cycles.scheduler_resumes)
+            payload["scheduler_invocations"] = len(cycles.scheduler_starts)
+            assert len(cycles.scheduler_starts) == 2, len(
+                cycles.scheduler_starts
+            )
+
+            # Bounded post-close successor observation from the exact
+            # retained handles alone (no process or port sweep): the
+            # second worker context is closed, both keys were struck,
+            # automatic Perpetual reseeding is disabled, and any
+            # recurrence interval is pinned to 3600 s — a third
+            # invocation or a further run row inside this window would
+            # falsify the successor claim.
+            successor_deadline = time.monotonic() + SUCCESSOR_WINDOW_SECONDS
+            while time.monotonic() < successor_deadline:
+                await asyncio.sleep(0.25)
+            counts_after_resumed = sqlite_read_only_counts(db_path)
+            payload["successor_check"] = {
+                "window_seconds": SUCCESSOR_WINDOW_SECONDS,
+                "scheduler_invocations": len(cycles.scheduler_starts),
+                "flow_run_rows": counts_after_resumed["flow_run"],
+            }
+            assert len(cycles.scheduler_starts) == 2, len(
+                cycles.scheduler_starts
+            )
+            payload["counts_after_resumed_cycle"] = counts_after_resumed
+            assert counts_after_resumed == (
+                EXPECTED_COUNTS_STOP_RESUME_AFTER_RESUMED_CYCLE
+            ), counts_after_resumed
+            payload["docket_registry_final"] = sorted(docket.tasks)
+            assert payload["docket_registry_final"] == [SCHEDULER_TASK_NAME]
+        payload["docket_closed"] = True
+
+        async with db.session_context() as session:
+            runs_final = (
+                (await session.execute(select(flow_run_model)))
+                .scalars()
+                .all()
+            )
+        assert len(runs_final) == 1, (
+            "expected exactly one flow run after the resumed cycle; "
+            f"found {len(runs_final)}"
+        )
+        run = runs_final[0]
+        created_by = _created_by_fields(run.created_by)
+        state_type = _state_type_name(run.state_type)
+        resumed_frozen = {
+            "flow_run_id": str(run.id),
+            "deployment_id": str(run.deployment_id),
+            "schedule_id": created_by["id"],
+            "state_type": state_type,
+            "scheduled_time_utc": _normalize_utc_datetime(
+                run.expected_start_time
+            ).isoformat(),
+            # Optional diagnostic evidence only — not part of the
+            # acceptance contract (same rule as the 05E3 probe).
+            "next_scheduled_start_time_utc": (
+                None
+                if run.next_scheduled_start_time is None
+                else _normalize_utc_datetime(
+                    run.next_scheduled_start_time
+                ).isoformat()
+            ),
+            "auto_scheduled": bool(run.auto_scheduled),
+        }
+        payload["resumed_run"] = resumed_frozen
+        assert state_type == "SCHEDULED", state_type
+        assert str(run.deployment_id) == str(deployment_id), run.deployment_id
+        created_by_expected = {"type": "SCHEDULE", "id": str(schedule_id)}
+        assert created_by == created_by_expected, created_by
+        assert resumed_frozen["schedule_id"] == str(schedule_id), resumed_frozen
+        assert run.auto_scheduled is True, run.auto_scheduled
+        # The fresh row lies inside the resumed cycle's dynamic window:
+        # the paired proof that an eligible time window existed under
+        # the identical settings and schedule shape.
+        scheduled_two = datetime.fromisoformat(
+            resumed_frozen["scheduled_time_utc"]
+        )
+        assert snapshot_two < scheduled_two, (snapshot_two, scheduled_two)
+        assert scheduled_two <= snapshot_two + timedelta(
+            seconds=SCHEDULED_TIME_WINDOW_SECONDS
+        ), (snapshot_two, scheduled_two)
+        cycle_resumed["scheduled_time_bounds_ok"] = True
+        payload["scheduled_runs"] = [
+            {field: resumed_frozen[field] for field in ROLLBACK_READER_ROW_FIELDS}
+        ]
+
+        await engine.dispose()
+        engine_disposed = True
+
+        # The constructor trap held for both worker windows: Prefect's
+        # server events client was never instantiated.
+        payload["events_client_instantiations"] = len(
+            events_client_instantiations
+        )
+        assert payload["events_client_instantiations"] == 0
+
+        payload["forbidden_modules_present"] = sorted(
+            name for name in FORBIDDEN_MODULES if name in sys.modules
+        )
+        assert payload["forbidden_modules_present"] == []
+    finally:
+        if not engine_disposed:
+            await engine.dispose()
+            engine_disposed = True
+        payload["engine_disposed"] = engine_disposed
+
+
 def _reap_after_kill(handle: subprocess.Popen) -> None:
     """Bounded kill-reap of one exact child handle; never unbounded.
 
@@ -2103,21 +2745,31 @@ def _run_reader_phase(
     assert counts_after == counts_before, (counts_before, counts_after)
 
 
-def _run_rollback_reader_phase(
-    payload: dict, db_path: Path, reader_cwd: Path, secret: str
+def _run_safe_output_reader_phase(
+    payload: dict,
+    db_path: Path,
+    reader_cwd: Path,
+    secret: str,
+    *,
+    mode: str,
+    meta_mark: str,
+    result_mark: str,
+    failure_label: str,
 ) -> None:
-    """Start, read, and reap the single read-only rollback reader child.
+    """Start, read, and reap the single read-only safe-output reader child.
 
     The reader is spawned only after every worker, task, Docket, DB,
-    and loop resource of the rollback probe has closed; the probe (its
-    exact parent) retains and reaps this one handle, and no other
+    and loop resource of the probe has closed; the probe (its exact
+    parent) retains and reaps this one handle, and no other
     child process exists anywhere in the scenario. The reader opens
     the exact store through a read-only SQLite URI only and returns
     only the fixed allow-listed safe fields; the exact row observation
     taken before the read must equal the reader's rows on every
     shared field, and the store counts must be identical before and
     after the read — proving no row was removed or changed by the
-    read.
+    read. The V3-07A rollback and V3-07B stop-and-resume scenarios
+    share this phase verbatim, parameterized only by the child mode,
+    the result marks, and the fixed failure label.
     """
 
     counts_before = sqlite_read_only_counts(db_path)
@@ -2135,7 +2787,7 @@ def _run_rollback_reader_phase(
         [
             sys.executable,
             str(_SOURCE_PATH),
-            "reader-rollback",
+            mode,
             str(db_path),
             secret,
         ],
@@ -2147,7 +2799,7 @@ def _run_rollback_reader_phase(
     )
     try:
         # Both streams are captured so the child can never block on a
-        # full pipe; under the rollback safe-output discipline they are
+        # full pipe; under the safe-output discipline they are
         # never surfaced — only parsed for the fixed result marks.
         stdout, _discarded_stderr = child.communicate(
             timeout=READER_DEADLINE_SECONDS
@@ -2163,12 +2815,12 @@ def _run_rollback_reader_phase(
     # traceback, an exception message, an environment value, a path,
     # or logs.
     assert child.returncode == 0, (
-        "rollback reader child failed with returncode "
+        f"{failure_label} child failed with returncode "
         f"{child.returncode}; the reader's own safe error record "
         "carries only its fixed stage label and exception class"
     )
-    reader_meta = _parse_result_line(stdout, ROLLBACK_READER_META_MARK)
-    reader_record = _parse_result_line(stdout, ROLLBACK_READER_RESULT_MARK)
+    reader_meta = _parse_result_line(stdout, meta_mark)
+    reader_record = _parse_result_line(stdout, result_mark)
     payload["reader_meta"] = reader_meta
     payload["reader_record"] = reader_record
     assert reader_meta["network_clean"] is True, reader_meta
@@ -2318,8 +2970,15 @@ def run_rollback_probe(state_root_argument: str, secret: str) -> int:
         stage = "scenario"
         _run_probe_async_phase(payload, db_path, _rollback_async)
         stage = "reader"
-        _run_rollback_reader_phase(
-            payload, db_path, state_root / "reader-cwd", secret
+        _run_safe_output_reader_phase(
+            payload,
+            db_path,
+            state_root / "reader-cwd",
+            secret,
+            mode="reader-rollback",
+            meta_mark=ROLLBACK_READER_META_MARK,
+            result_mark=ROLLBACK_READER_RESULT_MARK,
+            failure_label="rollback reader",
         )
         stage = "teardown-checks"
         stragglers = [
@@ -2340,6 +2999,64 @@ def run_rollback_probe(state_root_argument: str, secret: str) -> int:
         exit_code = 1
     payload["network_violations"] = list(guard.violations)
     _emit(ROLLBACK_PROBE_RESULT_MARK, payload, secret)
+    return exit_code
+
+
+def run_stop_resume_probe(state_root_argument: str, secret: str) -> int:
+    """The one test-owned V3-07B stop-and-resume probe child (docstring)."""
+
+    state_root = Path(state_root_argument).resolve()
+    db_path = state_root / "prefect.db"
+    guard = FailClosedNetworkGuard()
+    guard.install()
+    payload = {
+        "role": "stop-resume-probe",
+        "platform": sys.platform,
+        # Interpreter identity: the same fail-closed guard as the 05E3
+        # probe — the parent asserts equality with its own
+        # ``sys.version``.
+        "python": sys.version,
+    }
+    exit_code = 0
+    # Fixed stage labels for the safe-output failure record: a failure
+    # reports only its stage and the safe exception class — never a
+    # traceback, exception message, environment value, path, business
+    # payload, or child stream.
+    stage = "boundary"
+    try:
+        _enter_probe_boundary(payload, state_root, db_path, safe_output=True)
+        stage = "scenario"
+        _run_probe_async_phase(payload, db_path, _stop_resume_async)
+        stage = "reader"
+        _run_safe_output_reader_phase(
+            payload,
+            db_path,
+            state_root / "reader-cwd",
+            secret,
+            mode="reader-stop-resume",
+            meta_mark=STOP_RESUME_READER_META_MARK,
+            result_mark=STOP_RESUME_READER_RESULT_MARK,
+            failure_label="stop-resume reader",
+        )
+        stage = "teardown-checks"
+        stragglers = [
+            thread.name
+            for thread in threading.enumerate()
+            if thread is not threading.main_thread() and not thread.daemon
+        ]
+        payload["non_daemon_stragglers"] = stragglers
+        assert stragglers == [], stragglers
+    except SystemExit:
+        raise
+    except BaseException as exception:
+        payload["exit_code"] = 1
+        payload["error"] = {
+            "stage": stage,
+            "exception_class": type(exception).__name__,
+        }
+        exit_code = 1
+    payload["network_violations"] = list(guard.violations)
+    _emit(STOP_RESUME_PROBE_RESULT_MARK, payload, secret)
     return exit_code
 
 
@@ -2404,15 +3121,27 @@ def run_reader(db_path_argument: str, secret: str) -> int:
     return exit_code
 
 
-def run_rollback_reader(db_path_argument: str, secret: str) -> int:
-    """The single bounded read-only rollback reader child (stdlib only).
+def _run_safe_output_schedule_reader(
+    db_path_argument: str,
+    secret: str,
+    *,
+    role: str,
+    meta_mark: str,
+    result_mark: str,
+    expected_flow_run_rows: int,
+    stage_label: str,
+) -> int:
+    """The shared bounded read-only schedule-reader child (stdlib only).
 
     Safe-output metadata only: the role name, the cwd-isolation
     boolean (checked internally against this reader's own redirected
     HOME/TMPDIR — the path itself is never emitted), the allowlisted
     environment NAMES, a boolean clean-network flag, and the
     interpreter version. A failure records only a fixed stage label
-    and the safe exception class.
+    and the safe exception class. The V3-07A rollback and V3-07B
+    stop-and-resume readers share this core verbatim, parameterized
+    only by the role, the result marks, the expected row count, and
+    the fixed stage label.
     """
 
     guard = FailClosedNetworkGuard()
@@ -2428,7 +3157,7 @@ def run_rollback_reader(db_path_argument: str, secret: str) -> int:
         if name in os.environ
     }
     meta = {
-        "role": "rollback-reader",
+        "role": role,
         "cwd_isolated": bool(redirected)
         and os.path.normcase(os.getcwd()) in redirected,
         "inherited_env_names": inherited_names,
@@ -2457,11 +3186,12 @@ def run_rollback_reader(db_path_argument: str, secret: str) -> int:
             }
         finally:
             connection.close()
-        if len(rows) != 2:
+        if len(rows) != expected_flow_run_rows:
             raise ValueError(
-                f"expected exactly two flow runs; found {len(rows)}"
+                f"expected exactly {expected_flow_run_rows} flow runs;"
+                f" found {len(rows)}"
             )
-        if counts != {"flow_run": 2, "task_run": 0}:
+        if counts != {"flow_run": expected_flow_run_rows, "task_run": 0}:
             raise ValueError(f"unexpected store counts: {counts!r}")
         parsed: list[dict] = []
         for (
@@ -2525,15 +3255,47 @@ def run_rollback_reader(db_path_argument: str, secret: str) -> int:
         # exception class only — never a traceback, exception message,
         # environment value, path, or business payload.
         meta["error"] = {
-            "stage": "rollback-reader-read",
+            "stage": stage_label,
             "exception_class": type(exception).__name__,
         }
         exit_code = 1
     meta["network_clean"] = not guard.violations
-    _emit(ROLLBACK_READER_META_MARK, meta, secret)
+    _emit(meta_mark, meta, secret)
     if record is not None:
-        _emit(ROLLBACK_READER_RESULT_MARK, record, secret)
+        _emit(result_mark, record, secret)
     return exit_code
+
+
+def run_rollback_reader(db_path_argument: str, secret: str) -> int:
+    """The single bounded read-only rollback reader child (stdlib only)."""
+
+    return _run_safe_output_schedule_reader(
+        db_path_argument,
+        secret,
+        role="rollback-reader",
+        meta_mark=ROLLBACK_READER_META_MARK,
+        result_mark=ROLLBACK_READER_RESULT_MARK,
+        expected_flow_run_rows=2,
+        stage_label="rollback-reader-read",
+    )
+
+
+def run_stop_resume_reader(db_path_argument: str, secret: str) -> int:
+    """The single bounded read-only stop-and-resume reader child (stdlib).
+
+    The exact reader discipline of the rollback reader for the
+    V3-07B scenario's exactly one expected schedule-attributed row.
+    """
+
+    return _run_safe_output_schedule_reader(
+        db_path_argument,
+        secret,
+        role="stop-resume-reader",
+        meta_mark=STOP_RESUME_READER_META_MARK,
+        result_mark=STOP_RESUME_READER_RESULT_MARK,
+        expected_flow_run_rows=1,
+        stage_label="stop-resume-reader-read",
+    )
 
 
 def main(argv: list[str]) -> int:
@@ -2545,9 +3307,14 @@ def main(argv: list[str]) -> int:
         return run_rollback_probe(argv[2], argv[3])
     if len(argv) >= 4 and argv[1] == "reader-rollback":
         return run_rollback_reader(argv[2], argv[3])
+    if len(argv) >= 4 and argv[1] == "stop-resume":
+        return run_stop_resume_probe(argv[2], argv[3])
+    if len(argv) >= 4 and argv[1] == "reader-stop-resume":
+        return run_stop_resume_reader(argv[2], argv[3])
     print(
         "usage: v3_05e3_prefect_scheduler_probe.py"
         " probe|reader|rollback|reader-rollback"
+        "|stop-resume|reader-stop-resume"
         " <argument> <secret>",
         file=sys.stderr,
     )
