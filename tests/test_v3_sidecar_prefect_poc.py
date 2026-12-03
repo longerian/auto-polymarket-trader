@@ -10765,6 +10765,134 @@ _V3_05G_COMPLETED_STATE_NAME = "Completed"
 _V3_05G_RESTART_FLOW_RUN_COUNT = 1
 _V3_05G_RESTART_TASK_RUN_COUNT = 1
 
+#: The one V3-07E held-aside SQLite scratch-backup filename, always
+#: inside the SAME test-owned 05G restart temporary state root as the
+#: source store — a plain scratch history file that is never configured
+#: as a Prefect home/database and never opened by any worker, runner,
+#: or service (ADR: docs/architecture/
+#: 2026-12-03-v3-07e-prefect-restored-state-divergence-fixture-adr.md).
+_V3_07E_SCRATCH_DB_FILE_NAME = "v3-07e-restart-scratch-backup.db"
+
+
+def _v3_07e_snapshot(database: Path) -> dict:
+    """``PRAGMA quick_check`` rows plus a complete read-only snapshot.
+
+    One always-closed read-only URI connection reads the quick_check
+    result, exact five-table counts, and every complete schedule and
+    flow-run row (column-name dicts), so whole-snapshot equality
+    between two stores proves full persisted-row parity; any sqlite
+    failure is one fixed label.
+    """
+    try:
+        connection = sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)
+        try:
+
+            def rows(table: str) -> tuple:
+                columns = [
+                    row[1]
+                    for row in connection.execute(
+                        f"PRAGMA table_info({table})"
+                    )
+                ]
+                return tuple(
+                    dict(zip(columns, row, strict=True))
+                    for row in connection.execute(
+                        f"SELECT * FROM {table} ORDER BY id"
+                    )
+                )
+
+            snapshot = {
+                "quick_check": tuple(
+                    row[0]
+                    for row in connection.execute("PRAGMA quick_check")
+                ),
+                "counts": {
+                    table: connection.execute(
+                        f"SELECT COUNT(*) FROM {table}"
+                    ).fetchone()[0]
+                    for table in (
+                        "flow",
+                        "flow_run",
+                        "task_run",
+                        "deployment",
+                        "deployment_schedule",
+                    )
+                },
+                "schedules": rows("deployment_schedule"),
+                "flow_runs": rows("flow_run"),
+            }
+        finally:
+            connection.close()
+    except sqlite3.Error:
+        raise AssertionError(
+            "V3-07E read-only store snapshot failed"
+        ) from None
+    return snapshot
+
+
+def _v3_07e_assert_pending_run_snapshot(snapshot: dict, evidence: dict) -> None:
+    """Assert one snapshot is the exact phase-A pending-run history.
+
+    One fixed-label boolean binds the pending counts (zero task runs)
+    and every schedule/flow-run field below to the phase-A fixture
+    ``evidence`` (deployment/schedule/run IDs and the expected UTC
+    time); only fixed labels reach pytest, and any unparseable JSON
+    or ISO-8601 column fails first on its own fixed label.
+    """
+
+    def as_object(value: object) -> object:
+        try:
+            return json.loads(value) if isinstance(value, str) else value
+        except ValueError:
+            raise AssertionError(
+                "V3-07E snapshot JSON column was not parseable"
+            ) from None
+
+    def iso_utc(value: object) -> datetime:
+        try:
+            parsed = datetime.fromisoformat(str(value))
+        except ValueError:
+            raise AssertionError(
+                "V3-07E snapshot time was not ISO-8601 text"
+            ) from None
+        if parsed.tzinfo is None:
+            return parsed.replace(tzinfo=UTC)
+        return parsed.astimezone(UTC)
+
+    schedule_row = snapshot["schedules"][0]
+    run_row = snapshot["flow_runs"][0]
+    schedule = as_object(schedule_row.get("schedule"))
+    origin = as_object(run_row.get("created_by"))
+    pending_shape_ok = (
+        isinstance(schedule, dict)
+        and isinstance(origin, dict)
+        and snapshot["counts"]
+        == {
+            "flow": 1,
+            "flow_run": 1,
+            "task_run": 0,
+            "deployment": 1,
+            "deployment_schedule": 1,
+        }
+        and str(schedule_row.get("id")) == evidence["schedule_id"]
+        and str(schedule_row.get("deployment_id"))
+        == evidence["deployment_id"]
+        and schedule_row.get("active") in (True, 1)
+        and schedule.get("cron") == _V3_05F_CRON
+        and schedule.get("timezone") == _V3_05F_TIMEZONE
+        and str(run_row.get("id")) == evidence["flow_run_id"]
+        and str(run_row.get("deployment_id")) == evidence["deployment_id"]
+        and str(run_row.get("state_type")) == "SCHEDULED"
+        and run_row.get("auto_scheduled") in (True, 1)
+        and origin.get("type") == "SCHEDULE"
+        and str(origin.get("id")) == evidence["schedule_id"]
+        and iso_utc(run_row.get("expected_start_time"))
+        == iso_utc(evidence["scheduled_time_utc"])
+    )
+    assert pending_shape_ok, (
+        "V3-07E snapshot did not match the phase-A pending history"
+    )
+
 
 def _run_v3_05g_restart_before_claim_scenario(
     *,
@@ -10807,6 +10935,24 @@ def _run_v3_05g_restart_before_claim_scenario(
     the scenario. The domain/checkpoint/semantic snapshots are taken
     once before phase A and compared once after the final reader, so
     they are proven unchanged across BOTH process phases.
+
+    V3-07E adds one held-aside scratch-history observation inside this
+    same scenario (ADR:
+    docs/architecture/2026-12-03-v3-07e-prefect-restored-state-
+    divergence-fixture-adr.md): strictly between the phase-A reader's
+    full exit and the phase-B spawn, one SQLite online-backup copy of
+    the exact test-owned source is taken into a new scratch database
+    inside the same temporary state root, verified read-only (quick_
+    check, exact table counts, complete schedule/flow-run row parity,
+    the phase-A run ID still SCHEDULED with its UTC time, scheduler
+    origin, and zero task runs) with the source proven unchanged, and
+    every added connection closed before phase B. After the unchanged
+    phase B and the final reader fully exit, a fresh read-only scratch
+    connection proves the same complete pre-consumption snapshot is
+    still there — the historical divergence against the source's
+    already-asserted COMPLETED/one-task state. The scratch is never
+    configured or opened through Prefect and is never restored,
+    replayed, or executed; no recovery claim is made.
     """
 
     occurrence = _occurrence()
@@ -11067,6 +11213,64 @@ def _run_v3_05g_restart_before_claim_scenario(
         if event == "bind":
             assert record["pid"] == phase_a_pid, record
             assert _v3_05f_is_loopback_host(record["host"]), record
+
+    # ---------------- V3-07E held-aside scratch checkpoint --------------
+    # The one quiescent moment — phase A, its reader, and every guarded
+    # descendant fully exited above; phase B is not spawned yet (ADR:
+    # docs/architecture/2026-12-03-v3-07e-prefect-restored-state-
+    # divergence-fixture-adr.md). One SQLite online backup of the exact
+    # test-owned source into a NEW scratch database inside this same
+    # temporary state root: never a file copy, never a Prefect
+    # home/database, never opened by a worker or runner, and never
+    # restored or replayed. Every added connection is closed before
+    # the unchanged phase B below, which still binds to this same
+    # source path and root.
+    pending_evidence = {
+        "deployment_id": phase_a_deployment_id,
+        "schedule_id": phase_a_payload["fixture_ids"]["schedule_id"],
+        "flow_run_id": scheduled_run_id,
+        "scheduled_time_utc": scheduled_run["scheduled_time_utc"],
+    }
+    scratch_path = state_root / _V3_07E_SCRATCH_DB_FILE_NAME
+    source_snapshot = _v3_07e_snapshot(db_path)
+    _v3_07e_assert_pending_run_snapshot(source_snapshot, pending_evidence)
+    try:
+        source_connection = sqlite3.connect(
+            db_path.as_uri() + "?mode=ro", uri=True
+        )
+        try:
+            scratch_writer = sqlite3.connect(scratch_path)
+            try:
+                source_connection.backup(scratch_writer)
+            finally:
+                scratch_writer.close()
+        finally:
+            source_connection.close()
+    except sqlite3.Error:
+        raise AssertionError(
+            "V3-07E online backup into the scratch database failed"
+        ) from None
+    assert scratch_path.is_file(), "V3-07E scratch backup was not created"
+    try:
+        scratch_is_distinct = not os.path.samefile(db_path, scratch_path)
+    except OSError:
+        raise AssertionError(
+            "V3-07E scratch and source identity could not be compared"
+        ) from None
+    assert scratch_is_distinct, (
+        "V3-07E scratch and source were the same file"
+    )
+    scratch_snapshot = _v3_07e_snapshot(scratch_path)
+    assert scratch_snapshot["quick_check"] == ("ok",), (
+        "V3-07E scratch quick_check failed"
+    )
+    _v3_07e_assert_pending_run_snapshot(scratch_snapshot, pending_evidence)
+    assert scratch_snapshot == source_snapshot, (
+        "V3-07E source and scratch snapshots differed"
+    )
+    assert _v3_07e_snapshot(db_path) == source_snapshot, (
+        "V3-07E backup or verification changed the source store"
+    )
 
     # ------------------------- phase B ---------------------------------
     # Only now — with phase A's whole owned tree proven gone — does
@@ -11437,6 +11641,24 @@ def _run_v3_05g_restart_before_claim_scenario(
     ]
     assert final_unexpected_opens == [], final_unexpected_opens
 
+    # ------------------ V3-07E scratch checkpoint (after) --------------
+    # Phase B, its teardown, and the final reader fully exited above,
+    # and the source's terminal COMPLETED/one-task state is already
+    # asserted by the unchanged final-reader evidence. One fresh
+    # read-only re-read of ONLY the held-aside scratch proves the
+    # historical divergence: the complete pre-consumption snapshot —
+    # the same run ID still SCHEDULED with its schedule origin and
+    # expected UTC time, zero task runs — still intact and
+    # quick_check-clean. Nothing is restored, replayed, or recovered.
+    scratch_after = _v3_07e_snapshot(scratch_path)
+    assert scratch_after["quick_check"] == ("ok",), (
+        "V3-07E scratch quick_check failed after source consumption"
+    )
+    _v3_07e_assert_pending_run_snapshot(scratch_after, pending_evidence)
+    assert scratch_after == scratch_snapshot, (
+        "V3-07E scratch history changed across the source consumption"
+    )
+
     # Cross-layer invariance across BOTH process phases: the fixture
     # DomainJob and checkpoint prefix are value-equal, the whole
     # fixture occurrence and its continuation projection are
@@ -11513,6 +11735,10 @@ def test_scheduled_execution_restart_before_claim_consumes_one_persisted_run(
     # safe reader gained exactly the one additive fixed ``Scheduled``
     # state name for the phase-A observation, and no message,
     # payload, log, parameter, or result surface was added anywhere.
+    # V3-07E adds only the parent-side held-aside scratch checkpoint
+    # between the two phases and after the final reader (see the
+    # scenario helper's docstring); no child program, runner, guard,
+    # or phase behavior changed for it.
     # Nothing here creates, validates, promotes, or infers a
     # DailyReviewSidecarSemanticOutcome or GREEN claim.
     if sys.platform != "linux":
