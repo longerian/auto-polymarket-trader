@@ -1,6 +1,6 @@
 # V3-07E — Prefect restored-state divergence fixture
 
-**Status:** Codex implementation boundary frozen; Claude Code implementation pending.
+**Status:** Codex implementation boundary frozen; Claude Code implementation complete; independent exact-SHA review pending.
 
 **Disposition:** `FIXTURE`. This additive scenario extends the already-covered V3-05G Linux restart-before-claim case with one SQLite scratch-history observation. It is evidence for #143 isolation/rollback planning and #181 L-016 only. It does not complete L-014 or formal V3-09A/B.
 
@@ -65,7 +65,7 @@ A fresh task-specific Ubuntu 24.04 venv used Python 3.12, Prefect 3.8.8, FastAPI
 
 - Existing 05G `test_scheduled_execution_restart_before_claim_consumes_one_persisted_run`: passed.
 - Existing 07D `test_prefect_operational_store_online_backup_restores_to_independent_scratch`: passed.
-- Combined targeted pytest call: **2 passed in 35.62 seconds**.
+- Initial combined targeted pytest call: **2 passed in 35.62 seconds**. After the independent review corrections below, both targeted cases were rerun on the corrected code: **2 passed in 72.57 seconds**.
 - Target-file Ruff, Python compilation, and `git diff --check`: passed.
 
 No local full suite or other test entry was run. Independent exact-SHA Codex review, commit, push, PR, and exact-head Linux CI remain open.

@@ -10856,8 +10856,8 @@ def _v3_07e_assert_pending_run_snapshot(snapshot: dict, evidence: dict) -> None:
                 "V3-07E snapshot time was not ISO-8601 text"
             ) from None
         if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=UTC)
-        return parsed
+            return parsed.replace(tzinfo=UTC)
+        return parsed.astimezone(UTC)
 
     schedule_row = snapshot["schedules"][0]
     run_row = snapshot["flow_runs"][0]
