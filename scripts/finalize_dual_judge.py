@@ -589,11 +589,17 @@ def build_delivery_manifest(bundle: dict[str, Any]) -> dict[str, Any]:
         # line sections are lists. Normalize both to a list of strings.
         lines = [raw] if isinstance(raw, str) else list(raw)
         for i, text in enumerate(lines):
+            normalized = str(text).replace("️", "")
             authorized.append({
                 "kind": kind,
                 "index": i,
                 "sha256": hashlib.sha256(
                     str(text).encode("utf-8")
+                ).hexdigest(),
+                # FE0F-stripped digest: display-equivalence fallback for the
+                # respawn path (2026-12-03 incident, see gate_delivery.py).
+                "normalized_sha256": hashlib.sha256(
+                    normalized.encode("utf-8")
                 ).hexdigest(),
             })
     return {

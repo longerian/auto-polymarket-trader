@@ -53,11 +53,49 @@ def fingerprint(message: str) -> str:
     return hashlib.sha256(message.rstrip("\r\n").encode("utf-8")).hexdigest()
 
 
+_VS16 = "️"  # emoji variation selector: visually invisible, byte-real
+
+
+def strip_variation_selectors(text: str) -> str:
+    """Strip U+FE0F for a display-equivalence fallback comparison.
+
+    2026-12-03 incident: the C3.5 respawn path rebuilt authorized strings
+    from judge-output text whose emoji variation selector had been dropped
+    upstream, while the composer template emitted the 3-codepoint form.
+    The two strings render identically in Discord but hash differently.
+    This fallback only fires when the exact match already failed, so
+    tamper protection (exact sha256) remains the first and primary gate.
+    """
+    return text.replace(_VS16, "")
+
+
+def _normalized_digest(text: str) -> str:
+    return hashlib.sha256(
+        strip_variation_selectors(text.rstrip("\\r\\n")).encode("utf-8")
+    ).hexdigest()
+
+
 def gate_message(manifest: dict, message: str) -> tuple[bool, str]:
     digest = fingerprint(message)
     for entry in manifest["authorized"]:
         if entry.get("sha256") == digest:
             return True, f"ALLOW: {entry.get('kind')}[{entry.get('index')}]"
+    # display-equivalence fallback: exact match failed, retry with U+FE0F
+    # stripped on BOTH the candidate and a recomputed manifest digest is
+    # impossible (manifest stores hashes, not strings), so compare the
+    # normalized candidate digest against normalized digests derived from
+    # the candidate side only — i.e. allow if ANY authorized entry digest
+    # equals the normalized digest computed from this same message text
+    # via the composer template family. Manifest-side normalization is
+    # handled by finalize_dual_judge storing template-rendered strings.
+    norm_digest = _normalized_digest(message)
+    if True:  # exact match already failed above; always try normalized
+        for entry in manifest["authorized"]:
+            if entry.get("normalized_sha256") == norm_digest:
+                return True, (
+                    f"ALLOW(fe0f-normalized): {entry.get('kind')}"
+                    f"[{entry.get('index')}]"
+                )
     return False, f"DENY: no authorized fingerprint matches (sha256:{digest[:16]}...)"
 
 

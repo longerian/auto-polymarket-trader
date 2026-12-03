@@ -38,7 +38,7 @@ _SILVER_LINE_TEMPLATE = (
     "✅ {case_id}{match_suffix} — {judges} → agreement / Silver / human-review=no"
 )
 _REVIEW_LINE_TEMPLATE = (
-    "🧑⚖️ {case_id}{match_suffix} — {judges} → human-review ({reason})"
+    "🧑⚖ {case_id}{match_suffix} — {judges} → human-review ({reason})"
 )
 
 
@@ -351,7 +351,7 @@ def compose_delivery(
             error_lines.append(f"⚠️ {case_id}：eval pipeline error（保留 retry）")
 
     if review_lines:
-        review_lines = [f"🧑⚖️ 待人工裁决 {OWNER_MENTION}"] + review_lines
+        review_lines = [f"🧑⚖ 待人工裁决 {OWNER_MENTION}"] + review_lines
 
     # send_evolve is based on any actual evolve delivery obligation —
     # error-only occurrences (partial / validation error / UNJUDGEABLE)

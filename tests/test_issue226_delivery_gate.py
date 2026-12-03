@@ -216,3 +216,38 @@ def test_finalize_writes_manifest_flag_and_default() -> None:
     assert "--delivery-manifest" in src
     assert "delivery-manifest.json" in src
     assert "build_delivery_manifest" in src
+
+
+
+# --- FE0F display-equivalence fallback (2026-12-03 incident) ----------------
+
+
+def test_manifest_stores_normalized_digest() -> None:
+    from scripts.finalize_dual_judge import build_delivery_manifest
+
+    manifest = build_delivery_manifest(_fake_bundle())
+    review_entry = next(
+        e for e in manifest["authorized"] if e["kind"] == "evolve_review_lines"
+    )
+    import hashlib
+    line = _fake_bundle()["evolve_review_lines"][0]
+    expected = hashlib.sha256(
+        line.replace("\ufe0f", "").encode("utf-8")
+    ).hexdigest()
+    assert review_entry["normalized_sha256"] == expected
+
+
+def test_gate_allows_fe0f_variant_of_authorized_string(tmp_path: Path) -> None:
+    manifest = _write_manifest(tmp_path)
+    variant = _fake_bundle()["evolve_review_lines"][0].replace("\ufe0f", "")
+    assert _run_gate(manifest, variant, tmp_path) == 0
+
+
+def test_gate_still_denies_content_changes_with_fe0f_stripped(
+    tmp_path: Path,
+) -> None:
+    manifest = _write_manifest(tmp_path)
+    tampered = _fake_bundle()["evolve_review_lines"][0].replace(
+        "\ufe0f", ""
+    ) + " (edited)"
+    assert _run_gate(manifest, tampered, tmp_path) == 1
