@@ -804,7 +804,7 @@ class DashboardReadStore:
         rows = self.conn.execute(
             "SELECT id, kind, workflow_id, scope_key, scheduled_for,"
             " started_at, completed_at, status, failure_count, claim_count,"
-            " finding_json"
+            " claimed_at, finding_json"
             " FROM automation_runs" + where
             + " ORDER BY scheduled_for DESC, id DESC LIMIT ? OFFSET ?",
             (*params, int(limit), int(offset)),
@@ -849,6 +849,12 @@ class DashboardReadStore:
             if started is not None and completed is not None
             else None
         )
+        # i556: ledger writes started_at == completed_at (completion-time
+        # bookkeeping); derive true wall duration from claimed_at.
+        if elapsed is not None and elapsed <= 0:
+            claimed = _optional_time(row["claimed_at"])
+            if claimed is not None and completed is not None:
+                elapsed = (completed - claimed).total_seconds()
         return AutomationTimelineRowView(
             id=str(row["id"]),
             kind=str(row["kind"]),
