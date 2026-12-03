@@ -174,7 +174,8 @@ let predictionLeagueFilter = null; // 联赛下钻过滤（null = 全部）
 // #588-P3: TDZ 声明提前（system 页冷启动直链曾 ReferenceError）
 let systemPageState = { kind: "", status: "", offset: 0, limit: 50 };
 let systemPageTab = "jobs";
-let cronJobReceiptsState = { offset: 0 }; // i556-systabs: runs | delegations | jobs | manifest
+let cronJobReceiptsState = { offset: 0 };
+let delegationsPageState = { offset: 0, limit: 50 }; // i556-systabs: runs | delegations | jobs | manifest
 let _sysDrawerEl = null;
 function _openSysDrawer(titleText, bodyNode) {
   let drawer = document.getElementById("sys-drawer");
@@ -241,7 +242,6 @@ function _showAutomationRunDetail(row) {
   }
   _openSysDrawer("automation run detail", wrap);
 }
-let delegationsPageState = { offset: 0, limit: 50 };
 
 const AUTOMATION_STATUS_COPY = {
   scheduled: "已排期",
@@ -3981,7 +3981,7 @@ async function renderSystemAutomation() {
     updateOperationsStrip({ ...data, freshness: "fresh", next_automation_at: null });
 
     const [delegations, cron, diagnosticsData, gatewayCron] = await Promise.all([
-      api("/api/delegations?limit=50", activeRequest.signal).catch(() => null),
+      api("/api/delegations?limit=50&offset=" + String(delegationsPageState.offset), activeRequest.signal).catch(() => null),
       api("/api/cron", activeRequest.signal).catch(() => null),
       api("/api/diagnostics", activeRequest.signal).catch(() => null),
       api("/api/cron-gateway?limit=30", activeRequest.signal).catch(() => null),
@@ -4194,6 +4194,18 @@ async function renderSystemAutomation() {
                 "模型调用轨迹表",
               )
             : emptyState("暂无委派记录", "delegations JSONL 为空或缺失。", { code: "DELEGATE / EMPTY" }),
+          (rows.length
+            ? node("div", {
+                className: "command-toolbar",
+                children: [
+                  node("button", { className: "command-action", text: "上一页",
+                    attrs: { type: "button", disabled: delegationsPageState.offset <= 0 ? "" : undefined } }),
+                  node("p", { text: (Math.floor(delegationsPageState.offset / delegationsPageState.limit) + 1) + " / " + Math.max(1, Math.ceil((delegations.total_delegations || 0) / delegationsPageState.limit)) + " 页（" + (delegations.total_delegations || 0).toLocaleString() + " 条）" }),
+                  node("button", { className: "command-action", text: "下一页",
+                    attrs: { type: "button", disabled: delegationsPageState.offset + delegationsPageState.limit >= (delegations.total_delegations || 0) ? "" : undefined } }),
+                ],
+              })
+            : null),
           (delegations.by_model_pair || []).length
             ? dataTable(
                 [
@@ -4362,6 +4374,20 @@ async function renderSystemAutomation() {
     }
 
 
+    // i556: delegations pager
+    {
+      const dBtns = [...app.querySelectorAll(".command-action")].filter((b) => b.textContent === "上一页" || b.textContent === "下一页");
+      const dPrev = dBtns.find((b) => b.textContent === "上一页");
+      const dNext = dBtns.find((b) => b.textContent === "下一页");
+      if (dPrev) dPrev.addEventListener("click", () => {
+        delegationsPageState.offset = Math.max(0, delegationsPageState.offset - delegationsPageState.limit);
+        renderSystemAutomation();
+      });
+      if (dNext) dNext.addEventListener("click", () => {
+        delegationsPageState.offset += delegationsPageState.limit;
+        renderSystemAutomation();
+      });
+    }
     // i556-sysdetail: gateway cron rows clickable -> full page
     if (gatewayCron && gatewayCron.available) {
       for (const t of app.querySelectorAll("table")) {
