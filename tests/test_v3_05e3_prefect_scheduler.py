@@ -126,6 +126,44 @@ bounded cycles — never cancellation of existing scheduled or running
 tasks, replay, backfill, production recovery, sidecar migration or
 rollout, or any cadence, readiness, or semantic claim. The existing
 05E3 and V3-07A scenarios above are preserved unchanged.
+
+The module additionally carries the separate V3-07C fixture-only
+api-boundary scenario of
+``docs/architecture/2026-12-03-v3-07c-sidecar-schedule-api-boundary-fixture-adr.md``
+(``test_pinned_api_handler_schedule_update_deletes_only_eligible_future_auto_runs``):
+a fourth scenario that runs a NEW independent test-owned probe
+(``tests/v3_07c_sidecar_schedule_api_boundary_probe.py`` — the frozen
+05E3/07A/07B helper is untouched and its capabilities never broadened;
+the new child loads it from its exact source path only to reuse its
+intact process protections verbatim) under the same safe-output mode
+and the same parent guards. The new child builds the smallest
+complete synthetic fixture — one flow, one target deployment carrying
+the named schedule plus one second schedule, one other deployment
+with its own schedule, and six explicit synthetic flow-run rows with
+explicit far-future/far-past UTC timestamps — then calls the genuine
+in-process API handler
+``prefect.server.api.deployments.update_deployment_schedule`` exactly
+ONCE with one typed ``DeploymentScheduleUpdate(active=False)`` action
+on a fresh temporary SQLite Prefect DB interface (no HTTP, ASGI,
+TestClient, or server; no scheduler, Docket, or Worker of any kind;
+no clock faking or sleeps). The handler's OWN cleanup call performs
+the deletion; the probe and test never call a deletion entry point or
+issue DELETE SQL, and the measured predicate is
+deployment-scoped — the named schedule's own future auto-scheduled
+run AND the second schedule's equivalent run are both deleted, while
+the same deployment's manual future row, past auto row, and
+AwaitingConcurrencySlot control row survive byte-identically and the
+other deployment's eligible row is protected. The typed action's
+``active`` commits on the exact named schedule only. A mismatched
+deployment/schedule negative boundary is deliberately omitted (it
+would need a second handler invocation); three independent observers
+(probe child, fresh stdlib read-only reader child, and this parent)
+agree on the endpoint state. Its claim discipline is the same: only
+that handler-only cleanup observation in this bounded fixture — never
+cancellation of already-running work, recovery, D2 dispatch, C6A,
+production switching, migration, or any cadence, readiness, or
+semantic claim. The existing 05E3, V3-07A, and V3-07B scenarios and
+their assertions are preserved unchanged.
 """
 
 import sys
@@ -187,6 +225,14 @@ PROBE_RESULT_MARK = "V3-05E3-PROBE "
 ROLLBACK_PROBE_RESULT_MARK = "V3-07A-ROLLBACK-PROBE "
 #: The result mark of the separate V3-07B stop-and-resume probe child.
 STOP_RESUME_PROBE_RESULT_MARK = "V3-07B-STOP-RESUME-PROBE "
+#: The exact source path of the separate V3-07C independent probe (a
+#: NEW test-owned child program; the frozen 05E3/07A/07B helper above
+#: is never edited and its capabilities are never broadened).
+API_BOUNDARY_PROBE_PATH = (
+    PROJECT_ROOT / "tests" / "v3_07c_sidecar_schedule_api_boundary_probe.py"
+)
+#: The result mark of the separate V3-07C api-boundary probe child.
+API_BOUNDARY_PROBE_RESULT_MARK = "V3-07C-API-BOUNDARY-PROBE "
 
 #: The caller's cwd at module import: every child owns its own cwd, so
 #: no boundary here can leave the process running from the temp root.
@@ -251,6 +297,13 @@ _STOP_RESUME_CHILD_DEADLINE_SECONDS = 420.0
 #: The temporary-root directory name of the V3-07B stop-and-resume
 #: scenario.
 _STOP_RESUME_STATE_ROOT_DIR_NAME = "v3-07b-stop-resume-probe-root"
+#: The bounded monotonic deadline of the V3-07C api-boundary probe
+#: child: the same import/migration/reader budget as the 05E3 probe
+#: plus the single handler call (this scenario runs no worker window
+#: at all — no scheduler, Docket, or Worker of any kind).
+_API_BOUNDARY_CHILD_DEADLINE_SECONDS = 300.0
+#: The temporary-root directory name of the V3-07C scenario.
+_API_BOUNDARY_STATE_ROOT_DIR_NAME = "v3-07c-api-boundary-probe-root"
 _CLEANUP_RETRY_SECONDS = 10.0
 #: The bounded second-chance reap window after killing the exact probe
 #: handle on the timeout path — cleanup waits are never unbounded.
@@ -1015,6 +1068,156 @@ def _parse_stop_resume_payload(
     )
 
 
+def _api_boundary_child_failure_report(returncode: int) -> str:
+    """Safe V3-07C failure report: return code and fixed text only.
+
+    The api-boundary scenario's failure reporting carries the exact
+    safe-output discipline of the rollback and stop-and-resume
+    reports: never the child's raw stdout/stderr, a traceback, an
+    exception message, an environment value, a filesystem path, a
+    business payload, or logs — only the exact return code (with its
+    signal note, for a killed or natively crashed child that can emit
+    no result line) and this fixed text. Any in-child failure detail
+    is carried by the child's own safe error record: its fixed stage
+    label and exception class.
+    """
+
+    if returncode < 0:
+        code_note = (
+            f"returncode={returncode} "
+            f"(terminated by signal {-returncode}: killed or native "
+            "crash, so no Python traceback can exist for it)"
+        )
+    else:
+        code_note = f"returncode={returncode} (exit with no result line)"
+    return (
+        "V3-07C api-boundary probe child failure: "
+        + code_note
+        + "; the child's safe error record carries only its fixed "
+        "stage label and exception class"
+    )
+
+
+def _parse_api_boundary_payload(
+    stdout: str, failure_context: str
+) -> dict:
+    for line in stdout.splitlines():
+        if line.startswith(API_BOUNDARY_PROBE_RESULT_MARK):
+            return json.loads(line[len(API_BOUNDARY_PROBE_RESULT_MARK):])
+    raise AssertionError(
+        "missing V3-07C-API-BOUNDARY-PROBE result line in child output; "
+        + failure_context
+    )
+
+
+def _load_api_boundary_probe():
+    """Load the separate V3-07C independent probe from its exact file.
+
+    The probe module's top level imports only the standard library and
+    performs no side effect (proven by a static test below), so loading
+    it here imports no Prefect and no ``trader`` package — the parent
+    uses it only for the frozen-constant drift checks and fixture
+    values.
+    """
+
+    spec = importlib.util.spec_from_file_location(
+        "v3_07c_sidecar_schedule_api_boundary_probe",
+        API_BOUNDARY_PROBE_PATH,
+    )
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _read_only_07c_flow_runs(db_path: Path) -> list[dict]:
+    """Independent parent-side read of the surviving 07C flow-run rows.
+
+    Reads the persisted rows directly through a read-only SQLite URI
+    with exactly the probe's fixed allow-listed field set and the same
+    normalization rules (synthetic identifiers, schedule attribution
+    origin fields, state type and name, run count, auto-scheduling,
+    and the UTC scheduled timestamp), in the same deterministic order.
+    """
+
+    connection = sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)
+    try:
+        rows = connection.execute(
+            "SELECT id, deployment_id, state_type, state_name,"
+            " run_count, auto_scheduled, next_scheduled_start_time,"
+            " created_by FROM flow_run"
+        ).fetchall()
+    finally:
+        connection.close()
+    assert len(rows) == 4, f"expected exactly four flow_run rows: {rows!r}"
+    records: list[dict] = []
+    for (
+        flow_run_id,
+        deployment_id,
+        state_type,
+        state_name,
+        run_count,
+        auto_scheduled,
+        next_scheduled_start,
+        created_by_text,
+    ) in rows:
+        created_by_raw = (
+            json.loads(created_by_text)
+            if isinstance(created_by_text, str)
+            else created_by_text
+        )
+        created_by_type = (
+            None if created_by_raw is None else created_by_raw.get("type")
+        )
+        created_by_id = (
+            None if created_by_raw is None else created_by_raw.get("id")
+        )
+        scheduled = datetime.fromisoformat(str(next_scheduled_start))
+        if scheduled.utcoffset() is None:
+            scheduled = scheduled.replace(tzinfo=UTC)
+        else:
+            scheduled = scheduled.astimezone(UTC)
+        records.append(
+            {
+                "flow_run_id": str(flow_run_id),
+                "deployment_id": str(deployment_id),
+                "schedule_id": (
+                    None if created_by_id is None else str(created_by_id)
+                ),
+                "created_by_type": created_by_type,
+                "state_type": str(state_type),
+                "state_name": (
+                    None if state_name is None else str(state_name)
+                ),
+                "run_count": int(run_count),
+                "auto_scheduled": bool(auto_scheduled),
+                "next_scheduled_start_time_utc": scheduled.isoformat(),
+            }
+        )
+    return sorted(
+        records,
+        key=lambda record: (
+            record["next_scheduled_start_time_utc"],
+            record["flow_run_id"],
+        ),
+    )
+
+
+def _read_only_07c_schedule_flags(db_path: Path) -> dict[str, bool]:
+    """Independent parent-side read of the three 07C schedule flags."""
+
+    connection = sqlite3.connect(db_path.as_uri() + "?mode=ro", uri=True)
+    try:
+        rows = connection.execute(
+            "SELECT id, active FROM deployment_schedule"
+        ).fetchall()
+    finally:
+        connection.close()
+    flags = {str(schedule_id): bool(active) for schedule_id, active in rows}
+    assert len(flags) == 3, f"expected exactly three schedules: {flags!r}"
+    return flags
+
+
 def _load_probe_helper():
     """Load the test-only harness from its exact source file.
 
@@ -1490,6 +1693,194 @@ def test_probe_helper_freezes_the_expected_stop_resume_constants() -> None:
         "scheduled_time_utc",
     )
     assert helper.ROLLBACK_READER_COUNT_FIELDS == ("flow_run", "task_run")
+
+
+def test_api_boundary_probe_imports_stdlib_only_and_only_handler_module() -> None:
+    # The independent V3-07C probe may import Prefect (including its
+    # ONE intended API module) ONLY inside function bodies — never at
+    # module level, so the parent can load it for pure checks without
+    # a Prefect import and the child applies its boundary before the
+    # first Prefect import. The module-level imports must be standard
+    # library only, the ONLY ``prefect.server.api`` module imported
+    # anywhere in the source is exactly the intended handler module
+    # ``prefect.server.api.deployments`` (never ``prefect.server.api``
+    # itself, any other API module, or the serving surfaces), and the
+    # ``trader`` package is never imported at all.
+    source = API_BOUNDARY_PROBE_PATH.read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=API_BOUNDARY_PROBE_PATH.name)
+
+    def _import_names(node: ast.AST) -> list[str]:
+        if isinstance(node, ast.Import):
+            return [alias.name for alias in node.names]
+        if isinstance(node, ast.ImportFrom):
+            return [node.module or ""]
+        return []
+
+    api_imports: set[str] = set()
+    non_deferred_imports: list[str] = []
+
+    def _visit(node: ast.AST, inside_function: bool) -> None:
+        for child in ast.iter_child_nodes(node):
+            names = _import_names(child)
+            for name in names:
+                if name == "prefect.server.api" or name.startswith(
+                    "prefect.server.api."
+                ):
+                    api_imports.add(name)
+                assert not (
+                    name == "trader" or name.startswith("trader.")
+                ), name
+            if names and not inside_function:
+                non_deferred_imports.extend(names)
+            _visit(
+                child,
+                inside_function
+                or isinstance(
+                    child, (ast.FunctionDef, ast.AsyncFunctionDef)
+                ),
+            )
+
+    _visit(tree, inside_function=False)
+    assert api_imports == {"prefect.server.api.deployments"}, sorted(
+        api_imports
+    )
+    for name in non_deferred_imports:
+        assert name.split(".")[0] in sys.stdlib_module_names, name
+
+
+def test_api_boundary_probe_calls_handler_once_and_never_deletes() -> None:
+    # Structural guard for the V3-07C single-invocation and
+    # handler-only-deletion rule: exactly ONE call site of the pinned
+    # API handler function name anywhere in the probe (and the probe
+    # never imports the models layer, so the handler alone can reach
+    # the update), and no call anywhere may invoke a deletion entry
+    # point (the pinned model layer's ``_delete_scheduled_runs`` and
+    # its wrappers, ``session.delete``, or any ``delete*`` schedule
+    # function), and no SQL the probe executes may carry a DELETE
+    # statement — the read-only readers issue SELECTs only, through
+    # ``mode=ro`` URIs. The handler's own cleanup call performs the
+    # deletion; the probe and this test never do.
+    source = API_BOUNDARY_PROBE_PATH.read_text(encoding="utf-8")
+    tree = ast.parse(source, filename=API_BOUNDARY_PROBE_PATH.name)
+    refused_calls = {
+        "delete",
+        "_delete_scheduled_runs",
+        "delete_deployment_schedule",
+        "delete_schedules_for_deployment",
+    }
+    handler_call_sites = 0
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        if isinstance(node.func, ast.Attribute):
+            callee = node.func.attr
+        elif isinstance(node.func, ast.Name):
+            callee = node.func.id
+        else:
+            continue
+        assert callee not in refused_calls, ast.unparse(node)
+        if callee == "update_deployment_schedule":
+            handler_call_sites += 1
+        if callee == "execute":
+            for argument in node.args:
+                if isinstance(argument, ast.Constant) and isinstance(
+                    argument.value, str
+                ):
+                    assert "delete" not in argument.value.lower(), (
+                        argument.value
+                    )
+    assert handler_call_sites == 1, handler_call_sites
+
+
+def test_api_boundary_probe_freezes_the_expected_api_boundary_constants() -> None:
+    # Drift guard over the frozen V3-07C constants: the three result
+    # marks, the exact handler module/function names, the synthetic
+    # fixture identity (names, slugs, and the frozen UTC cron shape),
+    # all twelve explicit synthetic UUIDs, the explicit far-future and
+    # far-past UTC boundary timestamps, the pinned state-name
+    # spellings, the two store-shape observation points, and the
+    # reader field/count allow-lists.
+    probe = _load_api_boundary_probe()
+    assert probe.API_BOUNDARY_PROBE_RESULT_MARK == (
+        "V3-07C-API-BOUNDARY-PROBE "
+    )
+    assert probe.API_BOUNDARY_READER_RESULT_MARK == (
+        "V3-07C-API-BOUNDARY-READER "
+    )
+    assert probe.API_BOUNDARY_READER_META_MARK == (
+        "V3-07C-API-BOUNDARY-READER-META "
+    )
+    assert probe.HANDLER_MODULE_NAME == "prefect.server.api.deployments"
+    assert probe.HANDLER_FUNCTION_NAME == "update_deployment_schedule"
+    assert probe.FIXTURE_FLOW_NAME == "synthetic-api-boundary-probe-flow-07c"
+    assert probe.TARGET_DEPLOYMENT_NAME == (
+        "synthetic-api-boundary-target-deployment-07c"
+    )
+    assert probe.OTHER_DEPLOYMENT_NAME == (
+        "synthetic-api-boundary-other-deployment-07c"
+    )
+    assert probe.TARGET_NAMED_SCHEDULE_SLUG == (
+        "fixture-api-boundary-named-schedule-07c"
+    )
+    assert probe.TARGET_SECOND_SCHEDULE_SLUG == (
+        "fixture-api-boundary-second-schedule-07c"
+    )
+    assert probe.OTHER_DEPLOYMENT_SCHEDULE_SLUG == (
+        "fixture-api-boundary-other-deployment-schedule-07c"
+    )
+    assert probe.FIXTURE_CRON == "* * * * *"
+    assert probe.FIXTURE_TIMEZONE == "UTC"
+    assert probe.FIXTURE_DAY_OR is True
+    for constant, expected in (
+        ("FLOW_ID", "00000000-0000-4000-8000-0000000007c0"),
+        ("TARGET_DEPLOYMENT_ID", "00000000-0000-4000-8000-0000000007c1"),
+        ("NAMED_SCHEDULE_ID", "00000000-0000-4000-8000-0000000007c2"),
+        ("SECOND_SCHEDULE_ID", "00000000-0000-4000-8000-0000000007c3"),
+        ("OTHER_DEPLOYMENT_ID", "00000000-0000-4000-8000-0000000007c4"),
+        (
+            "OTHER_DEPLOYMENT_SCHEDULE_ID",
+            "00000000-0000-4000-8000-0000000007c5",
+        ),
+        ("RUN_ELIGIBLE_NAMED_ID", "00000000-0000-4000-8000-0000000007d1"),
+        ("RUN_ELIGIBLE_SECOND_ID", "00000000-0000-4000-8000-0000000007d2"),
+        ("RUN_MANUAL_ID", "00000000-0000-4000-8000-0000000007d3"),
+        ("RUN_PAST_ID", "00000000-0000-4000-8000-0000000007d4"),
+        ("RUN_AWAITING_SLOT_ID", "00000000-0000-4000-8000-0000000007d5"),
+        ("RUN_OTHER_DEPLOYMENT_ID", "00000000-0000-4000-8000-0000000007d6"),
+    ):
+        assert str(getattr(probe, constant)) == expected, constant
+    assert probe.FUTURE_RUN_TIME == datetime(2100, 1, 1, tzinfo=UTC)
+    assert probe.PAST_RUN_TIME == datetime(2000, 1, 1, tzinfo=UTC)
+    assert probe.STATE_NAME_SCHEDULED == "Scheduled"
+    assert probe.STATE_NAME_AWAITING_CONCURRENCY_SLOT == (
+        "AwaitingConcurrencySlot"
+    )
+    assert probe.EXPECTED_COUNTS_API_BOUNDARY_FIXTURE == {
+        "flow": 1,
+        "deployment": 2,
+        "deployment_schedule": 3,
+        "flow_run": 6,
+        "task_run": 0,
+    }
+    assert probe.EXPECTED_COUNTS_API_BOUNDARY_AFTER_HANDLER == {
+        "flow": 1,
+        "deployment": 2,
+        "deployment_schedule": 3,
+        "flow_run": 4,
+        "task_run": 0,
+    }
+    assert probe.API_BOUNDARY_READER_ROW_FIELDS == (
+        "flow_run_id",
+        "deployment_id",
+        "schedule_id",
+        "created_by_type",
+        "state_type",
+        "state_name",
+        "run_count",
+        "auto_scheduled",
+        "next_scheduled_start_time_utc",
+    )
+    assert probe.API_BOUNDARY_READER_COUNT_FIELDS == ("flow_run", "task_run")
 
 
 # -- the bounded Linux scenario ------------------------------------------------
@@ -2756,4 +3147,530 @@ def test_pinned_model_schedule_stop_and_resume_same_schedule_id(
     # so a failed assertion can never serialize either absolute path.
     assert (Path.cwd() == _MODULE_IMPORT_CWD) is True, (
         "stop-resume scenario must leave the caller's cwd unchanged"
+    )
+
+
+# -- the separate bounded Linux api-boundary scenario (V3-07C) ------------------
+
+
+@requires_prefect_poc
+def test_pinned_api_handler_schedule_update_deletes_only_eligible_future_auto_runs(
+    tmp_path,
+    external_network_guard,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    # The frozen V3-07C fixture-only api-boundary scenario, as one
+    # isolated two-child proof under the shared safe-output mode: the
+    # NEW independent test-owned probe child (fresh temp root, empty
+    # cwd, scrubbed env, pinned settings, fail-closed network guard —
+    # the exact intact 05E3 process protections, loaded from the
+    # frozen helper's exact source path) builds the smallest complete
+    # synthetic fixture — one flow; one target deployment carrying the
+    # named schedule (initially active) plus one second schedule; one
+    # other deployment with its own schedule; six explicit synthetic
+    # flow-run rows with explicit far-future (2100) and far-past
+    # (2000) UTC timestamps — captures the bounded complete pre-state
+    # over the exact owner scope read-only, then calls the genuine
+    # in-process API handler
+    # prefect.server.api.deployments.update_deployment_schedule exactly
+    # ONCE with one typed DeploymentScheduleUpdate(active=False) action
+    # scoped to the exact synthetic deployment and schedule IDs on the
+    # fresh temporary SQLite DB interface (no HTTP/ASGI/TestClient/
+    # server, no scheduler/Docket/Worker, no task or flow execution,
+    # no clock faking or sleeps). The handler's OWN cleanup call
+    # performs the deletion: the named schedule's future auto-scheduled
+    # SCHEDULED run_count=0 row AND the second schedule's equivalent
+    # row (both of the target deployment) are deleted — the measured
+    # cleanup scope is deployment-wide even though only one schedule
+    # was updated — while the same deployment's hand-created manual
+    # future row, past auto-scheduled row, and AwaitingConcurrencySlot
+    # non-eligible control row survive byte-identically, and the other
+    # deployment's eligible row is fully protected. The typed action's
+    # active commits on the exact named schedule only. The probe never
+    # calls a deletion entry point or issues DELETE SQL (structurally
+    # guarded). A mismatched deployment/schedule negative boundary is
+    # deliberately omitted: it would require a second handler
+    # invocation, and this scenario allows exactly one. Three
+    # independent observers (probe child, fresh stdlib read-only reader
+    # child, and this parent) agree on the endpoint state. Every
+    # assertion carries a path/value-free argument. This
+    # characterization claims only that handler-only cleanup
+    # observation in this bounded fixture — never cancellation of
+    # already-running work, recovery, D2 dispatch, C6A, production
+    # switching, migration, or any cadence, readiness, or semantic
+    # claim.
+    occurrence = _fixture_occurrence()
+    projection = project_daily_review_sidecar_continuation(occurrence)
+    business_before = _business_snapshot(
+        occurrence.parent_job, occurrence.checkpoints
+    )
+    domain_before = (_digest(occurrence), _digest(projection))
+    semantic_before = _semantic_sentinel_snapshot()
+
+    helper = _load_probe_helper()
+    probe = _load_api_boundary_probe()
+    state_root = (tmp_path / _API_BOUNDARY_STATE_ROOT_DIR_NAME).resolve()
+    state_root.mkdir()
+    # Physical store separation, proven pre-launch on resolved paths
+    # only: inside the OS temp directory, outside the checkout —
+    # disjoint from the repo data/ tree and the domain DB without
+    # enumerating, statting, or opening anything inside them. Both
+    # assertion arguments are fixed labels: no path is ever serialized
+    # into a failure message of this scenario.
+    assert state_root.is_relative_to(
+        Path(tempfile.gettempdir()).resolve()
+    ), "api-boundary state root must live inside the OS temp directory"
+    assert not state_root.is_relative_to(
+        PROJECT_ROOT.resolve()
+    ), "api-boundary state root must live outside the checkout"
+    (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+        _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+    )
+    isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+    isolated_cwd.mkdir()
+    reader_cwd = state_root / _READER_CWD_DIR_NAME
+    reader_cwd.mkdir()
+    db_path = state_root / _DB_FILE_NAME
+    expected_env_pins = helper.probe_env_pins(state_root, db_path)
+
+    # The first explicit allowlist boundary of this scenario: the
+    # api-boundary probe child receives only the structural names, with
+    # HOME/TMPDIR redirected to its own temporary root — nothing else
+    # is inherited, and the builder itself refuses any credential-like
+    # entry without ever recording a value.
+    child_environment = helper.minimal_child_environment(
+        home=state_root, tmpdir=state_root
+    )
+    process = subprocess.Popen(
+        [
+            sys.executable,
+            str(API_BOUNDARY_PROBE_PATH),
+            "api-boundary",
+            str(state_root),
+            FIXTURE_SECRET,
+        ],
+        cwd=str(state_root),
+        env=child_environment,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    try:
+        try:
+            stdout, stderr = process.communicate(
+                timeout=_API_BOUNDARY_CHILD_DEADLINE_SECONDS
+            )
+        except subprocess.TimeoutExpired:
+            process.kill()
+            _reap_after_kill(process)
+            pytest.fail(
+                "api-boundary probe child exceeded the bounded "
+                f"{_API_BOUNDARY_CHILD_DEADLINE_SECONDS} s monotonic "
+                f"deadline (reaped={process.poll() is not None})"
+            )
+        assert process.poll() is not None, "api-boundary probe child not reaped"
+        # Return code first, under this scenario's safe-output failure
+        # discipline: the exact return code (with its signal note) and
+        # fixed text only — never the child's raw stdout/stderr, a
+        # traceback, an exception message, an environment value, a
+        # path, a business payload, or logs. Any in-child failure
+        # detail arrives only through the payload's safe error record
+        # (fixed stage label plus exception class), asserted absent
+        # below.
+        assert process.returncode == 0, _api_boundary_child_failure_report(
+            process.returncode
+        )
+        payload = _parse_api_boundary_payload(
+            stdout, _api_boundary_child_failure_report(process.returncode)
+        )
+        assert "error" not in payload, payload["error"]
+
+        # Independent parent-side store verification, before any
+        # cleanup: the exact five-table shape of the api-boundary
+        # endpoint, the four surviving rows with their full fixed
+        # allow-listed fields, and the three schedule active flags.
+        counts = _read_only_store_counts(db_path)
+        assert counts == dict(
+            probe.EXPECTED_COUNTS_API_BOUNDARY_AFTER_HANDLER
+        ), counts
+        store_rows = _read_only_07c_flow_runs(db_path)
+        store_flags = _read_only_07c_schedule_flags(db_path)
+    finally:
+        # Every DB/loop resource is closed (asserted in the payload
+        # below), the reader child is reaped, and this exact probe
+        # handle is reaped — only then is the root removed, within a
+        # finite monotonic bound, and nothing may survive it. The
+        # bounded cleanup call itself is exact and unchanged; any
+        # exception it raises is re-raised as this fixed path-free text
+        # with its cause and context suppressed, so an OS cleanup
+        # failure can never serialize a path onto any output surface.
+        try:
+            _remove_state_root_bounded(state_root)
+        except Exception:
+            raise AssertionError(
+                "api-boundary temporary-root cleanup failed within its "
+                "bounded retry window"
+            ) from None
+
+    # -- child-environment and protocol evidence: the shared
+    # safe-output boundary recorder emitted only approved names and
+    # booleans — never an environment value or filesystem path
+    assert payload["platform"] == "linux", payload["platform"]
+    assert payload["cwd_isolated"] is True, payload
+    # Interpreter identity at the probe boundary (the same fail-closed
+    # guard as the 05E3 scenario).
+    assert payload["python"] == sys.version, (
+        payload["python"],
+        sys.version,
+    )
+    allowlist = set(helper.CHILD_ENV_ALLOWLIST_NAMES)
+    assert set(payload["inherited_env_names"]) <= allowlist, payload
+    assert payload["cleared_env_names"] == [], payload
+    assert payload["scrubbed_prefect_vars"] == [], payload
+    # The pin NAMES only, plus the boolean that the exact pin contract
+    # held inside the child — the path-bearing pin values stay inside
+    # the child and are never emitted.
+    assert payload["env_pin_names"] == sorted(expected_env_pins), payload
+    assert payload["env_pins_held"] is True, payload
+    assert payload["api_url_unset"] is True, payload
+    assert payload["db_url_is_expected_temp_sqlite"] is True, payload
+
+    # -- the handler identity and the single-invocation evidence: the
+    # exact pinned API module and function names (fixed labels), a
+    # genuine coroutine function, exactly one call, and the pinned
+    # handler's no-content success return
+    assert payload["handler_module"] == probe.HANDLER_MODULE_NAME, payload
+    assert payload["handler_qualname"] == probe.HANDLER_FUNCTION_NAME, (
+        payload
+    )
+    assert payload["handler_is_coroutine_function"] is True, payload
+    assert payload["handler_calls"] == 1, payload
+    assert payload["handler_returned_none"] is True, payload
+
+    # -- the typed action evidence: the exact pinned dump fields of the
+    # action (``active`` plus the action's non-None empty
+    # ``parameters`` default) and the deactivation value
+    assert payload["action_fields"] == list(
+        helper.ROLLBACK_MODEL_UPDATE_FIELDS
+    ), payload["action_fields"]
+    assert payload["action_active_value"] is False, payload
+
+    # -- fixture identity and the store shape at each observation point
+    fixture_ids = payload["fixture_ids"]
+    assert set(fixture_ids) == {
+        "flow_id",
+        "target_deployment_id",
+        "named_schedule_id",
+        "second_schedule_id",
+        "other_deployment_id",
+        "other_deployment_schedule_id",
+    }, fixture_ids
+    assert fixture_ids == {
+        "flow_id": str(probe.FLOW_ID),
+        "target_deployment_id": str(probe.TARGET_DEPLOYMENT_ID),
+        "named_schedule_id": str(probe.NAMED_SCHEDULE_ID),
+        "second_schedule_id": str(probe.SECOND_SCHEDULE_ID),
+        "other_deployment_id": str(probe.OTHER_DEPLOYMENT_ID),
+        "other_deployment_schedule_id": str(
+            probe.OTHER_DEPLOYMENT_SCHEDULE_ID
+        ),
+    }, fixture_ids
+    assert payload["counts_fixture"] == dict(
+        probe.EXPECTED_COUNTS_API_BOUNDARY_FIXTURE
+    ), payload
+    assert payload["counts_after_handler"] == dict(
+        probe.EXPECTED_COUNTS_API_BOUNDARY_AFTER_HANDLER
+    ), payload
+    assert payload["counts_before_reader"] == dict(
+        probe.EXPECTED_COUNTS_API_BOUNDARY_AFTER_HANDLER
+    ), payload
+    assert payload["counts_after_reader"] == dict(
+        probe.EXPECTED_COUNTS_API_BOUNDARY_AFTER_HANDLER
+    ), payload
+
+    # -- the expected six-row pre-state and four-row post-state, fully
+    # determined by the frozen synthetic constants
+    future_iso = probe.FUTURE_RUN_TIME.isoformat()
+    past_iso = probe.PAST_RUN_TIME.isoformat()
+
+    def _expected_row(
+        run_id: str,
+        deployment_id: str,
+        schedule_id: str | None,
+        created_by_type: str | None,
+        state_name: str,
+        time_iso: str,
+        auto_scheduled: bool,
+    ) -> dict:
+        return {
+            "flow_run_id": run_id,
+            "deployment_id": deployment_id,
+            "schedule_id": schedule_id,
+            "created_by_type": created_by_type,
+            "state_type": "SCHEDULED",
+            "state_name": state_name,
+            "run_count": 0,
+            "auto_scheduled": auto_scheduled,
+            "next_scheduled_start_time_utc": time_iso,
+        }
+
+    def _sort_key(row: dict) -> tuple[str, str]:
+        return (
+            row["next_scheduled_start_time_utc"],
+            row["flow_run_id"],
+        )
+    expected_pre = sorted(
+        (
+            _expected_row(
+                str(probe.RUN_ELIGIBLE_NAMED_ID),
+                str(probe.TARGET_DEPLOYMENT_ID),
+                str(probe.NAMED_SCHEDULE_ID),
+                "SCHEDULE",
+                probe.STATE_NAME_SCHEDULED,
+                future_iso,
+                True,
+            ),
+            _expected_row(
+                str(probe.RUN_ELIGIBLE_SECOND_ID),
+                str(probe.TARGET_DEPLOYMENT_ID),
+                str(probe.SECOND_SCHEDULE_ID),
+                "SCHEDULE",
+                probe.STATE_NAME_SCHEDULED,
+                future_iso,
+                True,
+            ),
+            _expected_row(
+                str(probe.RUN_MANUAL_ID),
+                str(probe.TARGET_DEPLOYMENT_ID),
+                None,
+                None,
+                probe.STATE_NAME_SCHEDULED,
+                future_iso,
+                False,
+            ),
+            _expected_row(
+                str(probe.RUN_PAST_ID),
+                str(probe.TARGET_DEPLOYMENT_ID),
+                str(probe.NAMED_SCHEDULE_ID),
+                "SCHEDULE",
+                probe.STATE_NAME_SCHEDULED,
+                past_iso,
+                True,
+            ),
+            _expected_row(
+                str(probe.RUN_AWAITING_SLOT_ID),
+                str(probe.TARGET_DEPLOYMENT_ID),
+                str(probe.NAMED_SCHEDULE_ID),
+                "SCHEDULE",
+                probe.STATE_NAME_AWAITING_CONCURRENCY_SLOT,
+                future_iso,
+                True,
+            ),
+            _expected_row(
+                str(probe.RUN_OTHER_DEPLOYMENT_ID),
+                str(probe.OTHER_DEPLOYMENT_ID),
+                str(probe.OTHER_DEPLOYMENT_SCHEDULE_ID),
+                "SCHEDULE",
+                probe.STATE_NAME_SCHEDULED,
+                future_iso,
+                True,
+            ),
+        ),
+        key=_sort_key,
+    )
+    expected_post = sorted(
+        (
+            _expected_row(
+                str(probe.RUN_MANUAL_ID),
+                str(probe.TARGET_DEPLOYMENT_ID),
+                None,
+                None,
+                probe.STATE_NAME_SCHEDULED,
+                future_iso,
+                False,
+            ),
+            _expected_row(
+                str(probe.RUN_PAST_ID),
+                str(probe.TARGET_DEPLOYMENT_ID),
+                str(probe.NAMED_SCHEDULE_ID),
+                "SCHEDULE",
+                probe.STATE_NAME_SCHEDULED,
+                past_iso,
+                True,
+            ),
+            _expected_row(
+                str(probe.RUN_AWAITING_SLOT_ID),
+                str(probe.TARGET_DEPLOYMENT_ID),
+                str(probe.NAMED_SCHEDULE_ID),
+                "SCHEDULE",
+                probe.STATE_NAME_AWAITING_CONCURRENCY_SLOT,
+                future_iso,
+                True,
+            ),
+            _expected_row(
+                str(probe.RUN_OTHER_DEPLOYMENT_ID),
+                str(probe.OTHER_DEPLOYMENT_ID),
+                str(probe.OTHER_DEPLOYMENT_SCHEDULE_ID),
+                "SCHEDULE",
+                probe.STATE_NAME_SCHEDULED,
+                future_iso,
+                True,
+            ),
+        ),
+        key=_sort_key,
+    )
+
+    # -- the bounded complete pre-state over the exact owner scope:
+    # exactly the six frozen synthetic rows with their exact frozen
+    # field values, and all three schedules initially active
+    assert payload["pre_state_rows"] == expected_pre, payload[
+        "pre_state_rows"
+    ]
+    assert payload["schedule_active_flags_pre"] == {
+        str(probe.NAMED_SCHEDULE_ID): True,
+        str(probe.SECOND_SCHEDULE_ID): True,
+        str(probe.OTHER_DEPLOYMENT_SCHEDULE_ID): True,
+    }, payload["schedule_active_flags_pre"]
+
+    # -- the measured cleanup: exactly the two eligible future
+    # auto-scheduled SCHEDULED run_count=0 rows of the TARGET
+    # DEPLOYMENT are deleted (the named schedule's own row AND the
+    # second schedule's row — the scope is deployment-wide although
+    # only the named schedule was updated); every surviving row is
+    # byte-identical on the whole fixed allow-listed field set
+    assert payload["deleted_row_labels"] == [
+        probe.ROW_LABEL_ELIGIBLE_NAMED,
+        probe.ROW_LABEL_ELIGIBLE_SECOND,
+    ], payload["deleted_row_labels"]
+    assert payload["preserved_row_labels"] == [
+        probe.ROW_LABEL_MANUAL,
+        probe.ROW_LABEL_PAST,
+        probe.ROW_LABEL_AWAITING_SLOT,
+        probe.ROW_LABEL_OTHER_DEPLOYMENT,
+    ], payload["preserved_row_labels"]
+    assert payload["post_state_rows"] == expected_post, payload[
+        "post_state_rows"
+    ]
+    assert payload["preserved_rows_identical"] is True, payload
+    pre_ids = {row["flow_run_id"] for row in payload["pre_state_rows"]}
+    post_ids = {row["flow_run_id"] for row in payload["post_state_rows"]}
+    assert pre_ids - post_ids == {
+        str(probe.RUN_ELIGIBLE_NAMED_ID),
+        str(probe.RUN_ELIGIBLE_SECOND_ID),
+    }, sorted(pre_ids - post_ids)
+    assert post_ids <= pre_ids, sorted(post_ids - pre_ids)
+
+    # -- the typed action committed on the EXACT named schedule only:
+    # its flag flipped True -> False while the second schedule of the
+    # same deployment and the other deployment's schedule stayed
+    # active
+    assert payload["schedule_active_flags_after_handler"] == {
+        str(probe.NAMED_SCHEDULE_ID): False,
+        str(probe.SECOND_SCHEDULE_ID): True,
+        str(probe.OTHER_DEPLOYMENT_SCHEDULE_ID): True,
+    }, payload["schedule_active_flags_after_handler"]
+    assert payload["named_schedule_active_committed_false"] is True, payload
+
+    # -- the fresh read-only reader child: exactly the fixed
+    # allow-listed fields for the four surviving rows, the same three
+    # schedule flags, the two store counts, a clean network record,
+    # and a store left unchanged by the read
+    assert payload["reader_returncode"] == 0, payload
+    assert payload["reader_reaped"] is True, payload
+    reader_record = payload["reader_record"]
+    assert set(reader_record) == {
+        "rows",
+        "schedule_active_flags",
+        "counts",
+    }, reader_record
+    assert reader_record["counts"] == {"flow_run": 4, "task_run": 0}, (
+        reader_record
+    )
+    for row in reader_record["rows"]:
+        assert set(row) == set(probe.API_BOUNDARY_READER_ROW_FIELDS), row
+    assert reader_record["rows"] == [
+        {field: row[field] for field in probe.API_BOUNDARY_READER_ROW_FIELDS}
+        for row in payload["post_state_rows"]
+    ], reader_record["rows"]
+    assert reader_record["schedule_active_flags"] == (
+        payload["schedule_active_flags_after_handler"]
+    ), reader_record["schedule_active_flags"]
+    reader_meta = payload["reader_meta"]
+    # Safe-output reader metadata only: the boolean clean-network flag,
+    # the allowlisted environment NAMES, the cwd-isolation boolean
+    # (checked inside the reader against its own redirected
+    # HOME/TMPDIR — the path itself never emitted), and the
+    # interpreter version.
+    assert reader_meta["network_clean"] is True, reader_meta
+    assert set(reader_meta["inherited_env_names"]) <= allowlist, reader_meta
+    assert reader_meta["cwd_isolated"] is True, reader_meta
+    # The same interpreter-identity guard at the second child boundary.
+    assert reader_meta["python"] == sys.version, (
+        reader_meta["python"],
+        sys.version,
+    )
+
+    # -- the independent parent-side read agrees on the four surviving
+    # rows (every fixed allow-listed field) and the three schedule
+    # flags
+    assert store_rows == payload["post_state_rows"], store_rows
+    assert store_flags == payload["schedule_active_flags_after_handler"], (
+        store_flags
+    )
+
+    # -- import-boundary and resource-closure evidence before the
+    # (already performed) root removal: no serving surface was even
+    # imported, no prefect.server.services module (or submodule) was
+    # even imported (the child's fail-closed boolean, re-asserted
+    # here), no events client was ever instantiated, the engine is
+    # disposed, the retained loop is PROVEN closed, no non-daemon
+    # straggler thread exists, and the network guard stayed clean
+    assert payload["forbidden_modules_present"] == [], payload
+    assert payload["prefect_service_modules_absent"] is True, payload
+    assert payload["events_client_trap_modules"], payload
+    assert payload["events_client_instantiations"] == 0, payload
+    assert payload["engine_disposed"] is True, payload
+    assert payload["loop_cancel_cleanup"]["deadline_seconds"] > 0, payload
+    assert payload["loop_is_closed"] is True, payload
+    assert payload["non_daemon_stragglers"] == [], payload
+    assert payload["network_violations"] == [], payload
+    assert not state_root.exists(), "temporary root still present"
+
+    # -- no secret, semantic claim, environment value, or path on any
+    # scenario surface: every check reports a fixed label only, so a
+    # failed check never prints the forbidden value itself. The
+    # path-bearing pin values are covered by the temp-path tokens; the
+    # SQLite URL prefix and the two ISO-8601 timer pin values are
+    # banned directly (the numeric/boolean pin values are
+    # indistinguishable from legitimate numeric evidence and are
+    # covered by the boolean-only boundary recorder instead).
+    scenario_surfaces = stdout + stderr + json.dumps(payload)
+    for surface_label, forbidden in (
+        ("temporary state-root path", str(state_root)),
+        ("temporary parent path", str(tmp_path)),
+        ("temporary SQLite URL prefix", "sqlite+aiosqlite:///"),
+        ("scheduler minimum-time pin value", "PT0S"),
+        ("scheduler maximum-time pin value", "PT5M"),
+        ("fixture secret", FIXTURE_SECRET),
+        ("semantic GREEN token", "GREEN"),
+    ):
+        assert forbidden not in scenario_surfaces, surface_label
+
+    # -- domain separation: the fixture DomainJob, checkpoint prefix,
+    # occurrence/projection digests, and the semantic-outcome sentinel
+    # stay byte/value-identical around the whole scenario.
+    assert _business_snapshot(
+        occurrence.parent_job, occurrence.checkpoints
+    ) == business_before
+    assert domain_before == (
+        _digest(occurrence),
+        _digest(project_daily_review_sidecar_continuation(occurrence)),
+    )
+    assert _semantic_sentinel_snapshot() == semantic_before
+    # The caller's cwd never moved into (or stayed inside) the root:
+    # the comparison is reduced to a boolean against fixed text only,
+    # so a failed assertion can never serialize either absolute path.
+    assert (Path.cwd() == _MODULE_IMPORT_CWD) is True, (
+        "api-boundary scenario must leave the caller's cwd unchanged"
     )
