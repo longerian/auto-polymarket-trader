@@ -5250,7 +5250,9 @@ raise SystemExit(payload.get("exit_code", 1))
 """
 
 
-def _read_only_schedule_store_counts(state_root: Path) -> dict[str, int]:
+def _read_only_schedule_store_counts(
+    state_root: Path, *, immutable: bool = False
+) -> dict[str, int]:
     """Read-only sqlite row counts of the 05E1 schedule tables.
 
     The 05B read-only helper's exact protocol, over the five tables
@@ -5263,7 +5265,8 @@ def _read_only_schedule_store_counts(state_root: Path) -> dict[str, int]:
 
     database_path = state_root / "prefect.db"
     assert database_path.is_relative_to(state_root), database_path
-    connection = sqlite3.connect(database_path.as_uri() + "?mode=ro", uri=True)
+    query = "?mode=ro&immutable=1" if immutable else "?mode=ro"
+    connection = sqlite3.connect(database_path.as_uri() + query, uri=True)
     try:
         counts: dict[str, int] = {}
         for table in (
@@ -7042,6 +7045,7 @@ if phase not in ("one-shot", "materialize", "consume"):
     )
     raise SystemExit(2)
 
+maintenance_read = mode == "maintenance-read"
 payload = {
     "role": "executor",
     "exit_code": 1,
@@ -7440,7 +7444,14 @@ async def _main():
                 # the synthetic scheduled sidecar itself is extended,
                 # never duplicated. The two 05F rows keep their exact
                 # existing routing.
-                if mode == "retry":
+                if maintenance_read:
+                    fixture_module = os.path.join(
+                        "tests",
+                        "fixtures",
+                        "v3_07h_prefect_maintenance_read_fixture.py",
+                    )
+                    entrypoint_attr = "maintenance_read_flow"
+                elif mode == "retry":
                     fixture_module = os.path.join(
                         "tests",
                         "fixtures",
@@ -7595,8 +7606,9 @@ async def _main():
                         assert worker_task.done()
                         worker_task.result()
                     payload["worker_closed"] = True
-                    await asyncio.sleep(2)
-                    payload["counts_after_successor_window"] = _counts()
+                    if not maintenance_read:
+                        await asyncio.sleep(2)
+                        payload["counts_after_successor_window"] = _counts()
                 payload["docket_closed"] = True
 
             _enter_stage("scheduled-row-observation")
@@ -7610,9 +7622,10 @@ async def _main():
             }, scheduled_counts
             if phase != "consume":
                 payload["counts_after_scheduler"] = scheduled_counts
-                assert payload["counts_after_successor_window"] == (
-                    payload["counts_after_scheduler"]
-                ), payload["counts_after_successor_window"]
+                if not maintenance_read:
+                    assert payload["counts_after_successor_window"] == (
+                        payload["counts_after_scheduler"]
+                    ), payload["counts_after_successor_window"]
             (scheduled_row,) = _flow_run_rows()
             run_id, state_type, scheduled_time = scheduled_row
             payload["scheduled_run"] = {
@@ -8211,7 +8224,7 @@ async def _main():
             assert payload["counts_after_runner"] == {
                 "flow": 1,
                 "flow_run": 1,
-                "task_run": 1,
+                "task_run": 2 if maintenance_read else 1,
                 "deployment": 1,
                 "deployment_schedule": 1,
             }, payload["counts_after_runner"]
@@ -8239,16 +8252,37 @@ async def _main():
                 else "FAILED"
             )
             payload["expected_terminal_state_type"] = expected_terminal
-            payload["terminal_states"] = {
-                "flow_run": _single_state("flow_run"),
-                "task_run": _single_state("task_run"),
-            }
+            if maintenance_read:
+                connection = _connect_read_only()
+                try:
+                    task_states = dict(connection.execute(
+                        "select name, state_type from task_run"
+                    ))
+                finally:
+                    connection.close()
+                expected_tasks = {
+                    "maintenance-read-scratch": "COMPLETED",
+                    "maintenance-read-other": "FAILED",
+                }
+                assert task_states == expected_tasks, (
+                    "unexpected maintenance task terminal states"
+                )
+                payload["terminal_states"] = {
+                    "flow_run": _single_state("flow_run"),
+                    "task_runs": task_states,
+                }
+            else:
+                payload["terminal_states"] = {
+                    "flow_run": _single_state("flow_run"),
+                    "task_run": _single_state("task_run"),
+                }
             assert payload["terminal_states"]["flow_run"] == (
                 expected_terminal
             ), payload["terminal_states"]
-            assert payload["terminal_states"]["task_run"] == (
-                expected_terminal
-            ), payload["terminal_states"]
+            if not maintenance_read:
+                assert payload["terminal_states"]["task_run"] == (
+                    expected_terminal
+                ), payload["terminal_states"]
 
             # Exact API ownership made observable: the one retained
             # ephemeral-server handle — started at ``api-server-start``
@@ -8393,6 +8427,7 @@ def _abnormal_exit(exc_type, exc_value, exc_tb):
 sys.excepthook = _abnormal_exit
 
 db_path, state_root, isolated_cwd, repo_root, secret = sys.argv[1:6]
+maintenance_read = sys.argv[6:] == ["maintenance-read"]
 
 state_prefix = os.path.normcase(os.fsdecode(state_root)) + os.sep
 repo_prefix = os.path.normcase(os.fsdecode(repo_root)) + os.sep
@@ -8519,8 +8554,15 @@ _STATE_NAME_ALLOWLIST = frozenset(
 )
 
 
-def _safe_state_name(value):
+def _safe_state_name(value, *, task_name=None, state_type=None):
     name = str(value or "")
+    if (
+        maintenance_read
+        and task_name == "maintenance-read-other"
+        and state_type == "FAILED"
+        and name == "BackupBindingMismatch"
+    ):
+        return name
     if name not in _STATE_NAME_ALLOWLIST:
         raise ValueError(
             "a persisted run row carries a state name outside the "
@@ -8530,9 +8572,10 @@ def _safe_state_name(value):
 
 
 def _snapshot():
-    connection = sqlite3.connect(
-        "file:" + str(db_path) + "?mode=ro", uri=True
-    )
+    # Only the 07H parent proves the database is quiescent and carries
+    # no pending WAL/rollback journal before launching this reader.
+    query = "?mode=ro&immutable=1" if maintenance_read else "?mode=ro"
+    connection = sqlite3.connect("file:" + str(db_path) + query, uri=True)
     try:
         counts = {
             table: connection.execute(
@@ -8586,7 +8629,9 @@ def _snapshot():
                 # interruption from an ordinary "Failed" — copied from
                 # the same row and allowlisted fail-closed above,
                 # never a message, state payload, result, or log.
-                "state_name": _safe_state_name(row[3]),
+                "state_name": _safe_state_name(
+                    row[3], task_name=row[1], state_type=row[2]
+                ),
                 "flow_run_id": str(row[4]),
                 # The same one additive safe integer (V3-05G): exactly
                 # the recorded task attempt count — never a state
@@ -9645,6 +9690,7 @@ def _run_v3_05f_bounded_execution_scenario(
     reader; the 05F callers ignore the return value.
     """
 
+    maintenance_read = mode == "maintenance-read"
     occurrence = _occurrence()
     projection = project_daily_review_sidecar_continuation(occurrence)
     before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
@@ -9668,7 +9714,15 @@ def _run_v3_05f_bounded_execution_scenario(
         cleanup_proof=cleanup_proof,
         guard_root=guard_root,
     )
-    counts_after_executor = _read_only_schedule_store_counts(state_root)
+    if maintenance_read:
+        executor_status = executor.returncode
+        assert executor_status == 0, _v3_05f_child_status(
+            "executor", executor_status, executor_payload
+        )
+        store_before_reader = _v3_07h_store_snapshot(db_path)
+    counts_after_executor = _read_only_schedule_store_counts(
+        state_root, immutable=maintenance_read
+    )
     reader, reader_payload, _reader_pid = _spawn_v3_05f_child(
         source=_V3_05F_READER_CHILD_SOURCE,
         role="reader",
@@ -9678,13 +9732,19 @@ def _run_v3_05f_bounded_execution_scenario(
             str(reader_cwd),
             str(PROJECT_ROOT),
             FIXTURE_SECRET,
+            *([mode] if maintenance_read else []),
         ],
         spawn_cwd=reader_cwd,
         temp_root=state_root,
         deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
         cleanup_proof=cleanup_proof,
     )
-    counts_after_reader = _read_only_schedule_store_counts(state_root)
+    counts_after_reader = _read_only_schedule_store_counts(
+        state_root, immutable=maintenance_read
+    )
+    if maintenance_read:
+        store_unchanged = _v3_07h_store_snapshot(db_path) == store_before_reader
+        assert store_unchanged, "the fresh reader changed the Prefect store"
 
     # No raw child output and no process object on any failure
     # surface (the no-log/no-traceback boundary): both children's
@@ -9746,7 +9806,7 @@ def _run_v3_05f_bounded_execution_scenario(
     expected_counts = {
         "flow": 1,
         "flow_run": 1,
-        "task_run": 1,
+        "task_run": 2 if maintenance_read else 1,
         "deployment": 1,
         "deployment_schedule": 1,
     }
@@ -9840,9 +9900,10 @@ def _run_v3_05f_bounded_execution_scenario(
         "deployment": 1,
         "deployment_schedule": 1,
     }
-    assert executor_payload["counts_after_successor_window"] == (
-        executor_payload["counts_after_scheduler"]
-    )
+    if not maintenance_read:
+        assert executor_payload["counts_after_successor_window"] == (
+            executor_payload["counts_after_scheduler"]
+        )
     assert executor_payload["runner_completed"] is True
     assert executor_payload["counts_after_runner"] == expected_counts
     # The runner scope restored the ambient API URL when it exited,
@@ -9867,10 +9928,20 @@ def _run_v3_05f_bounded_execution_scenario(
     assert executor_payload["expected_terminal_state_type"] == (
         expected_terminal_state_type
     )
-    assert executor_payload["terminal_states"] == {
-        "flow_run": expected_terminal_state_type,
-        "task_run": expected_terminal_state_type,
-    }
+    if maintenance_read:
+        terminal_states_match = executor_payload["terminal_states"] == {
+            "flow_run": "FAILED",
+            "task_runs": {
+                "maintenance-read-scratch": "COMPLETED",
+                "maintenance-read-other": "FAILED",
+            },
+        }
+        assert terminal_states_match, "unexpected maintenance terminal states"
+    else:
+        assert executor_payload["terminal_states"] == {
+            "flow_run": expected_terminal_state_type,
+            "task_run": expected_terminal_state_type,
+        }
 
     # Exact descendant ownership, two independent surfaces. The
     # guard's per-process start records (written at interpreter
@@ -10067,7 +10138,6 @@ def _run_v3_05f_bounded_execution_scenario(
     assert reader_payload["credential_names_scrubbed"] == []
     assert records["flow_names"] == [_V3_05F_FLOW_NAME]
     (reader_flow_run,) = records["flow_runs"]
-    (reader_task_run,) = records["task_runs"]
     assert set(reader_flow_run) == {
         "flow_run_id",
         "name",
@@ -10080,23 +10150,39 @@ def _run_v3_05f_bounded_execution_scenario(
         # The one additive safe integer field (V3-05G).
         "run_count",
     }
-    assert set(reader_task_run) == {
-        "task_run_id",
-        "name",
-        "state_type",
-        "flow_run_id",
-        # The same one additive safe provenance field (V3-05G review).
-        "state_name",
-        # The same one additive safe integer field (V3-05G).
-        "run_count",
-    }
+    for reader_task_run in records["task_runs"]:
+        assert set(reader_task_run) == {
+            "task_run_id",
+            "name",
+            "state_type",
+            "flow_run_id",
+            # The same one additive safe provenance field (V3-05G review).
+            "state_name",
+            # The same one additive safe integer field (V3-05G).
+            "run_count",
+        }
+        assert reader_task_run["task_run_id"]
+        assert reader_task_run["flow_run_id"] == reader_flow_run["flow_run_id"]
     assert reader_flow_run["flow_run_id"]
     assert reader_flow_run["name"]
-    assert reader_task_run["task_run_id"]
     assert reader_flow_run["state_type"] == expected_terminal_state_type
-    assert reader_task_run["name"] == _V3_05F_TASK_NAME
-    assert reader_task_run["state_type"] == expected_terminal_state_type
-    assert reader_task_run["flow_run_id"] == reader_flow_run["flow_run_id"]
+    if maintenance_read:
+        assert reader_flow_run["state_name"] == "Failed"
+        assert reader_flow_run["run_count"] == 1
+        assert len({row["task_run_id"] for row in records["task_runs"]}) == 2
+        task_outcomes = {
+            row["name"]: (row["state_type"], row["state_name"], row["run_count"])
+            for row in records["task_runs"]
+        }
+        task_outcomes_match = task_outcomes == {
+            "maintenance-read-scratch": ("COMPLETED", "Completed", 1),
+            "maintenance-read-other": ("FAILED", "BackupBindingMismatch", 1),
+        }
+        assert task_outcomes_match, "unexpected persisted maintenance outcomes"
+    else:
+        (reader_task_run,) = records["task_runs"]
+        assert reader_task_run["name"] == _V3_05F_TASK_NAME
+        assert reader_task_run["state_type"] == expected_terminal_state_type
     scheduled_run = executor_payload["scheduled_run"]
     assert reader_flow_run["flow_run_id"] == scheduled_run["flow_run_id"]
     assert reader_flow_run["expected_start_time_utc"] == (
@@ -10152,6 +10238,84 @@ def _run_v3_05f_bounded_execution_scenario(
     # integer ``run_count`` — so a bounded-retry caller asserts the
     # recorded attempt counts through this same existing safe reader.
     return reader_payload
+
+
+def _v3_07h_store_snapshot(db_path: Path) -> dict[str, str]:
+    """Hash the quiescent database and every present SQLite companion."""
+    snapshot = {"database": hashlib.sha256(db_path.read_bytes()).hexdigest()}
+    for suffix in ("-journal", "-wal", "-shm"):
+        companion = db_path.with_name(db_path.name + suffix)
+        if companion.is_file():
+            content = companion.read_bytes()
+            if suffix in ("-journal", "-wal") and content:
+                raise AssertionError("the Prefect store has an unclosed journal")
+            snapshot[suffix] = hashlib.sha256(content).hexdigest()
+    return snapshot
+
+
+def _v3_07h_inputs_snapshot(root: Path) -> dict[str, str]:
+    entries = {path.name: path for path in root.iterdir()}
+    inventory_matches = entries.keys() == {
+        "source.db", "scratch.db", "invalid.db", "other.db", "wrong-schema.db"
+    }
+    assert inventory_matches, "unexpected maintenance fixture inventory"
+    regular_files = all(
+        path.is_file() and not path.is_symlink() for path in entries.values()
+    )
+    assert regular_files, "unexpected maintenance fixture file type"
+    return {
+        name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for name, path in entries.items()
+    }
+
+
+@requires_prefect_poc
+@pytest.mark.skipif(sys.platform != "linux", reason="uses Linux 05F process ownership")
+def test_scheduled_maintenance_backup_read_check(
+    tmp_path: Path,
+    data_open_guard,
+    repo_tree_sentinel,
+) -> None:
+    from fixtures.v3_07g_maintenance_backup_fixture import create_backup_fixtures
+
+    state_root = tmp_path / "maintenance-read-state-root"
+    state_root.mkdir()
+    resolved_state_root = state_root.resolve()
+    assert resolved_state_root.is_relative_to(Path(tempfile.gettempdir()).resolve())
+    assert not resolved_state_root.is_relative_to(PROJECT_ROOT.resolve())
+    cleanup_proof = _V3_05FCleanupProof()
+
+    try:
+        (state_root / _TEST_PROFILE_FILE_NAME).write_text(
+            _TEST_PROFILE_FILE_BODY, encoding="utf-8"
+        )
+        isolated_cwd = state_root / _ISOLATED_RUN_CWD_DIR_NAME
+        reader_cwd = state_root / "reader-cwd"
+        inputs = state_root / "maintenance-inputs"
+        executor_start = tmp_path / "maintenance-executor-start"
+        for directory in (isolated_cwd, reader_cwd, inputs, executor_start):
+            directory.mkdir()
+
+        create_backup_fixtures(inputs)
+        before = _v3_07h_inputs_snapshot(inputs)
+        try:
+            _run_v3_05f_bounded_execution_scenario(
+                state_root=state_root,
+                isolated_cwd=isolated_cwd,
+                reader_cwd=reader_cwd,
+                executor_start=executor_start,
+                db_path=state_root / _V3_05F_DB_FILE_NAME,
+                cleanup_proof=cleanup_proof,
+                mode="maintenance-read",
+                expected_terminal_state_type=_V3_05F_TERMINAL_FAILURE_STATE_TYPE,
+            )
+        finally:
+            if cleanup_proof.root_released:
+                inputs_unchanged = _v3_07h_inputs_snapshot(inputs) == before
+                assert inputs_unchanged, "the scheduled read changed fixture files"
+    finally:
+        if cleanup_proof.root_released:
+            _remove_two_process_state_root(state_root)
 
 
 @requires_prefect_poc
