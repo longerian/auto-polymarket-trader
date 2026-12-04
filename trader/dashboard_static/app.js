@@ -2412,6 +2412,8 @@ function snapshotCard(snapshot, source, note) {
 
 async function renderLessons() {
   app.setAttribute("aria-busy", "true");
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
   try {
     const [data, eventData] = await Promise.all([
       api("/api/lessons", activeRequest.signal),

@@ -726,9 +726,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
             "skipped_sources": list(page.skipped_sources),
         }
 
-    def _lessons_page(self) -> dict[str, Any]:
+    def _lessons_page(self) -> tuple[HTTPStatus, dict[str, Any]]:
         page = load_lessons(self._data_root(), _REPO_ROOT)
-        return {
+        return (HTTPStatus.OK, {
             "generated_at": self.server.dashboard_clock(),
             "lessons": [
                 {
@@ -766,7 +766,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             "parameter_snapshot": dict(page.parameter_snapshot),
             "snapshot_source": page.snapshot_source,
             "snapshot_note": page.snapshot_note,
-        }
+        })
 
     def _data_root(self) -> Path:
         # Same resolution as the delegations endpoint (P2 pattern): the
