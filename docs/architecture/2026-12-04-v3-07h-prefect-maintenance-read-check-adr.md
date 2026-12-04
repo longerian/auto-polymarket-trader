@@ -55,7 +55,7 @@ on both Python files from Windows, and Git's whitespace check passed.
 The first offline install could not acquire Prefect 3.8.8. After that pin
 became available and the declared POC stack was installed, the scheduled
 case reached the post-executor snapshot. It failed when the snapshot
-rejected a nonempty WAL after the owned processes had exited. A local
+rejected a nonempty SQLite journal after the owned processes had exited. A local
 SQLite probe showed that the immutable URI missed committed rows stored
 only in the WAL. The probe read those rows using standard read-only mode
 with the database and WAL copied together and confirmed that the originals
