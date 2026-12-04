@@ -2329,29 +2329,26 @@ function lessonsTable(lessons) {
   return dataTable(columns, rows, "lesson 注册表");
 }
 
-function lessonDetails(lessons) {
-  return (lessons || []).map((lesson) => {
-    const hypothesis = lesson.hypothesis || {};
-    const lines = [
-      "fingerprint: " + (lesson.fingerprint || "—"),
-      "指标: " + (hypothesis.metric || "—") + " 方向: " + (hypothesis.direction || "—") + " n_min: " + (hypothesis.n_min ?? "—") + " min_effect: " + (hypothesis.min_effect ?? "—"),
-      "复验周期: 每 " + (hypothesis.revalidate_every_days ?? "—") + " 天 · 下次重试: " + beijingTime(lesson.next_retry_at),
-      "最近验证: " + (lesson.last_validation_gate || "—") + " @ " + beijingTime(lesson.last_validation_at) + "（无结论连击 " + (lesson.inconclusive_attempt_streak ?? "—") + "）",
-      "可作进化证据: " + (lesson.usable_as_evolution_evidence == null ? "—" : lesson.usable_as_evolution_evidence ? "是" : "否"),
-    ];
-    return node("details", {
-      className: "lesson-detail section-block",
-      children: [
-        node("summary", { text: lesson.lesson_id + " · " + lesson.statement }),
-        node("pre", { className: "ledger-note", text: lines.join("\n") }),
-      ],
-      attrs: { "aria-label": "lesson " + lesson.lesson_id + " 详情" },
-    });
-  });
+function lessonDetailRow(lesson) {
+  // 展开行：完整假设参数 + 验证状态（列内联详情，i603-lessons）
+  const hypothesis = lesson.hypothesis || {};
+  const lines = [
+    "fingerprint: " + (lesson.fingerprint || "—"),
+    "指标: " + (hypothesis.metric || "—") + " 方向: " + (hypothesis.direction || "—") + " n_min: " + (hypothesis.n_min ?? "—") + " min_effect: " + (hypothesis.min_effect ?? "—"),
+    "种群: " + (hypothesis.population_league || (hypothesis.probability_bucket ? "p∈[" + hypothesis.probability_bucket.join(", ") + "]" : "—")),
+    "复验周期: 每 " + (hypothesis.revalidate_every_days ?? "—") + " 天 · 下次重试: " + beijingTime(lesson.next_retry_at),
+    "最近验证: " + (lesson.last_validation_gate || "—") + " @ " + beijingTime(lesson.last_validation_at) + "（无结论连击 " + (lesson.inconclusive_attempt_streak ?? "—") + "）",
+    "可作进化证据: " + (lesson.usable_as_evolution_evidence == null ? "—" : lesson.usable_as_evolution_evidence ? "是" : "否"),
+  ];
+  return node("tr", { className: "lesson-detail-row", attrs: { hidden: "" }, children: [
+    node("td", { attrs: { colspan: "8" }, children: [
+      node("pre", { className: "ledger-note", text: lines.join("\n") }),
+    ] }),
+  ] });
 }
 
 function lessonEventsTable(events) {
-  return dataTable(
+  const table = dataTable(
     [
       { label: 'ID', key: 'eid' },
       { label: '类型', key: 'etype' },
@@ -2370,6 +2367,27 @@ function lessonEventsTable(events) {
     })),
     'lesson 事件流表',
   );
+  // i603-lessons: 事件行点击原地展开完整 payload（JSON 全文）
+  const rows = (events || []);
+  const trs = [...table.querySelectorAll("tbody tr")];
+  trs.forEach((tr, i) => {
+    const ev = rows[i];
+    if (!ev) return;
+    tr.classList.add("row-link");
+    tr.setAttribute("tabindex", "0");
+    const detail = node("tr", { className: "lesson-detail-row", attrs: { hidden: "" }, children: [
+      node("td", { attrs: { colspan: "5" }, children: [
+        node("pre", { className: "ledger-note", text: (function () {
+          try { return JSON.stringify(ev.payload, null, 2); } catch (err) { return "—"; }
+        })() }),
+      ] }),
+    ] });
+    tr.after(detail);
+    const toggle = () => { detail.hidden = !detail.hidden; };
+    tr.addEventListener("click", toggle);
+    tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+  });
+  return table;
 }
 
 function lineageTable(lineage) {
@@ -2383,7 +2401,7 @@ function lineageTable(lineage) {
     (lineage || []).map((l) => ({
       pid: l.proposal_id || '-',
       rtype: l.record_type || '-',
-      refs: (l.lesson_refs || []).join(', ') || '-',
+      refs: (l.lesson_refs || []).map((r) => (r && typeof r === "object") ? ((r.lesson_id || "?") + (r.citation_kind ? "（" + r.citation_kind + "）" : "")) : String(r)).join(', ') || '-',
       at: l.at ? beijingTime(l.at) : '-',
     })),
     '进化血缘表',
@@ -2428,8 +2446,6 @@ async function renderLessons() {
             "共 " + data.total + " 条 · 事件流 " + data.event_count + " 条 · 验证批次 " + data.validations.length + " 个",
           ),
           lessonsTable(data.lessons),
-          sectionHeading("lesson 详情", "fingerprint 与完整假设参数"),
-          ...lessonDetails(data.lessons),
           sectionHeading("事件流（lesson 轨迹）", (eventData && eventData.events || []).length + " 条 · 按时间倒序（含验证证据）"),
           lessonEventsTable((eventData && eventData.events) || []),
           sectionHeading("进化血缘", (eventData && eventData.lineage || []).length + " 条提案↔lesson 关联"),
@@ -2439,20 +2455,22 @@ async function renderLessons() {
       }),
     );
     scheduleRefresh(renderLessons, 60_000);
-    // i556-lessons: lesson row click -> toggle matching detail block
+    // i603-lessons: lesson 行点击原地展开/收起详情行（不再跳下方块）
     {
       const t = [...app.querySelectorAll("table")].find((x) => (x.querySelector("caption") || {}).textContent === "lesson 注册表");
       if (t) {
-        const trs = [...t.querySelectorAll("tbody tr")];
+        const trs = [...t.querySelectorAll("tbody tr")].filter((x) => !x.classList.contains("lesson-detail-row"));
         const lessons = data.lessons || [];
         trs.forEach((tr, i) => {
           const lesson = lessons[i];
           if (!lesson) return;
           tr.classList.add("row-link");
-          tr.addEventListener("click", () => {
-            const details = [...app.querySelectorAll("details.lesson-detail")].find((d) => (d.querySelector("summary") || {textContent: ""}).textContent.startsWith(lesson.lesson_id));
-            if (details) details.open = !details.open;
-          });
+          tr.setAttribute("tabindex", "0");
+          const detail = lessonDetailRow(lesson);
+          tr.after(detail);
+          const toggle = () => { detail.hidden = !detail.hidden; };
+          tr.addEventListener("click", toggle);
+          tr.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
         });
       }
     }

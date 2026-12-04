@@ -2504,3 +2504,7 @@ main table { margin-top: 1.25rem; margin-bottom: 1.5rem; }
 .system-tab-chip {
   font-size: 14px;
 }
+
+/* i603-lessons: 行内详情展开行 */
+tr.lesson-detail-row > td { background: var(--surface-muted, #f6f7f9); padding: 8px 12px; }
+tr.lesson-detail-row pre.ledger-note { margin: 0; max-height: 320px; overflow: auto; }
