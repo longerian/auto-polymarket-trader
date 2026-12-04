@@ -1,7 +1,7 @@
 # V3-07H scheduled Prefect maintenance backup read check
 
-**Disposition** Pending fixture validation for L-016. This addendum adds no
-ledger number.
+**Disposition** Local fixture validation passed for L-016. Independent
+exact-head review and CI are pending. This addendum adds no ledger number.
 
 V3-07G established the read-only SQLite integrity and fixture-binding check
 over closed synthetic artifacts. V3-07H adds one Linux-only case to the
@@ -26,12 +26,19 @@ failed flow and each task, and ties the completed positive task and the
 failed negative task to that exact run. The executor and all owned
 descendants must exit before the fresh reader opens the store. The reader
 accepts the fixed failure label only for the named failed maintenance task in
-this scenario. It opens the quiescent SQLite store read-only and immutable
-after the parent checks for pending journals. The parent verifies the
-database and companion-file hashes across the read. It separately compares
-the exact input file inventory and SHA-256 hashes across the scheduled
-inspection. The isolated operational store and the synthetic backup inputs
-occupy separate files.
+this scenario. After the executor and its owned descendants are proven gone,
+the parent hashes the original database and every present SQLite companion
+and rejects a nonempty rollback journal. It copies the database and any WAL
+under their original basenames into a private subdirectory of the test state
+root. The fresh reader and the before/after table counts use SQLite's
+standard read-only mode on that copy. SQLite can rebuild shared memory in
+the private directory and read committed frames from the copied WAL. The
+parent verifies the copy's initial database and WAL hashes and the original
+store's file inventory and hashes after both copying and reading. It also
+checks that the synthetic backup inputs are regular files and compares
+their exact inventory and SHA-256 hashes across the scheduled inspection.
+The isolated operational store and the synthetic backup inputs occupy
+separate files.
 
 The observation concerns the operational outcome of inspecting these
 synthetic artifacts. Business health, replay authorization, recovery,
@@ -45,6 +52,17 @@ a fresh task-owned WSL virtual environment. The environment used Ubuntu
 24.04.5 LTS, Python 3.12.3, SQLite 3.45.1, and pip 24.0. Ruff 0.15.21 passed
 on both Python files from Windows, and Git's whitespace check passed.
 
-The offline install for the declared POC stack stopped because Prefect 3.8.8
-was unavailable from the authorized local inputs. The scheduled pytest node
-and its regression cases remain unrun.
+The first offline install could not acquire Prefect 3.8.8. After that pin
+became available and the declared POC stack was installed, the scheduled
+case reached the post-executor snapshot. It failed when the snapshot
+rejected a nonempty WAL after the owned processes had exited. A local
+SQLite probe showed that the immutable URI missed committed rows stored
+only in the WAL. The probe read those rows using standard read-only mode
+with the database and WAL copied together and confirmed that the originals
+were unchanged.
+
+On Ubuntu 24.04 in WSL, the revised scheduled maintenance case, the existing
+scheduled success and controlled-failure cases, and all eight V3-07G
+read-only fixture tests passed. Pytest reported 11 passed in 185.74 seconds
+with zero skips. The local run used Prefect 3.8.8, FastAPI 0.154.0,
+SQLAlchemy 2.0.44, and pydocket 0.27.1.

@@ -210,9 +210,11 @@ import inspect
 import json
 import os
 import pickle
+import shutil
 import signal
 import socket
 import sqlite3
+import stat
 import subprocess
 import sys
 import tempfile
@@ -5250,9 +5252,7 @@ raise SystemExit(payload.get("exit_code", 1))
 """
 
 
-def _read_only_schedule_store_counts(
-    state_root: Path, *, immutable: bool = False
-) -> dict[str, int]:
+def _read_only_schedule_store_counts(state_root: Path) -> dict[str, int]:
     """Read-only sqlite row counts of the 05E1 schedule tables.
 
     The 05B read-only helper's exact protocol, over the five tables
@@ -5265,8 +5265,7 @@ def _read_only_schedule_store_counts(
 
     database_path = state_root / "prefect.db"
     assert database_path.is_relative_to(state_root), database_path
-    query = "?mode=ro&immutable=1" if immutable else "?mode=ro"
-    connection = sqlite3.connect(database_path.as_uri() + query, uri=True)
+    connection = sqlite3.connect(database_path.as_uri() + "?mode=ro", uri=True)
     try:
         counts: dict[str, int] = {}
         for table in (
@@ -8572,10 +8571,9 @@ def _safe_state_name(value, *, task_name=None, state_type=None):
 
 
 def _snapshot():
-    # Only the 07H parent proves the database is quiescent and carries
-    # no pending WAL/rollback journal before launching this reader.
-    query = "?mode=ro&immutable=1" if maintenance_read else "?mode=ro"
-    connection = sqlite3.connect("file:" + str(db_path) + query, uri=True)
+    connection = sqlite3.connect(
+        "file:" + str(db_path) + "?mode=ro", uri=True
+    )
     try:
         counts = {
             table: connection.execute(
@@ -9640,6 +9638,7 @@ def _run_v3_05f_bounded_execution_scenario(
     cleanup_proof: _V3_05FCleanupProof,
     mode: str,
     expected_terminal_state_type: str,
+    maintenance_inputs_before: dict[str, str] | None = None,
 ) -> dict:
     """The complete shared 05F scenario body; the caller owns cleanup.
 
@@ -9714,37 +9713,52 @@ def _run_v3_05f_bounded_execution_scenario(
         cleanup_proof=cleanup_proof,
         guard_root=guard_root,
     )
+    reader_db_path = db_path
     if maintenance_read:
         executor_status = executor.returncode
         assert executor_status == 0, _v3_05f_child_status(
             "executor", executor_status, executor_payload
         )
+        assert cleanup_proof.root_released, "executor process exit is unproven"
+        inputs_unchanged = (
+            _v3_07h_inputs_snapshot(state_root / "maintenance-inputs")
+            == maintenance_inputs_before
+        )
+        assert inputs_unchanged, "the scheduled read changed fixture files"
         store_before_reader = _v3_07h_store_snapshot(db_path)
-    counts_after_executor = _read_only_schedule_store_counts(
-        state_root, immutable=maintenance_read
-    )
-    reader, reader_payload, _reader_pid = _spawn_v3_05f_child(
-        source=_V3_05F_READER_CHILD_SOURCE,
-        role="reader",
-        arguments=[
-            str(db_path),
-            str(state_root),
-            str(reader_cwd),
-            str(PROJECT_ROOT),
-            FIXTURE_SECRET,
-            *([mode] if maintenance_read else []),
-        ],
-        spawn_cwd=reader_cwd,
-        temp_root=state_root,
-        deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
-        cleanup_proof=cleanup_proof,
-    )
-    counts_after_reader = _read_only_schedule_store_counts(
-        state_root, immutable=maintenance_read
-    )
-    if maintenance_read:
-        store_unchanged = _v3_07h_store_snapshot(db_path) == store_before_reader
-        assert store_unchanged, "the fresh reader changed the Prefect store"
+    try:
+        if maintenance_read:
+            reader_db_path = _v3_07h_copy_store(db_path, store_before_reader)
+            assert _v3_07h_store_snapshot(db_path) == store_before_reader, (
+                "copying changed the original Prefect store"
+            )
+        counts_after_executor = _read_only_schedule_store_counts(
+            reader_db_path.parent
+        )
+        reader, reader_payload, _reader_pid = _spawn_v3_05f_child(
+            source=_V3_05F_READER_CHILD_SOURCE,
+            role="reader",
+            arguments=[
+                str(reader_db_path),
+                str(state_root),
+                str(reader_cwd),
+                str(PROJECT_ROOT),
+                FIXTURE_SECRET,
+                *([mode] if maintenance_read else []),
+            ],
+            spawn_cwd=reader_cwd,
+            temp_root=state_root,
+            deadline_seconds=_V3_05F_READER_DEADLINE_SECONDS,
+            cleanup_proof=cleanup_proof,
+        )
+        counts_after_reader = _read_only_schedule_store_counts(
+            reader_db_path.parent
+        )
+    finally:
+        if maintenance_read and cleanup_proof.root_released:
+            assert _v3_07h_store_snapshot(db_path) == store_before_reader, (
+                "the original Prefect store changed during the scratch read"
+            )
 
     # No raw child output and no process object on any failure
     # surface (the no-log/no-traceback boundary): both children's
@@ -10191,12 +10205,17 @@ def _run_v3_05f_bounded_execution_scenario(
     assert Path(reader_payload["cwd"]).resolve() == reader_cwd.resolve()
     assert reader_payload["repo_opens"] == []
     assert reader_payload["state_opens"], reader_payload
-    unexpected_opens = [
-        path
-        for path in reader_payload["state_opens"]
-        if not path.startswith(os.path.normcase(str(db_path)))
-    ]
-    assert unexpected_opens == [], unexpected_opens
+    if maintenance_read:
+        assert reader_payload["state_opens"] == [
+            os.path.normcase(str(reader_db_path))
+        ]
+    else:
+        unexpected_opens = [
+            path
+            for path in reader_payload["state_opens"]
+            if not path.startswith(os.path.normcase(str(reader_db_path)))
+        ]
+        assert unexpected_opens == [], unexpected_opens
 
     # Cross-layer invariance: the fixture DomainJob and checkpoint
     # prefix are value-equal, the whole fixture occurrence and its
@@ -10242,18 +10261,43 @@ def _run_v3_05f_bounded_execution_scenario(
 
 def _v3_07h_store_snapshot(db_path: Path) -> dict[str, str]:
     """Hash the quiescent database and every present SQLite companion."""
-    snapshot = {"database": hashlib.sha256(db_path.read_bytes()).hexdigest()}
-    for suffix in ("-journal", "-wal", "-shm"):
-        companion = db_path.with_name(db_path.name + suffix)
-        if companion.is_file():
-            content = companion.read_bytes()
-            if suffix in ("-journal", "-wal") and content:
-                raise AssertionError("the Prefect store has an unclosed journal")
-            snapshot[suffix] = hashlib.sha256(content).hexdigest()
+    snapshot: dict[str, str] = {}
+    for suffix in ("", "-journal", "-wal", "-shm"):
+        path = db_path.with_name(db_path.name + suffix)
+        try:
+            mode = path.lstat().st_mode
+        except FileNotFoundError:
+            if not suffix:
+                raise
+            continue
+        assert stat.S_ISREG(mode), "unexpected Prefect store file type"
+        content = path.read_bytes()
+        if suffix == "-journal" and content:
+            raise AssertionError("the Prefect store has a nonempty rollback journal")
+        snapshot[suffix] = hashlib.sha256(content).hexdigest()
     return snapshot
 
 
+def _v3_07h_copy_store(db_path: Path, snapshot: dict[str, str]) -> Path:
+    # Committed rows can still live in the WAL after every writer exits.
+    # SQLite can rebuild SHM in the copy's private directory.
+    reader_root = Path(
+        tempfile.mkdtemp(prefix="maintenance-store-", dir=db_path.parent)
+    )
+    for suffix in ("", "-wal"):
+        if suffix in snapshot:
+            name = db_path.name + suffix
+            shutil.copyfile(db_path.parent / name, reader_root / name)
+    reader_db_path = reader_root / db_path.name
+    copied_hashes = _v3_07h_store_snapshot(reader_db_path)
+    assert copied_hashes == {
+        suffix: snapshot[suffix] for suffix in ("", "-wal") if suffix in snapshot
+    }, "the scratch copy does not match the Prefect database and WAL"
+    return reader_db_path
+
+
 def _v3_07h_inputs_snapshot(root: Path) -> dict[str, str]:
+    assert not root.is_symlink() and root.is_dir(), "unexpected fixture directory type"
     entries = {path.name: path for path in root.iterdir()}
     inventory_matches = entries.keys() == {
         "source.db", "scratch.db", "invalid.db", "other.db", "wrong-schema.db"
@@ -10308,6 +10352,7 @@ def test_scheduled_maintenance_backup_read_check(
                 cleanup_proof=cleanup_proof,
                 mode="maintenance-read",
                 expected_terminal_state_type=_V3_05F_TERMINAL_FAILURE_STATE_TYPE,
+                maintenance_inputs_before=before,
             )
         finally:
             if cleanup_proof.root_released:
