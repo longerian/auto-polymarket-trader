@@ -54,16 +54,16 @@
         "mutation_performed": false,
         "outcome": "HOLD",
         "overall": {
-          "baseline_cumulative_return": -0.64,
-          "baseline_hit_rate": 0.625,
+          "baseline_cumulative_return": 0.5,
+          "baseline_hit_rate": 0.714286,
           "baseline_max_drawdown": 1.55,
-          "baseline_mean_return": -0.08,
-          "baseline_median_return": 0.09,
+          "baseline_mean_return": 0.035714,
+          "baseline_median_return": 0.27,
           "caliber_coverage": 1.0,
           "caliber_invalid": 0,
           "caliber_invalid_reasons": [],
-          "caliber_total": 8,
-          "caliber_valid": 8,
+          "caliber_total": 14,
+          "caliber_valid": 14,
           "coverage_rate": null,
           "delta_cumulative_return": 0.0,
           "delta_hit_rate": 0.0,
@@ -72,24 +72,24 @@
           "delta_median_return": 0.0,
           "metrics_status": "ok",
           "no_trade_rate": null,
-          "sample_count": 8,
-          "shadow_cumulative_return": -0.64,
-          "shadow_hit_rate": 0.625,
+          "sample_count": 14,
+          "shadow_cumulative_return": 0.5,
+          "shadow_hit_rate": 0.714286,
           "shadow_max_drawdown": 1.55,
-          "shadow_mean_return": -0.08,
-          "shadow_median_return": 0.09
+          "shadow_mean_return": 0.035714,
+          "shadow_median_return": 0.27
         },
-        "pair_count": 8,
+        "pair_count": 14,
         "reasons": [
           "paired_sample_size",
           "confidence_tier"
         ],
         "researchbench_metrics": {
           "error_count": 0,
-          "generated_at": "2026-12-01T14:11:21.944116+00:00",
+          "generated_at": "2026-12-03T14:00:51.572244+00:00",
           "pending_judge_cases": 20,
-          "review_count": 425,
-          "silver_count": 178,
+          "review_count": 427,
+          "silver_count": 183,
           "strategy_key": "football_1x2_bounded_loss",
           "version": "1.4.0"
         },
@@ -122,16 +122,16 @@
           }
         },
         "subgroup_t2": {
-          "baseline_cumulative_return": -0.64,
-          "baseline_hit_rate": 0.625,
+          "baseline_cumulative_return": 0.5,
+          "baseline_hit_rate": 0.714286,
           "baseline_max_drawdown": 1.55,
-          "baseline_mean_return": -0.08,
-          "baseline_median_return": 0.09,
+          "baseline_mean_return": 0.035714,
+          "baseline_median_return": 0.27,
           "caliber_coverage": 1.0,
           "caliber_invalid": 0,
           "caliber_invalid_reasons": [],
-          "caliber_total": 8,
-          "caliber_valid": 8,
+          "caliber_total": 14,
+          "caliber_valid": 14,
           "coverage_rate": null,
           "delta_cumulative_return": 0.0,
           "delta_hit_rate": 0.0,
@@ -140,19 +140,19 @@
           "delta_median_return": 0.0,
           "metrics_status": "ok",
           "no_trade_rate": null,
-          "sample_count": 8,
-          "shadow_cumulative_return": -0.64,
-          "shadow_hit_rate": 0.625,
+          "sample_count": 14,
+          "shadow_cumulative_return": 0.5,
+          "shadow_hit_rate": 0.714286,
           "shadow_max_drawdown": 1.55,
-          "shadow_mean_return": -0.08,
-          "shadow_median_return": 0.09
+          "shadow_mean_return": 0.035714,
+          "shadow_median_return": 0.27
         },
         "subgroup_t24": null
       },
-      "last_evaluation_hash": "7c6c8f473ce59b05dfca0cd12ed398ca7df74becf8d115689a6212f8d5201cb5",
+      "last_evaluation_hash": "ffd9fc538708bd777cad42523ea77b940127078fe67672ce0d295907f5a4fe6c",
       "last_notification": null,
       "last_notified_hash": null,
-      "paired_samples": 8,
+      "paired_samples": 14,
       "parameter_changes": {
         "minimum_top_gap": "0.12",
         "minimum_top_probability": "0.45"
@@ -163,7 +163,7 @@
       "shadow_version": "1.4.0",
       "status": "hold",
       "strategy_key": "football_1x2_bounded_loss",
-      "updated_at": "2026-12-01T14:11:24.369414+00:00"
+      "updated_at": "2026-12-03T14:01:07.438453+00:00"
     }
   ],
   "config_summary": {
@@ -191,11 +191,11 @@
   "eval_results": [],
   "evolution_review": {
     "active_shadow_count": 1,
-    "eval_failure_fingerprint": "d2874b39175a63fd158d0fc3bdb725b40e00468985af1de6844f7e851d52abdc",
+    "eval_failure_fingerprint": "52430d08f9ed3cd1fe5f4a4f2dcca5935ac6e1303fcdec9365dd8ad49df14622",
     "eval_failures_detected": [
       {
         "name": "production_latest",
-        "pass_rate": 0.5,
+        "pass_rate": 0.55,
         "version": "unknown"
       }
     ],
@@ -204,22 +204,22 @@
     "hindsight_patterns_is_new": true,
     "last_proposal_timestamp": "2026-11-08T14:10:20.742237+00:00",
     "min_new_samples_required": 30,
-    "new_samples_since_last": 15,
+    "new_samples_since_last": 16,
     "recommendation": "active_shadow_exists_no_new_proposal",
     "repeating_pattern_fingerprint": null,
     "repeating_patterns_detected": [],
     "repeating_patterns_is_new": false,
-    "researchbench_fingerprint": "292dcc130d84e37b1b2f86765437bd41efd0536d88eaf1da7bad79b13d2d68a1",
+    "researchbench_fingerprint": "c264e9899a059e56368b206d1e9b246a70395929be8b9045c7ce6ad613ca8db8",
     "researchbench_is_new": true,
-    "resolved_sample_count": 699,
+    "resolved_sample_count": 700,
     "sufficient_evidence": false,
     "trigger_reason": [
-      "only 15 new resolved samples since last proposal (need \u226530)"
+      "only 16 new resolved samples since last proposal (need \u226530)"
     ],
     "trigger_sources": []
   },
   "hindsight_patterns": {
-    "attribution_count": 65,
+    "attribution_count": 66,
     "available": true,
     "provenance": "data/hindsight-gaps/attributions",
     "signal_category_breakdown": {
@@ -306,6 +306,7 @@
           "L003",
           "L004",
           "L006",
+          "L007",
           "v2cal-3b5b1ad45518",
           "v2cal-73e7aaf92d15"
         ],
@@ -1349,7 +1350,7 @@
           "researchbench_bound"
         ],
         "mutation_performed": false,
-        "pair_count": 8,
+        "pair_count": 14,
         "pair_keys": [
           "football_1x2_bounded_loss:6757103:T2:daily-20261124T000013Z-m011-t2-8074f799106b:102682",
           "football_1x2_bounded_loss:6757410:T2:daily-20261124T000013Z-m012-t2-754162907fce:102684",
@@ -1358,7 +1359,13 @@
           "football_1x2_bounded_loss:6757604:T2:daily-20261124T000013Z-m014-t2-74f43920e957:102686",
           "football_1x2_bounded_loss:7196186:T2:daily-20261127T120025Z-m001-t2-a37fc8359656:102837",
           "football_1x2_bounded_loss:7200285:T2:daily-20261127T120025Z-m002-t2-970b6c0b9c5a:102838",
-          "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839"
+          "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839",
+          "football_1x2_bounded_loss:7319683:T2:daily-20261201T055912Z-m001-t2-c5ec9f6f8885:102888",
+          "football_1x2_bounded_loss:7323747:T2:daily-20261201T055912Z-m005-t2-61e434736192:102895",
+          "football_1x2_bounded_loss:7323753:T2:daily-20261201T055912Z-m002-t2-942ac0ed977f:102891",
+          "football_1x2_bounded_loss:7323756:T2:daily-20261201T055912Z-m004-t2-354cc65ad655:102889",
+          "football_1x2_bounded_loss:7325485:T2:daily-20261201T055912Z-m008-t2-38f4bd20f1b2:102894",
+          "football_1x2_bounded_loss:7326645:T2:daily-20261201T055912Z-m010-t2-80b931bb7f66:102896"
         ],
         "paired_metrics": {
           "actual_execution": {
@@ -1381,16 +1388,16 @@
           "lineage_integrity_ok": true,
           "mutation_performed": false,
           "overall": {
-            "baseline_cumulative_return": -0.64,
-            "baseline_hit_rate": 0.625,
+            "baseline_cumulative_return": 0.5,
+            "baseline_hit_rate": 0.714286,
             "baseline_max_drawdown": 1.55,
-            "baseline_mean_return": -0.08,
-            "baseline_median_return": 0.09,
+            "baseline_mean_return": 0.035714,
+            "baseline_median_return": 0.27,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
-            "caliber_total": 8,
-            "caliber_valid": 8,
+            "caliber_total": 14,
+            "caliber_valid": 14,
             "coverage_rate": null,
             "delta_cumulative_return": 0.0,
             "delta_hit_rate": 0.0,
@@ -1399,14 +1406,14 @@
             "delta_median_return": 0.0,
             "metrics_status": "ok",
             "no_trade_rate": null,
-            "sample_count": 8,
-            "shadow_cumulative_return": -0.64,
-            "shadow_hit_rate": 0.625,
+            "sample_count": 14,
+            "shadow_cumulative_return": 0.5,
+            "shadow_hit_rate": 0.714286,
             "shadow_max_drawdown": 1.55,
-            "shadow_mean_return": -0.08,
-            "shadow_median_return": 0.09
+            "shadow_mean_return": 0.035714,
+            "shadow_median_return": 0.27
           },
-          "pair_count": 8,
+          "pair_count": 14,
           "pair_keys": [
             "football_1x2_bounded_loss:6757103:T2:daily-20261124T000013Z-m011-t2-8074f799106b:102682",
             "football_1x2_bounded_loss:6757410:T2:daily-20261124T000013Z-m012-t2-754162907fce:102684",
@@ -1415,9 +1422,15 @@
             "football_1x2_bounded_loss:6757604:T2:daily-20261124T000013Z-m014-t2-74f43920e957:102686",
             "football_1x2_bounded_loss:7196186:T2:daily-20261127T120025Z-m001-t2-a37fc8359656:102837",
             "football_1x2_bounded_loss:7200285:T2:daily-20261127T120025Z-m002-t2-970b6c0b9c5a:102838",
-            "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839"
+            "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839",
+            "football_1x2_bounded_loss:7319683:T2:daily-20261201T055912Z-m001-t2-c5ec9f6f8885:102888",
+            "football_1x2_bounded_loss:7323747:T2:daily-20261201T055912Z-m005-t2-61e434736192:102895",
+            "football_1x2_bounded_loss:7323753:T2:daily-20261201T055912Z-m002-t2-942ac0ed977f:102891",
+            "football_1x2_bounded_loss:7323756:T2:daily-20261201T055912Z-m004-t2-354cc65ad655:102889",
+            "football_1x2_bounded_loss:7325485:T2:daily-20261201T055912Z-m008-t2-38f4bd20f1b2:102894",
+            "football_1x2_bounded_loss:7326645:T2:daily-20261201T055912Z-m010-t2-80b931bb7f66:102896"
           ],
-          "sample_window_end": "2026-11-28T17:54:33Z",
+          "sample_window_end": "2026-12-02T22:47:40.735801Z",
           "sample_window_start": "2026-11-25T15:46:46.998657Z",
           "strategy_key": "football_1x2_bounded_loss",
           "subgroup_leagues": {
@@ -1448,18 +1461,17 @@
               "shadow_median_return": 0.07
             }
           },
-          "subgroup_standard": null,
-          "subgroup_strong": {
-            "baseline_cumulative_return": -0.64,
-            "baseline_hit_rate": 0.625,
-            "baseline_max_drawdown": 1.55,
-            "baseline_mean_return": -0.08,
-            "baseline_median_return": 0.09,
+          "subgroup_standard": {
+            "baseline_cumulative_return": -0.49,
+            "baseline_hit_rate": 0.0,
+            "baseline_max_drawdown": 0.49,
+            "baseline_mean_return": -0.49,
+            "baseline_median_return": -0.49,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
-            "caliber_total": 8,
-            "caliber_valid": 8,
+            "caliber_total": 1,
+            "caliber_valid": 1,
             "coverage_rate": null,
             "delta_cumulative_return": 0.0,
             "delta_hit_rate": 0.0,
@@ -1468,24 +1480,50 @@
             "delta_median_return": 0.0,
             "metrics_status": "ok",
             "no_trade_rate": null,
-            "sample_count": 8,
-            "shadow_cumulative_return": -0.64,
-            "shadow_hit_rate": 0.625,
+            "sample_count": 1,
+            "shadow_cumulative_return": -0.49,
+            "shadow_hit_rate": 0.0,
+            "shadow_max_drawdown": 0.49,
+            "shadow_mean_return": -0.49,
+            "shadow_median_return": -0.49
+          },
+          "subgroup_strong": {
+            "baseline_cumulative_return": 0.99,
+            "baseline_hit_rate": 0.769231,
+            "baseline_max_drawdown": 1.55,
+            "baseline_mean_return": 0.076154,
+            "baseline_median_return": 0.3,
+            "caliber_coverage": 1.0,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 13,
+            "caliber_valid": 13,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "metrics_status": "ok",
+            "no_trade_rate": null,
+            "sample_count": 13,
+            "shadow_cumulative_return": 0.99,
+            "shadow_hit_rate": 0.769231,
             "shadow_max_drawdown": 1.55,
-            "shadow_mean_return": -0.08,
-            "shadow_median_return": 0.09
+            "shadow_mean_return": 0.076154,
+            "shadow_median_return": 0.3
           },
           "subgroup_t2": {
-            "baseline_cumulative_return": -0.64,
-            "baseline_hit_rate": 0.625,
+            "baseline_cumulative_return": 0.5,
+            "baseline_hit_rate": 0.714286,
             "baseline_max_drawdown": 1.55,
-            "baseline_mean_return": -0.08,
-            "baseline_median_return": 0.09,
+            "baseline_mean_return": 0.035714,
+            "baseline_median_return": 0.27,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
-            "caliber_total": 8,
-            "caliber_valid": 8,
+            "caliber_total": 14,
+            "caliber_valid": 14,
             "coverage_rate": null,
             "delta_cumulative_return": 0.0,
             "delta_hit_rate": 0.0,
@@ -1494,23 +1532,23 @@
             "delta_median_return": 0.0,
             "metrics_status": "ok",
             "no_trade_rate": null,
-            "sample_count": 8,
-            "shadow_cumulative_return": -0.64,
-            "shadow_hit_rate": 0.625,
+            "sample_count": 14,
+            "shadow_cumulative_return": 0.5,
+            "shadow_hit_rate": 0.714286,
             "shadow_max_drawdown": 1.55,
-            "shadow_mean_return": -0.08,
-            "shadow_median_return": 0.09
+            "shadow_mean_return": 0.035714,
+            "shadow_median_return": 0.27
           },
           "subgroup_t24": null,
-          "unpaired_baseline_count": 839,
+          "unpaired_baseline_count": 840,
           "unpaired_shadow_count": 0
         },
         "researchbench_metrics": {
           "error_count": 0,
-          "generated_at": "2026-12-01T14:11:21.944116+00:00",
+          "generated_at": "2026-12-03T14:00:51.572244+00:00",
           "pending_judge_cases": 20,
-          "review_count": 425,
-          "silver_count": 178,
+          "review_count": 427,
+          "silver_count": 183,
           "strategy_key": "football_1x2_bounded_loss",
           "version": "1.4.0"
         }
@@ -1573,16 +1611,16 @@
           "lineage_integrity_ok": true,
           "mutation_performed": false,
           "overall": {
-            "baseline_cumulative_return": -0.64,
-            "baseline_hit_rate": 0.625,
+            "baseline_cumulative_return": 0.5,
+            "baseline_hit_rate": 0.714286,
             "baseline_max_drawdown": 1.55,
-            "baseline_mean_return": -0.08,
-            "baseline_median_return": 0.09,
+            "baseline_mean_return": 0.035714,
+            "baseline_median_return": 0.27,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
-            "caliber_total": 8,
-            "caliber_valid": 8,
+            "caliber_total": 14,
+            "caliber_valid": 14,
             "coverage_rate": null,
             "delta_cumulative_return": 0.0,
             "delta_hit_rate": 0.0,
@@ -1591,14 +1629,14 @@
             "delta_median_return": 0.0,
             "metrics_status": "ok",
             "no_trade_rate": null,
-            "sample_count": 8,
-            "shadow_cumulative_return": -0.64,
-            "shadow_hit_rate": 0.625,
+            "sample_count": 14,
+            "shadow_cumulative_return": 0.5,
+            "shadow_hit_rate": 0.714286,
             "shadow_max_drawdown": 1.55,
-            "shadow_mean_return": -0.08,
-            "shadow_median_return": 0.09
+            "shadow_mean_return": 0.035714,
+            "shadow_median_return": 0.27
           },
-          "pair_count": 8,
+          "pair_count": 14,
           "pair_keys": [
             "football_1x2_bounded_loss:6757103:T2:daily-20261124T000013Z-m011-t2-8074f799106b:102682",
             "football_1x2_bounded_loss:6757410:T2:daily-20261124T000013Z-m012-t2-754162907fce:102684",
@@ -1607,9 +1645,15 @@
             "football_1x2_bounded_loss:6757604:T2:daily-20261124T000013Z-m014-t2-74f43920e957:102686",
             "football_1x2_bounded_loss:7196186:T2:daily-20261127T120025Z-m001-t2-a37fc8359656:102837",
             "football_1x2_bounded_loss:7200285:T2:daily-20261127T120025Z-m002-t2-970b6c0b9c5a:102838",
-            "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839"
+            "football_1x2_bounded_loss:7202438:T2:daily-20261127T120025Z-m009-t2-1ed05e46f565:102839",
+            "football_1x2_bounded_loss:7319683:T2:daily-20261201T055912Z-m001-t2-c5ec9f6f8885:102888",
+            "football_1x2_bounded_loss:7323747:T2:daily-20261201T055912Z-m005-t2-61e434736192:102895",
+            "football_1x2_bounded_loss:7323753:T2:daily-20261201T055912Z-m002-t2-942ac0ed977f:102891",
+            "football_1x2_bounded_loss:7323756:T2:daily-20261201T055912Z-m004-t2-354cc65ad655:102889",
+            "football_1x2_bounded_loss:7325485:T2:daily-20261201T055912Z-m008-t2-38f4bd20f1b2:102894",
+            "football_1x2_bounded_loss:7326645:T2:daily-20261201T055912Z-m010-t2-80b931bb7f66:102896"
           ],
-          "sample_window_end": "2026-11-28T17:54:33Z",
+          "sample_window_end": "2026-12-02T22:47:40.735801Z",
           "sample_window_start": "2026-11-25T15:46:46.998657Z",
           "strategy_key": "football_1x2_bounded_loss",
           "subgroup_leagues": {
@@ -1640,18 +1684,17 @@
               "shadow_median_return": 0.07
             }
           },
-          "subgroup_standard": null,
-          "subgroup_strong": {
-            "baseline_cumulative_return": -0.64,
-            "baseline_hit_rate": 0.625,
-            "baseline_max_drawdown": 1.55,
-            "baseline_mean_return": -0.08,
-            "baseline_median_return": 0.09,
+          "subgroup_standard": {
+            "baseline_cumulative_return": -0.49,
+            "baseline_hit_rate": 0.0,
+            "baseline_max_drawdown": 0.49,
+            "baseline_mean_return": -0.49,
+            "baseline_median_return": -0.49,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
-            "caliber_total": 8,
-            "caliber_valid": 8,
+            "caliber_total": 1,
+            "caliber_valid": 1,
             "coverage_rate": null,
             "delta_cumulative_return": 0.0,
             "delta_hit_rate": 0.0,
@@ -1660,24 +1703,50 @@
             "delta_median_return": 0.0,
             "metrics_status": "ok",
             "no_trade_rate": null,
-            "sample_count": 8,
-            "shadow_cumulative_return": -0.64,
-            "shadow_hit_rate": 0.625,
+            "sample_count": 1,
+            "shadow_cumulative_return": -0.49,
+            "shadow_hit_rate": 0.0,
+            "shadow_max_drawdown": 0.49,
+            "shadow_mean_return": -0.49,
+            "shadow_median_return": -0.49
+          },
+          "subgroup_strong": {
+            "baseline_cumulative_return": 0.99,
+            "baseline_hit_rate": 0.769231,
+            "baseline_max_drawdown": 1.55,
+            "baseline_mean_return": 0.076154,
+            "baseline_median_return": 0.3,
+            "caliber_coverage": 1.0,
+            "caliber_invalid": 0,
+            "caliber_invalid_reasons": [],
+            "caliber_total": 13,
+            "caliber_valid": 13,
+            "coverage_rate": null,
+            "delta_cumulative_return": 0.0,
+            "delta_hit_rate": 0.0,
+            "delta_max_drawdown": 0.0,
+            "delta_mean_return": 0.0,
+            "delta_median_return": 0.0,
+            "metrics_status": "ok",
+            "no_trade_rate": null,
+            "sample_count": 13,
+            "shadow_cumulative_return": 0.99,
+            "shadow_hit_rate": 0.769231,
             "shadow_max_drawdown": 1.55,
-            "shadow_mean_return": -0.08,
-            "shadow_median_return": 0.09
+            "shadow_mean_return": 0.076154,
+            "shadow_median_return": 0.3
           },
           "subgroup_t2": {
-            "baseline_cumulative_return": -0.64,
-            "baseline_hit_rate": 0.625,
+            "baseline_cumulative_return": 0.5,
+            "baseline_hit_rate": 0.714286,
             "baseline_max_drawdown": 1.55,
-            "baseline_mean_return": -0.08,
-            "baseline_median_return": 0.09,
+            "baseline_mean_return": 0.035714,
+            "baseline_median_return": 0.27,
             "caliber_coverage": 1.0,
             "caliber_invalid": 0,
             "caliber_invalid_reasons": [],
-            "caliber_total": 8,
-            "caliber_valid": 8,
+            "caliber_total": 14,
+            "caliber_valid": 14,
             "coverage_rate": null,
             "delta_cumulative_return": 0.0,
             "delta_hit_rate": 0.0,
@@ -1686,15 +1755,15 @@
             "delta_median_return": 0.0,
             "metrics_status": "ok",
             "no_trade_rate": null,
-            "sample_count": 8,
-            "shadow_cumulative_return": -0.64,
-            "shadow_hit_rate": 0.625,
+            "sample_count": 14,
+            "shadow_cumulative_return": 0.5,
+            "shadow_hit_rate": 0.714286,
             "shadow_max_drawdown": 1.55,
-            "shadow_mean_return": -0.08,
-            "shadow_median_return": 0.09
+            "shadow_mean_return": 0.035714,
+            "shadow_median_return": 0.27
           },
           "subgroup_t24": null,
-          "unpaired_baseline_count": 839,
+          "unpaired_baseline_count": 840,
           "unpaired_shadow_count": 0
         },
         "reasons": [
@@ -2563,7 +2632,7 @@
       },
       "cases": [
         {
-          "case_id": "production:wf-20261202T120932Z-203462041aad",
+          "case_id": "production:wf-20261203T120142Z-37ae7c36160c",
           "category": "production",
           "checks": [
             {
@@ -2573,7 +2642,119 @@
               "required": true
             },
             {
-              "message": "t2_runs=1, completed=0, scheduled=1, running=0; pending T2 execution (not overdue)",
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261203T120110Z-4749d56437eb",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261203T000036Z-711764aa682c",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=4, completed=0, scheduled=4, running=0; pending T2 execution (not overdue)",
               "name": "fact:automation.t2_has_success",
               "passed": true,
               "required": true
@@ -2635,7 +2816,69 @@
               "required": false
             },
             {
-              "message": "t2_runs=10, completed=0, scheduled=10, running=0; pending T2 execution (not overdue)",
+              "message": "t2_runs=10, completed=10, scheduled=0, running=0, failed=0, missed=0",
+              "name": "fact:automation.t2_has_success",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:automation.t2_missed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.failed",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.duplicate_strategy_orders",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:execution.missing_persisted_submissions",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0}",
+              "name": "fact:diagnostics.open_blocker_or_critical",
+              "passed": true,
+              "required": true
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
+              "name": "fact:workflow.failed_stage_attempts",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
+              "name": "fact:automation.t2_failed",
+              "passed": true,
+              "required": false
+            }
+          ],
+          "passed": true,
+          "score": 1.0
+        },
+        {
+          "case_id": "production:wf-20261202T120932Z-203462041aad",
+          "category": "production",
+          "checks": [
+            {
+              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
+              "name": "fact:workflow.unrecovered_failed_stages",
+              "passed": true,
+              "required": false
+            },
+            {
+              "message": "t2_runs=1, completed=0, scheduled=1, running=0; pending T2 execution (not overdue)",
               "name": "fact:automation.t2_has_success",
               "passed": true,
               "required": true
@@ -2697,15 +2940,15 @@
               "required": false
             },
             {
-              "message": "t2_runs=4, completed=0, scheduled=3, running=1; pending T2 is OVERDUE (exceeded grace period)",
+              "message": "t2_runs=4, completed=0, failed=0, missed=4; at least one T2 completed required",
               "name": "fact:automation.t2_has_success",
               "passed": false,
               "required": true
             },
             {
-              "message": "actual=0; expected={'eq': 0}",
+              "message": "actual=4; expected={'eq': 0}",
               "name": "fact:automation.t2_missed",
-              "passed": true,
+              "passed": false,
               "required": true
             },
             {
@@ -2746,7 +2989,7 @@
             }
           ],
           "passed": false,
-          "score": 0.8333
+          "score": 0.6667
         },
         {
           "case_id": "production:wf-20261130T120101Z-bf8f88be219a",
@@ -3609,195 +3852,9 @@
           ],
           "passed": false,
           "score": 0.8333
-        },
-        {
-          "case_id": "production:wf-20261019T000423Z-0f42ad94c478",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=9, completed=6, scheduled=0, running=0, failed=1, missed=2",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=2; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": false,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=3; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": false,
-              "required": false
-            },
-            {
-              "message": "actual=1; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": false,
-              "required": false
-            }
-          ],
-          "passed": false,
-          "score": 0.8333
-        },
-        {
-          "case_id": "production:wf-20261018T120109Z-a74f6f067129",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=4, completed=4, scheduled=0, running=0, failed=0, missed=0",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "actual=0; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": true,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
-        },
-        {
-          "case_id": "production:wf-20261017T000611Z-93b4177be861",
-          "category": "production",
-          "checks": [
-            {
-              "message": "actual=0; expected={'eq': 0} (historical workflow, reliability metric)",
-              "name": "fact:workflow.unrecovered_failed_stages",
-              "passed": true,
-              "required": false
-            },
-            {
-              "message": "t2_runs=19, completed=17, scheduled=0, running=0, failed=2, missed=0",
-              "name": "fact:automation.t2_has_success",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:automation.t2_missed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.failed",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.duplicate_strategy_orders",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:execution.missing_persisted_submissions",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=0; expected={'eq': 0}",
-              "name": "fact:diagnostics.open_blocker_or_critical",
-              "passed": true,
-              "required": true
-            },
-            {
-              "message": "actual=1; expected={'eq': 0} (reliability metric, non-blocking)",
-              "name": "fact:workflow.failed_stage_attempts",
-              "passed": false,
-              "required": false
-            },
-            {
-              "message": "actual=2; expected={'eq': 0} (historical reliability metric \u2014 counted cumulatively, non-blocking if later retried successfully)",
-              "name": "fact:automation.t2_failed",
-              "passed": false,
-              "required": false
-            }
-          ],
-          "passed": true,
-          "score": 1.0
         }
       ],
-      "pass_rate": 0.5,
+      "pass_rate": 0.55,
       "passed": false
     }
   },
@@ -3809,7 +3866,7 @@
     "pending_content_hash": "e7e1cd7e9ee92ab0",
     "pending_judge_cases": 20,
     "pending_provenance": "data/research-bench/pending-judge-cases.json",
-    "review_count": 121,
+    "review_count": 125,
     "review_items": [
       {
         "content_hash": "0818eba01bf9ccac",
@@ -4228,8 +4285,16 @@
         "id": "daily-20260918T000408Z-m019_v1"
       },
       {
+        "content_hash": "9ae9151e0ffa259a",
+        "id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97_v1"
+      },
+      {
         "content_hash": "cacd4f108c48ff2a",
         "id": "daily-20260920T000421Z-m002_v1"
+      },
+      {
+        "content_hash": "3c9e14a85bd5736e",
+        "id": "daily-20260920T000421Z-m019_v1"
       },
       {
         "content_hash": "b97bec6e5508730f",
@@ -4294,10 +4359,18 @@
       {
         "content_hash": "805d7de86f8e2bf4",
         "id": "edge-sized-v2:20260917T000347Z:4237382_v1"
+      },
+      {
+        "content_hash": "0619b3522edda13a",
+        "id": "edge-sized-v2:20260920T000421Z:4312337_v1"
+      },
+      {
+        "content_hash": "d8011940aa58c1ce",
+        "id": "edge-sized-v2:20260920T000421Z:4319506_v1"
       }
     ],
     "review_provenance": "data/research-bench/review",
-    "silver_count": 139,
+    "silver_count": 141,
     "silver_items": [
       {
         "content_hash": "620ce1480a43ba6a",
@@ -4854,11 +4927,19 @@
       {
         "content_hash": "f99d1c5f18123b45",
         "id": "daily-20260920T000421Z-m007_v1"
+      },
+      {
+        "content_hash": "e697d2f9bb6d3ba4",
+        "id": "daily-20260920T000421Z-m016_v1"
+      },
+      {
+        "content_hash": "916f054377d3832b",
+        "id": "daily-20260920T000421Z-m018_v1"
       }
     ],
     "silver_provenance": "data/research-bench/silver"
   },
-  "resolved_sample_count": 699,
+  "resolved_sample_count": 700,
   "skipped_inactive_experiments": [],
   "strategy_keys": [
     "football_1x2_bounded_loss"
@@ -4896,12 +4977,12 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.613734,
+      "hit_rate": 0.612857,
       "hits": 429,
       "league_breakdown": {
         "bra": 28,
         "bun": 71,
-        "epl": 87,
+        "epl": 88,
         "fl1": 73,
         "kor": 4,
         "lal": 111,
@@ -4912,7 +4993,7 @@
         "uel": 93
       },
       "lifecycle": "live",
-      "samples": 699,
+      "samples": 700,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0.0,
       "total_pnl": 0.0,
@@ -4959,16 +5040,16 @@
     },
     {
       "executed_samples": 0,
-      "hit_rate": 0.714286,
+      "hit_rate": 0.666667,
       "hits": 10,
       "league_breakdown": {
-        "epl": 4,
+        "epl": 5,
         "lal": 4,
         "sea": 1,
         "ucl": 5
       },
       "lifecycle": "shadow",
-      "samples": 14,
+      "samples": 15,
       "strategy_key": "football_1x2_bounded_loss",
       "total_cost": 0,
       "total_pnl": 0,

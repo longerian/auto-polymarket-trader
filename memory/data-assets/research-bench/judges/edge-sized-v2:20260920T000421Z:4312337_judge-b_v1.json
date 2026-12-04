@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260920T000421Z:4312337",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:346bfa913364d2a2f3390a57fe58e6d83ac4bae1e3f8fa6cb601c5c025e5ad53",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-5"
+  ],
+  "rationale": "The research packet presents a coherent, well-calibrated assessment with balanced evidence on both sides of the market. Core claims (Milan's league form, H2H streak, Benfica defeat, Lecce injuries/form) are sourced to generally reliable outlets (Wikipedia with cross-check, AP/ESPN, Sofascore/Yahoo, SempreMilan) with explicit reliability notes and corroboration statements. Crucially, the assessment honestly discloses contrary evidence — Milan's home fragility, attacking dysfunction under Amorim, and Lecce's momentum — and its probabilistic conclusion (0.55/0.25/0.20) is consistent with the mixed picture rather than overconfident. Limitations are candidly listed (failed feature snapshot, unconfirmed lineups, estimated fatigue impact, preview-sourced injury news), and the medium confidence rating matches this residual uncertainty. No sign of fabricated sourcing, one-sided framing, or hindsight leakage. The evidence does not support a draw/away lean strong enough to veto a home-favored medium-confidence edge; the reasoning adequately accounts for the main risk factors. Minor deductions: no odds comparison is provided to demonstrate actual market mispricing, and all key claims rest on journalistic (not official) sources at T-24 — hence CLEAR rather than a higher-confidence grade.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:34997d45-9646-401d-b0f2-2909c2c295b3",
+    "run_id": "34997d45-9646-401d-b0f2-2909c2c295b3",
+    "model": "glm-5.2"
+  }
+}

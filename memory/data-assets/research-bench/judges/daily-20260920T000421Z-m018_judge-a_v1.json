@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260920T000421Z-m018",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:088fe91011582239cf26b8fd41684d0f0cf26630cd9312ea51378e74fb9804e4",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-6"
+  ],
+  "rationale": "The assessment is well-grounded and internally consistent. Evidence quality is high: results-based claims (evidence-0, -2, -3) come from official listings or wire reports (The Athletic, ESPN, AP) with no editorial spin; the H2H dominance (evidence-4) is cross-corroborated across FotMob, footystats and Wikipedia, which is the strongest single anchor for the 0.50 away probability. Team news (evidence-5) and predicted lineups (evidence-7) are acknowledged as probable rather than certain, and the packet honestly flags the Hakimi questionable/out discrepancy between sources. Reasoning is balanced: the contrary case is stated in concrete, checkable terms (Marseille's crisis run, PSG's domestic leakiness, Hakimi forcing Zaire-Emery to right-back, Velodrome atmosphere), yet the forecast still lands on away 0.50 / home 0.24 / draw 0.26, which is a reasonable synthesis given a 28-5 recent H2H and PSG's front-three form (evidence-6) against Marseille's three straight league defeats and a 4-1 Europa League defeat three days prior (evidence-1). Market consistency is declared aligned, no veto reasons, and the limitations section is candid (build_failed feature snapshot, small 4-matchweek sample, lineup timing, fatigue estimated not measured). Nothing in the packet overstates evidence or hides contrary facts. Minor deductions: reliance on qualitative atmosphere claims (evidence-7) and the missing pipeline feature snapshot, plus small-sample domestic form noise — enough to keep confidence below 0.85 but not to downgrade below CLEAR. No vetoes warranted.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:63564c5c-ff23-4a7f-87db-456c7cb3a9d6",
+    "run_id": "63564c5c-ff23-4a7f-87db-456c7cb3a9d6",
+    "model": "glm-5.2"
+  }
+}

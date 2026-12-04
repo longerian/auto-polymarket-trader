@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m016",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:aae3e208bd0cb5739d2ab1262c56d4e92f2afefbd6085a3a2bf6c75f9b94f5b4",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-1",
+    "evidence-2",
+    "evidence-5",
+    "evidence-6"
+  ],
+  "rationale": "The research is well-constructed and internally coherent. Evidence quality is good: 8 items with named sources, URLs, publication timestamps all before the cutoff, and no hindsight contamination. Core reasoning is sound — a 125-point Elo gap (evidence-5), dominant H2H including a 5-1 home win last May (evidence-2), and a positive xG differential with high possession vs Levante's negative differential (evidence-6) support favoring the home side, while genuine contrary factors (poor league form 19th, 0W 2D 3L per evidence-1; Thursday-night fatigue vs Levante's week of rest; Foyth/Comesaña absences; heavy rain/pitch risk) are explicitly acknowledged in the limitations and contrary_case rather than ignored. The medium-confidence forecast of 0.52/0.26/0.22 is a reasonable calibration for a strong favorite with a real fatigue/rest asymmetry. Minor flaws, not disqualifying: (a) evidence-3 is tagged supports='home' although its substantive content (Levante's postponement giving extra rest) favors the away/draw side — a labeling inconsistency, though the narrative correctly treats it as an away-supporting factor; (b) evidence-5's Elo is one week stale from a computed internal snapshot; (c) evidence-1's form data is corroborated but the Villarreal narrative slightly understates it via a typo ('1W 2D 3L' vs the evidence's 0W 2D 3L pre-Malaga win). None of these undermine the adequacy of the evidence base or the reasoning. No veto triggers: no fabricated sourcing, no market-blind violations (market_id bound, ranking consistent with forecast), no result leakage detected. Verdict: CLEAR with a note to fix the supports-field labeling on rest/fatigue evidence in future packets.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:cd4cfd80-4f80-4d83-8d3c-1d05609e0396",
+    "run_id": "cd4cfd80-4f80-4d83-8d3c-1d05609e0396",
+    "model": "glm-5.2"
+  }
+}

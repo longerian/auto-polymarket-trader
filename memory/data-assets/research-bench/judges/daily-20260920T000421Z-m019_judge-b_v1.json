@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m019",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:d0f72f4e2ca5cf18b518b349dcc209be6ec09fd82fcdb6fda442e6f2a1dd6d73",
+  "label": "WATCH",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-5"
+  ],
+  "rationale": "Evidence quality is good: core facts (Milan's unbeaten league start, the 0-2 Benfica home loss with rotation criticism, the 5-match H2H streak, Lecce's form and injuries) are drawn from mainstream or corroborated sources (Wikipedia cross-checked with Fox, AP/ESPN, Sofascore/Yahoo, consistent previews). Reasoning adequately weighs both sides: the contrary case explicitly engages Milan's home fragility, Amorim's dysfunction, the four-day turnaround, and Lecce's momentum rather than defaulting to squad-quality determinism. The 0.55/0.25/0.20 distribution with medium confidence is internally consistent with 'clear but not overwhelming favorites'. However, two material uncertainties keep this at WATCH rather than CLEAR: (1) the feature pipeline failed (fixture_unresolved), so the assessment rests solely on web research with no lineups at T-24 and unpredictable rotation under a new coach; (2) the home-form and Pulisic/first-half-dysfunction signals (evidence-1, evidence-5) are substantive counter-evidence that a 0.55 home probability only partially prices — the draw/away tail (0.45 combined) is plausible but the allocation relies on estimated, unmeasured fatigue/morale effects. Material evidence: league form baseline (evidence-0), Benfica defeat and home-form collapse (evidence-1), H2H dominance (evidence-2), attacking dysfunction under Amorim (evidence-5). No veto: no fabricated sources, no market inconsistency, no hindsight leakage.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f0fc1a1c-0a26-465c-856a-db1284d0c2bd",
+    "run_id": "f0fc1a1c-0a26-465c-856a-db1284d0c2bd",
+    "model": "glm-5.2"
+  }
+}

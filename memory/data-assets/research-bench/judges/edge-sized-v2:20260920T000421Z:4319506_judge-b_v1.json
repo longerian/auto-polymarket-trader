@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260920T000421Z:4319506",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-4",
+    "evidence-6"
+  ],
+  "rationale": "The research is well-sourced and internally consistent. Result-based claims (Marseille's three league defeats, the 4-1 Besiktas loss, PSG's 5 pts from 4 with comeback draws and a home loss to Monaco) come from official listings and wire reports (evidence-0, evidence-1, evidence-2, evidence-3), which is the highest-reliability tier for this kind of factual foundation. The H2H case for PSG (28-5 recent record, 5-0 in Feb 2026) is cross-corroborated across three aggregators (evidence-4), and the squad/injury picture (evidence-5, evidence-7) uses two independent previews with an honest flag that Hakimi is questionable rather than confirmed out. The reasoning is balanced: it constructs a genuine contrary case (Velodrome atmosphere, Marseille desperation, PSG's leaky domestic start, Hakimi absence weakening the right-back spot) rather than cherry-picking, and lands on away 0.50 — defensible given PSG's quality gap and H2H dominance against Marseille's crisis form and midweek fatigue. Limitations are candidly disclosed (failed feature snapshot, 4-matchweek sample noise, unconfirmed lineups, estimated fatigue effects), which further supports trustworthiness. No unsupported leaps, no result leakage, no veto triggers. Minor deduction: the 0.50 away probability rests on qualitative weighting of noisy early-season form, and the atmosphere/motivation factors (evidence-7) are editorial rather than measurable, so confidence is medium-high rather than high.",
+  "packet_digest": "sha256:f20cdfa924a19afce14ac0d0810a286ede2923f365e2930c3a4e3e8f9379d443",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:f54ebb8a-b533-4a73-8706-edd5a662d098",
+    "run_id": "f54ebb8a-b533-4a73-8706-edd5a662d098",
+    "model": "glm-5.2"
+  }
+}

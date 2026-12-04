@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20260920T000421Z-m019",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-2",
+          "evidence-3"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-5"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-03T14:52:34.432750+00:00",
+      "final_label": "WATCH",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-03",
+      "note": "Delegated adjudication (user authorized 2026-12-03 22:51). Judge disagreement CLEAR 0.72 vs WATCH 0.70; both agree evidence chain sound. Match result: Lecce 0-2 Milan, home lean would miss. Benfica 0-2 home loss + 4-day turnaround concerns realized. WATCH per pre-match risk framing."
+    }
+  }
+]

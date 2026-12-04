@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T13:00:30Z",
+  "updated_at": "2026-12-04T13:01:00Z",
   "note": "2026-10-08 user decision: 3 stale stagings (4319490/4319528/4319505) discarded (moved to .staging-discarded-20261008/) for re-dispatch with 10/06 schema envelope; 4323343 missing-signals register row accepted as miss by user (high inherent variance noted, kept as lesson specimen). 2026-10-12 run: 4319505 re-dispatch a1 promoted+consumed (research_gap, 1 register entry); 4970385 reconciled from pre-existing promoted artifact 2026-10-11 09:05 +0800 (execution_of_known_risk, a3 spawn redundant); 4319528 a2 timed out again (staging absent at 120s, #341 bail-out). 2026-10-13 run: 4319528 a3 timed out at 120s (third consecutive, staging arrived LATE then failed validation post_match_evidence empty, exit 4, stays pending); 5009049 a1 timed out at 120s but staging arrived late, lifecycle promote succeeded (exit 0) and consumed: match_variance (8.4s record goal Neuer error, VAR offside disallow, Kane crossbar; no missing signal); 5009006 a1 timed out at 120s, staging absent at diagnose time (stays pending); 5114397 Coventry-Newcastle new error market registered from today's settlements. 2026-10-20 user decision: 4319528 abandoned (no attribution; 3x specialist timeouts #341, invalid staging already in .staging-discarded-20261016/); removed from pending. 2026-11-07 run: repaired runtime checkpoint — 11-06 UEL MD4 batch (7 markets) had been lost from state (registration written only to memory backup copy which was clobbered); reconstructed from daily reviews + delegations ledgers + promoted artifacts (verified on disk). 6090956/6090801/6091005 analyzed today via K3 specialist drain; 6091103 remains pending.",
   "analyzed": [
     {
@@ -397,26 +397,35 @@
       "date": "2026-11-28",
       "note": "new error market resolved 2026-11-28T15:15:49Z (away, decision miss); auto-registered by hindsight_checkpoint_sync (#436); awaiting drain",
       "class": "research_gap"
-    }
-  ],
-  "pending": [
+    },
     {
       "market_id": "6757504",
       "match": "Lille OSC vs. FC Bayern München",
       "date": "2026-11-26",
-      "note": "new error market resolved 2026-11-25T22:09:25.567347Z (home, decision miss); auto-registered by hindsight_checkpoint_sync (#436); awaiting drain"
+      "note": "new error market resolved 2026-11-25T22:09:25.567347Z (home, decision miss); auto-registered by hindsight_checkpoint_sync (#436); awaiting drain",
+      "class": "research_gap"
     },
     {
       "market_id": "7325479",
       "match": "AFC Bournemouth vs. Brighton & Hove Albion FC",
       "date": "2026-12-03",
-      "note": "new error market resolved 2026-12-02T22:20:14Z (draw, decision miss); auto-registered by hindsight_checkpoint_sync (#436); awaiting drain"
+      "note": "new error market resolved 2026-12-02T22:20:14Z (draw, decision miss); auto-registered by hindsight_checkpoint_sync (#436); awaiting drain",
+      "class": "research_gap"
     },
     {
       "market_id": "7325485",
       "match": "Brentford FC vs. Arsenal FC",
       "date": "2026-12-03",
-      "note": "new error market resolved 2026-12-02T22:23:14Z (draw, decision miss); auto-registered by hindsight_checkpoint_sync (#436); awaiting drain"
+      "note": "new error market resolved 2026-12-02T22:23:14Z (draw, decision miss); auto-registered by hindsight_checkpoint_sync (#436); awaiting drain",
+      "class": "match_variance"
+    }
+  ],
+  "pending": [
+    {
+      "market_id": "7356802",
+      "match": "Tottenham Hotspur FC vs. Fulham FC",
+      "date": "2026-12-04",
+      "note": "new error market resolved 2026-12-03T22:09:12Z (draw, decision miss); auto-registered by hindsight_checkpoint_sync (#436); awaiting drain"
     }
   ]
 }

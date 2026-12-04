@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260920T000421Z:4319506",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:f20cdfa924a19afce14ac0d0810a286ede2923f365e2930c3a4e3e8f9379d443",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-4",
+    "evidence-6",
+    "evidence-0",
+    "evidence-2"
+  ],
+  "rationale": "The research is well-grounded and internally coherent. Evidence quality is solid: 8 items drawn from official results listings (The Athletic, ESPN), wire services (AP), and multiple independent preview sources (Sportsmole, RotoWire, Goal.com), with reliability notes that honestly flag uncertainty (e.g., Hakimi questionable rather than out). Key material claims supporting the away-tilted 0.50 forecast are corroborated: PSG's overwhelming Le Classique H2H dominance (evidence-4, consistent across FotMob/Wikipedia/Transfermarkt), PSG's in-form attacking trio vs Marseille's thinner threat profile (evidence-6, corroborated by WhoScored), Marseille's three-match losing run and 13th place (evidence-0, official listing), and PSG's European dominance despite domestic wobble (evidence-2). The contrary case is fairly stated and its counter-evidence (Marseille crisis, Velodrome atmosphere, Hakimi absence, fatigue) is acknowledged and priced into the home 0.24 / draw 0.26 distribution rather than ignored. Limitations are candid: missing feature snapshot, lineup uncertainty, 4-matchweek sample noise, unmeasured fatigue — all correctly labeled as estimates. No vetoes are proposed and none is warranted; no unsupported claims, no hindsight contamination, no source fabrication signals. Medium confidence is appropriately calibrated given the small early-season sample. Minor deduction: the 0.50 away probability rests partly on qualitative atmosphere/motivation weighting that no evidence quantifies, and the packet relies on web reporting due to the failed feature snapshot, but neither rises to WATCH-level concern.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:82227c03-cba3-4eec-b004-1f1bf529718b",
+    "run_id": "82227c03-cba3-4eec-b004-1f1bf529718b",
+    "model": "glm-5.2"
+  }
+}

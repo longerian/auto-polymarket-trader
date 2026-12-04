@@ -1,0 +1,69 @@
+{
+  "market_id": "7356802",
+  "market": "Tottenham Hotspur FC vs. Fulham FC (EPL MW13, 2026-12-03)",
+  "settlement": {
+    "winning_outcome": "draw",
+    "score": "1-1",
+    "resolved_at": "2026-12-03T22:09:12Z",
+    "source": "gamma"
+  },
+  "decision_snapshot": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261202T120932Z/research/m001.json",
+    "decision_cutoff_at": "2026-12-02T12:12:45.041206Z",
+    "forecast_probabilities": {
+      "home": 0.53,
+      "draw": 0.25,
+      "away": 0.22
+    },
+    "confidence": "medium"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Final score Tottenham Hotspur 1-1 Fulham; Rodrigo Muniz gave Fulham a first-half lead and Lucas Bergvall's deflected strike (off Calvin Bassey) salvaged a point for Spurs.",
+      "post_match_source_url": "https://www.theguardian.com/football/2026/dec/03/tottenham-fulham-premier-league-match-report",
+      "post_match_source_name": "The Guardian",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-04T10:55:21Z",
+      "reliability_note": "Major UK national newspaper match report from on-site correspondent; high reliability for result and scorers.",
+      "observed_match_fact": "draw 1-1, Muniz (Fulham) and Bergvall (Spurs) scored"
+    },
+    {
+      "post_match_claim": "De Zerbi rested James Maddison, saying it was not the right moment for three games in a row with the north London derby in mind; Spurs managed only one shot on target from 12 efforts and an xG of 0.44, their lowest of the season. Spurs have won all four PL games Maddison started but only one of nine without him in the XI.",
+      "post_match_source_url": "https://www.skysports.com/football/news/13618396/tottenham-1-1-fulham-lucas-bergvall-levels-after-rodrigo-muniz-finish-but-spurs-miss-rested-james-maddison",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-03T22:05:02Z",
+      "reliability_note": "Sky Sports match report with manager quotes and detailed match statistics; high reliability.",
+      "observed_match_fact": "Maddison left out of XI; Spurs 1 shot on target, xG 0.44, lowest of season"
+    },
+    {
+      "post_match_claim": "A first-half Pedro Porro goal was controversially disallowed by referee Paul Tierney for a foul on Antonee Robinson, and a Sander Berge goal was ruled out for offside; Fulham keeper Bernd Leno also fumbled a Porro shot, so the 1-1 draw was separated from other outcomes by fine margins and refereeing decisions.",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401878749",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-04T00:53:25Z",
+      "reliability_note": "ESPN game analysis; corroborates the disallowed-goal/offside incidents also described by Sky Sports and The Guardian.",
+      "observed_match_fact": "disallowed Porro goal (foul), disallowed Berge goal (offside), Leno fumble"
+    },
+    {
+      "post_match_claim": "Fulham produced a solid performance and settled for a 1-1 draw under the lights at Tottenham Hotspur Stadium; Fulham moved up to 16th, three points above the drop zone.",
+      "post_match_source_url": "https://www.fulhamfc.com/news/2026/december/03/tottenham-hotspur-1-1-fulham",
+      "post_match_source_name": "Fulham FC (official club site)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-03T22:09:12Z",
+      "reliability_note": "Club official match report; first-party confirmation of the 1-1 result (page fetched via search metadata; direct fetch blocked by network policy).",
+      "observed_match_fact": "draw 1-1 confirmed by club; Fulham 16th after match"
+    }
+  ],
+  "attribution_class": "execution_of_known_risk",
+  "attribution_rationale": "The research artifact explicitly identified the draw as a live scenario and priced it at 0.25: Fulham's repeated stalemates against stronger sides (1-1 vs Man City, Newcastle, Aston Villa), Spurs' low-scoring profile (14 goals in 12), H2H losing streak, and rotation risk were all documented in the evidence (including The False 9's predicted XI which omitted Maddison and flagged Bergvall/Tosin doubts and full-back rotation). The materialized draw came through precisely this path: De Zerbi rested Maddison (rotation risk flagged pre-match), Fulham's in-form Muniz scored, and Spurs generated their lowest xG of the season (0.44). The 0.53 home probability was a form-driven point estimate; no evidence found in the post-match record indicates a material pre-cutoff signal was missing. Disallowed goals at both ends additionally kept the outcome within normal match variance, but the primary driver was a known, explicitly-priced risk executing.",
+  "missing_signal_candidates": [],
+  "three_questions": {
+    "why_match_differed": "Spurs' xG collapsed to a season-low 0.44 with one shot on target because De Zerbi rested Maddison (their most decisive attacker, per Football365's pre-match note 'Maddison to play key role'), while Fulham's in-form Muniz scored and their established resilience in stalemates held. A disallowed Porro goal, a disallowed Berge goal and a Leno fumble meant the draw was also within fine margins.",
+    "knowable_at_decision_time": "Partially. The draw risk was fully knowable and was in fact documented (Fulham's three 1-1 draws in last five, rotation/lineup uncertainty, Spurs' low scoring). The specific Maddison-resting decision was knowable in principle (The False 9's predicted XI already omitted him, 2026-12-02T08:09:31Z, before cutoff), but its magnitude — Spurs having won just one of nine without him vs four from four with him — was only quantified in post-match coverage; no pre-cutoff source stating that split was located, so it is not claimed as a research gap.",
+    "why_not_exploited": "The model did weight the draw (0.25) and cited contrary evidence, but the home bias (0.53) leaned on recent form momentum and Fulham's winless run, underweighting Fulham's draw frequency and the lineup-decision uncertainty. Also, the feature snapshot build failed (fixture_ambiguous), so the qualitative draw signal could not be expressed quantitatively, leaving the probability structurally home-tilted."
+  },
+  "run_id": "20261202T120932Z",
+  "candidate_key": "m001",
+  "generated_at": "2026-12-04T21:05:00+08:00"
+}

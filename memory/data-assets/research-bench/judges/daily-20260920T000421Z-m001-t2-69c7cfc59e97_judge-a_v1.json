@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:d096c69edaddef1a3095e685bd4e7460015e4b86b5cd840329ed05cff70ac200",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "材料结构与契约一致：case_id/market_id 绑定、ranking 与 market_consistency 对齐、cutoff 前来源（T-2 至 08:55Z）。证据链完整且分层合理——那不勒斯大规模伤停（evidence-0，本地跟队媒体且多源交叉）为反方最强论据，H2H 与主帅对赛数据（evidence-1）、佛罗伦萨主场两连败与换帅反弹的双面状态（evidence-2）、市场赔率仅作佐证（evidence-3）、临场阵容含概率标注（evidence-4）共同支撑 away>home>draw 排序。反向案例被明确记录且未被压制，置信度定为 medium 恰当（官方首发未公布、whoscored 仅摘要交叉）。无明显信息违规或市场盲点，予以通过。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1e325b70-078d-4a8d-8d82-57540c19ea71",
+    "run_id": "1e325b70-078d-4a8d-8d82-57540c19ea71",
+    "model": "glm-5.2"
+  }
+}

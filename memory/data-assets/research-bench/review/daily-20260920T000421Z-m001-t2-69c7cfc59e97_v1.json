@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-03T14:52:42.307513+00:00",
+      "final_label": "CLEAR",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-03",
+      "note": "Delegated adjudication. Both judges CLEAR (0.82/0.72); review reason is low_confidence only, no content defect. Evidence chain solid (T-2 injury refresh, multi-source). Research quality CLEAR."
+    }
+  }
+]

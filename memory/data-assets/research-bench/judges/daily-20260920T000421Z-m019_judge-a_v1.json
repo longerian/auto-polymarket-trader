@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260920T000421Z-m019",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:d0f72f4e2ca5cf18b518b349dcc209be6ec09fd82fcdb6fda442e6f2a1dd6d73",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is coherent and internally consistent: a well-documented home case (Milan unbeaten league start, dominant 5-match H2H per evidence-0 and evidence-2) is tempered by legitimate negative context (midweek Europa League loss, poor recent home form per evidence-1). Evidence quality is adequate — mainstream outlets (Wikipedia cross-checked, AP/ESPN, Sofascore/Yahoo) with corroborating sources, and Lecce's form/injuries are sourced from preview journalism with stated limitations. The reasoning is balanced: it acknowledges both sides, quantifies uncertainty (home 0.55 / draw 0.25 / away 0.20, medium confidence), provides an explicit contrary case, and lists honest limitations (no confirmed lineups, fatigue estimated, injury list unconfirmed). The conclusions (net favorite Milan, moderate confidence) are adequately supported by the cited evidence with no signs of hindsight bias or unsupported claims. No veto triggers are present.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e69f3af2-4cc1-4dc8-a5b6-0b2a6050f553",
+    "run_id": "e69f3af2-4cc1-4dc8-a5b6-0b2a6050f553",
+    "model": "glm-5.2"
+  }
+}

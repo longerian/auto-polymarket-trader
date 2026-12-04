@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m001-t2-69c7cfc59e97",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:d096c69edaddef1a3095e685bd4e7460015e4b86b5cd840329ed05cff70ac200",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "证据链完整且内部一致：伤停/阵容（evidence-0、evidence-4，本地跟队媒体 Napoli Magazine，T-2 临场刷新且多源交叉）、H2H 与主队状态（evidence-1、evidence-2，主流英文专业预览）构成核心依据，赔率面板（evidence-3）仅作市场一致性佐证而非独立证据，使用规范。推理质量良好：明确权衡了正反两面（客队伤停危机 vs 主队换帅反弹+主场两连败），排序与市场对齐但置信度降为 medium，理由（官方首发未公布、missing-signals 规则）充分且诚实；limitations 与 veto_reasons 如实披露（Spinazzola/Anguissa 待官方名单、whoscored 被反爬拦截仅摘要印证）。evidence-5 天气被正确标注为非材料性因素，不计入材料证据。无过度自信、无选择性引用、无与 cutoff 前不可得信息的引用。综合证据质量与推理审慎度，判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:91e2fcd1-9160-4aac-a5ca-4317bf397c63",
+    "run_id": "91e2fcd1-9160-4aac-a5ca-4317bf397c63",
+    "model": "glm-5.2"
+  }
+}

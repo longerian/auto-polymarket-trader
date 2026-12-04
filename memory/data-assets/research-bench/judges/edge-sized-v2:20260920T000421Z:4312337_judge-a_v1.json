@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:20260920T000421Z:4312337",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:346bfa913364d2a2f3390a57fe58e6d83ac4bae1e3f8fa6cb601c5c025e5ad53",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-5"
+  ],
+  "rationale": "The evidence base is adequate but not strong enough for CLEAR. Strengths: evidence-0 (Milan's unbeaten league start) and evidence-2 (5-match H2H dominance, Lecce scoring only 2 goals across them) come from verifiable historical record and are corroborated across independent sources; evidence-1 (AP/ESPN report of the Benfica defeat and poor recent home form) is reliable mainstream reporting and materially tempers the home case. The reasoning is honest: it explicitly tempers enthusiasm with the Europa League hangover, four-day turnaround, and Amorim-era attacking dysfunction (evidence-5), and the stated probabilities (0.55/0.25/0.20) are consistent with 'clear but not overwhelming favorites'. Limitations are candidly disclosed: no confirmed lineups at T-24, fatigue impact estimated not measured, and Lecce injury news sourced from preview journalism (evidence-4, downgraded to corroborated-by-republication only). Weaknesses: evidence-3 and evidence-4 are mid-tier preview/stat outlets with some corroboration but not official confirmation; evidence-2's source is preview journalism though the H2H facts are checkable; the feature snapshot build failed (fixture_unresolved), so the assessment rests on web research alone. The probability gap between Milan's H2H dominance (which would suggest a higher home probability) and the assigned 0.55 is a judgment call that is defensible given the volatility signals but not fully rigorous. No veto triggers: no unverifiable claims, no source fabrication indicators, no market-blind violations. Net: a reasonably well-reasoned medium-confidence assessment with honest contrary-case coverage and disclosed limitations — WATCH rather than CLEAR because the match-specific evidence (lineups, fatigue, morale) is estimated rather than measured and the feature pipeline failed.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:4635942d-5ca5-4e59-a66b-56d8c0235a4f",
+    "run_id": "4635942d-5ca5-4e59-a66b-56d8c0235a4f",
+    "model": "glm-5.2"
+  }
+}

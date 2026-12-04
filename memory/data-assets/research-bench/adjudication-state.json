@@ -6384,5 +6384,77 @@
     "case_hash": "sha256:cfee15b5b4344117",
     "template_version": "1",
     "completed_at": "2026-12-02T15:11:23.381727+00:00"
+  },
+  "daily-20260920T000421Z-m016_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:2a340b09f1a5f1a9",
+    "template_version": "1",
+    "completed_at": "2026-12-03T14:31:42.042253+00:00"
+  },
+  "daily-20260920T000421Z-m018_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:5b9ab8e297c969e2",
+    "template_version": "1",
+    "completed_at": "2026-12-03T14:31:42.048958+00:00"
+  },
+  "edge-sized-v2:20260920T000421Z:4319506_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:e9171f7aa91973da",
+    "template_version": "1",
+    "completed_at": "2026-12-03T14:31:42.061160+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-03T14:52:42.357982+00:00",
+    "adjudication_note": "Delegated adjudication. Both judges CLEAR 0.78/0.78, rationale solid; review reason structural only: ranking_complete=false. Same case family as prior 4192793 CLEAR precedent (structural-only, content clean). Content CLEAR.;longerian-discord-2026-12-03"
+  },
+  "daily-20260920T000421Z-m001-t2-69c7cfc59e97_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:6a0c680e9ff94356",
+    "template_version": "1",
+    "completed_at": "2026-12-03T14:31:42.071715+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-03T14:52:42.307513+00:00",
+    "adjudication_note": "Delegated adjudication. Both judges CLEAR (0.82/0.72); review reason is low_confidence only, no content defect. Evidence chain solid (T-2 injury refresh, multi-source). Research quality CLEAR.;longerian-discord-2026-12-03"
+  },
+  "daily-20260920T000421Z-m019_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:0d27a158067ea076",
+    "template_version": "1",
+    "completed_at": "2026-12-03T14:31:42.055255+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-12-03T14:52:34.432750+00:00",
+    "adjudication_note": "Delegated adjudication (user authorized 2026-12-03 22:51). Judge disagreement CLEAR 0.72 vs WATCH 0.70; both agree evidence chain sound. Match result: Lecce 0-2 Milan, home lean would miss. Benfica 0-2 home loss + 4-day turnaround concerns realized. WATCH per pre-match risk framing.;longerian-discord-2026-12-03"
+  },
+  "edge-sized-v2:20260920T000421Z:4312337_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:ba89bf82f659fd3d",
+    "template_version": "1",
+    "completed_at": "2026-12-03T14:31:42.066292+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-12-03T14:52:42.249897+00:00",
+    "adjudication_note": "Delegated adjudication. Judge split WATCH 0.62 vs CLEAR 0.75; judge-a explicitly flags evidence base adequate-not-strong. Match: Lecce 0-2 Milan confirms risk case. WATCH retained per weaker-side rationale.;longerian-discord-2026-12-03"
   }
 }

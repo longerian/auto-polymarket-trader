@@ -1,0 +1,24 @@
+{
+  "case_id": "daily-20260920T000421Z-m016",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:aae3e208bd0cb5739d2ab1262c56d4e92f2afefbd6085a3a2bf6c75f9b94f5b4",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6",
+    "evidence-7"
+  ],
+  "rationale": "The research is well-sourced and internally coherent. Eight evidence items span match reports (The Athletic), standings/form and xG data (ESPN, Sports Mole), H2H stats (FootyStats/FotMob), official postponement notice (Athletic Club), official league results (LaLiga), and internal computed Elo. All items were published before the cutoff (latest 2026-09-19, cutoff 2026-09-20T00:09Z). The forecast (home 0.52 / draw 0.26 / away 0.22) is a reasonable synthesis: multiple converging signals favor Villarreal (125-point Elo gap, +0.6 xG differential, dominant H2H, first-win momentum), while the 'medium' confidence and non-trivial draw/away probabilities properly reflect the contrary factors (fatigue from Thursday fixture, rest asymmetry, Foyth/Comesaña absences, Levante's away solidity, rain-affected pitch). The ranking home>draw>away is consistent with the evidence weight and market_consistency is 'aligned'. Minor caveats: the Elo snapshot is one week stale and H2H ranges (16-20 wins in 25-31 meetings) show some source imprecision; recent_form may include stale 2025-26 fixtures. These are disclosed in limitations and do not rise to WATCH level. No veto triggers present — no signs of fabrication, hindsight leakage, source fabrication, or reasoning-evidence mismatch. Note: evidence-3 and evidence-4 are supportive context rather than decisive, but I include all items as material since the conclusion explicitly weighs the fatigue/rest asymmetry and team news. Overall: adequate evidence quality, reliable sources, sound reasoning; verdict CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:b2d4cb5b-40eb-467f-a700-a8c172f67e3e",
+    "run_id": "b2d4cb5b-40eb-467f-a700-a8c172f67e3e",
+    "model": "glm-5.2"
+  }
+}
