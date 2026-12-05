@@ -160,11 +160,20 @@ def test_aliased_fixture_is_refused_before_any_read(tmp_path, monkeypatch, make_
     assert set(root.iterdir()) == {alias}
     assert (external.stat(), alias.lstat()) == before
 
-def test_aliased_fixture_root_is_refused_before_any_read(tmp_path, monkeypatch):
-    external = tmp_path / "external fixture"
+
+@pytest.mark.parametrize("alias_parent", [False, True], ids=["root", "ancestor"])
+def test_aliased_fixture_root_is_refused_before_any_read(
+    tmp_path, monkeypatch, alias_parent
+):
+    external_parent = tmp_path / "external fixture parent"
+    external_parent.mkdir()
+    external = external_parent / "fixture"
     write_settlement_fixture(external)
     alias = tmp_path / "alias fixture"
-    alias.symlink_to(external, target_is_directory=True)
+    alias.symlink_to(
+        external_parent if alias_parent else external, target_is_directory=True
+    )
+    root = alias / external.name if alias_parent else alias
     before = {path.name: path.lstat() for path in external.iterdir()}
     assert before.keys() == {DB_NAME}
     alias_before = alias.lstat()
@@ -175,7 +184,7 @@ def test_aliased_fixture_root_is_refused_before_any_read(tmp_path, monkeypatch):
     monkeypatch.setattr(Path, "open", refuse_open)
     monkeypatch.setattr(sqlite3, "connect", refuse_open)
     with pytest.raises(SettlementFixtureReadError) as refusal:
-        read_settlement_fixture(alias, market_id="resolved", strategy_id="selected")
+        read_settlement_fixture(root, market_id="resolved", strategy_id="selected")
 
     assert refusal.value.args == ("settlement_fixture_unavailable",)
     assert {path.name: path.lstat() for path in external.iterdir()} == before

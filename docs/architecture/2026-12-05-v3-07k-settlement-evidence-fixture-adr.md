@@ -21,9 +21,10 @@ producer writes a fixed synthetic value for the existing
 monetary metrics. This fixture covers the `not_executed` observation only.
 
 Tests compare the exact file inventory and SHA-256 of the database and
-any present SQLite companion before and after each read. An unexpected
-companion or an alias for the database or fixture directory triggers a fixed
-refusal before SQLite opens the file. The evidence applies to this closed
+any present SQLite companion before and after each read. The supplied root
+must be an absolute, canonical directory path. A directory alias anywhere in
+that path, a database alias or an unexpected SQLite companion triggers a
+fixed refusal before SQLite opens the file. The evidence applies to this closed
 synthetic fixture. Scheduling, live settlement, recovery and cutover require
-their own evidence. This adds no
-ledger item and makes no determination about L-014, L-015 or V3-09.
+their own evidence. This adds no ledger item or determination about L-014,
+L-015 or V3-09.

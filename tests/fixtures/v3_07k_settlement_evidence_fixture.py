@@ -109,9 +109,14 @@ def read_settlement_fixture(
 ) -> RecordedSettlement | None:
     """Observe only this fixture's exact canonical, recorded non-cash pair."""
     try:
-        if not stat.S_ISDIR(root.lstat().st_mode):
+        # Require a canonical absolute path so a symlinked ancestor cannot
+        # redirect a root whose final component is itself a real directory.
+        if (
+            not root.is_absolute()
+            or not stat.S_ISDIR(root.lstat().st_mode)
+            or root.resolve(strict=True) != root
+        ):
             raise OSError
-        root = root.resolve(strict=True)
         path = root / DB_NAME
         metadata = path.lstat()
         if not stat.S_ISREG(metadata.st_mode) or metadata.st_nlink != 1:
