@@ -97,8 +97,13 @@ def test_inapplicable_pair_returns_no_evidence(settlement_root, market_id, strat
             "WHERE strategy_id = 'selected'",
             "2026-08-20T19:00:00Z",
         ),
+        (
+            "UPDATE strategy_results SET execution_status = ? "
+            "WHERE strategy_id = 'selected'",
+            "executed",
+        ),
     ],
-    ids=["result-market", "outcome", "resolution-time"],
+    ids=["result-market", "outcome", "resolution-time", "executed-status"],
 )
 def test_inconsistent_record_returns_no_evidence(settlement_root, mutation, value):
     with closing(sqlite3.connect(settlement_root / DB_NAME)) as writer, writer:
@@ -137,6 +142,24 @@ def test_unexpected_companion_is_refused_without_changes(settlement_root, compan
                 settlement_root, market_id="resolved", strategy_id="selected"
             )
         assert refusal.value.args == ("settlement_fixture_unavailable",)
+
+
+def test_closed_wal_fixture_is_refused_before_any_read(tmp_path, monkeypatch):
+    root = tmp_path / "closed wal fixture"
+    write_settlement_fixture(root)
+    with closing(sqlite3.connect(root / DB_NAME)) as writer:
+        assert writer.execute("PRAGMA journal_mode = WAL").fetchone() == ("wal",)
+    assert {path.name for path in root.iterdir()} == {DB_NAME}
+
+    def refuse_connect(*args, **kwargs):
+        pytest.fail("readback tried to open a WAL-format fixture")
+
+    monkeypatch.setattr(sqlite3, "connect", refuse_connect)
+    with _preserves_files(root):
+        with pytest.raises(SettlementFixtureReadError) as refusal:
+            read_settlement_fixture(root, market_id="resolved", strategy_id="selected")
+        assert refusal.value.args == ("settlement_fixture_unavailable",)
+
 
 @pytest.mark.parametrize("make_alias", [Path.symlink_to, Path.hardlink_to])
 def test_aliased_fixture_is_refused_before_any_read(tmp_path, monkeypatch, make_alias):
