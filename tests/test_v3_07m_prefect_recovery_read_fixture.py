@@ -1,33 +1,56 @@
-"""V3-07M recovery selector boundary and scheduled readback fixture."""
+"""V3-07M recovery selector boundary and scheduled readback fixture.
+
+The module isolates itself at collection time when the checkout root has a
+``.env.local`` node: the optional Prefect cases here skip with one fixed
+reason BEFORE the shared harness — and through it the trader package, whose
+initializer reads and retains checkout-root ``.env.local`` values — is
+imported, so an unrelated developer checkout never has its global pytest
+collection blocked by this module. The independent scheduled-child refusal
+and its canary coverage below are unchanged by that collection handling.
+"""
 
 import hashlib
 import importlib.util
 import json
 import os
+import re
+import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 import pytest
 
+_ENV_LOCAL_COLLECTION_SKIP_REASON = (
+    "V3-07M recovery readback checkout isolation: the checkout root has a "
+    ".env.local node (or its presence cannot be verified), so this optional "
+    "Prefect module skips before importing the shared harness or the trader "
+    "package"
+)
 
-def _refuse_checkout_env_local() -> None:
+
+def _env_local_collection_skip_reason() -> str | None:
     # The shared harness imports trader modules at collection time. Apply the
-    # same strict-root/lstat refusal before that import can touch checkout config.
+    # same strict-root/lstat check before that import can touch checkout
+    # config, but isolate this module by skipping instead of raising so an
+    # unrelated checkout .env.local node cannot fail global collection.
     try:
         root = Path(__file__).resolve().parents[1].resolve(strict=True)
     except OSError:
-        raise RuntimeError("recovery_entrypoint_refused") from None
+        return _ENV_LOCAL_COLLECTION_SKIP_REASON
     try:
         os.lstat(root / ".env.local")
     except FileNotFoundError:
-        return
+        return None
     except OSError:
-        raise RuntimeError("recovery_entrypoint_refused") from None
-    raise RuntimeError("recovery_entrypoint_refused")
+        return _ENV_LOCAL_COLLECTION_SKIP_REASON
+    return _ENV_LOCAL_COLLECTION_SKIP_REASON
 
 
-_refuse_checkout_env_local()
+_collection_skip_reason = _env_local_collection_skip_reason()
+if _collection_skip_reason is not None:
+    pytest.skip(_collection_skip_reason, allow_module_level=True)
 
 from test_v3_sidecar_prefect_poc import (  # noqa: E402
     _ISOLATED_RUN_CWD_DIR_NAME,
@@ -205,3 +228,133 @@ def test_recovery_entrypoint_refuses_env_local_before_import(
     after = canary.read_bytes()
     assert after == before
     assert hashlib.sha256(after).hexdigest() == before_hash
+
+
+def test_collection_with_env_local_skips_only_this_module(
+    tmp_path: Path,
+) -> None:
+    # Regression coverage for the collection guard at the top of this
+    # module: it once raised recovery_entrypoint_refused from module scope,
+    # so any checkout with an arbitrary root .env.local node failed GLOBAL
+    # pytest collection instead of skipping these optional Prefect cases.
+    # A synthetic checkout with a harmless canary must collect an unrelated
+    # test normally, skip exactly this module with the fixed reason before
+    # any harness/trader import, and never open the canary. The shared
+    # harness is deliberately absent from the synthetic checkout, so any
+    # guard regression would fail the child collection as well; the audit
+    # hook records canary opens and harness/trader import attempts even
+    # when an attempt would fail.
+    checkout = tmp_path / "07m collection guard checkout #%"
+    checkout.mkdir()
+    canary = checkout / ".env.local"
+    canary_body = "INERT_V3_07M_COLLECTION_CANARY=1\n"
+    canary.write_text(canary_body, encoding="utf-8")
+    # Pin the child's rootdir and config inside the checkout so nothing is
+    # inherited from any pytest configuration above the temporary tree.
+    (checkout / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
+    # Mirror the real checkout layout — this module lives one directory
+    # below the root — so the copied guard's parents[1] resolution lands
+    # on the synthetic checkout root that holds the canary.
+    tests_directory = checkout / "tests"
+    tests_directory.mkdir()
+    (tests_directory / "test_unrelated.py").write_text(
+        "def test_unrelated_collects_normally() -> None:\n"
+        "    assert 1 + 1 == 2\n",
+        encoding="utf-8",
+    )
+    shutil.copy(Path(__file__), tests_directory / Path(__file__).name)
+    audit_log = tmp_path / "07m collection guard audit.log"
+    (checkout / "conftest.py").write_text(
+        "import os\n"
+        "import sys\n"
+        "\n"
+        f"_audit_fd = os.open({str(audit_log)!r},"
+        " os.O_WRONLY | os.O_CREAT | os.O_APPEND)\n"
+        f"_canary = {str(canary)!r}\n"
+        "_canary_names = {\n"
+        "    os.path.normcase(os.path.abspath(_canary)),\n"
+        "    os.path.normcase(os.path.realpath(_canary)),\n"
+        "}\n"
+        "\n"
+        "\n"
+        "def _audit(event, args):\n"
+        "    # Record only canary opens and shared-harness/trader import\n"
+        "    # attempts; os.write raises no open event, so no recursion.\n"
+        "    try:\n"
+        '        if event == "open":\n'
+        "            path = os.fspath(args[0])\n"
+        "            if isinstance(path, str) and (\n"
+        "                os.path.normcase(os.path.abspath(path))\n"
+        "                in _canary_names\n"
+        "            ):\n"
+        '                os.write(_audit_fd, f"open {path}\\n".encode())\n'
+        '        elif event == "import":\n'
+        "            module = args[0]\n"
+        "            if isinstance(module, str) and (\n"
+        '                module == "test_v3_sidecar_prefect_poc"\n'
+        '                or module == "trader"\n'
+        '                or module.startswith("trader.")\n'
+        "            ):\n"
+        '                os.write(_audit_fd, f"import {module}\\n".encode())\n'
+        "    except Exception:\n"
+        "        pass\n"
+        "\n"
+        "\n"
+        "sys.addaudithook(_audit)\n",
+        encoding="utf-8",
+    )
+    environment = {
+        name: value
+        for name, value in os.environ.items()
+        if not name.startswith(("PYTEST_", "COV"))
+        and name
+        not in (
+            "PYTHONPATH",
+            "PYTHONHOME",
+            "PYTHONSTARTUP",
+            "PYTHONWARNINGS",
+            "AUTO_POLYMARKET_DB_PATH",
+        )
+    }
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-rs",
+            "-v",
+            "-p",
+            "no:cacheprovider",
+            "tests/test_unrelated.py",
+            f"tests/{Path(__file__).name}",
+        ],
+        cwd=checkout,
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=False,
+    )
+    combined = result.stdout + result.stderr
+    assert result.returncode == 0, combined
+    # The unrelated test collected and ran normally; this module — and only
+    # this module — skipped, with the fixed reason, as one collection-level
+    # skip.
+    assert (
+        "tests/test_unrelated.py::test_unrelated_collects_normally PASSED"
+        in combined
+    ), combined
+    assert f"SKIPPED [1] tests/{Path(__file__).name}" in combined, combined
+    assert _ENV_LOCAL_COLLECTION_SKIP_REASON in combined, combined
+    assert "collected 1 item / 1 skipped" in combined, combined
+    passed = re.search(r"(\d+) passed", combined)
+    skipped = re.search(r"(\d+) skipped", combined)
+    errored = re.search(r"(\d+) errored?", combined)
+    assert passed is not None and passed.group(1) == "1", combined
+    assert skipped is not None and skipped.group(1) == "1", combined
+    assert errored is None, combined
+    # The sentinel was never opened and the shared harness / trader package
+    # was never even import-attempted by the child collection.
+    audit_attempts = audit_log.read_text(encoding="utf-8")
+    assert audit_attempts == "", audit_attempts
+    assert canary.read_text(encoding="utf-8") == canary_body
