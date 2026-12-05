@@ -28,9 +28,20 @@ read-only store readback against a copy.
 One disclosed boundary: the 07K reader imports the `trader` package (the
 existing canonical final lineage selector) inside the flow-run process, so
 the entrypoint makes its own repository root importable for that import
-and nothing else. The package initializer's `.env.local` parse is inert
-because the fixture clone carries no `.env.local`, and the guarded
-flow-run process surfaces only terminal state names.
+and nothing else. The package initializer reads, parses, and retains a
+checkout-root `.env.local` when one is present, and no executor-side file
+auditor covers the scheduled engine process, so the scheduled entrypoint
+resolves its checkout root strictly first and refuses, with one fixed
+token, before any 07K/trader import whenever that resolution fails or the
+resolved root contains any `.env.local` node (file, symlink, or directory,
+detected by `lstat` alone and never opened). A focused guard test verifies
+this with an inert scratch canary under pytest `tmp_path`: any attempted
+canary read and any module-spec load before the refusal each fail the
+test, the test asserts zero read attempts, and the canary bytes and
+SHA-256 are compared only after the guard is disabled. The scheduled
+entrypoint's safety therefore does not rely on this clone lacking
+`.env.local`; the guarded flow-run process surfaces only terminal state
+names.
 
 The evidence applies to this closed synthetic fixture under the pinned
 isolated runtime. Live settlement, recovery and cutover require their own

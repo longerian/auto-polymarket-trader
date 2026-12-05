@@ -9,9 +9,51 @@ from prefect import flow, task
 from prefect.states import Failed
 
 _PAIR_MISMATCH = "SettlementPairMismatch"
+_ENV_LOCAL_NAME = ".env.local"
 
 
-def _load_settlement_fixture():
+class SettlementEntrypointRefused(Exception):
+    """Fixed refusal before any 07K/trader import or path change."""
+
+
+def _refuse_env_local(checkout_root: Path) -> None:
+    # Fail closed BEFORE any 07K/trader import: the 07K reader imports
+    # the trader package, whose initializer reads, parses, and retains
+    # a checkout-root ``.env.local`` when one is present, and no
+    # executor-side file auditor covers the scheduled engine process.
+    # Any ``.env.local`` node — regular file, symlink, or directory —
+    # is refused by lstat alone: the node is never opened or read, and
+    # the refusal carries one fixed token, never node contents.
+    try:
+        os.lstat(checkout_root / _ENV_LOCAL_NAME)
+    except FileNotFoundError:
+        return
+    except OSError:
+        raise SettlementEntrypointRefused(
+            "settlement_entrypoint_refused"
+        ) from None
+    raise SettlementEntrypointRefused("settlement_entrypoint_refused")
+
+
+def _load_settlement_fixture(checkout_root: Path | None = None):
+    # The optional checkout root exists only so a test can point the
+    # .env.local refusal at its own scratch root; the scheduled process
+    # always uses the real checkout root that contains this entrypoint.
+    # Resolve the supplied or default root strictly BEFORE the lstat
+    # check or any module loading: a missing or redirected root is the
+    # same fixed refusal, never an alternative path to load from.
+    try:
+        supplied = (
+            Path(__file__).resolve().parents[2]
+            if checkout_root is None
+            else Path(checkout_root)
+        )
+        root = supplied.resolve(strict=True)
+    except OSError:
+        raise SettlementEntrypointRefused(
+            "settlement_entrypoint_refused"
+        ) from None
+    _refuse_env_local(root)
     # The engine loads this entrypoint from a file, with the guard alone
     # on PYTHONPATH. Load the exact 07K sibling without changing that
     # path. Unlike the 07G sibling the 07H entrypoint loads, the 07K

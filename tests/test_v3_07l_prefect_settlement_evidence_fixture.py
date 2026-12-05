@@ -1,5 +1,7 @@
 """Verify the 07K settlement evidence readback under a real schedule."""
 
+import hashlib
+import importlib.util
 import sys
 import tempfile
 from pathlib import Path
@@ -76,3 +78,65 @@ def test_scheduled_settlement_evidence_read_check(tmp_path: Path) -> None:
     finally:
         if cleanup_proof.root_released:
             _remove_two_process_state_root(state_root)
+
+
+@requires_prefect_poc
+def test_settlement_entrypoint_refuses_env_local_before_any_import(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from fixtures.v3_07l_prefect_settlement_read_fixture import (
+        SettlementEntrypointRefused,
+        _load_settlement_fixture,
+    )
+
+    # An inert canary stands in for the credential file the trader
+    # initializer would otherwise read, parse, and retain inside the
+    # scheduled engine process: the entrypoint must refuse on the
+    # node's presence alone, before any 07K/trader import and without
+    # ever opening it.
+    canary_root = tmp_path / "settlement entrypoint canary #07l %"
+    canary_root.mkdir()
+    canary = canary_root / ".env.local"
+    canary.write_text("INERT_V3_07L_CANARY=1\n", encoding="utf-8")
+    before = canary.read_bytes()
+    before_hash = hashlib.sha256(before).hexdigest()
+
+    canary_open_attempts = 0
+    unguarded_open = Path.open
+
+    def refuse_canary_read(self, *args, **kwargs):
+        # AssertionError, not OSError: the loader converts OSError to
+        # its fixed refusal, which must never mask an attempted read.
+        nonlocal canary_open_attempts
+        if self == canary:
+            canary_open_attempts += 1
+            raise AssertionError(
+                "the entrypoint guard attempted to open the .env.local canary"
+            )
+        return unguarded_open(self, *args, **kwargs)
+
+    def fail_spec_load(*args, **kwargs):
+        pytest.fail("a module spec was loaded before the .env.local refusal")
+
+    unguarded_spec_load = importlib.util.spec_from_file_location
+    monkeypatch.setattr(Path, "open", refuse_canary_read)
+    monkeypatch.setattr(
+        importlib.util, "spec_from_file_location", fail_spec_load
+    )
+    try:
+        # Both refusals are armed for the loader call alone.
+        with pytest.raises(SettlementEntrypointRefused) as refusal:
+            _load_settlement_fixture(checkout_root=canary_root)
+    finally:
+        monkeypatch.setattr(Path, "open", unguarded_open)
+        monkeypatch.setattr(
+            importlib.util, "spec_from_file_location", unguarded_spec_load
+        )
+
+    assert refusal.value.args == ("settlement_entrypoint_refused",)
+    # Not just a blocked read: no attempt to open the canary may exist.
+    assert canary_open_attempts == 0
+    # The byte/hash comparison runs only after the guard is disabled.
+    after = canary.read_bytes()
+    assert after == before
+    assert hashlib.sha256(after).hexdigest() == before_hash
