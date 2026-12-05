@@ -7470,6 +7470,13 @@ async def _main():
                         "v3_07m_prefect_recovery_read_fixture.py",
                     )
                     entrypoint_attr = "recovery_read_flow"
+                elif mode == "base-slot":
+                    fixture_module = os.path.join(
+                        "tests",
+                        "fixtures",
+                        "v3_07n_prefect_base_slot_fixture.py",
+                    )
+                    entrypoint_attr = "base_slot_flow"
                 elif mode == "retry":
                     fixture_module = os.path.join(
                         "tests",
@@ -8269,7 +8276,7 @@ async def _main():
             # timeout port only blocks finitely and then returns).
             expected_terminal = (
                 "COMPLETED"
-                if mode in ("success", "retry", "recovery-read")
+                if mode in ("success", "retry", "recovery-read", "base-slot")
                 else "FAILED"
             )
             payload["expected_terminal_state_type"] = expected_terminal
