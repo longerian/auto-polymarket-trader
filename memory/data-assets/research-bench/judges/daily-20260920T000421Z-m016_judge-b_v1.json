@@ -3,22 +3,20 @@
   "judge_id": "judge-b",
   "packet_digest": "sha256:aae3e208bd0cb5739d2ab1262c56d4e92f2afefbd6085a3a2bf6c75f9b94f5b4",
   "label": "CLEAR",
-  "confidence": 0.78,
+  "confidence": 0.72,
   "material_evidence_ids": [
     "evidence-0",
-    "evidence-1",
     "evidence-2",
     "evidence-3",
-    "evidence-4",
     "evidence-5",
-    "evidence-6",
-    "evidence-7"
+    "evidence-6"
   ],
-  "rationale": "The research is well-sourced and internally coherent. Eight evidence items span match reports (The Athletic), standings/form and xG data (ESPN, Sports Mole), H2H stats (FootyStats/FotMob), official postponement notice (Athletic Club), official league results (LaLiga), and internal computed Elo. All items were published before the cutoff (latest 2026-09-19, cutoff 2026-09-20T00:09Z). The forecast (home 0.52 / draw 0.26 / away 0.22) is a reasonable synthesis: multiple converging signals favor Villarreal (125-point Elo gap, +0.6 xG differential, dominant H2H, first-win momentum), while the 'medium' confidence and non-trivial draw/away probabilities properly reflect the contrary factors (fatigue from Thursday fixture, rest asymmetry, Foyth/Comesaña absences, Levante's away solidity, rain-affected pitch). The ranking home>draw>away is consistent with the evidence weight and market_consistency is 'aligned'. Minor caveats: the Elo snapshot is one week stale and H2H ranges (16-20 wins in 25-31 meetings) show some source imprecision; recent_form may include stale 2025-26 fixtures. These are disclosed in limitations and do not rise to WATCH level. No veto triggers present — no signs of fabrication, hindsight leakage, source fabrication, or reasoning-evidence mismatch. Note: evidence-3 and evidence-4 are supportive context rather than decisive, but I include all items as material since the conclusion explicitly weighs the fatigue/rest asymmetry and team news. Overall: adequate evidence quality, reliable sources, sound reasoning; verdict CLEAR.",
+  "rationale": "The research is well-structured and internally consistent. Evidence is drawn from reputable, corroborating sources (The Athletic match report, ESPN/LaLiga official results, FootyStats H2H, Athletic Club official postponement notice) and all items predate the cutoff. The forecast (home 0.52 / draw 0.26 / away 0.22) is coherently derived from converging signals: a 125-point Elo gap, dominant H2H history (last meeting 5-1 home win), and a clearly superior xG profile (+0.6 vs -0.1 differential) that suggests Villarreal's poor early-season results understate their underlying quality. Crucially, the reasoning does not overweight the favorite: contrary evidence (Villarreal's 19th-place form, Thursday-night fatigue vs Levante's week of rest, Foyth/Comesaña absences, Valencia rain and potential pitch issues) is explicitly surfaced in the contrary_case and limitations, which appropriately temper confidence to medium rather than a strong home-win call. Market consistency is stated as aligned. Minor deductions: the H2H evidence reports ranges rather than precise figures ('16-20 wins in 25-31 meetings'), and the Elo snapshot is one week stale; these are small reliability blemishes, not contract violations. No hindsight contamination, no schema violations, no missing material caveat. Nothing warrants a veto or watch; the case is a sound medium-confidence home-lean forecast.",
+  "packet_digest_note": "sha256:aae3e208bd0cb5739d2ab1262c56d4e92f2afefbd6085a3a2bf6c75f9b94f5b4",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:b2d4cb5b-40eb-467f-a700-a8c172f67e3e",
-    "run_id": "b2d4cb5b-40eb-467f-a700-a8c172f67e3e",
+    "session_key": "agent:polymarket-judge-b:subagent:f81418b3-9df9-40f9-8c8b-30a0e18f8578",
+    "run_id": "f81418b3-9df9-40f9-8c8b-30a0e18f8578",
     "model": "glm-5.2"
   }
 }

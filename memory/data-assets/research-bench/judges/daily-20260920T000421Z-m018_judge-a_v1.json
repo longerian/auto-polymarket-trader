@@ -1,22 +1,22 @@
 {
   "case_id": "daily-20260920T000421Z-m018",
   "judge_id": "judge-a",
-  "packet_digest": "sha256:088fe91011582239cf26b8fd41684d0f0cf26630cd9312ea51378e74fb9804e4",
   "label": "CLEAR",
   "confidence": 0.78,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
     "evidence-2",
-    "evidence-3",
     "evidence-4",
+    "evidence-5",
     "evidence-6"
   ],
-  "rationale": "The assessment is well-grounded and internally consistent. Evidence quality is high: results-based claims (evidence-0, -2, -3) come from official listings or wire reports (The Athletic, ESPN, AP) with no editorial spin; the H2H dominance (evidence-4) is cross-corroborated across FotMob, footystats and Wikipedia, which is the strongest single anchor for the 0.50 away probability. Team news (evidence-5) and predicted lineups (evidence-7) are acknowledged as probable rather than certain, and the packet honestly flags the Hakimi questionable/out discrepancy between sources. Reasoning is balanced: the contrary case is stated in concrete, checkable terms (Marseille's crisis run, PSG's domestic leakiness, Hakimi forcing Zaire-Emery to right-back, Velodrome atmosphere), yet the forecast still lands on away 0.50 / home 0.24 / draw 0.26, which is a reasonable synthesis given a 28-5 recent H2H and PSG's front-three form (evidence-6) against Marseille's three straight league defeats and a 4-1 Europa League defeat three days prior (evidence-1). Market consistency is declared aligned, no veto reasons, and the limitations section is candid (build_failed feature snapshot, small 4-matchweek sample, lineup timing, fatigue estimated not measured). Nothing in the packet overstates evidence or hides contrary facts. Minor deductions: reliance on qualitative atmosphere claims (evidence-7) and the missing pipeline feature snapshot, plus small-sample domestic form noise — enough to keep confidence below 0.85 but not to downgrade below CLEAR. No vetoes warranted.",
+  "rationale": "The assessment is well-grounded and internally coherent. Material evidence is high quality: official/Ap results listings (evidence-0, evidence-2) establish both teams' form facts; the Besiktas 4-1 loss (evidence-1) is corroborated by om.fr; the H2H dominance stat (evidence-4) is cross-confirmed across FotMob, footystats, and Wikipedia; team news (evidence-5) is agreed by two independent previews with an honest caveat that Hakimi is questionable rather than out; attacking-form stats (evidence-6) are corroborated by WhoScored. The reasoning correctly balances the away case (H2H 28-5, squad quality, in-form front three, Marseille's 3-match losing run and midweek Europa League fatigue) against a genuine contrary case (PSG's leaky domestic start, Hakimi's absence at right-back, Velodrome atmosphere, Marseille desperation) and lands on away 0.50 / draw 0.26 / home 0.24 — consistent with the market and appropriately labelled medium confidence. Limitations are candid: 4-matchweek sample noise, unmeasured fatigue effects, and the missing feature snapshot (build_failed:fixture_unresolved) are all disclosed. Non-material items (evidence-3, evidence-7) are lower-weight editorial/older-dated sources used only for color. No vetoes, market_consistency aligned, ranking matches probabilities. No fabricated claims or overreach detected. CLEAR.",
+  "packet_digest": "sha256:088fe91011582239cf26b8fd41684d0f0cf26630cd9312ea51378e74fb9804e4",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-a:subagent:63564c5c-ff23-4a7f-87db-456c7cb3a9d6",
-    "run_id": "63564c5c-ff23-4a7f-87db-456c7cb3a9d6",
+    "session_key": "agent:polymarket-judge-a:subagent:bbb03d02-966b-4bf7-bd7b-fd63af7d6c18",
+    "run_id": "bbb03d02-966b-4bf7-bd7b-fd63af7d6c18",
     "model": "glm-5.2"
   }
 }

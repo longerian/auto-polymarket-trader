@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:a2e41789376b6d1cd0fd50503ceec838d3e5721460cf8c2b5fb537829b52e600",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-3",
+    "evidence-6",
+    "evidence-7",
+    "evidence-0"
+  ],
+  "rationale": "Research is coherent and internally consistent but rests on weaker evidentiary ground than its medium confidence implies. Positives: multiple high-reliability primary match reports (BBC, ESPN) confirm both sides' recent results (evidence-1, evidence-2); a clear, specific contrary case is articulated and partially sourced (evidence-7, evidence-3); an independent model cross-check (evidence-6, Dimers 46.4/24.9/28.7) closely matches the researcher's 0.45/0.27/0.28 estimate; ranking and market direction are aligned. Concerns: the core probability build has no structured feature base (feature_snapshot build_failed, no Elo) — the estimate is derived almost entirely from preview articles, including low-tier betting-preview outlets (Football Whispers, Telecomasia) rather than primary data; Betis' exact away form in 2026-27 is explicitly reconstructed from secondary reporting rather than a verified match list; the H2H evidence (evidence-4) is stale (2015-2018) and only weakly informative, correctly flagged as such; injury reporting (evidence-5) is a single-source preview with no supports field, so its weight on the outcome estimate is unquantified. The away lean itself is well-supported by recent form, but the probability magnitude (45% away) inherits the imprecision of preview-based aggregation rather than independent modeling, so the case warrants WATCH rather than CLEAR. No veto: no fabricated sources, no market-blind violations, no contradictory claims across items, and limitations are honestly disclosed.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:42c6ea51-61f7-44d7-a5fc-6c10c734ce37",
+    "run_id": "42c6ea51-61f7-44d7-a5fc-6c10c734ce37",
+    "model": "glm-5.2"
+  }
+}

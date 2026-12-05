@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0",
+      "evidence-1",
+      "evidence-2",
+      "evidence-3"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ]
+  }
+]

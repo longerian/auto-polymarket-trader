@@ -3,19 +3,19 @@
   "judge_id": "judge-b",
   "packet_digest": "sha256:088fe91011582239cf26b8fd41684d0f0cf26630cd9312ea51378e74fb9804e4",
   "label": "CLEAR",
-  "confidence": 0.78,
+  "confidence": 0.7,
   "material_evidence_ids": [
     "evidence-0",
     "evidence-1",
-    "evidence-2",
     "evidence-4",
+    "evidence-5",
     "evidence-6"
   ],
-  "rationale": "Evidence quality is solid for a pre-match forecast. Team form facts come from official results listings (The Athletic, ESPN) corroborated by an AP wire report (evidence-3); the Besiktas 4-1 defeat is corroborated by Marseille's own site; the H2H dominance (28-5, 5-0 in Feb 2026) is cross-checked across FotMob, Wikipedia and Transfermarkt. The reasoning correctly weighs PSG's domestic malaise against their European form and H2H edge, acknowledges Hakimi's absence is uncertain (RotoWire flags questionable, not out), and retains a substantial 0.50 home+draw combined probability — a balanced forecast, not overconfident. Market consistency is aligned and no vetoes are raised. Weaknesses: the feature snapshot pipeline failed (fixture_unresolved), lineups are predicted not confirmed, and the small 4-matchweek sample is noisy — but these limitations are honestly disclosed and do not invalidate the assessment. Material evidence: evidence-0 (Marseille's crisis form), evidence-1 (Besiktas fatigue/defeat), evidence-2 (PSG mixed form), evidence-4 (H2H dominance driving the away 0.50), evidence-6 (in-form PSG front three).",
+  "rationale": "The assessment is well-grounded for a medium-confidence forecast. Evidence quality is solid: core form claims (Marseille's three straight Ligue 1 defeats, 13th place, the 4-1 Besiktas loss three days pre-match) come from official results listings and wire reports (The Athletic, AP, Yahoo/ESPN) with explicit corroboration notes; the H2H dominance (28-5 recent, 5-0 Feb 2026) is cross-checked across three independent aggregators (evidence-4). Team news (evidence-5) uses two independent previews and honestly flags Hakimi as questionable rather than out — a good calibration signal. The reasoning is coherent and balanced: the 0.50 away probability appropriately weighs PSG's squad quality, in-form front three (evidence-6), and overwhelming H2H against genuine contrary signals — PSG's leaky domestic start (5 pts/4, comebacks from 2-0 down), Marseille's Velodrome motivation and near-full-strength XI. Both pro-PSG (evidence-0,1,2,4,6) and contrary (evidence-3,7, plus 5's Hakimi uncertainty) sides are represented, matching the ranking away/draw/home and market_consistency=aligned. Limitations are candidly stated (feature_snapshot build_failed, 4-matchweek sample noise, estimated fatigue effects, unconfirmed lineups), which supports honest calibration rather than masking. No hallucinated specifics, no unsupported probability jumps, no veto triggers. Minor deduction: all evidence is editorial/aggregator-based due to the failed pipeline snapshot, and the atmosphere/talent-gap compression claim (evidence-7) is qualitative; these warrant medium confidence rather than high, but nothing rises to WATCH or VETO level. Material items are the crisis-form results (evidence-0, evidence-1), the H2H record (evidence-4), team news with Hakimi uncertainty (evidence-5), and the attacking-form stats (evidence-6), which collectively drive the forecast distribution.",
   "judge_template_version": "1",
   "provenance": {
-    "session_key": "agent:polymarket-judge-b:subagent:f65a15e3-470e-4d91-a151-0f831f382cf9",
-    "run_id": "f65a15e3-470e-4d91-a151-0f831f382cf9",
+    "session_key": "agent:polymarket-judge-b:subagent:e1b92df5-352d-4594-a476-3a69529eb155",
+    "run_id": "e1b92df5-352d-4594-a476-3a69529eb155",
     "model": "glm-5.2"
   }
 }

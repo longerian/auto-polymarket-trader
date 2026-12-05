@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:a2e41789376b6d1cd0fd50503ceec838d3e5721460cf8c2b5fb537829b52e600",
+  "label": "CLEAR",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-5",
+    "evidence-6",
+    "evidence-7"
+  ],
+  "rationale": "The research is transparent, internally consistent, and honest about its limitations. Key form claims (Betis 5 wins from 6, wins over Getafe and Villarreal; Deportivo 7th with 2W-3D-1L and a 0-1 home loss to Sevilla) rest on high-reliability or cross-confirmed sources (BBC, ESPN, Sports Mole). The probability estimate (home 0.28 / draw 0.27 / away 0.45) is externally cross-checked against the independent Dimers model (28.7/24.9/46.4), with close agreement, and the market_consistency field reports alignment with the market. The contrary case (Deportivo's unbeaten start, Aubameyang form, Betis away-day fragility and injuries) is explicitly articulated and backed by contrary-direction evidence (evidence-7), and no evidence is discarded or one-sidedly selected. Weaknesses noted but not disqualifying: (a) no structured feature snapshot (build_failed), so probabilities derive solely from qualitative form/H2H/injury reporting; (b) the H2H data is stale (2015-2018) and the packet itself flags it as weakly informative — I agree and exclude evidence-4 as immaterial; (c) away-match reconstruction for Betis is partially from secondary outlets. The probability gap between 'home' (0.28) and 'draw' (0.27) is within noise of a method this coarse, so the home-vs-draw ranking order is weakly supported; this warrants attention but not escalation, since the top-ranked 'away' selection is the decision-relevant one and is well supported. Veto reasons listed as none and I concur: no fabrication indicators, source mix is appropriate for a match preview, and reasoning is adequate. Label CLEAR with medium confidence, consistent with the researcher's own stated confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:ea42a8dd-5ac9-4cd6-8f7a-ea69e2feb5b1",
+    "run_id": "ea42a8dd-5ac9-4cd6-8f7a-ea69e2feb5b1",
+    "model": "glm-5.2"
+  }
+}

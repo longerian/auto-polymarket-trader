@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m005-t2-191fd3876896",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:634237429fdc96fcd36b10e91a6665d4f08f19341ab1c7a18c1bddeae308795f",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is internally coherent and evidence quality is adequate for a medium-confidence home ranking. Four independent, corroborated sources cover team news for both sides (injuries/suspensions cross-checked via RotoWire and Sunderland Echo), City's form and table position (Planet Football, cross-checked against official standings), and a matchday-morning Standard report confirming no new injury crisis. Limitations are honestly disclosed (predicted rather than confirmed XIs ~1.6h pre-kickoff, a missing coach H2H signal, and an unresolved possible extra Sunderland suspension). Reasoning is sound: home > draw > away with market consistency 'aligned' and no claimed value edge at ~0.72, which is appropriately calibrated rather than overconfident. The contrary case (new-manager integration, Foden absence, promoted-side draw risk) is acknowledged. No red flags on sourcing, recency (all evidence published within 5 days of cutoff, latest ~3h before research), or temporal contamination. No veto reasons exist and none is warranted; residual uncertainty stems only from unconfirmed lineups, which the assessment itself flags. Minor deduction: evidence-0 is an aggregator with a partially unresolved identity on the second suspension, but it is not decisive for the direction of the ranking.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:97e94ad2-e771-410a-92b8-666aa8f03b43",
+    "run_id": "97e94ad2-e771-410a-92b8-666aa8f03b43",
+    "model": "glm-5.2"
+  }
+}

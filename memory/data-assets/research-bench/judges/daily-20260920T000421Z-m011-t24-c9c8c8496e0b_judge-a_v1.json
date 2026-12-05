@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:c53b64ef4326ab8f6898e404de511955dc324d39769a6d9d818ef48a37330148",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-2",
+    "evidence-3",
+    "evidence-1"
+  ],
+  "rationale": "The research is well-structured and internally consistent. All claims are sourced: two independent media previews (Yahoo Sports, Goal.com) corroborate Nice's winless run, while four internal feature-snapshot items (Elo gap ~179 points favoring Lille, form contrast 6W-3D-1L vs 0W-7D-3L, recent H2H 0-0, and Nice's extreme draw propensity) provide quantitative backing. Evidence IDs cross-check against the inline table with no mismatch, market_id binding is stated consistently (4319487), and the market-blind constraint is respected — no price information appears anywhere in the packet. The reasoning is adequate: the forecast (away 0.50 / draw 0.28 / home 0.22) follows plausibly from the strength gap, and the contrary case (draw-machine profile, home advantage, stale Elo, unverified lineups) is honestly acknowledged, justifying medium rather than high confidence and no veto. Limitations are explicitly enumerated. No hallucination signals, no hindsight leakage, no contradictory evidence. Minor deduction: the two media URLs cannot be verified by this judge (no tools), and the 0.50 away probability is arguably a bit high given the stated draw risk, but that is a calibration nuance, not a compliance failure. Verdict: CLEAR with reasonable confidence.",
+  "packet_digest_echo_note": "see packet_digest field above",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:9bf32365-869c-49a2-9df4-c7ecd970ba38",
+    "run_id": "9bf32365-869c-49a2-9df4-c7ecd970ba38",
+    "model": "glm-5.2"
+  }
+}

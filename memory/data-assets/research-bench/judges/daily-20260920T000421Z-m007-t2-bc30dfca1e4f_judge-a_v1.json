@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "Evidence quality and reasoning are adequate for a medium-confidence assessment. Two independent mainstream Italian sources (Virgilio Sport, Pronostici Sportivi, cross-checked with Eurosport) with T-1/T-2 publication dates, all within cutoff. Claims are internally consistent: Frosinone's injury absences (Grillitsch, Terzic, Addai) are corroborated across two items (evidence-0, evidence-1); Como's away form and squad availability are supported by verifiable statistics (evidence-2). The packet honestly registers limitations (no top-flight H2H, minor-league H2H favoring Frosinone) and presents a contrary case, showing non-cherry-picked reasoning. Market consistency reported as aligned with no veto reasons. The home-side counter-argument (evidence-3, Frosinone's strong start and home win) is included rather than suppressed. All four evidence items are material to the ranking away>home>draw. No source fabrication signals, no reliance on post-cutoff information, and reasoning adequately justifies the medium confidence level.",
+  "packet_digest": "sha256:d15ddc601dd5c3b517a6cb34d481eeb685096666e9f0b33377c4da01d666ae9f",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:71f3f8cd-0078-4341-a9ec-5b5311a804d3",
+    "run_id": "71f3f8cd-0078-4341-a9ec-5b5311a804d3",
+    "model": "glm-5.2"
+  }
+}

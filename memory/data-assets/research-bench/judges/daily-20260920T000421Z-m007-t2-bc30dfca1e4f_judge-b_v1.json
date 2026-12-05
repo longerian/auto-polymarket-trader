@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2"
+  ],
+  "rationale": "研究质量良好。三条 away 支撑证据（evidence-0/1/2）来源可靠且交叉一致：伤停信息由 Virgilio Sport 与 Pronostici Sportivi（含 Frosinone 官方 convocatoria 及 Eurosport 交叉）双重确认，Frosinone 缺 Grillitsch/Terzic/Addai 而 Como 全员健康；Como 客场战绩（13 客 9 胜 3 平 1 负）为可独立验证的统计数据。evidence-3 为 home 支撑的对抗性证据，已被纳入 contrary_case，说明未做单边筛选。limitations 诚实披露了缺乏意甲顶级 H2H 样本的局限，与置信度定为 medium 相称。market_consistency=aligned，无 veto 理由。推理链完整：伤停一边倒 + 客场状态优势 → away>home>draw，与证据强度排序一致。未发现事后信息泄漏或市场冲突。仅扣小分于来源集中度（两条关键证据出自同一 Virgilio 预览）及结论强度为中等置信的恰当克制。",
+  "packet_digest": "sha256:d15ddc601dd5c3b517a6cb34d481eeb685096666e9f0b33377c4da01d666ae9f",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:bdedec1c-681d-45c9-af2b-3978a0e1850a",
+    "run_id": "bdedec1c-681d-45c9-af2b-3978a0e1850a",
+    "model": "glm-5.2"
+  }
+}

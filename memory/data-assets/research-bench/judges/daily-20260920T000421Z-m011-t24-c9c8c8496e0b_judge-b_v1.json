@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:c53b64ef4326ab8f6898e404de511955dc324d39769a6d9d818ef48a37330148",
+  "label": "CLEAR",
+  "confidence": 0.75,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is internally consistent and adequately sourced. Evidence triangulates across independent outlets (Yahoo Sports, Goal.com) and the delegated feature snapshot: Nice winless in 4 (18th), winless in 12 Ligue 1 matches overall, an ~179-point Elo gap favoring Lille, and a stark form contrast (6W-3D-1L vs 0W-7D-3L). The away-ranked forecast (0.50/0.28/0.22) is a reasonable inference from these observables. Draw-tail evidence (evidence-4, evidence-5) is properly incorporated via a medium confidence rating and an explicit contrary_case, which correctly notes the 0.50 away probability is arguably high given Nice's extreme draw propensity and the 0-0 last H2H. Limitations are honestly disclosed: no injury/lineup data, Elo one week stale, market-blind compliance stated. No veto conditions present; reasoning quality, source reliability, and evidence-reasoning alignment all pass. Downgraded to CLEAR rather than high confidence only because absence of lineup/injury data and staleness of Elo leave residual uncertainty that the assessment itself already acknowledges. evidence-4 and evidence-5 are material to calibration but not to the directional ranking, hence omitted from the material set for the away-leaning decision.",
+  "packet_digest_final": "sha256:c53b64ef4326ab8f6898e404de511955dc324d39769a6d9d818ef48a37330148",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:19d19e94-f2a0-4102-a4ca-a8e9840d5ec7",
+    "run_id": "19d19e94-f2a0-4102-a4ca-a8e9840d5ec7",
+    "model": "glm-5.2"
+  }
+}

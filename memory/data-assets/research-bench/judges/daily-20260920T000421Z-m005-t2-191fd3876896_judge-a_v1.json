@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m005-t2-191fd3876896",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:634237429fdc96fcd36b10e91a6665d4f08f19341ab1c7a18c1bddeae308795f",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is coherent and adequately sourced for a medium-confidence home ranking. Evidence quality is acceptable: evidence-2 (Planet Football, cross-checked against official standings) establishes the core form/position gap; evidence-3 (The Standard, ~3h pre-research) provides a timely matchday no-new-crisis check consistent with an independent heavy.com piece; evidence-1 (Sports Mole with direct manager quotes) and evidence-0 (Tips.GG, cross-corroborated by RotoWire and Sunderland Echo) cover team news on both sides. All evidence pre-dates the cutoff and nothing references post-cutoff outcomes. Reasoning is internally consistent: the summary correctly frames market ~0.72 as fair-but-no-edge, the ranking home > draw > away follows from the evidence, and the contrary case is a genuine downside scenario rather than ignored. Limitations are honestly disclosed (unconfirmed lineups, missing coach H2H, unresolved left-back ban identity) — none rises to veto level given the medium confidence and explicit 'no value edge' framing. Market consistency is declared aligned. Minor weaknesses: reliance on an aggregator for Sunderland absences and a small unresolved identity conflict in evidence-0, but both are flagged and only affect marginal depth of Sunderland's availability, not the direction of the ranking.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:766ee086-4dbe-4387-a77c-aa63283d5aea",
+    "run_id": "766ee086-4dbe-4387-a77c-aa63283d5aea",
+    "model": "glm-5.2"
+  }
+}

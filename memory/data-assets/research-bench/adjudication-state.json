@@ -6388,22 +6388,28 @@
   "daily-20260920T000421Z-m016_v1": {
     "completed": true,
     "all_succeeded": true,
-    "silver_count": 1,
-    "review_count": 0,
+    "silver_count": 0,
+    "review_count": 1,
     "error_count": 0,
     "case_hash": "sha256:2a340b09f1a5f1a9",
     "template_version": "1",
-    "completed_at": "2026-12-03T14:31:42.042253+00:00"
+    "completed_at": "2026-12-05T01:19:41.108329+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-05T01:25:14.414678+00:00",
+    "adjudication_note": "Delegated. Both judges CLEAR 0.72/0.72; low_confidence only. 8-item evidence chain from credible sources (The Athletic, ESPN, Sports Mole, official announcements), honest calibration noted by judges.;longerian-discord-2026-12-05"
   },
   "daily-20260920T000421Z-m018_v1": {
     "completed": true,
     "all_succeeded": true,
-    "silver_count": 1,
-    "review_count": 0,
+    "silver_count": 0,
+    "review_count": 1,
     "error_count": 0,
     "case_hash": "sha256:5b9ab8e297c969e2",
     "template_version": "1",
-    "completed_at": "2026-12-03T14:31:42.048958+00:00"
+    "completed_at": "2026-12-05T01:19:41.114402+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-05T01:25:14.474093+00:00",
+    "adjudication_note": "Delegated. Both judges CLEAR 0.78/0.70; low_confidence only. Marseille vs PSG case: form facts from official listings/wire reports, H2H cross-confirmed across three aggregators, Hakimi uncertainty honestly flagged. Same case family previously adjudicated CLEAR on 2026-12-03 (4319506).;longerian-discord-2026-12-05"
   },
   "edge-sized-v2:20260920T000421Z:4319506_v1": {
     "completed": true,
@@ -6456,5 +6462,54 @@
     "human_adjudication": "WATCH",
     "human_adjudicated_at": "2026-12-03T14:52:42.249897+00:00",
     "adjudication_note": "Delegated adjudication. Judge split WATCH 0.62 vs CLEAR 0.75; judge-a explicitly flags evidence base adequate-not-strong. Match: Lecce 0-2 Milan confirms risk case. WATCH retained per weaker-side rationale.;longerian-discord-2026-12-03"
+  },
+  "daily-20260920T000421Z-m005-t2-191fd3876896_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:1ddc97ad78c4158f",
+    "template_version": "1",
+    "completed_at": "2026-12-05T01:19:41.082376+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-05T01:25:05.362393+00:00",
+    "adjudication_note": "Delegated (user authorized 2026-12-05 09:22). Both judges CLEAR 0.72/0.78; review reason low_confidence only. Evidence chain adequate (City form/position cross-checked, team news multi-source). No content defect.;longerian-discord-2026-12-05"
+  },
+  "daily-20260920T000421Z-m007-t2-bc30dfca1e4f_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:fac51e4ab6154599",
+    "template_version": "1",
+    "completed_at": "2026-12-05T01:19:41.090058+00:00"
+  },
+  "daily-20260920T000421Z-m011-t24-c9c8c8496e0b_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:25844a4551c46959",
+    "template_version": "1",
+    "completed_at": "2026-12-05T01:19:41.096152+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-05T01:25:05.449556+00:00",
+    "adjudication_note": "Delegated. Both judges CLEAR 0.72/0.75; low_confidence only. Lille vs Nice case well-triangulated (Elo gap ~179, Nice winless run corroborated via feature snapshot + independent previews).;longerian-discord-2026-12-05"
+  },
+  "daily-20260920T000421Z-m015-t24-c9c8c8496e0b_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:5bd011d75e14f7fb",
+    "template_version": "1",
+    "completed_at": "2026-12-05T01:19:41.102126+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-12-05T01:25:14.350846+00:00",
+    "adjudication_note": "Delegated. Judge split CLEAR 0.62 vs WATCH 0.60. judge-b correctly flags: probability build rests on preview aggregation (feature_snapshot build_failed, no Elo), low-tier betting-preview outlets in mix, stale H2H, single-source injury report. Betis away-form reconstruction from secondary reporting. WATCH per weaker-side evidence-tier rationale.;longerian-discord-2026-12-05"
   }
 }
