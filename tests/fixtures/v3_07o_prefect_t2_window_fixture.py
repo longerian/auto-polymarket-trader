@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from prefect import flow, task
@@ -66,7 +66,19 @@ def _load_t2_helpers(checkout_root: Path | None = None):
 
 
 def _utc_stamp(value: datetime) -> str:
+    # Kickoff INPUT normalization only: a synthetic batch entry may
+    # deliberately carry a non-UTC aware representation.
     return value.astimezone(UTC).isoformat().replace("+00:00", "Z")
+
+
+def _require_utc_stamp(value: datetime) -> str:
+    # Helper OUTPUTS are never normalized: a naive or non-UTC window
+    # edge is itself the regression, so fail closed on it instead of
+    # silently converting it, and serialize the already-UTC value
+    # directly.
+    if value.tzinfo is None or value.utcoffset() != timedelta(0):
+        raise RuntimeError("T-2 window helper returned a non-UTC datetime")
+    return value.isoformat().replace("+00:00", "Z")
 
 
 def observe_t2_windows() -> list[dict[str, str]]:
@@ -78,8 +90,12 @@ def observe_t2_windows() -> list[dict[str, str]]:
             {
                 "kickoff_input": kickoff_input,
                 "kickoff_utc": _utc_stamp(kickoff),
-                "scheduled_for_utc": _utc_stamp(t2_scheduled_for(kickoff)),
-                "usable_until_utc": _utc_stamp(t2_usable_until(kickoff)),
+                "scheduled_for_utc": _require_utc_stamp(
+                    t2_scheduled_for(kickoff)
+                ),
+                "usable_until_utc": _require_utc_stamp(
+                    t2_usable_until(kickoff)
+                ),
             }
         )
     return rows
