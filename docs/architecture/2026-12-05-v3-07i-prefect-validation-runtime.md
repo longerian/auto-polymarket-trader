@@ -47,8 +47,12 @@ process cleanup, real cron materialization, and fresh readback.
 From the checkout root on Linux or WSL, use the dedicated Python environment
 with the project's dev and `v3-prefect-poc` extras installed. Use
 `V3_07I_MODE=serial` in the same command for a comparison. Both modes require
-one passing test per process. Skips fail the command. Run the normal required
-local validation and all three Linux CI jobs before merging a PR.
+one passing test per process. Skips fail the command. Each pytest process
+runs in its own session so a terminal interrupt reaches the coordinator
+while the tests finish their own bounded cleanup. The command prints the
+temporary root and retains it if either test fails or the run is interrupted.
+Run the normal required local validation and all three Linux CI jobs before
+merging a PR.
 
 ```bash
 V3_07I_MODE=parallel PYTHONDONTWRITEBYTECODE=1 python -B - <<'PY'
@@ -56,9 +60,10 @@ from concurrent.futures import ThreadPoolExecutor
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
+from tempfile import mkdtemp
 from time import monotonic
 
 mode = os.environ["V3_07I_MODE"]
@@ -74,33 +79,44 @@ if temp_parent.is_relative_to(Path.cwd().resolve()):
     raise SystemExit("Use a temporary directory outside the checkout.")
 
 started = monotonic()
-with TemporaryDirectory(prefix="v3-07i-", dir=temp_parent) as scratch:
-    root = Path(scratch)
+root = Path(mkdtemp(prefix="v3-07i-", dir=temp_parent))
+print(f"Temporary test root is {root}", flush=True)
 
-    def run(case):
-        command = [
-            sys.executable, "-B", "-m", "pytest",
-            "-q", "--tb=no", "-p", "no:cacheprovider",
-            "--basetemp", str(root / case),
-            f"tests/test_v3_sidecar_prefect_poc.py::{case}",
-        ]
-        result = subprocess.run(command, capture_output=True, text=True)
-        lines = result.stdout.strip().splitlines()
-        passed = (
-            result.returncode == 0
-            and bool(lines)
-            and re.fullmatch(r"1 passed in .*", lines[-1]) is not None
-        )
-        print(f"{case} {'passed' if passed else 'failed or skipped'}", flush=True)
-        return passed
 
-    if mode == "parallel":
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            outcomes = list(pool.map(run, cases))
+def run(case):
+    command = [
+        sys.executable, "-B", "-m", "pytest",
+        "-q", "--tb=no", "-p", "no:cacheprovider",
+        "--basetemp", str(root / case),
+        f"tests/test_v3_sidecar_prefect_poc.py::{case}",
+    ]
+    result = subprocess.run(
+        command, capture_output=True, text=True, start_new_session=True,
+    )
+    lines = result.stdout.strip().splitlines()
+    passed = (
+        result.returncode == 0
+        and bool(lines)
+        and re.fullmatch(r"1 passed in .*", lines[-1]) is not None
+    )
+    print(f"{case} {'passed' if passed else 'failed or skipped'}", flush=True)
+    return passed
+
+
+passed = False
+try:
+    workers = 2 if mode == "parallel" else 1
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        runs = [pool.submit(run, case) for case in cases]
+        outcomes = [pending.result() for pending in runs]
+    passed = all(outcomes)
+finally:
+    if passed:
+        shutil.rmtree(root)
     else:
-        outcomes = [run(case) for case in cases]
+        print(f"Temporary test root retained at {root}", file=sys.stderr)
 
 print(f"{mode} wall time {monotonic() - started:.2f} s")
-raise SystemExit(0 if all(outcomes) else 1)
+raise SystemExit(0 if passed else 1)
 PY
 ```
