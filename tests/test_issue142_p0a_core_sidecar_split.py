@@ -141,8 +141,11 @@ def test_sidecar_keeps_delivery_clean_contracts() -> None:
 def test_core_keeps_52_finalize_contract() -> None:
     core = _read(CORE_PROMPT)
     assert "记忆文件写入契约" in core
-    assert "整文件重写" in core
-    assert "禁止对同一文件做增量 edit" in core
+    # #492-baseline (2026-12-05): write contract updated — single write
+    # with full content carry-over; lesson-stats.md goes incremental with
+    # a mandatory post-write self-check (root cause 737800e fix).
+    assert "一次写入完成" in core
+    assert "写后自检" in core
     assert "backup_memory.sh" in core
     assert "日报一次成型" in core
 
