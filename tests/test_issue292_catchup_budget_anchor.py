@@ -145,7 +145,10 @@ class TestCatchupReanchored:
         # allowed = 1800 - grace(60) - finalize(240) = 1500; the
         # default requested timeout (600) fits inside it, so the
         # clamp keeps 600 — never the pre-fix refusal.
-        assert timeouts == [600]
+        # 239f9b7 (#534): k3-dispatch --budget-seconds default raised
+        # 600 -> 1200 (deterministic-drain receipts land at scan-cycle
+        # granularity; end-to-end p95 ~661s). The clamp now keeps 1200.
+        assert timeouts == [1200]
 
     def test_catchup_budget_still_clamps_and_fails_closed_when_tiny(
         self, tmp_path, monkeypatch

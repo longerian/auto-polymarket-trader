@@ -9,13 +9,22 @@ from __future__ import annotations
 
 import json
 import sqlite3
-import zstandard
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
+try:
+    import zstandard  # production import is optional (ZSTD-UNAVAILABLE
+    # degradation path); the test needs it for building fixtures
+except ImportError:  # pragma: no cover - venv ships zstandard
+    zstandard = None
+
 import scripts.collect_judge_transcripts as cj
+
+pytestmark = pytest.mark.skipif(
+    zstandard is None, reason="zstandard not installed in this venv"
+)
 
 
 def _mk_agent_sqlite(path: Path, sessions):

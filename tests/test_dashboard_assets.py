@@ -271,8 +271,9 @@ def test_overview_keeps_global_workflow_separate_and_labels_sections():
     assert "systemActivityPanel(data, workflow)" in script
     assert '"aria-labelledby": "system-activity-heading"' in script
     assert 'id: "system-activity-heading"' in script
-    assert 'nextRun ? beijingTime(nextRun) : "每 6 小时"' in script
-    assert "基础巡检每 6 小时 · 暂无比赛专属运行" in script
+    # 770b52d (#556): base cadence copy 6h -> 12h (data-verified)
+    assert 'nextRun ? beijingTime(nextRun) : "每 12 小时"' in script
+    assert "基础巡检每 12 小时 · 暂无比赛专属运行" in script
     assert "尚未安排自动运行" not in script
 
 

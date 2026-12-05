@@ -96,9 +96,11 @@ TEAM_NAMES = [
     "Inter" if False else "Vallecano",  # esp.1 has Vallecano, not Inter
     # eng.1
     "Man City", "Man United", "Brighton",
-    # ger.1 / ita.1 / fra.1 decoys for the overrides
+    # ger.1 / ita.1 / fra.1 / por.1 decoys for the overrides
     "Dortmund", "M'gladbach", "Inter", "Milan", "Rennes", "Strasbourg",
     "Paris SG", "Santander", "La Coruna",
+    # 9cb092b (m016 UEL): "Sport Lisboa e Benfica" -> "Benfica"
+    "Benfica",
 ]
 
 
