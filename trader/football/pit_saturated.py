@@ -306,10 +306,22 @@ class _MatchIndex:
         team: str,
         visible_deadline: datetime,
         n: int = RECENT_N,
+        season: str | None = None,
     ) -> list[dict[str, Any]]:
+        # Issue #492: season boundary for recent form, aligned with the
+        # V1 channel fix in features.py (PR #491 / #457 freshness fix).
+        # Without it, a window=10 over a new season's opening weeks mixes
+        # last season's May fixtures into "recent form" — a five-month-old
+        # match is not recent form. When ``season`` is given, only matches
+        # from the SAME season count; a short current season yields an
+        # honestly shorter window (no cross-season padding). ``season=None``
+        # keeps the legacy unfiltered behaviour for callers without a
+        # season context (mirrors the V1 SQL ``(? IS NULL OR f.season = ?)``).
         out: list[dict[str, Any]] = []
         for match in reversed(self.by_team.get(team, [])):
             if match["kickoff"] + VISIBILITY_BUFFER >= visible_deadline:
+                continue
+            if season is not None and match["season"] != season:
                 continue
             home = match["home"] == team
             out.append(
@@ -522,14 +534,18 @@ def build_pit_saturated_snapshot(
             "team_id": home_team_id,
             "elo": round(elo.get(home_team_id, 1500.0), 1),
             "standing": home_row,
-            "recent": index.recent(home_team_id, as_of),
+            "recent": index.recent(
+                home_team_id, as_of, season=season
+            ),
         },
         "away": {
             "name": team_names.get(away_team_id, away_team_id),
             "team_id": away_team_id,
             "elo": round(elo.get(away_team_id, 1500.0), 1),
             "standing": away_row,
-            "recent": index.recent(away_team_id, as_of),
+            "recent": index.recent(
+                away_team_id, as_of, season=season
+            ),
         },
         "h2h_last5": index.h2h(home_team_id, away_team_id, as_of),
         "standings_window": around,
