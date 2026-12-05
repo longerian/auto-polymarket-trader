@@ -1075,6 +1075,81 @@
     "judged": false,
     "market_id": "4323335"
   },
+  "daily-20260920T000421Z-m003|4319509|2026-09-20T12:40:00+00:00": {
+    "case": {
+      "case_hash": "sha256:be83fd9675d1a5d6",
+      "case_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+      "confidence": "medium",
+      "contrary_case": "利物浦近5次做客活力球场输掉2场，包括上赛季1月被伯恩茅斯 3-2 绝杀；该场地近8次造访共进21球、利物浦零封率低。双方本赛季各3平（伯恩茅斯3/4平、利物浦3/4平），且利物浦联赛仅1胜，平局风险显著（市场 draw 0.25-0.26 不低）。伯恩茅斯周四欧战赢球士气正盛、主帅 Rose 敢打对攻，Iraola 回归旧主的情感变量也可能催生爆冷。",
+      "created_at": "2026-09-20T12:21:50.810889Z",
+      "cutoff_at": "2026-09-20T12:40:00+00:00",
+      "evidence": [
+        {
+          "claim": "利物浦伤病名单不变且无停赛：Ekitike（跟腱，长期）、Chiesa、Leoni、Bradley 四人缺阵，其余全员健康；周中对热刺的联赛杯大面积轮换后首发体能相对充足",
+          "published_at": "2026-09-20T09:20:00Z",
+          "reliability_note": "利物浦专门媒体，赛前数小时发布，与俱乐部官方伤停口径（liverpoolfc.com）一致",
+          "source_name": "Anfield Index",
+          "source_url": "https://anfieldindex.com/100496/liverpool-starting-xi-vs-bournemouth-confirmed-team-news-and-predicted-lineup-3.html",
+          "supports": "away"
+        },
+        {
+          "claim": "伯恩茅斯伤病严重：Kroupi、Araujo、Adli、Milosavljevic、Adams 均伤缺，无停赛；且周四远征皇家社会（2-1）打满首届欧战首战用的是主力阵容，休息比利物浦少两天",
+          "published_at": "2026-09-20T00:00:00Z",
+          "reliability_note": "主流体育媒体赛前预览，明确对比双方周中负荷（Iraola 轮换 vs Rose 主力远征圣塞巴斯蒂安）",
+          "source_name": "Sports Illustrated",
+          "source_url": "https://www.si.com/soccer/bournemouth-vs-liverpool-preview-predictions-lineups-9-20-26",
+          "supports": "away"
+        },
+        {
+          "claim": "联赛开局：伯恩茅斯 4 轮 0胜3平1负列第 15；利物浦 4 轮 1胜3平0负列第 8，不败",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "独立统计站引用官方英超积分数据，数字与 Wikipedia/PL 官网可交叉",
+          "source_name": "Tips.GG（引官方积分榜）",
+          "source_url": "https://tips.gg/article/bournemouth-afc-vs-liverpool-head-to-head-20-09-2026/",
+          "supports": "away"
+        },
+        {
+          "claim": "博彩赔率：伯恩茅斯 9/4（约31%）、利物浦 6/5（约45%），与市场报价 home 0.32 / away 0.43 一致；主裁 Michael Oliver",
+          "published_at": "2026-09-19T18:00:00Z",
+          "reliability_note": "独立预览媒体，赔率与 Polymarket 盘口相互印证",
+          "source_name": "Last Word on Sports",
+          "source_url": "https://lastwordonsports.com/football/2026/09/19/bournemouth-vs-liverpool/",
+          "supports": "away"
+        },
+        {
+          "claim": "场地天气：伯恩茅斯周日下午多云约17°C、西风阵风约17mph、傍晚零星小雨——对比赛无实质影响",
+          "published_at": "2026-09-20T08:00:00Z",
+          "reliability_note": "官方气象机构级预报（另与 Met Office 交叉），仅确认无天气风险",
+          "source_name": "BBC Weather",
+          "source_url": "https://www.bbc.com/weather/2655095",
+          "supports": "away"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+      "limitations": [
+        "首发阵容开赛前约1小时才官方公布，当前基于多家预测首发（Anfield Index/starting11/Sporting News 趋势一致：利物浦全主力回撤首发）",
+        "SI 指出利物浦防守端信心不足，连续零封对手有限，比赛可能开放"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4319509",
+      "phase": "T2",
+      "ranking": [
+        "away",
+        "home",
+        "draw"
+      ],
+      "researched_at": "2026-09-20T12:40:00Z",
+      "status": "PENDING",
+      "summary": "T-2 复核维持 away（利物浦）第一：伤病面更干净（仅4名长期缺阵且无新增）、周中轮换充分多休两天、联赛不败、赔率与市场盘口一致。伯恩茅斯伤缺5人且欧战远征后少休，排第二；双方平局率极高且历史交锋开放，draw 垫底但差距不大。必查项刷新：EPL 近况信号（主队4轮不胜已入证据）、欧战夹击体能折扣（伯恩茅斯周四欧战已计入 away 加权）、轮换/伤停/首发已按 T-2 重查，无未覆盖 must-check → 不给 high 的原因是对话式平局风险与利物浦防守隐患，给 medium。",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:be83fd9675d1a5d6",
+    "case_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+    "cutoff_at": "2026-09-20T12:40:00+00:00",
+    "judged": false,
+    "market_id": "4319509"
+  },
   "daily-20260920T000421Z-m005|4319462|2026-09-20T00:07:37+00:00": {
     "case": {
       "case_hash": "sha256:8cb2cf82522f9d3a",
@@ -1395,6 +1470,166 @@
     "judged": false,
     "market_id": "4312329"
   },
+  "daily-20260920T000421Z-m009|4319454|2026-09-20T13:11:00+00:00": {
+    "case": {
+      "case_hash": "sha256:7aff26eda766cdd2",
+      "case_id": "daily-20260920T000421Z-m009-t2-9d423879d730",
+      "confidence": "medium",
+      "contrary_case": "Leipzigs Form (5-0 vs HSV, Tabellenplatz 7 vor Leverkusen auf 10) und Leverkusens reduzierte Angriffsoptionen (Maza doubtful, Tella/Doue/Culbreath/Eichhorn out) sowie das letzte Remis in Augsburg sprechen für einen Auswärtspunkt oder -sieg; das Markt-Implizite von nur ~52% für home lässt viel Raum für away/draw.",
+      "created_at": "2026-09-20T13:06:10.704870Z",
+      "cutoff_at": "2026-09-20T13:11:00+00:00",
+      "evidence": [
+        {
+          "claim": "RB Leipzig reist ohne Marc Guiu nach Leverkusen: Der Stürmer hat sich im Training verletzt und fehlt mehrere Wochen; zudem ist Leipzigs Auswärtsbilanz in dieser Saison ausbaufähig (Neu-Trainer Demichelis).",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "Öffentlich-rechtlicher Regionalmediensender mit direkter Bundesliga-Berichterstattung; T-2-frisch verifiziert via Suchsnippet des Originalartikels.",
+          "source_name": "MDR (ARD-Regional, Sportschau-Netz)",
+          "source_url": "https://www.mdr.de/sport/fussball_1bl/bundesliga-vierter-spieltag-leverkusen-leipzig-,vorschau-bayer-rbl-100.html",
+          "supports": "home"
+        },
+        {
+          "claim": "Leverkusen muss further umbauen: Rechtsverteidiger Guela Doue fällt wochenlang aus (Muskelverletzung), Quansah übernimmt; im Angriff winkt Kofane die nächste Chance im voraussichtlichen 4-2-3-1 (Flekken; Quansah, Tapsoba, Medina, Miguel; Fernandez, Garcia; Diaby, Maza, Moreira; Kofane).",
+          "published_at": "2026-09-17T00:00:00Z",
+          "reliability_note": "kicker ist die maßgebliche deutsche Sportfachredaktion; Aufstellungsplanung und Ausfälle wurden kurz vor dem Spiel publiziert.",
+          "source_name": "kicker",
+          "source_url": "https://www.kicker.de/leverkusen-gegen-leipzig-2026-bundesliga-5226838/aufstellung",
+          "supports": "home"
+        },
+        {
+          "claim": "T-2 late fitness news: Leverkusen trifft eine Late Call zu Ibrahim Maza (doubtful); zusätzlich sidelined sind Doue (mehrere Wochen), Culbreath, Eichhorn und Tella — Angriffs-/Flügeltiefe reduziert.",
+          "published_at": "2026-09-20T10:00:00Z",
+          "reliability_note": "Aggregator, aber zum Zeitpunkt T-2 (Stunden vor Anpfiff) aktualisiert; dient als jüngster Verletzungsstatus, durch Sports Mole (Eichhorn mitochondriale Erkrankung, Tella Rückenverletzung) unabhängig gestützt.",
+          "source_name": "Oddschecker",
+          "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/20260920-bayer-leverkusen-vs-rb-leipzig-lineups-prediction-betting-picks-odds",
+          "supports": "away"
+        },
+        {
+          "claim": "Formkontrast: Leverkusen kam letzte Runde nur zu einem 2-2 bei Augsburg; Leipzig feierte ein 5-0 gegen den HSV; Tabelle: Leverkusen Rang 10, Leipzig Rang 7.",
+          "published_at": "2026-09-20T04:00:00Z",
+          "reliability_note": "US-Pickseite als Form-/Ergebniszusammenfassung; Ergebnisse gegen Augsburg/HSV durch news.de-Tabelle (Leverkusen 10., Leipzig 7.) und MDR ('Gala gegen den HSV') unabhängig bestätigt.",
+          "source_name": "Bleacher Nation",
+          "source_url": "https://www.bleachernation.com/picks/2026/09/19/bayer-leverkusen-vs-rb-leipzig-prediction-picks-live-odds-sept-20/",
+          "supports": "away"
+        },
+        {
+          "claim": "Offizielle RBL-Pressekonferenz vor dem Spiel bestätigt Anpfiff Sonntag 15:30 Uhr in Leverkusen und die Reiseplanung nach der HSV-Gala; Leipzigs Auswärtsbilanz unter Demichelis weiterhin schwach.",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "Offizielle Primärquelle (Vereins-PK) für Reise-/Personalplanung gemäß Source-Ladder Stufe 1.",
+          "source_name": "rbleipzig.com (offizielle Vereinsseite)",
+          "source_url": "https://rbleipzig.com/de/news/bayer-04-leverkusen-rb-leipzig-4-spieltag-pressekonferenz-martin-demichelis",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m009-t2-9d423879d730",
+      "limitations": [
+        "Keine offizielle startersatte Aufstellung (ca. 1h vor Anpfiff) veröffentlicht; Maza remains game-time decision — Late-Call-Risiko für die Heimformation.",
+        "Leverkusen-Ausfälle betreffen überwiegend Rotationstiefe (Eichhorn, Culbreath, Tella, Doue); Effekt auf Startelf begrenzt, aber vorhanden.",
+        "Wetter in Leverkusen ca. 20-22 °C, örtliche Regenschauer — kein materieller Effekt erwartet (BayArena)."
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4319454",
+      "phase": "T2",
+      "ranking": [
+        "home",
+        "away",
+        "draw"
+      ],
+      "researched_at": "2026-09-20T13:11:00Z",
+      "status": "PENDING",
+      "summary": "Heimvorteil plus Leipzigs Auswärtsprobleme (Guiu-Ausfall, schwache Auswärtsbilanz unter Demichelis) machen Leverkusen zum legitimen Favoriten (~52% Marktniveau), aber Leipzigs bessere aktuelle Form und Leverkusens Verletzungsliste im Angriff verhindern hohe Konfidenz: medium, Ranking home > away > draw, mit Markt konsistent (aligned). Missing-Signals-Register: kein Bundesliga-Eintrag; Form-/Tabellen- und Verletzungs-Refresh (Register-Lektionen) wurde in evidence aufgenommen.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:7aff26eda766cdd2",
+    "case_id": "daily-20260920T000421Z-m009-t2-9d423879d730",
+    "cutoff_at": "2026-09-20T13:11:00+00:00",
+    "judged": false,
+    "market_id": "4319454"
+  },
+  "daily-20260920T000421Z-m010|4323343|2026-09-20T12:45:00+00:00": {
+    "case": {
+      "case_hash": "sha256:f123f96231b63560",
+      "case_id": "daily-20260920T000421Z-m010-t2-fe26b848c698",
+      "confidence": "medium",
+      "contrary_case": "Atlético 主场近况火热（联赛两连胜、7 球入账），Metropolitano 一向是 Real 的苦客场；Real 缺少 Militão/Mendy/Rodrygo 三名伤员，防线需重组；Goal.com 等甚至预测主队爆冷。若 Simeone 的防线（主力齐整）顶住 Mbappé/Vinícius，主队拿分的可能性显著高于市场隐含的 27%。",
+      "created_at": "2026-09-20T12:31:09.298925Z",
+      "cutoff_at": "2026-09-20T12:45:00+00:00",
+      "evidence": [
+        {
+          "claim": "Real Madrid 主帅穆里尼奥确认缺席三名长期伤员 Militão、Rodrygo、Mendy，其余主力全部可用，客场阵容基本齐整（T-2 官方名单已公布）",
+          "published_at": "2026-09-19T18:00:00Z",
+          "reliability_note": "加泰罗尼亚大区主流体育媒体，报道官方 convocoria 名单，与 Marca/Infobae/Okdiario 多源交叉一致",
+          "source_name": "Mundo Deportivo",
+          "source_url": "https://www.mundodeportivo.com/futbol/derbi-madrileno/20260919/1004229194/lista-convocados-madrid-derbi-metropolitano.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Atlético 方面 Barrios（右腿肌筋膜低度损伤）与 Sorloth 缺席德比，Julián Álvarez 因利物浦一役受伤首发几乎被排除，锋线只能由 Lookman/Jonathan David 顶替，进攻端折损明显",
+          "published_at": "2026-09-20T03:30:00Z",
+          "reliability_note": "马德里本地主流大报，开赛日阵容分析，与 FútbolFantasy 的 Barrios 伤情报道交叉一致",
+          "source_name": "ABC (Spain)",
+          "source_url": "https://www.abc.es/deportes/real-madrid/alineacion-real-madrid-atletico-madrid-partido-laliga-20260920053000-nt.html",
+          "supports": "away"
+        },
+        {
+          "claim": "积分榜：Real Madrid 第 2（15 分，落后榜首巴萨 3 分），Atlético 第 4（13 分），仅差 2 分；Real 近期联赛三连胜且赢下最近两次 H2H 交锋",
+          "published_at": "2026-09-19T12:00:00Z",
+          "reliability_note": "英国独立体育媒体，提供积分榜与交锋数据，与 Goal.com 预览交叉一致",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/real-madrid/madrid-derby/preview/atletico-vs-real-madrid-prediction-team-news-lineups_605391.html",
+          "supports": "away"
+        },
+        {
+          "claim": "博彩市场一致将 Real Madrid 设为小幅客场热门（约 -102 至 -105，隐含约 51% 胜率），Atlético 胜约 +260，与 Polymarket 报价（away 0.46 / home 0.27 / draw 0.25）方向一致",
+          "published_at": "2026-09-20T02:00:00Z",
+          "reliability_note": "赔率聚合站点，仅用作市场一致性佐证，不单独构成置信度依据",
+          "source_name": "SportsGambler",
+          "source_url": "https://www.sportsgambler.com/betting-tips/football/atletico-madrid-vs-real-madrid-prediction-lineups-odds-2026-09-20/",
+          "supports": "away"
+        },
+        {
+          "claim": "Atlético 状态回升：联赛两连胜（含客场 3-0 皇家社会），两场轰入 7 球，主场 Metropolitano 为重要加成；Real 上赛季客场最佳但在该场地战绩挣扎",
+          "published_at": "2026-09-20T10:00:00Z",
+          "reliability_note": "国际足球媒体，开赛日 2 小时前更新的德比预览，提供主队近况反面证据",
+          "source_name": "Goal.com",
+          "source_url": "https://www.goal.com/en-gb/betting/tips/atletico-madrid-vs-real-madrid-predictions-20-09-2026/A%3Abltf77e0966fa188b04",
+          "supports": "home"
+        },
+        {
+          "claim": "Atlético 预计首发（4-2-3-1）：Oblak; Llorente, Romero, Le Normand, Grimaldo; Cardoso, Koke; Lee Kang-in, Baena, Lookman; J. David（Simeone 执教），防线主力齐整",
+          "published_at": "2026-09-19T10:00:00Z",
+          "reliability_note": "主流媒体赛前首发预测，与 SI.com 西语版预测一致",
+          "source_name": "Mundo Deportivo",
+          "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/atletico-de-madrid-vs-real-madrid-pronostico-cuotas-y-alineaciones-posibles-laliga/",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m010-t2-fe26b848c698",
+      "limitations": [
+        "weather：马德里 9 月晴好，未发现对比赛有实质影响的天气/旅行因素（同城德比无旅行负荷），未查到专项天气报道，按非实质处理",
+        "开赛首发的官方确认（官方社媒/联赛公布）尚未发布，首发依据为多家媒体一致预测",
+        "T-2 窗口内未发现 missing-signals 登记表中与 La Liga 德比场景同联赛/同场景的未查条目（现有条目为 UEL/EPL 场景），轮换/伤停类信号已通过多源名单报道刷新"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4323343",
+      "phase": "T2",
+      "ranking": [
+        "away",
+        "home",
+        "draw"
+      ],
+      "researched_at": "2026-09-20T12:45:00Z",
+      "status": "PENDING",
+      "summary": "马德里德比：市场与博彩一致小幅看好客场 Real Madrid（46-51%）。T-2 证据显示 Real 阵容除三名长期伤员外齐整、联赛三连胜且赢下最近两次 H2H；Atlético 锋线折损 Álvarez/Sorloth/Barrios 但防线齐整、主场状态回升。方向与市场一致给 away 第一，但双方均有实质伤停、德比波动大，margin 不厚，置信度 medium，不足以支撑 high。",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:f123f96231b63560",
+    "case_id": "daily-20260920T000421Z-m010-t2-fe26b848c698",
+    "cutoff_at": "2026-09-20T12:45:00+00:00",
+    "judged": false,
+    "market_id": "4323343"
+  },
   "daily-20260920T000421Z-m011|4319487|2026-09-20T12:14:44+00:00": {
     "case": {
       "case_hash": "sha256:25844a4551c46959",
@@ -1478,6 +1713,265 @@
     "cutoff_at": "2026-09-20T12:14:44.975860+00:00",
     "judged": false,
     "market_id": "4319487"
+  },
+  "daily-20260920T000421Z-m011|4319487|2026-09-20T13:25:00+00:00": {
+    "case": {
+      "case_hash": "sha256:503bb1730bedf4c8",
+      "case_id": "daily-20260920T000421Z-m011-t2-6dc9c3e613be",
+      "confidence": "medium",
+      "contrary_case": "Nice reçoit à domicile à l'Allianz Riviera devant son public ; historique récent H2H à Nice souvent compétitif, et le LOSC joue entre deux rendez-vous européens (Champions League), ce qui peut inciter à une rotation ou à une gestion prudente à l'extérieur face à une équipe dos au mur cherchant sa première réaction d'orgueil.",
+      "created_at": "2026-09-20T13:16:11.706992Z",
+      "cutoff_at": "2026-09-20T13:25:00+00:00",
+      "evidence": [
+        {
+          "claim": "OGC Nice sera privé d'Antoine Mendy, Laurent Abergel, Moise Bombito et Morgan Sanson, tous blessés, pour la réception du LOSC (18e avec 2 points avant la J5)",
+          "published_at": "2026-09-20T03:00:00Z",
+          "reliability_note": "Média football français établi, compos probables publiées à J-0, cohérent avec d'autres sources françaises",
+          "source_name": "Onze Mondial",
+          "source_url": "https://www.onzemondial.com/ligue-1/nice-lille-les-compositions-probables-1000008",
+          "supports": "away"
+        },
+        {
+          "claim": "Le LOSC (groupe publié) se déplace à Nice sans Hamza Igamane (grave blessure au genou) ni Tanguy Nianzou (coup), seuls absents ; le reste de l'effectif leader est disponible",
+          "published_at": "2026-09-19T17:00:00Z",
+          "reliability_note": "Source locale LOSC fiable (Ouest-France), groupe officiel publié à J-1",
+          "source_name": "Made in Dogues (Ouest-France)",
+          "source_url": "https://madeindogues.ouest-france.fr/infos/article-losc-le-groupe-des-dogues-pour-le-match-face-a-l-ogc-nice-539455.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Lille est leader de Ligue 1 après 4 journées (10 points sur 12) sous Davide Ancelotti, avec une profondeur d'effectif suffisante pour battre un Nice en crise de confiance (preview anglais indépendant prédisant une victoire lilloise)",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "Média britannique indépendant réputé pour ses previews détaillées avec team news vérifiées",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/nice/preview/nice-vs-lille-prediction-team-news-lineups_605425.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Lille leader avec 10 pts/12, départ de saison impressionnant confirmé par la presse française (beIN Sports, L'Équipe) ; Nice 18e avec 2 pts, toujours aussi pauvre en 2026-27",
+          "published_at": "2026-09-14T00:00:00Z",
+          "reliability_note": "Diffuseur officiel de la Ligue 1, analyse de forme fondée sur les résultats officiels",
+          "source_name": "beIN Sports",
+          "source_url": "https://www.beinsports.com/en-us/soccer/ligue-1/articles/the-impressive-start-to-the-season-for-davide-ancelotti-with-lille-in-ligue-1-2026-09-14",
+          "supports": "away"
+        },
+        {
+          "claim": "Météo à Nice le 20/09 : ciel clair, 20-28°C, aucun risque de pluie (match en soirée à l'Allianz Riviera) — aucun impact matériel attendu",
+          "published_at": "2026-09-20T05:00:00Z",
+          "reliability_note": "Prévision météo locale du jour, corroborée par Ouest-France météo (peu nuageux, 27-28°C)",
+          "source_name": "Meteocity",
+          "source_url": "https://actus.meteocity.com/previsions-meteo/nice-previsions-meteo-du-dimanche-20-septembre-2026-12779",
+          "supports": "away"
+        },
+        {
+          "claim": "Côté Nice, la défense est recomposée sans Mendy ni Bombito, le milieu sans Abergel ni Boudaoui ; Dante et Khéphren Thuram portent une charge accrue (note: Thuram cité par la preview, à prendre avec prudence car non confirmé par le club)",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "Site français de compos probables, recoupé par Topmercato et Onze Mondial sur les absences",
+          "source_name": "Footix",
+          "source_url": "https://www.footix.fr/compositions-probables-nice-vs-lille-20-09-2026",
+          "supports": "away"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m011-t2-6dc9c3e613be",
+      "limitations": [
+        "Compositions officielles non publiées au moment de la recherche (T-2h) ; compos probables recoupées via au moins deux sources françaises indépendantes",
+        "Détail de la compo exacte du LOSC (titulaire Perrin ou non) non confirmé, sans impact sur le classement des issues",
+        "Footix mentionne Khéphren Thuram dans l'effectif niçois sans confirmation croisée — retenu uniquement comme contexte, pas comme preuve"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4319487",
+      "phase": "T2",
+      "ranking": [
+        "away",
+        "draw",
+        "home"
+      ],
+      "researched_at": "2026-09-20T13:25:00Z",
+      "status": "PENDING",
+      "summary": "Confrontation très déséquilibrée sur le papier : le leader Lille (10 pts/12, effectif quasi complet, seulement Igamane et Nianzou absents) se déplace chez le 18e Nice (2 pts, crise de résultats, au moins quatre cadres blessés : Mendy, Bombito, Abergel, Sanson, plus Boudaoui). Météo clémente sans facteur matériel. Les previews françaises et anglaises convergent vers un succès lillois. Confiance moyenne (et non haute) car les compos officielles ne sont pas encore publiées à T-2h et que le contexte européen du LOSC laisse une petite fenêtre de rotation. Classement: away > draw > home, aligné sur le marché.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:503bb1730bedf4c8",
+    "case_id": "daily-20260920T000421Z-m011-t2-6dc9c3e613be",
+    "cutoff_at": "2026-09-20T13:25:00+00:00",
+    "judged": false,
+    "market_id": "4319487"
+  },
+  "daily-20260920T000421Z-m012|4319490|2026-09-20T13:38:30+00:00": {
+    "case": {
+      "case_hash": "sha256:b83beb03a912bc04",
+      "case_id": "daily-20260920T000421Z-m012-t2-49b763a2c071",
+      "confidence": "medium",
+      "contrary_case": "Elversberg arrive with the stronger attack (11 goals in 4 matches) and two away wins this season (7-4 agg), sitting 5 points above Schalke in the table, while Schalke have managed just 4 league goals; Sports Mole itself predicts a 1-1 draw, and the away side's high-scoring away form (7-4 aggregate) shows they can win on the road",
+      "created_at": "2026-09-20T13:31:13.797918Z",
+      "cutoff_at": "2026-09-20T13:38:30+00:00",
+      "evidence": [
+        {
+          "claim": "Schalke 11th with 4 points after 3 rounds; beat Union Berlin 3-1 on Sep 11 and held Bayern Munich 0-0; unbeaten in last 15 at VELTINS-Arena (11 wins), including 1-0 over Elversberg in Nov 2025; Schalke won both 2. Bundesliga meetings vs Elversberg in 2025-26",
+          "published_at": "2026-09-18T16:09:00Z",
+          "reliability_note": "Established English preview outlet with detailed local reporting; preview confirmed against German local sources",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/schalke-04/preview/schalke-vs-elversberg-prediction-team-news-lineups_605376.html",
+          "supports": "home"
+        },
+        {
+          "claim": "T-2 lineup refresh: Dejan Ljubicic out (knee, missed Union game), Junior Dina Ebimbe expected to start in his place; Moussa Sylla returns after paternity leave and Ron Schallenberg back after suspension — squad strengthening rather than weakening; rest of first XI settled (Karius; Becker, Katic, Kurucay; El-Faouzi, Tanaka, Gosens; Karaman, Aouchiche)",
+          "published_at": "2026-09-20T02:44:00Z",
+          "reliability_note": "Local Ruhr-area daily with direct Schalke training/press access, updated matchday morning (T-2 window)",
+          "source_name": "RUHR24 (local Gelsenkirchen beat)",
+          "source_url": "https://www.ruhr24.de/s04/fc-schalke-04-aufstellung-startelf-elversberg-sylla-schallenberg-ljubicic-muslic-bundesliga-s04-94500177.html",
+          "supports": "home"
+        },
+        {
+          "claim": "Elversberg 6th with 6 points but beat only by Bayern (1-2) in round 3; strong attack with 11 goals in 4 matches in all competitions but 8 conceded; won both away games this season 7-4 on aggregate",
+          "published_at": "2026-09-18T16:09:00Z",
+          "reliability_note": "Same preview; away-supporting form data cross-checkable on league tables",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/schalke-04/preview/schalke-vs-elversberg-prediction-team-news-lineups_605376.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Elversberg No.10 Francis Onyeka doubtful with a knock picked up vs Bayern; if he misses out, 19-year-old Noah Darvich deputizes in the advanced role behind striker Mokwa — a material attacking downgrade if confirmed",
+          "published_at": "2026-09-19T12:00:00Z",
+          "reliability_note": "Independent statistics site preview; injury note consistent with Sports Mole team news",
+          "source_name": "WhoScored statistical preview",
+          "source_url": "https://www.whoscored.com/matches/1995442/preview/germany-bundesliga-2026-2027-schalke-04-elversberg",
+          "supports": "home"
+        },
+        {
+          "claim": "Venue weather at VELTINS-Arena kick-off window ~18°C, dry (0.0 mm precipitation), moderate wind ~15-17 km/h; VELTINS-Arena has a closable roof — no material weather effect",
+          "published_at": "2026-09-20T13:35:00Z",
+          "reliability_note": "Deterministic weather forecast API for match window; no material effect either way",
+          "source_name": "Open-Meteo forecast (Gelsenkirchen)",
+          "source_url": "https://api.open-meteo.com/v1/forecast?latitude=51.55&longitude=7.07&forecast_days=1",
+          "supports": "draw"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m012-t2-49b763a2c071",
+      "limitations": [
+        "Elversberg's official lineup not yet published at research time; Onyeka (away No.10) fitness a game-time decision",
+        "Schalke scored only 4 league goals in 3 rounds despite solid defensive record — attack output remains low-variance question mark"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4319490",
+      "phase": "T2",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-09-20T13:38:30Z",
+      "status": "PENDING",
+      "summary": "Both newly promoted. Schalke's home fortress (15 unbeaten at VELTINS incl. 1-0 over Elversberg last season, 4-0 H2H edge in 2025-26) plus matchday squad strengthening (Sylla/Schallenberg return, only Ljubicic and Hojlund out) gives home a moderate edge over an Elversberg side that is stronger in attack but leaky (8 conceded) and possibly without key creator Onyeka. Market prices home ~0.49 which matches this read; medium confidence, ranking home > draw > away.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:b83beb03a912bc04",
+    "case_id": "daily-20260920T000421Z-m012-t2-49b763a2c071",
+    "cutoff_at": "2026-09-20T13:38:30+00:00",
+    "judged": false,
+    "market_id": "4319490"
+  },
+  "daily-20260920T000421Z-m013|4319528|2026-09-20T13:38:30+00:00": {
+    "case": {
+      "case_hash": "sha256:f5f2c86a090700e7",
+      "case_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6",
+      "confidence": "medium",
+      "contrary_case": "曼联本季同样仅1胜，4分开局并列队史英超最差，Carrick 深陷下课压力与舆论漩涡，球队士气与客场稳定性存疑；富勒姆上轮刚在安菲尔德0-0逼平利物浦，主场防守韧性提升，且曼联边卫 Shaw 成疑、多名轮换球员伤缺——若曼联客场状态延续低迷，平局乃至主队爆冷的空间真实存在。",
+      "created_at": "2026-09-20T13:33:19.193619Z",
+      "cutoff_at": "2026-09-20T13:38:30+00:00",
+      "evidence": [
+        {
+          "claim": "曼联对富勒姆近5次交锋3胜2平不败，上次交手曼联3-2取胜；且曼联自2009年12月以来连续10次做客克拉文农场不败",
+          "published_at": "2026-09-18T12:00:00Z",
+          "reliability_note": "老牌专业赛前面媒体，H2H 与客场纪录有具体数据支撑，可与 Sofascore 交叉验证",
+          "source_name": "Sports Mole（赛前面预览）",
+          "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/fulham-vs-man-utd-prediction-team-news-lineups_605390.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Sofascore H2H 页确认上次交手曼联 3-2 富勒姆，且两队主帅 Arbeloa 与 Carrick 无既往正式交锋记录（教练 H2H 必查项已刷新：无历史优势方）",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "独立数据统计站，用于交叉验证 H2H 与教练交锋记录",
+          "source_name": "Sofascore",
+          "source_url": "https://www.sofascore.com/football/match/fulham-manchester-united/KsT",
+          "supports": "away"
+        },
+        {
+          "claim": "富勒姆新帅 Arbeloa 成为2019年4月斯科特·帕克之后首位执教前4轮联赛全胜为零的富勒姆主帅；富勒姆近4轮联赛1胜1平2负，目前处于降级区",
+          "published_at": "2026-09-20T03:30:00Z",
+          "reliability_note": "聚合转载官方联赛预览统计数据（Opta 口径），与 lcores/ESPN 的积分榜降级区信息一致",
+          "source_name": "Headtopics 聚合的官方赛前面预览（含 Opta 统计）",
+          "source_url": "https://uk.headtopics.com/news/fulham-vs-manchester-united-premier-league-preview-team-87930232",
+          "supports": "away"
+        },
+        {
+          "claim": "富勒姆上一轮客场0-0逼平利物浦，取得赛季首个积分，防守端展现韧性（本季唯一积分来自客场，主场尚未取胜）",
+          "published_at": "2026-09-15T00:00:00Z",
+          "reliability_note": "ESPN 球队页赛果报道，权威可靠；作为 contrary 方证据纳入",
+          "source_name": "ESPN",
+          "source_url": "https://www.espn.com/soccer/team/_/id/370/fulham",
+          "supports": "home"
+        },
+        {
+          "claim": "曼联本季开局同样低迷：前4轮仅4分（1胜），是队史英超并列最差开局之一，主帅 Carrick 承受巨大下课压力，发布会上承认承担责任",
+          "published_at": "2026-09-18T14:00:00Z",
+          "reliability_note": "曼联跟队权威当地媒体，发布会逐字记录；说明客队自身状态与士气风险",
+          "source_name": "Manchester Evening News（Carrick 赛前发布会全文）",
+          "source_url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/michael-carrick-press-conference-live-34635528",
+          "supports": "draw"
+        },
+        {
+          "claim": "曼联伤情刷新：Luke Shaw 出战成疑，Amad Diallo、Heaton、Ugarte 伤缺；Baleba、De Ligt 接近复出并可入选；富勒姆方面 Sessegnon 可能伤愈进入名单但预计不首发；双方均无停赛",
+          "published_at": "2026-09-20T09:30:00Z",
+          "reliability_note": "临近开赛的伤停专项更新（T-2 级新鲜度），与 Yardbarker 5天前的伤情列表交叉一致；无停赛与官方纪律页一致",
+          "source_name": "Yahoo Sports / Yardbarker（赛前24小时伤停更新）",
+          "source_url": "https://sports.yahoo.com/articles/manchester-united-starting-xi-vs-090000683.html",
+          "supports": "away"
+        },
+        {
+          "claim": "预测首发（T-2 最新）：曼联 4-2-3-1：Lammens; Dalot, Maguire, Martínez, Shaw; Tielemans, Mainoo; Mbeumo, Fernandes, Rashford; Cunha，Cunha 与 B 费回归；富勒姆 4-2-3-1：Leno; Castagne, Affengruber, Bassey, Robinson; Berge, Charles; Bobb, King, Iwobi; Garcia",
+          "published_at": "2026-09-20T02:00:00Z",
+          "reliability_note": "SI 与 Yahoo 两家独立出版物的预测首发高度一致，可信度较高；无重大轮换信号（双方均非一周双赛夹击）",
+          "source_name": "Sports Illustrated / Yahoo Sports（多家独立预览一致）",
+          "source_url": "https://www.si.com/soccer/fulham-vs-man-utd-preview-predictions-lineups-9-20-26",
+          "supports": "away"
+        },
+        {
+          "claim": "伦敦比赛日天气：干燥、多云间晴、微风（Met Office 预报），场地与天气无实质影响；无长途旅行因素（同市/同城短途）",
+          "published_at": "2026-09-20T00:00:00Z",
+          "reliability_note": "官方气象源，T-2 复核天气无实质影响，不构成 veto",
+          "source_name": "Met Office（英国官方气象局）",
+          "source_url": "https://weather.metoffice.gov.uk/forecast/gcpvj0v07",
+          "supports": "away"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6",
+      "limitations": [
+        "教练 H2H（Arbeloa vs Carrick）无历史交锋记录，无法提供该维度信号（missing-signals 必查项已检索，结果为无记录）",
+        "曼联自身开局低迷（前4轮4分、主帅压力）削弱 away 的确定性，置信度上限为 medium",
+        "正式首发名单尚未公布（预计开赛前约1小时），预测首发来自多家独立媒体一致性而非官方确认"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4319528",
+      "phase": "T2",
+      "ranking": [
+        "away",
+        "home",
+        "draw"
+      ],
+      "researched_at": "2026-09-20T13:38:30Z",
+      "status": "PENDING",
+      "summary": "T-2 复核：双方均为开局低迷的 under-pressure 球队，但曼联在硬实力、H2H（近5次交锋3胜2平、客场对富勒姆10场不败）与关键球员回归（Cunha、B费）上占优；富勒姆新帅 Arbeloa 前4轮不胜、主场未开斋。伤停刷新：Shaw 成疑、Amad/Ugarte 伤缺，Baleba/De Ligt 接近回归；双方无停赛；天气干燥微风无实质影响；教练 H2H 无历史记录（必查项已刷新，无遗漏信号）。市场 away 0.48 / home 0.28 / draw 0.25-0.26，排序 away > home > draw 与市场一致。综合判 away 第一，但曼联自身状态与主帅压力压制置信度至 medium。",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:f5f2c86a090700e7",
+    "case_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6",
+    "cutoff_at": "2026-09-20T13:38:30+00:00",
+    "judged": false,
+    "market_id": "4319528"
   },
   "daily-20260920T000421Z-m015|4323357|2026-09-20T12:13:54+00:00": {
     "case": {
