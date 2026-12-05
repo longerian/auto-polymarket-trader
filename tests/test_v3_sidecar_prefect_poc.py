@@ -7046,6 +7046,7 @@ if phase not in ("one-shot", "materialize", "consume"):
 
 maintenance_read = mode == "maintenance-read"
 settlement_read = mode == "settlement-read"
+recovery_read = mode == "recovery-read"
 payload = {
     "role": "executor",
     "exit_code": 1,
@@ -7462,6 +7463,13 @@ async def _main():
                         "v3_07l_prefect_settlement_read_fixture.py",
                     )
                     entrypoint_attr = "settlement_read_flow"
+                elif recovery_read:
+                    fixture_module = os.path.join(
+                        "tests",
+                        "fixtures",
+                        "v3_07m_prefect_recovery_read_fixture.py",
+                    )
+                    entrypoint_attr = "recovery_read_flow"
                 elif mode == "retry":
                     fixture_module = os.path.join(
                         "tests",
@@ -7617,7 +7625,7 @@ async def _main():
                         assert worker_task.done()
                         worker_task.result()
                     payload["worker_closed"] = True
-                    if not (maintenance_read or settlement_read):
+                    if not (maintenance_read or settlement_read or recovery_read):
                         await asyncio.sleep(2)
                         payload["counts_after_successor_window"] = _counts()
                 payload["docket_closed"] = True
@@ -7633,7 +7641,7 @@ async def _main():
             }, scheduled_counts
             if phase != "consume":
                 payload["counts_after_scheduler"] = scheduled_counts
-                if not (maintenance_read or settlement_read):
+                if not (maintenance_read or settlement_read or recovery_read):
                     assert payload["counts_after_successor_window"] == (
                         payload["counts_after_scheduler"]
                     ), payload["counts_after_successor_window"]
@@ -8235,7 +8243,9 @@ async def _main():
             assert payload["counts_after_runner"] == {
                 "flow": 1,
                 "flow_run": 1,
-                "task_run": 2 if (maintenance_read or settlement_read) else 1,
+                "task_run": (
+                    2 if (maintenance_read or settlement_read or recovery_read) else 1
+                ),
                 "deployment": 1,
                 "deployment_schedule": 1,
             }, payload["counts_after_runner"]
@@ -8259,7 +8269,7 @@ async def _main():
             # timeout port only blocks finitely and then returns).
             expected_terminal = (
                 "COMPLETED"
-                if mode in ("success", "retry")
+                if mode in ("success", "retry", "recovery-read")
                 else "FAILED"
             )
             payload["expected_terminal_state_type"] = expected_terminal
@@ -8301,6 +8311,30 @@ async def _main():
                     "flow_run": _single_state("flow_run"),
                     "task_runs": task_states,
                 }
+            elif recovery_read:
+                connection = _connect_read_only()
+                try:
+                    task_states = dict(connection.execute(
+                        "select name, state_type from task_run"
+                    ))
+                finally:
+                    connection.close()
+                expected_recovery_tasks = {
+                    "recovery-read-exact": "COMPLETED",
+                    "recovery-read-boundary": "COMPLETED",
+                }
+                payload["terminal_states"] = {
+                    "flow_run": _single_state("flow_run"),
+                    "task_runs": {
+                        name: task_states[name]
+                        for name in expected_recovery_tasks
+                        if name in task_states
+                        and task_states[name] in ("COMPLETED", "FAILED")
+                    },
+                }
+                assert task_states == expected_recovery_tasks, (
+                    "unexpected recovery task terminal states"
+                )
             else:
                 payload["terminal_states"] = {
                     "flow_run": _single_state("flow_run"),
@@ -8309,7 +8343,7 @@ async def _main():
             assert payload["terminal_states"]["flow_run"] == (
                 expected_terminal
             ), payload["terminal_states"]
-            if not (maintenance_read or settlement_read):
+            if not (maintenance_read or settlement_read or recovery_read):
                 assert payload["terminal_states"]["task_run"] == (
                     expected_terminal
                 ), payload["terminal_states"]
@@ -8459,6 +8493,7 @@ sys.excepthook = _abnormal_exit
 db_path, state_root, isolated_cwd, repo_root, secret = sys.argv[1:6]
 maintenance_read = sys.argv[6:] == ["maintenance-read"]
 settlement_read = sys.argv[6:] == ["settlement-read"]
+recovery_read = sys.argv[6:] == ["recovery-read"]
 
 state_prefix = os.path.normcase(os.fsdecode(state_root)) + os.sep
 repo_prefix = os.path.normcase(os.fsdecode(repo_root)) + os.sep
@@ -9679,6 +9714,7 @@ def _run_v3_05f_bounded_execution_scenario(
     expected_terminal_state_type: str,
     maintenance_inputs_before: dict[str, str] | None = None,
     settlement_inputs_before: dict[str, str] | None = None,
+    recovery_inputs_before: dict[str, str] | None = None,
 ) -> dict:
     """The complete shared 05F scenario body; the caller owns cleanup.
 
@@ -9731,6 +9767,7 @@ def _run_v3_05f_bounded_execution_scenario(
 
     maintenance_read = mode == "maintenance-read"
     settlement_read = mode == "settlement-read"
+    recovery_read = mode == "recovery-read"
     occurrence = _occurrence()
     projection = project_daily_review_sidecar_continuation(occurrence)
     before = _business_snapshot(occurrence.parent_job, occurrence.checkpoints)
@@ -9781,8 +9818,31 @@ def _run_v3_05f_bounded_execution_scenario(
             "the scheduled read changed settlement fixture files"
         )
         store_before_reader = _v3_07h_store_snapshot(db_path)
+    if recovery_read:
+        executor_status = executor.returncode
+        if executor_status != 0 and executor_payload is not None:
+            recovery_terminal_states = executor_payload.get("terminal_states")
+            assert executor_status == 0, (
+                _v3_05f_child_status(
+                    "executor", executor_status, executor_payload
+                )
+                + "; recovery_terminal_states="
+                + json.dumps(recovery_terminal_states, sort_keys=True)
+            )
+        assert executor_status == 0, _v3_05f_child_status(
+            "executor", executor_status, executor_payload
+        )
+        assert cleanup_proof.root_released, "executor process exit is unproven"
+        recovery_inputs_unchanged = (
+            _v3_07m_inputs_snapshot(state_root / "recovery-inputs")
+            == recovery_inputs_before
+        )
+        assert recovery_inputs_unchanged, (
+            "the scheduled read changed recovery fixture files"
+        )
+        store_before_reader = _v3_07h_store_snapshot(db_path)
     try:
-        if maintenance_read or settlement_read:
+        if maintenance_read or settlement_read or recovery_read:
             reader_db_path = _v3_07h_copy_store(db_path, store_before_reader)
             assert _v3_07h_store_snapshot(db_path) == store_before_reader, (
                 "copying changed the original Prefect store"
@@ -9799,7 +9859,11 @@ def _run_v3_05f_bounded_execution_scenario(
                 str(reader_cwd),
                 str(PROJECT_ROOT),
                 FIXTURE_SECRET,
-                *([mode] if (maintenance_read or settlement_read) else []),
+                *(
+                    [mode]
+                    if (maintenance_read or settlement_read or recovery_read)
+                    else []
+                ),
             ],
             spawn_cwd=reader_cwd,
             temp_root=state_root,
@@ -9811,7 +9875,7 @@ def _run_v3_05f_bounded_execution_scenario(
         )
     finally:
         if (
-            maintenance_read or settlement_read
+            maintenance_read or settlement_read or recovery_read
         ) and cleanup_proof.root_released:
             assert _v3_07h_store_snapshot(db_path) == store_before_reader, (
                 "the original Prefect store changed during the scratch read"
@@ -9877,12 +9941,16 @@ def _run_v3_05f_bounded_execution_scenario(
     expected_counts = {
         "flow": 1,
         "flow_run": 1,
-        "task_run": 2 if (maintenance_read or settlement_read) else 1,
+        "task_run": 2 if (maintenance_read or settlement_read or recovery_read) else 1,
         "deployment": 1,
         "deployment_schedule": 1,
     }
     assert counts_after_executor == expected_counts, counts_after_executor
     assert counts_after_reader == counts_after_executor
+    if recovery_read:
+        assert _v3_07m_inputs_snapshot(state_root / "recovery-inputs") == (
+            recovery_inputs_before
+        ), "the fresh readback changed recovery fixture files"
 
     # Executor isolation, boundedness, and teardown: no API target
     # configured outside the runner scope, the settings-resolved
@@ -9971,7 +10039,7 @@ def _run_v3_05f_bounded_execution_scenario(
         "deployment": 1,
         "deployment_schedule": 1,
     }
-    if not (maintenance_read or settlement_read):
+    if not (maintenance_read or settlement_read or recovery_read):
         assert executor_payload["counts_after_successor_window"] == (
             executor_payload["counts_after_scheduler"]
         )
@@ -10017,6 +10085,15 @@ def _run_v3_05f_bounded_execution_scenario(
             },
         }
         assert terminal_states_match, "unexpected settlement terminal states"
+    elif recovery_read:
+        terminal_states_match = executor_payload["terminal_states"] == {
+            "flow_run": "COMPLETED",
+            "task_runs": {
+                "recovery-read-exact": "COMPLETED",
+                "recovery-read-boundary": "COMPLETED",
+            },
+        }
+        assert terminal_states_match, "unexpected recovery terminal states"
     else:
         assert executor_payload["terminal_states"] == {
             "flow_run": expected_terminal_state_type,
@@ -10274,6 +10351,17 @@ def _run_v3_05f_bounded_execution_scenario(
         assert settlement_outcomes_match, (
             "unexpected persisted settlement outcomes"
         )
+    elif recovery_read:
+        assert reader_flow_run["state_name"] == "Completed"
+        assert reader_flow_run["run_count"] == 1
+        recovery_outcomes = {
+            row["name"]: (row["state_type"], row["state_name"], row["run_count"])
+            for row in records["task_runs"]
+        }
+        assert recovery_outcomes == {
+            "recovery-read-exact": ("COMPLETED", "Completed", 1),
+            "recovery-read-boundary": ("COMPLETED", "Completed", 1),
+        }, "unexpected persisted recovery outcomes"
     else:
         (reader_task_run,) = records["task_runs"]
         assert reader_task_run["name"] == _V3_05F_TASK_NAME
@@ -10286,7 +10374,7 @@ def _run_v3_05f_bounded_execution_scenario(
     assert Path(reader_payload["cwd"]).resolve() == reader_cwd.resolve()
     assert reader_payload["repo_opens"] == []
     assert reader_payload["state_opens"], reader_payload
-    if maintenance_read or settlement_read:
+    if maintenance_read or settlement_read or recovery_read:
         assert reader_payload["state_opens"] == [
             os.path.normcase(str(reader_db_path))
         ]
@@ -10404,6 +10492,20 @@ def _v3_07l_inputs_snapshot(root: Path) -> dict[str, str]:
         path.is_file() and not path.is_symlink() for path in entries.values()
     )
     assert regular_files, "unexpected settlement fixture file type"
+    return {
+        name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for name, path in entries.items()
+    }
+
+
+def _v3_07m_inputs_snapshot(root: Path) -> dict[str, str]:
+    """Hash the closed 07M recovery selector fixture inventory exactly."""
+    assert not root.is_symlink() and root.is_dir(), "unexpected fixture directory type"
+    entries = {path.name: path for path in root.iterdir()}
+    assert entries.keys() == {"retries.db"}, "unexpected recovery fixture inventory"
+    assert all(
+        path.is_file() and not path.is_symlink() for path in entries.values()
+    ), "unexpected recovery fixture file type"
     return {
         name: hashlib.sha256(path.read_bytes()).hexdigest()
         for name, path in entries.items()
