@@ -4,7 +4,7 @@
 > **本文件永不参与 lineage pin**：`scripts/backfill_lineage_citations.py` 只钉 `lessons-learned.md` 的 #2/#8/#12 小节（已裁定、低频的经验结论），每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-12-04 22:15 北京时间（21:00 run：当日窗口 2 行新 resolved（1 distinct 市场：7356802 Tottenham-Fulham ❌ draw 1-1，paper -2.9755）；canonical 515 市场/314 命中 61.0%，paper 404 笔 +80.50 USD；Hindsight backlog 清零——7356802 当日 K3 全链闭环（首次 promote 因 source_type 枚举 exit 4，一次修正重试成功，归因 execution_of_known_risk，无新增 missing signal）；12-03 run 已完成 6757504/7325479/7325485 三场迁移；T-2 容量 verdict lanes_sufficient（0/3 判据）；lane_guard 5/5 enabled（#548 停摆恢复）；evolution active_shadow_exists_no_new_proposal；超额 +0.2pp）- 2026-11-13 注记：空窗日，无新证据；周五晚批集中落地 11-14/11-15 窗口，届时重点复核 draw miss
+> 最近更新：2026-12-05 21:15 北京时间（21:00 run：当日窗口 8 行新 resolved（4 distinct 市场：Bayern-Paderborn ✅、Bologna-Roma ❌、Toulouse-PSG ✅、Alavés-Espanyol ❌，paper 2 中 2 错 -0.068）；canonical 519 市场/316 命中 60.9%，paper 408 笔 +78.19 USD；Hindsight K3 drain 2/2 全链成功（7379772 match_variance、7379306 research_gap 源质量——登记表 +1 条、L008 candidate 注册）；T-2 容量 verdict suggest_scale_up（slot 11:00 not_drained age 121min > 90）；evolution active_shadow_exists_no_new_proposal；超额 +0.2pp）
 ## 📈 胜率追踪（canonical projection）
 
 | 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
@@ -40,9 +40,10 @@
 - 2026-11-13 注记：空窗日，无新证据
 - 2026-11-14 注记：空窗日，无新证据
 - 2026-11-15 注记：空窗日（连续第四日），无新证据
+- 2026-12-05 证据：Bologna-Roma pick away 0.55 ❌（home 1-0，罗马 xG 2.88 完全符合决策画像，定位球+扑点+门将神扑方差）；Alavés-Espanyol pick home 0.50 ❌（draw 2-2，源污染夸大主场优势）——两 miss 均非 0.50 以下目标带典型形态，#2 不新增画像
 
 ### #8 五五开比赛应跳过 — 每日证据
-- 2026-11-03 证据：Newcastle-Everton 0.45 ❌（<0.50，#8 目标带 miss；与 #2 同源）
+- 2026-12-05 证据：Alavés-Espanyol 0.50 恰落五五开边界 ❌（draw 2-2，研究先验被污染源污染）；Bologna-Roma 0.55 ❌（罗马 0.49 forecast 属近五五开带 miss）——五五开附近 miss 复现，#8 画像连续
 - 2026-11-08 证据：Cagliari-Frosinone 0.47 ❌（<0.50，#8 目标带 miss；与 #2 同源）
 - 2026-11-13 注记：空窗日，无新证据
 - 2026-11-14 注记：空窗日，无新证据
@@ -66,3 +67,4 @@
 - 2026-11-30 注记：结算流动恢复（11-28/11-29 各 2/4 条 resolved + 本次补结 3 笔纸盘），空窗结论解除；K3 hindsight 委派 3/3 在 180s 有界等待内未产出 staging（与 #545 无界膨胀教训同方向），3 场留 pending 待下次 run 续跑；T-2 容量判据 0/3 命中 lanes_sufficient，但 lane 3/4 last_run_status=error 值得人工留意
 - 2026-12-03 注记：大批结算日（13 行 resolved、7/7 纸盘落账，5 中 2 错）；K3 drain 3/3 全链成功（6757504/7325479/7325485）；missing-signals +2；L007 candidate 注册
 - 2026-12-04 注记：小批 1 市场（Tottenham-Fulham ❌ draw 1-1，execution_of_known_risk：contrary_case 已定价 draw 路径，Maddison 轮休致 xG 0.44 本季最低）；feature snapshot fixture_ambiguous 连续两日致研究退化纯定性——观察项；Hindsight pending 清零
+- 2026-12-05 证据：周六批 2 错中 1 个 draw miss（Alavés-Espanyol 2-2，90+4 点球扳平 + VAR 取消 97' 绝杀）——#12 周末平局集中风险再现；另一 miss 为方向性爆冷（Bologna 1-0）

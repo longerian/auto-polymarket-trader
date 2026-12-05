@@ -1,0 +1,57 @@
+{
+  "market_id": "7379306",
+  "attribution_class": "research_gap",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "RCD Espanyol remain unbeaten under new head coach Eder Sarabia (appointed 2026-10-28): two wins and three draws since his arrival, the latest being the 2-2 at Mendizorroza — directly contradicting the pre-match research claim that Espanyol had 'gone four league games without a win'",
+      "post_match_source_url": "https://www.infobae.com/espana/agencias/2026/12/05/eder-sarabia-no-sabe-perder-con-el-espanyol/",
+      "post_match_source_name": "Infobae (EFE agency report)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T09:30:43Z",
+      "reliability_note": "EFE agency dispatch; consistent with pre-cutoff sources (AS.com 2026-12-01: 'desde la llegada de Eder Sarabia, no conocen la derrota'; lagrada.org 2026-11-23: three consecutive matches without conceding; dailysports.net 2026-11-29: 'two wins and a draw without conceding a goal')"
+    },
+    {
+      "post_match_claim": "Alavés 2-2 Espanyol was decided in stoppage-time chaos: Espanyol led 1-2 through Roberto Fernández (75'), El Hilali was sent off (90+3') for the foul on Tenaglia, Toni Martínez equalized from a penalty in the 90+4', and the VAR disallowed a would-be 3-2 Alavés goal (Denis, 90+7') for a foul by Mariano on Riedel",
+      "post_match_source_url": "https://www.marca.com/futbol/primera-division/cronica/2026/12/04/var-reina-locura-mendizorroza.html",
+      "post_match_source_name": "Marca (match chronicle)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-04T23:12:36Z",
+      "reliability_note": "Leading Spanish sports daily chronicle; corroborated by El Correo, AS.com and La Vanguardia live coverage"
+    },
+    {
+      "post_match_claim": "Alavés head coach Quique Sánchez Flores after the 2-2: 'No hicimos un partido redondo y por eso no ganamos' — the match was 'por tramos' (in stretches), and he cited the disallowed Denis goal as the key refereeing decision against Alavés",
+      "post_match_source_url": "https://as.com/futbol/quique-no-hicimos-un-partido-redondo-y-por-eso-no-ganamos-f202612-n/",
+      "post_match_source_name": "AS.com (Quique post-match presser)",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-12-04T23:39:23Z",
+      "reliability_note": "Press-conference quotes transcribed by AS.com; corroborated by El Correo and Noticias de Alava presser reports"
+    },
+    {
+      "post_match_claim": "Espanyol squad members felt they dropped two points: Alejandro Santiago said 'Tenemos la sensación de que hemos perdido dos puntos', and Espanyol starting XI (Fortuño, El Hilali, Riedel, Drkusic, Santiago, Javi Hernández, Moscardo, Edu Expósito, Dolan, Pere Milla, Roberto) earned a draw despite finishing with ten men amid controversial officiating",
+      "post_match_source_url": "https://lagrada.org/alejandro-santiago-declaraciones-alaves-espanyol-polemica-arbitral-celta/",
+      "post_match_source_name": "La Grada (RCD Espanyol beat outlet)",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-12-04T23:09:23Z",
+      "reliability_note": "Espanyol-focused beat coverage; player quotes and confirmed lineup consistent with comuniate.com confirmed line-ups (2026-12-04T18:57:00Z)"
+    },
+    {
+      "post_match_claim": "Match data (goals and key events): 1-0 Lucas Boyé 11' (penalty, confirmed by VAR); 1-1 Clemens Riedel 43'; 1-2 Roberto Fernández 76'; 2-2 Toni Martínez 90+4' (penalty); red card Omar El Hilali 90+3'; VAR no-goal for Alavés 90+7'; Espanyol finished with ten; Moscardo substituted injured",
+      "post_match_source_url": "https://cadenaser.com/nacional/2026/12/04/alaves-2-2-rcd-espanyol-resumen-resultado-y-goles-del-partido-la-jornada-15-de-laliga-ea-sports-cadena-ser/",
+      "post_match_source_name": "Cadena SER (structured match summary)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-04T22:14:20Z",
+      "reliability_note": "Structured goal/event listing; minute discrepancies of ±1' across outlets (ESPN 76'/90+3'; SER 75'/92'); final score 2-2 consistent with all sources"
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "RCD Espanyol remain unbeaten under new head coach Eder Sarabia (appointed 2026-10-28): two wins and three draws since his arrival, the latest being the 2-2 at Mendizorroza — directly contradicting the pre-match research claim that Espanyol had 'gone four league games without a win'",
+      "pre_match_source_url": "https://as.com/futbol/primera/espanyol-getafe-en-directo-laliga-ea-sports-hoy-en-vivo-f202611-d/",
+      "pre_match_published_at": "2026-12-01T17:54:22Z",
+      "decision_cutoff_at": "2026-12-03T00:27:19.058700Z",
+      "evidence_diff_class": "源质量",
+      "original_evidence_ref": "evidence[0] — Beloud (https://www.beloud.com/news/150362712): 'Espanyol are 11th with 16 points and have gone four league games without a win'; echoed by evidence[3] — Yahoo Sports (https://sports.yahoo.com/soccer/articles/preview-alav-vs-espanyol-team-190000624.html)"
+    }
+  ],
+  "summary": "Hindsight attribution for market 7379306 (Alavés vs Espanyol, LaLiga J15, 2026-12-04): settled draw 2-2 (score per #333 envelope injection). Decision: home Alavés at contract 0.5, miss. input_refs present (research_artifact read via absolute path; evidence diff performed against artifact evidence[0..7]). Attribution: research_gap. The artifact's central anti-Espanyol form signal — 'four league games without a win' (Beloud, echoed by Yahoo) — was materially stale/incorrect: Espanyol were unbeaten under Eder Sarabia since his 2026-10-28 appointment (2W 2D in the league before this match, three consecutive clean sheets in late November), a fact available pre-cutoff in professional/beat Spanish media (AS.com 2026-12-01, lagrada.org 2026-11-23, dailysports.net 2026-11-29). This overstated Alavés' home edge (forecast home 0.40 vs draw 0.31). Additional in-match variance (VAR-disallowed 97' Alavés winner, 94' stoppage-time penalty equalizer, El Hilali red card) shaped the draw but does not pre-empt the pre-cutoff remediable form misread. Secondary pre-decision observations: the artifact itself flagged the EasyOdds five-suspension report as low-reliability (actual absences were Novoa/Garcés/Rodríguez injuries only — no mass suspensions), and Espanyol's 7-change rotation XI and Kike García absence were confirmed only after the cutoff (post_decision_information, not missing candidates)."
+}

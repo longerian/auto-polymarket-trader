@@ -1,0 +1,109 @@
+{
+  "market_id": "7379772",
+  "market": "Bologna FC 1909 vs. AS Roma (Serie A MW14, 2026-12-04)",
+  "settlement": {
+    "winning_outcome": "home",
+    "score": "1-0",
+    "resolved_at": "2026-12-04T21:53:08Z",
+    "source": "gamma"
+  },
+  "decision_snapshot": {
+    "research_artifact": "/home/longerian/Documents/auto-polymarket-trader/runs/20261203T000036Z/research/m003.json",
+    "decision_cutoff_at": "2026-12-03T00:04:54.391456Z",
+    "forecast_probabilities": {
+      "home": 0.25,
+      "draw": 0.26,
+      "away": 0.49
+    },
+    "confidence": "medium",
+    "decision": "away Roma at 0.55 contract price (forecast 0.49)"
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Bologna beat Roma 1-0 at the Stadio Renato Dall'Ara; Tommaso Pobega's strike just before half-time (44') from Lewis Ferguson's free-kick settled the match, ending Gasperini's unbeaten run.",
+      "post_match_source_url": "https://football-italia.net/serie-a-bologna-1-0-roma-unbeaten-run-over/",
+      "post_match_source_name": "Football Italia",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-04T22:03:03Z",
+      "reliability_note": "English-language Serie A specialist outlet; result and scorer corroborated by Gazzetta, Sky Sport Italia and Goal.com.",
+      "observed_match_fact": "home 1-0; Pobega 44' goal"
+    },
+    {
+      "post_match_claim": "Roma dominated the match statistically: 2.88 xG from 21 shots (65% possession, 48 box touches) versus Bologna's 0.98 xG, but only four shots on target as Lukasz Skorupski denied every attempt, including a second-half penalty from substitute Donyell Malen, matching a 10-year top-five-league penalty-save record.",
+      "post_match_source_url": "https://www.beinsports.com/en-us/soccer/serie-a/articles/bologna-1-0-roma-gasperinis-side-miss-chance-to-reach-serie-a-summit-2026-12-04",
+      "post_match_source_name": "beIN SPORTS",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-04T23:00:37Z",
+      "reliability_note": "Stats corroborated by 365Scores (Sofascore-derived 2.88 xG vs 0.98) and La Sicilia (FotMob 21-13 shots, 65% possession). Penalty save at ~53' per Eurosport live commentary.",
+      "observed_match_fact": "Roma xG 2.88 vs Bologna 0.98; Malen penalty saved by Skorupski"
+    },
+    {
+      "post_match_claim": "Gasperini bemoaned wasteful finishing, telling DAZN 'we tried, but we just couldn't find the goal'; he defended his rotation policy after starting without Malen and Soule (bench), with Castro, Dybala and Mora in the front line; Wesley — starting despite the pre-match muscle doubt — was injured early in the match, which Gasperini called 'the worst news of the evening'.",
+      "post_match_source_url": "https://football-italia.net/gasperini-roma-just-couldnt-find-the-goal/",
+      "post_match_source_name": "Football Italia (Gasperini press quotes)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-04T22:26:25Z",
+      "reliability_note": "DAZN interview via TMW; Wesley injury corroboration from Gazzetta (gasperini-after-bologna-v-roma-wesley-injury-the-worst-news-of-the-evening, 2026-12-04T22:27:41Z). Confirmed XI (Svilar; Mancini, Balerdi, Koulierakis; Molina, Cristante, De Roon, Wesley; Mora, Dybala; Castro) published 2026-12-04T19:03:03Z, i.e. after decision cutoff.",
+      "observed_match_fact": "Gasperini rotation (Malen/Soule benched); Wesley injured in-match; finishing wasteful"
+    },
+    {
+      "post_match_claim": "Palladino called it 'the most exciting night of my career' and 'a perfect match' by his players against a Roma side he rates among the strongest in the league; Bologna moved up to 7th with the win.",
+      "post_match_source_url": "https://romapress.net/palladino-the-most-exciting-night-of-my-career",
+      "post_match_source_name": "RomaPress (Palladino press quotes)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-04T22:27:14Z",
+      "reliability_note": "Corroborated by giallorossi.net post-match interview (2026-12-04T22:18:14Z) and Yahoo Sports (2026-12-04T22:27:00Z).",
+      "observed_match_fact": "Bologna 'perfect match' performance; standings: Bologna 7th, Roma 2nd"
+    },
+    {
+      "post_match_claim": "Official Serie A match data: Bologna 1-0 Roma, giornata 14, goal 44' T. Pobega; Malen missed a penalty; Roma remained 2nd, missing the chance to go top.",
+      "post_match_source_url": "https://www.gazzetta.it/calcio/serie-a/partita/bologna-roma/2638252/tabellino/",
+      "post_match_source_name": "La Gazzetta dello Sport (match sheet)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T05:08:03Z",
+      "reliability_note": "Gazzetta match sheet mirrors official league data; Pobega 44' and penalty miss corroborated by Sky Sport, Eurosport and Corriere dello Sport live pages.",
+      "observed_match_fact": "1-0 (44' Pobega), Malen penalty missed"
+    }
+  ],
+  "attribution_class": "match_variance",
+  "attribution_rationale": "The research artifact explicitly priced the home-win path at 0.25 and flagged it in the contrary_case: Bologna unbeaten in six (including beating Milan), Palladino's home resilience, Roma missing Pellegrini/Rensch with Wesley doubtful and Dybala not fully sharp. All of those pre-cutoff signals were already in evidence[] — none of the materialized drivers (Pobega strike, Skorupski saves, Malen penalty miss, Gasperini benching Malen/Soule) had a pre-cutoff source located, and confirmed lineups were published ~19h after the cutoff. Crucially, Roma did not underperform their model profile: they generated 2.88 xG to Bologna's 0.98 with 65% possession — a dominant away performance that lost solely to a set-piece goal, a saved penalty and a record-equaling goalkeeping display. A 0.49-away forecast with 0.51 mass on home/draw produces exactly this kind of single-goal upset regularly; the realized outcome sits within the distribution the decision already priced. Execution-of-known-risk contributes secondarily (the Bologna-hard-to-beat scenario was documented and did materialize tactically), but the proximate cause of the miss was binomial finishing/GK variance, not an information gap or an unpriced risk. No pre-cutoff missing signal was identified: rotation hints (Malen bench, Soule bench) first appeared in confirmed/predicted XI articles dated 2026-12-04, after the cutoff; Wesley's muscle doubt was already in the decision's evidence[].",
+  "missing_signal_candidates": [],
+  "three_questions": {
+    "why_match_differed": "Roma's chance volume was as expected (2.88 xG, 21 shots, 65% possession) but their conversion collapsed: four shots on target, all saved by Skorupski — including a Malen penalty — while Pobega converted Bologna's best chance (a 44' half-volley from Ferguson's free-kick) against a 0.98-xG home performance. A dominant away display lost to one set-piece goal plus goalkeeping/penalty variance.",
+    "knowable_at_decision_time": "Largely yes, at the scenario level. Bologna's six-match unbeaten run, home resilience, Roma's absences (Pellegrini, Rensch, Wesley doubt) and Dybala's managed return were all in evidence[] and priced (home 0.25, draw 0.26). The specific in-match events (Skorupski's penalty save, Pobega scorer, Gasperini benching Malen and Soule) were not knowable: confirmed lineups were published 2026-12-04T18:48Z+, more than 18 hours after the 2026-12-03T00:04:54Z cutoff, and no earlier source flagging the Malen/Soule bench was located. Skorupski's penalty-save record framing is post-hoc.",
+    "why_not_exploited": "The forecast correctly kept away below 0.50 (0.49) on medium confidence precisely because the home/draw path was live; the miss stems from variance on a 0.51-priced adverse region rather than from overweighting away. Structural caveats noted in the artifact also applied: research was snippet-only (no full article bodies, no xG model), the feature snapshot build failed upstream so no quantitative cross-check was available, and no pre-cutoff lineup information existed — leaving 0.25/0.26 as a qualitative estimate that happened to understate this particular draw-adjacent upset path."
+  },
+  "evidence_diff": {
+    "post_match_facts_vs_decision_evidence": [
+      {
+        "fact": "Pobega 44' winner from Ferguson free-kick",
+        "in_decision_evidence": false,
+        "class": "match_variance (in-match event)"
+      },
+      {
+        "fact": "Malen penalty saved by Skorupski; Roma 2.88 xG, 21 shots, only 4 on target",
+        "in_decision_evidence": false,
+        "class": "match_variance (conversion/GK variance)"
+      },
+      {
+        "fact": "Gasperini benched Malen and Soule; started Castro/Dybala/Mora",
+        "in_decision_evidence": false,
+        "class": "post_decision_information (confirmed lineups published 2026-12-04, after cutoff; no pre-cutoff source found)"
+      },
+      {
+        "fact": "Wesley started but was injured early in the match",
+        "in_decision_evidence": true,
+        "note": "Wesley's muscle issue was in decision evidence[] (FotMob/sportsgambler); his in-match injury is post-kickoff variance",
+        "class": "execution_of_known_risk / match variance"
+      },
+      {
+        "fact": "Bologna's unbeaten run, home resilience, beating Milan; Roma absences",
+        "in_decision_evidence": true,
+        "class": "priced risk (documented in contrary_case and evidence[])"
+      }
+    ]
+  },
+  "run_id": "20261203T000036Z",
+  "candidate_key": "m003",
+  "generated_at": "2026-12-05T21:05:00+08:00"
+}
