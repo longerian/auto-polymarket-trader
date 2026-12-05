@@ -37,7 +37,7 @@ def _env_local_collection_skip_reason() -> str | None:
     # unrelated checkout .env.local node cannot fail global collection.
     try:
         root = Path(__file__).resolve().parents[1].resolve(strict=True)
-    except OSError:
+    except (OSError, RuntimeError):
         return _ENV_LOCAL_COLLECTION_SKIP_REASON
     try:
         os.lstat(root / ".env.local")
@@ -242,8 +242,9 @@ def test_collection_with_env_local_skips_only_this_module(
     # any harness/trader import, and never open the canary. The shared
     # harness is deliberately absent from the synthetic checkout, so any
     # guard regression would fail the child collection as well; the audit
-    # hook records canary opens and harness/trader import attempts even
-    # when an attempt would fail.
+    # hook records canary opens and a first meta-path finder records
+    # harness/trader import attempts, even when an attempt would fail.
+    # Positive controls prove both observations are active.
     checkout = tmp_path / "07m collection guard checkout #%"
     checkout.mkdir()
     canary = checkout / ".env.local"
@@ -265,6 +266,7 @@ def test_collection_with_env_local_skips_only_this_module(
     shutil.copy(Path(__file__), tests_directory / Path(__file__).name)
     audit_log = tmp_path / "07m collection guard audit.log"
     (checkout / "conftest.py").write_text(
+        "import importlib\n"
         "import os\n"
         "import sys\n"
         "\n"
@@ -275,32 +277,59 @@ def test_collection_with_env_local_skips_only_this_module(
         "    os.path.normcase(os.path.abspath(_canary)),\n"
         "    os.path.normcase(os.path.realpath(_canary)),\n"
         "}\n"
+        "_positive_events = []\n"
+        "_record_to_audit_log = False\n"
+        "\n"
+        "\n"
+        "def _record(event):\n"
+        "    if _record_to_audit_log:\n"
+        "        os.write(_audit_fd, (event + \"\\n\").encode())\n"
+        "    else:\n"
+        "        _positive_events.append(event)\n"
         "\n"
         "\n"
         "def _audit(event, args):\n"
-        "    # Record only canary opens and shared-harness/trader import\n"
-        "    # attempts; os.write raises no open event, so no recursion.\n"
+        "    # Record canary opens, including byte paths. os.write raises no\n"
+        "    # open event, so writing these observations does not recurse.\n"
         "    try:\n"
         '        if event == "open":\n'
-        "            path = os.fspath(args[0])\n"
-        "            if isinstance(path, str) and (\n"
-        "                os.path.normcase(os.path.abspath(path))\n"
-        "                in _canary_names\n"
-        "            ):\n"
-        '                os.write(_audit_fd, f"open {path}\\n".encode())\n'
-        '        elif event == "import":\n'
-        "            module = args[0]\n"
-        "            if isinstance(module, str) and (\n"
-        '                module == "test_v3_sidecar_prefect_poc"\n'
-        '                or module == "trader"\n'
-        '                or module.startswith("trader.")\n'
-        "            ):\n"
-        '                os.write(_audit_fd, f"import {module}\\n".encode())\n'
+        "            path = os.path.normcase(\n"
+        "                os.path.abspath(os.fsdecode(args[0]))\n"
+        "            )\n"
+        "            if path in _canary_names:\n"
+        '                _record("open " + path)\n'
         "    except Exception:\n"
         "        pass\n"
         "\n"
         "\n"
-        "sys.addaudithook(_audit)\n",
+        "class _WatchedImportFinder:\n"
+        "    def find_spec(self, fullname, path=None, target=None):\n"
+        "        if (\n"
+        '            fullname == "test_v3_sidecar_prefect_poc"\n'
+        '            or fullname == "trader"\n'
+        '            or fullname.startswith("trader.")\n'
+        "        ):\n"
+        '            _record("import " + fullname)\n'
+        "            raise ModuleNotFoundError(\n"
+        '                "synthetic observer blocked " + fullname, name=fullname\n'
+        "            )\n"
+        "        return None\n"
+        "\n"
+        "\n"
+        "sys.addaudithook(_audit)\n"
+        "sys.meta_path.insert(0, _WatchedImportFinder())\n"
+        "\n"
+        "# Positive controls prove byte-path opens and failed imports are seen.\n"
+        "sys.audit(\"open\", os.fsencode(_canary), \"r\", 0)\n"
+        "for _module in (\"test_v3_sidecar_prefect_poc\", \"trader\"):\n"
+        "    try:\n"
+        "        importlib.import_module(_module)\n"
+        "    except ModuleNotFoundError:\n"
+        "        pass\n"
+        "assert any(event.startswith(\"open \") for event in _positive_events)\n"
+        'assert "import test_v3_sidecar_prefect_poc" in _positive_events\n'
+        'assert "import trader" in _positive_events\n'
+        "_record_to_audit_log = True\n",
         encoding="utf-8",
     )
     environment = {
@@ -358,3 +387,14 @@ def test_collection_with_env_local_skips_only_this_module(
     audit_attempts = audit_log.read_text(encoding="utf-8")
     assert audit_attempts == "", audit_attempts
     assert canary.read_text(encoding="utf-8") == canary_body
+
+
+def test_collection_guard_skips_when_checkout_root_cannot_resolve(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    def unresolved_root(self: Path, *args, **kwargs) -> Path:
+        raise RuntimeError("synthetic symlink loop")
+
+    monkeypatch.setattr(Path, "resolve", unresolved_root)
+
+    assert _env_local_collection_skip_reason() == _ENV_LOCAL_COLLECTION_SKIP_REASON
