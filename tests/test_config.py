@@ -19,7 +19,11 @@ from trader.models import ExecutionMode, StrategyLifecycle, StrategyMode
 def test_load_config_uses_default_risk_limits() -> None:
     config = load_config(PROJECT_ROOT / "config.toml")
 
-    assert config.risk.per_match_fraction == Decimal("0.01")
+    # 2026-10-26 user ruling (63badc0): per_match_fraction rolled back
+    # 0.012 -> 0.008 after canonical 59.91% broke the 60% line. The
+    # remaining five risk limits are unchanged defaults; this test pins
+    # the CURRENT production risk config instead of stale literals.
+    assert config.risk.per_match_fraction == Decimal("0.008")
     assert config.risk.per_match_cap_usd == Decimal("8")
     assert config.risk.daily_fraction == Decimal("0.05")
     assert config.risk.daily_cap_usd == Decimal("40")

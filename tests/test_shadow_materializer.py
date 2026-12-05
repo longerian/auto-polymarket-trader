@@ -224,6 +224,17 @@ def test_accept_2_valid_proposal_creates_shadow(
     temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
 ) -> None:
     """A valid proposal creates one new shadow with changed parameters."""
+    # 2026-11-04: v1.3.0 retired; the materialized shadow version is
+    # the next minor above whatever config.toml carries, so compute
+    # the expectation from the PRE-materialization sanitized config
+    # instead of pinning a literal that rots on every
+    # promotion/retirement. Computed BEFORE materialize_shadow appends
+    # the new shadow definition.
+    _defs = load_config(temp_config).strategies
+    _expected = next_minor_version(
+        "football_1x2_bounded_loss",
+        [d for d in _defs if d.key == "football_1x2_bounded_loss"],
+    )
     proposal = StrategyProposal.model_validate(_proposal_data())
     result = materialize_shadow(
         proposal,
@@ -232,7 +243,7 @@ def test_accept_2_valid_proposal_creates_shadow(
         lock_dir=temp_lock_dir,
     )
     assert result.status is MaterializationStatus.CREATED
-    assert result.shadow_version == "1.3.0"
+    assert result.shadow_version == _expected
 
     config = load_config(temp_config)
     shadows = [
@@ -241,7 +252,7 @@ def test_accept_2_valid_proposal_creates_shadow(
         and d.lifecycle is StrategyLifecycle.SHADOW
     ]
     assert len(shadows) == 1
-    assert shadows[0].version == "1.3.0"
+    assert shadows[0].version == _expected
     assert shadows[0].parameters["minimum_top_gap"] == "0.12"
     # Unchanged params inherited from live
     assert shadows[0].parameters["max_loss_fraction"] == "0.20"
@@ -251,6 +262,11 @@ def test_accept_3_shadow_cannot_be_recommended_or_executed(
     temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
 ) -> None:
     """Shadow lifecycle is 'shadow', not 'live' — cannot be recommended."""
+    _defs = load_config(temp_config).strategies
+    _expected = next_minor_version(
+        "football_1x2_bounded_loss",
+        [d for d in _defs if d.key == "football_1x2_bounded_loss"],
+    )
     proposal = StrategyProposal.model_validate(_proposal_data())
     materialize_shadow(
         proposal,
@@ -272,7 +288,7 @@ def test_accept_3_shadow_cannot_be_recommended_or_executed(
     assert len(live_defs) == 1
     assert live_defs[0].version == "1.1.1"
     assert len(shadow_defs) == 1
-    assert shadow_defs[0].version == "1.3.0"
+    assert shadow_defs[0].version == _expected
 
 
 def test_accept_4_invalid_parameter_fails_closed(
@@ -364,6 +380,12 @@ def test_accept_7_version_is_python_generated_and_collision_safe(
     # The proposal does not specify the new version
     assert "version" not in _proposal_data()
 
+    # Expected version computed BEFORE materialization (see accept_2).
+    _defs = load_config(temp_config).strategies
+    _expected = next_minor_version(
+        "football_1x2_bounded_loss",
+        [d for d in _defs if d.key == "football_1x2_bounded_loss"],
+    )
     result = materialize_shadow(
         proposal,
         config_path=temp_config,
@@ -371,7 +393,7 @@ def test_accept_7_version_is_python_generated_and_collision_safe(
         lock_dir=temp_lock_dir,
     )
     assert result.status is MaterializationStatus.CREATED
-    assert result.shadow_version == "1.3.0"
+    assert result.shadow_version == _expected
 
 
 def test_accept_8_config_validates_before_write(
@@ -457,6 +479,11 @@ def test_dry_run_does_not_write_receipt(
 def test_receipt_contains_required_fields(
     temp_config: Path, temp_receipts_dir: Path, temp_lock_dir: Path
 ) -> None:
+    _defs = load_config(temp_config).strategies
+    _expected = next_minor_version(
+        "football_1x2_bounded_loss",
+        [d for d in _defs if d.key == "football_1x2_bounded_loss"],
+    )
     proposal = StrategyProposal.model_validate(_proposal_data())
     result = materialize_shadow(
         proposal,
@@ -473,7 +500,7 @@ def test_receipt_contains_required_fields(
     assert len(receipt["fingerprint"]) == 64
     assert receipt["base_strategy"]["version"] == "1.1.1"
     assert receipt["base_strategy"]["lifecycle"] == "live"
-    assert receipt["shadow_strategy"]["version"] == "1.3.0"
+    assert receipt["shadow_strategy"]["version"] == _expected
     assert receipt["shadow_strategy"]["lifecycle"] == "shadow"
     assert receipt["parameter_diff"]["minimum_top_gap"]["from"] == "0.10"
     assert receipt["parameter_diff"]["minimum_top_gap"]["to"] == "0.12"
