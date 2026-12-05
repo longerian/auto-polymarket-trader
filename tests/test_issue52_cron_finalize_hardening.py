@@ -47,11 +47,16 @@ def test_prompt_mandates_whole_file_rewrite_and_forbids_incremental_edits() -> N
     # The memory-write contract exists and names the incident file.
     assert "记忆文件写入契约" in prompt
     assert "AUTO_TUNING_RULES.md" in prompt
-    # Read the full file, then rewrite it once.
+    # Read the full file, then write once.
     assert "读当前全文" in prompt or "读全文" in prompt
-    assert "整文件重写" in prompt
-    # Incremental edits on the same file are explicitly forbidden.
-    assert "禁止对同一文件做增量 edit" in prompt
+    # #492-baseline (2026-12-05): the contract now mandates
+    # single-write with FULL content carry-over (new = old + delta)
+    # and lesson-stats.md switches to incremental edits with a
+    # post-write self-check; the old bare "整文件重写" wording was
+    # the root cause of the 2026-11-16 ledger truncation (737800e).
+    assert "一次写入完成" in prompt
+    assert "增量编辑" in prompt
+    assert "写后自检" in prompt
     assert "多次写入" in prompt
 
 
