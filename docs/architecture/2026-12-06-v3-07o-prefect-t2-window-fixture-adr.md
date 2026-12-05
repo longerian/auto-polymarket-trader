@@ -44,17 +44,19 @@ research path, and grants no execution authority.
 
 ## Focused local validation
 
-On Ubuntu 24.04 under WSL with Python 3.12.3 and the pinned Prefect 3.8.8,
-the 07O module passed together with its directly related scheduled-observation
-siblings — tests/test_v3_07o_prefect_t2_window_fixture.py,
+Final post-review-fix verification on code commit
+0ac611f11438057b4661db3b549496124606f0fd: on Ubuntu 24.04 under WSL with
+Python 3.12.3 and the pinned Prefect 3.8.8, the 07O module passed together
+with its directly related scheduled-observation siblings —
+tests/test_v3_07o_prefect_t2_window_fixture.py,
 tests/test_v3_07n_prefect_base_slot_fixture.py,
 tests/test_v3_07m_prefect_recovery_read_fixture.py, and
 tests/test_v3_07l_prefect_settlement_evidence_fixture.py — with 14 passed and
-zero skips (3m36.27s). The focused T-2 window unit coverage
-(tests/test_automation.py -k t2_schedule) passed 2 with 88 deselected. Ruff on
-the three changed Python files passed, Python compilation passed, and
-git diff --check plus a whitespace scan passed. These checks used a newly
-created ephemeral venv and the dedicated D-drive pip/test cache outside the
-clone, with no prior 06I–07N validation environment or cache. The full suite
-remains for the existing Linux CI workflow; no CI was run. No semantic-port
-ledger entry is added.
+zero skips in 4m14.15s (one upstream FastAPI telemetry deprecation warning).
+The focused T-2 window unit coverage (tests/test_automation.py -k
+t2_schedule) passed 2 with 88 deselected. Ruff on the three changed Python
+files passed, Python compilation passed, and git diff --check plus a
+whitespace scan passed. Validation used a fresh ephemeral venv and the
+dedicated D-drive pip/test cache outside the clone, with no prior 06I–07N
+validation environment or cache. The full suite remains for the existing
+Linux CI workflow; no CI was run. No semantic-port ledger entry is added.
