@@ -1,0 +1,44 @@
+{
+  "market_id": "7395793",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Pick home (0.62) was directionally supported by pre-decision public information: Crystal Palace were bottom of the Premier League on a seven-match losing run (widely reported before the 2026-12-04T00:01:05Z cutoff, e.g. after their 2-1 late defeat at Chelsea on 2026-12-02), while Villa were unbeaten in nine league matches. The miss was not driven by missing pre-match signal but by an extreme in-match swing: Villa trailed 0-3 after 78 minutes before scoring three times in the final ~16 minutes, including a 95th-minute equaliser scored 57 seconds beyond the four minutes of announced added time, following Emery's half-time introduction of the two substitutes (Alysson, Mbaye) who drove the comeback. A 0-3-to-3-3 turnaround decided in the 95th minute beyond signaled stoppage time is irreducible match variance; no pre-match information available at the cutoff would have reasonably priced draw as the most likely single outcome for a home side priced 0.62. Palace's bottom-of-table losing run and Villa's unbeaten run were already public and consistent with the home pick, so no verifiable pre-cutoff missing signal was identified (fail closed: research artifact unavailable, researched_after_decision).",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Crystal Palace suffered a second late collapse in four days as they conspired to blow a three-goal lead in the final 16 minutes and draw 3-3 at Aston Villa to remain rooted to the bottom of the Premier League.",
+      "post_match_source_url": "https://www.skysports.com/football/news/13619628/aston-villa-3-3-crystal-palace-ibrahim-mbaye-rescues-stunning-point-as-villa-mount-16-minute-three-goal-comeback",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T17:32:35Z",
+      "reliability_note": "National professional media match report; confirms final 3-3 scoreline, 16-minute three-goal comeback, and Palace's second late collapse in four days.",
+      "observed_match_fact": "Final score 3-3; Villa trailed 0-3 until the 79th minute."
+    },
+    {
+      "post_match_claim": "Ibrahim Mbaye's 95th-minute leveller capped a remarkable late fightback as Aston Villa came from three goals behind to claim a dramatic 3-3 draw against Crystal Palace.",
+      "post_match_source_url": "https://www.avfc.co.uk/news/2026/december/05/report-aston-villa-v-crystal-palace/",
+      "post_match_source_name": "Aston Villa FC official site",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-05T23:38:28Z",
+      "reliability_note": "Official club match report; primary confirmation of 3-3 result, Mbaye 95th-minute equaliser and Villa's three-goal comeback; also notes the draw extended Villa's unbeaten run to 10 league matches.",
+      "observed_match_fact": "Villa goals at 79' (Alysson), ~84' (Madjo header), 90+5' (Mbaye)."
+    },
+    {
+      "post_match_claim": "Unai Emery's half-time introduction of Alysson and Mbaye immediately looked a shrewd move but, after their momentum faded, they offered little until the former raced through and arrowed a rising drive beyond Dean Henderson in the 79th minute.",
+      "post_match_source_url": "https://www.skysports.com/football/news/13619628/aston-villa-3-3-crystal-palace-ibrahim-mbaye-rescues-stunning-point-as-villa-mount-16-minute-three-goal-comeback",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T17:32:35Z",
+      "reliability_note": "Professional media tactical detail: the comeback was driven by half-time substitutes introduced by Emery at 0-3, i.e. an in-match coaching decision, not a pre-match lineup signal.",
+      "observed_match_fact": "Comeback catalysts Alysson and Mbaye were half-time substitutes."
+    },
+    {
+      "post_match_claim": "But, after losing 2-1 at Chelsea on Wednesday after leading four minutes into added time, they crumbled again the moment their hosts cut into their lead through Alysson's solo strike 11 minutes from time before Ibrahim Mbaye finally curled Villa level in the 95th minute - 57 seconds beyond the four minutes of added time which had been shown.",
+      "post_match_source_url": "https://www.skysports.com/football/news/13619628/aston-villa-3-3-crystal-palace-ibrahim-mbaye-rescues-stunning-point-as-villa-mount-16-minute-three-goal-comeback",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T17:32:35Z",
+      "reliability_note": "Shows the equaliser was scored 57 seconds beyond the announced four minutes of added time — extreme late-game variance; the Chelsea midweek late-collapse context was already public pre-cutoff and if anything supported the home pick.",
+      "observed_match_fact": "Equaliser at 90+5', 57 seconds past the 4 announced added minutes."
+    }
+  ],
+  "missing_signal_candidates": []
+}

@@ -1,0 +1,95 @@
+{
+  "market_id": "7390951",
+  "fixture": "Chelsea FC vs Liverpool FC (EPL 2026-27 Matchday 14, 2026-12-05 12:30 GMT, Stamford Bridge)",
+  "pick": "away",
+  "winning_outcome": "home",
+  "settled_score": "3-0",
+  "settled_at": "2026-12-05T14:44:04.473064Z",
+  "decision_cutoff_at": "2026-12-04T00:01:05Z",
+  "input_refs": null,
+  "input_refs_reason": "researched_after_decision",
+  "research_artifact_available": false,
+  "attribution_class": "research_gap",
+  "attribution_rationale": "赛前(决策截止前)已存在公开可得的利物浦伤病危机报道(Van Dijk、Szoboszlai、Gravenberch、Leoni、Ekitike、Frimpong 多人伤情, 2026-11-09 至 2026-11-20 期间广泛报道), 且切尔西方面(Alonso 体系下最佳状态、Emegha 状态火热、主场)有明确正向信号。这些赛前可查信号指向主队优势, 但决策仍选择 away。由于 research artifact 时间戳晚于 decision(researched_after_decision, fail-closed), 无法证明决策时 research 是否查到或被淹没, 归因为 research_gap(证据差异类别记为'未查')。赛中 Barcola 下半场两黄变一红属于 match_variance 成分, 但切尔西在红牌前(17' Caicedo 头球)已 1-0 领先, 红牌不是主因。",
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Chelsea produced their best performance under Xabi Alonso to beat Liverpool 3-0 at Stamford Bridge; goals from Moises Caicedo, Emmanuel Emegha and Estevao; a clean sheet and three different goalscorers.",
+      "post_match_source_url": "https://www.chelseafc.com/en/news/article/match-report-chelsea-3-0-liverpool",
+      "post_match_source_name": "Chelsea FC Official Site",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-05T14:08:01Z",
+      "reliability_note": "俱乐部官方比赛报告, 一手来源, 对比赛事实(比分/进球者/零封)高度可靠; 但对'最佳表现'的主观描述带俱乐部立场。",
+      "observed_match_fact": "Chelsea 3-0 Liverpool; scorers: Caicedo, Emegha, Estevao."
+    },
+    {
+      "post_match_claim": "Liverpool suffered a 3-0 away loss; Barcola saw a straight dismissal for two yellow cards in the second half, but Chelsea were already leading courtesy of Moises Caicedo's header before the red card, and added further goals through substitutes.",
+      "post_match_source_url": "https://www.skysports.com/football/chelsea-vs-liverpool/report/559577",
+      "post_match_source_name": "Sky Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T14:36:23Z",
+      "reliability_note": "高质量联赛本地专业媒体, 结构化比赛事实(红牌时序、替补进球)可靠。",
+      "observed_match_fact": "Caicedo 17' opener came before Barcola's second-half red card; Emegha and Estevao scored as substitutes after 10-man Liverpool collapsed."
+    },
+    {
+      "post_match_claim": "Chelsea eased to a 3-0 home victory with Moisés Caicedo heading the opener; Bradley Barcola sent off for two yellows; Chelsea's dominance under Alonso contrasted with a depleted Liverpool side.",
+      "post_match_source_url": "https://www.theguardian.com/football/2026/dec/05/chelsea-liverpool-premier-league-match-report",
+      "post_match_source_name": "The Guardian",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T20:35:57Z",
+      "reliability_note": "全国性大报比赛报告, 叙事可靠, 用于佐证切尔西整场统治力而非仅依赖红牌。",
+      "observed_match_fact": "Chelsea controlled the match throughout; Liverpool's attacking play (including Barcola) was largely neutralized."
+    },
+    {
+      "post_match_claim": "Chelsea beat 10-man Liverpool thanks to goals from Moises Caicedo, Emmanuel Emegha and Estevao; player ratings confirm Chelsea starters and impact subs outperformed a weakened Liverpool lineup.",
+      "post_match_source_url": "https://www.bbc.com/sport/football/articles/c3pw40qpy217o",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T14:34:01Z",
+      "reliability_note": "BBC 比赛报道+评分, 中立权威。",
+      "observed_match_fact": "Final 3-0 with Chelsea goals from open-play phases and substitutes; clean sheet."
+    },
+    {
+      "post_match_claim": "Liverpool went into the match with a long injury list (Van Dijk, Szoboszlai, Gravenberch, Leoni, Ekitike, Frimpong among concerns); their squad depth was stretched and Chelsea's predicted lineup featured in-form Emegha up front.",
+      "post_match_source_url": "https://www.thisisanfield.com/2026/12/chelsea-vs-liverpool-preview-premier-league-team-news-tv/",
+      "post_match_source_name": "This Is Anfield (Liverpool beat/SBNation)",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-12-04T17:07:54Z",
+      "reliability_note": "跟队媒体赛前预览; 发布于决策截止(2026-12-04T00:01:05Z)之后, 其伤病内容本身源自更早的公开报道, 但该文本身不可作为赛前证据, 仅作观察。",
+      "observed_match_fact": "Pre-match Liverpool injury list documented; Chelsea predicted XI with Emegha."
+    }
+  ],
+  "missing_signal_candidates": [
+    {
+      "post_match_claim": "Liverpool went into the match with a long injury list (Van Dijk, Szoboszlai, Gravenberch, Leoni, Ekitike, Frimpong among concerns); their squad depth was stretched and Chelsea's predicted lineup featured in-form Emegha up front.",
+      "pre_match_source_url": "https://www.liverpoolecho.co.uk/sport/football/football-news/van-dijk-szoboszlai-gravenberch-leoni-34889138",
+      "pre_match_published_at": "2026-11-10T20:22:39Z",
+      "decision_cutoff_at": "2026-12-04T00:01:05Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "unavailable:researched_after_decision"
+    },
+    {
+      "post_match_claim": "Liverpool went into the match with a long injury list (Van Dijk, Szoboszlai, Gravenberch, Leoni, Ekitike, Frimpong among concerns); their squad depth was stretched and Chelsea's predicted lineup featured in-form Emegha up front.",
+      "pre_match_source_url": "https://sports.yahoo.com/articles/virgil-van-dijk-injury-liverpool-192703377.html",
+      "pre_match_published_at": "2026-11-09T19:27:37Z",
+      "decision_cutoff_at": "2026-12-04T00:01:05Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "unavailable:researched_after_decision"
+    },
+    {
+      "post_match_claim": "Liverpool went into the match with a long injury list (Van Dijk, Szoboszlai, Gravenberch, Leoni, Ekitike, Frimpong among concerns); their squad depth was stretched and Chelsea's predicted lineup featured in-form Emegha up front.",
+      "pre_match_source_url": "https://uk.sports.yahoo.com/news/liverpool-injury-virgil-van-dijk-064557388.html",
+      "pre_match_published_at": "2026-11-19T06:45:57Z",
+      "decision_cutoff_at": "2026-12-04T00:01:05Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "unavailable:researched_after_decision"
+    },
+    {
+      "post_match_claim": "Chelsea beat 10-man Liverpool thanks to goals from Moises Caicedo, Emmanuel Emegha and Estevao; player ratings confirm Chelsea starters and impact subs outperformed a weakened Liverpool lineup.",
+      "pre_match_source_url": "https://sports.yahoo.com/soccer/articles/chelsea-vs-liverpool-premier-league-223035695.html",
+      "pre_match_published_at": "2026-12-03T22:43:52Z",
+      "decision_cutoff_at": "2026-12-04T00:01:05Z",
+      "evidence_diff_class": "未查",
+      "original_evidence_ref": "unavailable:researched_after_decision"
+    }
+  ]
+}
