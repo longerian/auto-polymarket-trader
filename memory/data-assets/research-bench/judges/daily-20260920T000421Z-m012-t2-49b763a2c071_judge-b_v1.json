@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m012-t2-49b763a2c071",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:536626935736ac4b927e056be61f2bfa1dcce422d6b85f0d3712ce5c3d8bfb11",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "Research quality is solid and internally consistent. Evidence spans a reputable English preview outlet (evidence-0, evidence-2) cross-confirmed against German local reporting per the reliability note, a matchday-morning local beat report on lineup/availability (evidence-1), and an independent statistical preview flagging the Onyeka injury risk (evidence-3). Both sides of the ledger are covered: home-supporting factors (VELTINS fortress form, H2H record, squad strengthening on matchday) and away-supporting factors (Elversberg's 11 goals, 7-4 away aggregate, higher table position) are presented, with an explicit contrary_case acknowledging the away side's strengths. The ranking (home > draw > away) is a moderate, market-aligned call at ~0.49 — not an overconfident edge — and limitations are honestly stated (Elversberg lineup unpublished, Onyeka game-time decision, Schalke's low goal output). Weather evidence (evidence-4) is non-material by its own admission and correctly excluded from decision-relevant weight. Reasoning is proportionate: the home edge rests on verifiable form and availability facts rather than speculation. No schema issues, market_id binding present, market_consistency stated as aligned, and no veto grounds. Minor deduction: reliance on a single preview for the core form data on both teams, and the H2H sample is small; insufficient for more than CLEAR at moderate-high confidence.",
+  "material_evidence_ids_note_unused": null,
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:924daf7d-c7a5-4f75-a7cc-a73fcd3a92aa",
+    "run_id": "924daf7d-c7a5-4f75-a7cc-a73fcd3a92aa",
+    "model": "glm-5.2"
+  }
+}

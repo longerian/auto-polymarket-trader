@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:e986d86dc15522f12a2ea2dc7180754760a15173f4bfacbfcbad5b5de0c313fd",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-5",
+    "evidence-6"
+  ],
+  "rationale": "研究质量良好：证据链覆盖 H2H（evidence-0 与 Sofascore evidence-1 交叉验证）、双方近期状态（evidence-2、evidence-4、evidence-5）、伤停 T-2 级刷新（evidence-5/6）与预测首发多源一致（evidence-6），来源以权威媒体（ESPN、MEN 跟队、Sports Mole、Sofascore）为主，仅一处聚合源（Headtopics）但有 Opta 口径且与其他积分榜信息一致。研究明确纳入 contrary 证据（富勒姆逼平利物浦、曼联开局低迷与主帅压力），并将置信度从 away 的确定性主动降至 medium，排除了市场排序与结论不一致的风险（market_consistency: aligned）。必查项处理得当：教练 H2H 已检索（无记录）、天气已复核（无实质影响）、无停赛已确认。局限披露诚实（官方首发未公布、曼联自身状态压制置信度）。排序 away > home > draw 与市场隐含概率一致，推理充分且无越界信息（未引用赛果/盈亏）。未发现需要 WATCH 或 VETO 的证据缺陷、来源冲突或方法论违规。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:8612df5d-9317-4e7b-bb2d-0b04af5e7957",
+    "run_id": "8612df5d-9317-4e7b-bb2d-0b04af5e7957",
+    "model": "glm-5.2"
+  }
+}

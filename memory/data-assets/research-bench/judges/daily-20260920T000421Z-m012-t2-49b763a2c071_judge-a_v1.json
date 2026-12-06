@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260920T000421Z-m012-t2-49b763a2c071",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:536626935736ac4b927e056be61f2bfa1dcce422d6b85f0d3712ce5c3d8bfb11",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3"
+  ],
+  "rationale": "The research is coherent, source-diverse, and consistent with its medium-confidence, market-aligned ranking (home > draw > away). The home-side case rests on multiple independent inputs: Sports Mole's home-fortress/H2H data (evidence-0), a matchday-morning local lineup report from RUHR24 confirming squad strengthening rather than weakening (evidence-1), and the away No.10 Onyeka injury doubt (evidence-3). Away-side form is properly acknowledged (evidence-2) and the summary does not overstate certainty, correctly flagging limitations (Elversberg lineup unpublished, Schalke's low attacking output). Weather (evidence-4) is checked and correctly discounted. Contrary case is honestly stated. One mild weakness: evidence-0 and evidence-2 share a single source, and the H2H/home-unbeaten streak is historical rather than current form, but the reasoning does not over-lean on it. No schema issues, no hindsight contamination, no unsupported claims. No veto grounds.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1a05009f-3203-473b-b143-1bb4f27e116e",
+    "run_id": "1a05009f-3203-473b-b143-1bb4f27e116e",
+    "model": "glm-5.2"
+  }
+}

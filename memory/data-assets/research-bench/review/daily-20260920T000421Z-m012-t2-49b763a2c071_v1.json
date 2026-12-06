@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20260920T000421Z-m012-t2-49b763a2c071",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-3"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T00:21:04.310447+00:00",
+      "final_label": "CLEAR",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-06",
+      "note": "Delegated. Both judges CLEAR 0.72/0.78; low_confidence only. Source-diverse (EN preview + German local beat + independent stats), lineup report same-morning, balanced reasoning. No content defect."
+    }
+  }
+]

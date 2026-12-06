@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260920T000421Z-m009-t2-9d423879d730",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:9eaae21735b2998d0bfa7e34f2c8c93e5c3469279c27de0d86f1c6f79567b014",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is balanced, self-aware, and consistent with the market (aligned, ~52% home implied). Reasoning quality is adequate: it identifies material factors on both sides — Leipzig's Guiu injury and poor away record under Demichelis (evidence-0, evidence-4, MDR plus official club PK) supporting home, and Leverkusen's reduced attacking depth with a Maza game-time decision plus Leipzig's superior recent form and table position (evidence-2, evidence-3) tempering confidence. Source reliability is strong for the home case (MDR regional public broadcaster, kicker, official RBL press conference as a primary source) and weaker but appropriately discounted for the away case (Oddschecker aggregator, Bleacher Nation pick site — both corroborated by independent secondary sources per reliability notes). The contrary case is honestly stated rather than suppressed. Limitations are substantive, not boilerplate: no confirmed lineups ~1h before kickoff, Maza late-call risk, and recognition that most Leverkusen absences are rotation depth. Confidence 'medium' with ranking home > away > draw is a defensible posture given the genuine two-sided signals; no hindsight leakage, no market-inconsistency, no veto triggers. Evidence-2 and evidence-3 are material because they directly drive the confidence downgrade and the away ranking; evidence-0 is material because the Guiu absence and Leipzig's away weakness underpin the home favorite call. No schema or market-blind violations detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:e518cf61-68d9-4000-a49a-9c9889ffe92f",
+    "run_id": "e518cf61-68d9-4000-a49a-9c9889ffe92f",
+    "model": "glm-5.2"
+  }
+}

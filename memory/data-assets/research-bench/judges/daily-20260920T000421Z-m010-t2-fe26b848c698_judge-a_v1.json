@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m010-t2-fe26b848c698",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:91e8b3299bf93260ba009baa33733aa8874e2640e13cb615fb2df154722e049a",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "研究整体质量良好：证据链完整覆盖伤停/名单（evidence-0, evidence-1）、积分与 H2H（evidence-2）、市场一致性（evidence-3）及反面论据（evidence-4, evidence-5）；来源为 Mundo Deportivo、ABC、Sports Mole 等主流媒体且多源交叉；排序 away>home>draw 与 Polymarket 报价方向一致，market_consistency=aligned，未触发 veto。但存在两点使其不足以 CLEAR：(1) 方向仅与市场一致且 margin 不厚，双方均有实质伤停，德比波动大，自身即自评 medium 置信度；(2) evidence-0 存在可疑细节——将 Real Madrid 主帅称为'穆里尼奥'，与常规认知（及包内其他证据未印证）不符，且该条同时称 Militão/Rodrygo/Mendy 缺席为'三名长期伤员'却又得出'阵容基本齐整'，措辞有张力但结论方向尚可；官方首发在 cutoff 前未确认，仅靠媒体预测。综上证据充分、推理合理但置信度中等且有可质疑细节，判 WATCH 而非 VETO。material 证据取决定排序方向的伤停与近况四条；市场赔率佐证与 Atlético 首发预测为次要支持。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:921db442-8ecb-4054-b34c-98a3abdfb381",
+    "run_id": "921db442-8ecb-4054-b34c-98a3abdfb381",
+    "model": "glm-5.2"
+  }
+}

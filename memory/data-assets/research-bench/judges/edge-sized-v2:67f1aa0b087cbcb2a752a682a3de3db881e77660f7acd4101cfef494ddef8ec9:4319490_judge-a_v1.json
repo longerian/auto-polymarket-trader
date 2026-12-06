@@ -1,0 +1,20 @@
+{
+  "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:3ada3daf9dbaf603f5c59ca331ad06bb576a661143f9094f6616a041b1b0fb92",
+  "label": "CLEAR",
+  "confidence": 0.65,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-2",
+    "evidence-4",
+    "evidence-6"
+  ],
+  "rationale": "The research is balanced and internally consistent: it correctly cites Elversberg's stronger start (evidence-0, FotMob) and sizeable Elo edge (evidence-2) as the basis for a modest away-favorite lean, while explicitly weighing contrary evidence — Schalke's H2H edge and home form (evidence-1, evidence-3), Elversberg's 16-match away conceding streak (evidence-6, Forebet), and Schalke's loss of Ljubicic (evidence-4). Sources are mainstream and reliable (FotMob, Sofascore, WhoScored, Yahoo), with published dates all at or before the cutoff; no hindsight leakage or result-referencing is apparent. Limitations are honestly and specifically disclosed (tiny 3-match top-flight samples, unverifiable injury data against the snapshot, stale form windows, Elo uncertainty for a promoted side). The medium-confidence 'narrow away edge or draw' conclusion is proportionate to the evidence and does not overstate certainty. The only soft concern is that a ~97-point Elo gap between two promoted sides is unusual and rests on a computed snapshot not cross-verified externally, and away-defensive fragility partially undercuts the away-favorite lean — but these are acknowledged rather than hidden. No veto grounds exist; evidence quality and reasoning adequacy are sufficient for a CLEAR rating at moderate confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b1958928-925a-4176-9ae3-fa080961fbb2",
+    "run_id": "b1958928-925a-4176-9ae3-fa080961fbb2",
+    "model": "glm-5.2"
+  }
+}

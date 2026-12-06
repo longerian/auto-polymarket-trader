@@ -1,68 +1,68 @@
 {
-  "plan_sha256": "6d8cedadcb0d9469bab99c36888b2186b6915f431a996b97c3507b120c51e1e8",
+  "plan_sha256": "56654385f91010be2c8955c4042c3e569d5cdf101bd0b25e5cc5d7fc31158b0c",
   "expected_spawn_count": 12,
   "spawned_ok": 12,
   "spawn_results": [
     {
-      "case_id": "daily-20260920T000421Z-m005-t2-191fd3876896",
+      "case_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m005-t2-191fd3876896",
+      "case_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f",
+      "case_id": "daily-20260920T000421Z-m010-t2-fe26b848c698",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f",
+      "case_id": "daily-20260920T000421Z-m010-t2-fe26b848c698",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b",
+      "case_id": "daily-20260920T000421Z-m009-t2-9d423879d730",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b",
+      "case_id": "daily-20260920T000421Z-m009-t2-9d423879d730",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b",
+      "case_id": "daily-20260920T000421Z-m012-t2-49b763a2c071",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b",
+      "case_id": "daily-20260920T000421Z-m012-t2-49b763a2c071",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m016",
+      "case_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m016",
+      "case_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6",
       "judge_id": "judge-b",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m018",
+      "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490",
       "judge_id": "judge-a",
       "success": true
     },
     {
-      "case_id": "daily-20260920T000421Z-m018",
+      "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490",
       "judge_id": "judge-b",
       "success": true
     }
   ],
-  "written_at": "2026-12-04T13:30:58.682Z"
+  "written_at": "2026-12-05T13:32:05.928Z"
 }

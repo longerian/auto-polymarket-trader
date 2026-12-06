@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:a735da32ade53a2b852ccdf1fcd89e83c24a6e81a9bc3511670672425e488f2d",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "研究包结构与契约一致：5 条证据均绑定 market_id 4319509 场次（伯恩茅斯 vs 利物浦）、发布时间均早于 cutoff（2026-09-20T12:40Z）、无泄漏后视信息，market_consistency 声明为 aligned 且有赔率证据（evidence-3：31%/45% 与市场 0.32/0.43 相互印证）支持。核心推理链完整且可复核：利物浦伤停面干净（evidence-0，Anfield Index 与俱乐部官方口径一致）、伯恩茅斯伤缺 5 人且欧战远征少休两天（evidence-1，SI 主流媒体）、联赛近况对比（evidence-2，引官方积分榜可交叉）。排序 away > home > draw 与证据支持方向一致，自评 medium 恰当——明确列出平局风险与防守隐患的 contrary_case 与 limitations，未过度自信。无 veto 理由。扣分点：evidence-4（天气）无关实质判断且发布于 cutoff 前约4.5小时属例行核验；contrary_case 中提到的历史交锋数据（活力球场近5次输2场、8次21球）未作为结构化证据项呈现，属未溯源的对话式信息，故不给更高置信度。综合为 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:4941174d-21e4-4d8f-ab45-b0d862ef7609",
+    "run_id": "4941174d-21e4-4d8f-ab45-b0d862ef7609",
+    "model": "glm-5.2"
+  }
+}

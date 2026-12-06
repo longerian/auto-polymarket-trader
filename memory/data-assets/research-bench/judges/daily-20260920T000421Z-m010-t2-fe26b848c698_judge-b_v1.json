@@ -1,0 +1,23 @@
+{
+  "case_id": "daily-20260920T000421Z-m010-t2-fe26b848c698",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:91e8b3299bf93260ba009baa33733aa8874e2640e13cb615fb2df154722e049a",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research demonstrates solid methodology: six evidence items from credible, mainstream sports outlets (Mundo Deportivo, ABC, Sports Mole, Goal.com) with cross-source corroboration noted in reliability notes. Evidence is timely (all within T-26h of cutoff), balanced (three items supporting 'away', three supporting 'home'), and internally consistent. Reasoning is sound: the away-first ranking aligns with both Polymarket pricing (0.46) and independent bookmaker odds (~51% implied), while the medium confidence appropriately reflects derby volatility, material absences on both sides (Real missing Militão/Mendy/Rodrygo; Atlético missing Álvarez/Sorloth/Barrios), and thin margin between sides. Limitations are honestly disclosed (official lineups unconfirmed, reliance on media projections, weather non-substantive), and the contrary case is explicitly stated rather than ignored. Market consistency is labeled 'aligned', which the evidence supports. One minor note: evidence-0 describes Real's manager as Mourinho, which cannot be verified within the packet, but it does not undermine the core injury/squad claims that are cross-corroborated. No fabrication, no hindsight leakage, no unsupported leaps. Label CLEAR with reasonable confidence.",
+  "packet_digest_echo": "sha256:91e8b3299bf93260ba009baa33733aa8874e2640e13cb615fb2df154722e049a",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:7ceea991-f8ba-40ed-bd12-05d3579d89de",
+    "run_id": "7ceea991-f8ba-40ed-bd12-05d3579d89de",
+    "model": "glm-5.2"
+  }
+}

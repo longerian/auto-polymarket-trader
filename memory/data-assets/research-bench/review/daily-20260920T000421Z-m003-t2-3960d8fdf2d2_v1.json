@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.8,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-3"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T00:21:04.256790+00:00",
+      "final_label": "CLEAR",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-06",
+      "note": "Delegated (user authorized 2026-12-06 08:20). Both judges CLEAR 0.72/0.80; low_confidence only. Bournemouth vs Liverpool T-2 case: injury picture cross-checked vs club official, odds mutually corroborated, market-aligned ranking with genuine contrary case. No content defect."
+    }
+  }
+]

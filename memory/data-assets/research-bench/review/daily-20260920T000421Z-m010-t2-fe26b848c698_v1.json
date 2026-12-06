@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "daily-20260920T000421Z-m010-t2-fe26b848c698",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.55,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-4"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4",
+          "evidence-5"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T00:21:12.631611+00:00",
+      "final_label": "WATCH",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-06",
+      "note": "Delegated. Judge split WATCH 0.55 vs CLEAR 0.72. judge-a flags material concerns: evidence-0 contains a suspicious factual detail (Real Madrid coach misidentified), thin directional margin vs market, both sides with material absences, derby volatility. Factual-accuracy concern in a load-bearing evidence item justifies WATCH."
+    }
+  }
+]

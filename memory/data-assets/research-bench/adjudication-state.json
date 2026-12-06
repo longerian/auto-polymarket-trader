@@ -6511,5 +6511,77 @@
     "human_adjudication": "WATCH",
     "human_adjudicated_at": "2026-12-05T01:25:14.350846+00:00",
     "adjudication_note": "Delegated. Judge split CLEAR 0.62 vs WATCH 0.60. judge-b correctly flags: probability build rests on preview aggregation (feature_snapshot build_failed, no Elo), low-tier betting-preview outlets in mix, stale H2H, single-source injury report. Betis away-form reconstruction from secondary reporting. WATCH per weaker-side evidence-tier rationale.;longerian-discord-2026-12-05"
+  },
+  "daily-20260920T000421Z-m003-t2-3960d8fdf2d2_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:be83fd9675d1a5d6",
+    "template_version": "1",
+    "completed_at": "2026-12-05T14:15:42.961569+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-06T00:21:04.256790+00:00",
+    "adjudication_note": "Delegated (user authorized 2026-12-06 08:20). Both judges CLEAR 0.72/0.80; low_confidence only. Bournemouth vs Liverpool T-2 case: injury picture cross-checked vs club official, odds mutually corroborated, market-aligned ranking with genuine contrary case. No content defect.;longerian-discord-2026-12-06"
+  },
+  "daily-20260920T000421Z-m010-t2-fe26b848c698_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:f123f96231b63560",
+    "template_version": "1",
+    "completed_at": "2026-12-05T14:15:43.015433+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-12-06T00:21:12.631611+00:00",
+    "adjudication_note": "Delegated. Judge split WATCH 0.55 vs CLEAR 0.72. judge-a flags material concerns: evidence-0 contains a suspicious factual detail (Real Madrid coach misidentified), thin directional margin vs market, both sides with material absences, derby volatility. Factual-accuracy concern in a load-bearing evidence item justifies WATCH.;longerian-discord-2026-12-06"
+  },
+  "daily-20260920T000421Z-m009-t2-9d423879d730_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:7aff26eda766cdd2",
+    "template_version": "1",
+    "completed_at": "2026-12-05T14:15:43.022102+00:00"
+  },
+  "daily-20260920T000421Z-m012-t2-49b763a2c071_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:b83beb03a912bc04",
+    "template_version": "1",
+    "completed_at": "2026-12-05T14:15:43.028727+00:00",
+    "human_adjudication": "CLEAR",
+    "human_adjudicated_at": "2026-12-06T00:21:04.310447+00:00",
+    "adjudication_note": "Delegated. Both judges CLEAR 0.72/0.78; low_confidence only. Source-diverse (EN preview + German local beat + independent stats), lineup report same-morning, balanced reasoning. No content defect.;longerian-discord-2026-12-06"
+  },
+  "daily-20260920T000421Z-m013-t2-22b116b1e4c6_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 1,
+    "review_count": 0,
+    "error_count": 0,
+    "case_hash": "sha256:f5f2c86a090700e7",
+    "template_version": "1",
+    "completed_at": "2026-12-05T14:15:43.035629+00:00"
+  },
+  "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490_v1": {
+    "completed": true,
+    "all_succeeded": true,
+    "silver_count": 0,
+    "review_count": 1,
+    "error_count": 0,
+    "case_hash": "sha256:87833ad9a1e3a84b",
+    "template_version": "1",
+    "completed_at": "2026-12-05T14:15:43.042726+00:00",
+    "human_adjudication": "WATCH",
+    "human_adjudicated_at": "2026-12-06T00:21:12.693018+00:00",
+    "adjudication_note": "Delegated. Judge split CLEAR 0.65 vs WATCH 0.62. judge-b flags load-bearing sample fragility (3 top-flight matches per team) and stale Elo windows acknowledged in packet itself; Elversberg 16-match away conceding streak. Weaker-side rationale has substance — WATCH.;longerian-discord-2026-12-06"
   }
 }

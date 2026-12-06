@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260920T000421Z-m009-t2-9d423879d730",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:9eaae21735b2998d0bfa7e34f2c8c93e5c3469279c27de0d86f1c6f79567b014",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-4"
+  ],
+  "rationale": "The research is well-structured and honest about its own limits. Ranking (home > away > draw) is consistent with the cited ~52% implied market probability, and market_consistency is correctly flagged as aligned. Source quality is solid: MDR (public broadcaster, T-2 verified), kicker (leading German football outlet for lineups/injuries), and the official RBL press conference form a reliable primary ladder for the home-side case. Contrary signals (Leipzig's 5-0 form, Leverkusen's attacking absences in evidence-2 and evidence-3) are explicitly documented in contrary_case and limitations rather than suppressed — the known weaknesses (aggregator sources Oddschecker/Bleacher Nation) are corroborated by independent sources as noted. Limitations appropriately acknowledge the Maza game-time decision and depth-only nature of several absences. Confidence 'medium' is a reasonable calibration given the late-call risk. Material evidence for the home conclusion: Guiu injury + Leipzig's weak away record (evidence-0), Leverkusen's lineup stability with Doue replaced (evidence-1), and the official PK confirmation of Leipzig's away weakness under Demichelis (evidence-4). No fabrication, leakage, or hindsight indicators detected.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d3d22b4c-1334-403c-880b-a023e1b164c3",
+    "run_id": "d3d22b4c-1334-403c-880b-a023e1b164c3",
+    "model": "glm-5.2"
+  }
+}
