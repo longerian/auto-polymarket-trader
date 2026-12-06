@@ -52,7 +52,10 @@ acceptance matrix:
    ``trader/agents/routing.py`` module and its exports, then again
    (V3-04V2b) to recognize the own-package
    ``trader/agents/backends/openclaw_route.py`` module and its
-   exports — while
+   exports, then again (V3-09A1) to exempt exactly the root standalone
+   ``trader/decision_evidence.py`` module (V3-owned, importing the
+   frozen ``trader.agents.contracts.ArtifactRef``), with every
+   registered standalone name asserted to exist — while
    keeping every no-production-consumer check;
 7. validation itself runs in the phase workflow (focused, all-V3,
    characterization, smoke, Ruff, diff) and is recorded by Codex.
@@ -1968,6 +1971,13 @@ def test_boundary_cannot_be_evaded_by_root_package_from_imports() -> None:
 
 
 V3_PACKAGES = {"agents", "application", "compat", "domain", "jobs", "persistence"}
+# Root-level standalone V3 modules (V3-09A1): exact file names directly
+# under ``trader/`` that are V3-owned and may import the frozen
+# ``trader.agents.contracts`` values. Only these exact root-level names
+# leave the V2 scan — a same-named module nested deeper stays scanned —
+# and the scan asserts every registered name exists on disk, so a
+# rename or deletion cannot leave a silently widening exemption.
+V3_STANDALONE_MODULES = {"decision_evidence.py"}
 V2_COMPOSITION_ROOTS = {
     "cli.py",
     "operations.py",
@@ -1983,9 +1993,18 @@ def test_no_v2_production_module_imports_agents() -> None:
     scanned: set[str] = set()
     violations: list[str] = []
 
+    # Regression guard: every registered standalone V3 module must
+    # exist, so a stale registration cannot silently widen the skip.
+    for name in sorted(V3_STANDALONE_MODULES):
+        assert (trader_root / name).is_file(), name
+
     for path in sorted(trader_root.rglob("*.py")):
         relative = path.relative_to(trader_root).parts
         if relative[0] in V3_PACKAGES:
+            continue
+        # Narrow V3-09A1 skip: exact root-level standalone names only,
+        # never a same-named module nested deeper inside the package.
+        if len(relative) == 1 and relative[0] in V3_STANDALONE_MODULES:
             continue
         scanned.add("/".join(relative))
         package = ".".join(("trader",) + relative[:-1])
