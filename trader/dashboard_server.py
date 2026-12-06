@@ -988,6 +988,27 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 evolution.append(dict(row))
         except _sq.Error:
             evolution = []
+        # i603-v2: 最近一次 T-24/T-2 finalize 的 per-candidate blockers（工作流级错误可见性）
+        finalize_blockers = {}
+        try:
+            for row in conn.execute(
+                "SELECT output_json FROM workflow_stage_attempts WHERE stage IN ('t24_finalized','t2_finalized') AND completed_at > '2026-11-01' ORDER BY completed_at DESC LIMIT 40",
+            ).fetchall():
+                try:
+                    out = _json.loads(row["output_json"]) if row["output_json"] else {}
+                except (ValueError, TypeError):
+                    continue
+                plan = out.get("plan") or {}
+                for cand in plan.get("candidates") or []:
+                    if str(cand.get("market_id")) == market_id and cand.get("blockers"):
+                        finalize_blockers.setdefault("t24" if out.get("operation") == "finalize_t24" else "t2", {
+                            "blockers": [str(b) for b in cand.get("blockers") or []],
+                            "decision": cand.get("decision"),
+                            "research_status": cand.get("research_status"),
+                        })
+        except _sq.Error:
+            finalize_blockers = {}
+        payload["finalize_blockers"] = finalize_blockers
         payload["evolution"] = evolution
         return (HTTPStatus.OK, payload)
 

@@ -3517,7 +3517,7 @@ function _lifecycleStageState(data, stageKey) {
     case 'scan':
       return { state: 'done', at: data.market && (data.market.starts_at ? null : null), detail: (data.market && data.market.event_id) || '—' };
     case 't24':
-      return res.T24 ? { state: 'done', at: res.T24.researched_at, detail: _confidenceText(res.T24.confidence) } : { state: 'skipped', detail: '无 T-24 研究落库记录' };
+      return res.T24 ? { state: 'done', at: res.T24.researched_at, detail: _confidenceText(res.T24.confidence) } : (data.finalize_blockers && data.finalize_blockers.t24 ? { state: 'skipped', detail: (data.finalize_blockers.t24.blockers || []).slice(0, 2).join('; ') } : { state: 'skipped', detail: '无 T-24 研究落库记录' });
     case 't2':
       return res.T2 ? { state: 'done', at: res.T2.researched_at, detail: _confidenceText(res.T2.confidence) } : (res.T24 ? { state: 'skipped', detail: '无 T-2 复核记录' } : { state: 'none' });
     case 'decision': {
@@ -3603,6 +3603,20 @@ function _lifecycleStageDetails(data) {
       (data.strategies || []).map(x => ({ sid: String(x.strategy_id).slice(-16), ph: x.decision_phase || '—', mode: x.mode || '—', base: x.is_baseline ? '是' : '否', dec: x.decision || ((x.side || '—') + ' @ ' + (x.limit_price ?? '—') + (x.excluded_outcome ? ' 排除 ' + x.excluded_outcome : '')), at: beijingTime(x.created_at) })),
       '策略臂表')));
   }
+  // i603-v2: 最近一次 finalize 的工作流级 blockers（错误可见性）
+  if (data.finalize_blockers && (data.finalize_blockers.t24 || data.finalize_blockers.t2)) {
+    const rows = Object.entries(data.finalize_blockers).map(([k, v]) => ({
+      phase: k.toUpperCase(),
+      status: v.research_status || '—',
+      decision: v.decision || '—',
+      blockers: (v.blockers || []).join('； ') || '—',
+    }));
+    panels.push(mk('finalize', '最近 finalize 结果（工作流级错误）', dataTable(
+      [{ label: '阶段', key: 'phase' }, { label: '研究状态', key: 'status' }, { label: '决策', key: 'decision' }, { label: '阻断原因', key: 'blockers' }],
+      rows,
+      'finalize blockers 表')));
+  }
+
   if ((data.orders || []).length) {
     panels.push(mk('orders', '订单（模拟/真实）', dataTable(
       [{ label: '订单', key: 'oid' }, { label: '类型', key: 'kind' }, { label: '方向', key: 'side' }, { label: '价格', key: 'px' }, { label: '数量', key: 'sz' }, { label: '状态', key: 'st' }, { label: '时间', key: 'at' }],
