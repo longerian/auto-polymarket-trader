@@ -1721,11 +1721,73 @@ def _finalize_candidate(
             # write-boundary check applies to legacy v1 re-entry too.
             research = load_research(research_path, candidate.market_id)
         except (OSError, ValueError) as exc:
-            return _invalid_research_decision(
-                candidate,
-                match,
-                f"research invalid: {type(exc).__name__}",
-            )
+            # Issue #650: the v2 (market-blind) research contract is the
+            # SHARED write-side format of T-24 delegation — it outlived
+            # the v2 challenger retirement (#415), so a v2-shaped file
+            # on the v1-only finalize path (v2_sampling_enabled=False)
+            # is a PERSISTENCE break, not invalid research. Detect the
+            # v2 shape (same probe as the v2_enabled branch) and
+            # recover via the deterministic Market Join projection
+            # (load_research_v2 + derive_v1_research) — read-side
+            # compatibility ONLY: no new v2 paper decisions are sampled
+            # and the #415 retirement ruling is untouched.
+            payload = None
+            try:
+                payload = json.loads(research_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                pass
+            if isinstance(payload, dict) and (
+                "forecast_probabilities" in payload
+                or payload.get("schema_version") == 2
+            ):
+                from trader.research_v2 import (
+                    ResearchV2Error,
+                    derive_v1_research,
+                    load_research_v2,
+                )
+
+                try:
+                    research_v2 = load_research_v2(
+                        research_path, candidate.market_id
+                    )
+                except (OSError, ValueError, ResearchV2Error) as v2_exc:
+                    return _invalid_research_decision(
+                        candidate,
+                        match,
+                        f"v2 research invalid: {type(v2_exc).__name__}",
+                    )
+                # Same frozen-snapshot contract as the v2_enabled
+                # branch: the v1-compatible projection needs the
+                # persisted market snapshot for the deterministic
+                # Market Join. On the v2-disabled path no frozen
+                # checkpoint exists (it is a dual-paper artifact), so
+                # the snapshot is resolved by identity from storage:
+                # the run already passed prepare (which persisted its
+                # scan snapshot), and market_snapshots is append-only
+                # write-once — the id is recorded on the strategy row
+                # for lineage, same as the v2 branch.
+                snapshot_for_join = frozen_snapshot
+                if snapshot_for_join is None:
+                    try:
+                        snapshot_for_join = (
+                            storage.latest_market_snapshot(
+                                candidate.market_id
+                            )
+                        )
+                    except LookupError:
+                        return _invalid_research_decision(
+                            candidate,
+                            match,
+                            "no saved market snapshot for the market join",
+                        )
+                _, _, market = snapshot_for_join
+                research = derive_v1_research(research_v2, market)
+            else:
+                return _invalid_research_decision(
+                    candidate,
+                    match,
+                    f"research invalid: {type(exc).__name__}",
+                )
     if research.market_id != candidate.market_id:
         return _invalid_research_decision(
             candidate,

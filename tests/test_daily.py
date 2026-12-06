@@ -865,6 +865,79 @@ def test_finalize_saves_and_recommends_bounded_loss_strategy(
     assert "No order or cancellation was sent" in markdown
 
 
+def test_finalize_v2_shaped_research_persists_after_v2_retirement(
+    tmp_path, storage
+):
+    """Issue #650 regression: a v2 (market-blind) T-24 delegation artifact
+    on the v1-only finalize path (v2 challenger retired,
+    v2_sampling_enabled=False) must still load + persist. The v1 fallback
+    probes the v2 shape and recovers via load_research_v2 +
+    derive_v1_research (deterministic Market Join against the persisted
+    market snapshot) — research_runs gets its T24 row instead of the
+    pre-fix ResearchError dead end."""
+    from trader.models import StrategyLifecycle
+    from trader import strategy_versions
+
+    assert (
+        strategy_versions.EDGE_SIZED_V2_DEFINITION.lifecycle
+        is StrategyLifecycle.RETIRED
+    )  # #415 production SSOT — the fix must not depend on re-activation
+    prepared = _prepare_one(tmp_path, storage)
+    _write_research_v2(prepared.research_dir / "m001.json", "m1")
+
+    result = finalize_daily_run(
+        storage=storage,
+        config=_config(),
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        now=NOW,
+        preflight_strategy=lambda strategy_id, now: _preflight_report(
+            strategy_id, ready=True
+        ),
+    )
+    decision = result.plan.candidates[0]
+    assert decision.research_status == "accepted"
+    assert decision.research is not None
+    assert decision.research.ranking[0] == "home"
+    rows = storage.conn.execute(
+        "SELECT phase FROM research_runs ORDER BY created_at"
+    ).fetchall()
+    assert [r["phase"] for r in rows] == ["T24"]
+    assert storage.scalar("SELECT COUNT(*) FROM strategies") >= 1
+
+
+def test_finalize_v2_shaped_research_without_snapshot_fails_closed(
+    tmp_path, storage
+):
+    """Issue #650 boundary: the Market Join needs a persisted market
+    snapshot; with none in storage the v2-shaped recovery fails closed
+    with an explicit blocker (same semantics as the v2_enabled branch),
+    never a crash and never a silently-skip row."""
+    prepared = _prepare_one(tmp_path, storage)
+    _write_research_v2(prepared.research_dir / "m001.json", "m1")
+    # No snapshot row for m1: wipe every persisted snapshot so the
+    # lazy Market Join resolution hits the fail-closed branch.
+    storage.conn.execute("DELETE FROM market_snapshots")
+    storage.conn.commit()
+
+    result = finalize_daily_run(
+        storage=storage,
+        config=_config(),
+        runs_dir=tmp_path / "runs",
+        run_id=prepared.run_id,
+        now=NOW,
+        preflight_strategy=lambda strategy_id, now: _preflight_report(
+            strategy_id, ready=True
+        ),
+    )
+    decision = result.plan.candidates[0]
+    assert decision.research_status == "invalid"
+    assert any(
+        "no saved market snapshot" in blocker
+        for blocker in decision.blockers
+    )
+    assert storage.scalar("SELECT COUNT(*) FROM research_runs") == 0
+
 def test_finalize_generates_live_and_shadow_but_recommends_only_live(
     tmp_path, storage
 ) -> None:
@@ -1492,6 +1565,40 @@ def _write_research(path, market_id, *, ranking=None):
         encoding="utf-8",
     )
 
+
+def _write_research_v2(path, market_id, *, forecast=None):
+    """Issue #650 fixture: a v2 (market-blind) T-24 delegation
+    artifact — forecast_probabilities, no ranking/market_consistency."""
+    path.write_text(
+        json.dumps(
+            {
+                "market_id": market_id,
+                "researched_at": NOW.isoformat().replace("+00:00", "Z"),
+                "forecast_probabilities": forecast
+                or {"home": "0.75", "draw": "0.15", "away": "0.10"},
+                "confidence": "medium",
+                "evidence": [
+                    {
+                        "claim": "The home side has the stronger current profile.",
+                        "source_url": "https://example.com/team-news",
+                        "source_name": "Example Team News",
+                        "published_at": NOW.isoformat().replace("+00:00", "Z"),
+                    },
+                    {
+                        "claim": "The away side has a shorter recovery window.",
+                        "source_url": "https://example.org/schedule",
+                        "source_name": "Example Schedule",
+                        "published_at": NOW.isoformat().replace("+00:00", "Z"),
+                    },
+                ],
+                "veto_reasons": [],
+                "limitations": [],
+                "contrary_case": "Away transitions remain the main threat.",
+                "summary": "Home or draw is preferred.",
+            }
+        ),
+        encoding="utf-8",
+    )
 
 def _config() -> AppConfig:
     return AppConfig.model_validate(
