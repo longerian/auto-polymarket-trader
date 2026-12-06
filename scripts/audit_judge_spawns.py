@@ -31,6 +31,11 @@ Inputs shape: same collected-outputs list consumed by finalize_dual_judge
 from __future__ import annotations
 
 import argparse
+import json as _json
+import os
+import shutil
+import sqlite3
+import tempfile
 import json
 import re
 import sys
@@ -133,6 +138,57 @@ def _find_trajectory(agents_root: Path, session_key: str) -> Path | None:
     return None
 
 
+def _find_trajectory_sqlite(agents_root, session_key):
+    """2026-12-06: OpenClaw >= 2026.11.12 stores subagent trajectories in the
+    agent database (agent/openclaw-agent.sqlite), not the sessions dir. The
+    file-system scan misses them. This fallback reads a private copy of the
+    agent DB and returns raw trajectory event dicts, or None."""
+    m = re.match(r"agent:([^:]+):subagent:", session_key)
+    if not m:
+        return None
+    db = agents_root / m.group(1) / "agent" / "openclaw-agent.sqlite"
+    if not db.is_file():
+        return None
+    tmp = None
+    try:
+        fd, tmp = tempfile.mkstemp(suffix=".sqlite")
+        os.close(fd)
+        shutil.copyfile(db, tmp)
+        for suffix in ("-wal", "-shm"):
+            side = Path(str(db) + suffix)
+            if side.is_file():
+                shutil.copyfile(side, tmp + suffix)
+        con = sqlite3.connect("file:" + tmp + "?mode=ro", uri=True)
+        row = con.execute(
+            "select current_session_id from session_nodes where session_key = ?",
+            (session_key,),
+        ).fetchone()
+        if not row:
+            con.close()
+            return None
+        session_id = row[0]
+        # 2026-12-06: middle events are brotli-compressed (event_codec=br,
+        # event_json NULL); audit-relevant started/ended rows are uncompressed.
+        events = []
+        for r in con.execute(
+                "select seq, event_json from trajectory_runtime_events"
+                " where session_id = ? and event_json is not null"
+                " order by seq",
+                (session_id,),
+        ):
+            try:
+                events.append(_json.loads(r[1]))
+            except Exception:
+                continue
+        con.close()
+        return events or None
+    except Exception:
+        return None
+    finally:
+        if tmp and os.path.exists(tmp):
+            os.unlink(tmp)
+
+
 def audit_session(
     agents_root: Path,
     session_key: str,
@@ -150,7 +206,12 @@ def audit_session(
             ],
         }
     trajectory = _find_trajectory(agents_root, session_key)
+    events = None
     if trajectory is None:
+        # 2026-12-06 fallback: OpenClaw >= 2026.11.12 stores subagent
+        # trajectories in the agent sqlite DB; scan there before failing.
+        events = _find_trajectory_sqlite(agents_root, session_key)
+    if trajectory is None and events is None:
         return {
             "session_key": session_key,
             "ok": False,
@@ -162,35 +223,39 @@ def audit_session(
     started = False
     ended = False
     message_texts: list[str] = []
-    with trajectory.open(encoding="utf-8") as fh:
-        for line in fh:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                event = json.loads(line)
-            except json.JSONDecodeError:
-                violations.append("SESSION_LOG_UNPARSEABLE_LINE: trajectory has corrupt lines")
-                continue
-            etype = str(event.get("type", ""))
-            if etype == "session.started":
-                started = True
-            if etype == "session.ended":
-                ended = True
-                status = str((event.get("data") or {}).get("status", ""))
-                if status and status not in ("success", "completed"):
-                    violations.append(
-                        f"SESSION_ENDED_ABNORMAL: status={status!r}"
-                    )
-            data = event.get("data") or {}
-            message_texts.extend(_extract_event_texts(event))
-            targets = list(data.get("messagingToolSentTargets") or [])
-            media = list(data.get("messagingToolSentMediaUrls") or [])
-            if targets or media:
+    if events is not None:
+        event_iter = [json.dumps(e) for e in events]
+    else:
+        with trajectory.open(encoding="utf-8") as fh:
+            event_iter = list(fh)
+    for line in event_iter:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            violations.append("SESSION_LOG_UNPARSEABLE_LINE: trajectory has corrupt lines")
+            continue
+        etype = str(event.get("type", ""))
+        if etype == "session.started":
+            started = True
+        if etype == "session.ended":
+            ended = True
+            status = str((event.get("data") or {}).get("status", ""))
+            if status and status not in ("success", "completed"):
                 violations.append(
-                    "CHANNEL_DELIVERY_DETECTED: judge session sent a message "
-                    f"to targets={targets} media={media}"
+                    f"SESSION_ENDED_ABNORMAL: status={status!r}"
                 )
+        data = event.get("data") or {}
+        message_texts.extend(_extract_event_texts(event))
+        targets = list(data.get("messagingToolSentTargets") or [])
+        media = list(data.get("messagingToolSentMediaUrls") or [])
+        if targets or media:
+            violations.append(
+                "CHANNEL_DELIVERY_DETECTED: judge session sent a message "
+                f"to targets={targets} media={media}"
+            )
 
     if not started:
         violations.append("SESSION_START_EVENT_MISSING")

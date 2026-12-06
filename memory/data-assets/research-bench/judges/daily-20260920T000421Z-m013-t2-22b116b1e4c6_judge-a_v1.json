@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:e986d86dc15522f12a2ea2dc7180754760a15173f4bfacbfcbad5b5de0c313fd",
+  "label": "CLEAR",
+  "confidence": 0.82,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6"
+  ],
+  "rationale": "材料质量与推理链充分支持 CLEAR。核心依据：(1) H2H 证据有双源交叉验证——Sports Mole 与 Sofascore 独立确认近5次交锋不败与10次客场不败记录，教练 H2H 无记录这一必查项已显式检索并披露，避免伪信号；(2) 关键负面因素已纳入——evidence-4（MEN 发布会逐字记录，曼联自身4分低迷开局、主帅压力）与 evidence-3（富勒姆0-0逼平利物浦的防守韧性）作为 contrary 方证据被诚实地呈现，且结论主动将置信度压至 medium，体现了合理的自我校准而非单边论证；(3) T-2 新鲜度合规——伤停（evidence-5，09:30 更新）与预测首发（evidence-6，多源一致）均在截止前发布，占优判断（H2H+球员回归 Cunha/B费+硬实力差距 vs 富勒姆新帅4轮不胜且主场未胜）有充分材料支撑。局限项如实披露（官方名单未出、教练 H2H 无记录、曼联状态限制置信度）。排序 away > home > draw 与市场隐含排序一致，market_consistency 为 aligned，无 veto 理由。evidence-7（天气无实质影响）为已核查的排除项，不构成核心支撑材料。唯一保留：H2H 历史记录作为主要支撑项在足球预测中的边际信息有限，且富勒姆主场平局韧性（evidence-3）未被充分量化到概率权衡中，故非满分置信度，但整体证据-推理-结论一致性良好，判 CLEAR。",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b8fa33aa-3822-44b7-af43-90153f2a1c64",
+    "run_id": "b8fa33aa-3822-44b7-af43-90153f2a1c64",
+    "model": "glm-5.2"
+  }
+}

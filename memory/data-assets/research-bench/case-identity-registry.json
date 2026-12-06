@@ -1973,6 +1973,81 @@
     "judged": false,
     "market_id": "4319528"
   },
+  "daily-20260920T000421Z-m014|4312333|2026-09-20T14:24:00+00:00": {
+    "case": {
+      "case_hash": "sha256:aac8cf5cbdcf1271",
+      "case_id": "daily-20260920T000421Z-m014-t2-2331231fcb6e",
+      "confidence": "medium",
+      "contrary_case": "Atalanta 近 8 次 Serie A 做客都灵保持不败（2胜6平），尤文上次联赛主场击败 Atalanta 还在 2018 年；且尤文联赛开局 W2 D1 L1 并不强势（3-2 负 Sassuolo），伤病满营下防线重组（Kelly/Lucumì 新中卫组合）尚在磨合",
+      "created_at": "2026-09-20T14:18:00.748438Z",
+      "cutoff_at": "2026-09-20T14:24:00+00:00",
+      "evidence": [
+        {
+          "claim": "Juventus 缺阵名单长但均非新伤：Locatelli（膝，或长期）、Thuram（膝）、Cabal（腘绳肌）、Boga（腘绳肌）、Yildiz（脚部骨折）、Ekhator、Milik；无停赛。T-2 刷新无新增减员，Spalletti 已征召青年队 Pagnucco/Radu/Makiobo 补位",
+          "published_at": "2026-09-20T08:00:00Z",
+          "reliability_note": "意大利本地主流媒体赛前7小时更新的伤病/停赛汇总",
+          "source_name": "Virgilio Sport",
+          "source_url": "https://sport.virgilio.it/juventus-atalanta-probabili-formazioni-indisponibili-arbitro-statistiche-972427",
+          "supports": "home"
+        },
+        {
+          "claim": "Atalanta 赛前一天临场伤退主力中卫 Kossounou（训练受伤），Kristensen 将顶替首发搭档 Scalvini（Hien 亦缺阵），防线进一步削弱",
+          "published_at": "2026-09-19T18:00:00Z",
+          "reliability_note": "意大利都灵本地体育报，引述 Atalanta 官方公告，T-2 必查项（临近开赛伤退）命中",
+          "source_name": "Tuttosport",
+          "source_url": "https://www.tuttosport.com/news/calcio/serie-a/atalanta/2026/09/19-151335709/atalanta_un_titolare_ko_in_extremis_contro_la_juve_le_due_possibili_alternative",
+          "supports": "home"
+        },
+        {
+          "claim": "尤文周中欧联 5-0 大胜 NEC 后轮换主力全部回归（Vicario、Bremer、Conceicao 复归首发），联赛 W2 D1 L1；Atalanta 连败 Roma、Cagliari 两轮丢 6 分，Sarri 任内首次三连败风险，且本赛季客场仅 2 平 2 负（W2 D0 L2 客场）",
+          "published_at": "2026-09-20T08:00:00Z",
+          "reliability_note": "多源聚合预览（WhoScored/cultofcalcio 同口径），近况数据可交叉验证",
+          "source_name": "Yahoo Sports (Serie A preview)",
+          "source_url": "https://sports.yahoo.com/articles/serie-preview-juventus-vs-atalanta-050000896.html",
+          "supports": "home"
+        },
+        {
+          "claim": "Gazzetta 官方概率阵（20日12:45 更新）：Juventus 3-4-2-1（Vicario; Kalulu, Bremer, Lucumì; Celic, Koopmeiners/Douglas Luiz, McKennie; Conceicao, N.Gonzalez; Kolo Muani），Atalanta 4-3-3（Carnesecchi; Bellanova, Kossounou替身Kristensen, Scalvini, Kolasinac; Kessie, Samardzic, Ederson; De Ketelaere, Scamacca, Rowe）；Gaetano 解禁回归",
+          "published_at": "2026-09-20T10:45:00Z",
+          "reliability_note": "意大利权威体育日报，开赛日当日更新的 probabile formazione",
+          "source_name": "La Gazzetta dello Sport",
+          "source_url": "https://www.gazzetta.it/Calcio/prob_form/juventus-atalanta/2638165",
+          "supports": "home"
+        },
+        {
+          "claim": "市场与博彩定价一致偏向主队：ESPN/Bet365 尤文 ML 约 1.70-1.71（隐含 ~56-57%），平局 +285~+290，客胜 +370；无天气或旅行方面的实质性异常（同国主客场，无长途旅行）",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "主流赔率聚合，与 tips.gg 隐含概率口径一致",
+          "source_name": "ESPN Odds",
+          "source_url": "https://www.espn.com/soccer/odds/_/gameId/401874757",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m014-t2-2331231fcb6e",
+      "limitations": [
+        "尤文伤停名单极长（6-9 名一线队员缺阵），中场深度受损，若比赛被拖入末段（Atalanta 近年被迫对攻时常后程发力）存在变数",
+        "missing-signals 登记表无 Serie A 同联赛命中条目；EPL「近况被淹没」「欧战夹击体能」教训已纳入：尤文周中欧战轮换后主力回归，体能/轮换折扣有限"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4312333",
+      "phase": "T2",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-09-20T14:24:00Z",
+      "status": "PENDING",
+      "summary": "尤文主场作战、周中欧战 5-0 提振且主力轮换后复归，Atalanta 两连败且临场折损主力中卫 Kossounou，市场一致给主队约 56% 隐含胜率。排名 home > draw > away 与市场一致；因尤文伤停规模及 Atalanta 在都灵的历史韧性，置信度取 medium 而非 high。",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:aac8cf5cbdcf1271",
+    "case_id": "daily-20260920T000421Z-m014-t2-2331231fcb6e",
+    "cutoff_at": "2026-09-20T14:24:00+00:00",
+    "judged": false,
+    "market_id": "4312333"
+  },
   "daily-20260920T000421Z-m015|4323357|2026-09-20T12:13:54+00:00": {
     "case": {
       "case_hash": "sha256:5bd011d75e14f7fb",
@@ -2175,6 +2250,81 @@
     "judged": false,
     "market_id": "4323350"
   },
+  "daily-20260920T000421Z-m017|4319505|2026-09-20T15:35:00+00:00": {
+    "case": {
+      "case_hash": "sha256:aa94490374bde810",
+      "case_id": "daily-20260920T000421Z-m017-t2-6024c770853e",
+      "confidence": "medium",
+      "contrary_case": "Hoffenheim lost 2-0 away to OFI Crete in the Europa League on Thursday (midweek travel/fatigue), have not kept an away clean sheet since February, and Paderborn's home crowd plus 33 shots of underlying creativity mean a first goal could flip a tight, low-scoring game; Paderborn missing scorers keeps their ceiling low but draw risk is real (draw priced ~0.22).",
+      "created_at": "2026-09-20T15:30:52.216163Z",
+      "cutoff_at": "2026-09-20T15:35:00+00:00",
+      "evidence": [
+        {
+          "claim": "Paderborn have taken 1 point from 3 Bundesliga games and are the only side yet to score this season (33 attempts, 0 goals), sitting 16th",
+          "published_at": "2026-09-18T12:00:00Z",
+          "reliability_note": "established UK preview outlet with squad news; consistent with multiple independent previews",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-hoffenheim-prediction-team-news-lineups_605458.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Paderborn coach Ralf Kettemann must do without several injured regulars (Awortwie-Grant and Gayret out, Gayret with ACL tear; Eickel still in reconditioning)",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "German-language football portal citing concrete injury statuses two days before kickoff",
+          "source_name": "absolut Fussball",
+          "source_url": "https://www.absolutfussball.com/deutschland/1-bundesliga/sc-paderborn-gegen-tsg-hoffenheim-live-im-tv-und-stream-hier-sehen-sie-die-bundesliga-94499406.html",
+          "supports": "away"
+        },
+        {
+          "claim": "Hoffenheim are unbeaten across all six previous top-flight meetings with Paderborn, including 1-1 at the same ground in 2019/20",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "Bundesliga-focused outlet with verifiable H2H record",
+          "source_name": "Bulinews",
+          "source_url": "https://bulinews.com/paderborn-tsg-hoffenheim-preview-hosts-search-for-first-bundesliga-goal",
+          "supports": "away"
+        },
+        {
+          "claim": "Hoffenheim (13th) come off a positive domestic run and are priced around 4/6 for an away win; previews converge on a Hoffenheim victory with under 2.5 goals",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": "independent betting preview corroborating market direction; used only as corroboration, not sole evidence",
+          "source_name": "Football Whispers",
+          "source_url": "https://footballwhispers.com/blog/paderborn-vs-hoffenheim-prediction-20-09-2026/",
+          "supports": "away"
+        },
+        {
+          "claim": "Paderborn at home are given a fighting chance by previews, and Hoffenheim have not kept a league clean sheet away since February",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "mainstream preview noting home underdog case; counterweight evidence",
+          "source_name": "Sportskeeda",
+          "source_url": "https://www.sportskeeda.com/football/paderborn-vs-hoffenheim-prediction-betting-tips-september-20th-2026",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20260920T000421Z-m017-t2-6024c770853e",
+      "limitations": [
+        "Hoffenheim's exact starting XI not officially confirmed ~2h pre-kickoff; predicted lineups (e.g. Kramaric, Stach, Bulter core) from secondary outlets",
+        "no dedicated weather report found; late-September Paderborn evening kick-off shows no material weather signal reported in previews"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4319505",
+      "phase": "T2",
+      "ranking": [
+        "away",
+        "draw",
+        "home"
+      ],
+      "researched_at": "2026-09-20T15:35:00Z",
+      "status": "PENDING",
+      "summary": "Newly promoted Paderborn are winless and goalless after three rounds (16th, 1 pt, 0 goals from 33 attempts) and miss several injured regulars (Awortwie-Grant, Gayret ACL, Eickel), while Hoffenheim sit 13th, are unbeaten in all six previous top-flight H2H meetings, and every major preview (Sports Mole, Sportskeeda, Football Whispers, WhoScored) converges on an away win, matching the market's away ~0.57 favorite. Hoffenheim's Thursday Europa League trip adds fatigue risk and they lack away clean sheets, so the margin is not overwhelming — medium confidence, ranking away > draw > home, consistent with market.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:aa94490374bde810",
+    "case_id": "daily-20260920T000421Z-m017-t2-6024c770853e",
+    "cutoff_at": "2026-09-20T15:35:00+00:00",
+    "judged": false,
+    "market_id": "4319505"
+  },
   "daily-20260920T000421Z-m018|4319506|2026-09-20T00:09:28+00:00": {
     "case": {
       "case_hash": "sha256:5b9ab8e297c969e2",
@@ -2361,6 +2511,369 @@
     "judged": false,
     "market_id": "4312337"
   },
+  "daily-20261008T000405Z-m001|4970385|2026-10-08T00:18:46+00:00": {
+    "case": {
+      "case_hash": "sha256:435a5c444f1279a5",
+      "case_id": "daily-20261008T000405Z-m001",
+      "confidence": "medium",
+      "contrary_case": "Dortmund's perfect start masks a defensive crisis: six first-team absences (Ryerson, Schlotterbeck, Mane, Lerma, Konstantelias, Can) plus a doubtful Karetsas leave a makeshift back line that has already conceded in high-scoring wins (e.g. 4-3 vs Bremen last season). Bremen arrive in decent form (7 pts from 4, 3-2 winners over Augsburg) with attacking players suited to exploiting space on the counter; with Dortmund likely dominating possession at home, an upset or a high-scoring draw is a live outcome, especially given Dortmund's UCL fixture congestion.",
+      "created_at": "2026-10-08T00:19:11.205234Z",
+      "cutoff_at": "2026-10-08T00:18:46.644256+00:00",
+      "evidence": [
+        {
+          "claim": "As of 7 Oct 2026, Borussia Dortmund sit 1st in the Bundesliga with a perfect 12 points from 4 games, while Werder Bremen are 8th with 7 points from 4",
+          "published_at": "2026-10-07T12:00:00Z",
+          "reliability_note": null,
+          "source_name": "Tips.GG",
+          "source_url": "https://tips.gg/article/borussia-dortmund-vs-sv-werder-bremen-head-to-head-09-10-2026/",
+          "supports": "home"
+        },
+        {
+          "claim": "Head-to-head history strongly favors Dortmund: 21 wins to Bremen's 5 with 7 draws (33-meeting sample per FotMob); the most recent meeting ended Borussia Dortmund 4-3 Werder Bremen and a 2025/26 fixture ended Dortmund 3-0",
+          "published_at": "2026-10-07T00:00:00Z",
+          "reliability_note": null,
+          "source_name": "FotMob",
+          "source_url": "https://www.fotmob.com/matches/werder-bremen-vs-borussia-dortmund/2tqnt6",
+          "supports": "home"
+        },
+        {
+          "claim": "Dortmund are unbeaten in 11 consecutive home league games, while Werder Bremen are winless in their last 6 away league games",
+          "published_at": "2026-10-07T00:00:00Z",
+          "reliability_note": null,
+          "source_name": "WhoScored",
+          "source_url": "https://www.whoscored.com/matches/1910797/show/germany-bundesliga-2025-2026-borussia-dortmund-werder-bremen",
+          "supports": "home"
+        },
+        {
+          "claim": "Dortmund have six players unavailable through injury (Julian Ryerson, Nico Schlotterbeck, Filippo Mane, Justin Lerma, Giannis Konstantelias, Emre Can), thinning defensive options",
+          "published_at": "2026-10-07T00:00:00Z",
+          "reliability_note": null,
+          "source_name": "FotMob",
+          "source_url": "https://www.fotmob.com/matches/werder-bremen-vs-borussia-dortmund/2tqnt6#3903723",
+          "supports": "away"
+        },
+        {
+          "claim": "Dortmund's Karetsas is doubtful with illness, and Bremen lose Salim Musah to injury for the trip to Signal Iduna Park, though captain Marco Friedl should be fit despite a knock against Augsburg",
+          "published_at": "2026-10-07T00:00:00Z",
+          "reliability_note": null,
+          "source_name": "WhoScored (preview)",
+          "source_url": "https://www.whoscored.com/matches/1995449/preview/germany-bundesliga-2026-2027-borussia-dortmund-werder-bremen",
+          "supports": "away"
+        },
+        {
+          "claim": "Bremen's recent league form is solid (7 points from 4, including a 3-2 win over Augsburg), and preview analysis expects them dangerous on the counter-attack",
+          "published_at": "2026-10-07T00:00:00Z",
+          "reliability_note": null,
+          "source_name": "Vavel",
+          "source_url": "https://www.vavel.com/en-us/data/werder-bremen/results",
+          "supports": "away"
+        }
+      ],
+      "id": "daily-20261008T000405Z-m001",
+      "limitations": [
+        "Dortmund carry a heavy injury list in defence and midfield (Ryerson, Schlotterbeck, Mane, Lerma, Konstantelias, Can), with Karetsas doubtful due to illness; squad depth impact hard to quantify",
+        "Both teams have played only 4 league matches this season; small-sample form signals are noisy",
+        "Detailed xG and expected-lineup data were not retrievable (primary preview sources blocked)"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "4970385",
+      "phase": "T24",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-10-08T00:18:46.644256Z",
+      "status": "PENDING",
+      "summary": "League leaders Dortmund (12/12) host 8th-placed Bremen (7 pts) at Signal Iduna Park with dominant H2H (21W-7D-5L), an 11-game home unbeaten run, and Bremen winless in 6 away league games — all pointing to a strong home favorite (~0.60). However, Dortmund's six-man injury list and Karetsas's illness, plus Bremen's respectable early-season form and counter-attacking threat, temper the edge and raise draw/upside-away probability to ~0.22/~0.18. Medium confidence: strong base-rate evidence for home win, but defensive absences introduce genuine variance.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:435a5c444f1279a5",
+    "case_id": "daily-20261008T000405Z-m001",
+    "cutoff_at": "2026-10-08T00:18:46.644256+00:00",
+    "judged": false,
+    "market_id": "4970385"
+  },
+  "daily-20261009T000502Z-m006|5009006|2026-10-09T00:11:42+00:00": {
+    "case": {
+      "case_hash": "sha256:cac77092ee7ff36e",
+      "case_id": "daily-20261009T000502Z-m006",
+      "confidence": "medium",
+      "contrary_case": "Hamburger SV could plausibly upset or draw. Both teams sit on 3 points after four matchdays, and Hoffenheim have lost four of their last five games while conceding in five straight matches without a single clean sheet. HSV's only win came last week (2-1 vs Köln), which may signal a tactical adjustment under Merlin Polzin. If Hoffenheim's defensive line continues to leak — and with Albian Hajdari a doubt — HSV's direct attacking pair (Glatzel/Königsdörffer) could exploit transitions. Historical H2H is balanced (9 wins each, 4 draws in 22 meetings), and HSV's 2025-26 squad has more top-flight experience than their early results suggest. A low-scoring draw (1-1) or a narrow 1-0 HSV win is not out of the question.",
+      "created_at": "2026-10-09T00:16:42.696819Z",
+      "cutoff_at": "2026-10-09T00:11:42.285898+00:00",
+      "evidence": [
+        {
+          "claim": "Hoffenheim are favorites to win at home against Hamburger SV on October 10, 2026, with multiple prediction models converging on a home win.",
+          "published_at": "2026-10-06T00:00:00Z",
+          "reliability_note": "Monte Carlo simulation (100,000 runs): Hoffenheim 65.5%, draw 19.5%, HSV 15%; most likely score 2-1; xG 2.45-1.12.",
+          "source_name": "OddAlerts",
+          "source_url": "https://www.oddalerts.com/simulations/tsg-hoffenheim-vs-hamburger-sv-prediction/420679178",
+          "supports": "home"
+        },
+        {
+          "claim": "Hoffenheim have won the last two head-to-head meetings against HSV, including a 4-1 home victory in December 2025 and a 2-1 away win in April 2026.",
+          "published_at": "2025-12-13T00:00:00Z",
+          "reliability_note": "Official match result: Hoffenheim 4-1 HSV, Dec 13 2025. Prior meeting Apr 25 2026 ended HSV 1-2 Hoffenheim (BBC Sport).",
+          "source_name": "ESPN",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/746839/hamburg-sv-tsg-hoffenheim",
+          "supports": "home"
+        },
+        {
+          "claim": "Hamburger SV have the worst offensive record in the Bundesliga this season (2 goals in 4 games) and the third-worst defensive record (13 conceded).",
+          "published_at": "2026-10-09T04:00:00Z",
+          "reliability_note": "HSV are averaging 0.5 goals per game while conceding 3.3; both metrics are bottom-three in the division.",
+          "source_name": "Sportskeeda",
+          "source_url": "https://www.sportskeeda.com/football/hoffenheim-vs-hamburger-sv-prediction-betting-tips-october-10th-2026",
+          "supports": "home"
+        },
+        {
+          "claim": "Hoffenheim's home form has been respectable despite overall poor results; they average 2.1 goals per home game in recent Bundesliga seasons.",
+          "published_at": "2026-05-16T00:00:00Z",
+          "reliability_note": "2025-26 season data: Hoffenheim scored 2.1 goals/game at home vs 1.8 away; 52.94% overall win rate.",
+          "source_name": "SportStats365",
+          "source_url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/hoffenheim",
+          "supports": "home"
+        },
+        {
+          "claim": "HSV will be without forward Patson Daka (muscle fibre tear, left thigh) and midfielder Albert Grønbæk; Terem Moffi is also a doubt.",
+          "published_at": "2026-10-08T23:00:00Z",
+          "reliability_note": "Daka injury confirmed by HSV via Yahoo Sports (Oct 2, 2026); expected out for weeks.",
+          "source_name": "Football Whispers",
+          "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-hamburger-prediction-10-10-2026/",
+          "supports": "home"
+        },
+        {
+          "claim": "Hoffenheim have conceded in five consecutive matches and have not kept a clean sheet this season; both teams are near the bottom of the table on 3 points each.",
+          "published_at": "2026-10-08T14:00:00Z",
+          "reliability_note": "Hoffenheim 14th (3 pts), HSV 15th (3 pts); HSV coming off four consecutive matches conceding goals.",
+          "source_name": "OneFootball",
+          "source_url": "https://onefootball.com/en/news/preview-tsg-hoffenheim-vs-hamburger-sv-team-news-lineups-predictions-bundesliga-1010-43578999",
+          "supports": "draw"
+        },
+        {
+          "claim": "Hoffenheim have beaten HSV twice in a row (2-1 and 4-1) and have a psychological edge, but their own form reads four losses in five games.",
+          "published_at": "2026-10-08T13:00:00Z",
+          "reliability_note": "Tips.GG leans toward 2-0 or 3-1 Hoffenheim win; notes Hoffenheim's defeats came against higher-quality sides.",
+          "source_name": "Tips.GG",
+          "source_url": "https://tips.gg/article/hoffenheim-vs-hamburger-sv-10-10-2026/",
+          "supports": "home"
+        },
+        {
+          "claim": "Hoffenheim and Hamburger have scored against each other in five of their last seven league meetings, with over 2.5 goals in six of those seven encounters.",
+          "published_at": "2026-10-08T23:00:00Z",
+          "reliability_note": "Historical H2H trend suggests goals at both ends; BTTS has been common in this fixture.",
+          "source_name": "Football Whispers",
+          "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-hamburger-prediction-10-10-2026/",
+          "supports": null
+        }
+      ],
+      "id": "daily-20261009T000502Z-m006",
+      "limitations": [
+        "Both teams are in poor early-season form (each on 3 points after 4 Bundesliga matchdays), making this a bottom-half clash with elevated variance.",
+        "Hoffenheim have conceded in five consecutive matches and kept zero clean sheets this season; their defensive frailty keeps the draw and away outcomes live.",
+        "Hamburger SV are newly promoted (returned to Bundesliga for 2025-26 after 7 years in 2. Bundesliga) and have the league's worst attack (2 goals in 4 games) and third-worst defense (13 conceded); small sample but a real structural concern.",
+        "Feature snapshot build_failed:fixture_unresolved — no verified lineup/availability data was provided in the envelope; team news is sourced from public previews and may not reflect final squads.",
+        "Hoffenheim injury/suspension picture is incompletely sourced; Albian Hajdari reported as a doubt, while HSV will miss Patson Daka (muscle fibre tear) and Albert Grønbæk, with Terem Moffi to be assessed."
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5009006",
+      "phase": "T24",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-10-09T00:11:42.285898Z",
+      "status": "PENDING",
+      "summary": "Hoffenheim are moderate home favorites (~62%) against a struggling Hamburger SV side. The hosts have won the last two H2H meetings (4-1, 2-1) and possess a clear attacking edge (1.8 goals/game vs HSV's 0.5), but their own defensive form is poor (2.5 conceded/game, zero clean sheets). HSV have the league's worst attack and are missing key personnel (Daka, Grønbæk). Multiple independent models (OddAlerts 65.5%, Tips.GG, Sportskeeda) converge on a Hoffenheim win, most likely 2-1 or 2-0. Confidence is medium given both teams' poor early-season form and the bottom-half nature of this clash.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:cac77092ee7ff36e",
+    "case_id": "daily-20261009T000502Z-m006",
+    "cutoff_at": "2026-10-09T00:11:42.285898+00:00",
+    "judged": false,
+    "market_id": "5009006"
+  },
+  "daily-20261009T000502Z-m013|5003798|2026-10-09T00:16:27+00:00": {
+    "case": {
+      "case_hash": "sha256:cdc8cc7d0c1c6366",
+      "case_id": "daily-20261009T000502Z-m013",
+      "confidence": "high",
+      "contrary_case": "Inter face this match off an international break with a depleted midfield: Jones (out ~3 weeks), Stones and Spence out, Çalhanoğlu questionable and Dimarco doubtful. Post-break first matches after international windows are a classic upset spot — rhythm disruption, late-returning internationals, and Inter conceding 6 goals in 4 league games (1.5/match) shows defensive vulnerability despite the perfect record. Parma's only win this season came in their most recent outing (2-1 vs Genoa), a potential momentum sign, and the H2H home record still contains 11 draws in 27 meetings (~41% draw rate at San Siro), so a stalemate is the most live upset scenario.",
+      "created_at": "2026-10-09T00:16:42.696819Z",
+      "cutoff_at": "2026-10-09T00:16:27.607678+00:00",
+      "evidence": [
+        {
+          "claim": "Inter Milan have a perfect start to the 2026-27 Serie A season: 4 played, 4 wins, 0 draws, 0 losses, scoring 13 and conceding 6, most recently winning 5-3 at home to Udinese on 14 September 2026.",
+          "published_at": "2026-09-16T00:00:00Z",
+          "reliability_note": "Stats aggregator, snapshot as of 14 Sep 2026 (pre-break); corroborated by tips.gg noting Inter 2.17 points-per-game this season",
+          "source_name": "scoresandstats.com",
+          "source_url": "https://www.scoresandstats.com/teams/soccer/serie-a/inter-milan",
+          "supports": null
+        },
+        {
+          "claim": "Parma have won just 1 of their opening Serie A matches (1W-1D-3L per Lega Serie A results feed: 0-1 Cagliari, 2-0 Juventus, 0-2 Cremonese, 1-1 Monza, 2-1 Como, then 2-1 win vs Genoa), with recent form described as L-L-L-D-L-W and only 0.67 points-per-game vs Inter's 2.17.",
+          "published_at": "2026-10-08T00:00:00Z",
+          "reliability_note": "Two independent sources agree on Parma's poor form; minor discrepancy in match-count framing between feeds",
+          "source_name": "Lega Serie A / tips.gg",
+          "source_url": "https://en.legaseriea.it/team/parma",
+          "supports": null
+        },
+        {
+          "claim": "Head-to-head strongly favors Inter: the most recent meeting was Inter 2-0 Parma on 3 May 2026, and across the last 27 Inter home meetings Inter won 14, drew 11, lost 2 (goal difference 54-28).",
+          "published_at": "2026-10-06T00:00:00Z",
+          "reliability_note": "H2H window varies slightly between aggregators (18W-6D overall vs 20W-9D-7L all-time), but direction is consistent",
+          "source_name": "sportsdunia.com / sportytrader.com",
+          "source_url": "https://www.sportsdunia.com/football-analysis/inter-vs-parma-timeline",
+          "supports": null
+        },
+        {
+          "claim": "Inter midfield setback: Curtis Jones (adductor myofascial strain, right thigh) is ruled out for around three weeks and will miss the Parma match; Çalhanoğlu, Stones and Spence are also listed out or doubtful, with Dimarco a fitness doubt, though Calhanoglu and Dimarco had been targeting a return for this game.",
+          "published_at": "2026-10-08T11:34:00Z",
+          "reliability_note": "Multiple credible outlets (Gazzetta dello Sport, Goal.com, inter.it official statement, sempreinter.com); injuries slightly reduce Inter's midfield depth but core (Thuram, Lautaro, Barella, Bastoni) remains available",
+          "source_name": "Gazzetta dello Sport / inter.it",
+          "source_url": "https://www.inter.it/en/news/curtis-jones-condition-injury-october-2026",
+          "supports": null
+        },
+        {
+          "claim": "Previews uniformly frame the match as Inter (reigning champions, aiming to reclaim top spot) hosting lowly Parma at San Siro, with predicted Inter wins by 2-3 goals; Inter average 2.33 goals scored per match vs Parma's 0.67.",
+          "published_at": "2026-10-08T16:44:00Z",
+          "reliability_note": "Editorial previews (Sports Mole, tips.gg, sportytrader, khelnow) — consensus view, moderate independent weight",
+          "source_name": "Sports Mole / tips.gg / sportytrader",
+          "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-parma-prediction-team-news-lineups_606482.html",
+          "supports": null
+        }
+      ],
+      "id": "daily-20261009T000502Z-m013",
+      "limitations": [
+        "Direct team-page fetches (Sofascore, FBref, FootyStats, Gazzetta, Sports Mole) were blocked at network level; team-form and injury claims rely on search-snippet excerpts from those sources rather than full-page verification",
+        "Exact current Serie A table position for Inter could not be independently confirmed from a full standings page; form figures come from a stats aggregator (scoresandstats.com) accurate as of ~14 Sep 2026 plus a newer tips.gg form note",
+        "Final confirmed lineups unavailable pre-match; Lautaro Martinez's fitness status not explicitly verified in retrieved sources"
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5003798",
+      "phase": "T24",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-10-09T00:16:27.607678Z",
+      "status": "PENDING",
+      "summary": "Reigning champions Inter Milan (4W-0D-0L, 13:6, 2.17 PPG) host struggling Parma (1W-1D-3L, 0.67 PPG) at San Siro on Matchday 6. Inter combine a perfect league start, a dominant H2H record (last meeting Inter 2-0, May 2026; 14W-11D-2L in last 27 home meetings), far superior attacking output (2.33 vs 0.67 goals/match), and a fit core of Thuram/Lautaro/Barella/Bastoni. Midfield injuries (Jones, Stones, Spence out; Çalhanoğlu/Dimarco doubts) and post-break disruption are the main caveats, tilting some probability toward a draw. Market-blind forecast: home 0.76 / draw 0.16 / away 0.08, high confidence.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:cdc8cc7d0c1c6366",
+    "case_id": "daily-20261009T000502Z-m013",
+    "cutoff_at": "2026-10-09T00:16:27.607678+00:00",
+    "judged": false,
+    "market_id": "5003798"
+  },
+  "daily-20261009T000502Z-m016|5015038|2026-10-09T00:07:45+00:00": {
+    "case": {
+      "case_hash": "sha256:b81ba941a25a111a",
+      "case_id": "daily-20261009T000502Z-m016",
+      "confidence": "high",
+      "contrary_case": "Getafe's low-block under Bordalas is specifically designed to frustrate possession-dominant sides like Barcelona. Barcelona will be missing Raphinha (14 goals), De Jong, and potentially Joan García in goal, which could reduce fluency. Getafe have drawn 2 of their 7 league matches and their defensive structure has kept them in games against stronger opposition. If Barcelona's attack misfires early and Getafe survive the first half without conceding, the match could settle into a 0-0 or 1-1 draw. Additionally, Barcelona's perfect start creates psychological pressure, and the post-international-break timing (players returning from national team duty) can produce sluggish performances. However, Getafe's away scoring record (0.7 goals/game) and historical inability to win at Camp Nou (0 wins in 23 attempts) make an away win extremely unlikely.",
+      "created_at": "2026-10-09T00:16:42.696819Z",
+      "cutoff_at": "2026-10-09T00:07:45.816178+00:00",
+      "evidence": [
+        {
+          "claim": "Barcelona have won all 8 competitive matches in 2026-27 (7 La Liga + 1 UCL), scoring 36 goals and conceding 8, setting a club record for best start to a season.",
+          "published_at": "2026-09-25T00:00:00Z",
+          "reliability_note": "Major sports outlet; corroborated by multiple sources (AllFootball, Yahoo Sports, Daily Star).",
+          "source_name": "ESPN",
+          "source_url": "https://www.espn.com/soccer/story/_/id/50004145/why-barcelona-start-season-laliga-champions-league-best-europe-top-5-leagues-almost-100-years",
+          "supports": "home"
+        },
+        {
+          "claim": "Barcelona have never lost a competitive home match against Getafe: 19 wins and 4 draws in 23 encounters at Camp Nou, including each of the last 7 home H2H meetings.",
+          "published_at": "2026-04-25T00:00:00Z",
+          "reliability_note": "Reputable football news site; H2H record consistent with FotMob (23W-2L-7D overall).",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/barcelona/head-to-head/barcelona-vs-getafe-head-to-head-record-and-past-meetings_553687.html",
+          "supports": "home"
+        },
+        {
+          "claim": "Most recent meeting April 25, 2026: Getafe 0-2 Barcelona at Coliseum Alfonso Pérez (Fermín López and Marcus Rashford scored); last 4 H2H meetings produced 7 Barcelona goals vs 1 Getafe goal.",
+          "published_at": "2026-04-25T00:00:00Z",
+          "reliability_note": "Match report from major sports outlet.",
+          "source_name": "ESPN",
+          "source_url": "https://www.espn.com/soccer/match/_/gameId/748460/barcelona-getafe",
+          "supports": "home"
+        },
+        {
+          "claim": "Getafe sit 11th in La Liga 2026-27 with 8 points from 7 matches (2W 2D 3L), scoring only 4 goals and conceding 7; away scoring average is 0.7 goals/game.",
+          "published_at": "2026-10-06T00:00:00Z",
+          "reliability_note": "Statistical aggregation site; consistent with mylineups.app and gambling.com team pages.",
+          "source_name": "Football Charts",
+          "source_url": "https://www.football-charts.com/leagues/spain/laliga/teams/getafe",
+          "supports": "home"
+        },
+        {
+          "claim": "Elo gap of ~358 points (Barcelona 1844.9 vs Getafe 1486.5) implies approximately 85-90% expected win probability for Barcelona at home.",
+          "published_at": "2026-09-13T03:24:18Z",
+          "reliability_note": "Computed-elo provider; snapshot observed 2026-09-13, may understate current gap given Barcelona's perfect start.",
+          "source_name": "FootballFeatureSnapshotV1",
+          "source_url": "https://feature-snapshot.internal/fx-esp-1-2026-27-barcelona-vs-getafe-league",
+          "supports": "home"
+        },
+        {
+          "claim": "Barcelona injury concerns: Raphinha (hamstring, doubtful), Frenkie de Jong (unlikely), Joan García (knee, needs assessment), Christensen and Bardghji out; Eric García suspended. Getafe missing Abqar and Uche.",
+          "published_at": "2026-10-07T00:00:00Z",
+          "reliability_note": "Injury news is inherently uncertain until lineups confirmed; multiple key absences could marginally reduce Barcelona dominance.",
+          "source_name": "Sports Mole",
+          "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/injuries-and-suspensions/raphinha-de-jong-garcia-updates-barcelona-injury-suspension-list-vs-getafe_606373.html",
+          "supports": "draw"
+        },
+        {
+          "claim": "Getafe under Bordalas employ a compact low-block defensive structure, aggressive pressing in pockets, and absorb pressure before counterattacking; they keep matches tight against top-six sides.",
+          "published_at": "2026-10-08T00:00:00Z",
+          "reliability_note": "Tactical analysis consistent with known Bordalas style; explains why Getafe rarely get blown out despite poor away attack.",
+          "source_name": "SoccerPunter",
+          "source_url": "https://www.soccerpunter.com/news/fc-barcelona-vs-getafe-match-analysis-betting-breakdown/",
+          "supports": "draw"
+        },
+        {
+          "claim": "Barcelona's attack is led by Raphinha (14 goals), Lamine Yamal (8 goals, youngest to 50 senior club goals), and Fermín López (4 goals); 36 goals in 8 games is best in Europe's top 5 leagues in nearly 100 years.",
+          "published_at": "2026-09-29T00:00:00Z",
+          "reliability_note": "Premium sports journalism; Raphinha's injury is a partial counterweight but squad depth remains exceptional.",
+          "source_name": "The Athletic",
+          "source_url": "https://www.nytimes.com/athletic/7629646/2026/09/29/barcelona-attack-raphinha-yamal-analysed/",
+          "supports": "home"
+        }
+      ],
+      "id": "daily-20261009T000502Z-m016",
+      "limitations": [
+        "Injury data from feature snapshot is null (no_injuries_observation_visible_at_decision_at); external search confirms multiple Barcelona absentees (Raphinha, De Jong, Joan Garcia, Christensen, Bardghji; Eric Garcia suspended) but exact availability for October 10 is uncertain.",
+        "Lineups not published at decision_at; predicted XIs are speculative.",
+        "Getafe's low-block defensive style under Bordalas can produce tighter-than-expected scorelines against top sides, increasing variance in margin (though not necessarily in outcome).",
+        "Elo values in feature snapshot observed at 2026-09-13, nearly one month stale; Barcelona's perfect start may understate current strength gap."
+      ],
+      "market_consistency": "aligned",
+      "market_id": "5015038",
+      "phase": "T24",
+      "ranking": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "researched_at": "2026-10-09T00:07:45.816178Z",
+      "status": "PENDING",
+      "summary": "Barcelona are overwhelming favorites against Getafe at Camp Nou. Barcelona have won all 8 competitive matches in 2026-27 (club record 36 goals), hold a perfect 19W-4D-0L home record against Getafe in 23 competitive meetings, and possess a ~358-point Elo advantage. Getafe sit 11th with a 2-2-3 record, score only 0.7 goals/game away, and have never won at Camp Nou. Barcelona's injury list (Raphinha, De Jong, Joan García, Christensen, Bardghji; Eric García suspended) is the main risk factor, but squad depth and tactical superiority should prevail. Getafe's low-block may keep the scoreline respectable but is unlikely to produce a draw against this Barcelona attack. Estimated: Barcelona 78%, Draw 15%, Getafe 7%.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:b81ba941a25a111a",
+    "case_id": "daily-20261009T000502Z-m016",
+    "cutoff_at": "2026-10-09T00:07:45.816178+00:00",
+    "judged": false,
+    "market_id": "5015038"
+  },
   "edge-sized-v2:20260920T000421Z:4312337|4312337|2026-09-20T00:07:18+00:00": {
     "case": {
       "case_hash": "sha256:ba89bf82f659fd3d",
@@ -2544,6 +3057,188 @@
     "cutoff_at": "2026-09-20T00:09:28.005610+00:00",
     "judged": false,
     "market_id": "4319506"
+  },
+  "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490|4319490|2026-09-20T12:05:17+00:00": {
+    "case": {
+      "case_hash": "sha256:87833ad9a1e3a84b",
+      "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490",
+      "confidence": "medium",
+      "contrary_case": "Schalke could win this match. They hold a historical H2H edge (3 wins to 2, plus a draw, and won the most recent meeting 2-1). They are playing at home at the VELTINS-Arena, where they held Bayern Munich to a 0-0 draw earlier this season. Elversberg, despite their impressive start, are a newly promoted side playing their first-ever Bundesliga season and have shown defensive fragility (conceding 7 goals in 3 matches, and conceding in 16 consecutive away matches). Schalke's 3-1 away win over Union Berlin demonstrated they can score goals, and the absence of Ljubicic may be offset by the emergence of other attacking options. If Schalke can exploit Elversberg's away defensive weaknesses while maintaining the defensive discipline they showed against Bayern, they could secure a home victory.",
+      "created_at": "2026-09-20T14:00:59.700682Z",
+      "cutoff_at": "2026-09-20T12:05:17.394763+00:00",
+      "evidence": [
+        {
+          "claim": "Elversberg have made a strong start to their debut Bundesliga season, winning 3-2 vs Bayer Leverkusen and 4-3 vs Borussia Monchengladbach before a narrow 1-2 home loss to Bayern Munich, sitting 6th with 6 points.",
+          "published_at": "2026-09-13T16:30:00Z",
+          "reliability_note": null,
+          "source_name": "FotMob",
+          "source_url": "https://www.fotmob.com/teams/8232/overview/elversberg",
+          "supports": "away"
+        },
+        {
+          "claim": "Schalke are 11th after 3 Bundesliga matches with 4 points: a 0-3 loss to Augsburg, a 0-0 home draw with Bayern Munich, and a 3-1 away win over Union Berlin.",
+          "published_at": "2026-09-11T19:30:00Z",
+          "reliability_note": null,
+          "source_name": "FotMob",
+          "source_url": "https://www.fotmob.com/teams/10189/overview/schalke-04",
+          "supports": "home"
+        },
+        {
+          "claim": "Elversberg hold a significant Elo advantage over Schalke (1524.39 vs 1427.51, approximately 97 points), suggesting a meaningfully stronger team rating.",
+          "published_at": "2026-09-13T03:24:18Z",
+          "reliability_note": null,
+          "source_name": "computed-elo",
+          "source_url": "https://feature-snapshot.local/football_feature_snapshot_v1",
+          "supports": "away"
+        },
+        {
+          "claim": "In 6 previous head-to-head meetings, Schalke have won 3, Elversberg 2, with 1 draw; Schalke won the most recent encounter 2-1.",
+          "published_at": "2026-09-20T12:00:00Z",
+          "reliability_note": null,
+          "source_name": "Sofascore",
+          "source_url": "https://www.sofascore.com/football/match/sv-07-elversberg-fc-schalke-04/FabsYbb",
+          "supports": "home"
+        },
+        {
+          "claim": "Schalke midfielder Dejan Ljubicic was injured in the 21st minute against Union Berlin on September 11 and will be sidelined for the foreseeable future, depriving Schalke of a key creative presence.",
+          "published_at": "2026-09-15T18:00:00Z",
+          "reliability_note": null,
+          "source_name": "Yahoo Sports",
+          "source_url": "https://sports.yahoo.com/soccer/teams/schalke/",
+          "supports": "away"
+        },
+        {
+          "claim": "Elversberg's only injury concern is Tom Zimmerschied, who was doubtful but could return to the squad; otherwise Elversberg have a near-full strength squad available.",
+          "published_at": "2026-09-12T10:00:00Z",
+          "reliability_note": null,
+          "source_name": "WhoScored",
+          "source_url": "https://www.whoscored.com/matches/1995415/preview/germany-bundesliga-2026-2027-elversberg-bayern-munich",
+          "supports": "away"
+        },
+        {
+          "claim": "Elversberg have conceded at least 1 goal in each of their last 16 away matches in all competitions, indicating persistent defensive vulnerability on the road.",
+          "published_at": "2026-09-19T08:00:00Z",
+          "reliability_note": null,
+          "source_name": "Forebet",
+          "source_url": "https://www.forebet.com/en/football/matches/schalke-04-sv-elversberg-2523326",
+          "supports": "home"
+        },
+        {
+          "claim": "Both teams are promoted sides colliding in the Bundesliga: Schalke as 2. Bundesliga champions and Elversberg in their first-ever top-flight season, making this a matchup of two teams still adjusting to the higher level.",
+          "published_at": "2026-09-20T08:00:00Z",
+          "reliability_note": null,
+          "source_name": "WhoScored",
+          "source_url": "https://www.whoscored.com/articles/2fJU0dw7jUiYciiOqRpM6w/show/20260920-schalke-vs-elversberg-prediction-1789890047",
+          "supports": null
+        }
+      ],
+      "forecast_probabilities": {
+        "away": "0.38",
+        "draw": "0.28",
+        "home": "0.34"
+      },
+      "id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490",
+      "limitations": [
+        "Both teams are newly promoted to the Bundesliga this season, so top-flight sample sizes are extremely small (3 matches each), increasing uncertainty in any estimate.",
+        "No injury or lineup data was available in the feature snapshot at decision time; external sources indicate Schalke's Dejan Ljubicic is out long-term and Elversberg's Tom Zimmerschied is doubtful, but these could not be verified against the snapshot.",
+        "Schalke's recent_form window includes matches from the 2022-23 Bundesliga season (their last top-flight campaign), which may not reflect current squad quality after promotion.",
+        "Elversberg are playing their first-ever Bundesliga season; historical Elo and form data may not fully capture their current level after an aggressive summer recruitment."
+      ],
+      "market_id": "4319490",
+      "phase": "T24",
+      "researched_at": "2026-09-20T12:05:17.394763Z",
+      "status": "PENDING",
+      "summary": "Two newly promoted Bundesliga sides face off at the VELTINS-Arena. Elversberg have made the stronger start (6th, 6 points) with an aggressive, high-scoring approach (8 goals in 3 games) and a significant Elo advantage (~97 points), but they are defensively vulnerable, especially away from home. Schalke (11th, 4 points) have been more pragmatic, with a solid home draw against Bayern but a concerning 0-3 loss to Augsburg. Schalke hold a slight H2H edge historically, but the loss of midfielder Dejan Ljubicic to a long-term injury weakens their creative options. Elversberg's attacking firepower and Elo superiority make them slight favorites, but their away defensive record and the unpredictability of two newly promoted teams keep this close. A narrow away win or draw is the most likely outcome, with Elversberg given a modest edge.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:87833ad9a1e3a84b",
+    "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490",
+    "cutoff_at": "2026-09-20T12:05:17.394763+00:00",
+    "judged": false,
+    "market_id": "4319490"
+  },
+  "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319528|4319528|2026-09-20T12:14:47+00:00": {
+    "case": {
+      "case_hash": "sha256:fc3895677accd8df",
+      "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319528",
+      "confidence": "medium",
+      "contrary_case": "Manchester United dominate the historical head-to-head: Fulham have not beaten United at home in 10 straight Premier League attempts (D2 L8) and lost the most recent meeting 3-2 in February 2026 despite United's injury crisis. If United's returning players (up to three back per The Standard) shore up their spine, their superior squad depth and historical edge at Craven Cottage could flip this into an away win even from a depleted baseline.",
+      "created_at": "2026-09-20T14:00:59.700682Z",
+      "cutoff_at": "2026-09-20T12:14:47.672977+00:00",
+      "evidence": [
+        {
+          "claim": "Fulham are the healthiest side in this fixture: Tom Cairney (knee surgery, ~Oct 17 return) is the only ruled-out player; Ryan Sessegnon a groin doubt",
+          "published_at": "2026-09-17T00:00:00Z",
+          "reliability_note": "Pre-match preview, 3 days before kickoff",
+          "source_name": "RotoWire",
+          "source_url": "https://www.rotowire.com/soccer/article/fulham-vs-manchester-united-prediction-predicted-lineups-team-news-134884",
+          "supports": "home"
+        },
+        {
+          "claim": "Manchester United have multiple injury absentees: Manuel Ugarte (cruciate ligament, out long-term), Tom Heaton, Matthijs de Ligt and Amad Diallo all sidelined",
+          "published_at": "2026-09-19T00:00:00Z",
+          "reliability_note": "Aggregated team-news report",
+          "source_name": "Al Jazeera Sport",
+          "source_url": "https://www.aljazeera.com/sports/2026/9/19/fulham-vs-manchester-united-premier-league-prediction-teams-lineups",
+          "supports": "home"
+        },
+        {
+          "claim": "Ugarte's cruciate ligament injury removes a key midfield option for Carrick, expected return listed as early April 2027; up to six United players likely to miss the Fulham trip",
+          "published_at": "2026-09-20T06:00:00Z",
+          "reliability_note": null,
+          "source_name": "Yardbarker",
+          "source_url": "https://www.yardbarker.com/soccer/articles/man_utd_injury_news_as_six_players_likely_to_miss_out_at_fulham/s1_17738_44325901",
+          "supports": "home"
+        },
+        {
+          "claim": "Fulham have rebuilt confidence recently with an excellent point at Liverpool plus Carabao Cup progression against West Ham",
+          "published_at": "2026-09-18T00:00:00Z",
+          "reliability_note": null,
+          "source_name": "WhoScored statistical preview",
+          "source_url": "https://www.whoscored.com/matches/1983579/preview/england-premier-league-2026-2027-fulham-manchester-united",
+          "supports": "home"
+        },
+        {
+          "claim": "Fulham are winless in their last 10 Premier League home games against Manchester United (D2 L8), a home hoodoo dating to 2009",
+          "published_at": "2026-09-20T03:00:00Z",
+          "reliability_note": "Long-run H2H; squad contexts have changed substantially, weight cautiously",
+          "source_name": "BBC Sport",
+          "source_url": "https://www.bbc.com/sport/football/live/cqvgy1vzey9rt",
+          "supports": "away"
+        },
+        {
+          "claim": "Manchester United won the most recent meeting 3-2 at Old Trafford in February 2026 and hold the stronger recent H2H record (3 wins, 1 draw in last five)",
+          "published_at": "2026-09-16T00:00:00Z",
+          "reliability_note": null,
+          "source_name": "Goal.com",
+          "source_url": "https://www.goal.com/en/news/fulham-manchester-united-premier-league-preview/bltb04fedd95c5eee15",
+          "supports": "away"
+        }
+      ],
+      "forecast_probabilities": {
+        "away": "0.3",
+        "draw": "0.28",
+        "home": "0.42"
+      },
+      "id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319528",
+      "limitations": [
+        "feature_snapshot build_failed:fixture_unresolved — no quantitative feature bundle available; assessment based on qualitative web evidence only",
+        "kickoff 2026-09-20T15:30Z is ~3h away at research time; confirmed lineups may not yet be public"
+      ],
+      "market_id": "4319528",
+      "phase": "T24",
+      "researched_at": "2026-09-20T12:14:47.672977Z",
+      "status": "PENDING",
+      "summary": "Fulham enter with the healthier squad (only Cairney out), positive recent momentum (draw at Liverpool, cup progression), and home advantage, while Manchester United are missing several key players including Ugarte long-term. However, United's strong historical record at Craven Cottage (Fulham winless in 10 home H2H) and their 3-2 win in the last meeting offset some of the home tilt. Net assessment: slight Fulham edge (0.42) over an away win (0.30) and draw (0.28), medium confidence given the absence of the quantitative feature snapshot.",
+      "template_version": "1",
+      "veto_reasons": []
+    },
+    "case_hash": "sha256:fc3895677accd8df",
+    "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319528",
+    "cutoff_at": "2026-09-20T12:14:47.672977+00:00",
+    "judged": false,
+    "market_id": "4319528"
   },
   "schema_version": 1
 }

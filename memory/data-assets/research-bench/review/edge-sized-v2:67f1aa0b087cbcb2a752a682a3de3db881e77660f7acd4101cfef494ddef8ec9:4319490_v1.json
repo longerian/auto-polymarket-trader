@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.65,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-2",
+          "evidence-4",
+          "evidence-6"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4",
+          "evidence-6"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T00:21:12.693018+00:00",
+      "final_label": "WATCH",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-06",
+      "note": "Delegated. Judge split CLEAR 0.65 vs WATCH 0.62. judge-b flags load-bearing sample fragility (3 top-flight matches per team) and stale Elo windows acknowledged in packet itself; Elversberg 16-match away conceding streak. Weaker-side rationale has substance — WATCH."
+    }
+  }
+]

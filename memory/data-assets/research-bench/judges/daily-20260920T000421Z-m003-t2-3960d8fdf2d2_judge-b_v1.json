@@ -1,0 +1,19 @@
+{
+  "case_id": "daily-20260920T000421Z-m003-t2-3960d8fdf2d2",
+  "judge_id": "judge-b",
+  "label": "CLEAR",
+  "confidence": 0.8,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-3"
+  ],
+  "rationale": "评审通过（CLEAR）。核对要点：(1) 证据链完整覆盖必查维度——利物浦伤停/轮换状态（evidence-0，Anfield Index 与俱乐部官方口径一致，赛前数小时发布，时效性强）、伯恩茅斯伤缺与欧战疲劳对比（evidence-1，SI 预览明确量化周中负荷差）、联赛近况（evidence-2）、赔率与市场盘口互证（evidence-3）、天气无风险（evidence-4）。(2) 排序 away>home>draw 与赔率隐含概率（约45% vs 31%）及市场报价（0.43/0.32）方向一致，market_consistency 标注为 aligned，无系统性偏差。(3) 反方论证（contrary_case）真实有力：历史交锋开放、利物浦该场地零封率低、双方平局率极高、伯恩茅斯欧战士气——不是橡皮图章，说明研究者主动压力测试了自己的结论。(4) 限制项诚实披露：首发未官方公布仅基于预测阵容、利物浦防守隐患未解。(5) 不给 high 而给 medium 的降级理由（平局风险与防守隐忧）与证据相称，非任意。瑕疵较小：evidence-2 的 Tips.GG 为二手聚合源但引用官方积分可交叉验证；evidence-0 的首发部分在 cutoff 时仍是预测性质。这些不足以触发 WATCH/VETO。关键支撑证据为 evidence-0（伤病干净+多休）、evidence-1（对手伤缺+疲劳）、evidence-3（赔率盘口一致性）。",
+  "packet_digest": "sha256:a735da32ade53a2b852ccdf1fcd89e83c24a6e81a9bc3511670672425e488f2d",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:531d4f94-50e1-4904-8f5f-95a9c38bb181",
+    "run_id": "531d4f94-50e1-4904-8f5f-95a9c38bb181",
+    "model": "glm-5.2"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319490",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:3ada3daf9dbaf603f5c59ca331ad06bb576a661143f9094f6616a041b1b0fb92",
+  "label": "WATCH",
+  "confidence": 0.62,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-6"
+  ],
+  "rationale": "The research is well-structured and honest about limitations, but several material weaknesses justify WATCH rather than CLEAR. (1) Sample-size fragility is acknowledged yet load-bearing: only 3 top-flight matches per team, and the Elo gap (evidence-2, ~97 points) partly draws on stale windows — the packet itself admits Schalke's recent_form includes 2022-23 data and that Elversberg's Elo may lag their post-promotion recruitment. A ~97-point Elo edge is decisive-looking but its provenance (computed-elo from a local feature snapshot, unverifiable) is the single strongest factor and the least externally corroborated. (2) Evidence-5 (Elversberg near-full squad) is sourced from a WhoScored preview of a *different match* (Elversberg vs Bayern, published Sep 12), so it is stale by ~8 days and not about this fixture; treating it as current lineup information for the Schalke match is an unsupported extension. (3) Evidence-6 (16-match away concession streak) comes from Forebet, a prediction/aggregator site of moderate reliability, and the streak likely spans lower-division competition, so its transferability to a Bundesliga away fixture is weak. (4) The reasoning direction is coherent — better start, Elo edge, injury asymmetry (evidence-4 Ljubicic out) versus home advantage, H2H edge (evidence-3), and away fragility — and the summary appropriately lands on a modest away edge rather than a strong claim, with a genuine contrary case articulated. No fabrication or hindsight contamination is apparent; veto_reasons is empty and nothing rises to VETO. The core concern is that the marginal away-favorite conclusion rests on a stale/misapplied lineup source (evidence-5), a moderate-reliability streak stat (evidence-6), and an internally-admitted stale Elo input (evidence-2), which the limitations section flags but does not resolve. Material evidence: evidence-0/1 (both teams' small-sample form, from FotMob, reliable for standings), evidence-2 (Elo gap, materially drives the lean), evidence-3 (H2H, Sofascore, supports the contrary case), evidence-4 (Ljubicic injury, Yahoo, directly affects the comparison), evidence-6 (away defensive streak, Forebet, drives the 'close call' framing).",
+  "label_confidence_note": "WATCH at 0.62: no integrity violation, but source-staleness (evidence-5), moderate-reliability stats (evidence-6), and acknowledged stale Elo inputs (evidence-2) weaken the evidence chain supporting a directional lean.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:60646b66-c991-487d-8dc9-34d2a7cc0ede",
+    "run_id": "60646b66-c991-487d-8dc9-34d2a7cc0ede",
+    "model": "glm-5.2"
+  }
+}
