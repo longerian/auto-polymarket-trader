@@ -3488,6 +3488,24 @@ const LIFECYCLE_STAGES = [
   { key: 'lesson',   label: '经验归档', hint: '评测/lesson 产出' },
 ];
 
+// i603-v2: 执行节点并入 orders（paper/real 区分）
+function _executeState(data) {
+  const executions = data.executions || [];
+  const orders = data.orders || [];
+  if (!executions.length && !orders.length) {
+    const strategies = data.strategies || [];
+    return strategies.length ? { state: 'skipped', detail: '未下单（候选未获批执行）' } : { state: 'none' };
+  }
+  if (orders.length && !executions.length) {
+    const paper = orders.filter(o => o.paper_trading).length;
+    const real = orders.length - paper;
+    const last = orders[orders.length - 1];
+    return { state: 'done', at: last.created_at, detail: orders.length + ' 笔订单 · 模拟 ' + paper + (real ? ' / 真实 ' + real : '') };
+  }
+  const e = executions[0];
+  return { state: 'done', at: e.resolved_at, detail: (e.executed_shares || 0) + ' 股 · ' + (e.decision_hit === null ? '未判定' : (e.decision_hit ? '命中' : '未命中')) };
+}
+
 function _lifecycleStageState(data, stageKey) {
   const res = data.research || {};
   const strategies = data.strategies || [];
@@ -3499,7 +3517,7 @@ function _lifecycleStageState(data, stageKey) {
     case 'scan':
       return { state: 'done', at: data.market && (data.market.starts_at ? null : null), detail: (data.market && data.market.event_id) || '—' };
     case 't24':
-      return res.T24 ? { state: 'done', at: res.T24.researched_at, detail: _confidenceText(res.T24.confidence) } : { state: 'none' };
+      return res.T24 ? { state: 'done', at: res.T24.researched_at, detail: _confidenceText(res.T24.confidence) } : { state: 'skipped', detail: '无 T-24 研究落库记录' };
     case 't2':
       return res.T2 ? { state: 'done', at: res.T2.researched_at, detail: _confidenceText(res.T2.confidence) } : (res.T24 ? { state: 'skipped', detail: '无 T-2 复核记录' } : { state: 'none' });
     case 'decision': {
@@ -3507,15 +3525,9 @@ function _lifecycleStageState(data, stageKey) {
         const vetoed = (res.T24 && res.T24.veto_reasons && res.T24.veto_reasons.length) || (res.T2 && res.T2.veto_reasons && res.T2.veto_reasons.length);
         return vetoed ? { state: 'skipped', detail: '研究判定不入场' } : { state: 'none' };
       }
-      return { state: 'done', at: strategies[0].created_at, detail: strategies.length + ' 个策略臂 · ' + (strategies.map(x => x.decision).filter(Boolean).join(' / ') || '—') };
+      return { state: 'done', at: strategies[0].created_at, detail: strategies.length + ' 个策略臂 · ' + (strategies.map(x => x.decision || ((x.side || '—') + '@' + (x.limit_price ?? '—'))).join(' / ')) };
     }
-    case 'execute': {
-      if (!executions.length) {
-        return strategies.length ? { state: 'skipped', detail: '未成交/未执行' } : { state: 'none' };
-      }
-      const e = executions[0];
-      return { state: 'done', at: e.resolved_at, detail: (e.executed_shares || 0) + ' 股 · ' + (e.decision_hit === null ? '未判定' : (e.decision_hit ? '命中' : '未命中')) };
-    }
+    case 'execute': return _executeState(data);
     case 'resolve':
       return resolution ? { state: 'done', at: resolution.resolved_at, detail: '胜方 ' + (resolution.winning_outcome || '—') } : { state: 'pending', detail: '等待结算' };
     case 'hindsight':
@@ -3588,9 +3600,16 @@ function _lifecycleStageDetails(data) {
   if ((data.strategies || []).length) {
     panels.push(mk('decision', '实验决策（策略臂）', dataTable(
       [{ label: '策略', key: 'sid' }, { label: 'phase', key: 'ph' }, { label: '模式', key: 'mode' }, { label: '基线', key: 'base' }, { label: '决策', key: 'dec' }, { label: '创建', key: 'at' }],
-      (data.strategies || []).map(x => ({ sid: String(x.strategy_id).slice(0, 24), ph: x.decision_phase || '—', mode: x.mode || '—', base: x.is_baseline ? '是' : '否', dec: x.decision || '—', at: beijingTime(x.created_at) })),
+      (data.strategies || []).map(x => ({ sid: String(x.strategy_id).slice(-16), ph: x.decision_phase || '—', mode: x.mode || '—', base: x.is_baseline ? '是' : '否', dec: x.decision || ((x.side || '—') + ' @ ' + (x.limit_price ?? '—') + (x.excluded_outcome ? ' 排除 ' + x.excluded_outcome : '')), at: beijingTime(x.created_at) })),
       '策略臂表')));
   }
+  if ((data.orders || []).length) {
+    panels.push(mk('orders', '订单（模拟/真实）', dataTable(
+      [{ label: '订单', key: 'oid' }, { label: '类型', key: 'kind' }, { label: '方向', key: 'side' }, { label: '价格', key: 'px' }, { label: '数量', key: 'sz' }, { label: '状态', key: 'st' }, { label: '时间', key: 'at' }],
+      (data.orders || []).map(x => ({ oid: String(x.order_id), kind: x.paper_trading ? '模拟' : '真实', side: x.side || '—', px: x.price ?? '—', sz: x.size ?? '—', st: x.status || '—', at: beijingTime(x.created_at) })),
+      '订单表')));
+  }
+
   if ((data.executions || []).length) {
     panels.push(mk('execute', '交易执行结果', dataTable(
       [{ label: '策略', key: 'sid' }, { label: '执行状态', key: 'st' }, { label: '股数', key: 'sh' }, { label: '成本', key: 'cost' }, { label: '命中', key: 'hit' }, { label: '每份收益', key: 'rps' }, { label: '已实现PnL', key: 'pnl' }],

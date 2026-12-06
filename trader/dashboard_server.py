@@ -912,6 +912,11 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     "status": row["status"],
                     "created_at": row["created_at"],
                     "decision": sp.get("decision") or sp.get("choice") or sp.get("outcome"),
+                    "mode": sp.get("mode"),
+                    "side": sp.get("side"),
+                    "limit_price": sp.get("limit_price"),
+                    "excluded_outcome": sp.get("excluded_outcome"),
+                    "covered_outcomes": sp.get("covered_outcomes"),
                 })
         except _sq.Error:
             strategies = []
@@ -926,6 +931,33 @@ class DashboardHandler(BaseHTTPRequestHandler):
         except _sq.Error:
             executions = []
         payload["executions"] = executions
+        # paper/live orders via strategy_id join (i603: strategy_results only fills after resolution)
+        orders = []
+        try:
+            strat_ids = [str(x["strategy_id"]) for x in strategies]
+            for sid in strat_ids:
+                for row in conn.execute(
+                    "SELECT id, status, created_at, payload_json FROM orders WHERE strategy_id = ? ORDER BY rowid",
+                    (sid,),
+                ).fetchall():
+                    try:
+                        op = _json.loads(row["payload_json"]) if row["payload_json"] else {}
+                    except (ValueError, TypeError):
+                        op = {}
+                    orders.append({
+                        "order_id": row["id"],
+                        "strategy_id": sid,
+                        "status": row["status"],
+                        "created_at": row["created_at"],
+                        "paper_trading": bool(op.get("paper_trading")),
+                        "side": op.get("side"),
+                        "price": op.get("price"),
+                        "size": op.get("size"),
+                    })
+        except _sq.Error:
+            orders = []
+        payload["orders"] = orders
+
         resolution = None
         try:
             row = conn.execute(
