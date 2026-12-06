@@ -28,6 +28,7 @@ _WORKFLOW_ROUTE = re.compile(r"^/api/workflows/([^/]+)$")
 _ORDER_TIMELINE_ROUTE = re.compile(r"^/api/orders/([^/]*)/timeline$")
 _RESEARCH_DETAIL_ROUTE = re.compile(r"^/api/research/([^/]+)$")
 _HINDSIGHT_DETAIL_ROUTE = re.compile(r"^/api/hindsight/([^/]+)$")
+_MATCH_LIFECYCLE_ROUTE = re.compile(r"^/api/match-lifecycle/([^/]+)$")
 _FOOTBALL_OBS_ROUTE = re.compile(r"^/api/football/observation/([0-9]+)$")
 _FOOTBALL_FIXTURE_ROUTE = re.compile(r"^/api/football/fixture/(.+)$")
 _RESEARCH_PHASEES = frozenset({"T24", "T2"})
@@ -493,6 +494,9 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     HTTPStatus.OK,
                     store.football_observation_detail(int(football_obs_match.group(1))),
                 )
+            lifecycle_match = _MATCH_LIFECYCLE_ROUTE.fullmatch(path)
+            if lifecycle_match:
+                return self._respond(self._match_lifecycle_page(lifecycle_match.group(1)))
             hindsight_match = _HINDSIGHT_DETAIL_ROUTE.fullmatch(path)
             if hindsight_match:
                 return self._json(
@@ -841,6 +845,119 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 for row in page.rows
             ],
         }
+
+    def _match_lifecycle_page(self, market_id: str) -> tuple[HTTPStatus, dict[str, Any]]:
+        """i603-lifecycle: single-match full lifecycle timeline (read-only)."""
+        import json as _json
+        import sqlite3 as _sq
+
+        conn = self.server.dashboard_store.conn
+        market_id = unquote(market_id)
+        market = conn.execute(
+            "SELECT market_id, event_id, league, title, starts_at FROM markets WHERE market_id = ?",
+            (market_id,),
+        ).fetchone()
+        if market is None:
+            return (HTTPStatus.NOT_FOUND, {"found": False, "reason": "market not found"})
+        payload: dict[str, Any] = {
+            "found": True,
+            "market": {
+                "market_id": market["market_id"],
+                "event_id": market["event_id"],
+                "league": market["league"],
+                "title": market["title"],
+                "starts_at": market["starts_at"],
+            },
+        }
+        research: dict[str, Any] = {}
+        try:
+            for row in conn.execute(
+                "SELECT phase, created_at, assessment_json FROM research_runs WHERE market_id = ? ORDER BY created_at DESC, id DESC",
+                (market_id,),
+            ).fetchall():
+                if row["phase"] in research:
+                    continue
+                try:
+                    assess = _json.loads(row["assessment_json"])
+                except (ValueError, TypeError):
+                    assess = {}
+                research[row["phase"]] = {
+                    "phase": row["phase"],
+                    "researched_at": row["created_at"],
+                    "confidence": assess.get("confidence"),
+                    "summary": assess.get("summary"),
+                    "veto_reasons": assess.get("veto_reasons") or [],
+                    "forecast_probabilities": assess.get("forecast_probabilities") or {},
+                    "contrary_case": assess.get("contrary_case"),
+                    "limitations": assess.get("limitations"),
+                }
+        except _sq.Error:
+            research = {}
+        payload["research"] = research
+        strategies = []
+        try:
+            for row in conn.execute(
+                "SELECT id, decision_phase, mode, is_baseline, status, created_at, payload_json FROM strategies WHERE market_id = ? ORDER BY created_at",
+                (market_id,),
+            ).fetchall():
+                try:
+                    sp = _json.loads(row["payload_json"]) if row["payload_json"] else {}
+                except (ValueError, TypeError):
+                    sp = {}
+                strategies.append({
+                    "strategy_id": row["id"],
+                    "decision_phase": row["decision_phase"],
+                    "mode": row["mode"],
+                    "is_baseline": row["is_baseline"],
+                    "status": row["status"],
+                    "created_at": row["created_at"],
+                    "decision": sp.get("decision") or sp.get("choice") or sp.get("outcome"),
+                })
+        except _sq.Error:
+            strategies = []
+        payload["strategies"] = strategies
+        executions = []
+        try:
+            for row in conn.execute(
+                "SELECT strategy_id, resolved_at, winning_outcome, decision_hit, decision_return_per_share, execution_status, executed_shares, executed_cost, fee_amount, payout, realized_pnl FROM strategy_results WHERE market_id = ?",
+                (market_id,),
+            ).fetchall():
+                executions.append(dict(row))
+        except _sq.Error:
+            executions = []
+        payload["executions"] = executions
+        resolution = None
+        try:
+            row = conn.execute(
+                "SELECT resolved_at, winning_outcome, source FROM market_resolutions WHERE market_id = ?",
+                (market_id,),
+            ).fetchone()
+            if row is not None:
+                resolution = dict(row)
+        except _sq.Error:
+            resolution = None
+        payload["resolution"] = resolution
+        hindsight = None
+        try:
+            att_path = self._data_root() / "hindsight-gaps" / "attributions" / (market_id + ".json")
+            mirror = Path.home() / ".openclaw" / "workspace" / "memory" / "data-assets" / "hindsight-gaps" / "attributions" / (market_id + ".json")
+            src = att_path if att_path.is_file() else (mirror if mirror.is_file() else None)
+            if src is not None:
+                hindsight = {"source": str(src), "data": _json.loads(src.read_text(encoding="utf-8"))}
+        except (OSError, ValueError):
+            hindsight = None
+        payload["hindsight"] = hindsight
+        evolution = []
+        try:
+            for row in conn.execute(
+                "SELECT id, mutation_description, accepted, created_at FROM evolution_events WHERE mutation_description LIKE ? ORDER BY created_at DESC LIMIT 10",
+                ("%" + market_id + "%",),
+            ).fetchall():
+                evolution.append(dict(row))
+        except _sq.Error:
+            evolution = []
+        payload["evolution"] = evolution
+        return (HTTPStatus.OK, payload)
 
     def _hindsight_page(self, market_id: str) -> dict[str, Any]:
         # i596: single-match post-match review (hindsight attribution) — read-only.

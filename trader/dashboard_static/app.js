@@ -98,6 +98,11 @@ const routeCopy = {
     summary: "按场次审查研究证据、来源与置信度，红黄灯标记质量问题。",
     endpoint: "/api/research",
   },
+  matchLifecycle: {
+    title: "比赛生命周期",
+    kicker: "生命周期 / MATCH LIFECYCLE",
+    summary: "单场比赛从扫描、研究、决策、交易到复盘归档的全流程节点视图。",
+  },
   researchDetail: {
     title: "研究采集质量",
     kicker: "数据抽查 / RESEARCH QA",
@@ -3470,6 +3475,212 @@ async function renderEvalReportPage(reportId) {
   } finally { app.setAttribute('aria-busy', 'false'); }
 }
 
+// ── i603-lifecycle: 单场比赛生命周期视图 ─────────────────────────────
+
+const LIFECYCLE_STAGES = [
+  { key: 'scan',     label: '扫描发现', hint: '市场入池' },
+  { key: 't24',      label: 'T-24 研究', hint: '赛前24h评估' },
+  { key: 't2',       label: 'T-2 复核', hint: '临场复核' },
+  { key: 'decision', label: '实验决策', hint: '策略臂/入场判定' },
+  { key: 'execute',  label: '交易执行', hint: '下单/成交' },
+  { key: 'resolve',  label: '赛果结算', hint: '市场结算' },
+  { key: 'hindsight',label: '赛后复盘', hint: '归因分析' },
+  { key: 'lesson',   label: '经验归档', hint: '评测/lesson 产出' },
+];
+
+function _lifecycleStageState(data, stageKey) {
+  const res = data.research || {};
+  const strategies = data.strategies || [];
+  const executions = data.executions || [];
+  const resolution = data.resolution;
+  const hindsight = data.hindsight;
+  const evolution = data.evolution || [];
+  switch (stageKey) {
+    case 'scan':
+      return { state: 'done', at: data.market && (data.market.starts_at ? null : null), detail: (data.market && data.market.event_id) || '—' };
+    case 't24':
+      return res.T24 ? { state: 'done', at: res.T24.researched_at, detail: _confidenceText(res.T24.confidence) } : { state: 'none' };
+    case 't2':
+      return res.T2 ? { state: 'done', at: res.T2.researched_at, detail: _confidenceText(res.T2.confidence) } : (res.T24 ? { state: 'skipped', detail: '无 T-2 复核记录' } : { state: 'none' });
+    case 'decision': {
+      if (!strategies.length) {
+        const vetoed = (res.T24 && res.T24.veto_reasons && res.T24.veto_reasons.length) || (res.T2 && res.T2.veto_reasons && res.T2.veto_reasons.length);
+        return vetoed ? { state: 'skipped', detail: '研究判定不入场' } : { state: 'none' };
+      }
+      return { state: 'done', at: strategies[0].created_at, detail: strategies.length + ' 个策略臂 · ' + (strategies.map(x => x.decision).filter(Boolean).join(' / ') || '—') };
+    }
+    case 'execute': {
+      if (!executions.length) {
+        return strategies.length ? { state: 'skipped', detail: '未成交/未执行' } : { state: 'none' };
+      }
+      const e = executions[0];
+      return { state: 'done', at: e.resolved_at, detail: (e.executed_shares || 0) + ' 股 · ' + (e.decision_hit === null ? '未判定' : (e.decision_hit ? '命中' : '未命中')) };
+    }
+    case 'resolve':
+      return resolution ? { state: 'done', at: resolution.resolved_at, detail: '胜方 ' + (resolution.winning_outcome || '—') } : { state: 'pending', detail: '等待结算' };
+    case 'hindsight':
+      return hindsight ? { state: 'done', at: (hindsight.data && hindsight.data.generated_at) || null, detail: '归因报告已生成' } : (resolution ? { state: 'pending', detail: '复盘未覆盖' } : { state: 'none' });
+    case 'lesson':
+      return evolution.length ? { state: 'done', at: evolution[0].created_at, detail: evolution.length + ' 条进化事件' } : { state: 'none', detail: '无关联经验产出' };
+  }
+  return { state: 'none' };
+}
+
+function _confidenceText(c) {
+  if (c == null) return '—';
+  return '置信度 ' + c;
+}
+
+function lifecycleFlow(data) {
+  // 流程图主体：横向节点管线（桌面）/ 纵向（移动端，CSS 切换）
+  const stages = LIFECYCLE_STAGES.map(st => {
+    const info = _lifecycleStageState(data, st.key);
+    const cls = 'lc-node lc-' + info.state;
+    const dot = node('span', { className: 'lc-dot' });
+    const label = node('div', { className: 'lc-label', text: st.label });
+    const hint = node('div', { className: 'lc-hint', text: st.hint });
+    const detail = node('div', { className: 'lc-detail', text: info.detail || st.hint });
+    const at = node('div', { className: 'lc-at', text: info.at ? beijingTime(info.at) : '' });
+    const head = node('div', { className: 'lc-node-head', children: [dot, label] });
+    const body = node('div', { className: 'lc-node-body', children: [hint, detail, at] });
+    const box = node('div', { className: cls, children: [head, body], attrs: { role: 'button', tabindex: '0', 'aria-label': st.label + ' ' + info.state } });
+    box.addEventListener('click', () => _lifecycleToggleDetail(st.key));
+    box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _lifecycleToggleDetail(st.key); } });
+    return box;
+  });
+  const arrows = LIFECYCLE_STAGES.slice(0, -1).map(() => node('div', { className: 'lc-arrow', children: [node('span', { className: 'lc-arrow-line' }), node('span', { className: 'lc-arrow-head' })] }));
+  const flow = node('div', { className: 'lc-flow' });
+  stages.forEach((s, i) => { flow.append(s); if (arrows[i]) flow.append(arrows[i]); });
+  return flow;
+}
+
+function _lifecycleToggleDetail(stageKey) {
+  const el = document.getElementById("lc-detail-" + stageKey);
+  if (el) { el.open = !el.open; el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+}
+
+function _lifecycleStageDetails(data) {
+  // 每阶段可展开的原始数据面板
+  const res = data.research || {};
+  const panels = [];
+  const mk = (key, title, bodyNode) => {
+    const p = node('details', { className: 'section-block lc-detail-panel', attrs: { id: 'lc-detail-' + key }, children: [
+      node('summary', { text: title }),
+      bodyNode,
+    ] });
+    return p;
+  };
+  for (const phase of ['T24', 'T2']) {
+    const r = res[phase];
+    if (r) {
+      const lines = [
+        '时间: ' + beijingTime(r.researched_at),
+        '置信度: ' + _confidenceText(r.confidence),
+        '摘要: ' + (r.summary || '—'),
+        '否决原因: ' + (r.veto_reasons.length ? r.veto_reasons.join('; ') : '无'),
+        '预测概率: ' + (Object.entries(r.forecast_probabilities || {}).map(([o, p]) => o + ' ' + p).join(' · ') || '—'),
+        '反方论据: ' + (r.contrary_case || '—'),
+        '局限: ' + (r.limitations || '—'),
+      ];
+      panels.push(mk(phase.toLowerCase(), phase + ' 研究评估全文', node('pre', { className: 'ledger-note', text: lines.join('\n') })));
+    }
+  }
+  if ((data.strategies || []).length) {
+    panels.push(mk('decision', '实验决策（策略臂）', dataTable(
+      [{ label: '策略', key: 'sid' }, { label: 'phase', key: 'ph' }, { label: '模式', key: 'mode' }, { label: '基线', key: 'base' }, { label: '决策', key: 'dec' }, { label: '创建', key: 'at' }],
+      (data.strategies || []).map(x => ({ sid: String(x.strategy_id).slice(0, 24), ph: x.decision_phase || '—', mode: x.mode || '—', base: x.is_baseline ? '是' : '否', dec: x.decision || '—', at: beijingTime(x.created_at) })),
+      '策略臂表')));
+  }
+  if ((data.executions || []).length) {
+    panels.push(mk('execute', '交易执行结果', dataTable(
+      [{ label: '策略', key: 'sid' }, { label: '执行状态', key: 'st' }, { label: '股数', key: 'sh' }, { label: '成本', key: 'cost' }, { label: '命中', key: 'hit' }, { label: '每份收益', key: 'rps' }, { label: '已实现PnL', key: 'pnl' }],
+      (data.executions || []).map(x => ({ sid: String(x.strategy_id).slice(0, 24), st: x.execution_status || '—', sh: x.executed_shares ?? '—', cost: x.executed_cost ?? '—', hit: x.decision_hit === null ? '未判定' : (x.decision_hit ? '✓' : '✗'), rps: x.decision_return_per_share ?? '—', pnl: x.realized_pnl ?? '—' })),
+      '执行结果表')));
+  }
+  if (data.hindsight) {
+    panels.push(mk('hindsight', '赛后复盘（归因报告）', node('pre', { className: 'ledger-note', text: (function () { try { return JSON.stringify(data.hindsight.data, null, 2); } catch (e) { return '—'; } })() })));
+  }
+  if ((data.evolution || []).length) {
+    panels.push(mk('lesson', '关联进化事件', dataTable(
+      [{ label: 'ID', key: 'eid' }, { label: '描述', key: 'desc' }, { label: '接受', key: 'acc' }, { label: '时间', key: 'at' }],
+      (data.evolution || []).map(x => ({ eid: String(x.id), desc: (x.mutation_description || '').slice(0, 60), acc: x.accepted ? '✓' : '✗', at: beijingTime(x.created_at) })),
+      '进化事件表')));
+  }
+  return panels;
+}
+
+function lifecycleSummaryBar(data) {
+  // 顶部摘要：当前阶段 + 已完成计数
+  const states = LIFECYCLE_STAGES.map(st => _lifecycleStageState(data, st.key).state);
+  const done = states.filter(s => s === 'done').length;
+  const cur = states.findIndex(s => s !== 'done');
+  const curLabel = cur >= 0 ? LIFECYCLE_STAGES[cur].label : '全部完成';
+  const bar = node('div', { className: 'lc-summary', children: [
+    node('div', { className: 'lc-summary-current', children: [
+      node('span', { className: 'lc-summary-label', text: '当前阶段' }),
+      node('span', { className: 'lc-summary-value', text: curLabel }),
+    ] }),
+    node('div', { className: 'lc-summary-progress', children: [
+      node('div', { className: 'lc-progress-track', children: [node('div', { className: 'lc-progress-fill', style: { width: Math.round((done / LIFECYCLE_STAGES.length) * 100) + '%' } })] }),
+      node('span', { className: 'lc-summary-count', text: done + ' / ' + LIFECYCLE_STAGES.length + ' 阶段完成' }),
+    ] }),
+  ] });
+  return bar;
+}
+
+async function renderMatchLifecyclePage(marketId) {
+  app.setAttribute('aria-busy', 'true');
+  app.replaceChildren(emptyState('读取比赛生命周期', marketId, { code: 'GET / LIFECYCLE' }));
+  if (activeRequest) activeRequest.abort();
+  activeRequest = new AbortController();
+  try {
+    const data = await api('/api/match-lifecycle/' + encodeURIComponent(marketId), activeRequest.signal);
+    if (!data.found) {
+      app.replaceChildren(emptyState('未找到该比赛', data.reason || marketId, { code: 'LIFECYCLE / NOT_FOUND', state: 'error' }));
+      return;
+    }
+    const m = data.market;
+    const wrap = node('div', { className: 'page-stack' });
+    const back = node('div', { className: 'command-toolbar', children: [
+      node('button', { className: 'command-action', text: '返回预测vs结果', attrs: { type: 'button' } }),
+    ] });
+    back.querySelector('button').addEventListener('click', () => { window.location.hash = '#/predictions'; });
+    wrap.append(back);
+    wrap.append(node('h2', { text: m.title }));
+    wrap.append(node('p', { className: 'ledger-note', text: (m.league || '—') + ' · ' + beijingTime(m.starts_at) + ' · 市场 ' + m.market_id }));
+    wrap.append(lifecycleSummaryBar(data));
+    wrap.append(node('section', { className: 'section-block lc-flow-section', children: [
+      sectionHeading('生命周期流程', '节点可点击展开该阶段原始数据'),
+      lifecycleFlow(data),
+    ] }));
+    const details = _lifecycleStageDetails(data);
+    if (details.length) {
+      wrap.append(node('section', { className: 'page-stack', children: [sectionHeading('阶段数据', '点击流程节点或此处展开'), ...details] }));
+    }
+    app.replaceChildren(wrap);
+  } catch (error) {
+    if (error.name === 'AbortError') return;
+    app.replaceChildren(emptyState(
+      '生命周期数据暂时不可用',
+      '本页只读：research / strategies / strategy_results / resolutions / hindsight / evolution。',
+      { code: 'READ / UNAVAILABLE', state: 'error' },
+    ));
+  } finally {
+    app.setAttribute('aria-busy', 'false');
+  }
+}
+
+async function renderMatchLifecycleRoute() {
+  const marketId = decodeURIComponent(
+    window.location.hash
+      .replace(/^#\//, '')
+      .split('?')[0]
+      .slice('match-lifecycle/'.length),
+  );
+  if (!marketId) { renderPredictions(); return; }
+  await renderMatchLifecyclePage(marketId);
+}
+
 const routes = {
   overview: renderOverview,
   performance: renderPerformance,
@@ -3481,6 +3692,7 @@ const routes = {
   evolution: renderEvolution,
   experimentDetail: renderExperimentDetailRoute,
   evalReportDetail: renderEvalReportDetailRoute,
+  matchLifecycle: renderMatchLifecycleRoute,
   lessons: renderLessons,
   sportsdata: renderSportsData,
   delegationDetail: renderDelegationDetailRoute,
@@ -3499,6 +3711,7 @@ function activeRoute() {
   if (route.startsWith("cron-job/")) return "cronJobDetail";
   if (route.startsWith("experiment/")) return "experimentDetail";
   if (route.startsWith("eval-report/")) return "evalReportDetail";
+  if (route.startsWith("match-lifecycle/")) return "matchLifecycle";
   return "overview";
 }
 
@@ -3528,7 +3741,8 @@ async function renderCurrentRoute({ moveFocus = false } = {}) {
       route === "automationRunDetail" ||
       route === "cronJobDetail" ||
       route === "experimentDetail" ||
-      route === "evalReportDetail"
+      route === "evalReportDetail" ||
+      route === "matchLifecycle"
       ? window.location.hash
       : `#/${route}`;
   if (window.location.hash !== targetHash) {
@@ -4007,6 +4221,7 @@ function renderPredictions() {
         created: beijingTime(row.created_at),
         league: leagueLabel(row.league),
         title: row.title,
+        _market: row.market_id,
         predicted: row.predicted_top ? (OUTCOME_LABELS[row.predicted_top] || row.predicted_top) : "—",
         actual: row.winning_outcome ? (OUTCOME_LABELS[row.winning_outcome] || row.winning_outcome) : "未结算",
         strategy: row.strategy_id ? strategyShort(row.strategy_id) : "—",
@@ -4093,6 +4308,22 @@ function renderPredictions() {
       );
       // PR #557 P2-2: predictions payload is bounded now, but the data only
       // changes after settlement; a slow 5-minute auto refresh is enough.
+      // i603-lifecycle: 预测明细行点击 → 比赛生命周期视图
+      const detailTables = [...app.querySelectorAll("table")].filter(
+        (t) => (t.querySelector("caption")?.textContent || "").includes("明细"),
+      );
+      for (const dt of detailTables) {
+        const trs = [...dt.querySelectorAll("tbody tr")];
+        trs.forEach((tr, i) => {
+          const r = pageRows[i];
+          if (!r || !r.market_id) return;
+          tr.classList.add("row-link");
+          tr.addEventListener("click", () => {
+            window.location.hash = "#/match-lifecycle/" + encodeURIComponent(r.market_id);
+          });
+        });
+      }
+
       // 联赛汇总行下钻——点联赛行过滤明细（再点取消过滤）
       const leagueTables = [...app.querySelectorAll("table")].filter(
         (t) => (t.querySelector("caption")?.textContent || "").includes("联赛") && !(t.querySelector("caption")?.textContent || "").includes("明细"),
