@@ -2508,3 +2508,92 @@ main table { margin-top: 1.25rem; margin-bottom: 1.5rem; }
 /* i603-lessons: 行内详情展开行 */
 tr.lesson-detail-row > td { background: var(--surface-muted, #f6f7f9); padding: 8px 12px; }
 tr.lesson-detail-row pre.ledger-note { margin: 0; max-height: 320px; overflow: auto; }
+
+/* ── i603-lifecycle: 单场比赛生命周期流程图 ─────────────────── */
+
+.lc-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border: 1px solid var(--border, #d8dce0);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+}
+.lc-summary-current { display: flex; align-items: baseline; gap: 10px; }
+.lc-summary-label { font-size: 12px; color: var(--muted, #6b7280); }
+.lc-summary-value { font-size: 20px; font-weight: 700; color: var(--accent, #0f62fe); }
+.lc-summary-progress { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; max-width: 420px; }
+.lc-progress-track { flex: 1; height: 8px; border-radius: 999px; background: var(--surface-muted, #eef1f4); overflow: hidden; }
+.lc-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #34d399, #059669); transition: width .4s ease; }
+.lc-summary-count { font-size: 12px; color: var(--muted, #6b7280); white-space: nowrap; }
+
+.lc-flow-section { padding: 20px 16px; }
+.lc-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+}
+.lc-node {
+  flex: 1 1 0;
+  min-width: 128px;
+  max-width: 180px;
+  border: 1.5px solid var(--border, #d8dce0);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  padding: 12px 12px 10px;
+  cursor: pointer;
+  position: relative;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.lc-node:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 40, 80, .12); }
+.lc-node:focus-visible { outline: 2px solid var(--accent, #0f62fe); outline-offset: 2px; }
+.lc-node-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.lc-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.lc-label { font-weight: 600; font-size: 13px; }
+.lc-hint { font-size: 11px; color: var(--muted, #6b7280); margin-bottom: 4px; }
+.lc-detail { font-size: 12px; line-height: 1.4; min-height: 2.6em; }
+.lc-at { font-size: 11px; color: var(--muted, #6b7280); margin-top: 4px; min-height: 1.2em; }
+
+/* 状态配色 */
+.lc-node.lc-done { border-color: #059669; }
+.lc-node.lc-done .lc-dot { background: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, .18); }
+.lc-node.lc-done .lc-label { color: #046c4e; }
+.lc-node.lc-pending { border-color: #0f62fe; }
+.lc-node.lc-pending .lc-dot { background: #0f62fe; animation: lc-pulse 1.6s ease infinite; }
+.lc-node.lc-pending .lc-label { color: #0f62fe; }
+.lc-node.lc-skipped { border-color: #9ca3af; border-style: solid; background: var(--surface-muted, #f4f5f7); }
+.lc-node.lc-skipped .lc-dot { background: #9ca3af; }
+.lc-node.lc-skipped .lc-label { color: #6b7280; text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: #9ca3af; }
+.lc-node.lc-none { border-style: dashed; border-color: #cbd5e1; background: transparent; }
+.lc-node.lc-none .lc-dot { background: transparent; border: 1.5px dashed #cbd5e1; }
+.lc-node.lc-none .lc-label { color: #9ca3af; }
+
+@keyframes lc-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(15, 98, 254, .45); }
+  70% { box-shadow: 0 0 0 8px rgba(15, 98, 254, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(15, 98, 254, 0); }
+}
+
+.lc-arrow { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; position: relative; }
+.lc-arrow-line { position: absolute; left: 4px; right: 12px; top: 50%; height: 2px; background: var(--border, #cbd5e1); }
+.lc-arrow-head { position: absolute; right: 4px; top: 50%; width: 0; height: 0; margin-top: -5px; border-left: 8px solid var(--border, #cbd5e1); border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.lc-node.lc-done + .lc-arrow .lc-arrow-line { background: #059669; }
+.lc-node.lc-done + .lc-arrow .lc-arrow-head { border-left-color: #059669; }
+
+.lc-detail-panel { margin-top: 10px; }
+.lc-detail-panel pre.ledger-note { max-height: 380px; overflow: auto; }
+
+/* 移动端：纵向管线 */
+@media (max-width: 720px) {
+  .lc-flow { flex-direction: column; overflow-x: visible; }
+  .lc-node { max-width: none; width: 100%; }
+  .lc-arrow { flex: 0 0 26px; width: 100%; }
+  .lc-arrow-line { left: 22px; right: auto; top: -4px; height: 30px; width: 2px; margin: 0; }
+  .lc-arrow-head { left: 17px; right: auto; top: 26px; margin-top: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--border, #cbd5e1); border-bottom: none; }
+  .lc-summary-progress { max-width: none; }
+}
