@@ -25,12 +25,12 @@
     ],
     "reason": "low_confidence",
     "adjudication": {
-      "adjudicated_by": "human-final-review",
-      "adjudicated_at": "2026-10-01T22:51:33+00:00",
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:40.259316+00:00",
       "final_label": "CLEAR",
-      "method": "user-final",
-      "authorized": "用户 Discord #evolve 2026-10-02 06:51 终审裁定「全部 clear」",
-      "note": "皇马主场研究（market 3977525），双判一致 CLEAR 0.75/0.72，低置信触发程序性复核"
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

@@ -1,0 +1,35 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m006",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-bbc-sport",
+      "evidence-2-espn",
+      "evidence-4-laliga-official-results"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ],
+    "review_reason": "structural_check_failed",
+    "structural_checks": {
+      "ranking_complete": true,
+      "contrary_case_present": true,
+      "evidence_count": true,
+      "independent_publishers": true,
+      "evidence_grounded": true,
+      "evidence_freshness": false,
+      "no_post_cutoff_evidence": true
+    },
+    "adjudication": {
+      "adjudicated_by": "longerian(via-AI-delegation)",
+      "adjudicated_at": "2026-10-21T14:45:53.740998+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-21: 按历史裁决口径代裁",
+      "note": "evidence_freshness 不达标（证据过期），留 WATCH 标本"
+    }
+  }
+]

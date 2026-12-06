@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260915T000150Z:4192762",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-3",
+          "evidence-5"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-18T01:11:59.470200+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "user_approval_discord_20261018",
+      "note": "judge分歧案: judge-a CLEAR 0.78 / judge-b WATCH 0.62，分歧点为evidence-2/5单源认定，按『单源撑排序从严』口径裁WATCH"
+    }
+  }
+]

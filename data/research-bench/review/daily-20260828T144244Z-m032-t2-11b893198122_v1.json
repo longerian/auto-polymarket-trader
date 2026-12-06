@@ -1,0 +1,45 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m032-t2-11b893198122",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-1-mightytips-starting11-com",
+          "evidence-2-fox-sports-yahoo-playmakerstats",
+          "evidence-3-sports-mole"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-1-mightytips-starting11-com",
+          "evidence-2-fox-sports-yahoo-playmakerstats",
+          "evidence-3-sports-mole"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human",
+      "adjudicated_at": "2026-10-15T00:11:00.049442+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
+      "note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳"
+    }
+  },
+  {
+    "human_decision": {
+      "label": "CLEAR",
+      "decided_at": "2026-09-12T01:35:00+00:00",
+      "decided_by": "AI-on-behalf-of-longerian (Discord delegation 2026-09-12, precedent 2026-08-20)",
+      "basis": "post-hoc adjudication using actual match results (Polymarket market_resolutions, gamma) + judge records",
+      "note": "Paris FC beat Nice(home胜): 预测home第一，赛果home，方向命中"
+    }
+  }
+]

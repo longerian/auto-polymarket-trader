@@ -1,0 +1,43 @@
+[
+  {
+    "case_id": "daily-20260828T144244Z-m024-t24-d651210adef2",
+    "judges": [
+      {
+        "judge_id": "polymarket-judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-1-football-whispers",
+          "evidence-2-sports-mole"
+        ]
+      },
+      {
+        "judge_id": "polymarket-judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-1-football-whispers",
+          "evidence-2-sports-mole"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:37.505119+00:00",
+      "final_label": "WATCH",
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree WATCH - mechanical writeback per agreed label, no re-adjudication."
+    }
+  },
+  {
+    "human_decision": {
+      "label": "WATCH",
+      "decided_at": "2026-09-10T14:49:19.599641+00:00",
+      "decided_by": "AI-on-behalf-of-longerian (Discord delegation 2026-09-10, precedent 2026-08-20)",
+      "basis": "post-hoc adjudication using actual match results + judge records",
+      "note": "Same fixture, second delegation. WATCH."
+    }
+  }
+]

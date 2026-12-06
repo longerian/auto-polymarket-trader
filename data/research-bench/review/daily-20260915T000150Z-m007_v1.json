@@ -1,0 +1,36 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m007",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0-statz-dinamo-zagreb-stats-2026-2027",
+          "evidence-1-transfermarkt-gnk-dinamo-zagreb-schedule-26-27",
+          "evidence-3-fox-sports-be-er-sheva-israeli-premier-league-standings",
+          "evidence-5-transfermarkt-hapoel-beer-sheva-schedule-26-27"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-1-transfermarkt-gnk-dinamo-zagreb-schedule-26-27",
+          "evidence-3-fox-sports-be-er-sheva-israeli-premier-league-standings",
+          "evidence-4-tactical-logic-ai-h-beer-sheva-vs-dinamo-zagreb-prediction-xg-analysis"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-15T23:29:34.339823+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "note": "judge分歧CLEAR0.70/WATCH0.70;迪纳摩客场战绩两源冲突未reconcile+零H2H+以超3轮小样本;研究给平0.28最低但实际0-0平局,平局被系统性低估,judge-b疑虑成立;赛果2026-10-16核实(VAVEL/The Athletic)"
+    }
+  }
+]

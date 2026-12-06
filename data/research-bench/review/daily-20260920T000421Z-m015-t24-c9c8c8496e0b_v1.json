@@ -1,0 +1,41 @@
+[
+  {
+    "case_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-5",
+          "evidence-6",
+          "evidence-7"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-3",
+          "evidence-6",
+          "evidence-7",
+          "evidence-0"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-05T01:25:14.350846+00:00",
+      "final_label": "WATCH",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-05",
+      "note": "Delegated. Judge split CLEAR 0.62 vs WATCH 0.60. judge-b correctly flags: probability build rests on preview aggregation (feature_snapshot build_failed, no Elo), low-tier betting-preview outlets in mix, stale H2H, single-source injury report. Betis away-form reconstruction from secondary reporting. WATCH per weaker-side evidence-tier rationale."
+    }
+  }
+]

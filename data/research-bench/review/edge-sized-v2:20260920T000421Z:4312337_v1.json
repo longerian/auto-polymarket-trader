@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260920T000421Z:4312337",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-5"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.75,
+        "material_evidence_ids": [
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-5"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-03T14:52:42.249897+00:00",
+      "final_label": "WATCH",
+      "method": "delegated+match-result",
+      "authorized": "longerian-discord-2026-12-03",
+      "note": "Delegated adjudication. Judge split WATCH 0.62 vs CLEAR 0.75; judge-a explicitly flags evidence base adequate-not-strong. Match: Lecce 0-2 Milan confirms risk case. WATCH retained per weaker-side rationale."
+    }
+  }
+]

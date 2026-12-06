@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m001",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.65,
+        "material_evidence_ids": [
+          "evidence-1-espn-footballwhispers",
+          "evidence-3-fotmob-yahoo-sports",
+          "evidence-7-dimers"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-espn-bbc-sport",
+          "evidence-1-espn-footballwhispers",
+          "evidence-3-fotmob-yahoo-sports",
+          "evidence-7-dimers"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human-final-review",
+      "adjudicated_at": "2026-09-25T14:54:00+00:00",
+      "final_label": "WATCH",
+      "method": "user-final",
+      "authorized": "用户 Discord #evolve 2026-09-25 22:54 终审裁定 WATCH",
+      "note": "真分歧 case：judge-a WATCH 0.65 vs judge-b CLEAR 0.78。用户采纳 judge-a：7 条证据中 5 条支持 home 而 ranking 排 away 第一，客胜结论主要依赖单一 Dimers 模型（42.1% vs 33.8%），自家 contrary_case 承认埃弗顿论据扎实——属「单模型押注+证据权重与排序方向背离」结构性弱点，与 9/20 m016「prior 压过当季证据」同族，留 WATCH 标本"
+    }
+  }
+]

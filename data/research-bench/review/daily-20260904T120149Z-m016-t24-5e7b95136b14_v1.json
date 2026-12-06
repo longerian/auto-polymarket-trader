@@ -1,0 +1,39 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m016-t24-5e7b95136b14",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.85,
+        "material_evidence_ids": [
+          "evidence-0-premier-league-official-club-page",
+          "evidence-1-premier-league-official-club-page",
+          "evidence-2-abc-news-ap-wire",
+          "evidence-5-yahoo-sports-draftkings-predictions-and-espn-fixtures"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.65,
+        "material_evidence_ids": [
+          "evidence-0-premier-league-official-club-page",
+          "evidence-1-premier-league-official-club-page",
+          "evidence-2-abc-news-ap-wire",
+          "evidence-4-yahoo-sports-preview",
+          "evidence-5-yahoo-sports-draftkings-predictions-and-espn-fixtures"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human",
+      "adjudicated_at": "2026-09-20T14:26:58+00:00",
+      "final_label": "WATCH",
+      "method": "user-direct",
+      "authorized": "2026-09-20 Discord #evolve 用户亲自裁定（judge-a CLEAR 0.85 vs judge-b WATCH 0.65 言辞分歧，留用户裁决）",
+      "note": "Hull City vs Aston Villa（market 3792016）：7条证据4条支持home仅1条支持away，结论却排away第一，主要依赖阵容质量prior与单一博彩隐含概率(~51% away)，当季表现证据缺位——结论方向与证据方向相反、prior驱动的推理强度不足，判WATCH"
+    }
+  }
+]

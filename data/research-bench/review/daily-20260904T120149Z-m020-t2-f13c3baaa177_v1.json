@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m020-t2-f13c3baaa177",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-0-yahoo-sports-the-football-faithful-roma-predicted-lineup-and-team-news",
+          "evidence-1-sky-sport-italia-probabile-formazione-real-time-matchday",
+          "evidence-2-dazn-news-italia-serie-a-3-9-4",
+          "evidence-3-toffeeweb-roma-vs-atalanta-predictions-picks-odds"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-yahoo-sports-the-football-faithful-roma-predicted-lineup-and-team-news",
+          "evidence-1-sky-sport-italia-probabile-formazione-real-time-matchday",
+          "evidence-2-dazn-news-italia-serie-a-3-9-4",
+          "evidence-3-toffeeweb-roma-vs-atalanta-predictions-picks-odds"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:37.210054+00:00",
+      "final_label": "CLEAR",
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
+    }
+  }
+]

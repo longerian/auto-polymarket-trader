@@ -1,0 +1,38 @@
+[
+ {
+  "case_id": "edge-sized-v2:20260913T120153Z:4053133",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+     "evidence-0-sports-mole-match-preview",
+     "evidence-1-mightytips-la-liga-preview",
+     "evidence-4-footballfeaturesnapshotv1-computed-elo"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.7,
+    "material_evidence_ids": [
+     "evidence-0-sports-mole-match-preview",
+     "evidence-1-mightytips-la-liga-preview",
+     "evidence-2-sports-mole-team-news",
+     "evidence-4-footballfeaturesnapshotv1-computed-elo"
+    ]
+   }
+  ],
+  "reason": "judge_disagreement",
+  "adjudication": {
+   "adjudicated_by": "human-delegate-ai",
+   "adjudicated_at": "2026-10-14T14:47:42+00:00",
+   "final_label": "WATCH",
+   "method": "precedent+actual-result",
+   "authorized": "2026-10-14 Discord #evolve 用户授权代裁（沿用评研究质量非赛果、单源撑排序从严、同场不同lineage终态一致先例）",
+   "result_evidence": "Villarreal 1-2 Betis（2026-09-14 西甲，away 客胜）；研究 away 0.39 首选命中但与 home 0.33 差距仅 6pp，排序主要靠单一 computed Elo + Mightytips 博彩软源支撑；采纳 judge-a 严标准（WATCH 0.78）：薄证据撑弱排序属 material 瑕疵，结果命中不豁免，判 WATCH",
+   "note": "Villarreal 1-2 Betis（2026-09-14 西甲，away 客胜）；研究 away 0.39 首选命中但与 home 0.33 差距仅 6pp，排序主要靠单一 computed Elo + Mightytips 博彩软源支撑；采纳 judge-a 严标准（WATCH 0.78）：薄证据撑弱排序属 material 瑕疵，结果命中不豁免，判 WATCH"
+  }
+ }
+]

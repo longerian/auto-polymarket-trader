@@ -1,0 +1,35 @@
+[
+  {
+    "case_id": "daily-20260917T000347Z-m005",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-3"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-3"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "AI-on-behalf-of-longerian (Discord delegation 2026-10-22, standing authorization 2026-10-21)",
+      "adjudicated_at": "2026-10-22T14:22:20.793505+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "note": "双源交叉佐证（WhoScored+Sports Mole 独立一致支撑积分榜/近况/个体质量论），双 judge 0.72/0.72 分歧实为同质证据下的阈值差异。裁 CLEAR。"
+    }
+  }
+]

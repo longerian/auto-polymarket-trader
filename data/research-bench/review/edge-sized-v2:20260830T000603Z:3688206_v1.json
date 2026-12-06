@@ -1,0 +1,44 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260830T000603Z:3688206",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.75,
+    "material_evidence_ids": [
+      "evidence-0-sports-mole-match-guide-data-analysis",
+      "evidence-1-yahoo-sports-currentupdate-preview",
+      "evidence-2-espn-africa-match-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ],
+    "review_reason": "structural_check_failed",
+    "structural_checks": {
+      "ranking_complete": false,
+      "contrary_case_present": true,
+      "evidence_count": true,
+      "independent_publishers": true,
+      "evidence_grounded": true,
+      "evidence_freshness": true,
+      "no_post_cutoff_evidence": true
+    },
+    "adjudication": {
+      "adjudicated_by": "longerian(via-AI-delegation)",
+      "adjudicated_at": "2026-10-21T14:46:29.102825+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-21: 按历史裁决口径代裁；纠偏 2026-10-21 误裁",
+      "note": "纠正：本案 2026-09-12 已按 8/20 授权先例裁 WATCH（Aston Villa vs Arsenal，ranking_complete 结构缺陷成立），今日 CLEAR 属重复裁决，按『人工已裁不重判』恢复 WATCH"
+    }
+  },
+  {
+    "human_decision": {
+      "label": "WATCH",
+      "decided_at": "2026-09-12T01:35:00+00:00",
+      "decided_by": "AI-on-behalf-of-longerian (Discord delegation 2026-09-12, precedent 2026-08-20)",
+      "basis": "post-hoc adjudication using actual match results (Polymarket market_resolutions, gamma) + judge records",
+      "note": "Aston Villa vs Arsenal: Arsenal客胜，方向命中；但structural check ranking_complete=false（三态排序不完整），研究产物结构缺陷成立，记WATCH"
+    }
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260903T000536Z:3772660",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-premier-league-official-site",
+      "evidence-1-goal-com-match-preview",
+      "evidence-5-sportsmole",
+      "evidence-6-espn",
+      "evidence-7-goal-com-match-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ],
+    "review_reason": "structural_check_failed",
+    "structural_checks": {
+      "ranking_complete": false,
+      "contrary_case_present": true,
+      "evidence_count": true,
+      "independent_publishers": true,
+      "evidence_grounded": true,
+      "evidence_freshness": true,
+      "no_post_cutoff_evidence": true
+    },
+    "adjudication": {
+      "adjudicated_by": "longerian(via-AI-delegation)",
+      "adjudicated_at": "2026-10-21T14:45:53.252405+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-21: 按历史裁决口径代裁",
+      "note": "仅结构检查 ranking_complete 缺项，内容无瑕疵，沿用 9/30 先例"
+    }
+  }
+]

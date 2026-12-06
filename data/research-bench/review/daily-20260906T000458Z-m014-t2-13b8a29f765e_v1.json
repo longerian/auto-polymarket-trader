@@ -1,0 +1,41 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m014-t2-13b8a29f765e",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-italia-report-dalla-continassa",
+          "evidence-1-fotmob-injured-suspended-panel-alimentato-da-opta",
+          "evidence-2-virgilio-sport-statistiche-stagionali-serie-a",
+          "evidence-3-sky-sport-italia",
+          "evidence-4-eurosport-italia",
+          "evidence-5-bwin-it"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-italia-report-dalla-continassa",
+          "evidence-1-fotmob-injured-suspended-panel-alimentato-da-opta",
+          "evidence-2-virgilio-sport-statistiche-stagionali-serie-a",
+          "evidence-3-sky-sport-italia",
+          "evidence-4-eurosport-italia"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:40.722880+00:00",
+      "final_label": "CLEAR",
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
+    }
+  }
+]

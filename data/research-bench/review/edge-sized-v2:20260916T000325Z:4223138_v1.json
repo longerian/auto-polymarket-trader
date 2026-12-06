@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260916T000325Z:4223138",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-2",
+          "evidence-3"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-20T00:35:25.407328+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-20 08:35 用户裁定",
+      "note": "judge分歧案：单源伤停证据已如实披露、结论温和且与证据自洽，赛果验证方向命中（水晶宫4-0主胜）；按评研究质量口径裁 CLEAR"
+    }
+  }
+]

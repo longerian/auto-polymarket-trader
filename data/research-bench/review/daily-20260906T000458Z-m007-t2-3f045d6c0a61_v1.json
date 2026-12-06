@@ -1,0 +1,39 @@
+[
+  {
+    "case_id": "daily-20260906T000458Z-m007-t2-3f045d6c0a61",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-0-sport-fr",
+          "evidence-1-sportsgambler",
+          "evidence-2-incroyable-angers-sco",
+          "evidence-3-transfermarkt-france",
+          "evidence-4-onefootball-fr"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-sport-fr",
+          "evidence-1-sportsgambler",
+          "evidence-3-transfermarkt-france",
+          "evidence-4-onefootball-fr"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:37.791375+00:00",
+      "final_label": "CLEAR",
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
+    }
+  }
+]

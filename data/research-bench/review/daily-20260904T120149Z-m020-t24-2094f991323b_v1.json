@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "daily-20260904T120149Z-m020-t24-2094f991323b",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0-wikipedia-2026-27-as-roma-season",
+          "evidence-1-sportsgambler-match-preview",
+          "evidence-2-mightytips-preview",
+          "evidence-6-sports-mole-match-guide"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-wikipedia-2026-27-as-roma-season",
+          "evidence-1-sportsgambler-match-preview",
+          "evidence-2-mightytips-preview",
+          "evidence-4-fotmob-match-page",
+          "evidence-5-sports-mole-preview",
+          "evidence-6-sports-mole-match-guide"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human",
+      "adjudicated_at": "2026-09-24T14:32:00+00:00",
+      "final_label": "WATCH",
+      "method": "user-direct",
+      "authorized": "2026-09-24 Discord #evolve 用户亲自裁定（judge-a CLEAR 0.78 vs judge-b WATCH 0.72 言辞分歧，留用户裁决）",
+      "note": "Roma vs Atalanta（market 3789630）同场不同 lineage 复判：沿用 2026-09-21 m020-t24-5e7b95136b14 先例维持口径一致——采纳 judge-b 严标准：xG≈0.68 单源未验证、Roma 开季对手身份 ESPN/FotMob 冲突未解决、Atalanta H2H 压制信号被承认但未量化进最终概率（0.47 基本照搬模型形状）；单源依赖与源冲突属 material 瑕疵，判WATCH。同场两个 lineage 终态一致，Silver 口径不污染"
+    }
+  }
+]

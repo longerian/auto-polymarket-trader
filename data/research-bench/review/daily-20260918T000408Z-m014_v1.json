@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20260918T000408Z-m014",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-2",
+          "evidence-4"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3",
+          "evidence-4"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "AI-on-behalf-of-longerian (Discord delegation 2026-10-22, standing authorization 2026-10-21)",
+      "adjudicated_at": "2026-10-22T14:22:21.016381+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "note": "Coventry vs Forest：核心论据（0分0球10失、森林维拉首胜、攻击端减员）多源独立相互强化（Football Whispers/Wikipedia/Sports Mole/Yahoo），judge-a 顾虑未构成结构性弱点。裁 CLEAR。"
+    }
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20260917T000347Z-m001",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.7,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2",
+          "evidence-3"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "AI-on-behalf-of-longerian (Discord delegation 2026-10-22, standing authorization 2026-10-21)",
+      "adjudicated_at": "2026-10-22T14:22:20.735621+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "note": "拜仁vs Union：双judge rationale 均认可排名-证据一致、contrary_case 实质完整、limitations 诚实披露快照失败并降置信度；judge-b 唯一顾虑为来源仅两家二手预览媒体，属来源层级非结构性弱点。裁 CLEAR。"
+    }
+  }
+]

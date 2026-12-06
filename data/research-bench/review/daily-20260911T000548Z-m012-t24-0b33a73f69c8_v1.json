@@ -1,0 +1,32 @@
+[
+  {
+    "case_id": "daily-20260911T000548Z-m012-t24-0b33a73f69c8",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-1-sports-mole-match-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-1-sports-mole-match-preview"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human",
+      "adjudicated_at": "2026-10-15T00:11:00.187677+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
+      "note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳"
+    }
+  }
+]

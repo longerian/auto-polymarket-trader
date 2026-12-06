@@ -1,0 +1,35 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m010-t2-f111f8fdf4f5",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-2"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.78,
+        "material_evidence_ids": [
+          "evidence-0",
+          "evidence-1",
+          "evidence-2"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "longerian",
+      "adjudicated_at": "2026-10-20T14:45:43.784575+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-20 22:45 用户裁定",
+      "note": "judge分歧案：模型与市场隐含约10个百分点张力已如实披露、结论克制倾向no_trade体现价值边际意识，按评研究质量口径裁 CLEAR"
+    }
+  }
+]

@@ -1,0 +1,36 @@
+[
+ {
+  "case_id": "daily-20260911T000548Z-m024-t24-0b33a73f69c8",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.62,
+    "material_evidence_ids": [
+     "evidence-0-goal-com-laliga-preview",
+     "evidence-2-goal-com-laliga-preview",
+     "evidence-5-goal-com-laliga-preview"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+     "evidence-0-goal-com-laliga-preview",
+     "evidence-2-goal-com-laliga-preview",
+     "evidence-5-goal-com-laliga-preview"
+    ]
+   }
+  ],
+  "reason": "judge_disagreement",
+  "adjudication": {
+   "adjudicated_by": "human",
+   "adjudicated_at": "2026-10-11T14:47:12+00:00",
+   "final_label": "WATCH",
+   "method": "user-direct",
+   "authorized": "2026-10-11 Discord #evolve 用户亲自裁定（judge 分歧 WATCH 0.62 / CLEAR 0.78）",
+   "note": "皇马 vs 巴列卡诺（西甲）：judge-a WATCH 与 judge-b CLEAR 分歧，且证据单源集中于 Goal.com；沿用「评研究质量非赛果」「单源撑榜首排序从严」及 m012-t24 单源分歧案 WATCH 先例，判 WATCH"
+  }
+ }
+]

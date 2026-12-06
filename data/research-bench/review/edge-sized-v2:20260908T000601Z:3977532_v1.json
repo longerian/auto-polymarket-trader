@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "edge-sized-v2:20260908T000601Z:3977532",
+    "tier": "silver",
+    "label": "CLEAR",
+    "confidence": 0.78,
+    "material_evidence_ids": [
+      "evidence-0-espn-barcelona-results",
+      "evidence-1-fotmob-feyenoord-overview",
+      "evidence-2-yahoo-sports-mundo-deportivo-the-athletic-injury-report",
+      "evidence-3-the-athletic-match-injury-report",
+      "evidence-4-goal-com-match-preview"
+    ],
+    "judge_ids": [
+      "judge-a",
+      "judge-b"
+    ],
+    "review_reason": "structural_check_failed",
+    "structural_checks": {
+      "ranking_complete": false,
+      "contrary_case_present": true,
+      "evidence_count": true,
+      "independent_publishers": true,
+      "evidence_grounded": true,
+      "evidence_freshness": true,
+      "no_post_cutoff_evidence": true
+    },
+    "adjudication": {
+      "adjudicated_by": "longerian(via-AI-delegation)",
+      "adjudicated_at": "2026-10-21T14:45:53.306221+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "Discord #evolve 2026-10-21: 按历史裁决口径代裁",
+      "note": "与老板 2026-09-30 亲裁 CLEAR 同案（仅 ranking_complete 缺项、内容无瑕疵），本次补录落盘"
+    }
+  }
+]

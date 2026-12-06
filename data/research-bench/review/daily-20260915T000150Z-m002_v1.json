@@ -1,0 +1,37 @@
+[
+ {
+  "case_id": "daily-20260915T000150Z-m002",
+  "judges": [
+   {
+    "judge_id": "judge-a",
+    "label": "WATCH",
+    "confidence": 0.62,
+    "material_evidence_ids": [
+     "evidence-2-espn-fox-sports",
+     "evidence-3-wikipedia-2026-27-czech-first-league-statsultra-projections",
+     "evidence-0-espn"
+    ]
+   },
+   {
+    "judge_id": "judge-b",
+    "label": "CLEAR",
+    "confidence": 0.72,
+    "material_evidence_ids": [
+     "evidence-0-espn",
+     "evidence-2-espn-fox-sports",
+     "evidence-3-wikipedia-2026-27-czech-first-league-statsultra-projections"
+    ]
+   }
+  ],
+  "reason": "judge_disagreement",
+  "adjudication": {
+   "adjudicated_by": "human-delegate-ai",
+   "adjudicated_at": "2026-10-14T14:47:42+00:00",
+   "final_label": "WATCH",
+   "method": "precedent+actual-result",
+   "authorized": "2026-10-14 Discord #evolve 用户授权代裁（沿用评研究质量非赛果、单源撑排序从严、同场不同lineage终态一致先例）",
+   "result_evidence": "Ararat-Armenia 1-4 Sparta Praha（2026-09-16 欧联，away 客胜）；研究 away 0.55 首选命中。分歧案：采纳 judge-a 严标准（WATCH 0.62）——证据链 ESPN+Wikipedia(捷甲)+statsultra 偏薄，0.55 排序主要由跨联赛 class-gap prior 驱动而非独立证据量化，与 9/20 m016「prior 压过当季证据」同族；结果大胜不豁免推理强度不足，判 WATCH",
+   "note": "Ararat-Armenia 1-4 Sparta Praha（2026-09-16 欧联，away 客胜）；研究 away 0.55 首选命中。分歧案：采纳 judge-a 严标准（WATCH 0.62）——证据链 ESPN+Wikipedia(捷甲)+statsultra 偏薄，0.55 排序主要由跨联赛 class-gap prior 驱动而非独立证据量化，与 9/20 m016「prior 压过当季证据」同族；结果大胜不豁免推理强度不足，判 WATCH"
+  }
+ }
+]

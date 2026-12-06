@@ -1,0 +1,34 @@
+[
+  {
+    "case_id": "daily-20260912T120522Z-m005",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
+          "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0-transfermarkt-hamburger-sv-schedule-26-27",
+          "evidence-4-get-german-football-news-hsv-2026-27-tactical-preview"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human",
+      "adjudicated_at": "2026-10-15T00:11:00.224110+00:00",
+      "final_label": "WATCH",
+      "method": "precedent+judge-verdict",
+      "authorized": "2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
+      "note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳"
+    }
+  }
+]

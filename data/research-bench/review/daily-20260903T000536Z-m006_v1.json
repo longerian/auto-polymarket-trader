@@ -1,0 +1,40 @@
+[
+  {
+    "case_id": "daily-20260903T000536Z-m006",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-2-transfermarkt-worldfootball-net",
+          "evidence-3-yahoo-sports-get-french-football-news",
+          "evidence-4-fotmob-starting11-com",
+          "evidence-0-espn-goal-com"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.82,
+        "material_evidence_ids": [
+          "evidence-0-espn-goal-com",
+          "evidence-1-sportsmole-espn",
+          "evidence-2-transfermarkt-worldfootball-net",
+          "evidence-3-yahoo-sports-get-french-football-news",
+          "evidence-4-fotmob-starting11-com",
+          "evidence-6-sportsmole-the-athletic"
+        ]
+      }
+    ],
+    "reason": "judge_disagreement",
+    "adjudication": {
+      "adjudicated_by": "human",
+      "adjudicated_at": "2026-10-15T00:11:00.097120+00:00",
+      "final_label": "CLEAR",
+      "method": "precedent+judge-verdict",
+      "authorized": "2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
+      "note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳"
+    }
+  }
+]

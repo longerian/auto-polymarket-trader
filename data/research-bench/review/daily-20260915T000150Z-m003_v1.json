@@ -1,0 +1,37 @@
+[
+  {
+    "case_id": "daily-20260915T000150Z-m003",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "CLEAR",
+        "confidence": 0.68,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-fixture-h2h-preview",
+          "evidence-1-eaglepredict-h2h-stats",
+          "evidence-3-laliga-com-official-fixtures-results"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "CLEAR",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-goal-com-fixture-h2h-preview",
+          "evidence-1-eaglepredict-h2h-stats",
+          "evidence-3-laliga-com-official-fixtures-results",
+          "evidence-4-the-athletic-atletico-madrid-schedule"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:39.182357+00:00",
+      "final_label": "CLEAR",
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
+    }
+  }
+]
