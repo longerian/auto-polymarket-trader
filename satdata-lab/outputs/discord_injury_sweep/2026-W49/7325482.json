@@ -1,0 +1,13 @@
+{
+ "market_id": "7325482",
+ "match": "Aston Villa vs Everton",
+ "kickoff_bj": "2026-12-02T20:15:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:943ef61e-9b34-49a4-8971-c772290021a4:message-tool:mvif686keJVAZClpQ2a-DfZ9:call_483162450ef8438dac8a410b:0",
+   "timestamp": "2026-12-02T18:16:35.733Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 02:15（北京时间）\n\n**认领候选**：m007 — Aston Villa vs Everton（EPL，开球 12-03 04:15 北京时间，market 7325482）\n\n**最终决策**：终态 no_trade（T-2 复核判定，候选终止，无订单提交）\n\n**T-2 复核要点**（含 missing-signals 必查项刷新）：\n- **维拉近况（EPL 低迷主队场景刷新）**：各项赛事 7 场不胜（D4 L3），联赛 13 位 15 分、12 轮 6 平；11/28 客场被 Ipswich 两度扳平 2-2\n- **埃弗顿平局密集 profile（同场景刷新）**：10 位 17 分，11/29 德比 1-1 利物浦；客场 1胜3平2负，赛季 13 场 6 零封\n- **伤停刷新**：维拉缺 Ruggeri（腿筋，恢复训练但未复出）+ Onana；埃弗顿缺队长 Tarkowski（停赛至 12/13，Keane 替补）+ Nørgaard（跟腱就医）；Branthwaite 可用但负荷管理\n- **H2H**：近 5 次交锋维拉 2 胜、埃弗顿 1 胜、2 平；上次 2026 年 1 月埃弗顿客场 1-0 胜；近 5 次中 4 场进球 ≤1\n- **赔率一致性**：博彩公司仍将维拉列为热门（-102~-105，平局 +270，埃弗顿 +275），研究 ranking 为 draw>home>away 与市场仅部分一致（partial），medium confidence 不足以通过下单门槛\n- **天气/行程**：伯明翰 12/2 阴冷有雨（~9°C），无实质影响；双方休息对等\n\n无纸盘订单号（未进入 approve_trade / daily-auto-execute）。本次 session 以 terminal_no_trade 结束。"
+  }
+ ]
+}

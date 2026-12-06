@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_AC_Monza_vs_Como",
+ "match": "AC Monza vs Como",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:2563ad60-e900-48af-9b64-a0f696fcd647:message-tool:LeXR6jFAWRamQU0_ttsqLKdC:call_4b3fc48ae3ed46f981af4cd1:0",
+   "timestamp": "2026-12-05T12:48:25.054Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-12-05 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health: ✅（warn：24h 内 2 条 failure audit 事件，非阻断）\n- DB 备份: ✅（backups/trader-20261205T120027Z.db，pruned=1）\n- 规则/lessons/missing-signals 读取: ✅（无熔断触发）\n- daily-run 扫描: ✅（read-only，manifest 20261204T000105Z，25 候选）\n- T-24 研究（K3 delegation）: ✅ 本槽位 8/25 completed_valid（k3-on 路由，全走 spawn-bridge drain）\n- sync / settle / reconcile: ✅（open_orders=0，trades=48，equity=760.87，settle resolved=0，reconcile 全零）\n- 决策日志 + 记忆备份: ✅（VERIFY-PINS: PASS）\n\n### 📋 READY 比赛\n本槽位无新单入场决策（T-2 窗口未到/研究未全），dispatcher 将按 durable T-2 调度处理。\n\n### 🚫 NO TRADE 比赛\n研究已完成（等待 T-2 评估）：m001、m004、m005、m006、m008、m019、m023、m025\n研究失败留待下槽位：m003（AC Monza vs Como 1907）、m022（Lens vs Le Havre）、m002 —— 多次 failed_provider（reconciled_identity_untrusted / spawn_nonzero）\n\n### 📦 scan_batch 进度\n- completed=8 / total=25，remaining=17\n- 本批 batch_keys：m022/m009/m003/m011/m015/m014/m020/m007（其中 m003/m022 因 provider 失败未成；k3-dispatch 顺序推进了 m008/m006/m004 替补）\n- K3 delegation: research 8/8 batch-slots valid this occurrence（3 次重试失败留 pending）\n- 下一批预告（08:00 槽位）：m022、m009、m003、m011、m015、m014、m020、m007 优先\n\n### 🎚️ 当前策略参数\n- per_match_fraction=0.008，max_orders_per_day=3，minimum_top_probability=0.42，minimum_top_gap=0.10（英超 0.45 / 巴甲 0.45 联赛覆盖）\n\n### ⚠️ 事件记录\n- bridge_drain.py emit-spawns 模板自带的 _jsB64 有编码 bug（b2>>2 应为 b2>>6），多字节 payload 的 write-response 全部失败（UnicodeDecodeError）；本 run 已改用正确 base64 完成 drain 并回写失败回执。建议修复 scripts/bridge_drain.py 模板。\n- exec 失败已消化：k3-dispatch 首个 batch exec 以 failed 退出（scan-note/路由前置命令混跑 exit code），已按 delegation 状态与 0 pending 收敛确认无遗留。\n\nscan: completed=8 remaining=17 batch_done=K/N(本槽位 8/8 slots) blocker=m003/m022/m002(provider重试)"
+  }
+ ]
+}

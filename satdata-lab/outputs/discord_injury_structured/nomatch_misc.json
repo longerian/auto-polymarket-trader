@@ -1,0 +1,26 @@
+{
+ "market_id": "nomatch_misc",
+ "match": null,
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "WWK",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 天气（WWK Arena，Open-Meteo）：约 -2°C 无降水，无实质影响；missing-signals 同场景条目（欧战/英式周夹击疲劳、伤病名单）均已覆盖，故未给 high confidence（正选名单开赛前 ~75 分钟才发布，属客观限制）",
+   "message_id": "call_8d330d9c6bca4bc38d9a4966:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Open-Meteo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 天气（WWK Arena，Open-Meteo）：约 -2°C 无降水，无实质影响；missing-signals 同场景条目（欧战/英式周夹击疲劳、伤病名单）均已覆盖，故未给 high confidence（正选名单开赛前 ~75 分钟才发布，属客观限制）",
+   "message_id": "call_8d330d9c6bca4bc38d9a4966:0",
+   "pit_class": "t2"
+  }
+ ]
+}

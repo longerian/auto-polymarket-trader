@@ -1,0 +1,76 @@
+{
+ "market_id": "nomatch_Eintracht_Frankfurt_vs_SV_Werder_Bremen",
+ "match": "Eintracht Frankfurt vs SV Werder Bremen",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Agu",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Werder 伤停刷新（DeichStube 跟队，12-05）：Grüll 伤愈回归首发、Weiser 替补待命；缺阵 7 人（Njinmah/Agu/Stage/Musah/Alvero/Ndiaye/Topp），Stark 感染存疑——伤停场景必查项已覆盖",
+   "message_id": "call_e26429801ad04b8ca4d5d73b:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Stage",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Werder 伤停刷新（DeichStube 跟队，12-05）：Grüll 伤愈回归首发、Weiser 替补待命；缺阵 7 人（Njinmah/Agu/Stage/Musah/Alvero/Ndiaye/Topp），Stark 感染存疑——伤停场景必查项已覆盖",
+   "message_id": "call_e26429801ad04b8ca4d5d73b:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Musah",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Werder 伤停刷新（DeichStube 跟队，12-05）：Grüll 伤愈回归首发、Weiser 替补待命；缺阵 7 人（Njinmah/Agu/Stage/Musah/Alvero/Ndiaye/Topp），Stark 感染存疑——伤停场景必查项已覆盖",
+   "message_id": "call_e26429801ad04b8ca4d5d73b:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Alvero",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Werder 伤停刷新（DeichStube 跟队，12-05）：Grüll 伤愈回归首发、Weiser 替补待命；缺阵 7 人（Njinmah/Agu/Stage/Musah/Alvero/Ndiaye/Topp），Stark 感染存疑——伤停场景必查项已覆盖",
+   "message_id": "call_e26429801ad04b8ca4d5d73b:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Ndiaye",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Werder 伤停刷新（DeichStube 跟队，12-05）：Grüll 伤愈回归首发、Weiser 替补待命；缺阵 7 人（Njinmah/Agu/Stage/Musah/Alvero/Ndiaye/Topp），Stark 感染存疑——伤停场景必查项已覆盖",
+   "message_id": "call_e26429801ad04b8ca4d5d73b:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Njinmah",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Werder 伤停刷新（DeichStube 跟队，12-05）：Grüll 伤愈回归首发、Weiser 替补待命；缺阵 7 人（Njinmah/Agu/Stage/Musah/Alvero/Ndiaye/Topp），Stark 感染存疑——伤停场景必查项已覆盖",
+   "message_id": "call_e26429801ad04b8ca4d5d73b:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Topp",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Werder 伤停刷新（DeichStube 跟队，12-05）：Grüll 伤愈回归首发、Weiser 替补待命；缺阵 7 人（Njinmah/Agu/Stage/Musah/Alvero/Ndiaye/Topp），Stark 感染存疑——伤停场景必查项已覆盖",
+   "message_id": "call_e26429801ad04b8ca4d5d73b:0",
+   "pit_class": "t2"
+  }
+ ]
+}

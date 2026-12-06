@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Brentford_FC_vs_Arsenal_FC",
+ "match": "Brentford FC vs Arsenal FC",
+ "kickoff_bj": "2026-12-02T20:15:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:4a2acf5e-40f7-4fd9-93fc-1663b67d9743:message-tool:YhJB5XLlzkyfqmDp27Q-CzM4:call_243cd9031d67431c913f0ac0:0",
+   "timestamp": "2026-12-02T18:20:47.995Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 02:20（北京时间）\n\n**认领候选**：m008 — Brentford FC vs Arsenal FC（EPL，开赛 12-03 04:15 北京时间）\n**最终决策**：approve_trade → 自动下单（PAPER 模式）\n**纸盘订单号**：`paper-daily-20261201T055912Z-m008-t2-38f4bd20f1b2-1_1_1-conservative-1796235623`（BUY away @ 0.49，size 6.05，max loss $3.04 = 20% 风险预算，策略 conservative v1.1.1）\n\n**T-2 复核要点**（相对 T-24 刷新）：\n- 布伦特福德伤停名单扩至 9 人（Henry、Milambo、Wilson、Yarmolyuk、Da Silva、Hickey、Collins、Furo + Thiago 停赛至 12/5），防线/中场/锋线全线减员\n- 阿森纳确认缺 Saka、Zubimendi、Copley；Rice 大腿撞伤成疑（Arteta 周二发布会原话「hours over days」），Havertz 可能轮换留力热刺/皇马\n- 两队近期均连平（阿森纳连场 2-2），平局风险偏高\n- Gtech 球场开赛时段降雨概率 100%、9-10°C、风 ~18km/h\n- missing-signals 登记表 EPL 类必查项（主队近况淹没、欧战夹击体能、教练 H2H）已逐一刷新，无新增未覆盖命中\n- 置信度 low（预测阵容两源分歧 + Rice 赛前定夺），排序 away > draw > home，与市场 ~48-49¢ 对齐\n\n订单为纸盘（PAPER），无真实资金变动。候选终态 completed，本次 tick 结束。"
+  }
+ ]
+}

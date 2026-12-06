@@ -1,0 +1,19 @@
+{
+ "market_id": "7401308",
+ "match": "AS Monaco FC vs Angers SCO",
+ "kickoff_bj": "2026-12-05T19:45:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:24459dc9-93c3-4afa-b794-4a488aaa5c84:message-tool:9nZBO_A71zzS8o8-d4ff1kx6:call_0e3412311a4740ff8ab36692:0",
+   "timestamp": "2026-12-05T17:54:20.128Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 01:45（北京时间）\n\n**认领候选**：m019 — AS Monaco FC vs Angers SCO（Ligue 1，开赛 12-06 03:45 北京时间，market 7401308）\n\n**最终决策**：未到达 approve_trade 终态——本次 tick 预算耗尽，durable 状态已 requeue（budget_deferred，租约释放）。T-2 研究文件已写入持久检查点（research-t2/m019.json），下一个 15 分钟 dispatcher tick 会重新认领并从检查点续跑（无需重做研究）。无纸盘订单。\n\n**T-2 复核要点**（研究结论，供下个 tick finalize 参考）：\n- 排序：home > draw > away，**medium** confidence（非 high：主队 8-9 人伤停）\n- Monaco（第 8，20 分）联赛近 5 轮不败、主场近两轮 7 球；Angers（第 17，8 分）联赛 4 连败、客场近 7 场 6 场 ≤1 球\n- 必查项刷新（missing-signals 表无 Ligue 1 命中条目，但伤停信号已按契约重查）：T-2 当日确认 Monaco 缺头号射手 Brunner（4 球）+ Fati/Golovin/Salisu；Angers 官方大名单确认主力中卫 Lefort + Zinga + Diatta 三缺（MadeInMonegasque 12-05 11:14）\n- 博赔隐含主胜约 76-79%（Unibet 1.19/5.70/9.50），模型 76-94%，市场方向一致\n- 反面案例：Angers 上次做客公国 1-0 爆冷（2024）、首回合 1-1；风险主要在平局\n\n**无 missed run**。租约已释放，无远程写。"
+  },
+  {
+   "id": "outbound-delivery:1acb6f60-24ce-477f-9e33-f3ab68306f0d:message-tool:LNHKUuPv99tcmBGWnjlHEzxv:call_9d18fda90bb94b58bab11202:0",
+   "timestamp": "2026-12-05T18:04:33.977Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 02:04（北京时间）\n\n**认领候选**：m019 — AS Monaco FC vs Angers SCO（Ligue 1，开赛 12-06 03:45 北京时间，market 7401308，claim_count=2）\n\n**最终决策**：approve_trade → 保守策略已通过 daily-auto-execute 全部 gates 自动提交（PAPER 纸盘）\n- 方向：BUY home(Monaco) YES @ 0.79，size 7.62，max loss 6.083 USDC\n- 纸盘订单号：`paper-daily-20261204T000105Z-m019-t2-c0d829faff66-1_1_1-conservative-1796493825`\n- policy=eligible，max_loss_fraction≈0.8%，无 blocker；equity 760.87，现有持仓 3\n\n**T-2 复核要点**（T-24 必查项已重刷，missing-signals 无 Ligue 1 当场命中）：\n- 伤停（Ouest-France 跟队发布会 12-03）：Monaco 缺 Brunner(手术3个月)/Golovin(小腿)/Fati(腿筋)/Köhn/Salisu，Idumbo 或复出、Coulibaly 解禁——仅削深度，主力框架完整（上场 3-1 客胜 Lyon）\n- 首发（L'Équipe/Monaco-Matin，比赛日晨）：Monaco 3-4-2-1 Hrádecký/Dier/Sané/Zakaria/Balogun 等全主力；Angers 5-3-2，Lefort 存疑\n- 近况：Angers 4 连败（上轮 2-5 Lens）、联赛 17 位、客场近10场均失 2.3；Monaco 主场 8 场不败连进\n- H2H：近 5 次 3W1D1L，最近主场 2-0；confidence=high，与市场 0.78 定价 aligned\n\nsession_action=stop，本 session 结束；其余到期兄弟候选归下一个 15 分钟 tick。"
+  }
+ ]
+}

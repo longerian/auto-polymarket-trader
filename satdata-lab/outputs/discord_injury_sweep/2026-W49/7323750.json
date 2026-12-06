@@ -1,0 +1,13 @@
+{
+ "market_id": "7323750",
+ "match": "Hull City AFC vs Nottingham Forest FC",
+ "kickoff_bj": "2026-12-02T19:30:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:b91683f1-8041-43de-b7c9-eef8ac3f4aaa:message-tool:1PRsua7iQoCdArKZCzCpTvOh:call_05b0c0ff66f54521be2f4616:0",
+   "timestamp": "2026-12-02T17:32:30.190Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 01:30（北京时间）\n\n**认领候选**：m003 — Hull City AFC vs Nottingham Forest FC（EPL，market 7323750，开赛 12-03 03:30）\n\n**最终决策**：**no_trade（终态）**——T-2 复核后策略阶梯裁定不交易，未提交任何订单（远程零写入）\n\n**T-2 复核要点**（已按 PR #74 重刷 missing-signals 必查项：伤病名单、当季近况、H2H、轮换动机、天气）：\n- **伤停**：Hull 长达 7 人伤停（Matazo/Morita/Gelhardt/Iroegbunam/Targett/Hughes/Ansah）且 12 月内无人回归；Forest 健康，仅 Dominguez/Savona 缺阵（Glasner 发布会确认无新增伤病）\n- **近况**：Hull 第 9（12 轮 4W5D3L、两连胜、主场 5-4-1 低块）；Forest 第 15，能赢曼城/切尔西但**客场连续零进球**\n- **市场**：away 0.49-0.50 为市场首选，与我方 draw>home>away 排序分歧（divergent），置信仅 medium——媒体预测分裂（主胜/客胜/受让各有支持），无一致强方向\n- **天气**：MKM 球场 ~9°C 小雨微风，无实质影响\n\n因排序与市场分歧 + 中置信，未达 approve_trade 门槛，阶梯终止于 no_trade。session_action=stop，本次 tick 结束（无 missed、无纸盘订单）。"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "market_id": "7401816",
+ "match": "SSC Napoli vs US Lecce",
+ "kickoff_bj": "2026-12-05T19:45:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:42bd2be6-d3b8-4591-a59f-efca4c5ed72e:message-tool:SyPNyhJr5vP5_yU1S8vgS6As:call_98a169fc8ffb4ee6853c2d48:0",
+   "timestamp": "2026-12-05T17:51:53.346Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 01:51（北京时间）\n\n**认领候选**：m023 — SSC Napoli vs US Lecce（Serie A，开赛 12-06 03:45 北京时间，market 7401816）\n\n**最终决策**：approve_trade → daily-auto-execute 全部 gates 通过（policy eligible），纸盘提交成功\n- 策略：football_1x2_bounded_loss v1.1.1（conservative），BUY home @ 0.73，size 8.22 shares，max loss $6.08（equity 0.8%）\n- 纸盘订单号：`paper-daily-20261204T000105Z-m023-t2-2c07c8ce6edb-1_1_1-conservative-1796493075`（remote_status: PAPER）\n\n**T-2 复核要点**（missing-signals 刷新：意甲场景无有效 must-check 命中；伤停/停赛/首发全量重检）：\n- 首发（Gazzetta 17:49 当日刷新 + Sky + CalcioNapoli1926 三源一致）：Napoli 4-3-3，队长 Di Lorenzo 伤愈首发、Badiashile 回替补；De Bruyne **未进大名单**；Lecce 4-3-3\n- Lecce 22 人名单（PianetaLecce 引 Di Francesco 发布会）：停赛 Veiga + 伤缺 Ilic/Kaba/Pierotti/Gandelman(背)/Tiago Gabriel，客队缺阵清单较 T-24 进一步扩大\n- H2H 冲突解决：Sky 数据档案确认 Napoli 近 8 次交锋不败（6W2D、仅 3 失球），推翻 FootyStats 单源 2-3 记录\n- 场地天气：那不勒斯晴、~10°C、微风、无雨，无实质影响\n- 置信度 medium（probabili formazioni 而非官宣 XI；legaseriea.it 本环境不可达，以 Gazzetta/Sky/本地跟队三源交叉替代）\n\nsession_action=stop（terminal_completed），本 tick 结束，剩余候选归下一个 15 分钟 tick。"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "market_id": "7391147",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:5fb8312d-aab4-4376-9e11-366ae0e1c738:message-tool:EiYcy6hTreE3DyJqXkjSBKvj:call_e6b99289d9e54c26939a77b1:0",
+   "timestamp": "2026-12-05T11:01:34.529Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 19:00（北京时间）\n\n**认领候选**：market 7391147 / workflow wf-20261204T000052Z-a04cf678c6d1（run t2-52ebe70b1bf88ada98bb68c6）\n\n**最终结果**：blocker（session_action=stop，本 session 已终止）\n\n**诊断**：\n- t2-dispatch 正常认领（batch-size 1，无 missed）\n- daily-run 只读循环返回 required_action=research_t24 → T-24 研究缺失\n- 按 R3 分支启动 k3-dispatch 生产者（前台与后台两种方式均执行）\n- k3-dispatch 两次均失败：`LookupError: request rejected`（exit 2，约 0.9s）\n- 按 prompt 契约：producer 失败时保留候选 pending，不伪造研究成功\n- spawn-bridge drain 复核：0 pending，无泄漏\n\n**建议**：人工检查 k3-dispatch 的 `request rejected` 根因（候选 key 7391147 或 workflow envelope 校验？）；下一轮 tick 会自动重试。"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "market_id": "7323747",
+ "match": "Manchester City vs Leeds United",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:ca09077b-2114-4900-b1a7-d9daa4dce066:message-tool:hpjoM9i0IxTljf5IpVdEMJ3u:call_e6fadadd3868448f9b56e28f:0",
+   "timestamp": "2026-12-02T18:32:27.425Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 02:30（北京时间）\n\n**认领候选**：m005 — Manchester City vs Leeds United（EPL，开赛 2026-12-03 03:30 北京时间，market 7323747，claim t2-89b1697fbc0a5ff8f2c314bd）\n\n**最终决策**：approve_trade（auto 模式，纸盘已执行）\n- 策略：football_1x2_bounded_loss（conservative），BUY home YES @ 0.60，size 9.94，max_loss $6.08（equity 的 0.8%）\n- **纸盘订单号**：`paper-daily-20261201T055912Z-m005-t2-61e434736192-1_1_1-conservative-1796236321`（remote_status PAPER，无真实下单）\n\n**T-2 复核要点**（missing-signals 必查项全部刷新）：\n- 伤停：City 缺 Semenyo（膝伤，doubt/out），无停赛；Leeds 缺 Bogle（累计五黄停赛）+ Mateo Joseph（伤）\n- 官方首发（赛前 ~1h 确认）：City 首发 Donnarumma/Dias/Gvardiol/Bernardo/Reijnders/Foden/Doku/Haaland，基本全主力；Leeds 3 连胜势头但 H2H 对 City 六连败（20-4）\n- 反面证据：City 联赛 5 轮不胜、11 场无零封、12 场丢 22 球；Leeds 3 连胜（含 3-0 Coventry）\n- 天气：Etihad 晴、约 6°C、微风——无实质影响；无旅途负担\n- 置信度 medium（市场 aligned，庄家 ~7/10 与市场价一致），EPL「低迷近况被淹没」场景已双向核验，故不给 high\n\nsession_action=stop（终态完成），本次 tick 结束。"
+  }
+ ]
+}

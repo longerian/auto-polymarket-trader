@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_AFC_Bournemouth_vs_Brighton_Hove_Albion",
+ "match": "AFC Bournemouth vs Brighton & Hove Albion",
+ "kickoff_bj": "2026-12-02T20:15:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1796235300829:discord:main:channel%3A1535132427918385212::0",
+   "timestamp": "2026-12-02T18:22:40.164Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 02:22（北京时间）\n\n**认领候选**：m006 — AFC Bournemouth vs Brighton & Hove Albion（英超，Vitality Stadium，开赛 12-03 04:15 北京时间 / 02:15 按票面 12-02 20:15Z）\n\n**最终决策**：approve_trade（conservative，auto 模式）→ 已通过 daily-auto-execute 全部 gates\n- 方向：BUY home (Bournemouth) @ 0.45，数量 6.58\n- 纸盘订单号：`paper-daily-20261201T055912Z-m006-t2-00560e571e3e-1_1_1-conservative-1796235734`\n- max loss 3.04（0.4% 权益），命中盈利 ~3.54；policy eligible，remote_status PAPER\n\n**T-2 复核要点**：\n- BBC 官方数据：伯恩茅斯第 5（21 分）联赛三连胜，布莱顿第 3（22 分）但联赛两连败（0-1 纽卡、0-2 赫尔城）\n- 布莱顿官方确认：队长 Dunk 连续第二场缺阵（官方 team news）\n- H2H：上次 1-1（2026-01），上次主场 2-1 胜（2025-09）\n- **局限（confidence=low）**：两队完整首发/伤停名单未能刷新（BBC live 页 team news 在抓取时只覆盖 19:30 场次；搜索引擎被限流）。已按 missing-signals 契约把 confidence 限制在 low，未给 high。研究排名 home>away>draw 与市场一致。"
+  }
+ ]
+}

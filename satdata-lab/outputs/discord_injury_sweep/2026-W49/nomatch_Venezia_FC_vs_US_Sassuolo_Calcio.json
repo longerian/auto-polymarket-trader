@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Venezia_FC_vs_US_Sassuolo_Calcio",
+ "match": "Venezia FC vs US Sassuolo Calcio",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:91cacc2f-156a-4552-a444-bcfa4e977ebd:message-tool:jx0c2izX9xobp_zyBq_AeFz3:call_5c37a1367658497589c8c6b4:0",
+   "timestamp": "2026-12-06T12:23:05.280Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-12-06 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health：✅ ok（migrations v7 / 0 diagnostics / 无 stuck orders / 无 failed workflows）\n- DB 备份：✅ trader-20261206T120126Z.db（425MB，pruned=1，保留 14 份）\n- 规则/教训/missing-signals 读取：✅（AUTO_TUNING_RULES + lessons-learned + missing-signals；无联赛熔断在生效，各联赛正常/观察）\n- 扫描 daily-run：✅（2 个 manifest 处理）\n- K3 delegation（T-24 研究）：✅ research 8/8 valid（run 20261205T124527Z 补齐 5 候选 + 新 run 3 候选），0 pending、0 quarantined，无 BRIDGE-DRAIN-FAILED\n- 结算：✅ sync/settle/reconcile 正常（external_fills=48, equity ≈ 760.87 USDC，resolved=0 本批）\n- 决策日志 + 记忆备份：✅（decisions/2026-12-06-20h-scan.md；backup_memory.sh 无变更）\n\n### 📦 scan_batch 进度\n- **run 20261205T124527Z**（15 候选）：本批完成 m005/m013/m008/m002/m012 → completed 15/15 ✅，workflow 已进入 awaiting_t2_window\n- **run 20261206T121452Z**（新 manifest，3 候选，全 Serie A/La Liga 周一场次）：\n  - m001 Venezia FC vs US Sassuolo Calcio（威尼斯 vs 萨索洛，Serie A，12-08 01:30 北京时间）— home 0.30 / draw 0.30 / away 0.40，low confidence\n  - m002 ACF Fiorentina vs Cagliari Calcio（佛罗伦萨 vs 卡利亚里，Serie A，12-08 03:45 北京时间）— home 0.44 / draw 0.29 / away 0.27，medium confidence\n  - m003 Sevilla FC vs Málaga CF（塞维利亚 vs 马拉加，La Liga，12-08 04:00 北京时间）— home 0.56 / draw 0.26 / away 0.18，medium confidence\n  - 3/3 COMPLETED_VALID，research_complete=true，进入 awaiting_t2_window；T-2 由 durable scheduler 负责（due_now=0）\n\n### 📋 READY / 🚫 NO TRADE\n- READY（待 T-2 阶梯复核后决策）：m003 Sevilla 主胜方向（0.56 领先，差 0.30，需 T-2 刷新伤停/首发确认，注意 missing-signals 中西甲伤停未查类场景）\n- 观察区：m002 Fiorentina 主胜 0.44（低于 0.45 英超式门槛但为 sea 0.40 门槛线附近，T-2 复核）、m001 低置信近平手（大概率 NO_TRADE）\n\n### 🎚️ 当前策略参数\n- minimum_top_probability=0.42 / gap=0.10；strong=0.55/0.15；per_match_fraction=0.008；max_orders_per_day=3\n- 联赛覆盖：意甲/sea 0.40、法甲 0.40、欧联 0.40、欧冠 0.43、英超/西甲/巴甲/MLS 等 0.45\n\nscan: completed=18 remaining=0 batch_done=3/3 blocker=none"
+  }
+ ]
+}

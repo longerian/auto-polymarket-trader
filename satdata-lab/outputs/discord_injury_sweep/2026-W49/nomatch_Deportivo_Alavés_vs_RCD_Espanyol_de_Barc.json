@@ -1,0 +1,19 @@
+{
+ "market_id": "nomatch_Deportivo_Alavés_vs_RCD_Espanyol_de_Barc",
+ "match": "Deportivo Alavés vs RCD Espanyol de Barcelona",
+ "kickoff_bj": "2026-12-04T20:00:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:7050bc7a-0c0f-45c7-aeee-fce1d7ace07a:message-tool:1M3YlcmUY6KTXCsuNzy1M3Vu:call_33a79ab6394043b88dc1997d:0",
+   "timestamp": "2026-12-04T18:06:33.614Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 02:06（北京时间）\n\n**认领候选**：m004 — Deportivo Alavés vs RCD Espanyol de Barcelona（LaLiga，开球 12-05 04:00 北京时间）\n**T-2 复核要点**（missing-signals 必查项已刷新：伤停/名单/轮换/发布会）：\n- 主队 Alavés 状态回升：近 3 轮联赛不败，客场击败皇马，主场 3-1 胜 Deportivo；Boyé（6 球）解禁回归首发\n- 客队 Espanyol：Kike García、Calatrava 伤缺，Hinojo 落选名单，新帅 Sarabia 赛前公开表态轮换（AS 称最多 6 处变动），客场难击败但阵容不稳\n- 双方均计划轮换 + Alavés 周中有国王杯（休息劣势），平局风险显著（Sports Mole 预测 1-1）\n- 排序 home > draw > away，与市场一致（49/29/23），但仅 low confidence\n\n**最终决策**：approve_trade（conservative 有界损失策略：BUY home @ 0.50，规模 5.93，max loss $3.04），全部 preflight gates 通过（ready, blockers=[]）\n\n**执行结果**：❌ 订单提交失败 — `daily-auto-execute` 返回 `PreSubmissionFailure [operation-failure]`（approvals.py 提交前远程操作失败），**未产生订单号，未发生真实订单变更**（无 submit/cancel/replace）。候选以 terminal_completed 结束，本次 session 停止（session_action=stop），不再继续认领。\n\n建议人工检查 PreSubmissionFailure 的底层原因（可能是远程下单接口/网关临时故障），该候选已终态，勿重放 token。"
+  },
+  {
+   "id": "outbound-delivery:4a10d8e9-009d-46b3-9ce2-b2ac776f24b7:message-tool:yiXXDBKdeTvMmjGvVF5VAU3n:call_8d59fbcb9ed04f60b4478fb8:0",
+   "timestamp": "2026-12-04T18:07:25.297Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 02:06（北京时间）\n\n**认领候选**：m004 — Deportivo Alavés vs RCD Espanyol de Barcelona（LaLiga，开球 12-05 04:00 北京时间，run_id t2-d548b5cb8d467981bed86eb5）\n\n**T-2 复核要点**（missing-signals 必查项已刷新：伤停/名单/轮换/发布会/休息差）：\n- Alavés 状态回升：联赛 3 轮不败+客胜皇马，主场 3-1 胜 Deportivo，Boyé（6 球）回归首发；Garcés/M.Rodríguez 伤缺，Novoa/Protesoni 疑伤\n- Espanyol：Kike García、Calatrava 伤缺，Hinojo 落选、Urko 疑伤；新帅 Sarabia 赛前公开宣布轮换（AS 报道最多 6 处变动）\n- 双方均轮换 + Alavés 周中国王杯（休息劣势）→ 平局风险真实（Sports Mole 预测 1-1）\n- 排序 home > draw > away，与市场一致（49/29/23），置信度 low\n\n**最终决策**：approve_trade — conservative 有界损失（BUY home @ 0.50，规模 5.93，max loss $3.04，风险预算内）\n\n**执行结果**：❌ 自动提交失败 — `daily-auto-execute` 返回 `PreSubmissionFailure [operation-failure]`，**无订单号、无真实订单提交**（本地与 run 目录均未发现 order 记录）。候选已达终态（session_action=stop），本 session 结束，不再认领下一候选。\n\n⚠️ 需人工核查 PreSubmissionFailure 根因（approvals.py 提交前置操作远程失败，可能是 CLOB 接口/网关临时故障）。该候选已终态，不可重放 claim token。"
+  }
+ ]
+}

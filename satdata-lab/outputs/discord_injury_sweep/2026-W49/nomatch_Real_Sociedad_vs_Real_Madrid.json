@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Real_Sociedad_vs_Real_Madrid",
+ "match": "Real Sociedad vs Real Madrid",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:6177a697-019c-4694-8d69-dd6f8228874a:message-tool:YyZXmmyJGZ95R71jtbcuFs_6:call_00_ET_fSlaV8GwRYE9appCmYS26280:0",
+   "timestamp": "2026-12-02T17:11:30.383Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 01:11（北京时间）\n\n**认领候选**：m001 · Real Sociedad vs Real Madrid（La Liga，开球 2026-12-03 02:00 北京）\nworkflow `wf-20261201T055912Z-073247cc8842` / market `7319683` / run `t2-0d320117be3017b3b987c8aa`（第2次认领）\n\n**最终决策**：approve_trade → 纸盘已成交\n- 方向 BUY **away**（皇马胜），8.56 份 @ 0.70，最大亏损 $6.08（约占权益 0.8%）\n- 纸盘订单号：`paper-daily-20261201T055912Z-m001-t2-c5ec9f6f8885-1_1_1-conservative-1796231456`\n- 策略：conservative，policy=eligible（今日已用 0/22.83，本市场 0/15.22）\n\n**T-2 复核要点（对比 T-24）**\n- 确认首发（开球前约70分钟）：皇马 Courtois; Valverde, Rudiger, Huijsen, Cucurella; Tchouameni, Camavinga, Guler, Diomande, Vinicius; Mbappe —— 攻击线全主力，Bellingham 停赛由 Guler 顶替\n- 新增伤情：Konate 小腿伤缺席（叠加 Endrick/Rodrygo/Asencio 缺阵）\n- 皇家社会：Aramburu 停赛（Fort 顶右后卫）、Yangel Herrera 小腿伤至12月中、Barrenetxea 腿筋伤；Oyarzabal 首发\n- 天气：圣塞巴斯蒂安约12°C、可能有小雨、风 9mph，无实质影响\n- 盘口：Polymarket 皇家社会胜 13.5%，博彩公司皇马约68% —— 与 away 排序一致（market_consistency=aligned）\n- 排序 away > draw > home，置信度 **medium**（页面正文抓取被沙箱拦截，仅凭赛前1小时搜索摘要+确认首发；Kubo 首发存疑已记入 limitations）\n\nsession_action=stop（terminal_completed），本次 tick 结束。"
+  }
+ ]
+}

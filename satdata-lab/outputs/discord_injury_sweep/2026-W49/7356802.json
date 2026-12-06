@@ -1,0 +1,19 @@
+{
+ "market_id": "7356802",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:671a20c4-c7d6-4fbd-b4c1-aa25760979e2:message-tool:9bjcRu8S4UAtzV3VZabFMUzH:call_dc94040b57ab440c9404056e:0",
+   "timestamp": "2026-12-03T12:04:12.150Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-12-03 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（migrations v7，无 open diagnostics / stuck orders / failed workflows）\n- db-backup ✅（backups/trader-20261203T120102Z.db，399MB，pruned=1）\n- 规则/lessons/missing-signals 读取 ✅（uel 熔断至 2026-11-13 已过期，其余无熔断）\n- daily-run（48h read-only）✅\n- T-24 研究 ✅（空批次，见下）\n- sync ✅ / settle ✅（checked=4 resolved=0，无新结算）/ reconcile ✅（0 mismatch）\n- T-2 调度核验 ✅（1 条 durable 指令：market 7356802，18:00Z，dispatcher 负责执行）\n- 决策日志 ✅ + 记忆备份 ✅（No changes to backup）\n\n### 📋 READY 比赛\n- 无（本窗口 0 候选）\n\n### 🚫 NO TRADE 比赛\n- 无\n\n### 📦 scan_batch 进度\n- run 20261203T120142Z：total=0，completed=0，remaining=0，**batch_keys=[]**（research_complete=true）\n- K3 delegation: 本批次无候选需委派（k3-on 门控下 0 spawn，无 pending）\n- 下一批预告：下一槽位 2026-12-04 08:00 重新扫描\n\n### 🎚️ 当前策略参数\n- minimum_top_probability=0.42 / gap=0.10，strong=0.55/0.15\n- per_match_fraction=0.008（config.toml 真源），max_orders_per_day=3\n- 联赛门槛：sea 0.40 / ucl 0.43 / epl·lal·bra·mls·mex 0.45 / fl1·uel 0.40；uel 熔断已到期（2026-11-13），恢复交易资格进入观察\n\nscan: completed=0 remaining=0 batch_done=0/0 blocker=none"
+  },
+  {
+   "id": "outbound-delivery:330fa5eb-0780-474e-a2e1-e04c6ffa9647:message-tool:_M-4Qt6mDaOwmWl3KizM6hzu:call_ef9f7bf530234e45b115f2fe:0",
+   "timestamp": "2026-12-03T18:02:50.263Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-04 02:02（北京时间）\n\n**认领候选**：m001 — Tottenham Hotspur FC vs Fulham FC（EPL，开球 2026-12-04 04:00 北京时间，market 7356802）\n\n**最终决策**：approve_trade → daily-auto-execute 全部 gates 通过（policy eligible），纸盘下单成功\n\n**T-2 复核要点**（missing-signals 必查项已刷新，无未覆盖的 EPL 命中项）：\n- 富勒姆重大伤停：Smith Rowe、Oscar Bobb（腹股沟手术，至少缺阵至 1 月）、Joachim Andersen 均缺席，后防拼凑、联赛第 17（Football London / Goal / De Zerbi & Arbeloa 发布会）\n- 热刺方面：Simons、Odobert、Mudryk、Savio、Tel 伤缺，Maddison 出场存疑；Bergvall、Tosin 伤愈回归；主场三连胜冲击四连\n- 反面案例：De Zerbi 周日北伦敦德比前可能轮换（上周末曾把 Porro/Udogie 按在替补席）\n- 官方首发开赛前约 1 小时才公布，研究基于预测阵容 → confidence 仅为 medium，已记入 limitations\n- ranking: home > draw > away，与市场一致（aligned）\n\n**纸盘订单号**：`paper-daily-20261202T120932Z-m001-t2-71cc39354f74-1_1_1-conservative-1796320943`（BUY home @0.55，size 5.41，max loss 3.04，PAPER 状态，无真实远程写入）"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "market_id": "7395793",
+ "match": "Aston Villa FC vs Crystal Palace FC",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Riad",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 水晶宫 Henderson/Mingueza/Richards/Disasi/Canvot/Chilwell/Wharton/Kamada/Osorio/Pino/Mateta，Wharton 复出、状态回暖的 Mateta 首发；长期缺阵 Sarr/Riad/Tomiyasu",
+   "message_id": "call_a16a476787c142ba9dfa02df:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Tomiyasu",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 水晶宫 Henderson/Mingueza/Richards/Disasi/Canvot/Chilwell/Wharton/Kamada/Osorio/Pino/Mateta，Wharton 复出、状态回暖的 Mateta 首发；长期缺阵 Sarr/Riad/Tomiyasu",
+   "message_id": "call_a16a476787c142ba9dfa02df:0",
+   "pit_class": "t2"
+  }
+ ]
+}

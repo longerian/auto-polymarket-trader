@@ -1,0 +1,13 @@
+{
+ "market_id": "7421879",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:ac04542a-497d-4d95-abe3-f3b0d674bd27:message-tool:ZzgupiGLzqlf-XIpv7Ld3jwh:call_9abcce17253f4fc0bb65b406:0",
+   "timestamp": "2026-12-06T12:37:36.541Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 20:37（北京时间）\n\n**认领候选**：m006 — FC Schalke 04 vs BV Borussia 09 Dortmund（德甲，market 7421879，开球 22:30 北京时间）\n\n**最终决策**：approve_trade → daily-auto-execute 全部 gates 通过（eligible），已提交\n**方向**：BUY away（多特蒙德胜）@ 0.59，数量 10.10 份\n**纸盘订单号**：`paper-daily-20261205T124527Z-m006-t2-b38a24a984ab-1_1_1-conservative-1796560615`（remote_status: PAPER，最大风险 6.08，占资金 0.8%）\n\n**T-2 复核要点**：\n- **伤停刷新**（开赛前 6 小时）：BVB 主力右后卫 Ryerson 未入住球队酒店、极可能缺席（Ruhr Nachrichten + Bild 双源，经 SPOX），Karetsas 韧带伤缺阵；Sabitzer 恢复训练\n- **积分/近况**：多特 24 分列第 4；沙尔克 7 分列第 16，上轮 1-8 惨败帕德博恩，主帅 Muslic 帅位承压\n- **H2H**：近 5 次交锋多特 4 胜 1 平，总进球 14:2（覆盖 missing-signals 登记表德甲 H2H 必查项）\n- **天气**：Veltins-Arena 约 3-4°C 零降水微风，非实质因素\n- **反面**：多特两连败（2-5 法兰克福、1-2 勒沃库森）+ Ryerson 缺阵 + 德比方差 → 置信 medium（非 high）\n- 网络受限说明：官方德语页面被反爬拦截，伤停/首发信息来自 SPOX 转引两独立跟队信源交叉验证\n\nsession 已终态结束（terminal_completed），未再认领后续候选。"
+  }
+ ]
+}

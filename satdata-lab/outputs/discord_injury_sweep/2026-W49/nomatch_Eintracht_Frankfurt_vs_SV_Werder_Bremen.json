@@ -1,0 +1,19 @@
+{
+ "market_id": "nomatch_Eintracht_Frankfurt_vs_SV_Werder_Bremen",
+ "match": "Eintracht Frankfurt vs SV Werder Bremen",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1796485504901:discord:main:channel%3A1535132427918385212::0",
+   "timestamp": "2026-12-05T15:50:04.623Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 23:45（北京时间）\n\n**认领候选**：m016 — Eintracht Frankfurt vs SV Werder Bremen（德甲第12轮，Deutsche Bank Park，北京时间 12-06 01:30 开球）\n\n**最终决策**：research_t2 研究已完成并写入 checkpoint（`research-t2/m016.json`，ranking: home > draw > away，medium confidence），但阶梯在 finalize 前被 **budget deferred** 硬停：occurrence 已 durable requeue、claim lease 释放，下一个 15 分钟 tick 会自动重新认领并从 checkpoint 恢复。本 session 按 session_action==stop 立即结束，未再调用 t2-dispatch。\n\n**T-2 复核要点**（本次检索到的证据）：\n- 法兰克福 5 场正式比赛不败（3胜2平，含杯赛 5-2 多特，Ebnoutalib 本季 12 球 + Burkardt 11 球），无欧战分心，联赛近 5 个主场不败\n- 预测首发攻击线完整；不莱梅主帅 Thioune 自述「很长的伤病名单」（但未能拿到点名名单——kicker/bundesliga.com/两家官网均被 403/429/SPA 挡住，web_fetch 桥解析到内网 IP 导致搜索引擎不可用，这是本次 T-2 刷新的主要限制，已在 limitations 中如实登记）\n- H2H 近 5 次法兰克福 3 胜 2 平不败；不莱梅客场状态起伏（近 5 场 2胜1平2负）\n- 天气无异常报告；球场时间地点经 OpenLigaDB 与 ARD Sportschau 双重确认\n\n**纸盘订单号**：无（未到达 approve_trade，无任何远程写入）\n\n⚠️ 已知重试路径：下一个 tick 自动重领 m016，research checkpoint 已就位，无需人工干预。"
+  },
+  {
+   "id": "outbound-delivery:c090a646-9f97-411e-9517-83f272583a50:message-tool:W1jWU5tY4I9WLFagJcns6E4T:call_e26429801ad04b8ca4d5d73b:0",
+   "timestamp": "2026-12-05T16:12:15.202Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 00:11（北京时间）\n\n**认领候选**：m016 — Eintracht Frankfurt vs SV Werder Bremen（德甲第12轮，北京时间 01:30 开球）\n\n**最终决策**：approve_trade → 已执行（纸盘 PAPER）\n- 策略：conservative，BUY home @ 0.47，size 6.30，max_loss 3.04\n- 纸盘订单号：`paper-daily-20261204T000105Z-m016-t2-53c82c4c40b7-1_1_1-conservative-1796487087`\n- 风控：policy eligible，当日已用 0 / 限额 22.83\n\n**T-2 复核要点**：\n- Werder 伤停刷新（DeichStube 跟队，12-05）：Grüll 伤愈回归首发、Weiser 替补待命；缺阵 7 人（Njinmah/Agu/Stage/Musah/Alvero/Ndiaye/Topp），Stark 感染存疑——伤停场景必查项已覆盖\n- Frankfurt 周中 5:2 血洗榜首多特（DFB-Pokal），但存在双线疲劳；Werder 全周休整、第 6 位 19 分，Füllkrug 11 球领跑射手榜\n- 信心 medium（非 high）：Frankfurt 侧无最新伤停发布会细节（官网 JS-only/RSS 空、搜索引擎被墙），last H2H 3-3\n- 排序 home > draw > away，与市场定价一致（0.46/0.23/0.29）\n\n任务终态：terminal_completed，session 结束。"
+  }
+ ]
+}

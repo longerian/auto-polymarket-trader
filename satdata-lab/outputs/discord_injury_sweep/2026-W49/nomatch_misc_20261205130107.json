@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_misc_20261205130107",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:4dd75c26-7286-4944-aee3-d3e5bd542ecc:message-tool:RW6LYGA4B4gNZcpwDQ4HOdf2:call_8d330d9c6bca4bc38d9a4966:0",
+   "timestamp": "2026-12-05T13:01:07.361Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 21:00（北京时间）\n\n**认领候选**：m006 — FC Augsburg vs 1. FC Köln（bun，开赛 12-05 22:30 北京时间），workflow wf-20261204T000052Z，claim run `t2-265d476024099a704a23f4db`\n\n**最终决策**：approve_trade → 纸盘已提交\n- 纸盘订单号：`paper-daily-20261204T000105Z-m006-t2-a3229b0c4201-1_1_1-conservative-1796475628`（remote_status: PAPER）\n- 策略：football_1x2_bounded_loss v1.1.1（conservative），BUY home @ 0.49 限价，目标 6.05 股，max_loss $3.04（20% 参考资金），全部 policy gates eligible\n\n**T-2 复核要点**（research/m006.json，medium confidence，home>draw>away，与市场 ~0.485 对齐）：\n- 必查项刷新：伤停/阵容/发布会已按 missing-signals 清单重查——Augsburg Gouweleeuw & Massengo 回归合练（Kader 选项），Matsima/Banks/Mounié 继续缺阵；Köln 周中 DFB-Pokal 2:5 Kiel 出局（疲劳+客场士气打击）\n- 核心证据：Köln 客场 18 场不胜（13 分中仅 2 个客场分）vs Augsburg 三连胜（含 4:0 Hoffenheim、2:1 Bochum）+ 主场售罄；反向案例为 Köln 近期联赛 1:1 拜仁、5:0 Elversberg 及 El Mala/Moore/Bülter 年轻攻击线\n- 天气（WWK Arena，Open-Meteo）：约 -2°C 无降水，无实质影响；missing-signals 同场景条目（欧战/英式周夹击疲劳、伤病名单）均已覆盖，故未给 high confidence（正选名单开赛前 ~75 分钟才发布，属客观限制）\n- kicker/sport.de CAPTCHA 拦截，证据链以官方俱乐部源 + 多出版商聚合交叉印证"
+  }
+ ]
+}

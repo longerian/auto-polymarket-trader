@@ -1,0 +1,76 @@
+{
+ "market_id": "7323750",
+ "match": "Hull City AFC vs Nottingham Forest FC",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Hull City AFC",
+   "player": "Matazo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停**：Hull 长达 7 人伤停（Matazo/Morita/Gelhardt/Iroegbunam/Targett/Hughes/Ansah）且 12 月内无人回归；Forest 健康，仅 Dominguez/Savona 缺阵（Glasner 发布会确认无新增伤病）",
+   "message_id": "call_05b0c0ff66f54521be2f4616:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Hull City AFC",
+   "player": "Morita",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停**：Hull 长达 7 人伤停（Matazo/Morita/Gelhardt/Iroegbunam/Targett/Hughes/Ansah）且 12 月内无人回归；Forest 健康，仅 Dominguez/Savona 缺阵（Glasner 发布会确认无新增伤病）",
+   "message_id": "call_05b0c0ff66f54521be2f4616:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Hull City AFC",
+   "player": "Gelhardt",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停**：Hull 长达 7 人伤停（Matazo/Morita/Gelhardt/Iroegbunam/Targett/Hughes/Ansah）且 12 月内无人回归；Forest 健康，仅 Dominguez/Savona 缺阵（Glasner 发布会确认无新增伤病）",
+   "message_id": "call_05b0c0ff66f54521be2f4616:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Hull City AFC",
+   "player": "Iroegbunam",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停**：Hull 长达 7 人伤停（Matazo/Morita/Gelhardt/Iroegbunam/Targett/Hughes/Ansah）且 12 月内无人回归；Forest 健康，仅 Dominguez/Savona 缺阵（Glasner 发布会确认无新增伤病）",
+   "message_id": "call_05b0c0ff66f54521be2f4616:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Hull City AFC",
+   "player": "Targett",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停**：Hull 长达 7 人伤停（Matazo/Morita/Gelhardt/Iroegbunam/Targett/Hughes/Ansah）且 12 月内无人回归；Forest 健康，仅 Dominguez/Savona 缺阵（Glasner 发布会确认无新增伤病）",
+   "message_id": "call_05b0c0ff66f54521be2f4616:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Hull City AFC",
+   "player": "Hughes",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停**：Hull 长达 7 人伤停（Matazo/Morita/Gelhardt/Iroegbunam/Targett/Hughes/Ansah）且 12 月内无人回归；Forest 健康，仅 Dominguez/Savona 缺阵（Glasner 发布会确认无新增伤病）",
+   "message_id": "call_05b0c0ff66f54521be2f4616:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Hull City AFC",
+   "player": "Ansah",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停**：Hull 长达 7 人伤停（Matazo/Morita/Gelhardt/Iroegbunam/Targett/Hughes/Ansah）且 12 月内无人回归；Forest 健康，仅 Dominguez/Savona 缺阵（Glasner 发布会确认无新增伤病）",
+   "message_id": "call_05b0c0ff66f54521be2f4616:0",
+   "pit_class": "t2"
+  }
+ ]
+}

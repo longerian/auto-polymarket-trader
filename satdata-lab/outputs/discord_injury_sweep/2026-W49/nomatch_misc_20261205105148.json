@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_misc_20261205105148",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "transcript:2026-12-05T10:51:48.739Z",
+   "timestamp": "2026-12-05T10:51:48.739Z",
+   "pit_class": "t24",
+   "content": "不用手动补。刚查了数据库实况：\n\n- **T-24 研究已经补完并落盘了**：18:46 那轮 k3-dispatch 用 kimi 完成了研究 v2，atomic promote 到 `research/m001.json`（confidence medium，证据齐全）——18:30 报告里说的“研究缺失”当场已修复\n- **T-2 阶段有 durable 检查点兜底**：工作流状态 `awaiting_t2_research → completed`，t2 认领行仍是 `scheduled`（lease 已释放、claim_count=0）。下一个 15 分钟 tick（19:00/19:15）会重新认领，从检查点直接续跑 T-2 复核阶梯（研究不用重做）\n- **时间充裕**：开球 20:30 北京，T-2 窗口到 ~20:00，还剩 1 小时多、3-4 个 tick 余量\n\n刚才的 DeepSeek 报错只影响 v1s-shadow 实验臂（对照组），主线研究走的是 kimi，本来就没受影响。所以现在什么都不用做，等 dispatcher 自动续跑就行——如果 20:00 前没看到 T-2 决策报告出来，再来找我查。"
+  }
+ ]
+}

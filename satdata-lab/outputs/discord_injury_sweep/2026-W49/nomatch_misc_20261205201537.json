@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_misc_20261205201537",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:15cc38f1-37ad-4865-bc8b-3813cd444e4d:message-tool:VMmFQrn0QYYG8FuvNmlrR79x:call_55d8e5d746d442ce9459d4ba:0",
+   "timestamp": "2026-12-05T20:15:37.250Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 04:15（北京时间）\n\n- 认领：无（本次 tick 无 claimed）\n- ⚠️ **missed（2 条，需人工补查）**：\n  - `t2-60e90a73a4019ed2e2506d64`\n  - `t2-cdc41226d1b7e178797cbdf7`\n  - 两条均已被 reconcile 标记（reconciled 同名），说明租约窗口已过、未能按时认领处理，属于错过 T-2 窗口的历史 run。\n- 诊断：t2-dispatch 输出 `session_action==stop`（missed），`remote_writes_allowed=false`，batch_size=1，tick 本身 0.86s 正常完成，无代码报错。当前 workflow `wf-20261205T124527Z-bd7d304933b4` 仍处 `awaiting_t24_research` 阶段（15 个候选全部待 T-24 研究，pending_action=research_t24），即这两个 T-2 run 的上游研究尚未完成，T-2 阶梯无从展开。\n- 建议：人工核查 workflow wf-20261205T124527Z 的 T-24 研究进度，确认这两条 missed run 对应的候选是否仍需补救性研究或直接放弃。\n- 纸盘订单：无\n\n按契约（missed → 报告后结束 session），本次 tick 结束，不再继续调度。"
+  }
+ ]
+}

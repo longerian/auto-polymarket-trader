@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Brentford_FC_vs_Manchester_City_FC",
+ "match": "Brentford FC vs Manchester City FC",
+ "kickoff_bj": "2026-12-05T20:00:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:445aff0e-eb66-4d49-be04-1e4710738af9:message-tool:Na0P6NgIS-lbNOVDO6hKHH4I:call_f2da1bf34fdc40f8a810b267:0",
+   "timestamp": "2026-12-05T19:31:55.863Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 03:30（北京时间）\n\n**认领候选**：m024 — Brentford FC vs Manchester City FC（EPL，开球 12-06 04:00 北京时间）\n\n**最终决策**：未到达终态 —— 本次 tick 预算耗尽后被 durable requeue（blocker：`budget deferred`，claim lease 已释放，下个 15 分钟 tick 会从 research 检查点续跑认领）。无下单，无纸盘订单号。\n\n**T-2 复核要点**（research-t2/m024.json 已写入，作为 durable 检查点）：\n- 排序 away > draw > home，置信 medium，与市场一致（Brentford Yes ~0.285 / No ~0.715）\n- Brentford 伤缺名单刷新确认：Wilson（踝）、Hickey（大腿）、Collins（膝）、Henry（腹股沟）、Furo、Milambo 均缺阵；Igor Thiago 解禁复出\n- City 确认首发（The Standard，开球前 1h）：Donnarumma; Nunes, Dias, Guehi, O'Reilly; Kovacic, Anderson, Fernandez, Ndiaye, Semenyo, Haaland —— Anderson 伤情解除，Semenyo 伤愈后首次首发\n- 场地天气（weatherapi 预报数据）：~8.5°C、多云、降雨概率 23%、微风 —— 无实质影响\n- missing-signals 必查项已读：EPL 低迷近况/欧战夹击场景无新增命中（本场无周中欧战），轮换信号已被确认首发覆盖；未给 high confidence（City 联赛 6 场仅 1 胜的近况仍在 contrary_case 中）"
+  }
+ ]
+}

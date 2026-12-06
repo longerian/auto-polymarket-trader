@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Chelsea_FC_vs_Liverpool_FC",
+ "match": "Chelsea FC vs Liverpool FC",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1796467662835:discord:main:channel%3A1535132427918385212::0",
+   "timestamp": "2026-12-05T10:57:16.764Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 18:56（北京时间）\n\n**认领候选**：m001 — Chelsea FC vs Liverpool FC（EPL，开球 2026-12-05 20:30 北京时间）\n\n**最终决策**：approve_trade → 已通过 daily-auto-execute 提交（PAPER 纸盘）\n- 订单号：`paper-daily-20261204T000105Z-m001-t2-c80b4ab9b6ed-1_1_1-conservative-1796468198`\n- 方向：BUY away（利物浦胜）@ 0.47，size 6.30，max_loss 3.04（风险预算内），conservative 模式\n- 策略：football_1x2_bounded_loss v1.1.1\n\n**T-2 复核要点**（源阶梯：LFC 官网赛前发布会报道 + Evening Standard 双方 XI/伤病文章 + 标准天气数据）：\n- 利物浦：Iraola 无新增伤病；Kerkez 肩伤已确认可出战；Gakpo/Gravenberch/Ekitike/Bradley/Leoni 长期缺阵；Barcola、Mac Allister 累积黄牌接近停赛（风险点）\n- 切尔西：五人缺阵（Joao Pedro、Lacroix、James、Hato、Anselmino）；11 位联赛排名+三连败后靠绝杀副班长止颓；门将 Martinez 连续失误存弃用呼声\n- 排序 away > draw > home，medium confidence（首发尚未官方公布、双方 63 小时对称短休轮换风险）；与市场价 away 0.46/0.47 对齐\n- missing-signals 必查项已刷新：伤停/停赛/近况/轮换信号均由当日最新报道覆盖，无 EPL 同场景未覆盖缺口\n- 天气：伦敦 8-9°C 多云薄雾、无降水，无实质影响\n\nsession_action=stop（终态完成），本次 tick 结束。"
+  }
+ ]
+}

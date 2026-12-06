@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Toulouse_FC_vs_Paris_Saint_Germain_FC",
+ "match": "Toulouse FC vs Paris Saint-Germain FC",
+ "kickoff_bj": "2026-12-04T19:45:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:add54279-1d8f-4f96-b9fd-316774c85d1f:message-tool:jgoD38AsRxNAHu_iD26kYfqf:call_03a15025056344578d687c88:0",
+   "timestamp": "2026-12-04T17:49:36.758Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 01:45（北京时间）\n\n**认领候选**：m002 — Toulouse FC vs Paris Saint-Germain FC（Ligue 1 J13，开赛 12-05 03:45 北京时间）\n\n**最终决策**：approve_trade → daily-auto-execute ✅（paper 盘）\n- 纸盘订单号：`paper-daily-20261203T000036Z-m002-t2-87049883e26e-1_1_1-conservative-1796406551`\n- 方向：BUY away（PSG 胜）@ 0.70，规模 8.56 shares，最大损失 $6.08，策略 conservative，全部 gates 通过（status: eligible）\n\n**T-2 复核要点**（missing-signals 必查项已全部刷新）：\n- **伤停不对称**：PSG 缺 Doué/Kvaratskhelia（ACL，可能赛季报销）+ Fabian Ruiz + Boly，但 Dembélé/Mayulu/Godts/Akliouche 补位、Nuno Mendes 复出；Toulouse 缺队长中卫 Nicolaisen（膝伤）+ Messali + Odogu，防线结构性削弱\n- **停赛**：PSG 无任何黄牌停赛风险（parisfans 官方纪律栏「Aucune」）\n- **首发**：四方独立法文源（Ligue 1 官方 J13 预览、Paris Supporters、ParisFans、Fanafoot/L'Équipe 转述）阵容预期一致\n- **欧战夹击**：PSG 周二战 Aston Villa，存在轮换方差 → 已记入 limitations，未达降置信门槛\n- **病毒/illness**：Toulouse 侧未检索到任何披露（无信号）\n- **天气**：图卢兹 13°C 局部多云、微风、无降水 → 无实质影响\n\n置信度 high，市场一致性 aligned（0.69/0.18/0.13）。本候选终态完成，session 结束。"
+  }
+ ]
+}

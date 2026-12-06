@@ -1,0 +1,86 @@
+{
+ "market_id": "7398190",
+ "match": "Nottingham Forest vs Brighton & Hove Albion",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Dominguez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Savona",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "McAtee",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Brighton & Hove Albion",
+   "player": "Mitoma",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Brighton & Hove Albion",
+   "player": "Ferguson",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Brighton & Hove Albion",
+   "player": "Yalcouye",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Brighton & Hove Albion",
+   "player": "Yohanna",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Brighton & Hove Albion",
+   "player": "O'Riley",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重",
+   "message_id": ":0",
+   "pit_class": "t2"
+  }
+ ]
+}

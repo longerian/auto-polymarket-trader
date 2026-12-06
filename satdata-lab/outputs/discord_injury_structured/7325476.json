@@ -1,0 +1,16 @@
+{
+ "market_id": "7325476",
+ "match": "Newcastle United FC vs Manchester United FC",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Maguire",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- MU 官方 team news（11-30）：Maguire 停赛、Mazraoui 因病存疑",
+   "message_id": "call_5b3897d081ec4ff9ac5bcbec:0",
+   "pit_class": "t2"
+  }
+ ]
+}

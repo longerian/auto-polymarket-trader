@@ -1,0 +1,25 @@
+{
+ "market_id": "7416504",
+ "match": null,
+ "kickoff_bj": "2026-12-06T09:30:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:f509bb0b-fa07-4f5a-b612-61cf03c7348d:message-tool:ASxLf3fm0povcvmY0ac3PUMB:call_53b65f61d3384172bb0961d5:0",
+   "timestamp": "2026-12-05T00:08:32.418Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-12-05 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health：✅（warn：24h 内 2 条 failure audit 事件，无熔断、无卡单、无失败 workflow）\n- db-backup：✅（trader-20261205T000032Z.db，409MB，pruned=1）\n- 规则/教训/必查项读取：✅（AUTO_TUNING_RULES + lessons-learned + missing-signals，UEL 熔断 11-13 已过期，当前无熔断生效）\n- daily-run（read-only）：✅（manifest run 20261204T120205Z）\n- T-24 研究：✅ K3 delegation 路径\n- sync/settle/reconcile：✅（trades=48, positions=3, settled resolved=4/6, equity=760.86）\n- T-2 调度核验（只读）：✅（本 workflow market 7416504 已 scheduled 2026-12-06T09:30Z）\n- 决策日志：✅ 已落盘\n- 记忆备份：✅（backup_memory.sh + auto-backup commit d1ae10f，VERIFY-PINS PASS）\n\n### 📋 READY 比赛\n- **Genoa CFC（热那亚） vs Torino FC（都灵）**（意甲 Serie A）\n  - 开球：2026-12-06 19:30（北京时间）\n  - market 7416504；研究结论 home 0.48 / draw 0.27 / away 0.25，confidence **medium**\n  - 依据：Genoa Elo+15.9 且主场近 10 轮 5W-1D-4L 优于 Torino 3W-2D-5L（近 4 轮不胜）；伤停/H2H 决策时不可见故降为 medium\n- 🚫 NO TRADE：UEL 已不在窗口；本槽位无其他候选\n\n### 📦 scan_batch 进度\n- run 20261204T120205Z：completed=1 remaining=0（m001 ✅ completed_valid）→ workflow awaiting_t2_window\n- 上一 manifest（20261204T000105Z，25 候选）：completed=4 remaining=21，下一批 batch_keys = m022, m009, m003, m011, m015, m014, m020, m007（留 20:00 槽位，m001 已由本 manifest 覆盖）\n- K3 delegation: research 1/1 valid, 0 pending（主研究 kimi/kimi-for-coding；v1s-shadow deepseek/deepseek-v4-pro 均 completed_valid；bridge 确定性 drain 2/2，0 pending）\n\n### 🎚️ 当前策略参数\n- minimum_top_probability=0.42 / gap=0.10；strong=0.55/0.15；per_match_fraction=0.008；max_orders_per_day=3\n- 意甲(sea) 0.40/0.10（87 样本 70.1% 维持下调）；UEL 熔断 11-06 触发至 11-13 **已过期失效**，当前无联赛熔断生效\n\nscan: completed=5 remaining=21 batch_done=1/1 blocker=none"
+  },
+  {
+   "id": "outbound-delivery:cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1796549402694:discord:main:channel%3A1535132427918385212::0",
+   "timestamp": "2026-12-06T09:30:57.787Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 17:30（北京时间）\n\n**认领候选**：`m001`（workflow `wf-20261204T120205Z-034a5e33df5c`，market 7416504，run `t2-9a5d73c96f68ca37ad7ed29d`）\n\n**最终状态**：blocked / retry_later，已重新入队\n- 阶段 `awaiting_t2_research`，`required_action=investigate`\n- 阻塞原因：`PublicDataUnavailable: operation failed` —— gamma API 传输层中断（`https://gamma-api.polymarket.com/events/1472686` ConnectError，issue #522）\n- 无远程写入，无订单提交（纸盘订单号：无）\n\n按契约 `session_action=stop`，本次 session 结束，不再调用 t2-dispatch。该候选已由调度器重新排队，下一个 tick 会自动重试；若 gamma 中断持续，请关注 issue #522 的恢复情况。"
+  },
+  {
+   "id": "outbound-delivery:4f3721af-ec3a-4497-a27b-42f6433c3fca:message-tool:2pZYQS2ewO52eoAYdzYEXino:call_663f0ea51b4f403dbe466871:0",
+   "timestamp": "2026-12-06T09:55:25.550Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 17:45（北京时间）\n\n**认领候选**：m001 — Genoa CFC vs Torino FC（Serie A，市场 7416504，kickoff 12-06 19:30 CST）\n**最终决策**：`no_trade`（T-2 复核后 finalize 终止，无订单，纸盘无单）\n\n**T-2 复核要点**（缺项刷新均完成）：\n- **伤停/名单**：Torino 赛日官方 25 人名单主力齐整（Zapata/Vlasic/Ismajli/Casadei 在列）；Genoa 仅 Colombo ACL 长期缺阵（12-03 官方医疗公告），无新增伤停\n- **近况/积分/H2H**：Genoa 16分 近5 LLWLW vs Torino 13分 近5 LLDLL；H2H 近5 1-1-3，最近一次 2026-02 Genoa 主场 3-0\n- **天气/行程**：晴 10-11°C 微风无雨，无欧战夹击，客队看台受限\n- **市场一致性**：DraftKings home+125/draw+200/away+235 与 T-24 模型（0.48/0.27/0.25）方向一致\n- **missing-signals 契约**：Serie A 命中三条历史缺口（H2H 结构先验、当季 form、主场堡垒），本次均已在证据中覆盖；H2H 高平局密度与 Torino 败局对手强度通胀已计入 contrary_case，故 confidence 定 medium 而非 high\n- **诊断提示**：检索当日主流搜索引擎大面积失败（gamma API transport error 亦复现，issue #522），本地证据来自两俱乐部官网 + ESPN/Open-Meteo 直连，已交叉验证\n\nrun_id: t2-9a5d73c96f68ca37ad7ed29d · session_action=stop（terminal_no_trade）"
+  }
+ ]
+}

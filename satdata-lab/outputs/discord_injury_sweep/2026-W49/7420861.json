@@ -1,0 +1,13 @@
+{
+ "market_id": "7420861",
+ "match": "ES Troyes AC vs Olympique Lyonnais",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:8c329747-866e-4076-8cff-adce6b7d7f22:message-tool:F7o6PYz2ylw_Gpb6mvizzuQ8:call_3def50acd9524e60b4ccd025:0",
+   "timestamp": "2026-12-06T12:03:42.230Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 20:00（北京时间）\n\n**认领候选**：m004 — ES Troyes AC vs Olympique Lyonnais（Ligue 1，开赛 22:00，市场 7420861）\n\n**最终决策**：终态 **no_trade**（研究复核未通过交易门槛，无下单，无纸盘订单）\n\n**T-2 复核要点**：\n- Lyon 7 人伤缺（Openda 腓骨伤处残留炎症缺席、Sulc/Mata/Duranville/Morton/Bidstrup/Ouédraogo），无天然中锋，Merah 客串伪 9；L'Équipe 12-04 + Vicens 周五发布会确认\n- Troyes 主场防守崩坏：6 主场丢 12 球（2-6 Strasbourg、1-3 Lens），联赛 15 位 11 分，近 5 场 0 胜（上轮 1-4 负 Nice）\n- H2H：法甲 26 战 Lyon 20 胜，近 5 次交锋全胜 → 客胜方向（away 0.47）与市场一致\n- 反面证据足够强：Lyon 6 个客场仅 4 球、Nuamah 全部进球在主场、周中欧联消耗+新帅 Vicens 压力 → 置信度仅 medium，且市场已充分定价，无 edge，复核判 no_trade\n- 首发预览（T-2 当日多源一致）：Troyes 4-3-3 Konaté 门将；Lyon Greif; Athekame, Bacher, Niakhaté, Abner; Nartey, Tessmann, Tolisso; Nuamah, Merah, Nakamura\n- 天气无实质影响（阴转晴、有雾）；missing-signals 必查项（伤停/首发/换帅方向）已在本次刷新覆盖"
+  }
+ ]
+}

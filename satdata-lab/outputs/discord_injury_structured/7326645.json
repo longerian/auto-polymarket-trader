@@ -1,0 +1,16 @@
+{
+ "market_id": "7326645",
+ "match": "FC Barcelona vs Club Atlético de Madrid",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Fermín López",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 🔴 赛前新增伤停（T-2 刷新关键）：巴萨主力后腰 De Jong 12-01 官方确认左小腿腓肠肌损伤，缺阵约一个月，确定缺席本场；Fermín López 停赛（首回合制胜功臣）→ 中场结构性削弱",
+   "message_id": "call_527cb709fabf48ecb304f2e4:0",
+   "pit_class": "t2"
+  }
+ ]
+}

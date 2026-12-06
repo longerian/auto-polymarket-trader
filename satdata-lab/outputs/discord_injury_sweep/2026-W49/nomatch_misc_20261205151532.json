@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_misc_20261205151532",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:834e0699-b227-415e-991e-c636bd5a76bc:message-tool:NONSVJHNJ2ilTau5ZsF9anCW:call_aaf1e4018ab94d4395bd23d6:0",
+   "timestamp": "2026-12-05T15:15:32.566Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 23:15（北京时间）\n\n## ⚠️ Missed（需人工补查）\n本 tick 有 3 个 run 被标记 missed 并已 reconcile：\n- `t2-c1d320002520966bae1ffcee`\n- `t2-013f3ba0be467238a9e7dfa3`\n- `t2-4a0929a538a75bb4bc4bf865`\n\n## 诊断\n- 无 claimed（本 tick 未认领任何新候选），t2-dispatch 输出 `session_action=stop`\n- capacity 显示 14:15Z / 15:00Z 两个 cohort 各有 1 个 running 任务（estimated_remaining_heavy_steps=2），利用率 0.17 / 0.08，容量充足\n- 3 个 missed 均出现在 `reconciled` 列表，说明是租约到期后由 dispatcher 对账回收的旧 run，而非本 tick 新失败\n- 无远程写入（remote_writes_allowed=false），无订单操作\n\n建议人工核对这三个 run 的 durable 状态与原因（`python trader.py scan-progress --json`）确认是否需要重启对应候选的 T-2 流程。本次 session 就此结束。"
+  }
+ ]
+}

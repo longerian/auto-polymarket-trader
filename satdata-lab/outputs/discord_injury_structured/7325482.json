@@ -1,0 +1,36 @@
+{
+ "market_id": "7325482",
+ "match": "Aston Villa vs Everton",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Ruggeri",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**：维拉缺 Ruggeri（腿筋，恢复训练但未复出）+ Onana；埃弗顿缺队长 Tarkowski（停赛至 12/13，Keane 替补）+ Nørgaard（跟腱就医）；Branthwaite 可用但负荷管理",
+   "message_id": "call_483162450ef8438dac8a410b:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Onana",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**：维拉缺 Ruggeri（腿筋，恢复训练但未复出）+ Onana；埃弗顿缺队长 Tarkowski（停赛至 12/13，Keane 替补）+ Nørgaard（跟腱就医）；Branthwaite 可用但负荷管理",
+   "message_id": "call_483162450ef8438dac8a410b:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Nørgaard",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停刷新**：维拉缺 Ruggeri（腿筋，恢复训练但未复出）+ Onana；埃弗顿缺队长 Tarkowski（停赛至 12/13，Keane 替补）+ Nørgaard（跟腱就医）；Branthwaite 可用但负荷管理",
+   "message_id": "call_483162450ef8438dac8a410b:0",
+   "pit_class": "t2"
+  }
+ ]
+}

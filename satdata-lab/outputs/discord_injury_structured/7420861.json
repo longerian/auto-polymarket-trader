@@ -1,0 +1,56 @@
+{
+ "market_id": "7420861",
+ "match": "ES Troyes AC vs Olympique Lyonnais",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Sulc",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lyon 7 人伤缺（Openda 腓骨伤处残留炎症缺席、Sulc/Mata/Duranville/Morton/Bidstrup/Ouédraogo），无天然中锋，Merah 客串伪 9；L'Équipe 12-04 + Vicens 周五发布会确认",
+   "message_id": "call_3def50acd9524e60b4ccd025:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Mata",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lyon 7 人伤缺（Openda 腓骨伤处残留炎症缺席、Sulc/Mata/Duranville/Morton/Bidstrup/Ouédraogo），无天然中锋，Merah 客串伪 9；L'Équipe 12-04 + Vicens 周五发布会确认",
+   "message_id": "call_3def50acd9524e60b4ccd025:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Duranville",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lyon 7 人伤缺（Openda 腓骨伤处残留炎症缺席、Sulc/Mata/Duranville/Morton/Bidstrup/Ouédraogo），无天然中锋，Merah 客串伪 9；L'Équipe 12-04 + Vicens 周五发布会确认",
+   "message_id": "call_3def50acd9524e60b4ccd025:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Morton",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lyon 7 人伤缺（Openda 腓骨伤处残留炎症缺席、Sulc/Mata/Duranville/Morton/Bidstrup/Ouédraogo），无天然中锋，Merah 客串伪 9；L'Équipe 12-04 + Vicens 周五发布会确认",
+   "message_id": "call_3def50acd9524e60b4ccd025:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Bidstrup",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lyon 7 人伤缺（Openda 腓骨伤处残留炎症缺席、Sulc/Mata/Duranville/Morton/Bidstrup/Ouédraogo），无天然中锋，Merah 客串伪 9；L'Équipe 12-04 + Vicens 周五发布会确认",
+   "message_id": "call_3def50acd9524e60b4ccd025:0",
+   "pit_class": "t2"
+  }
+ ]
+}

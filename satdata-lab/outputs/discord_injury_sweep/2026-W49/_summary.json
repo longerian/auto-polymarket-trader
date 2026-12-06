@@ -1,0 +1,16 @@
+{
+ "week": "2026-W49",
+ "window_start": "2026-11-22T13:00:00Z",
+ "window_end": "2026-12-06T13:00:00Z",
+ "source": "OpenClaw session history (agent:main:discord:channel:1535132427918385212) via sessions_history — delegated discord:read unavailable in cron context (same workaround as W47)",
+ "total_transcript_msgs": 408,
+ "unique_research_msgs": 57,
+ "t24_messages": 24,
+ "t2_messages": 33,
+ "research_messages": 57,
+ "ops_context_messages": 351,
+ "matches_covered": 48,
+ "discarded_post_kickoff": 0,
+ "structured_matches": 33,
+ "notes": "两周窗口（上次 sweep W47 至 11-22T13Z，本窗口 11-22T13Z → 12-06T13Z 无重叠）。K3 研究链本窗口恢复常态投递：T-2 Dispatcher 复核报告（含伤停/停赛刷新）与 T-24 研究消息重现。57 条研究消息零改写原文归档；开球时间可解析的 17 条全部 pre-kickoff（提前 0.2h~29.7h），0 条 post-kickoff 丢弃。"
+}

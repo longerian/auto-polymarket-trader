@@ -1,0 +1,26 @@
+{
+ "market_id": "nomatch_Real_Sociedad_vs_Real_Madrid",
+ "match": "Real Sociedad vs Real Madrid",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Bellingham",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 确认首发（开球前约70分钟）：皇马 Courtois; Valverde, Rudiger, Huijsen, Cucurella; Tchouameni, Camavinga, Guler, Diomande, Vinicius; Mbappe —— 攻击线全主力，Bellingham 停赛由 Guler 顶替",
+   "message_id": "call_00_ET_fSlaV8GwRYE9appCmYS26280:0",
+   "pit_class": "t24"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Aramburu",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 皇家社会：Aramburu 停赛（Fort 顶右后卫）、Yangel Herrera 小腿伤至12月中、Barrenetxea 腿筋伤；Oyarzabal 首发",
+   "message_id": "call_00_ET_fSlaV8GwRYE9appCmYS26280:0",
+   "pit_class": "t24"
+  }
+ ]
+}

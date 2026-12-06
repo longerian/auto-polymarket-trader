@@ -1,0 +1,13 @@
+{
+ "market_id": "7395793",
+ "match": "Aston Villa FC vs Crystal Palace FC",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:4603037a-012c-488e-817b-6712ab1f3df3:message-tool:EuRMiqoNc7QurHV2r1pDTj_Z:call_a16a476787c142ba9dfa02df:0",
+   "timestamp": "2026-12-05T14:03:51.527Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 22:04（北京时间）\n\n**认领候选**：m010 — Aston Villa FC vs Crystal Palace FC（EPL，Villa Park，北京时间今晚 23:00 开球；市场 7395793）\n\n**T-2 复核要点**（刷新自 missing-signals 必查项）：\n- 双方官方首发已确认（Sky Sports 实时博客 ~开球前 1h）：维拉 Suzuki/Cash/Lindelöf/Harwood-Bellis/Torres/Maatsen/Manzambi/Gomes/Buendía/McGinn/Jackson，**Kamara 伤愈进入首发**，缺 Onana、Ruggeri\n- 水晶宫 Henderson/Mingueza/Richards/Disasi/Canvot/Chilwell/Wharton/Kamada/Osorio/Pino/Mateta，Wharton 复出、状态回暖的 Mateta 首发；长期缺阵 Sarr/Riad/Tomiyasu\n- 维拉联赛 9 轮不败（联赛最长）、积分 18 vs 7，但主场 1W-3D-2L 的「平局工厂」画像压制置信度\n- 天气（伯明翰雾、10-11°C、微风）不构成实质影响\n- 研究 ranking：home > draw > away，confidence **medium**（平局尾部偏重），与市场一致\n\n**最终决策**：approve_trade（football_1x2_bounded_loss conservative 策略，BUY home YES @ 0.62，规模 9.63，max loss $6.08）\n\n**纸盘订单号**：paper-daily-20261204T000105Z-m010-t2-c2c9f7fdc0e5-1_1_1-conservative-1796479403（PAPER，全部 policy gates eligible，本 session 终态完成）"
+  }
+ ]
+}

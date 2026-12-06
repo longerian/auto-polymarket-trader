@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Juventus_vs_Udinese",
+ "match": "Juventus vs Udinese",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:6704b41f-02ab-420e-ab2f-c3ae58fa1f78:message-tool:GPJ40QeSsBBYg2vnDRA0MEFH:call_86c18f6a63644ddba30004c1:0",
+   "timestamp": "2026-12-06T01:02:48.580Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-12-06 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（migrations v7，无 stuck orders / failed workflows）\n- db-backup ✅（backups/trader-20261206T000028Z.db，423MB，pruned=1）\n- 规则/missing-signals 熔断检查 ✅（无熔断）\n- 48h read-only 扫描 ✅（manifest：15 候选，run 20261205T124527Z）\n- T-24 研究（K3 delegation）✅ 部分：**m014、m011 完成并 COMPLETED_VALID**；其余 8 个因 whole-run 预算护栏（1800s，实际已用尽，剩余 -1505s）安全搁置，留给 20:00 槽位收敛\n- sync/settle/reconcile ✅（equity=$760.87，cash=$749.04，48 trades，无 reconciliation mismatch）\n- 决策日志+记忆备份 ✅（backup_memory.sh 已推 git）\n- K3 delegation: research 2/15 valid, 13 pending(budget_guard: remaining_below_threshold, stopped_at m007)\n\n### 📋 已研究判断（北京时间，中英对照）\n- **m011 尤文图斯 vs 乌迪内斯 Juventus vs Udinese**（意甲 Serie A，12-07 01:00，家胜 ask 0.68）：预测 home 0.58 / draw 0.25 / away 0.17，confidence medium，无 veto。Elo 差 ~185+主场，但伤员较多且上轮 0-3 负科莫，边际价值不足 → 待 T-2 阶梯复核\n- **m014 AC米兰 vs 帕尔马 AC Milan vs Parma**（意甲 Serie A，12-07 03:45，家胜 ask 0.80）：预测 home 0.70 / draw 0.20 / away 0.10，confidence medium，无 veto。Elo 1690 vs 1434+主场优势，米兰近 10 场 7W，但 0.80 ask 已高于模型概率 → 无显著 edge，待 T-2\n\n### 🚫 NO TRADE 比赛\n无终态 no_trade（研究尚未覆盖全部候选，无 veto 触发）\n\n### 📦 scan_batch 进度\n- completed=2（m011, m014） remaining=13 total=15\n- 下一批预告（20:00 槽位）：m007 毕尔巴鄂竞技 vs 皇马 / m015 / m006 沙尔克04 vs 多特 / m003 纽卡 vs 桑德兰 / m009 / m010 热刺 vs 阿森纳 / m004 / m001\n- 注意：m001–m004、m006、m007 等今日晚间开球，20:00 批次前 cutoff 逼近，属 deadline tier 优先\n\n### 🎚️ 当前策略参数\nread-only 模式，无远程下单；T-2 调度由 SQLite durable scheduler 内部管理（今日 17:30/09:30Z 有两条 t2 directive 待触发）\n\nscan: completed=2 remaining=13 batch_done=2/15 blocker=none(budget_guard deferred, next occurrence resumes)"
+  }
+ ]
+}

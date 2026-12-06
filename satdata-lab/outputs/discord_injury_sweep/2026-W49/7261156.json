@@ -1,0 +1,13 @@
+{
+ "market_id": "7261156",
+ "match": "US Lecce vs Atalanta BC",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:ec3bc6c4-b902-4e07-aa4d-0ffb706f5ddf:message-tool:mfNxqDy6xZ6b1e_9Owpc_LrQ:call_3f6116a752b1416585e5f3c0:0",
+   "timestamp": "2026-12-02T14:02:19.698Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-02 22:00（北京时间）\n\n本次 tick 无新认领（due_now 0），但 reconcile 报告 1 条 **missed**，按契约上报后结束 session：\n\n**Missed**: `t2-f47184ad976d4b58a38ab27f`\n- 市场 7261156：US Lecce vs Atalanta BC（Serie A，kickoff 2026-11-30 17:30 UTC / 北京 12-01 01:30）\n- workflow: `wf-20261130T000101Z-e58bb884a484`\n- T-2 计划触发：2026-11-30 15:30 UTC；attempt-1 已于 15:31 认领（租约至 16:31）但无任何完成回执，claim_count 1 / failure_count 1，最终标记 missed\n- 开赛已过去 2 天，T-2 窗口彻底关闭，无补跑价值；本场该工作流无 T-2 决策快照，**建议人工复核该场次市场结算与复盘缺失原因**（疑似当日认领后执行进程中断，无回写）\n\n另注：当前活跃工作流 `wf-20261202T120932Z-203462041aad`（Fulham vs Tottenham 市场 7356802）研究已完成，状态 awaiting_t2_window，非本 tick 职责范围。\n\nsession_action = stop，本次 session 结束。"
+  }
+ ]
+}

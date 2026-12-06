@@ -1,0 +1,46 @@
+{
+ "market_id": "nomatch_Chelsea_vs_Crystal_Palace",
+ "match": "Chelsea vs Crystal Palace",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Sarr",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：切尔西确认 5 人缺阵（Joao Pedro 大腿、Lacroix、Hato、James、Gittens），Neto 停赛风险；Palace 缺 Sarr/Riad/Tomiyasu，Disasi 租借回避，Mateta+Pino 双解禁回归",
+   "message_id": "call_1ceb2fffbc0a47978f0ac8a9:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Riad",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：切尔西确认 5 人缺阵（Joao Pedro 大腿、Lacroix、Hato、James、Gittens），Neto 停赛风险；Palace 缺 Sarr/Riad/Tomiyasu，Disasi 租借回避，Mateta+Pino 双解禁回归",
+   "message_id": "call_1ceb2fffbc0a47978f0ac8a9:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Tomiyasu",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：切尔西确认 5 人缺阵（Joao Pedro 大腿、Lacroix、Hato、James、Gittens），Neto 停赛风险；Palace 缺 Sarr/Riad/Tomiyasu，Disasi 租借回避，Mateta+Pino 双解禁回归",
+   "message_id": "call_1ceb2fffbc0a47978f0ac8a9:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Neto",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 伤停刷新：切尔西确认 5 人缺阵（Joao Pedro 大腿、Lacroix、Hato、James、Gittens），Neto 停赛风险；Palace 缺 Sarr/Riad/Tomiyasu，Disasi 租借回避，Mateta+Pino 双解禁回归",
+   "message_id": "call_1ceb2fffbc0a47978f0ac8a9:0",
+   "pit_class": "t2"
+  }
+ ]
+}

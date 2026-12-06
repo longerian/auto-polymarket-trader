@@ -1,0 +1,13 @@
+{
+ "market_id": "7390951",
+ "match": "Chelsea FC vs Liverpool FC",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:2cead8e8-71e4-4f08-a5d5-7f80772e8d05:message-tool:OaVe7oCOWrUKA8_lLJGy_iJ8:call_9efcf7168efa499e8fb148d5:0",
+   "timestamp": "2026-12-05T10:47:01.246Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 18:30（北京时间）\n\n**认领候选**：m001 — Chelsea FC vs Liverpool FC（market 7390951，kickoff 20:30 北京时间）\n\n**本次结果**：T-24 研究缺失（被 base batch 延迟），已按契约走 k3-dispatch 补研究：\n- 通过确定性 spawn-bridge drain 完成 2 次专家委派（kimi-for-coding），T-24 研究 v2 已验证并 atomic promote 到 research/m001.json ✅\n- 另有 v1s-shadow 实验臂委派失败：deepseek-v4-pro 余额不足（insufficient_balance）——不阻塞主线，属实验臂 fail-closed\n\n**当前状态**：补完 T-24 后按指令 rerun daily-run 时，occurrence 已被判定 budget-deferred，claim lease 已释放——契约明确「不得再 rerun 任何命令」，由下一个 15 分钟 tick 重新认领并从 durable 检查点续跑 T-2 阶梯。\n\n**T-2 复核**：尚未进行（T-2 研究阶梯在下一 tick 继续；届时按 missing-signals 反馈闭环刷新轮换/伤停/首发信号）。\n\n**纸盘订单**：无。\n\n⚠️ 提醒：deepseek 账户余额不足，v1s-shadow 实验臂会持续失败直至充值。"
+  }
+ ]
+}

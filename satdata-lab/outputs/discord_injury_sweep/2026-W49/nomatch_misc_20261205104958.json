@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_misc_20261205104958",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "transcript:2026-12-05T10:49:58.458Z",
+   "timestamp": "2026-12-05T10:49:58.458Z",
+   "pit_class": "t24",
+   "content": "充上了，不用再补 ✅\n\n刚查了 DeepSeek 账户：`is_available: true`，余额 **¥99.83**（全部是充值余额）。key 也已经在 `.env.local` 里配置好，无需任何额外操作。\n\nv1s-shadow 实验臂下次调度（今晚 20:00 / 明早扫描）就会自动恢复正常。18:30 那单失败是当时余额还没到账，只影响了实验臂，主线 T-24 研究（kimi）没受影响。"
+  }
+ ]
+}
