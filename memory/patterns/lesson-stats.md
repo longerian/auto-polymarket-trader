@@ -4,16 +4,16 @@
 > **本文件永不参与 lineage pin**：`scripts/backfill_lineage_citations.py` 只钉 `lessons-learned.md` 的 #2/#8/#12 小节（已裁定、低频的经验结论），每日复盘可以自由更新本文件而不触发钉住漂移（10-13 / 10-15 两次 CI 红的根因）。
 > 统计数据来源：performance-summary CLI canonical projection（trader/performance_query.py），非 AI 估算。
 
-> 最近更新：2026-12-06 21:15 北京时间（21:00 run：当日窗口 18 行新 resolved（10 distinct 市场：Augsburg-Köln ✅、Leverkusen-Gladbach ✅、Villa-Palace ❌ draw 3-3、Villarreal-Real Sociedad ✅、Frankfurt-Bremen ✅、Napoli-Lecce ❌ away、Monaco-Angers ✅、Lens-Le Havre ❌ away、Barcelona-Celta ✅、Chelsea-Liverpool ❌ home 3-0，paper 6 中 4 错 净 -6.7611）；canonical 529 市场/322 命中 60.9%，paper 418 笔 +71.50 USD；Hindsight K3 drain 2/4（7390951 research_gap 未查——登记表 +1 条、7395793 match_variance；7401816/7401305 预算保护留 pending）；T-2 容量 verdict suggest_scale_up 连续第二日（12-05 傍晚两 slot drain 150.4/120.3min > 90）；evolution active_shadow_exists_no_new_proposal（新样本已达 30 门槛）；超额 +0.2pp）
+> 最近更新：2026-12-07 21:2x 北京时间（21:00 run：当日窗口 43 行新 resolved（9 distinct miss 市场：7401816/7401305 昨日遗留 + 7421801/7421667/7423679/7424899/7421798/7424956/7430553 当日新增，paper 6 笔结算 3 中 3 错 净 -3.0208）；canonical 542 市场/328 命中 60.5%，paper 424 笔 +68.38 USD；Hindsight K3 drain 3/3 全链成功（7401816/7401305 match_variance、7421801 match_variance，input_refs null×2 fail closed；missing-signals +0；pending 9→6）；T-2 容量 suggest_scale_up（17:45Z slot drain 150.3min>90）；evolution active_shadow_exists_no_new_proposal；超额 +0.2pp）
 ## 📈 胜率追踪（canonical projection）
 
 | 指标 | 重置前快照（apol-data-bak 库） | live DB（canonical projection） |
 |---|---|---|
-| 累计策略结果 | 266 条 | 529 distinct markets（T2 441 / T24 88） |
-| 累计命中 | 138 条 | 322 |
-| 策略级胜率 | 51.9% | 60.9% |
-| 比赛级胜率 | 52.5% | 60.9% |
-| paper_settled | 23 条（-$10.32） | 418 笔（+71.50 USD，executed_cost 2434.08；另排除 9 笔重复结算 -8.74） |
+| 累计策略结果 | 266 条 | 542 distinct markets（T2 454 / T24 88） |
+| 累计命中 | 138 条 | 328 |
+| 策略级胜率 | 51.9% | 60.5% |
+| 比赛级胜率 | 52.5% | 60.5% |
+| paper_settled | 23 条（-$10.32） | 424 笔（+68.38 USD，executed_cost 2460.93；另排除 9 笔重复结算 -8.74） |
 
 **live canonical 分联赛要点（daily_review_pipeline 2026-12-06 canonical live 1.1.1 口径 T2+T24 合并）：**
 - 强势：ucl 81 样本 58 中（71.6%，无新 ucl 结算）；sea 92 样本 63 中（68.5%，无新结算）
@@ -70,3 +70,5 @@
 - 2026-12-03 注记：大批结算日（13 行 resolved、7/7 纸盘落账，5 中 2 错）；K3 drain 3/3 全链成功（6757504/7325479/7325485）；missing-signals +2；L007 candidate 注册
 - 2026-12-04 注记：小批 1 市场（Tottenham-Fulham ❌ draw 1-1，execution_of_known_risk：contrary_case 已定价 draw 路径，Maddison 轮休致 xG 0.44 本季最低）；feature snapshot fixture_ambiguous 连续两日致研究退化纯定性——观察项；Hindsight pending 清零
 - 2026-12-05 证据：周六批 2 错中 1 个 draw miss（Alavés-Espanyol 2-2，90+4 点球扳平 + VAR 取消 97' 绝杀）——#12 周末平局集中风险再现；另一 miss 为方向性爆冷（Bologna 1-0）
+
+- 2026-12-07 证据：周日晚-周一跨日批 6 miss 中 3 draw（Everton-Fulham 2-2、Lazio-Atalanta、Athletic-Real Madrid、Tottenham-Arsenal——#12 周末平局集中风险再现（research 均列 draw 第二概率，属已知风险下注非研究缺口）；另 3 场方向爆冷（Newcastle-Sunderland away、Elversberg-Stuttgart home、Atlético-Betis away）；K3 drain 3/3 match_variance
