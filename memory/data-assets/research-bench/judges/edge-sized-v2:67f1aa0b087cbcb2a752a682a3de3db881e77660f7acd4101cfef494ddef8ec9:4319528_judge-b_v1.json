@@ -1,0 +1,21 @@
+{
+  "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319528",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:42de0243ad5c0a9a4b3e28c29f9b8846a5ebc4678bdf2b30a549449b5c288eaa",
+  "label": "WATCH",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3"
+  ],
+  "rationale": "The research is internally consistent and the directional case (Fulham slight home edge) is supported by multiple independent, pre-cutoff sources: RotoWire team news on Fulham's near-clean injury sheet, Al Jazeera and Yardbarker corroboration of United's multiple absences (Ugarte ACL long-term), and WhoScored on recent Fulham momentum. The contrary case is also honestly surfaced (evidence-4/5 H2H), with a cautious reliability note on long-run H2H, which is appropriate — 10-year head-to-head has little squad-continuity value. However, the quantitative feature snapshot failed to build (fixture_unresolved), so the 0.42/0.30/0.28 probability split is purely qualitative and medium confidence is honestly declared. Sources are mainstream previews of typical pre-match reliability, with some aggregation duplication (evidence-1 and evidence-2 largely overlap on Ugarte). Reasoning adequacy is good but unquantified; combined with the missing feature bundle and lineups not yet confirmed ~3h before kickoff, this merits WATCH rather than CLEAR. No fabrication or cutoff-violation signs, so no VETO.",
+  "packet_digest_copy": "sha256:42de0243ad5c0a9a4b3e28c29f9b8846a5ebc4678bdf2b30a549449b5c288eaa",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:63306303-3fee-48c1-bd57-44c0d5247ea2",
+    "run_id": "63306303-3fee-48c1-bd57-44c0d5247ea2",
+    "model": "glm-5.2"
+  }
+}

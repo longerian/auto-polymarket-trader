@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261009T000502Z-m013",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:42cac905b4162f17c90216938507ad00483b3444324a6ad62dc98744d7e0db80",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The research is internally consistent and well-sourced for a strong-home-favorite case: Inter's perfect start (4W-0D-0L, 13:6) and Parma's poor form (1W-1D-3L, 0.67 PPG) are corroborated by multiple independent sources (scoresandstats, Lega Serie A feed, tips.gg); H2H (14W-11D-2L in last 27 home meetings, most recent Inter 2-0) direction is consistent across aggregators despite minor window discrepancies; injury news (Jones, Stones, Spence out; Çalhanoğlu/Dimarco doubts) is confirmed by credible outlets including inter.it. The contrary case (post-break upset spot, defensive vulnerability at 1.5 goals conceded/match, ~41% historical draw rate at San Siro) is acknowledged rather than hidden, and the forecast (home 0.76 / draw 0.16 / away 0.08, high confidence) is plausibly calibrated for a home side of this dominance, though 0.76 home probability is somewhat aggressive given the injuries and draw-heavy H2H. Limitations are honestly disclosed: blocked full-page fetches, snippet reliance, stale form snapshot (~14 Sep), and unverified Lautaro fitness — these warrant mild caution but do not undermine the core reasoning, which does not depend on any single contested fact. No signs of fabrication, hindsight leakage, or market-blindness violations. Verdict: CLEAR, with confidence slightly tempered by source-snippet dependence and the aggressive point estimate on the home win.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:0349c0f7-52bc-44d2-8160-2b4a6a32af04",
+    "run_id": "0349c0f7-52bc-44d2-8160-2b4a6a32af04",
+    "model": "glm-5.2"
+  }
+}

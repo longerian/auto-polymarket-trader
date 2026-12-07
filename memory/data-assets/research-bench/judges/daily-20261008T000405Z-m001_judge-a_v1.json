@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20261008T000405Z-m001",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:5a450b851d47a30ad64f3650317d7a2a953f2ace6dd352cf6d7ca95649141809",
+  "label": "CLEAR",
+  "confidence": 0.7,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research presents a coherent, well-sourced case: six distinct evidence items from established football data sources (FotMob, WhoScored, Tips.GG, Vavel) with URLs and publication dates all preceding the cutoff. Core claims (league positions, H2H dominance, home/away form streaks) are mutually consistent and support the home-first ranking; the contrarian injury/absence angle (evidence-3, evidence-4) and Bremen's form/counter-attack threat (evidence-5) are properly surfaced in the contrary_case rather than ignored, showing balanced reasoning. Limitations are honestly stated (small 4-match sample, missing xG/lineup data, injury-depth uncertainty), and the derived probability estimate (~0.60 home) is proportionate to the evidence with a plausible draw/away split. Market consistency is aligned and there are no veto triggers (no hindsight leakage, no unverifiable claims, no source fabrications apparent). One minor caveat: the 33-meeting H2H sample and 11-game home unbeaten run span prior seasons, limiting direct predictive weight, and xG-based verification was unavailable — hence CLEAR rather than an unqualified endorsement, at moderate-high confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:08300ac1-b13e-403b-8953-6db1e5d18827",
+    "run_id": "08300ac1-b13e-403b-8953-6db1e5d18827",
+    "model": "glm-5.2"
+  }
+}

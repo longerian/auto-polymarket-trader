@@ -1,0 +1,22 @@
+{
+  "case_id": "edge-sized-v2:67f1aa0b087cbcb2a752a682a3de3db881e77660f7acd4101cfef494ddef8ec9:4319528",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:42de0243ad5c0a9a4b3e28c29f9b8846a5ebc4678bdf2b30a549449b5c288eaa",
+  "label": "WATCH",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research is qualitatively coherent and internally consistent: injury evidence (evidence-0, evidence-1, evidence-2) is corroborated across three independent outlets (RotoWire, Al Jazeera Sport, Yardbarker) with a clear Fulham availability edge; momentum evidence (evidence-3) is sourced from a reputable statistical preview; and contrary H2H evidence (evidence-4, evidence-5) is explicitly acknowledged in the contrary_case rather than cherry-picked away, which supports reasoning adequacy. The probability allocation (0.42/0.30/0.28) is a modest, non-aggressive edge consistent with the stated medium confidence. However, material weaknesses justify WATCH rather than CLEAR: (1) the quantitative feature snapshot failed to build (fixture_unresolved), so the entire assessment is qualitative with no quantitative baseline; (2) kickoff was only ~3h away and confirmed lineups were not yet public, so the injury-based edge could partially invert; (3) the H2H evidence (evidence-4, evidence-5) spans stale squad contexts — the research flags this for evidence-4 but relies on the February 2026 meeting (evidence-5) without weighting its own caveats; (4) publication dates are mostly 1-3 days pre-cutoff and none are primary/official team news. No veto grounds exist — no fabrication signals, no hindsight contamination, no unsupported claims — but the evidence base is not strong enough for an unqualified CLEAR given the missing feature bundle and lineup uncertainty.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:b0e612b1-8413-4ba1-b360-f54f2c03fcfa",
+    "run_id": "b0e612b1-8413-4ba1-b360-f54f2c03fcfa",
+    "model": "glm-5.2"
+  }
+}

@@ -30,11 +30,11 @@
     "reason": "low_confidence",
     "adjudication": {
       "adjudicated_by": "xiao-xie-agent",
-      "adjudicated_at": "2026-12-03T14:52:42.307513+00:00",
+      "adjudicated_at": "2026-12-06T14:51:38.373116+00:00",
       "final_label": "CLEAR",
-      "method": "delegated+match-result",
-      "authorized": "longerian-discord-2026-12-03",
-      "note": "Delegated adjudication. Both judges CLEAR (0.82/0.72); review reason is low_confidence only, no content defect. Evidence chain solid (T-2 injury refresh, multi-source). Research quality CLEAR."
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

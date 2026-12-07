@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m014-t2-2331231fcb6e",
+  "judge_id": "judge-a",
+  "label": "CLEAR",
+  "confidence": 0.85,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "研究质量整体良好，理由充分且与市场一致。证据结构完整：evidence-1（Tuttosport 引述 Atalanta 官方公告，赛前一天主力中卫 Kossounou 临场伤退）命中 T-2 临近开赛伤退必查项；evidence-3（Gazzetta 开赛日当日概率阵）独立交叉确认了该伤退的阵容影响；evidence-2（Yahoo 多源聚合）提供双方近况与主客场战绩数据，可交叉验证；evidence-4（ESPN/Bet365 主流赔率）显示市场隐含 ~56-57% 主胜，与研究排名 home > draw > away 及 market_consistency=aligned 一致，无与市场相悖的隐藏判断。evidence-0（Virgilio 伤病汇总）如实披露尤文 6-9 人缺阵的削弱面，研究者据此将置信度从 high 降为 medium，体现了恰当的不确定性校准而非过度自信。limitations 部分明确列出尤文伤停规模与 Atalanta 在都灵的历史韧性（近 8 次客场不败、尤文上次主场击败对手为 2018 年）作为反面论据，contrary_case 撰写具体有据。来源均为意大利主流/权威体育媒体（Gazzetta、Tuttosport）或主流赔率聚合（ESPN），发布时间均在 cutoff 之前，时效性合规。未见证据编造迹象、schema 合规、market_id 绑定存在。未发现 veto 理由。唯一轻微保留：evidence-2 中『Sarri 任内首次三连败风险』等表述依赖单一聚合源的部分断言未经第二来源独立确认，但这属次要细节，不构成实质性缺陷。综上判定 CLEAR，置信度 0.85。",
+  "packet_digest": "sha256:d57ba653823d53d3ed8e32614912ab5c3b2a688ae65c31c06c8ef7617eea8fd3",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:1f5e10ed-5ae9-47cf-b375-457ab5b72840",
+    "run_id": "1f5e10ed-5ae9-47cf-b375-457ab5b72840",
+    "model": "glm-5.2"
+  }
+}

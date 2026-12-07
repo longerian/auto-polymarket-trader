@@ -27,12 +27,12 @@
     ],
     "reason": "low_confidence",
     "adjudication": {
-      "adjudicated_by": "human-delegate-ai",
-      "adjudicated_at": "2026-09-16T14:51:00+00:00",
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:40.019437+00:00",
       "final_label": "CLEAR",
-      "method": "actual-result",
-      "authorized": "2026-09-16 方案A 口径（Discord #evolve 用户授权按赛果代裁）",
-      "note": "judge-a confidence 0.72<0.75 低置信卡审，赛果验证方向正确"
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

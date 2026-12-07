@@ -1,33 +1,32 @@
 [
- {
-  "case_id": "daily-20260914T000407Z-m001",
-  "judges": [
-   {
-    "judge_id": "judge-a",
-    "label": "WATCH",
-    "confidence": 0.55,
-    "material_evidence_ids": [
-     "evidence-0-espn"
-    ]
-   },
-   {
-    "judge_id": "judge-b",
-    "label": "WATCH",
-    "confidence": 0.6,
-    "material_evidence_ids": [
-     "evidence-0-espn"
-    ]
-   }
-  ],
-  "reason": "low_confidence",
-  "adjudication": {
-   "adjudicated_by": "human-delegate-ai",
-   "adjudicated_at": "2026-10-14T14:47:42+00:00",
-   "final_label": "WATCH",
-   "method": "precedent+actual-result",
-   "authorized": "2026-10-14 Discord #evolve 用户授权代裁（沿用评研究质量非赛果、单源撑排序从严、同场不同lineage终态一致先例）",
-   "result_evidence": "Rayo 2-1 Espanyol（2026-09-15 西甲）；研究 home 0.40 首选命中。双判一致 WATCH 0.55/0.60 且 material 证据单源集中于 ESPN，另有场地信息源间冲突未解决；单源依赖属 material 瑕疵、结果命中不豁免，沿用 m020 Roma 单源标本先例，判 WATCH",
-   "note": "Rayo 2-1 Espanyol（2026-09-15 西甲）；研究 home 0.40 首选命中。双判一致 WATCH 0.55/0.60 且 material 证据单源集中于 ESPN，另有场地信息源间冲突未解决；单源依赖属 material 瑕疵、结果命中不豁免，沿用 m020 Roma 单源标本先例，判 WATCH"
+  {
+    "case_id": "daily-20260914T000407Z-m001",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.55,
+        "material_evidence_ids": [
+          "evidence-0-espn"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.6,
+        "material_evidence_ids": [
+          "evidence-0-espn"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:37.848513+00:00",
+      "final_label": "WATCH",
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree WATCH - mechanical writeback per agreed label, no re-adjudication."
+    }
   }
- }
 ]

@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261009T000502Z-m006",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:765f4143b18d967c6f0798c912bb145557919e1db193ea7d52cd151ef5d904ca",
+  "label": "CLEAR",
+  "confidence": 0.6,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-4",
+    "evidence-5",
+    "evidence-6"
+  ],
+  "rationale": "The research is adequately supported and internally consistent. The prediction rests on convergent signals from multiple independent sources: a 100,000-run Monte Carlo simulation (evidence-0) putting Hoffenheim at 65.5%, recent H2H results confirming two straight Hoffenheim wins (evidence-1, from ESPN, the strongest source in the packet), HSV personnel absences confirmed via injury reporting (evidence-4), and a tips-site corroboration (evidence-6). Contrary evidence (Hoffenheim's poor defensive form, no clean sheets, both teams on 3 points) is explicitly incorporated in evidence-5 and the contrary_case field rather than suppressed, which raises reasoning adequacy. Limitations are honestly disclosed: fixture/lineup feature unresolved, small early-season samples, incompletely sourced injury picture. No market inconsistency, no veto triggers. Weaknesses that cap confidence at 0.6 rather than higher: the heavy lifting is done by tipster/prediction sites (OddAlerts, Tips.GG, Football Whispers) rather than high-authority sources; the packet has no sharp on-the-record market odds or verified lineup data; and one evidence item (evidence-3, home goals/game) relies on multi-season averages that are weakly probative for a current bottom-half clash. The evidence chain is sufficient to conclude the home-favorite thesis was reasonably researched, not cherry-picked or outcome-fitted, so the case passes review as CLEAR with moderate confidence.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:dcfe1d2d-b09e-455e-8611-612b28f584cb",
+    "run_id": "dcfe1d2d-b09e-455e-8611-612b28f584cb",
+    "model": "glm-5.2"
+  }
+}

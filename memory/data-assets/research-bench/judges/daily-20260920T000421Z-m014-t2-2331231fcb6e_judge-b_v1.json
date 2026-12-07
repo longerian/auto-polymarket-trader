@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m014-t2-2331231fcb6e",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:d57ba653823d53d3ed8e32614912ab5c3b2a688ae65c31c06c8ef7617eea8fd3",
+  "label": "CLEAR",
+  "confidence": 0.72,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "Five independent, credible sources with appropriate reliability notes (Gazzetta probabile formazione, Tuttosport citing Atalanta's official announcement, mainstream odds aggregation). Reasoning is coherent: home advantage, Juventus rotation recovery after a 5-0 Europa League win, Atalanta's two-match losing streak, and a late defensive injury (Kossounou) all support home, consistent with market pricing (~56-57% implied). The T-2 refresh requirement (late injury) was explicitly checked and hit. Limitations honestly stated: Juventus's long injury list and Atalanta's historical resilience in Turin justify medium rather than high confidence. Minor deduction: evidence-2's away-record phrasing ('客场仅 2 平 2 负' vs 'W2 D0 L2') is internally inconsistent, and the contrary case (8-match unbeaten away run in Turin, no Juventus home league win over Atalanta since 2018) is non-trivial but not underweighted given medium confidence. No schema, market_id, or market-blind violations. Evidence supports the stated ranking home > draw > away with adequate hedging; label CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:4246292b-4aad-4385-8fad-8f04ce6aabac",
+    "run_id": "4246292b-4aad-4385-8fad-8f04ce6aabac",
+    "model": "glm-5.2"
+  }
+}

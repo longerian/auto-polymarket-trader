@@ -30,12 +30,12 @@
     ],
     "reason": "low_confidence",
     "adjudication": {
-      "adjudicated_by": "human-final-review",
-      "adjudicated_at": "2026-09-25T14:54:00+00:00",
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:38.829494+00:00",
       "final_label": "CLEAR",
-      "method": "user-final",
-      "authorized": "用户 Discord #evolve 2026-09-25 22:54 终审裁定 CLEAR",
-      "note": "双判一致 CLEAR（0.72/0.82）低置信程序性复核；证据链以维拉官方发布会为锚多源交叉，反方矛盾诚实呈现；10pp 概率折价依赖单一模型已反映在低置信标签，不足以降级。同场 t24 lineage 9/20 曾裁 WATCH，但本 t2 研究瑕疵非 material，按口径裁 CLEAR"
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

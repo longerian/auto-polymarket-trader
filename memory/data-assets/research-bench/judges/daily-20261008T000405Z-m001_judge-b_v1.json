@@ -1,0 +1,22 @@
+{
+  "case_id": "daily-20261008T000405Z-m001",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:5a450b851d47a30ad64f3650317d7a2a953f2ace6dd352cf6d7ca95649141809",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The assessment demonstrates adequate evidence quality and sound, balanced reasoning within the cutoff. The home-favor case rests on multiple corroborating, independently sourced data points: standings (evidence-0, Tips.GG), 33-match H2H history favoring Dortmund 21W-7D-5L (evidence-1, FotMob), and divergent home/away streaks — 11 home unbeaten vs 6 away winless (evidence-2, WhoScored). These are standard, verifiable statistical sources with consistent URLs and pre-cutoff publication times. Critically, the reasoning does not cherry-pick: it foregrounds the material contrary case (six Dortmund defensive absences plus a doubtful Karetsas, evidence-3/evidence-4; Bremen's 7-point form and counter-attacking threat, evidence-5/evidence-6), and the stated probability (~0.60/0.22/0.18) is a coherent softening of the base-rate edge rather than an overconfident lean. Limitations are honestly disclosed (small 4-match sample, unavailable xG/lineup data). Market consistency is 'aligned', ranking matches the summary, market_id is bound, and no hindsight contamination is present. All six evidence items materially shape the stated probabilities, so all are material. Minor deductions: reliability notes are null on every item (no source-grading), one source URL (WhoScored show page) appears to reference the 2025-2026 season path while the preview uses 2026-2027 — a minor provenance inconsistency — and xG data was unavailable. These are quality nits, not integrity issues, so the case is CLEAR rather than WATCH.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:d4482c2d-f33d-4926-b404-4655147d7606",
+    "run_id": "d4482c2d-f33d-4926-b404-4655147d7606",
+    "model": "glm-5.2"
+  }
+}

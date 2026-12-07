@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20261009T000502Z-m013",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:42cac905b4162f17c90216938507ad00483b3444324a6ad62dc98744d7e0db80",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "The assessment is well-constructed and internally consistent. Evidence quality is generally good: Inter's form (evidence-0, scoresandstats snapshot corroborated by tips.gg) and Parma's poor record (evidence-1, two independent sources agreeing) both support the home-heavy ranking; H2H dominance (evidence-2) is directionally consistent across aggregators despite window discrepancies; preview consensus (evidence-4) adds moderate corroboration. Limitations are candidly disclosed and material: direct page fetches were network-blocked so form/injury claims rely on search-snippet excerpts, the standings position is unverified, and lineups plus Lautaro's fitness were unconfirmed. The main reasoning concern is calibration, not direction: the market-blind forecast of 0.76/0.16/0.08 is aggressive given (a) evidence-0's snapshot is ~3.5 weeks stale and shows Inter conceding 1.5 goals/match — a defensive soft spot; (b) evidence-3 documents multiple midfield absences (Jones out, Çalhanoğlu/Dimarco/Stones/Spence doubts) and post-break disruption, which the contrary_case correctly flags as an upset vector; and (c) H2H includes an ~41% draw rate at San Siro. These caveats justify a somewhat lower home probability than 0.76, but the qualitative ranking (home > draw > away) is clearly supported by the evidence base, and no fabrication, source overreach, or market-blind violations are present. Evidence-0, -1, -2, and -4 are material to the ranking; evidence-3 is material only to calibration and is already reflected in the disclosed caveats. No veto grounds exist. Label CLEAR with moderately high confidence, slightly reduced for the stale form snapshot and snippet-level verification.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:c6746ca8-9fbe-4c65-9510-32bafd92c8db",
+    "run_id": "c6746ca8-9fbe-4c65-9510-32bafd92c8db",
+    "model": "glm-5.2"
+  }
+}

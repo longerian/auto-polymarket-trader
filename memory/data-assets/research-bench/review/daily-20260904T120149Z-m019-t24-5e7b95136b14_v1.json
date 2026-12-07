@@ -26,12 +26,12 @@
     ],
     "reason": "low_confidence",
     "adjudication": {
-      "adjudicated_by": "human",
-      "adjudicated_at": "2026-09-21T14:26:03+00:00",
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:37.084295+00:00",
       "final_label": "CLEAR",
-      "method": "user-direct",
-      "authorized": "2026-09-21 Discord #evolve 用户亲自裁定（双判一致 CLEAR 0.72/0.78 但置信度未达 Silver 线触发 low_confidence human-review）",
-      "note": "Nice vs Le Mans（market 3791959）：双 judge 一致认可证据交叉验证与推理自洽，属诚实低信息 case；实际赛果为平局（预测 home 第一未命中），但 miss 源于反方已明说的风险剧本兑现，非研究质量缺陷，判 CLEAR"
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

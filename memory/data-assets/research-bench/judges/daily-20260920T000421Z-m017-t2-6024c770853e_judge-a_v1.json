@@ -1,0 +1,20 @@
+{
+  "case_id": "daily-20260920T000421Z-m017-t2-6024c770853e",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:18f22fc9117e760fc1e12c1145e985ff44b38207a3b564b8fb7834c7aac2797b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-4"
+  ],
+  "rationale": "The research demonstrates adequate evidence quality and sound reasoning for a medium-confidence, market-aligned away pick. Evidence-0 (Sports Mole) and evidence-1 (absolut Fussball) provide concrete, verifiable base-rate facts: Paderborn are winless, the only scoreless side (0 goals from 33 attempts), 16th, and missing key attackers including a long-term ACL injury (Gayret). Evidence-2 (Bulinews) supplies a checkable H2H record (Hoffenheim unbeaten in six top-flight meetings). These are primary-status, pre-cutoff sources from distinct independent outlets with specific, falsifiable claims rather than vague opinion. Reasoning adequacy is good: the contrary case is explicitly stated (Europa League fatigue from Thursday travel, no away clean sheet since February, home crowd, ~0.22 draw risk), confidence is tempered to medium rather than overstated, and the market_consistency flag (away ~0.57 favorite) is acknowledged rather than merely parroting market direction. Evidence-3 (Football Whispers) is treated as corroborative only, which is correctly handled since betting previews are lower-quality directional sources. Limitations are honestly disclosed (no confirmed XI, no dedicated weather report). Minor caveats: evidence-4 is the only home-supporting item and is a preview-aggregator claim; the '33 shots' creativity framing is thin; and betting-preview convergence (evidence-3) adds little independent signal. None of these rise to veto or watch level — no source fabrication indicators, no overconfidence, no unsupported claims, and ranking away > draw > home is consistent with the stated fundamentals.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:5fd6983e-77ef-45fe-9db2-fd4d0141ee9d",
+    "run_id": "5fd6983e-77ef-45fe-9db2-fd4d0141ee9d",
+    "model": "glm-5.2"
+  }
+}

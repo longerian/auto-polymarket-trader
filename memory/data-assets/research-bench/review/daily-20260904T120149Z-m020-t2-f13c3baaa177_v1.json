@@ -27,12 +27,12 @@
     ],
     "reason": "low_confidence",
     "adjudication": {
-      "adjudicated_by": "human-final-review",
-      "adjudicated_at": "2026-09-25T14:54:00+00:00",
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:37.210054+00:00",
       "final_label": "CLEAR",
-      "method": "user-final",
-      "authorized": "用户 Discord #evolve 2026-09-25 22:54 终审裁定 CLEAR",
-      "note": "双判一致 CLEAR（0.82/0.72）低置信程序性复核；Sky/DAZN/Yahoo 阵容伤停链 48h 内多源一致，Ndicka 分歧如实披露，H2H 进 contrary_case 压置信；judge-b 提出的 ToffeeWeb 单源与 Sarri 论断缺佐证判非 material。同场 t24 口径为 WATCH，但 t2 证据结构不同，裁 CLEAR"
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

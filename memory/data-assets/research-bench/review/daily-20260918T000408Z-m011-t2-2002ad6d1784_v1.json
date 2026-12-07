@@ -25,12 +25,12 @@
     ],
     "reason": "low_confidence",
     "adjudication": {
-      "adjudicated_by": "longerian",
-      "adjudicated_at": "2026-12-02T03:02:28.987013+00:00",
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:37.327012+00:00",
       "final_label": "CLEAR",
-      "method": "delegated-review",
-      "authorized": "longerian",
-      "note": "双 judge 标签一致 CLEAR（0.72/0.78，仅低于 0.75 自动线）。材料证据三条均可多源交叉验证（Yahoo/Playmakerstats 赛果聚合、Sports Mole 伤停、Onze Mondial 法语首发），contrary case（平局风险）已被原研究计入 medium confidence 且 judges 复核认可该降级处理。无证据造假、无 source 可靠性缺口、无推理漏洞。采信一致结论，定 CLEAR。"
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

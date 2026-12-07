@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20260920T000421Z-m017-t2-6024c770853e",
+  "judge_id": "judge-b",
+  "packet_digest": "sha256:18f22fc9117e760fc1e12c1145e985ff44b38207a3b564b8fb7834c7aac2797b",
+  "label": "CLEAR",
+  "confidence": 0.78,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-2",
+    "evidence-3",
+    "evidence-4"
+  ],
+  "rationale": "The assessment is well-grounded: five distinct, dated sources (Sports Mole, absolut Fussball, Bulinews, Football Whispers, Sportskeeda) all published pre-cutoff and consistently support the ranking away > draw > home. Evidence quality is adequate — a mainstream preview outlet, a German-language portal with concrete injury details, a Bundesliga-focused H2H source, and a counterweight home-side source giving balanced coverage. The reasoning correctly weighs Paderborn's goalless start and injuries against Hoffenheim's H2H edge and market alignment, while honestly flagging contrary risk (midweek Europa League fatigue, no away clean sheets since February, draw risk) and declared limitations (unconfirmed XI, no weather report). Market consistency is stated as aligned with a ~0.57 away favorite, matching a medium-confidence view rather than overreach. No fabricated claims, no post-cutoff information, no schema or binding violations; veto_reasons is empty and appropriately so. Minor deduction for reliance on secondary predicted lineups and absence of primary/official team news, but these are disclosed and non-fatal. Overall: evidence suffices, reasoning is calibrated, label CLEAR.",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-b:subagent:6a14cd1f-6f1a-49cf-823d-550356ab3e30",
+    "run_id": "6a14cd1f-6f1a-49cf-823d-550356ab3e30",
+    "model": "glm-5.2"
+  }
+}

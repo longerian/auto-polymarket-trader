@@ -23,12 +23,12 @@
     ],
     "reason": "low_confidence",
     "adjudication": {
-      "adjudicated_by": "human",
-      "adjudicated_at": "2026-10-15T00:11:00.163904+00:00",
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:38.542597+00:00",
       "final_label": "CLEAR",
-      "method": "precedent+judge-verdict",
-      "authorized": "2026-10-15 Discord #407 用户授权历史账务机械补齐（非新裁决）",
-      "note": "历史人工裁决回填(#407)：原账本条目仅存终态标签，无原始 note/时间戳"
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

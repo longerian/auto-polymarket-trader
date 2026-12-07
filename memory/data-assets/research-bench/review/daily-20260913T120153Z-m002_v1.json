@@ -1,41 +1,40 @@
 [
- {
-  "case_id": "daily-20260913T120153Z-m002",
-  "judges": [
-   {
-    "judge_id": "judge-a",
-    "label": "WATCH",
-    "confidence": 0.62,
-    "material_evidence_ids": [
-     "evidence-0-whoscored-statistical-preview",
-     "evidence-1-sportsmole-preview",
-     "evidence-2-footballwhispers-preview",
-     "evidence-3-sportsmole-preview-team-news"
-    ]
-   },
-   {
-    "judge_id": "judge-b",
-    "label": "WATCH",
-    "confidence": 0.72,
-    "material_evidence_ids": [
-     "evidence-0-whoscored-statistical-preview",
-     "evidence-1-sportsmole-preview",
-     "evidence-2-footballwhispers-preview",
-     "evidence-3-sportsmole-preview-team-news",
-     "evidence-4-forebet-match-preview",
-     "evidence-5-soccernews-prediction"
-    ]
-   }
-  ],
-  "reason": "low_confidence",
-  "adjudication": {
-   "adjudicated_by": "human-delegate-ai",
-   "adjudicated_at": "2026-10-14T14:47:42+00:00",
-   "final_label": "WATCH",
-   "method": "precedent+actual-result",
-   "authorized": "2026-10-14 Discord #evolve 用户授权代裁（沿用评研究质量非赛果、单源撑排序从严、同场不同lineage终态一致先例）",
-   "result_evidence": "Torino 0-2 Roma（2026-09-14 意甲）；研究 away 0.54 首选命中。双判一致 WATCH 0.62/0.72：罗马周中欧冠后轮换不确定性+feature snapshot build_failed 属材料薄弱，方向命中不豁免；沿用 10/5 Liverpool-Fulham 双判一致 WATCH 先例，判 WATCH",
-   "note": "Torino 0-2 Roma（2026-09-14 意甲）；研究 away 0.54 首选命中。双判一致 WATCH 0.62/0.72：罗马周中欧冠后轮换不确定性+feature snapshot build_failed 属材料薄弱，方向命中不豁免；沿用 10/5 Liverpool-Fulham 双判一致 WATCH 先例，判 WATCH"
+  {
+    "case_id": "daily-20260913T120153Z-m002",
+    "judges": [
+      {
+        "judge_id": "judge-a",
+        "label": "WATCH",
+        "confidence": 0.62,
+        "material_evidence_ids": [
+          "evidence-0-whoscored-statistical-preview",
+          "evidence-1-sportsmole-preview",
+          "evidence-2-footballwhispers-preview",
+          "evidence-3-sportsmole-preview-team-news"
+        ]
+      },
+      {
+        "judge_id": "judge-b",
+        "label": "WATCH",
+        "confidence": 0.72,
+        "material_evidence_ids": [
+          "evidence-0-whoscored-statistical-preview",
+          "evidence-1-sportsmole-preview",
+          "evidence-2-footballwhispers-preview",
+          "evidence-3-sportsmole-preview-team-news",
+          "evidence-4-forebet-match-preview",
+          "evidence-5-soccernews-prediction"
+        ]
+      }
+    ],
+    "reason": "low_confidence",
+    "adjudication": {
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:37.143997+00:00",
+      "final_label": "WATCH",
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree WATCH - mechanical writeback per agreed label, no re-adjudication."
+    }
   }
- }
 ]

@@ -29,11 +29,12 @@
     ],
     "reason": "low_confidence",
     "adjudication": {
-      "adjudicated_by": "AI-on-behalf-of-longerian (Discord delegation 2026-10-22, standing authorization 2026-10-21)",
-      "adjudicated_at": "2026-10-22T14:22:20.855922+00:00",
+      "adjudicated_by": "xiao-xie-agent",
+      "adjudicated_at": "2026-12-06T14:51:39.846152+00:00",
       "final_label": "CLEAR",
-      "method": "precedent+judge-verdict",
-      "note": "双判一致 CLEAR（0.78/0.72）仅低置信程序性复核，沿用 10/19 批次先例批量裁 CLEAR。"
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

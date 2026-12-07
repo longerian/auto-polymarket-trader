@@ -1,0 +1,21 @@
+{
+  "case_id": "daily-20261009T000502Z-m006",
+  "judge_id": "judge-a",
+  "packet_digest": "sha256:765f4143b18d967c6f0798c912bb145557919e1db193ea7d52cd151ef5d904ca",
+  "label": "WATCH",
+  "confidence": 0.55,
+  "material_evidence_ids": [
+    "evidence-0",
+    "evidence-1",
+    "evidence-4",
+    "evidence-5"
+  ],
+  "rationale": "The research is coherent and internally consistent, but has gaps that keep it short of CLEAR. Strengths: the home-favorite ranking is supported by an independent Monte Carlo simulation (evidence-0), verified H2H results (evidence-1), and HSV personnel absences (evidence-4), with contrary factors (Hoffenheim's defensive frailty, both teams on 3 points) explicitly acknowledged in evidence-5 and the limitations list — the contrary case is genuinely reasoned, not strawmanned. Weaknesses: (1) several supporting sources are low-authority prediction/tip sites (OddAlerts, Tips.GG, Football Whispers, SportStats365), so model 'convergence' may partly reflect shared inputs rather than independent signal; (2) the summary cites Sportskeeda as a converging model but no corresponding evidence item exists — an unsourced reference; (3) evidence-3's home-form stat is stale (published 2026-05-16, prior season) and marginal to a bottom-half clash; (4) the limitations honestly note the feature snapshot build_failed:fixture_unresolved — no verified lineup data, and the injury picture for Hoffenheim is incompletely sourced (Hajdari a doubt); (5) evidence-7 is BTTS/goals-trend material that does not discriminate between home/draw/away and has null support. Confidence 'medium' is appropriate given elevated variance in a bottom-half fixture. No fabrication, schema breach, market inconsistency, or hindsight leakage is detected, so VETO is unwarranted; the reliance on tip-site sources and the unverified lineup state justify WATCH rather than CLEAR.",
+  "packet_digest_note": "final field echoed below per packet instruction",
+  "judge_template_version": "1",
+  "provenance": {
+    "session_key": "agent:polymarket-judge-a:subagent:02a74617-878a-42a7-b487-0102206cfca8",
+    "run_id": "02a74617-878a-42a7-b487-0102206cfca8",
+    "model": "glm-5.2"
+  }
+}

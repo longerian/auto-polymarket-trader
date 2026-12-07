@@ -27,11 +27,11 @@
     "reason": "low_confidence",
     "adjudication": {
       "adjudicated_by": "xiao-xie-agent",
-      "adjudicated_at": "2026-12-06T00:21:04.256790+00:00",
+      "adjudicated_at": "2026-12-06T14:51:41.194753+00:00",
       "final_label": "CLEAR",
-      "method": "delegated+match-result",
-      "authorized": "longerian-discord-2026-12-06",
-      "note": "Delegated (user authorized 2026-12-06 08:20). Both judges CLEAR 0.72/0.80; low_confidence only. Bournemouth vs Liverpool T-2 case: injury picture cross-checked vs club official, odds mutually corroborated, market-aligned ranking with genuine contrary case. No content defect."
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]

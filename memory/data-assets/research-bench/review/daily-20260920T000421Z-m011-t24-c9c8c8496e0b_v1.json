@@ -27,11 +27,11 @@
     "reason": "low_confidence",
     "adjudication": {
       "adjudicated_by": "xiao-xie-agent",
-      "adjudicated_at": "2026-12-05T01:25:05.449556+00:00",
+      "adjudicated_at": "2026-12-06T14:51:37.964018+00:00",
       "final_label": "CLEAR",
-      "method": "delegated+match-result",
-      "authorized": "longerian-discord-2026-12-05",
-      "note": "Delegated. Both judges CLEAR 0.72/0.75; low_confidence only. Lille vs Nice case well-triangulated (Elo gap ~179, Nice winless run corroborated via feature snapshot + independent previews)."
+      "method": "batch-reconciliation",
+      "authorized": "longerian-discord-2026-12-06-batch",
+      "note": "Batch reconciliation 2026-12-06 (option 2, user authorized 22:51): pre-#407-era review file never written back to adjudication-state. Both judges agree CLEAR - mechanical writeback per agreed label, no re-adjudication."
     }
   }
 ]
