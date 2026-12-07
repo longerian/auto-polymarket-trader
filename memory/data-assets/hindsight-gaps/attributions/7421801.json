@@ -1,0 +1,78 @@
+{
+  "market_id": "7421801",
+  "match": "Everton FC vs. Fulham FC (Premier League MW14, 2026-12-06, Hill Dickinson Stadium)",
+  "settled_outcome": "draw",
+  "score": "2-2",
+  "decision_cutoff_at": "2026-12-06T12:06:14.588032Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.31,
+    "away": 0.27
+  },
+  "attribution_class": "match_variance",
+  "attribution_chain": {
+    "q1_why_match_differed": "Everton twice took the lead (Barry 19' from a Garner corner, Dewsbury-Hall 68') but Fulham equalized within a minute of the first goal on a Muniz-assisted Larsson counter, and Kenny Tete — a substitute whose header off the underside of the bar arrived with eight minutes left — salvaged the draw. Everton dominated large spells and had chances to kill the game (Dibling, Grealish, Barry late header over the bar), but the Tarkowski-less defence was twice breached, and stoppage-time scrambles (Muniz deflection, Berge block by Branthwaite) nearly flipped it to an away win. The match tracked the predicted 'Everton edge, but winless rut and draw-heavy Fulham live' profile, with the draw branch landing via a late set-piece/cross header.",
+    "q2_knowable_at_decision_time": "No. The specific mechanism — an 82nd-minute headed equaliser by a Fulham substitute scoring his first goal in a year, after Everton had led twice — was not knowable at the 2026-12-06T12:06:14Z cutoff. The structural preconditions (Everton without defensive spine Tarkowski/Norgaard, winless in three, only 14 goals in 13; Fulham with six draws in 13 including 1-1s vs Newcastle, Man City and Aston Villa; Muniz testing a Tarkowski-less back line) were all known and already priced into the forecast: draw at 0.31 was the second-highest probability, and the research contrary_case explicitly named the stalemate as the strongest Fulham-adjacent outcome.",
+    "q3_why_research_did_not_use_it": "Not applicable as a research failure: the research did use the draw signal. The draw probability (0.31) was material and the contrary_case flagged exactly this scenario class. The outcome fell on the timing/finishing variance inside the match (late set-piece header, Everton wastefulness in both boxes) rather than on any information the research missed. No pre-match source we can now identify would have credibly raised the draw probability above the home win given Everton's table edge, unbeaten H2H run and home advantage."
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Kenny Tete's 82nd-minute header off the underside of the bar earned Fulham a 2-2 draw, with Everton having led twice through Barry (19') and Dewsbury-Hall (68') before Larsson (22') and Tete equalized",
+      "post_match_source_url": "https://www.bbc.com/sport/football/live/cw808xpp5ejrt",
+      "post_match_source_name": "BBC Sport",
+      "post_match_source_type": "official_match_report",
+      "post_match_published_at": "2026-12-06T16:58:55Z",
+      "reliability_note": "BBC live match report; timeline of all four goals consistent with Sky Sports, ESPN and Guardian scorelines"
+    },
+    {
+      "post_match_claim": "Everton's winless run extended to four as Tete's first goal in a year salvaged a point; Everton failures at both ends of the pitch — wastefulness in attack and late defensive lapses — cost the win",
+      "post_match_source_url": "https://www.espn.com/soccer/report/_/gameId/401879212",
+      "post_match_source_name": "ESPN",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T16:57:04Z",
+      "reliability_note": "Major international broadcaster match report; corroborates both the scoreline and the 'dominance not rewarded' framing also seen in the Liverpool Echo/Yahoo instant reaction"
+    },
+    {
+      "post_match_claim": "Fulham came from behind twice for a battling point; Everton took the lead twice but Hugo Larsson and then Kenny Tete with eight minutes to go earned the draw, with home fans booing at the final whistle",
+      "post_match_source_url": "https://www.theguardian.com/football/2026/dec/06/everton-fulham-premier-league-match-report",
+      "post_match_source_name": "The Guardian",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-07T03:03:28Z",
+      "reliability_note": "Guardian on-the-day match report; quote from Moyes ('We should have won the game and we didn't') confirms Everton dominance and Fulham resilience framing"
+    },
+    {
+      "post_match_claim": "David Moyes admitted he was disappointed Everton did not win and must improve in front of goal after the 2-2 draw, understanding fan frustration",
+      "post_match_source_url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/everton-wastefulness-disappoints-moyes-in-fulham-draw-2026-12-06",
+      "post_match_source_name": "beIN SPORTS",
+      "post_match_source_type": "coach_presser",
+      "post_match_published_at": "2026-12-06T21:00:36Z",
+      "reliability_note": "Post-match presser report of Moyes's quotes; corroborated by Irish News and SoccerNews syndications of the same press conference"
+    },
+    {
+      "post_match_claim": "Fulham's first equalizer came on the counter within a minute of Everton's opener: Muniz slipped a pass to Larsson, who skipped past Branthwaite before beating Pickford — directly testing the Tarkowski-less Everton back line as the pre-match research anticipated",
+      "post_match_source_url": "https://sports.yahoo.com/soccer/articles/everton-2-2-fulham-match-182419133.html",
+      "post_match_source_name": "Yahoo Sports (Liverpool Echo syndication)",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-12-06T18:24:19Z",
+      "reliability_note": "Local beat coverage of Everton; detailed tactical sequence consistent with ToffeeWeb's independent match report"
+    },
+    {
+      "post_match_claim": "Everton's opener came from their fourth corner (Garner delivery, Barry finish), and the winner was conceded from a late Fulham cross headed in by Tete — set-piece and box-defending sequences on both sides of the ledger",
+      "post_match_source_url": "https://www.toffeeweb.com/season/26-27/news/everton-vs-fulham-match-report/",
+      "post_match_source_name": "ToffeeWeb (Everton fan-club match report)",
+      "post_match_source_type": "tactical_analysis",
+      "post_match_published_at": "2026-12-06T17:53:02Z",
+      "reliability_note": "Independent long-form match report; tactical detail on Everton's corner-based opener and Fulham walking through the massed defence for the equalizer"
+    },
+    {
+      "post_match_claim": "Final score Everton 2-2 Fulham: goals Barry 19', Dewsbury-Hall 68'; Larsson 22', Tete 82'",
+      "post_match_source_url": "https://www.theguardian.com/football/match/2026/dec/06/everton-v-fulham",
+      "post_match_source_name": "The Guardian (match data page)",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-06T15:54:09Z",
+      "reliability_note": "Structured goalscorer/minute data; identical to VAVEL, Sky Sports and beIN scorelines"
+    }
+  ],
+  "missing_signal_candidates": [],
+  "conclusion": "Attribution: match_variance. The draw was already a material, explicitly-researched outcome (0.31; Fulham's six draws in 13 and Everton's winless run were in evidence). The market resolved to draw through late-match variance — an 82nd-minute substitute's headed equaliser and Everton wastefulness — not through any signal available before the 2026-12-06T12:06:14Z cutoff. No research gap identified."
+}

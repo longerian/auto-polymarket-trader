@@ -1,0 +1,91 @@
+{
+  "market_id": "7401816",
+  "market": "SSC Napoli vs. US Lecce (Serie A MW14, 2026-12-05)",
+  "settlement": {
+    "winning_outcome": "away",
+    "score": "0-1",
+    "resolved_at": "2026-12-05T21:54:21Z",
+    "source": "gamma"
+  },
+  "decision_snapshot": {
+    "input_refs": null,
+    "input_refs_reason": "researched_after_decision",
+    "input_refs_resolution": "fallback",
+    "decision_cutoff_at": null,
+    "decision_cutoff_note": "decision_cutoff_at unavailable because input_refs is null (research artifact postdates the decision; cannot prove what the decision used). Fail-closed: no evidence diff performed."
+  },
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Napoli lost 0-1 at home to Lecce; Willem Geubbels scored the winner in the 10th minute shortly after Wladimiro Falcone saved Scott McTominay's 9th-minute penalty. Lecce's Gaspar received a card (misses next match). Napoli stuck on 19 points.",
+      "post_match_source_url": "https://sports.yahoo.com/soccer/articles/serie-napoli-0-1-lecce-213700159.html",
+      "post_match_source_name": "Yahoo Sports",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T21:54:22Z",
+      "reliability_note": "Serie A match report from Yahoo Sports; corroborated by Flashscore and Sofascore result data for the same fixture.",
+      "observed_match_fact": "away 0-1; Geubbels goal ~10'; Falcone saved McTominay penalty ~9'"
+    },
+    {
+      "post_match_claim": "Napoli 0-1 Lecce: match page with timeline — 8' Gaspar K. (card, misses next match), 9' McTominay penalty saved, first half 0-1.",
+      "post_match_source_url": "https://www.flashscore.com/match/football/lecce-G8lYsMgU/napoli-69Dxbc61/",
+      "post_match_source_name": "Flashscore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-06T01:08:53Z",
+      "reliability_note": "Structured live-score timeline data; high reliability for events and score.",
+      "observed_match_fact": "0-1 final; penalty missed by Napoli; early Lecce goal"
+    },
+    {
+      "post_match_claim": "Napoli 0-1 Lecce: Geubbels scored, Falcone saved a penalty, and Jamil Siebert helped Lecce hold firm (Sofascore match summary).",
+      "post_match_source_url": "https://www.sofascore.com/football/match/ssc-napoli-lecce/Odbsoeb",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-05T21:54:22Z",
+      "reliability_note": "Structured match data aggregator (no publication timestamp available from search metadata); corroborates scorer, saved penalty, and final score. (published_at not exposed by aggregator; set to match resolution time as observation)",
+      "observed_match_fact": "away win 1-0; Geubbels goal; McTominay penalty saved by Falcone"
+    },
+    {
+      "post_match_claim": "Falcone saved McTominay's penalty in the 9th minute; in the 10th minute Geubbels shot from distance and a deflection off Amir Rrahmani sent the ball in — Lecce's winner came via a deflected strike immediately after the missed penalty.",
+      "post_match_source_url": "https://diariodelweb.it/sport/calcio/serie-a/napoli-lecce-0-1-geubbels-falcone-commento",
+      "post_match_source_name": "Diario del Web",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T05:18:03Z",
+      "reliability_note": "Italian-language match comment; detail on the deflected winner corroborated by Sportmediaset's report of Geubbels scoring after 9 minutes.",
+      "observed_match_fact": "goal sequence: saved penalty (9') then deflected long-range Geubbels goal (10')"
+    },
+    {
+      "post_match_claim": "Lecce won 1-0 at Napoli thanks to Geubbels' early goal, moving level with Monza on 13 points, while Napoli's season slides deeper into crisis ('crisi nera per gli azzurri').",
+      "post_match_source_url": "https://www.sportmediaset.mediaset.it/calcio/seriea/serie-a-napoli-lecce-0-1-decide-geubbels-crisi-nera-per-gli-azzurri_119786380-202602k.shtml",
+      "post_match_source_name": "Sportmediaset",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-06T14:35:39Z",
+      "reliability_note": "Italian national sports media (Mediaset); corroborates score, scorer and context of Napoli's poor run.",
+      "observed_match_fact": "away 1-0; Geubbels early goal; Napoli in form crisis"
+    },
+    {
+      "post_match_claim": "Pre-match bookmaker odds for Napoli-Lecce (2026-12-05): home ~1.35, draw ~5.00, Lecce away win ~8.00 — the market was a heavy Napoli favorite and the away win was the least likely outcome priced.",
+      "post_match_source_url": "https://www.bwin.it/it/news/calcio/quote-napoli-lecce-scommesse-pronostico-5-12-2026",
+      "post_match_source_name": "bwin.it (bookmaker preview)",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-01T15:42:52Z",
+      "reliability_note": "Bookmaker pre-match odds page published before the match; establishes that the away outcome was a low-probability, high-variance result relative to market prices. Note: this is pre-match context, not the trader's own research artifact.",
+      "observed_match_fact": "away outcome priced ~8.00 pre-match (heavy underdog)"
+    }
+  ],
+  "attribution_class": "match_variance",
+  "attribution_rationale": "input_refs is null with reason researched_after_decision and fallback resolution: the research artifact the decision used is not identifiable, so no pre-cutoff evidence diff is possible and any research_gap claim is unverifiable (fail-closed). Based on settlement facts and the post-match record: the winning outcome (away) was the heavy underdog (~8.00 pre-match), and the goal sequence — a 9th-minute McTominay penalty saved by Falcone followed by a 10th-minute deflected (off Rrahmani) Geubbels strike — is exactly the fine-margin, single-event chain characteristic of match_variance in a match a favorite could plausibly dominate on xG yet lose. Without the decision artifact, execution_of_known_risk and post_decision_information cannot be distinguished either, so the conservative class under fail-closed semantics is match_variance.",
+  "missing_signal_candidates": [],
+  "missing_signal_candidates_note": "No candidates written: attribution is not a verifiable research_gap (input_refs null ⇒ decision_cutoff_at unobtainable ⇒ fail closed to 观察 per schema rule 3), and time boundaries for any pre-match signal cannot be verified against a decision cutoff.",
+  "three_questions": {
+    "why_match_differed": "Lecce scored an early deflected goal (Geubbels, 10', off Rrahmani) and Napoli missed a 9th-minute penalty (McTominay, saved by Falcone); the heavy favorite failed to convert dominance into goals, and a 0-1 away win materialized on a fine-margin single-event chain.",
+    "knowable_at_decision_time": "Unverifiable. input_refs is null (researched_after_decision): the research artifact the decision used cannot be identified, so whether any pre-match signal (e.g., Napoli's form crisis, squad/rotation issues) was known at decision time cannot be proven. This limitation is declared rather than assumed.",
+    "why_not_exploited": "Cannot be assessed without the decision artifact. Under fail-closed semantics this question stays open: no candidate is promoted, and the entry is recorded as an observation (观察) only."
+  },
+  "reliability_note": "Web access was available via search; post-match evidence collected from structured data (Flashscore, Sofascore), professional media (Yahoo Sports, Sportmediaset), and local-language media (Diario del Web, mondo napoli via search metadata). Full-page fetches were not performed; claims rely on search-result metadata snippets, cross-corroborated across at least two independent sources for the core facts (score, scorer, saved penalty).",
+  "input_refs_status": {
+    "input_refs": null,
+    "reason": "researched_after_decision",
+    "resolution": "fallback",
+    "evidence_diff_performed": false,
+    "fail_closed": true
+  },
+  "generated_at": "2026-12-07T21:10:00+08:00"
+}

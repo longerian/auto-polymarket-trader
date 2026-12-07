@@ -1,0 +1,64 @@
+{
+  "market_id": "7401305",
+  "market_title": "Racing Club de Lens vs. Le Havre AC",
+  "settled_outcome": "away",
+  "score": "0-1",
+  "resolved_at": "2026-12-05T21:55:54Z",
+  "attribution_class": "match_variance",
+  "attribution_rationale": "Le Havre (winless, bottom of Ligue 1 before this round) beat Lens 0-1 away via an early Sasso goal (10') at Stade Bollaert-Delelis. Post-match reports describe a genuine on-pitch upset: Lens dominated statistics but could not convert, while Le Havre scored on their first opportunity and held the lead. With input_refs null (researched_after_decision), no pre-decision artifact can be proven to have been used, so an evidence-diff-based classification such as research_gap cannot be supported (fail-closed). The available post-match evidence is consistent with ordinary single-match variance: a heavy home favorite losing a low-scoring game to a bottom-table side, with no indication of pre-match injury/lineup news or post-decision information shocks driving the result.",
+  "limitations": [
+    "input_refs is null (researched_after_decision): the decision artifact cannot be proven, so no evidence diff was performed and no missing_signal_candidates were recorded (fail-closed semantics).",
+    "Post-match sources were collected after resolution; timestamps are as observed via search result metadata."
+  ],
+  "post_match_evidence": [
+    {
+      "post_match_claim": "Lens fell 0-1 at home to Le Havre; visitors opened the scoring through Sasso on their first opportunity of the match (10th minute).",
+      "post_match_source_url": "https://www.rclens.fr/fr/compte-rendu-rclens-havreac-ligue1-20261205",
+      "post_match_source_name": "RC Lens official match report (rclens.fr)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-05T21:33:27Z",
+      "reliability_note": "Official club account; timestamp observed from search metadata near resolved_at (2026-12-05T21:55:54Z), consistent with immediate post-match publication."
+    },
+    {
+      "post_match_claim": "RC Lens 0-1 Le Havre AC: match summary, Sasso goal, half-time score 0-1, Ligue 1 round 13 at Stade Bollaert-Delelis.",
+      "post_match_source_url": "https://hac.football/fr/matchs/ab6fv2p1hnyprkteroyco2mfo",
+      "post_match_source_name": "Havre Athletic Club official site (hac.football)",
+      "post_match_source_type": "official_club",
+      "post_match_published_at": "2026-12-06T01:24:23Z",
+      "reliability_note": "Winning club's official match page; timestamp observed from search metadata; scoreline corroborated by multiple independent sources."
+    },
+    {
+      "post_match_claim": "Major upset at Bollaert: Le Havre beat Lens on their own pitch and clinched their first win of the season after 13 rounds.",
+      "post_match_source_url": "https://www.lequipe.fr/Football/match-direct/ligue-1/2026-2027/lens-le-havre-live/690367",
+      "post_match_source_name": "L'Équipe",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T21:48:00Z",
+      "reliability_note": "Leading French sports daily; timestamp observed from search metadata and consistent with the match ending near resolved_at."
+    },
+    {
+      "post_match_claim": "Lens dominated the match statistics but lost 0-1 at home to the last-place side, conceded early and never equalized.",
+      "post_match_source_url": "https://www.lensois.com/rc-lens-le-havre-les-stats-de-la-rencontre/",
+      "post_match_source_name": "Lensois.com (RC Lens beat coverage)",
+      "post_match_source_type": "beat_reporter",
+      "post_match_published_at": "2026-12-06T17:08:04Z",
+      "reliability_note": "Local Lens-focused outlet with detailed post-match statistical debrief; timestamp observed from search metadata."
+    },
+    {
+      "post_match_claim": "Final score Lens 0-1 Le Havre; goal by Vincent Sasso (assist Kaito Mizuta) in the first half; Le Havre's first Ligue 1 win of the season.",
+      "post_match_source_url": "https://www.sofascore.com/football/match/le-havre-rc-lens/YHsmI",
+      "post_match_source_name": "Sofascore",
+      "post_match_source_type": "match_data",
+      "post_match_published_at": "2026-12-06T03:58:27Z",
+      "reliability_note": "Structured match data provider; timestamp observed from search metadata; score and scorer corroborated by official and media sources."
+    },
+    {
+      "post_match_claim": "Le Havre earned their first win of the season at Lens; Lens, struggling in recent weeks, were surprised at home.",
+      "post_match_source_url": "https://www.maxifoot.fr/ligue-1/lens-0-1-le-havre-fini-foot-468997.htm",
+      "post_match_source_name": "Maxifoot",
+      "post_match_source_type": "professional_media",
+      "post_match_published_at": "2026-12-05T21:45:53Z",
+      "reliability_note": "French football results/media site; timestamp observed from search metadata near resolved_at."
+    }
+  ],
+  "missing_signal_candidates": []
+}
