@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_misc_20261206013205",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:7d8b851e-5dbf-4c0d-9ca2-8ed3ae2cc0f5:message-tool:VHzrJaMeIk1_x0k8ym65tR6-:call_320dd93f083243fc98213c56:0",
+   "timestamp": "2026-12-06T01:32:05.418Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-12-06 09:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health：✅\n- db-backup：✅（backups/ 保留 14 份）\n- 规则/教训/missing-signals 读取：✅（workspace 权威副本）\n- daily-run 扫描：✅（15 个候选，48h 窗口）\n- T-24 研究（K3 委派）：✅ 本槽位 8/8 valid\n- sync / settle / reconcile：✅ 全部 EXIT=0\n- T-2 调度核验：✅ due_now=0（SQLite durable scheduler，dispatcher 自理）\n- 决策日志 + 记忆备份：✅\n\n### 🔁 K3 delegation 执行状态\nK3 gate = **k3-on** → k3-dispatch bridge 模式（确定性 spawn-bridge drain，9 轮 emit-spawns 全部消化）。本批 8 候选 **8/8 COMPLETED_VALID**（kimi 主路由 + deepseek v1s-shadow 对照），0 笔隔离、0 笔 pending。\n说明：首轮 drain 有 2 笔 dispatch 报 \"response already exists\"——系上一 run 幂等 reconcile 已写回执，重复写被拒（契约 fail-loud，如实记录，非研究失败）。\n\n### 📦 scan_batch 进度\n- completed **10/15**（本批新增 m007/m015/m006/m003/m009/m010/m004/m001；前批已有 m011/m014）\n- remaining 5：m005（拉齐奥 vs 亚特兰大）、m013（马赛 vs 尼斯）、m008（雷恩 vs 布雷斯特）、m002（埃弗顿 vs 富勒姆）、m012（赫塔菲 vs 瓦伦西亚）→ 留给今晚 20:00 槽位\n- 下一批预告：5 候选全部 < 8 上限，预计一次收敛，此后进入 T-2 窗口\n\n### 🚫 NO TRADE 比赛\n本批无（研究文件全部 valid promote；决策产出在 T-2 阶段由 dispatcher 完成）\n\n### 🎚️ 当前策略参数\n- minimum_top_probability=0.42 / gap=0.10；strong 0.55/0.15；per_match_fraction=0.008；max 3 单/日\n- 联赛覆盖：意甲 0.40 / 法甲 0.40 / 英超 0.45 / 西甲 0.45 / 巴甲·K联·MLS·墨联 0.45\n\nscan: completed=10 remaining=5 batch_done=8/8 blocker=none"
+  }
+ ]
+}

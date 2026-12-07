@@ -1,0 +1,13 @@
+{
+ "market_id": "4182985",
+ "match": "Levante UD vs Athletic Club",
+ "kickoff": "2026-10-21T18:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562496556127494237",
+   "timestamp": "2026-10-21T16:03:28.763000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 00:00（北京时间）\n\n**认领候选**：m003 — Levante UD vs Athletic Club（La Liga 第6轮补赛，开球 北京时间 10-22 02:00，市场 4182985）\n\n**最终决策**：approve_trade → 纸盘自动执行 ✅\n- 方向：BUY **away**（Athletic Club 胜）@ 0.45，8.27 股，最大损失 $3.82（风险预算 20%）\n- 纸盘订单号：`paper-daily-20261020T000401Z-m003-t2-dc6569cc8b78-1_1_1-conservative-1792598564`（remote_status: PAPER）\n- 策略：football_1x2_bounded_loss conservative v1.1.1\n\n**T-2 复核要点**：\n- **伤停刷新**：Athletic 官方 23 人名单——Nico Williams 伤愈回归（利好 away）；Djaló、Sancet、Guruzeta、Egiluz 四名攻击手缺阵（火力受损，限制置信至 medium）\n- **状态**：Athletic 联赛五轮不败（W2 D3，上轮 0-0 瓦伦西亚）；Levante 第 17（1胜4平3负，进12失16）\n- **平局风险**（contrary case）：双方均平局密集（Levante 4 平 / Athletic 3 平），Athletic 攻弱（7轮7球）+攻击线伤缺，draw 0.29 是主要威胁\n- **排序**：away > draw > home，与市场一致（0.45/0.29/0.26），置信 medium\n- **missing-signals 闭环**：已读登记表并刷新轮换/首发/ illness 类必查项（无同场景未覆盖命中）；天气无法直连核验（web_fetch 本地阻断），无极端天气报道，记为非重大\n- 检索受限说明：Tavily 配额耗尽 + web_fetch 网络阻断，改用 searxng 快照完成多源交叉（FútbolFantasy / Radio Popular / Marca / Eurosport / Sofascore 等 ≥6 独立源）"
+  }
+ ]
+}

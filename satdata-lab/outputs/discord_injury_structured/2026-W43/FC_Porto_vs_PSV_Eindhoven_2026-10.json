@@ -1,0 +1,124 @@
+{
+ "market_id": null,
+ "match": "FC Porto vs PSV Eindhoven",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "FC Porto",
+   "player": "William Gomes",
+   "type": "injury",
+   "detail": "边缘伤员缺阵",
+   "quote": "- Porto 葡超全胜领跑（4W 12分）+ 上周末轮空以逸待劳；仅 William Gomes / Vasco Sousa 边缘伤员，Bednarek 停赛解禁复出（SPORT TV 10/18 训练报道 + WhoScored）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Porto",
+   "player": "Vasco Sousa",
+   "type": "injury",
+   "detail": "边缘伤员缺阵",
+   "quote": "- Porto 葡超全胜领跑（4W 12分）+ 上周末轮空以逸待劳；仅 William Gomes / Vasco Sousa 边缘伤员，Bednarek 停赛解禁复出（SPORT TV 10/18 训练报道 + WhoScored）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Porto",
+   "player": "Bednarek",
+   "type": "return",
+   "detail": "停赛解禁复出",
+   "quote": "- Porto 葡超全胜领跑（4W 12分）+ 上周末轮空以逸待劳；仅 William Gomes / Vasco Sousa 边缘伤员，Bednarek 停赛解禁复出（SPORT TV 10/18 训练报道 + WhoScored）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "PSV Eindhoven",
+   "player": "Pepi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "PSV Eindhoven",
+   "player": "Lammers",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "PSV Eindhoven",
+   "player": "Pléa",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "PSV Eindhoven",
+   "player": "Schouten",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "PSV Eindhoven",
+   "player": "Wanner",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "PSV Eindhoven",
+   "player": "Nagalo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "PSV Eindhoven",
+   "player": "Ouaissa",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "PSV Eindhoven",
+   "player": "Van Bommel",
+   "type": "out",
+   "detail": "未随队",
+   "quote": "- PSV 伤停严重：Pepi / Lammers / Pléa / Schouten / Wanner / Nagalo / Ouaissa 缺阵，Van Bommel 未随队；周六联赛 1-2 客负 ADO Den Haag（De Telegraaf / VoetbalPrimeur / Goal 三方交叉）",
+   "message_id": "1562149807697563729",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 8,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "3755906",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.22,
+  "draw": 0.25,
+  "away": 0.53
+ },
+ "confidence": "medium",
+ "evidence": "- **Elo:** Lille leads by ~108 points even after Toulouse's home advantage is baked in — a clear superiority signal. A neutral-Elo read puts Lille's expected result share well above 50%. - **Table (early season):** Lille sit 3rd (4 pts, +2 GD); Toulouse are 16th (1 pt, −2 GD). Small sample, but directionally consistent. - **Form:** Lille unbeaten in their last 8 (W5 D3 across the snapshot window),…",
+ "veto_reasons": []
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "4273026",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.27,
+  "draw": 0.31,
+  "away": 0.42
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap favours Aston Villa (effectively -79 even with Tottenham\u2019s home advantage), and Villa have the stronger underlying rating. However, both teams are in very poor early-season form, especially in attack: Tottenham have failed to score in four league games, while Villa have only one goal. That low-scoring profile raises the draw probability, but Villa still appear slightly more likely to take the result.\n\n{\"home\": 0.27, \"draw\": 0.31, \"away\": 0.42}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1647,
+  "completion_tokens": 3871,
+  "total_tokens": 5518,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3762
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1647
+ },
+ "elapsed_s": 50.9
+}

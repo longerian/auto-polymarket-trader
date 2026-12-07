@@ -1,0 +1,12 @@
+{
+ "market_id": "3772656",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.66,
+  "draw": 0.21,
+  "away": 0.13
+ },
+ "confidence": "high",
+ "evidence": "- **Elo:** The +145.5 gap in Stuttgart's favor is the strongest signal; even accounting for the ~65 home advantage already baked in, Stuttgart is clearly the superior-rated side (~70% win expectancy on a two-way basis). - **Table:** Koln 7th vs Stuttgart 18th, but this is after only one match — Stuttgart's 1–5 opening loss inflates the contrast. Sample size far too small to outweigh long-run Elo. …",
+ "veto_reasons": []
+}

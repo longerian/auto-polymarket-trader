@@ -1,0 +1,27 @@
+{
+ "market_id": "3775007",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.22,
+  "draw": 0.23,
+  "away": 0.55
+ },
+ "confidence": "medium",
+ "evidence": "Real Madrid\u2019s Elo edge is substantial even after Betis\u2019 home adjustment, and their early-season form is stronger: 3 wins from 3, +8 goal difference, and dominant shot numbers. Betis have been solid at home historically against Real Madrid, including a 1-1 draw last meeting, but their heavy 2-5 loss at Levante and weaker defensive numbers push the probabilities toward the away side.\n\n{\"home\": 0.22, \"draw\": 0.23, \"away\": 0.55}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1661,
+  "completion_tokens": 3313,
+  "total_tokens": 4974,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3201
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1661
+ },
+ "elapsed_s": 36.6
+}

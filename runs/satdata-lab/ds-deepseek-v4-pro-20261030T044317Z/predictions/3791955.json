@@ -1,0 +1,27 @@
+{
+ "market_id": "3791955",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.37,
+  "draw": 0.28,
+  "away": 0.35
+ },
+ "confidence": "medium",
+ "evidence": "Freiburg are the stronger side on raw Elo and have better recent form, but Paderborn\u2019s home advantage offsets most of that gap, making this close with a slight home lean.\n\n{\"home\": 0.37, \"draw\": 0.28, \"away\": 0.35}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1215,
+  "completion_tokens": 2782,
+  "total_tokens": 3997,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2717
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1215
+ },
+ "elapsed_s": 33.8
+}

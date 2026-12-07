@@ -1,0 +1,27 @@
+{
+ "market_id": "4019521",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.24,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "Bilbao hold a notable Elo edge, especially with home advantage, and sit well above Elche in the table. Elche\u2019s 0W-1D-3L start and -7 goal difference point to defensive vulnerability, while Bilbao have shown scoring threat despite mixed form. H2H also favors Bilbao, though Elche have occasionally drawn. This supports a clear home-win lean with a moderate draw probability and a smaller away chance.\n\n{\"home\": 0.58, \"draw\": 0.24, \"away\": 0.18}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1618,
+  "completion_tokens": 589,
+  "total_tokens": 2207,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 471
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1618
+ },
+ "elapsed_s": 4.6
+}

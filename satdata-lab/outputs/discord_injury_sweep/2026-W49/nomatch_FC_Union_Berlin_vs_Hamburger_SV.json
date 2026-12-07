@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_FC_Union_Berlin_vs_Hamburger_SV",
+ "match": "FC Union Berlin vs Hamburger SV",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:61cfddfa-146e-4a28-b0cf-7d75b3648469:message-tool:zis4xTuQMd3Lf36fmv98YfII:call_6b337621e24343568446b7d4:0",
+   "timestamp": "2026-12-05T12:53:45.795Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 21:00（北京时间）\n\n**认领候选**：m004 — 1. FC Union Berlin vs Hamburger SV（德甲第12轮，北京时间 22:30 开球）\n**最终决策**：no_trade（终态，confidence=low）\n\n**T-2 复核要点**：\n- 新帅首秀：Jess Thorup 11-30 官宣上任（替代 Lustrinelli），本场执教首秀+主场氛围 → 主队上行动机\n- Union 伤停刷新：Uduokhai（大腿）、Nsoki（小腿）、队长 Khedira、Juranović、Burcu 缺阵，后防中路人手告急\n- HSV 侧：主帅 Polzin 赛前患病缺席发布会、能否临场未定；Poulsen/Muheim/Nadir/Remberg 缺阵，Vušković 复出；客场疲软（WELT/NDR）\n- 当季 form/H2H（missing-signals 必查项已刷新）：Union 第17位（7分，近5轮 0胜1平4负）；HSV 第16位附近；近4次交锋各1胜2平、上次 HSV 3-2 胜\n- 天气：柏林约0°C干燥无降水，无实质影响\n- 市场一致性：home 0.38 / draw 0.28 / away 0.33，与博彩隐含概率一致，三向分布接近、无系统性错价，无足够 edge\n\n**纸盘订单号**：无（未达 approve_trade，直接终态 no_trade）"
+  }
+ ]
+}

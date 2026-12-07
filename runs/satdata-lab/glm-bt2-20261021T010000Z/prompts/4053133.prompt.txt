@@ -1,0 +1,67 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-13T19:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-09-14T19:00:00+00:00
+Home team: Villarreal  |  Away team: Betis
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Villarreal: 1551.0
+Betis: 1577.8
+(Elo difference home-away: -26.8; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Villarreal: rank 18, 4P 0W 2D 2L, GF 6 GA 8 GD -2, 2 pts
+  Betis: rank 6, 4P 3W 0D 1L, GF 5 GA 5 GD +0, 9 pts
+Neighbouring table rows:
+  16. Vallecano        5P 1W 1D 3L 8:14 GD-6 4pts
+  17. Malaga           5P 0W 3D 2L 2:8 GD-6 3pts
+  18. Villarreal       4P 0W 2D 2L 6:8 GD-2 2pts
+  19. Elche            5P 0W 2D 3L 6:13 GD-7 2pts
+  20. Valencia         5P 0W 1D 4L 1:10 GD-9 1pts
+
+=== RECENT FORM — last 10 completed matches, Villarreal (newest first) ===
+  - 2026-09-05 [esp.1] vs La Coruna (H): 2-3 (A, shots 17-8 (SOT 5-3))
+  - 2026-08-28 [esp.1] vs Alaves (A): 0-1 (A, shots 19-9 (SOT 6-2))
+  - 2026-08-23 [esp.1] vs Ath Madrid (A): 2-2 (D, shots 13-19 (SOT 6-4))
+  - 2026-08-16 [esp.1] vs Santander (A): 2-2 (D, shots 12-17 (SOT 7-3))
+  - 2026-05-24 [esp.1] vs Ath Madrid (H): 5-1 (H, shots 14-9 (SOT 8-4))
+  - 2026-05-17 [esp.1] vs Vallecano (A): 0-2 (A, shots 11-15 (SOT 2-7))
+  - 2026-05-13 [esp.1] vs Sevilla (H): 2-3 (A, shots 6-13 (SOT 4-5))
+  - 2026-05-10 [esp.1] vs Mallorca (A): 1-1 (D, shots 7-18 (SOT 2-8))
+  - 2026-05-02 [esp.1] vs Levante (H): 5-1 (H, shots 20-12 (SOT 8-3))
+  - 2026-04-26 [esp.1] vs Celta (H): 2-1 (H, shots 13-9 (SOT 4-3))
+
+=== RECENT FORM — last 10 completed matches, Betis (newest first) ===
+  - 2026-09-04 [esp.1] vs Real Madrid (H): 1-0 (H, shots 10-20 (SOT 5-8))
+  - 2026-08-29 [esp.1] vs Levante (A): 2-5 (A, shots 20-19 (SOT 6-10))
+  - 2026-08-25 [esp.1] vs Valencia (A): 1-0 (H, shots 15-16 (SOT 3-3))
+  - 2026-08-21 [esp.1] vs Sociedad (H): 1-0 (H, shots 18-9 (SOT 7-3))
+  - 2026-05-23 [esp.1] vs Levante (H): 2-1 (H, shots 18-15 (SOT 8-7))
+  - 2026-05-17 [esp.1] vs Barcelona (A): 1-3 (A, shots 7-15 (SOT 2-9))
+  - 2026-05-12 [esp.1] vs Elche (H): 2-1 (H, shots 16-8 (SOT 7-2))
+  - 2026-05-09 [esp.1] vs Sociedad (A): 2-2 (D, shots 14-14 (SOT 6-6))
+  - 2026-05-03 [esp.1] vs Oviedo (H): 3-0 (H, shots 10-17 (SOT 5-5))
+  - 2026-04-24 [esp.1] vs Real Madrid (H): 1-1 (D, shots 19-12 (SOT 4-8))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-01-17 [esp.1] Betis 2-0 Villarreal
+  - 2025-10-18 [esp.1] Villarreal 2-2 Betis
+  - 2025-04-13 [esp.1] Betis 1-2 Villarreal
+  - 2024-12-15 [esp.1] Villarreal 1-2 Betis
+  - 2024-03-10 [esp.1] Betis 2-3 Villarreal
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Villarreal: Romero（出战存疑）、Foyth（出战存疑）
+  Betis: Ruibal（伤缺）、Abde（预计复出/回归）、Llorente（预计复出/回归）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

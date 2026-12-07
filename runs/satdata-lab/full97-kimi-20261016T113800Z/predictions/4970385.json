@@ -1,0 +1,12 @@
+{
+ "market_id": "4970385",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.7,
+  "draw": 0.18,
+  "away": 0.12
+ },
+ "confidence": "high",
+ "evidence": "Elo +217；Dortmund 开季4连胜9:2；H2H 近5次不败（3胜2平）且主场3-0；Werder 状态尚可但档位差。",
+ "veto_reasons": []
+}

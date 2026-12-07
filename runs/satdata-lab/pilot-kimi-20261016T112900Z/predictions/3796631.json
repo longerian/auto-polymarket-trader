@@ -1,0 +1,12 @@
+{
+ "market_id": "3796631",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.44,
+  "draw": 0.29,
+  "away": 0.27
+ },
+ "confidence": "medium",
+ "evidence": "Elo +55 但 Villarreal 开季3轮不胜(2平1负)，La Coruna 3场不败且失球少；Villarreal 射门量大(19射负阿拉维斯属低效)。主队小优，平局概率高。",
+ "veto_reasons": []
+}

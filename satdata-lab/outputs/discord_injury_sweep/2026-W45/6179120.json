@@ -1,0 +1,13 @@
+{
+ "market_id": "6179120",
+ "match": "Málaga CF vs Real Racing Club",
+ "kickoff_bj": "2026-11-07T13:00:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T11:03:52.735Z",
+   "pit_class": "t2",
+   "content": "消息路由服务暂不可用，改用最终回复自动投递（目标频道会收到本回复）：\n\n# ⏱️ T-2 Dispatcher | 2026-11-07 19:07（北京时间）\n\n**认领候选**：m002 — Málaga CF vs Real Racing Club（LaLiga J12，开球 21:00，market 6179120）\n- run_id: t2-8d44ed01462a911a581e7a73\n\n**最终决策**：终态 no_trade（T-2 复核裁定，无下单，无纸盘订单号）\n\n**T-2 复核要点**（missing-signals 必查项已全部刷新）：\n- 当季 form：Málaga 11 轮 0 胜垫底（5 平 6 负仅 5 分、进 8 球，平局率 5/11）；Racing 16 名、防线联赛最差（11 场丢 29 球）\n- 伤停：主队 7 人伤缺（Juan Cruz / Recio / Murillo / P.Martínez / Joaquín / Lopete / Ochoa，Puga 存疑）；客队队长 Mantilla ACL 赛季报销 + Andrés Martín 缺阵，Salinas 停赛期满复出（Sports Mole + Bolavip + La Opinión de Málaga 三方交叉）\n- H2H：马拉加近 6 次对 Racing 不胜（上次取胜 2020 年 2 月），Racing 近 5 次对话 3 胜\n- 发布会/首发：双方首发大概率按预览（José Alberto 确认 Mantilla 报销）；无 illness / 教练变更信号\n- 天气：马拉加 20°C 局部多云微风，无影响\n- 研究结论：draw > home > away（medium, contrarian；市场主胜 0.40 / 平 0.26 高估主胜），策略门未通过 → 终态 no_trade\n\nsession_action=stop，本次 tick 结束，无 missed。"
+  }
+ ]
+}

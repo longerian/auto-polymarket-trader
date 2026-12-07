@@ -1,0 +1,27 @@
+{
+ "market_id": "4111371",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.23,
+  "away": 0.17
+ },
+ "confidence": "medium",
+ "evidence": "Alaves have a clear Elo advantage, much better current-season form and table position, and stronger attacking output. Valencia are bottom with only one goal in five league games and four defeats. The main caution is that H2H is mixed and Alaves\u2019 recent home results include some variance, so I keep the draw and away probabilities non-trivial.\n\n{\"home\": 0.60, \"draw\": 0.23, \"away\": 0.17}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1600,
+  "completion_tokens": 1514,
+  "total_tokens": 3114,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1418
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1600
+ },
+ "elapsed_s": 10.0
+}

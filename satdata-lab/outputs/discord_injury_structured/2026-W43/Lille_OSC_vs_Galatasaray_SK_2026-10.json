@@ -1,0 +1,74 @@
+{
+ "market_id": null,
+ "match": "Lille OSC vs Galatasaray SK",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Lille OSC",
+   "player": "Tiago Santos",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Lille：Tiago Santos、Ueda 伤缺，Ethan Mbappé 停赛；Özer、Alexsandro 复出，主力框架齐整（L'Équipe/MadeInFOOT）",
+   "message_id": "1562479162525220928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "h",
+   "team_name": "Lille OSC",
+   "player": "Ueda",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Lille：Tiago Santos、Ueda 伤缺，Ethan Mbappé 停赛；Özer、Alexsandro 复出，主力框架齐整（L'Équipe/MadeInFOOT）",
+   "message_id": "1562479162525220928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "h",
+   "team_name": "Lille OSC",
+   "player": "Ethan Mbappé",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- Lille：Tiago Santos、Ueda 伤缺，Ethan Mbappé 停赛；Özer、Alexsandro 复出，主力框架齐整（L'Équipe/MadeInFOOT）",
+   "message_id": "1562479162525220928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "h",
+   "team_name": "Lille OSC",
+   "player": "Özer",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- Lille：Tiago Santos、Ueda 伤缺，Ethan Mbappé 停赛；Özer、Alexsandro 复出，主力框架齐整（L'Équipe/MadeInFOOT）",
+   "message_id": "1562479162525220928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "h",
+   "team_name": "Lille OSC",
+   "player": "Alexsandro",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- Lille：Tiago Santos、Ueda 伤缺，Ethan Mbappé 停赛；Özer、Alexsandro 复出，主力框架齐整（L'Équipe/MadeInFOOT）",
+   "message_id": "1562479162525220928",
+   "pit_class": "t24"
+  },
+  {
+   "side": "a",
+   "team_name": "Galatasaray SK",
+   "player": "Rafael Leão",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Galatasaray：Rafael Leão 伤缺，Osimhen 领衔锋线（Yahoo × Maxifoot 交叉）",
+   "message_id": "1562479162525220928",
+   "pit_class": "t24"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

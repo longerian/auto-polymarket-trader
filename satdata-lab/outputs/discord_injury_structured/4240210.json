@@ -1,0 +1,67 @@
+{
+ "market_id": "4240210",
+ "match": "RCD Espanyol de Barcelona vs Elche CF",
+ "kickoff": "2026-09-18T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "RCD Espanyol de Barcelona",
+   "player": "Kike García",
+   "type": "injury",
+   "detail": "缺阵约4个月",
+   "quote": "- 伤停刷新（T-24 → T-2）：Espanyol 缺 Kike García（约4个月）、Jofre Carreras（耻骨）、**El Hilali 赛前大名单落选（T-2 新增，La Grada 当日确认）**；Gorosabel/Mullerat 回归；Elche 无新增伤停",
+   "message_id": "1550553161008152662",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "RCD Espanyol de Barcelona",
+   "player": "Jofre Carreras",
+   "type": "injury",
+   "detail": "耻骨伤缺阵",
+   "quote": "- 伤停刷新（T-24 → T-2）：Espanyol 缺 Kike García（约4个月）、Jofre Carreras（耻骨）、**El Hilali 赛前大名单落选（T-2 新增，La Grada 当日确认）**；Gorosabel/Mullerat 回归；Elche 无新增伤停",
+   "message_id": "1550553161008152662",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "RCD Espanyol de Barcelona",
+   "player": "El Hilali",
+   "type": "injury",
+   "detail": "赛前大名单落选（new_since_t24，La Grada 当日确认）",
+   "quote": "- 伤停刷新（T-24 → T-2）：Espanyol 缺 Kike García（约4个月）、Jofre Carreras（耻骨）、**El Hilali 赛前大名单落选（T-2 新增，La Grada 当日确认）**；Gorosabel/Mullerat 回归；Elche 无新增伤停",
+   "message_id": "1550553161008152662",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "RCD Espanyol de Barcelona",
+   "player": "Gorosabel",
+   "type": "returning",
+   "detail": "回归",
+   "quote": "- 伤停刷新（T-24 → T-2）：Espanyol 缺 Kike García（约4个月）、Jofre Carreras（耻骨）、**El Hilali 赛前大名单落选（T-2 新增，La Grada 当日确认）**；Gorosabel/Mullerat 回归；Elche 无新增伤停",
+   "message_id": "1550553161008152662",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "RCD Espanyol de Barcelona",
+   "player": "Mullerat",
+   "type": "returning",
+   "detail": "回归",
+   "quote": "- 伤停刷新（T-24 → T-2）：Espanyol 缺 Kike García（约4个月）、Jofre Carreras（耻骨）、**El Hilali 赛前大名单落选（T-2 新增，La Grada 当日确认）**；Gorosabel/Mullerat 回归；Elche 无新增伤停",
+   "message_id": "1550553161008152662",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted",
+ "team_level_notes": [
+  "Elche 无新增伤停（队伍级）"
+ ]
+}

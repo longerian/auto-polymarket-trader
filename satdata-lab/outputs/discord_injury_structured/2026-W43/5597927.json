@@ -1,0 +1,64 @@
+{
+ "market_id": "5597927",
+ "match": "Athletic Club vs Getafe CF",
+ "kickoff": "2026-10-25T13:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Athletic Club",
+   "player": "Laporte",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 🏥 Athletic 减员严重：Laporte 停赛，Sancet（长期伤）、Eguiluz 因伤缺阵（Goal.com 西语 + analiticafantasy 交叉）",
+   "message_id": "1563870824467792005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Athletic Club",
+   "player": "Sancet",
+   "type": "injury",
+   "detail": "长期伤缺",
+   "quote": "- 🏥 Athletic 减员严重：Laporte 停赛，Sancet（长期伤）、Eguiluz 因伤缺阵（Goal.com 西语 + analiticafantasy 交叉）",
+   "message_id": "1563870824467792005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Athletic Club",
+   "player": "Eguiluz",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 🏥 Athletic 减员严重：Laporte 停赛，Sancet（长期伤）、Eguiluz 因伤缺阵（Goal.com 西语 + analiticafantasy 交叉）",
+   "message_id": "1563870824467792005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Getafe CF",
+   "player": "Djené",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 🛡️ Getafe 同样残防：Djené 停赛、Zaid Romero 伤缺（Mundo Deportivo）",
+   "message_id": "1563870824467792005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Getafe CF",
+   "player": "Zaid Romero",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 🛡️ Getafe 同样残防：Djené 停赛、Zaid Romero 伤缺（Mundo Deportivo）",
+   "message_id": "1563870824467792005",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

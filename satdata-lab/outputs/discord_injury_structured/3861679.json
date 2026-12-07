@@ -1,0 +1,54 @@
+{
+ "market_id": "3861679",
+ "match": "Cagliari Calcio vs US Lecce",
+ "kickoff": "2026-09-07T16:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Idrissi",
+   "type": "injury",
+   "detail": "替补级缺阵",
+   "quote": "- **伤停刷新**：Lecce 头号前锋 Geubbels 踝伤确认缺阵（DAZN 官方伤停汇总 + infobetting 交叉一致）；Cagliari 仅替补级 Idrissi / Trepy 缺阵，Mina 存疑；两队无停赛",
+   "message_id": "1546528768846340126",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Trepy",
+   "type": "injury",
+   "detail": "替补级缺阵",
+   "quote": "- **伤停刷新**：Lecce 头号前锋 Geubbels 踝伤确认缺阵（DAZN 官方伤停汇总 + infobetting 交叉一致）；Cagliari 仅替补级 Idrissi / Trepy 缺阵，Mina 存疑；两队无停赛",
+   "message_id": "1546528768846340126",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Mina",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **伤停刷新**：Lecce 头号前锋 Geubbels 踝伤确认缺阵（DAZN 官方伤停汇总 + infobetting 交叉一致）；Cagliari 仅替补级 Idrissi / Trepy 缺阵，Mina 存疑；两队无停赛",
+   "message_id": "1546528768846340126",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "US Lecce",
+   "player": "Geubbels",
+   "type": "injury",
+   "detail": "踝伤确认缺阵（头号前锋）",
+   "quote": "- **伤停刷新**：Lecce 头号前锋 Geubbels 踝伤确认缺阵（DAZN 官方伤停汇总 + infobetting 交叉一致）；Cagliari 仅替补级 Idrissi / Trepy 缺阵，Mina 存疑；两队无停赛",
+   "message_id": "1546528768846340126",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 1,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

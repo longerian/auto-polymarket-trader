@@ -1,0 +1,12 @@
+{
+ "market_id": "5852491",
+ "match": "Brentford FC vs Nottingham Forest FC",
+ "messages": [
+  {
+   "id": "20ee3394-978d-4fc4-9db2-d0281a27208c",
+   "timestamp": "2026-10-31T14:02:50.269Z",
+   "pit_class": "t2",
+   "content": "k3-dispatch 已结束但结果是 `failed_provider`（effective_model 被拼接成 `kimi/kimi/kimi-for-coding`，route 校验未通过）。按契约：producer 失败 → 候选保持 pending、不伪造研究、不直接写 research 文件、本 session 结束（durable 行仍 running，绝不再调 t2-dispatch），交由下一个 15 分钟 tick 重试。\n\n# ⏱️ T-2 Dispatcher | 2026-10-31 22:00（北京时间）\n\n**认领候选**：market 5852491 — Brentford FC vs Nottingham Forest FC（EPL，开赛 2026-10-31 23:00 北京时间），workflow `wf-20261030T120038Z-14c15a0e2118`，candidate `m010`（claim_count 1）\n\n**处理过程**：\n1. daily-run 返回 `required_action == research_t24`（T-24 研究缺失，被 base batch 延迟）\n2. 按契约走 sanctioned producer：后台启动 `k3-dispatch`，drain spawn bridge，派发 `polymarket-specialist`（kimi/kimi-for-coding）\n3. 专员成功完成 market-blind T-24 研究，v2 JSON 已写入 staging（home 0.44 / draw 0.30 / away 0.26，confidence=medium）\n4. **但 k3-dispatch 终态校验失败**：`status=failed_provider`，`effective_model=\"kimi/kimi/kimi-for-coding\"`（provider 前缀重复拼接导致 route identity 不匹配，`route_proven=unproven`）——bridge response 的 `resolvedProvider`+`resolvedModel` 拼接语义疑似缺陷\n\n**最终决策**：无（未到达 T-2 阶梯，无订单提交）\n\n**状态**：候选 m010 保持 pending（durable requeue），staging 研究完好，下一个 15 分钟 tick 自动重试。⚠️ 建议：若失败复现，排查 `docs/spawn-bridge.md` response 中 provider/model join 逻辑（expected `kimi/kimi-for-coding`，实际 `kimi/` + `kimi/kimi-for-coding`），可能需要人工关注 k3-dispatch 的 identity join 修复。"
+  }
+ ]
+}

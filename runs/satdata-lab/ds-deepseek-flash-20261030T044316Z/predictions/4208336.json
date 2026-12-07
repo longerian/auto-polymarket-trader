@@ -1,0 +1,27 @@
+{
+ "market_id": "4208336",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.36,
+  "draw": 0.3,
+  "away": 0.34
+ },
+ "confidence": "medium",
+ "evidence": "Elo ratings are nearly level once home advantage is applied (Villarreal nominally higher by 59, but home advantage worth ~65), so this is close to a coin-flip. Both teams are winless and low in the table; Malaga has drawn often and has a tighter home defense, while Villarreal creates more shots and goals but has been very leaky and is on a three-match losing run. With no H2H data and elevated draw likelihood from both sides\u2019 profiles, I give a slight home edge.\n\n{\"home\": 0.36, \"draw\": 0.30, \"away\": 0.34}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1313,
+  "completion_tokens": 2263,
+  "total_tokens": 3576,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2130
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1313
+ },
+ "elapsed_s": 14.6
+}

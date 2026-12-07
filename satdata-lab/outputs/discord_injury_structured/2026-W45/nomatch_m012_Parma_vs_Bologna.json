@@ -1,0 +1,34 @@
+{
+ "market_id": "nomatch_m012_Parma_vs_Bologna",
+ "match": "Parma Calcio 1913 vs Bologna FC 1909",
+ "kickoff": "2026-11-07T17:00:00.000Z",
+ "records": [
+  {
+   "team_name": "Parma",
+   "player": "Bernabé",
+   "type": "injury",
+   "detail": "大腿伤缺阵",
+   "quote": "官方名单确认 Bernabé（大腿伤）/Drobnic/De Martis 缺阵",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794063600598:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Parma",
+   "player": "Drobnic",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Drobnic/De Martis 缺阵",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794063600598:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Parma",
+   "player": "De Martis",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Drobnic/De Martis 缺阵",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794063600598:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

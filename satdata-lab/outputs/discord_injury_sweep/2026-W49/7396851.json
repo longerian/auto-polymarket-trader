@@ -1,0 +1,13 @@
+{
+ "market_id": "7396851",
+ "match": "Lille OSC vs AJ Auxerre",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:db0f5402-2c07-4219-81f7-1ea86ebbcd80:message-tool:AvKk_XSTMiQ4x8gW9-nzaO7X:call_7f9ab736cf5b47c7a27188ee:0",
+   "timestamp": "2026-12-05T16:31:06.417Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 00:30（北京时间）\n\n**本次 tick 无新认领，但有 missed，需人工补查：**\n\n- **missed run_id：`t2-29f1ebbdcc9d5d30140a4a20`**（已 reconcile）\n- **市场：7396851 — Lille OSC vs. AJ Auxerre**（Ligue 1，workflow `wf-20261204T000052Z-a04cf678c6d1`，candidate m014）\n- **诊断：** 该 run 于 14:15 UTC 认领（attempt-1），租约到期后 15:16 UTC 重新认领（attempt-2），但两次 attempt 的 daily-run 循环均未推进到终态；attempt-2 租约 16:16 UTC 过期，而比赛 16:15 UTC 已开球（北京时间 00:15），T-2 窗口已关闭，故被 reconcile 标记为 missed。\n- **佐证：** `runs/20261204T000052Z/research/` 下无 7396851/m014 的 research JSON，T-2 阶梯从未实际开始。\n- **建议：** 人工确认 14:15–16:16 UTC 之间该租约对应的执行会话为何未产出（可能是 dispatcher 侧会话中断或 prompt 未被执行）。比赛已开球，此候选已无法按 T-2 流程补做，只能放弃或人工评估。\n\n本次 session 结束（session_action=stop）。"
+  }
+ ]
+}

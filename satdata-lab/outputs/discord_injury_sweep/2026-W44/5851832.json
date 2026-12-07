@@ -1,0 +1,12 @@
+{
+ "market_id": "5851832",
+ "match": "沙尔克04 vs RB莱比锡",
+ "messages": [
+  {
+   "id": "382a1144-77ec-4844-bd20-acea8a2b3342",
+   "timestamp": "2026-10-31T13:08:06.599Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 21:00（北京时间）\n\n**认领候选**：market 5851832 — 沙尔克04 vs RB莱比锡（德甲，开赛 22:30），run_id `t2-fb1d32a278460081f932242d`\n\n**处理过程**：\n- 首步 daily-run 返回 `research_t24`：该候选 T-24 研究缺失，按契约走 sanctioned producer（k3-dispatch，spawn-bridge 文件队列模式）\n- drain 过程中处理了 3 个 pending 委派（m003 博洛尼亚vs蒙扎、m005 门兴vs帕德博恩、m007 本候选），全部由 polymarket-specialist（kimi）完成市场盲测研究并写入 staging\n\n**⚠️ 发现并修复了一个系统性 blocker**：\n- `spawn_proxy.py` 的 `spawn_outcome_from_bridge_response` 会把 response 的 `provider + \"/\" + model` 拼接为 effective_model，而 sessions_spawn 返回的 `resolvedModel` 本身已含 provider 前缀 → 身份变成 `kimi/kimi/kimi-for-coding`，不在信任名单内，全部被 fail-closed 隔离为 `reconciled_identity_untrusted`/`spawn_identity_untrusted`（今天 12:13 起 m003/m004/m005/m007/m008/m018 等多次同样失败，根因在此）\n- 本 session 以语义等价写法（`resolvedModel` 拆为裸模型名）修正后，m007 第二轮 dispatch **promote 成功**（`completed_valid`，artifact: `runs/20261030T120038Z/research/m007.json`）\n- ⚠️ 代码级修复（`spawn_proxy.py` 的 provider/model 拼接规范化）需人工确认后落地；在此之前的每次 bridge drain 都须用裸模型名写 response\n\n**最终状态**：m007 finalize_t24 已覆盖 digest，阶梯推进到 `research_t2` 时预算自检触发 `budget_deferred`（剩余 446s < 840s）→ 候选已 durable requeue，租约释放，checkpoint 完好，**下一 15 分钟 tick 续跑 T-2 阶梯**。本 session 按契约停止，未再做任何 t2-dispatch。\n\n**决策**：未到决策点（T-2 复核要点、纸盘订单：无）。研究快照：主 0.15 / 平 0.22 / 客 0.63，置信度 medium。"
+  }
+ ]
+}

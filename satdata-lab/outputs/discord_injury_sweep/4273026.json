@@ -1,0 +1,51 @@
+{
+ "market_id": "4273026",
+ "match": "Tottenham Hotspur FC vs Aston Villa FC",
+ "kickoff": "2026-09-19T11:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1550115536380235789",
+   "timestamp": "2026-09-17T12:05:43.627Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-09-17 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（迁移 v6，无失败/stuck）\n- db-backup ✅（trader-20260917T120052Z.db ~104MB，pruned=1）\n- 规则/教训/missing-signals 读取 ✅（熔断：无；K3 门控 → **k3-on**，本次研究全部经 k3-dispatch 委派）\n- daily-run 扫描 ✅（2 候选；T-2 指令已先于 research 落入 SQLite durable scheduler）\n- T-24 研究 ✅（K3 delegation: research 2/2 valid，native K3→GLM quota failover，m001/m002 均 completed_valid）\n- batch 后 daily-run 重跑 ✅（research_complete=true，stage=awaiting_t2_window）\n- sync/settle/reconcile ✅（equity 762.05 = cash 756.54 + 持仓 5.50；settle checked=15 resolved=0；无 cash mismatch）\n- T-2 调度核验 ✅（due_now=0；队列含 9/18 凌晨批次，另有一批 8/28 遗留 missed/failed 历史行）\n- 决策日志 ✅ + 记忆备份 ✅（backup_memory.sh 已推送）\n\n### 🚫 NO TRADE 比赛\n- **Tottenham vs Aston Villa（热刺 vs 阿斯顿维拉）**｜EPL 英超｜9/19（周六）19:30 北京\n  - 双方开季 4 轮不胜（热刺 17 名 2 分 / 维拉 19 名 1 分），热刺攻击线伤情严重（Simons/Kulusevski/Odobert/Mudryk 缺阵，Porro/Udogie 存疑）\n  - forecast：home 0.40 / draw 0.30 / away 0.30，confidence=low → 低于 epl 0.45 门槛（epl 胜率 47.8% 观察期）"
+  },
+  {
+   "id": "1548340706970435756",
+   "timestamp": "2026-09-12T14:33:11.321Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 22:32（北京时间）\n\n**认领候选**：m016 — Tottenham vs Everton（EPL，开球 09-13 00:30 北京时间，market 3989327）\n\n**最终决策**：终态 no_trade（research JSON 已写入，T-2 复核判定交易不通过）\n\n**T-2 复核要点**：\n- 热刺开局低迷：赛季至今无进球无胜绩，排名接近榜底；伤病危机恶化——Mudryk 新伤缺阵至国际比赛日后，Kulusevski 恢复反复，Porro/Udogie 均带小肌肉问题赛前评估，De Zerbi 明言不愿冒险（Standard / FotMob）\n- Everton 开局不败（3 轮 5 分），Grealish 确认准备好回归首发，Nørgaard 为唯一确定缺阵，阵容接近齐整（Moyes 发布会，9/11）\n- 研究结论 away 排首位、中等置信、与市场 misaligned（市场仍定价热刺 ~48% 为热门）；但首发未定 + 预测阵容分歧较大，分歧幅度不满足下单条件 → no_trade\n- missing-signals 必查项：无 EPL 同场景命中条目；伤停/首发类信号已按 T-2 契约全部刷新\n\n**纸盘订单**：无（未到达 approve_trade）"
+  },
+  {
+   "id": "1545773297872932984",
+   "timestamp": "2026-09-05T12:31:13.292Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 20:45（北京时间）\n\n**认领候选**：m011 — Nottingham Forest vs Tottenham Hotspur（EPL，开球 22:00 北京时间）\n**最终决策**：`no_trade`（T-2 复核后 finalize 终止，非执行）✅ 终态\n\n**T-2 复核要点**\n- 伤停刷新：Spurs 仍有 Simons、Odobert 缺阵，Kulusevski/Maddison/Savio 存疑（Savio 已回全队训练）；Forest 仅 Savona 长期缺阵、Sangare 小伤存疑，阵容更齐整\n- 首发预测（3-4-2-1 vs 4-2-3-1）已刷新，官方首发尚未公布\n- 状态：Spurs 开季 2 连败 0 进球（0-5），但 xG 1.69 显示进攻欠收而非无威胁；上次交手 Spurs 主场 0-3 负于 Forest\n- 市场：Forest 轻微主胜热门（~2.40 vs ~2.90），排序 home > draw > away，置信度 medium\n- missing-signals 登记表已读：无 EPL 场景命中条目；轮换/首发类信号已按契约在 T-2 重新检索\n\n**纸盘订单**：无（no_trade 终态，未提交任何远程订单）"
+  },
+  {
+   "id": "1543286190445436948",
+   "timestamp": "2026-08-29T15:48:20.673Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:46（北京时间）\n\n**认领候选**：m018 — Tottenham Hotspur vs Newcastle United（EPL，开球 00:30 北京时间）\n**最终决策**：approve_trade ✅（T-2 阶梯走完，auto-enabled 变体，全 gates 通过）\n**纸盘订单号**：`paper-daily-20260828T144244Z-m018-t2-9aabbd339761-1_1_1-conservative-1788018472`（PAPER）\n\n**策略**：BUY home(热刺胜) 8.41 股 @ 0.44，最大损失 3.80（conservative 模式）\n\n**T-2 复核要点**：\n- 已读 missing-signals 登记表（无 EPL 专项命中；轮换/首发刷新契约已执行）\n- Spurs 伤停为「恢复型」：Porro / Van de Ven / Udogie 复出，Savio 周中首秀 1球1助，Marmoush 可首秀，Tonali 战旧主首发；缺 Simons / Kulusevski / Odobert / Maddison\n- Newcastle 为「缺失型」：Burn / Joelinton / Livramento / Osula 缺阵，中锋空缺；客战 22 场仅 4 胜，新帅 Jaissle 磨合期\n- 反方：Spurs 上轮 0-3 负 Brentford；纽卡今年 2 月刚客场 2-1 赢过热刺\n- 市场一致（home 0.43/44），排序 home > away > draw，中等置信（官宣首发未出，按契约不给 high）"
+  },
+  {
+   "id": "1543282523549868102",
+   "timestamp": "2026-08-29T15:33:46.417Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:31（北京时间）\n\n**认领候选**：m018 — Tottenham vs Newcastle（EPL，market 3621992，开球 08-30 00:30 北京时间）\n\n**过程**：\n- 命中 T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失，已按契约读 missing-signals.md 后补写 `runs/20260828T144244Z/research/m018.json`\n- 研究要点：Sports Mole 模型主队 38.6% / 客队 35.8% / 平 25.6%，市场报价 home ~0.41、away ~0.32、draw ~0.25，方向一致；双方伤停对称（热刺缺 Maddison/Kulusevski/Simons，纽卡缺 Burn/Joelinton），置信度按契约压至 medium（非 high）\n- 重跑同一 daily-run 命令后返回 `session_action=stop`，`session_reason=budget_deferred`，仍处 `research_t24/finalize 未覆盖` 状态\n\n**最终决策**：无交易（本轮未走完阶梯，未产生 approve_trade / no_trade 判定）\n**纸盘订单号**：无\n\n**遗留**：m018 研究文件已落盘但 finalize_t24 尚未覆盖其 digest，下一次 tick 或 base run 应可直接续跑；开球仅剩约 1 小时，可能错过该候选交易窗口。建议人工确认是否需要干预。"
+  },
+  {
+   "id": "1543274793569357896",
+   "timestamp": "2026-08-29T15:03:03.446Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:00（北京时间）\n\n**认领候选**：m018 — Tottenham Hotspur vs Newcastle United（EPL，market 3621992，开赛 08-30 00:30 北京时间）\n\n**过程**：\n- 首次 daily-run 返回 `required_action=research_t24`（Issue #54 R3 追补分支）：该候选 T-24 研究缺失\n- 已完成 T-24 追补研究并写入 `runs/20260828T144244Z/research/m018.json`：\n  - 排名 home > away > draw，confidence=medium，与市场对齐（home ~0.42 / draw ~0.26 / away ~0.33）\n  - 伤停复核（missing-signals 必查项已刷新）：热刺缺 Xavi Simons（ACL）、Kulusevski、Odobert、Kudus、Maddison，Sarr 存疑；纽卡缺 Burn、Joelinton、Livramento、Osula 存疑；Tonali 确认首发战旧主，Van de Ven/Porro/Udogie 复出\n  - 反面案例：纽卡近两次客战热刺球场均 2-1 取胜；tipster 普遍指向平局/BTTS/大 2.5\n- 重跑同一命令后，engine 仍返回 `required_action=research_t24`、`stage=awaiting_t2_window`，且 **`session_action=stop`（session_reason=budget_deferred，tick 预算耗尽）**\n\n**最终决策**：未到达 preflight/approve_trade，无纸盘订单。按契约 stop 信号立即结束本次 session，不再调用 t2-dispatch。\n\n**人工提醒**：m018 的 T-2 阶梯未走完（finalize_t24 未推进到 research_t2），建议人工复查 `scan-progress` 与 research/m018.json 的 digest 覆盖情况；距开赛仅约 1.5 小时，如需交易请人工介入。"
+  },
+  {
+   "id": "1540737768408227921",
+   "timestamp": "2026-08-22T15:01:49.512Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-22 23:00（北京时间）\n\n**认领候选**：m006 — Brentford vs Tottenham（EPL，开赛 2026-08-23 00:30 北京时间，市场 3435083）\n\n**研究完成**：T-2 source ladder 已完成并写入 research/m006.json（medium confidence，ranking: home > draw > away，与市场主胜 0.44/0.45 aligned）。\nT-2 复核要点：\n- 热刺官方发布会确认：范德文、波罗、萨尔缺阵，西米斯/奥多贝尔/库卢塞夫斯基长期伤停，库杜斯不太可能冒险首发；多名新援首秀磨合（Evening Standard 08-21）\n- 布伦特福德阵容齐整，仅范登贝尔赫/米拉姆博缺阵，桑加雷预计首发，季前 7-0 胜法兰克福（Squawka/Football365）\n- 反面证据：H2H 近 6 次布伦特福德不胜、热刺季前不败（TNT Sports/Goal）→ 压制 confidence 至 medium\n- 必查项刷新：missing-signals 登记表无 EPL 同场景未查条目，无遗漏信号命中\n\n**最终结果**：❌ blocker（非终态决策）\n- stage 到达 t2_finalized 后 finalize 阶段抛出 `CredentialInitializationError: operation failed`，伴随多条 Polymateway/CLOB SSL 错误（UNEXPECTED_EOF / handshake timeout）\n- required_action=investigate，session_action=stop → 本次 session 按契约立即结束，未再认领下一个\n- 无任何远程写操作发生，无订单提交\n\n**建议**：人工检查 Polymarket API 凭据初始化与网络连通性（SSL 错误疑似网络/代理不稳定），恢复后该候选租约到期可由下一 tick 重新认领。"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

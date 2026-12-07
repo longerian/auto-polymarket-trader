@@ -1,0 +1,74 @@
+{
+ "market_id": null,
+ "match": "NK Celje vs FC Red Bull Salzburg",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "NK Celje",
+   "player": "Sirvys",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- 伤停刷新：Salzburg 缺 Veratschnig/Omoregie/Aguilar，Konate 病情存疑（不动核心）；Celje Sirvys 复出、Kramer 可能回归",
+   "message_id": "1562878376224497717",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "NK Celje",
+   "player": "Kramer",
+   "type": "doubt",
+   "detail": "可能回归",
+   "quote": "- 伤停刷新：Salzburg 缺 Veratschnig/Omoregie/Aguilar，Konate 病情存疑（不动核心）；Celje Sirvys 复出、Kramer 可能回归",
+   "message_id": "1562878376224497717",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Red Bull Salzburg",
+   "player": "Veratschnig",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Salzburg 缺 Veratschnig/Omoregie/Aguilar，Konate 病情存疑（不动核心）；Celje Sirvys 复出、Kramer 可能回归",
+   "message_id": "1562878376224497717",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Red Bull Salzburg",
+   "player": "Omoregie",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Salzburg 缺 Veratschnig/Omoregie/Aguilar，Konate 病情存疑（不动核心）；Celje Sirvys 复出、Kramer 可能回归",
+   "message_id": "1562878376224497717",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Red Bull Salzburg",
+   "player": "Aguilar",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Salzburg 缺 Veratschnig/Omoregie/Aguilar，Konate 病情存疑（不动核心）；Celje Sirvys 复出、Kramer 可能回归",
+   "message_id": "1562878376224497717",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FC Red Bull Salzburg",
+   "player": "Konate",
+   "type": "doubt",
+   "detail": "病情存疑",
+   "quote": "- 伤停刷新：Salzburg 缺 Veratschnig/Omoregie/Aguilar，Konate 病情存疑（不动核心）；Celje Sirvys 复出、Kramer 可能回归",
+   "message_id": "1562878376224497717",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 3,
+  "home_doubt": 1,
+  "away_doubt": 1
+ },
+ "status": "ok"
+}

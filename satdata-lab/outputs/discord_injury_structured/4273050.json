@@ -1,0 +1,114 @@
+{
+ "market_id": "4273050",
+ "match": "Brighton & Hove Albion FC vs Arsenal FC",
+ "kickoff": "2026-09-19T14:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Mitoma",
+   "type": "injury",
+   "detail": "锋线大幅减员，缺阵",
+   "quote": "- Brighton 锋线大幅减员：Mitoma、Minteh（脚伤）、Ferguson、Tzimas、Hinshelwood、Wieffer 均缺阵；Vušković 确认可用",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Minteh",
+   "type": "injury",
+   "detail": "脚伤缺阵",
+   "quote": "- Brighton 锋线大幅减员：Mitoma、Minteh（脚伤）、Ferguson、Tzimas、Hinshelwood、Wieffer 均缺阵；Vušković 确认可用",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Ferguson",
+   "type": "injury",
+   "detail": "锋线大幅减员，缺阵",
+   "quote": "- Brighton 锋线大幅减员：Mitoma、Minteh（脚伤）、Ferguson、Tzimas、Hinshelwood、Wieffer 均缺阵；Vušković 确认可用",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Tzimas",
+   "type": "injury",
+   "detail": "锋线大幅减员，缺阵",
+   "quote": "- Brighton 锋线大幅减员：Mitoma、Minteh（脚伤）、Ferguson、Tzimas、Hinshelwood、Wieffer 均缺阵；Vušković 确认可用",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Hinshelwood",
+   "type": "injury",
+   "detail": "锋线大幅减员，缺阵",
+   "quote": "- Brighton 锋线大幅减员：Mitoma、Minteh（脚伤）、Ferguson、Tzimas、Hinshelwood、Wieffer 均缺阵；Vušković 确认可用",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Brighton & Hove Albion FC",
+   "player": "Wieffer",
+   "type": "injury",
+   "detail": "锋线大幅减员，缺阵",
+   "quote": "- Brighton 锋线大幅减员：Mitoma、Minteh（脚伤）、Ferguson、Tzimas、Hinshelwood、Wieffer 均缺阵；Vušković 确认可用",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Arsenal FC",
+   "player": "Saliba",
+   "type": "injury",
+   "detail": "背伤长期缺阵",
+   "quote": "- Arsenal 联赛 4 战全胜居榜首，周中杯赛轮换后主力回归（Raya/Rice/Calafiori）；Saliba 背伤长期缺阵，Timber/White/Mosquera 存疑",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Arsenal FC",
+   "player": "Timber",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Arsenal 联赛 4 战全胜居榜首，周中杯赛轮换后主力回归（Raya/Rice/Calafiori）；Saliba 背伤长期缺阵，Timber/White/Mosquera 存疑",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Arsenal FC",
+   "player": "White",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Arsenal 联赛 4 战全胜居榜首，周中杯赛轮换后主力回归（Raya/Rice/Calafiori）；Saliba 背伤长期缺阵，Timber/White/Mosquera 存疑",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Arsenal FC",
+   "player": "Mosquera",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Arsenal 联赛 4 战全胜居榜首，周中杯赛轮换后主力回归（Raya/Rice/Calafiori）；Saliba 背伤长期缺阵，Timber/White/Mosquera 存疑",
+   "message_id": "1550846918752739430",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 6,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 3
+ },
+ "status": "extracted"
+}

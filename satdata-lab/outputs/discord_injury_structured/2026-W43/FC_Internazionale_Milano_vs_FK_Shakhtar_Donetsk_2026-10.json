@@ -1,0 +1,64 @@
+{
+ "market_id": null,
+ "match": "FC Internazionale Milano vs FK Shakhtar Donetsk",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Lautaro Martínez",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 🔄 必查项刷新：伤停确认 Inter 缺 Lautaro Martínez、Pavard、Stones、Jones（国米仅此四人）；Shakhtar 仅 Marlon Santos 缺阵——T-24 后无新增恶化",
+   "message_id": "1562515975495094344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Pavard",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 🔄 必查项刷新：伤停确认 Inter 缺 Lautaro Martínez、Pavard、Stones、Jones（国米仅此四人）；Shakhtar 仅 Marlon Santos 缺阵——T-24 后无新增恶化",
+   "message_id": "1562515975495094344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Stones",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 🔄 必查项刷新：伤停确认 Inter 缺 Lautaro Martínez、Pavard、Stones、Jones（国米仅此四人）；Shakhtar 仅 Marlon Santos 缺阵——T-24 后无新增恶化",
+   "message_id": "1562515975495094344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Internazionale Milano",
+   "player": "Jones",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 🔄 必查项刷新：伤停确认 Inter 缺 Lautaro Martínez、Pavard、Stones、Jones（国米仅此四人）；Shakhtar 仅 Marlon Santos 缺阵——T-24 后无新增恶化",
+   "message_id": "1562515975495094344",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "FK Shakhtar Donetsk",
+   "player": "Marlon Santos",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 🔄 必查项刷新：伤停确认 Inter 缺 Lautaro Martínez、Pavard、Stones、Jones（国米仅此四人）；Shakhtar 仅 Marlon Santos 缺阵——T-24 后无新增恶化",
+   "message_id": "1562515975495094344",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

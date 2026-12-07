@@ -1,0 +1,84 @@
+{
+ "market_id": "4182978",
+ "match": "Club Atlético de Madrid vs CA Osasuna",
+ "kickoff": "2026-09-16T17:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Club Atlético de Madrid",
+   "player": "Sørloth",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Atlético：Sørloth、Pablo Barrios伤缺，Julián Álvarez 赛前存疑（最后一练定夺）；Koke 可用；无停赛。核心框架（Oblak/Hancko/Romero/Grimaldo/Llorente/Hjulmand/Baena/David）齐整，上轮 0-3 客胜皇家社会",
+   "message_id": "1549798312960593931",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Club Atlético de Madrid",
+   "player": "Pablo Barrios",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Atlético：Sørloth、Pablo Barrios伤缺，Julián Álvarez 赛前存疑（最后一练定夺）；Koke 可用；无停赛。核心框架（Oblak/Hancko/Romero/Grimaldo/Llorente/Hjulmand/Baena/David）齐整，上轮 0-3 客胜皇家社会",
+   "message_id": "1549798312960593931",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Club Atlético de Madrid",
+   "player": "Julián Álvarez",
+   "type": "doubt",
+   "detail": "赛前存疑（最后一练定夺）",
+   "quote": "- Atlético：Sørloth、Pablo Barrios伤缺，Julián Álvarez 赛前存疑（最后一练定夺）；Koke 可用；无停赛。核心框架（Oblak/Hancko/Romero/Grimaldo/Llorente/Hjulmand/Baena/David）齐整，上轮 0-3 客胜皇家社会",
+   "message_id": "1549798312960593931",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "CA Osasuna",
+   "player": "Moi Gómez",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Osasuna：Moi Gómez、Herrando、Aimar Oroz 伤缺、Rosier 存疑；近两场丢 7 球两连败，新帅 Ramis 仍在磨合；Budimir（4 球）定位球是唯一稳定威胁",
+   "message_id": "1549798312960593931",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "CA Osasuna",
+   "player": "Herrando",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Osasuna：Moi Gómez、Herrando、Aimar Oroz 伤缺、Rosier 存疑；近两场丢 7 球两连败，新帅 Ramis 仍在磨合；Budimir（4 球）定位球是唯一稳定威胁",
+   "message_id": "1549798312960593931",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "CA Osasuna",
+   "player": "Aimar Oroz",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- Osasuna：Moi Gómez、Herrando、Aimar Oroz 伤缺、Rosier 存疑；近两场丢 7 球两连败，新帅 Ramis 仍在磨合；Budimir（4 球）定位球是唯一稳定威胁",
+   "message_id": "1549798312960593931",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "CA Osasuna",
+   "player": "Rosier",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Osasuna：Moi Gómez、Herrando、Aimar Oroz 伤缺、Rosier 存疑；近两场丢 7 球两连败，新帅 Ramis 仍在磨合；Budimir（4 球）定位球是唯一稳定威胁",
+   "message_id": "1549798312960593931",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 3,
+  "home_doubt": 1,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

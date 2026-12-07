@@ -1,0 +1,482 @@
+{
+ "BV Borussia 09 Dortmund": {
+  "canonical_team_id": "dortmund",
+  "warehouse_name": "Dortmund",
+  "method": "manual"
+ },
+ "Hamburger SV": {
+  "canonical_team_id": "hamburg",
+  "warehouse_name": "Hamburg",
+  "method": "exact"
+ },
+ "Olympique Lyonnais": {
+  "canonical_team_id": "lyon",
+  "warehouse_name": "Lyon",
+  "method": "token_fuzzy"
+ },
+ "Le Havre AC": {
+  "canonical_team_id": "le-havre",
+  "warehouse_name": "Le Havre",
+  "method": "exact"
+ },
+ "Juventus FC": {
+  "canonical_team_id": "juventus",
+  "warehouse_name": "Juventus",
+  "method": "exact"
+ },
+ "Parma Calcio 1913": {
+  "canonical_team_id": "parma",
+  "warehouse_name": "Parma",
+  "method": "exact"
+ },
+ "Real Madrid CF": {
+  "canonical_team_id": "real-madrid",
+  "warehouse_name": "Real Madrid",
+  "method": "exact"
+ },
+ "Málaga CF": {
+  "canonical_team_id": "malaga",
+  "warehouse_name": "Malaga",
+  "method": "exact"
+ },
+ "Stade Rennais FC 1901": {
+  "canonical_team_id": "rennes",
+  "warehouse_name": "Rennes",
+  "method": "manual"
+ },
+ "Le Mans FC": {
+  "canonical_team_id": "le-mans",
+  "warehouse_name": "Le Mans",
+  "method": "exact"
+ },
+ "FC Augsburg": {
+  "canonical_team_id": "augsburg",
+  "warehouse_name": "Augsburg",
+  "method": "exact"
+ },
+ "FC Schalke 04": {
+  "canonical_team_id": "schalke-04",
+  "warehouse_name": "Schalke 04",
+  "method": "exact"
+ },
+ "Manchester United FC": {
+  "canonical_team_id": "man-united",
+  "warehouse_name": "Man United",
+  "method": "manual"
+ },
+ "Ipswich Town FC": {
+  "canonical_team_id": "ipswich",
+  "warehouse_name": "Ipswich",
+  "method": "exact"
+ },
+ "Cagliari Calcio": {
+  "canonical_team_id": "cagliari",
+  "warehouse_name": "Cagliari",
+  "method": "exact"
+ },
+ "FC Internazionale Milano": {
+  "canonical_team_id": "inter",
+  "warehouse_name": "Inter",
+  "method": "manual"
+ },
+ "SS Lazio": {
+  "canonical_team_id": "lazio",
+  "warehouse_name": "Lazio",
+  "method": "exact"
+ },
+ "Genoa CFC": {
+  "canonical_team_id": "genoa",
+  "warehouse_name": "Genoa",
+  "method": "token_fuzzy"
+ },
+ "ACF Fiorentina": {
+  "canonical_team_id": "fiorentina",
+  "warehouse_name": "Fiorentina",
+  "method": "token_fuzzy"
+ },
+ "Frosinone Calcio": {
+  "canonical_team_id": "frosinone",
+  "warehouse_name": "Frosinone",
+  "method": "exact"
+ },
+ "Real Sociedad de Fútbol": {
+  "canonical_team_id": "sociedad",
+  "warehouse_name": "Sociedad",
+  "method": "token_fuzzy"
+ },
+ "RCD Espanyol de Barcelona": {
+  "canonical_team_id": "espanol",
+  "warehouse_name": "Espanol",
+  "method": "manual"
+ },
+ "AJ Auxerre": {
+  "canonical_team_id": "auxerre",
+  "warehouse_name": "Auxerre",
+  "method": "exact"
+ },
+ "Angers SCO": {
+  "canonical_team_id": "angers",
+  "warehouse_name": "Angers",
+  "method": "exact"
+ },
+ "FC Lorient": {
+  "canonical_team_id": "lorient",
+  "warehouse_name": "Lorient",
+  "method": "exact"
+ },
+ "ES Troyes AC": {
+  "canonical_team_id": "troyes",
+  "warehouse_name": "Troyes",
+  "method": "token_fuzzy"
+ },
+ "Real Racing Club": {
+  "canonical_team_id": "santander",
+  "warehouse_name": "Santander",
+  "method": "manual"
+ },
+ "Villarreal CF": {
+  "canonical_team_id": "villarreal",
+  "warehouse_name": "Villarreal",
+  "method": "exact"
+ },
+ "Levante UD": {
+  "canonical_team_id": "levante",
+  "warehouse_name": "Levante",
+  "method": "exact"
+ },
+ "Club Atlético de Madrid": {
+  "canonical_team_id": "ath-madrid",
+  "warehouse_name": "Ath Madrid",
+  "method": "token_fuzzy"
+ },
+ "Olympique de Marseille": {
+  "canonical_team_id": "marseille",
+  "warehouse_name": "Marseille",
+  "method": "token_fuzzy"
+ },
+ "RC Strasbourg Alsace": {
+  "canonical_team_id": "strasbourg",
+  "warehouse_name": "Strasbourg",
+  "method": "manual"
+ },
+ "Arsenal FC": {
+  "canonical_team_id": "arsenal",
+  "warehouse_name": "Arsenal",
+  "method": "exact"
+ },
+ "Coventry City FC": {
+  "canonical_team_id": "coventry",
+  "warehouse_name": "Coventry",
+  "method": "exact"
+ },
+ "Real Betis Balompié": {
+  "canonical_team_id": "betis",
+  "warehouse_name": "Betis",
+  "method": "token_fuzzy"
+ },
+ "Hull City AFC": {
+  "canonical_team_id": "hull",
+  "warehouse_name": "Hull",
+  "method": "exact"
+ },
+ "AC Monza": {
+  "canonical_team_id": "monza",
+  "warehouse_name": "Monza",
+  "method": "exact"
+ },
+ "Manchester City FC": {
+  "canonical_team_id": "man-city",
+  "warehouse_name": "Man City",
+  "method": "manual"
+ },
+ "AFC Bournemouth": {
+  "canonical_team_id": "bournemouth",
+  "warehouse_name": "Bournemouth",
+  "method": "exact"
+ },
+ "Paris Saint-Germain FC": {
+  "canonical_team_id": "paris-sg",
+  "warehouse_name": "Paris SG",
+  "method": "manual"
+ },
+ "Atalanta BC": {
+  "canonical_team_id": "atalanta",
+  "warehouse_name": "Atalanta",
+  "method": "exact"
+ },
+ "US Sassuolo Calcio": {
+  "canonical_team_id": "sassuolo",
+  "warehouse_name": "Sassuolo",
+  "method": "exact"
+ },
+ "Elche CF": {
+  "canonical_team_id": "elche",
+  "warehouse_name": "Elche",
+  "method": "exact"
+ },
+ "FC Barcelona": {
+  "canonical_team_id": "barcelona",
+  "warehouse_name": "Barcelona",
+  "method": "exact"
+ },
+ "Athletic Club": {
+  "canonical_team_id": "ath-bilbao",
+  "warehouse_name": "Ath Bilbao",
+  "method": "manual"
+ },
+ "Sevilla FC": {
+  "canonical_team_id": "sevilla",
+  "warehouse_name": "Sevilla",
+  "method": "exact"
+ },
+ "Racing Club de Lens": {
+  "canonical_team_id": "lens",
+  "warehouse_name": "Lens",
+  "method": "token_fuzzy"
+ },
+ "Udinese Calcio": {
+  "canonical_team_id": "udinese",
+  "warehouse_name": "Udinese",
+  "method": "exact"
+ },
+ "Como 1907": {
+  "canonical_team_id": "como",
+  "warehouse_name": "Como",
+  "method": "exact"
+ },
+ "SSC Napoli": {
+  "canonical_team_id": "napoli",
+  "warehouse_name": "Napoli",
+  "method": "token_fuzzy"
+ },
+ "Lille OSC": {
+  "canonical_team_id": "lille",
+  "warehouse_name": "Lille",
+  "method": "token_fuzzy"
+ },
+ "AS Roma": {
+  "canonical_team_id": "roma",
+  "warehouse_name": "Roma",
+  "method": "exact"
+ },
+ "Fulham FC": {
+  "canonical_team_id": "fulham",
+  "warehouse_name": "Fulham",
+  "method": "exact"
+ },
+ "Chelsea FC": {
+  "canonical_team_id": "chelsea",
+  "warehouse_name": "Chelsea",
+  "method": "exact"
+ },
+ "Newcastle United FC": {
+  "canonical_team_id": "newcastle",
+  "warehouse_name": "Newcastle",
+  "method": "exact"
+ },
+ "Liverpool FC": {
+  "canonical_team_id": "liverpool",
+  "warehouse_name": "Liverpool",
+  "method": "exact"
+ },
+ "Venezia FC": {
+  "canonical_team_id": "venezia",
+  "warehouse_name": "Venezia",
+  "method": "exact"
+ },
+ "US Lecce": {
+  "canonical_team_id": "lecce",
+  "warehouse_name": "Lecce",
+  "method": "exact"
+ },
+ "Getafe CF": {
+  "canonical_team_id": "getafe",
+  "warehouse_name": "Getafe",
+  "method": "exact"
+ },
+ "Torino FC": {
+  "canonical_team_id": "torino",
+  "warehouse_name": "Torino",
+  "method": "exact"
+ },
+ "AC Milan": {
+  "canonical_team_id": "milan",
+  "warehouse_name": "Milan",
+  "method": "manual"
+ },
+ "FC Bayern München": {
+  "canonical_team_id": "bayern-munich",
+  "warehouse_name": "Bayern Munich",
+  "method": "token_fuzzy"
+ },
+ "VfB Stuttgart": {
+  "canonical_team_id": "stuttgart",
+  "warehouse_name": "Stuttgart",
+  "method": "exact"
+ },
+ "Nottingham Forest FC": {
+  "canonical_team_id": "nott-m-forest",
+  "warehouse_name": "Nott'm Forest",
+  "method": "token_fuzzy"
+ },
+ "RB Leipzig": {
+  "canonical_team_id": "rb-leipzig",
+  "warehouse_name": "RB Leipzig",
+  "method": "exact"
+ },
+ "Borussia Mönchengladbach": {
+  "canonical_team_id": "m-gladbach",
+  "warehouse_name": "M'gladbach",
+  "method": "manual"
+ },
+ "SV 07 Elversberg": {
+  "canonical_team_id": "elversberg",
+  "warehouse_name": "Elversberg",
+  "method": "exact"
+ },
+ "Bayer 04 Leverkusen": {
+  "canonical_team_id": "leverkusen",
+  "warehouse_name": "Leverkusen",
+  "method": "token_fuzzy"
+ },
+ "Brighton & Hove Albion FC": {
+  "canonical_team_id": "brighton",
+  "warehouse_name": "Brighton",
+  "method": "manual"
+ },
+ "CA Osasuna": {
+  "canonical_team_id": "osasuna",
+  "warehouse_name": "Osasuna",
+  "method": "token_fuzzy"
+ },
+ "Bologna FC 1909": {
+  "canonical_team_id": "bologna",
+  "warehouse_name": "Bologna",
+  "method": "exact"
+ },
+ "Aston Villa FC": {
+  "canonical_team_id": "aston-villa",
+  "warehouse_name": "Aston Villa",
+  "method": "exact"
+ },
+ "Rayo Vallecano de Madrid": {
+  "canonical_team_id": "vallecano",
+  "warehouse_name": "Vallecano",
+  "method": "manual"
+ },
+ "SC Freiburg": {
+  "canonical_team_id": "freiburg",
+  "warehouse_name": "Freiburg",
+  "method": "exact"
+ },
+ "SV Werder Bremen": {
+  "canonical_team_id": "werder-bremen",
+  "warehouse_name": "Werder Bremen",
+  "method": "exact"
+ },
+ "Toulouse FC": {
+  "canonical_team_id": "toulouse",
+  "warehouse_name": "Toulouse",
+  "method": "exact"
+ },
+ "RC Celta de Vigo": {
+  "canonical_team_id": "celta",
+  "warehouse_name": "Celta",
+  "method": "manual"
+ },
+ "1. FC Köln": {
+  "canonical_team_id": "fc-koln",
+  "warehouse_name": "FC Koln",
+  "method": "exact"
+ },
+ "AS Monaco FC": {
+  "canonical_team_id": "monaco",
+  "warehouse_name": "Monaco",
+  "method": "exact"
+ },
+ "1. FC Union Berlin": {
+  "canonical_team_id": "union-berlin",
+  "warehouse_name": "Union Berlin",
+  "method": "exact"
+ },
+ "Brentford FC": {
+  "canonical_team_id": "brentford",
+  "warehouse_name": "Brentford",
+  "method": "exact"
+ },
+ "Sunderland AFC": {
+  "canonical_team_id": "sunderland",
+  "warehouse_name": "Sunderland",
+  "method": "exact"
+ },
+ "RC Deportivo A Coruña": {
+  "canonical_team_id": "la-coruna",
+  "warehouse_name": "La Coruna",
+  "method": "manual"
+ },
+ "SC Paderborn 07": {
+  "canonical_team_id": "paderborn",
+  "warehouse_name": "Paderborn",
+  "method": "exact"
+ },
+ "Leeds United FC": {
+  "canonical_team_id": "leeds",
+  "warehouse_name": "Leeds",
+  "method": "exact"
+ },
+ "OGC Nice": {
+  "canonical_team_id": "nice",
+  "warehouse_name": "Nice",
+  "method": "token_fuzzy"
+ },
+ "Everton FC": {
+  "canonical_team_id": "everton",
+  "warehouse_name": "Everton",
+  "method": "exact"
+ },
+ "Valencia CF": {
+  "canonical_team_id": "valencia",
+  "warehouse_name": "Valencia",
+  "method": "exact"
+ },
+ "Eintracht Frankfurt": {
+  "canonical_team_id": "ein-frankfurt",
+  "warehouse_name": "Ein Frankfurt",
+  "method": "exact"
+ },
+ "Paris FC": {
+  "canonical_team_id": "paris-fc",
+  "warehouse_name": "Paris FC",
+  "method": "exact"
+ },
+ "Deportivo Alavés": {
+  "canonical_team_id": "alaves",
+  "warehouse_name": "Alaves",
+  "method": "token_fuzzy"
+ },
+ "1. FSV Mainz 05": {
+  "canonical_team_id": "mainz",
+  "warehouse_name": "Mainz",
+  "method": "token_fuzzy"
+ },
+ "Crystal Palace FC": {
+  "canonical_team_id": "crystal-palace",
+  "warehouse_name": "Crystal Palace",
+  "method": "exact"
+ },
+ "Stade Brestois 29": {
+  "canonical_team_id": "brest",
+  "warehouse_name": "Brest",
+  "method": "token_fuzzy"
+ },
+ "Tottenham Hotspur FC": {
+  "canonical_team_id": "tottenham",
+  "warehouse_name": "Tottenham",
+  "method": "token_fuzzy"
+ },
+ "TSG 1899 Hoffenheim": {
+  "canonical_team_id": "hoffenheim",
+  "warehouse_name": "Hoffenheim",
+  "method": "token_fuzzy"
+ }
+}

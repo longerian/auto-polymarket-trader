@@ -1,0 +1,27 @@
+{
+ "market_id": "5015068",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.21,
+  "away": 0.16
+ },
+ "confidence": "medium",
+ "evidence": "Real Madrid have a clear edge via Elo (+105 including home advantage), stronger season table and goal difference, far better recent form, and a dominant recent H2H record (4W 1D in last 5). Villarreal\u2019s away form is mixed and defensively leaky, so a home win is most likely, with a modest chance of a draw or away upset.\n\n{\"home\": 0.63, \"draw\": 0.21, \"away\": 0.16}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1670,
+  "completion_tokens": 12219,
+  "total_tokens": 13889,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 12114
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1670
+ },
+ "elapsed_s": 163.1
+}

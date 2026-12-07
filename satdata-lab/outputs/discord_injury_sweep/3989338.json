@@ -1,0 +1,28 @@
+{
+ "market_id": "3989338",
+ "match": "Sunderland AFC vs Arsenal FC",
+ "kickoff": "2026-09-12T19:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1545770622385262642",
+   "timestamp": "2026-09-05T12:20:35.406Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 20:20（北京时间）\n\n**认领候选**：m007 — Brentford FC vs Sunderland AFC（EPL，开球 22:00 北京时间，market 3791978）\nrun_id：`t2-2143604889dbc70a533b0fd3`\n\n**最终决策**：approve_trade ✅ → 但自动执行失败（PublicDataUnavailable），**未提交任何订单** ❌\n\n**T-2 复核要点**（研究快照 12:21Z，5 条证据 / 4 个独立源，含官方一手源）：\n- Brentford 官方发布会（Andrews）：Jensen/Dasilva/van den Berg/Milambo 缺阵，但核心框架健康、无新增伤病；3-0 胜热刺首发保持可用\n- Sports Mole：Sunderland 自 1987 年以来客战 Brentford 不胜；客队仅缺 Diarra（大腿），Adingra（脚踝）确认缺阵\n- Sunderland Echo + WhoScored：桑德兰上赛季客场仅 5/19 胜，本季首客已负；主队 4 分 + 杯赛 6-0 状态火热\n- 天气（Met Office/BBC）：伦敦周六干燥微风，无物质影响\n- missing-signals 登记表无 EPL 命中条目，无未覆盖必查项\n- 结论：home > draw > away，medium confidence（主队中场伤病堆积 + 客队低位韧性限制置信度），与市场 0.56/0.24/0.18 对齐\n\n**执行失败详情**：审批快照已生成（BUY home YES @ 0.57，target 13.07，max loss 7.61，conservative/bounded-loss，快照 13:59Z 过期），但 `daily-auto-execute` 在 geoblock 预检阶段遭遇 `PublicDataUnavailable`（polymarket.com/api/geoblock SSL 连接错误，本 tick 内第二次 SSL 异常）→ 按契约停止，无远程写入"
+  },
+  {
+   "id": "1543576770295365745",
+   "timestamp": "2026-08-30T11:03:00.308Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 19:10（北京时间）\n\n**认领候选**：m031 — Sunderland AFC vs Fulham FC（EPL，光明球场，北京时间 21:00 开球），market 3653997，run_id `t2-70b64b6b4da84ba1e97ecf7a`\n\n**最终决策**：本轮完成 T-2 研究写入并进入 `wait_t2` 状态（session_reason: terminal_completed，session_action: stop）。未产生 approve_trade 快照，**无下单、无纸盘订单号**。策略规划（strategy-plan）已生成，等待后续 tick 推进。\n\n**T-2 复核要点**：\n- Fulham 队长 Cairney 膝伤缺阵至 9 月；主力中卫 De Fougerolles 周中杯赛伤退、赛前存疑（BBC/官方发布会确认）\n- Sunderland 主力框架完整，Mukiele 伤愈有望首发；新援 Methalie 停赛缺阵影响有限（SAFC 官方 + Sports Mole）\n- 排名 home > away > draw，confidence: medium，与市场定价 aligned（home ≈0.40 / away ≈0.32 / draw ≈0.30）\n- 反向案例：上次交锋 Fulham 客场 3-1 获胜；新援 Garcia 连续两场进球，周中杯赛 3-0 大胜\n- missing-signals 登记表无 EPL 场景命中；伤停/首发信号已按契约全部重新检索刷新，非沿用 T-24 结论\n- 天气：小雨转多云 18-22°C，无材料性影响\n\n**无 missed，无需人工补查。** 本 session 结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548382590719893678",
+   "timestamp": "2026-09-12T17:19:37.185Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 01:30（北京时间）\n\n**认领候选**：m023 — Sunderland AFC vs Arsenal FC（英超，光明球场，北京时间 09-13 03:00 开球）\n\n**最终决策**：approve_trade → 已自动执行（纸盘）\n- 订单号：`paper-daily-20260911T000548Z-m023-t2-5e80c583571d-1_1_1-conservative-1789233559`（PAPER）\n- 方向：BUY away（阿森纳胜）0.62 × 12.05 股，最大损失 $7.61（限额内，gates 全过）\n\n**T-2 复核要点**（排名 away > draw > home，medium 置信，与市场一致）：\n- Arteta 周五发布会确认无新增伤病，White 无碍，唯一缺阵 Saliba（背伤长期）\n- 桑德兰减员：Habib Diarra（大腿，6-8 周）+ Mundle（膝）缺阵，中场创造力受损，场均仅 1 球\n- Timber/Mosquera 赛前体测存疑但非首发刚需（Konsa 搭 Gabriel）\n- 天气：多云，无不利影响\n- 反面案例：桑德兰为本季唯一主场不败队，上赛季同场地 93 分钟绝平阿森纳 2-2；Saliba 缺阵下平局尾部风险真实 → 置信度压至 medium\n- missing-signals 登记表无 EPL 同场景未查条目，无遗漏必查项"
+  }
+ ],
+ "status": "hit"
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3791978",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.24,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "Brentford have a meaningful Elo edge and home advantage, are unbeaten at home recently, and outshot Tottenham/Leeds heavily. Sunderland have been more inconsistent away and lost to Ipswich, though they can score. A home win is most likely, with a solid draw chance given Brentford\u2019s many recent draws.\n\n{\"home\": 0.58, \"draw\": 0.24, \"away\": 0.18}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1583,
+  "completion_tokens": 4748,
+  "total_tokens": 6331,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4655
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1583
+ },
+ "elapsed_s": 51.0
+}

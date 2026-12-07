@@ -1,0 +1,13 @@
+{
+ "market_id": "7398269",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:3f66f66b-6bd2-4c00-bf2c-150bad670ed8:message-tool:ANLvGjp-vcGZtO84k1tUrChE:call_c4a816f11ff7493182178e82:0",
+   "timestamp": "2026-12-05T15:38:41.086Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 23:30（北京时间）\n\n**认领候选**：m016（market 7398269，workflow wf-20261204T000052Z-a04cf678c6d1，T-2 窗口 23:30，run_id t2-77a4e6f55a258edc17b08e10）\n\n**最终决策**：未到终态 —— budget_deferred（tick 预算耗尽，候选被持久化重排队，租约已释放）\n\n**过程**：\n- 首次 daily-run 返回 required_action=research_t24（T-24 研究缺失，被 base batch 有界延迟）\n- 按 R3 追补分支运行 k3-dispatch 单候选生产者：m016 的 T-24 研究完成（kimi/kimi-for-coding，completed_valid，原子 promote 成功）；期间 spawn-bridge 确定性 drain 全程 0 pending\n- 重跑 daily-run：finalize_t24 已覆盖 digest，进入 T-2 阶梯（required_action=research_t2）\n- 复跑时输出 session_action=stop / session_reason=budget_deferred：本 tick 预算（约 900s）已被 T-24 追补消耗殆尽，durable 重排队，**不要重跑任何命令**\n\n**T-2 复核要点**：尚未开始（阶梯停在 research_t2 之前），下一个 15 分钟 dispatcher tick 会从持久化研究检查点恢复并继续 T-2 阶梯。\n\n**纸盘订单**：无（未产生 approve_trade snapshot，未执行任何远程写）"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "market_id": null,
+ "match": "Juventus FC vs Stade Rennais FC 1901",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "Stade Rennais FC 1901",
+   "player": "Lepaul",
+   "type": "injury",
+   "detail": "踝伤确认缺阵",
+   "quote": "- Rennes 主力中锋 Lepaul 踝伤确认缺阵（GFFN，开球前 ~9h），Haise 预计变阵三中卫",
+   "message_id": "1562863210858545224",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

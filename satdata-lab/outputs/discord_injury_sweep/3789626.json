@@ -1,0 +1,40 @@
+{
+ "market_id": "3789626",
+ "match": "FC Internazionale Milano vs SSC Napoli",
+ "kickoff": "2026-09-05T16:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543674763602296852",
+   "timestamp": "2026-08-30T17:32:23.733Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 01:38（北京时间）\n\n**认领候选**：m008 — Cagliari vs Inter（Serie A 第2轮，开球 02:45 北京时间，run_id t2-97ac3fd15b868609cf2a6d92）\n\n**最终决策**：approve_trade ✅ → 已通过 daily-auto-execute 自动下纸盘订单\n- 策略：football_1x2_bounded_loss (conservative)，BUY away (Inter 胜) @ 0.69，size 10.86\n- 最大损失 $7.61（风险预算内），命中盈利约 $3.25\n- 🧾 纸盘订单号：`paper-daily-20260829T000519Z-m008-t2-d51f45983779-1_1_1-conservative-1788111103`（remote_status=PAPER，policy eligible，全部 gates 通过）\n\n**T-2 复核要点**：\n- 🔴 晚间新信号：Cagliari 官方名单确认主力中卫 **Yerry Mina 因伤缺席**（fcinter1908，30日15:00 当地），叠加 Idrissi（ACL）、Trepy 长期缺阵；双方无停赛\n- ✅ Inter 阵容齐整：Mkhitaryan 解禁复出，Thuram/Curtis Jones 恢复合练，仅 Spence 体能不足；Lautaro 对 Cagliari 12 场 12 球\n- 📈 形态：Inter 联赛 11 场不败、首轮 4-1，H2H 38 场 25 胜且上赛季双杀；forebet 模型 83% 客胜\n- 🌤️ 天气：卡利亚里晴、约 29-30°C、微风无雨，无实质影响\n- 📋 missing-signals 登记：无 Serie A/意甲场景命中，轮换/首发信号已按契约用当日名单+预览刷新\n- 置信度 high，与市场（away 0.68）一致；研究 JSON 已写入并通过 finalize"
+  },
+  {
+   "id": "1538327599988605030",
+   "timestamp": "2026-08-15T23:24:40.582Z",
+   "pit_class": "t24",
+   "content": "durable 行 `t2-a5a675811624d1bcd4e47232` 已 `completed`（成功终态，候选 NO_TRADE）。会话剩余预算约 4 分钟，不足以完成下一个候选的完整研究循环，按契约不再调用 t2-dispatch，留给下一个 15 分钟 tick。本次有 claimed 动作，发出报告：\n\n# ⏱️ T-2 Dispatcher | 2026-08-16 07:17（北京时间）\n\n**认领候选**：m014 — Nashville SC vs. Inter Miami CF（market 3304346，MLS，kickoff 08:30 北京时间）｜run `t2-a5a675811624d1bcd4e47232`\n\n**最终决策**：NO_TRADE（候选终态，durable 行 completed，第 1 次 claim 顺利完成）\n- 触发门控：bounded-loss 市场强度门槛 — 领先者不够果断：top=0.3831（主胜中间价），与客胜差距仅 0.0199，未达阈值\n- 无纸盘订单（未产生 approve_trade snapshot，全程零远程写）\n\n**T-2 复核要点**（研究已完成并入库 `research/m014.json`，medium confidence，市场一致性 aligned，排名 home > away > draw）：\n- 🏥 官方 MLS Matchday 20 伤病报告：迈阿密 4 人缺阵（Berterame 脑震荡协议、Micael 脚踝、Silvetti 肩伤、S. Morales 四头肌）vs 纳什维尔 2 人缺阵\n- ⚽ Messi 未列入伤病名单，最新预测首发，但主帅 Hoyos 赛前拒绝确认（父亲去世后由其自主决定出场节奏）；Suárez 解禁回归，携 MLS 5 连杀\n- 🏰 基本面：纳什维尔 Shield 榜首、联盟最少失球（14 球/8 零封）、主场唯一不败（9 战 8 胜）；迈阿密联盟最佳客场（8 胜、客场对东部全胜、45 球最多）但连败两场杯赛\n- 🌤️ NWS 点预报：开球时段晴朗 ~76°F、降水概率 1%，无实质天气影响\n- 市场定价接近均势（0.385/0.255/0.365），证据净边际优势不足以通过确定性门控 → 正确放弃"
+  },
+  {
+   "id": "1537977830254583839",
+   "timestamp": "2026-08-15T00:14:48.979Z",
+   "pit_class": "t24",
+   "content": "4. **奥兰多城 vs 辛辛那提 Orlando vs Cincinnati**（MLS）07:30 → 主胜 0.44 ｜ T-2: 21:30Z\n5. **休斯顿迪纳摩 vs 洛杉矶银河 Houston vs Galaxy**（MLS）08:30 → 主胜 0.55 ｜ T-2: 22:30Z\n6. **纳什维尔SC vs 迈阿密国际 Nashville vs Inter Miami**（MLS）08:30 → 主胜 0.39 ｜ T-2: 22:30Z ⭐\n7. **蒙特雷 vs 华雷斯 Monterrey vs Juárez**（墨超）09:10 → 主胜 0.64 ｜ T-2: 23:10Z\n8. **科罗拉多急流 vs 堪萨斯城竞技 Colorado vs Sporting KC**（MLS）09:30 → 主胜 0.66 ｜ T-2: 23:30Z\n9. **洛杉矶FC vs 圣地亚哥FC LAFC vs San Diego**（MLS）10:30 → 主胜 0.61 ｜ T-2: 8/16 00:30Z\n10. **圣何塞地震 vs 圣路易斯城 San Jose vs St. Louis**（MLS）10:30 → 主胜 0.45 ｜ T-2: 8/16 00:30Z\n\n⭐ 重点场：纳什维尔 vs 迈阿密（medium 置信）——迈阿密 Leagues Cup 出局 + 梅西丧父复出双重利空，纳什维尔领跑 MLS 主场作战，多源独立支持（ESPN/官网/NYP）\n⚠️ max_orders_per_day=3：T-2 执行按差距排序优先 m016(0.66)/m015(0.64)/m006(0.64)\n\n### 🚫 NO TRADE 比赛（13 场）\n- **K联赛熔断 3 场**（至 8/20）：富川 vs 全北、仁川联 vs 金泉尚武、蔚山 vs 江原\n- **价格超上限 2 场**：圣保罗 vs 科里蒂巴（0.58）、皇家盐湖城 vs 明尼苏达联（0.56）\n- **差距/概率不足 3 场**：阿拉维斯 vs 赫塔菲（gap 0.06）、弗鲁米嫩塞 vs 帕尔梅拉斯（gap 0.02）、塞维利亚 vs 巴列卡诺（0.41）\n- **研究与市场领向冲突 3 场**：亚特兰大联 vs 纽约红牛、多伦多FC vs 新英格兰革命、阿特拉斯 vs 老虎大学\n- **证据单源 1 场**：蒙特利尔 vs 华盛顿联（conflict + 仅 1 个独立来源）"
+  },
+  {
+   "id": "1536744532933087262",
+   "timestamp": "2026-08-11T14:34:07.984Z",
+   "pit_class": "t24",
+   "content": "|------|-------------|-------------------|------|\n| Yes 价格 | ~$0.59 | $0.585 | ✅ 微跌0.5分，无重大变化 |\n| 24h成交量 | — | $44,391 | 流动性充足 |\n| 波杜基林特伤停 | Fet膝伤、Evjen膝伤 | 相同 | ✅ 一致 |\n| Høgh转会 | 已知 | 已转会凯尔特人 | ✅ T-24已知 |\n| 圣吉卢瓦伤停 | — | Lapoussin踝伤轻度疑问，预计可上场 | ✅ 无重大新增 |\n| 主场战绩 | Aspmyra 12场11胜 | 同 | ✅ 一致 |\n| 圣吉卢瓦状态 | 比甲5-1胜Westerlo | 同 | ✅ 一致 |\n\n## 🔍 T-2 研究结论\n\n**无重大变化，维持 T-24 判断。**\n\n- ✅ 波杜基林特主场优势巨大（人造草皮 + 主场氛围 + 上赛季欧冠主场连克Sporting/Inter/Man City）\n- ✅ 伤停情况稳定，无新增重大伤病\n- ✅ 市场价格稳定（0.585 vs 0.59），无异常波动\n- ⚠️ 风险：首回合3-3说明双方攻击力匹配，Florucz首回合2球状态火热"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545800017875312752",
+   "timestamp": "2026-09-05T14:17:23.837Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 22:23（北京时间）\n\n**认领候选**：m014 — FC Internazionale Milano vs SSC Napoli（Serie A，market 3789626，开球 09-06 00:00 北京时间，San Siro）\n\n**最终决策**：❌ no_trade（终态）— 策略复核后未通过交易门槛，无订单提交\n\n**T-2 复核要点**（research_t2 阶梯，source ladder：意语本地源优先）：\n- **伤停刷新**：Napoli 减员严重 — McTominay 因心律不齐接受心脏手术缺战数周（Football Italia/开赛日），Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 未就绪；Inter 方面 Spence 伤缺、Thuram 未达 100%，其余齐整\n- **首发**：Inter 3-5-2（Lautaro+Esposito 锋线，Zielinski 顶替 Sucic，Stones 可能首发）；Napoli 4-3-3，De Bruyne vs Vergara 争 McTominay 替代位（Gazzetta 开赛日 07:29 更新倾向 De Bruyne 首发）\n- **状态/数据**：Inter 两连胜、防守联赛顶级（被射正最少）；Napoli 上轮主场 1-2 负 Como，xG 进攻端倒数\n- **反面证据（no_trade 主因之一）**：对阵历史强烈倾向平局 — Napoli 近 5 次对 Inter 不败，Inter 近 3 个主场对 Napoli 全部战平，近 5 次交锋全部双方破门\n- **天气**：米兰晴，晚间约 25°C，无影响\n- **missing-signals 契约**：登记表无 Serie A 场景条目；轮换/伤停/首发必查项已按 T-2 契约重新检索刷新，未发现登记表覆盖的反转信号\n\n**排名**：home > draw > away（medium confidence，与市场 0.58/0.25/0.16 对齐，但平局历史风险抑制置信度）\n\n**纸盘订单**：无（no_trade 终态，session_action=stop）"
+  }
+ ],
+ "status": "hit"
+}

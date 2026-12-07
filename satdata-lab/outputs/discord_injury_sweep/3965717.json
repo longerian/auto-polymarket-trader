@@ -1,0 +1,21 @@
+{
+ "market_id": "3965717",
+ "match": "Stade Rennais FC 1901 vs Olympique de Marseille",
+ "kickoff": "2026-09-11T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1541145550559125692",
+   "timestamp": "2026-08-23T18:02:12.353Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 02:00（北京时间）\n\n**认领候选**：m010 — Paris Saint-Germain vs Stade Rennais（Ligue 1 揭幕战，开赛 08-24 02:45 北京时间，market 3474300）\n\n**最终决策**：approve_trade → auto-execute ✅ eligible\n\n**T-2 复核要点**：\n- **PSG**：仅 Nuno Mendes 停赛（超级杯红牌），L'Équipe 预测全主力首发（Safonov; Digne, Pacho, Marquinhos, Hakimi; Neves, Vitinha, Zaïre-Emery; Kvaratskhelia, Dembélé, Doué）；Barcola/Mbaye 转会谈判中缺席但非首发核心\n- **Rennes**：防线伤停严重 — 两中卫 Ait Boudlal/Jacquet 伤缺、Kamara 踝伤、Camara 停赛、门将 Lemaitre 伤缺；Frankowski/Cissé 存疑\n- **反面情形**：2026-02 上次交锋 Rennes 3-1 胜 PSG；PSG 揭幕战有慢热史 → 定为 medium confidence（官方首发开赛前 1h 才公布）\n- 排名 home > draw > away，与市场一致（home ask 0.66，ESPN 参考 -230 同向）\n\n**纸盘订单**：`paper-daily-20260823T000409Z-m010-t2-fa5e7c4c8d4e-1_1_1-conservative-1787508098`\nBUY home YES 11.37 份 @ 0.66（max loss $7.63，20% 风险预算，conservative 模式，status PAPER）\n\n注：场地信息存在源间冲突（psg.fr 官方页显示 Roazhon Park 为 Rennes 主场），不影响 home=PSG 胜结算语义，已记入 limitations。"
+  },
+  {
+   "id": "1541127916317052931",
+   "timestamp": "2026-08-23T16:52:08.022Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 00:55（北京时间）\n\n**认领候选**：m021 — PSG vs Stade Rennais（Ligue 1，开赛 08-24 02:45 北京时间，market 3474300）\n\n**本次进展**：\n- 完成 T-2 source ladder 研究，已写入 `research/m021.json`（PSG 官网 + The Athletic 伤停表 + Ouest-France/BeFoot 法语本地源 + GFFN 引 L'Équipe + RotoWire 赔率/天气）\n- 研究结论：ranking home > draw > away，**medium confidence**，与市场一致\n- 系统接收后返回 `wait_t2` / `session_action=stop`（terminal_completed）：本轮 session 到此为止，决策尚未出终态\n\n**T-2 复核要点**：\n- 场地反转确认：比赛在 Roazhon Park（LFP 因巴黎草坪高温损坏改址，PSG 官网确认），PSG 名义主场实际客场作战\n- PSG：Nuno Mendes 停赛，Barcola/Mbaye 转会存疑可能缺席；Neves 伤愈回归；阵容整体健康\n- Rennes 危机加深：主帅 Beye 被解雇（临时教练执教）、Ait Boudlal/Jacquet/Kamara 伤缺、Mahdi Camara 停赛、近期热身赛连败（布伦特福德×2、桑德兰）\n- 轮换/首发信号已刷新（missing-signals 登记表无 Ligue 1 命中项，无需注入必查）\n- 官方首发名单未公布（开赛前 1 小时发布），故维持 medium 而非 high\n\n**纸盘订单**：无（未到 approve_trade 阶段，下个 tick 窗口开启后继续）"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

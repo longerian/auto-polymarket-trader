@@ -1,0 +1,46 @@
+{
+ "market_id": "5065315",
+ "match": "Real Betis Balompié vs CA Osasuna",
+ "kickoff": "2026-10-11T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1557017319283232823",
+   "timestamp": "2026-10-06T13:10:56.900Z",
+   "pit_class": "t24",
+   "content": "# 📊 每日复盘 2026-10-06（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- 第 1-3 步：记忆读取、纸盘结算 dry-run（0 可结算；1 笔 4182985 第 21 天无 resolution）、归因复盘 ✅（空窗日无新样本）\n- 步骤 3a：k3 gate = hindsight-k3-on；spawn 2 场新市场（4323343/4323357，信封携带结算事实块 + 绝对 staging 路径 + schema 逐字段提示）\n  - **4323357 Depor-Betis**：staging ~10s 现身 → promote ✅ → 消费 ✅（research_gap，登记表 +1 行）\n  - **4323343 Atlético-Real**：120s 有界等待未现 staging → #341 bail-out（a1 timed_out）；**diagnose 发现迟到 staging → 单次确定性 promote ✅（a2 valid）→ 消费 ✅**（research_gap；登记行因「同 run 单次写入契约」顺延下次 run）\n  - 3 场 stale-staging（4319490/4319505/4319528）未重派（旧 staging 会卡 promote，需人工 discard）\n- 步骤 4：确定性管线 ✅（NO_DATA 空窗日，exit=0）；⚠️ 管线侧 checkpoint 镜像未同步本次迁移（见遗留观察）\n- 步骤 6/6a/6b：调优评估 ✅（无变更）/ evolution review ✅ / T-2 容量 ✅\n- **第 8 步备份 ✅（commit ffd32ae + push）**；**第 9 步调优落盘：空操作（无规则变更，无需写入）**；**第 9a 步二次同步 ✅（No changes，符合预期）**；**第 9b 步日报自检 ✅ OK（10347 bytes）**\n\n### 今日结算\n- 北京时间 2026-10-06 [00:00,24:00) 窗口：**0 条 strategy_results 新 resolved 行（命中 0）**——连续空窗（国际休赛窗）\n- 待结算遗留：paper 订单 market=4182985（9/15 建仓）第 21 天无 resolution，建议 gamma 直查\n\n### Canonical 累计"
+  },
+  {
+   "id": "1551239389915648043",
+   "timestamp": "2026-09-20T14:31:31.190Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 22:30（北京时间）\n\n**认领候选**：m015 — RC Deportivo A Coruña vs Real Betis Balompié（LaLiga J7，开球 09-21 00:30 北京时间）\n\n**最终决策**：❌ no_trade（终态，T-2 复核后策略判定不入场；无订单提交，纸盘订单号：无）\n\n**T-2 复核要点**：\n- **Betis 客强**：联赛第 3（15 分），客场 2胜1负；接近全员出征，仅 Ruibal（半月板）长期缺阵、Llorente 肌肉小伤存疑\n- **拉科遭病毒侵袭（临赛信号刷新）**：主帅 Hidalgo 赛前发布会确认队内多人病毒感染，Yeremay/Adama 未达最佳体能；叠加 Angeliño 红牌停赛、Noé Carrillo 伤缺（La Voz de Galicia / El Desmarque / ABC 多源交叉）\n- **市场对齐**：away 0.48 vs home/draw 各 0.25，研究排序 away > home > draw（medium confidence）与市场一致\n- **天气**：拉科鲁尼亚晴、约 25°C、无降水，无实质影响\n- **必查项闭环**：missing-signals 登记表无 LaLiga 同场景命中条目；轮换/伤停类临赛信号已按 T-24 → T-2 全量刷新\n\nsession_action=stop，本次 dispatcher session 结束。"
+  },
+  {
+   "id": "1550171208220286987",
+   "timestamp": "2026-09-17T15:46:56.828Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-17 23:46（北京时间）\n\n**认领候选**：m003 — Real Betis vs Getafe CF（LaLiga J6，开赛 09-18 01:00 北京时间）\n\n**最终决策**：✅ approve_trade → auto-execute 已通过全部 gates，提交**纸盘订单**（PAPER）\n\n- 订单号：`paper-daily-20260916T000325Z-m003-t2-a3cffde0e2df-1_1_1-conservative-1789660000`\n- 方向：BUY home（Betis 胜）@ 0.64，11.69 份，最大成本/损失 $7.62（风险预算内），命中盈利约 $4.07\n\n**T-2 复核要点**（missing-signals 契约已执行，登记表无同联赛命中，但轮换场景按契约刷新）：\n- **轮换信号刷新**：Pellegrini 一周三赛宣布轮换，但官方 24 人名单确认 Abde、Ceballos 在列，Isco 存疑；Betis 仅缺 Ruibal/Llorente → 未压低至低置信\n- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球\n- **近况**：Betis 12/15 分、近 5 场 4 胜；博彩隐含 ~57-60% 与市场 0.63/0.64 对齐\n- 结论 ranking：home > draw > away，**medium 置信**（轮换不确定性限制为非 high）\n\n**状态**：候选 m003 已到终态（terminal_completed），本 session 结束，不再继续认领。"
+  },
+  {
+   "id": "1549102751177375797",
+   "timestamp": "2026-09-14T17:01:16.818Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 01:00（北京时间）\n\n**认领候选**：m005 — Villarreal CF vs Real Betis（西甲 J5，开赛 09-15 03:00 北京时间，market 4053133）\n\n**最终决策**：终态 **no_trade**（策略门控裁决，未下单）\n\n**T-2 复核要点**：\n- 伤停刷新：Villarreal 后防 Romero/Foyth 肌肉伤未随队合练存疑；Betis 仅 Ruibal 确认缺阵，Abde 退烧回归、Llorente 戴面具复出，无停赛\n- 近况：Betis 联赛 9 分（含 1-0 胜皇马）+ 欧冠客胜里尔；Villarreal 联赛未尝胜绩（2 平 2 负）+ 主场连败 Dortmund/Depor\n- 研究排序 away > home > draw（中等置信），但**市场定价明显偏向主胜（~48% vs 客胜 ~26%）**，与公开证据严重冲突 → market_consistency=conflicted，不给高置信，被门控否决为 no_trade\n- missing-signals 登记表无同联赛命中项；官方首发开赛前 ~60 分钟才公布，已在 limitations 注明\n\n**纸盘订单号**：无（no_trade）"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1558852035753938975",
+   "timestamp": "2026-10-11T14:41:27.394Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-11 22:52（北京时间）\n\n**认领候选**：m014 — Real Betis vs CA Osasuna（LaLiga J8，开球 10-12 00:30 北京时间，La Cartuja）\n\n**最终决策**：approve_trade → daily-auto-execute 全 gates 通过 ✅\n- 策略：conservative，BUY home（Betis）@ 0.66，11.35 shares，max loss $7.62（风险预算内 1.0%）\n- **纸盘订单号**：`paper-daily-20261010T000328Z-m014-t2-a985bcae5727-1_1_1-conservative-1791729668`（remote_status: PAPER）\n- policy: eligible，sync 正常（trades=42, equity $761.93）\n\n**T-2 复核要点**：\n- 伤停刷新：Betis 缺 Junior Firpo（内收肌）、Ruibal（半月板），Llorente 回归，Bartra 伤疑；Osasuna 缺 Herrando/Moro/Del Castillo/Barja，Raúl García de Haro 因病缺阵（missing-signals「illness 阵容风险」LaLiga 场景已刷新覆盖）\n- 首发：Betis 全主力框架（Valles; Bellerín, Llorente, Natan, Fran García; Roca, Fornals; Antony, Isco, Abde; Cucho），ABC/MD/WhoScored 三方一致\n- 状态差：Betis 第 3（主场联赛零失球）vs Osasuna 第 14（四轮不胜、客场失 11 球）；H2H 近 6 次 Betis 4 胜；模型/赔率一致（59.6% / ~1.55）\n- 反向风险：周三欧冠 vs Porto 的轮换折扣 + 上轮 1-1 放缓迹象 → confidence 高但已记入 contrary_case\n\nsession_action=stop（terminal_completed），本次 tick 结束。"
+  },
+  {
+   "id": "1558851240044265563",
+   "timestamp": "2026-10-11T14:38:17.682Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-11 22:36（北京时间）\n\n**认领候选**：m014 — Real Betis vs CA Osasuna（LaLiga 第8轮，北京时间 10-12 00:30 开球，市场 5065315，run_id t2-14fd7efc0db5ac3c74a51b51）\n\n**本次进展**：\n- 完成 T-2 研究 source ladder（ABC / AS / Mundo Deportivo / Sports Mole / WhoScored 等多源交叉），research-t2/m014.json 已写入 durable checkpoint\n- 排序：home > draw > away，置信度 medium，与市场（home 0.65）一致\n\n**T-2 复核要点**：\n- Osasuna 关键 T-2 晚间信号：主力前腰 **Aimar Oroz 赛前一日训练肌肉不适，最终落选大名单**（AS/ABC 双源确认）；Herrando、Raúl Moro、Del Castillo、Barja 同样缺席，进攻进一步依赖 Budimir（占球队联赛进球约83%）\n- Osasuna 近4轮不胜、近12分仅得1分；Betis 第3名（16分），伤停仅 Ruibal/Firpo，Isco/Antony/Cucho 齐整\n- 不给 high confidence 的原因：Betis 国际比赛日后 21 天未赛（复出节奏存疑）+ 临时主场 La Cartuja + 上次交手 1-1\n\n**最终决策**：本轮触发预算自检（#63），剩余预算 < 840s，候选被 **durable requeue**（租约释放、checkpoint 完好）——未到达决策/下单终态，无纸盘订单。下一个 15 分钟 tick 会从 checkpoint 续跑（finalize_t2 → 决策阶梯），无需人工干预。"
+  }
+ ],
+ "status": "hit"
+}

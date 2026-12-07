@@ -1,0 +1,12 @@
+{
+ "market_id": "4237382",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.82,
+  "draw": 0.11,
+  "away": 0.07
+ },
+ "confidence": "high",
+ "evidence": "Elo +333 差距极大；Bayern 近10场8胜，Union 三轮不胜、0-4勒沃库森、1-3沙尔克；H2H 主场4-0/3-0。",
+ "veto_reasons": []
+}

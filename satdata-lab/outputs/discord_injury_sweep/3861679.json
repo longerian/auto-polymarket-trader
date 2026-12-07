@@ -1,0 +1,22 @@
+{
+ "market_id": "3861679",
+ "match": "Cagliari Calcio vs US Lecce",
+ "kickoff": "2026-09-07T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1541060569908514977",
+   "timestamp": "2026-08-23T12:24:31.387Z",
+   "pit_class": "t24",
+   "content": "- m012 布莱顿 vs 维拉（Brighton vs Aston Villa，英超，08-23 21:00）：主 lean low，MW1 方差大，Sports Mole 预测 1-1\n- m029 沙佩科恩斯 vs 圣保罗（Chapecoense vs São Paulo，巴甲，08-24 05:30）：客 lean low，主队 8 缺阵但圣保罗客场仅 25% 取分率\n- m019 威尼斯 vs 莱切（Venezia vs Lecce，意甲，08-24 00:30）：主 lean low，保级混战首轮\n- m032 圣路易斯 vs 帕丘卡（San Luis vs Pachuca，墨超，08-24 07:00）：客 lean low（41.8%），双下游低迷\n- m028 新英格兰革命 vs 纽约城（NE Revolution vs NYCFC，美职联，08-24 04:30）：主 lean low（~41% < 0.45 门槛，MLS 上调后不达标）\n- m031 科里蒂巴 vs 科林蒂安（Coritiba vs Corinthians，巴甲，08-24 06:30）：客 lean low（2.45→~41% < 0.45 门槛，客队 6 人缺阵，H2H 11 场 6 平）\n\n### 📦 scan_batch 进度\n- 本槽位 batch_done = 8/8（m030 m029 m012 m019 m032 m020 m028 m031）\n- 累计 completed = 27/33，remaining = 1（m024 EC Vitória vs EC Bahia）→ 留给下一槽位（08-24 08:00）\n- ⚠️ finalize 因健康门 blocked 未能覆盖本批，T-2 dispatcher 会经 research_t24 指令兜底消化\n\n### 🎚️ 当前策略参数\n- 最低概率 0.42 / 差距 0.10；强置信 0.55 / 0.15；仓位 0.008/场（减仓中）；≤3 单/日\n- 联赛覆盖：巴甲/MLS/墨西哥/西甲 0.45；欧联杯 0.40；K联赛熔断到期待观察\n- K3 specialist 委派：k3-off"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1546528768846340126",
+   "timestamp": "2026-09-07T14:33:11.608Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-07 22:30（北京时间）\n\n**认领候选**：m016 — Cagliari Calcio vs US Lecce（Serie A 第 3 轮，开赛 2026-09-08 00:30 北京时间，market 3861679）\n\n**最终决策**：❌ blocker（terminal_failed）— preflight 阶段 PolyApiException（Polymarket 公共 API 网络故障：SSL UNEXPECTED_EOF / 握手超时），未产生 approve_trade / no_trade 终态，无订单提交（全程只读，零远程写）\n\n**T-2 复核要点**（research/m016.json 已写入，durable checkpoint 完好）：\n- **伤停刷新**：Lecce 头号前锋 Geubbels 踝伤确认缺阵（DAZN 官方伤停汇总 + infobetting 交叉一致）；Cagliari 仅替补级 Idrissi / Trepy 缺阵，Mina 存疑；两队无停赛\n- **首发**：Sky / Corriere dello Sport / Goal Italia / infobetting 四源预计首发高度一致，无 lineup 冲突\n- **状态**：Lecce 上轮 0-4 惨败 Roma 士气受损；Cagliari 主场两连败（国米 0-1、意杯 Verona 1-2）+ H2H 近 5 客场对 Cagliari 4 场不败 → 反面证据实质，confidence 仅 medium\n- **排名**：home > draw > away，与市场（home 0.45）对齐\n- **必查项**：missing-signals 登记表无 Serie A 场景命中条目，无需注入；天气无实质影响\n\n**下一步**：该 durable 行已按契约回队，归下一个 15 分钟 tick 重试 preflight；若持续 PolyApiException 属网络瞬时故障，SQLite 权威状态会自动重领。无需人工干预。"
+  }
+ ],
+ "status": "hit"
+}

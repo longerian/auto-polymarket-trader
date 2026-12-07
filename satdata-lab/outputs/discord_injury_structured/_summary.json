@@ -1,0 +1,13 @@
+{
+ "total": 114,
+ "extracted": 99,
+ "team_level_only": 1,
+ "empty": 14,
+ "player_records_total": 687,
+ "by_pit_class": {
+  "t24": 21,
+  "t2": 666
+ },
+ "last_week": "2026-W49",
+ "last_sweep": "2026-12-06"
+}

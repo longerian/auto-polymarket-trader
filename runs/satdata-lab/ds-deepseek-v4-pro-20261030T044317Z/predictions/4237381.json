@@ -1,0 +1,27 @@
+{
+ "market_id": "4237381",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.24,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "Monaco have the Elo edge, home advantage, and a much stronger early-season table position (unbeaten, 10 pts). Lens are capable going forward and have recent H2H wins, which keeps the away/draw chances meaningful, but their away form and defensive record point to a Monaco-leaning match.\n\n{\"home\": 0.58, \"draw\": 0.24, \"away\": 0.18}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1608,
+  "completion_tokens": 6893,
+  "total_tokens": 8501,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6803
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1608
+ },
+ "elapsed_s": 96.6
+}

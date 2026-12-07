@@ -1,0 +1,27 @@
+{
+ "market_id": "4312329",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.19,
+  "draw": 0.25,
+  "away": 0.56
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap strongly favours Como (\u2212188 from the home perspective, with home advantage already included). Como\u2019s current form and shot dominance reinforce that, while Frosinone\u2019s solid start and home setting keep the home win probability from being very low. A draw remains plausible given the early-season sample and Frosinone\u2019s competitiveness.\n\n{\"home\": 0.19, \"draw\": 0.25, \"away\": 0.56}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1516,
+  "completion_tokens": 1984,
+  "total_tokens": 3500,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1887
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1516
+ },
+ "elapsed_s": 14.6
+}

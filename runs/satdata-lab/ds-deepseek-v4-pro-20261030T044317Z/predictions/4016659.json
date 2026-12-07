@@ -1,0 +1,27 @@
+{
+ "market_id": "4016659",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.3,
+  "draw": 0.27,
+  "away": 0.43
+ },
+ "confidence": "medium",
+ "evidence": "Elo and head-to-head clearly favor Paris SG, but Brest are unbeaten and PSG have drawn both away games this season, so a draw is also quite plausible. Brest\u2019s high shot counts are offset by poor conversion and PSG\u2019s superior quality.\n\n{\"home\": 0.30, \"draw\": 0.27, \"away\": 0.43}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1656,
+  "completion_tokens": 1354,
+  "total_tokens": 3010,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1274
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1656
+ },
+ "elapsed_s": 20.0
+}

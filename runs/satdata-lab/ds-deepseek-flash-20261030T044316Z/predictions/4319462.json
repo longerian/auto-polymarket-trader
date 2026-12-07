@@ -1,0 +1,27 @@
+{
+ "market_id": "4319462",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.72,
+  "draw": 0.18,
+  "away": 0.1
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap is large (+208.8, with home advantage included), and Man City are 4W-0D-0L while Sunderland are 1W-1D-2L. City\u2019s recent wins have often been narrow, and Sunderland held City to 0-0 in the last H2H, which supports a modest draw probability. Overall, City\u2019s superiority clearly favors a home win.\n\n{\"home\": 0.72, \"draw\": 0.18, \"away\": 0.10}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1509,
+  "completion_tokens": 842,
+  "total_tokens": 2351,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 730
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1509
+ },
+ "elapsed_s": 6.1
+}

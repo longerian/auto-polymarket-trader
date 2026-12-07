@@ -1,0 +1,74 @@
+{
+ "market_id": "5538676",
+ "match": "Rayo Vallecano vs Elche CF",
+ "kickoff": "2026-10-24T12:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Rayo Vallecano",
+   "player": "Batalla",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **Rayo**：13 位 9 分少赛一场（Athletic 一役中止，更充沛）；Batalla/Luiz Felipe 伤缺、Ratiu/Nteka 存疑；Pathé Ciss 上诉解禁回归；Camello 本季 5 球",
+   "message_id": "1563493280799531128",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Rayo Vallecano",
+   "player": "Luiz Felipe",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **Rayo**：13 位 9 分少赛一场（Athletic 一役中止，更充沛）；Batalla/Luiz Felipe 伤缺、Ratiu/Nteka 存疑；Pathé Ciss 上诉解禁回归；Camello 本季 5 球",
+   "message_id": "1563493280799531128",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Rayo Vallecano",
+   "player": "Ratiu",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **Rayo**：13 位 9 分少赛一场（Athletic 一役中止，更充沛）；Batalla/Luiz Felipe 伤缺、Ratiu/Nteka 存疑；Pathé Ciss 上诉解禁回归；Camello 本季 5 球",
+   "message_id": "1563493280799531128",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Rayo Vallecano",
+   "player": "Nteka",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **Rayo**：13 位 9 分少赛一场（Athletic 一役中止，更充沛）；Batalla/Luiz Felipe 伤缺、Ratiu/Nteka 存疑；Pathé Ciss 上诉解禁回归；Camello 本季 5 球",
+   "message_id": "1563493280799531128",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Rayo Vallecano",
+   "player": "Pathé Ciss",
+   "type": "return",
+   "detail": "上诉解禁回归",
+   "quote": "- **Rayo**：13 位 9 分少赛一场（Athletic 一役中止，更充沛）；Batalla/Luiz Felipe 伤缺、Ratiu/Nteka 存疑；Pathé Ciss 上诉解禁回归；Camello 本季 5 球",
+   "message_id": "1563493280799531128",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Elche CF",
+   "player": "Marc Aguado",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **Elche**：18 位 7 分（1胜4平4负），周五训练仅 Marc Aguado 一人缺阵；近两轮连续零封（0-0 Celta、客场 0-0 Villarreal）防守回勇——这是压低置信度到 medium 的主因",
+   "message_id": "1563493280799531128",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 1,
+  "home_doubt": 2,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

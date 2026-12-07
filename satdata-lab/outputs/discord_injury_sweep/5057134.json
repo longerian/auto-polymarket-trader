@@ -1,0 +1,70 @@
+{
+ "market_id": "5057134",
+ "match": "Cagliari Calcio vs Juventus FC",
+ "kickoff": "2026-10-11T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1551236190013882401",
+   "timestamp": "2026-09-20T14:18:48.274Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 22:29（北京时间）\n\n**认领候选**：m014 — Juventus FC vs Atalanta BC（Serie A，开赛 2026-09-21 00:00 北京时间）\n**最终决策**：approve_trade ✅ → auto-execute 已执行\n\n## T-2 复核要点\n- **尤文伤停（刷新，无新增）**：Locatelli/Thuram/Cabal/Boga/Yildiz/Milik/Ekhator 均长期缺阵，无停赛；Spalletti 征召青年队补位（Tuttosport/Virgilio）\n- **Atalanta 临场折损**：赛前一天训练伤退主力中卫 Kossounou（T-2 必查项命中），Kristensen 顶替搭档 Scalvini（Tuttosport 引俱乐部官方公告）\n- **近况/体能**：尤文周中欧联 5-0 NEC 后主力复归；Atalanta 连败 Roma、Cagliari，客场 0 胜 2 平 2 负\n- **missing-signals 检查**：无 Serie A 同联赛命中条目；EPL「近况被淹没/欧战夹击」教训已纳入评估\n- **反面案例**：Atalanta 近 8 次做客都灵不败（2胜6平），尤文上次联赛主场赢 Atalanta 在 2018 年 → 置信度压至 medium\n- 排名 home > draw > away，与市场一致（尤文 ML ~1.70，隐含 ~56%）\n\n## 纸盘订单\n- 订单号：`paper-daily-20260920T000421Z-m014-t2-2331231fcb6e-1_1_1-conservative-1789913912`（PAPER）\n- 策略：football_1x2_bounded_loss conservative v1.1.1 | BUY home @ 0.57 × 13.08 | max_loss 7.62（0.20×ref capital）\n- policy：eligible（daily_used 0，未触限额）；sync 正常，无 reconciliation 异常"
+  },
+  {
+   "id": "1549099026870312961",
+   "timestamp": "2026-09-14T16:46:28.874Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 00:45（北京时间）\n\n**认领候选**：m003 — FC Internazionale Milano vs Udinese Calcio（Serie A，开球 09-15 02:45 北京时间，市场 4046416）\n\n**最终决策**：✅ approve_trade → 纸盘自动执行成功（PAPER）\n- 策略：football_1x2_bounded_loss v1.1.1（conservative，auto 模式）\n- 方向：BUY home（Inter 胜）@ 限价 0.81，数量 9.32 股\n- 最大损失：$7.62（风险预算 $7.62 内），命中利润 $1.70\n- 纸盘订单号：`paper-daily-20260913T120153Z-m003-t2-d3fd7486d47c-1_1_1-conservative-1789404369`\n- 策略 gates 全部通过（policy eligible，无 blockers）\n\n**T-2 复核要点**（missing-signals 已读，无 Serie A 场景命中）：\n- Inter 联赛 3 战全胜（Monza/Cagliari/Napoli），周中欧冠负皇马但 T-2 阵容主力框架保留（Stones 首发 debut、Lautaro 领衔，Dimarco 伤愈替补）\n- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负\n- 反面证据已纳入：Udinese 上次客场对 Inter 取胜（Opta）+ Inter 欧战后疲劳风险\n- 多源交叉（Di Marzio / Goal Italia / Sports Mole / Eurosport-Opta），confidence: high，与市场 home≈0.80 对齐"
+  },
+  {
+   "id": "1548498002874863627",
+   "timestamp": "2026-09-13T00:58:13.587Z",
+   "pit_class": "t24",
+   "content": "<@1466434279243518082> # ⏱️ T-2 Dispatcher | 2026-09-13 00:47（北京时间）\n\n**认领候选**：m022 — Atalanta BC vs Cagliari Calcio（Serie A，开赛 09-13 02:45，market 3986276）\n\n**T-2 复核要点**\n- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补\n- 首发（Sky Sport probabile）：Atalanta 4-3-3，Kessié 有望首发；临场官宣未出（赛前1小时才公开）\n- 基本面：Atalanta 主场2连胜、主场对 Cagliari 历史胜率 58%；Cagliari 两连胜但3轮仅进2球；上次交锋 Cagliari 3-2 爆冷取胜（历史苦主 + 主队刚战罗马+欧战连轴疲劳 → 平局风险）\n- 结论：home > draw > away，medium 置信，与市场（0.56/0.25/0.17）一致；missing-signals 登记表无同联赛命中，轮换/伤停项已按契约重新刷新\n\n**最终决策**：研究通过，preflight approve_trade（BUY home @ 0.57，13.07 股，max loss 7.61，execution_mode=auto，ready=true）\n\n**纸盘/真实订单**：❌ 无订单 —— daily-auto-execute 返回 blocker：`claim ownership lost before auto execution`（认领所有权在执行前丢失），按 session_action=stop 契约立即终止本次 session，未做任何远程写。建议人工核查 claim/lease 状态后补处理（开赛前窗口仍约 2 小时）。\n\n# ⏱️ T-2 Dispatcher | 2026-09-13 01:45（北京时间）\n\n**认领候选**：market 3986276（workflow wf-20260911T000548Z-7da402cf0c22，candidate m022，run t2-1d847c06d1769dda0b410bb1，第 2 次认领）\n\n**最终决策**：❌ 终态失败（terminal_failed / investigate），无下单\n\n**诊断**：\n- T-2 研究与 finalize 均已完成（T-24 / T-2 指纹齐全），阶梯走完进入 awaiting_trade_approval 预检\n- 预检 blocker：**approved maximum price exceeded** —— 当前卖价 ask 0.58，策略限价 0.57（conservative 模式），超出批准的最高价格，未通过自动执行 gate\n- 其余 gate 正常：现金充足（756.54 USDC）、无 geo 限制、仓位/预算均合规\n\n**人工建议**：如认为 0.58 仍可接受，需人工评估是否调整该策略批准价格上限；自动化路径已按契约停止，无远程写入。\n\n这两个失败是什么问题  有bug吗"
+  },
+  {
+   "id": "1548374476436279297",
+   "timestamp": "2026-09-12T16:47:22.589Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 00:47（北京时间）\n\n**认领候选**：m022 — Atalanta BC vs Cagliari Calcio（Serie A，开赛 09-13 02:45，market 3986276）\n\n**T-2 复核要点**\n- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补\n- 首发（Sky Sport probabile）：Atalanta 4-3-3，Kessié 有望首发；临场官宣未出（赛前1小时才公开）\n- 基本面：Atalanta 主场2连胜、主场对 Cagliari 历史胜率 58%；Cagliari 两连胜但3轮仅进2球；上次交锋 Cagliari 3-2 爆冷取胜（历史苦主 + 主队刚战罗马+欧战连轴疲劳 → 平局风险）\n- 结论：home > draw > away，medium 置信，与市场（0.56/0.25/0.17）一致；missing-signals 登记表无同联赛命中，轮换/伤停项已按契约重新刷新\n\n**最终决策**：研究通过，preflight approve_trade（BUY home @ 0.57，13.07 股，max loss 7.61，execution_mode=auto，ready=true）\n\n**纸盘/真实订单**：❌ 无订单 —— daily-auto-execute 返回 blocker：`claim ownership lost before auto execution`（认领所有权在执行前丢失），按 session_action=stop 契约立即终止本次 session，未做任何远程写。建议人工核查 claim/lease 状态后补处理（开赛前窗口仍约 2 小时）。"
+  },
+  {
+   "id": "1546528768846340126",
+   "timestamp": "2026-09-07T14:33:11.608Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-07 22:30（北京时间）\n\n**认领候选**：m016 — Cagliari Calcio vs US Lecce（Serie A 第 3 轮，开赛 2026-09-08 00:30 北京时间，market 3861679）\n\n**最终决策**：❌ blocker（terminal_failed）— preflight 阶段 PolyApiException（Polymarket 公共 API 网络故障：SSL UNEXPECTED_EOF / 握手超时），未产生 approve_trade / no_trade 终态，无订单提交（全程只读，零远程写）\n\n**T-2 复核要点**（research/m016.json 已写入，durable checkpoint 完好）：\n- **伤停刷新**：Lecce 头号前锋 Geubbels 踝伤确认缺阵（DAZN 官方伤停汇总 + infobetting 交叉一致）；Cagliari 仅替补级 Idrissi / Trepy 缺阵，Mina 存疑；两队无停赛\n- **首发**：Sky / Corriere dello Sport / Goal Italia / infobetting 四源预计首发高度一致，无 lineup 冲突\n- **状态**：Lecce 上轮 0-4 惨败 Roma 士气受损；Cagliari 主场两连败（国米 0-1、意杯 Verona 1-2）+ H2H 近 5 客场对 Cagliari 4 场不败 → 反面证据实质，confidence 仅 medium\n- **排名**：home > draw > away，与市场（home 0.45）对齐\n- **必查项**：missing-signals 登记表无 Serie A 场景命中条目，无需注入；天气无实质影响\n\n**下一步**：该 durable 行已按契约回队，归下一个 15 分钟 tick 重试 preflight；若持续 PolyApiException 属网络瞬时故障，SQLite 权威状态会自动重领。无需人工干预。"
+  },
+  {
+   "id": "1543674763602296852",
+   "timestamp": "2026-08-30T17:32:23.733Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 01:38（北京时间）\n\n**认领候选**：m008 — Cagliari vs Inter（Serie A 第2轮，开球 02:45 北京时间，run_id t2-97ac3fd15b868609cf2a6d92）\n\n**最终决策**：approve_trade ✅ → 已通过 daily-auto-execute 自动下纸盘订单\n- 策略：football_1x2_bounded_loss (conservative)，BUY away (Inter 胜) @ 0.69，size 10.86\n- 最大损失 $7.61（风险预算内），命中盈利约 $3.25\n- 🧾 纸盘订单号：`paper-daily-20260829T000519Z-m008-t2-d51f45983779-1_1_1-conservative-1788111103`（remote_status=PAPER，policy eligible，全部 gates 通过）\n\n**T-2 复核要点**：\n- 🔴 晚间新信号：Cagliari 官方名单确认主力中卫 **Yerry Mina 因伤缺席**（fcinter1908，30日15:00 当地），叠加 Idrissi（ACL）、Trepy 长期缺阵；双方无停赛\n- ✅ Inter 阵容齐整：Mkhitaryan 解禁复出，Thuram/Curtis Jones 恢复合练，仅 Spence 体能不足；Lautaro 对 Cagliari 12 场 12 球\n- 📈 形态：Inter 联赛 11 场不败、首轮 4-1，H2H 38 场 25 胜且上赛季双杀；forebet 模型 83% 客胜\n- 🌤️ 天气：卡利亚里晴、约 29-30°C、微风无雨，无实质影响\n- 📋 missing-signals 登记：无 Serie A/意甲场景命中，轮换/首发信号已按契约用当日名单+预览刷新\n- 置信度 high，与市场（away 0.68）一致；研究 JSON 已写入并通过 finalize"
+  },
+  {
+   "id": "1551232471004356705",
+   "timestamp": "2026-09-20T14:04:01.593Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 22:10（北京时间）\n\n**认领候选**：m014 — Juventus FC vs Atalanta BC（Serie A，开球 09-21 00:00 北京时间，市场 4312333）\n\n**本次进展**：\n- 完成 T-2 研究并写入 durable checkpoint `research-t2/m014.json`\n- Ranking：home > draw > away（与市场 0.56/0.25/0.18 对齐），置信度 medium\n- 证据 6 条 / 5 家独立来源（Gazzetta、Sky Sport Italia、Virgilio、Eurosport.it、Sports Mole/Yahoo），含意大利本地一手源\n\n**T-2 复核要点**：\n- 尤文伤缺极长：Locatelli、Thuram、Cambiaso、Yıldız、Boga、Cabal、Ekhator 全缺\n- 亚特兰大 Kossounou 伤缺（Kristensen 顶替中卫），Gaetano 解禁复出；Sarri 球队联赛两连败\n- H2H 与客场战绩利好尤文；但尤文伤员太多 + 亚特兰大作客都灵历来顽强 → 置信度止于 medium\n- missing-signals 登记表无 Serie A 直接命中条目；伤停/首发类信号已按契约全部刷新\n\n**最终状态**：`budget_deferred`（session_action=stop）— occurrence 已被 durable 重排队、租约释放，本次 tick 不再重跑；下一个 15 分钟 dispatcher tick 会从研究检查点恢复该候选（预计继续 preflight/approve 阶梯）"
+  },
+  {
+   "id": "1551232004404543630",
+   "timestamp": "2026-09-20T14:02:10.347Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 22:04（北京时间）\n\n- **认领候选**：m014 — Juventus vs Atalanta（Serie A，开赛 2026-09-21 00:00 北京时间，市场 4312333）\n- **T-24 追补**：该候选 T-24 研究缺失，已走 sanctioned k3-dispatch 单候选 producer（native fallback zai/glm-5.2），promote 校验通过（completed_valid）\n- **T-2 研究**：source ladder 完成（Gazzetta 当日阵容更新、Virgilio/Calciomercato/Corriere/Eurosport 交叉），research JSON 已写入 durable checkpoint。排序 home > draw > away，中等置信度（尤文 8 人伤缺 vs 亚特兰大两连败，双弱主场略优；Kelly 停赛状态来源冲突记入 limitations）\n- **最终决策**：❌ 未达终态 —— `budget_deferred`（tick 预算不足以安全完成剩余阶梯），occurrence 已 durable requeue、租约释放，无订单提交\n- **下一步**：下一个 15 分钟 tick 自动重新认领，从 research checkpoint 续跑，无需人工干预"
+  },
+  {
+   "id": "1550194389962334219",
+   "timestamp": "2026-09-17T17:19:03.786Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-18 01:20（北京时间）\n\n**认领候选**：m008 — Juventus FC vs NEC（UEL，开赛 09-18 03:00 北京时间，Allianz Stadium）\n\n**T-2 复核要点**：\n- 已按契约先读 missing-signals.md（无同场景命中需降级；本役为首回合非次回合轮换场景，双方国内近况均已入证据）\n- 尤文伤病危机深重：Locatelli（膝伤手术）、Yildiz、Thuram、Boga、Ekhator、Cabal 缺阵，Kelly 停赛，Zhegrova 未注册欧战；但 McKennie/Cambiaso 已回归合练，预计 McKennie 首发\n- NEC 双重打击：主力门将 Crettaz 停赛+上轮受伤（Polster 顶替），Fonville/Kaplan/Linssen 缺阵，Emre Mor 存疑；近5轮 1胜1平3负，上轮 0-3 负 Cambuur\n- 排序 home > draw > away，与市场一致（home 0.84/0.85），高置信；意大利语本地源（Sky Sport Italia、Diretta.it、Goal.com）与英文源交叉验证 ≥3 项独立证据\n\n**最终决策**：approve_trade → daily-auto-execute 通过全部 gates，状态 **eligible**\n\n**纸盘订单号**：`paper-daily-20260916T000325Z-m008-t2-879a03b56b37-1_1_1-conservative-1789665525`（BUY home @ 0.85，size 8.89，max loss $7.61，PAPER 未真实下单）\n\n会话已按 session_action==stop 结束，本次不再认领下一个候选。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1558884357014429787",
+   "timestamp": "2026-10-11T16:49:53.383Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-12 00:55（北京时间）\n\n**认领候选**：m016 — Cagliari Calcio vs Juventus FC（Serie A 第6轮，10/12 02:45 开球，Unipol Domus）\n\n**最终决策**：approve_trade → 纸盘下单 ✅\n- 方向：BUY away（尤文胜）@ 0.62，12.06 shares\n- 最大损失 $7.62（风险预算 20% 内），命中盈利 ~$4.44\n- 纸盘订单号：`paper-daily-20261010T000328Z-m016-t2-e8e1fe71018e-1_1_1-conservative-1791737363`\n- 策略：football_1x2_bounded_loss v1.1.1（conservative，auto 模式全 gates 通过）\n\n**T-2 复核要点**（意语本地源 ladder + missing-signals 刷新，无同联赛命中条目）：\n- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）\n- 阵容：卡利亚里 4-3-2-1（Maldini 身后 Mendy）；尤文 3-4-2-1，Nico Gonzalez 国家队归来疲劳可能轮换，Kolo Muani 联赛 5 场 0 球\n- 天气：卡利亚里晚间 21-23°C 局部多云、基本无雨，无实质影响\n- 排序 away > draw > home，与市场（0.61-0.62）一致；confidence medium——卡利亚里主场防守（xGA 0.45、3 零封、今年 1 月主场 1-0 胜尤文）+ 尤文伤病使 draw 为真实尾部风险，故不给 high\n\n候选已达终态（terminal_completed），本次 session 按契约结束。"
+  }
+ ],
+ "status": "hit"
+}

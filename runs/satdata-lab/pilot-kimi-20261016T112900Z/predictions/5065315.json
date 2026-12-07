@@ -1,0 +1,12 @@
+{
+ "market_id": "5065315",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.62,
+  "draw": 0.24,
+  "away": 0.14
+ },
+ "confidence": "high",
+ "evidence": "Elo +164、榜3 vs 榜14；Betis 近期除爆冷输 Levante 外稳（1-0皇马、2-1黄潜），Osasuna 近5轮仅1胜且0-4马竞、2-5阿拉维斯溃败多。H2H Betis 5场不败。",
+ "veto_reasons": []
+}

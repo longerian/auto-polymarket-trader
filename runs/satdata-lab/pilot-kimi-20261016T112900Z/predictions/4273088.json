@@ -1,0 +1,12 @@
+{
+ "market_id": "4273088",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.5,
+  "draw": 0.27,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "Elo +131；Everton 赛季不败但4平过多（攻坚不足），Ipswich 2胜皆对中下游、遇强队大比分失利（2-5曼联、0-2利物浦）。H2H Everton 占优。",
+ "veto_reasons": []
+}

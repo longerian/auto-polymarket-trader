@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_m003_Cagliari_vs_Frosinone",
+ "match": "Cagliari vs Frosinone",
+ "kickoff_bj": "2026-11-07T14:00:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794052800820:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T12:06:29.691Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 20:00（北京时间）\n\n**认领候选**：m003 — Cagliari vs Frosinone（Serie A 第 11 轮，北京时间 22:00 开球，run_id `t2-ee9b4349d19017f0a5dbd6bc`）\n\n**最终决策**：approve_trade → 纸盘自动提交成功（session_action=stop，terminal_completed）\n\n**订单**：\n- 纸盘订单号：`paper-daily-20261106T000024Z-m003-t2-47a31dc58be4-1_1_1-conservative-1794053138`\n- 方向：BUY away（Frosinone 胜）@ 限价 0.44，目标规模 6.71 股，最大损失 $3.04（0.4% 权益，conservative 模式），policy gates 全部 eligible\n\n**T-2 复核要点**（medium confidence，away > draw > home，与市场 0.43/44 定价一致）：\n- **伤停刷新（决定性因素）**：Cagliari 5 人缺阵——Obert 停赛 + Fadera/Aurelio/Nzola 伤 + Mina 存疑，中卫组合 Deiola-Kofler 系新搭档，25 人名单含 4 名 U20 递补（Sky Sport、L'Unione Sarda）\n- **当季 form/standings**（missing-signals 必查项）：Frosinone 近 4 轮 3W1D、20 分 vs Cagliari 联赛 4 连败\n- **H2H 反向信号已核实**：近两次交锋 Cagliari 全胜（意大利杯 4-1、23/24 赛季 4-3），作为 contrary_case 处理，压低置信至 medium\n- **天气/旅行**：Unipol Domus 20°C 局部多云、降雨概率 ≤17%，无实质影响；无 illness/病毒类异常披露\n- 未给 high confidence：H2H 倾向主队、Frosinone 客场防线波动（4-4 Atalanta）、官方首发未公布"
+  }
+ ]
+}

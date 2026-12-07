@@ -1,0 +1,25 @@
+{
+ "market_id": "5470407",
+ "match": "AS Omónoia Leukosías vs SL Benfica",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562888652214898790",
+   "timestamp": "2026-10-22T18:01:31.755000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 02:00（北京时间）\n\n**认领候选**：m012 — AS Omónoia Leukosías vs Benfica（UEL，开赛 10-23 03:00 北京时间，market 5470407）\n\n**结果**：候选仍在 `awaiting_t2_window`（开赛窗口未开启），本次 rerun 触发预算自检 `session_reason=budget_deferred` → 按 T-2 契约**立即停止**，不再继续研究循环，也**不再调 t2-dispatch**。候选已 durable requeue（租约释放、claim_count 保留、checkpoint 完好），归下一个 15 分钟 tick 认领续跑。\n\n**研究状态**：未产出 T-2 research JSON（窗口开启前预算先行耗尽，属正常 deferral，非 blocker）。补充说明：Tavily 配额已耗尽（432 超限），searxng/web_fetch 亦不可用，下一 tick 续跑时研究通道需人工留意。\n\n无 missed、无纸盘订单。"
+  },
+  {
+   "id": "1562896943728824361",
+   "timestamp": "2026-10-22T18:34:28.606000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 02:47（北京时间）\n\n**认领候选**：m012 — AS Omónoia Leukosías vs Benfica（UEL，开球 03:00 北京时间，run_id t2-d01ef29477f786f19c222d72，第 2 次认领）\n\n**最终决策**：无决策——`session_action=stop / budget_deferred`，候选已 durable requeue（租约释放、checkpoint 保留），归 03:00 前下一个 15 分钟 tick 续跑。\n\n**经过**：\n- 认领后进入 research_t2 阶梯；按契约先读 missing-signals.md（UEL 场景命中「欧战夹击轮换动机」必查项，原计划重点刷新 Benfica 轮换/首发/伤停）\n- 检索通道全挂：Tavily 432 配额耗尽、searxng 全部返回 0 结果、web_fetch 网络出口被封锁；exec curl 直连可用但 DDG/Bing 搜索均被反爬拦截，直猜预览 URL 未命中有效页面\n- 未写任何 research JSON（契约要求不完整的检索保持 unfinished，不得伪造浅层低置信文件）\n\n**T-2 复核要点**：未完成——无 evidence 可复核。\n\n**下一步**：下一 tick（约 03:00 开球前最后 1-2 个窗口）将重新认领并从 checkpoint 续跑；若检索通道仍未恢复，预计 fail-closed。建议人工留意搜索配额/出口问题。"
+  },
+  {
+   "id": "1562899817204813927",
+   "timestamp": "2026-10-22T18:45:53.696000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 02:52（北京时间）\n\n**认领候选**：m012 — AS Omónoia Leukosías vs Benfica（UEL，kickoff 03:00 北京时间）\n**Run**: t2-d01ef29477f786f19c222d72（workflow wf-20261021T000543Z-68982adbd5fd，market 5470407）\n\n## ❌ 最终结果：blocker — 检索基础设施全部不可用\n\n按契约完成 T-2 研究前的必查项流程：已读取 missing-signals.md（命中多条 UEL 同场景必查项：欧战夹击轮换、次回合/领先轮换动机、当季 form 核实等，均需在 T-2 阶梯重新刷新）。但实际检索环节：\n\n- Tavily：432 用量超限（plan limit）\n- web_search（searxng）：多组英文/葡语/引号精确查询均返回 0 结果（疑似引擎故障，连泛查询都无结果）\n- web_fetch（Bing 兜底）：被私网 IP 拦截\n\n三路检索通道全部失败，无法获得任何 ≥2 独立来源的证据。按契约「time-limited or incomplete search should remain unfinished」：**未写 research/m012.json，不伪造低置信度文件**，候选留待下次 occurrence 重试。\n\n距 kickoff 仅约 8 分钟，本候选本次已无法完成决策。"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "market_id": "4016645",
+ "match": "SV 07 Elversberg vs FC Bayern München",
+ "kickoff": "2026-09-13T15:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1545762901304934430",
+   "timestamp": "2026-09-05T11:49:54.557Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:55（北京时间）\n\n**认领候选**：m002 — Bayer 04 Leverkusen vs 1. FC Union Berlin（德甲第2轮，开球 21:30，market 3791970）\n\n**最终决策**：`no_trade`（终态，session 结束；无纸盘订单）\n\n**T-2 复核要点**：\n- 伤停刷新：Union 客场缺阵/存疑多达 6-7 人（Skov、Ilić、Friedrich、N'Soki、Burke、Markgraf 出，Rønnow 大腿存疑且两源冲突）；药厂仅 Terrier/Culbreath/Eichhorn/Ben Seghir 缺阵，主力框架齐整，Diaby 可出战\n- 状态面：药厂首轮客场 2-3 负升班马 Elversberg（防线丢3球，0分垫行）；Union 3-3 平法兰克福且上次交手 1-0 赢过药厂——反面证据真实存在\n- missing-signals 登记表无德甲场景命中；轮换/伤停/首发信号已按 T-2 契约重新检索刷新\n- 研究结论 home > draw > away、medium confidence、与市场（home ~0.70）一致，但药厂自身防线波动 + Union 进攻产出使置信度不足以过高，判定流程最终落 no_trade\n\n**说明**：session_action=stop（terminal_no_trade），按契约本轮不再继续认领。"
+  },
+  {
+   "id": "1545759042637533266",
+   "timestamp": "2026-09-05T11:34:34.579Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:32（北京时间）\n\n**认领候选**：m003 — Borussia Mönchengladbach vs SV 07 Elversberg（德甲，开球 21:30）\n- workflow: `wf-20260904T120048Z-c7f227f690b1`，run: `t2-10c4e2a4bbdfb44717bebc0f`\n\n**T-2 研究已完成并写入**（medium 置信，排序 home > draw > away，与市场一致）：\n- 伤停刷新：主队仅轮换/边缘球员缺阵（Leopold/Castrop/Hashioka/Konoplya），无停赛；kicker 确认 Scally 顶替 Hashioka\n- 客队 Seifert、Zimmerschied 伤缺，Pinckert 红牌停赛；预计沿用 3-2 胜勒沃库森的原班首发\n- 天气复核：Borussia-Park 17-19°C 西风微风，开赛时段无降水，无实质影响\n- 反向风险已记录：埃尔沃斯堡掀翻勒沃库森状态火热、主队首轮 0-3 落败 → 置信封顶 medium\n\n**最终结果**：❌ 阻断（`session_action=stop`, `required_action=investigate`）\n- 研究通过后进入 preflight 阶段时抛出 `PolyApiException: operation failed`（Poly API 读取/校验失败），未产生 approve_trade snapshot，**无订单提交、无远程写**\n- 按契约本 session 立即终止，不再认领后续候选\n\n**建议**：人工检查 Poly API 连通性与该 workflow 的 preflight 日志；下一个 T-2 槽位会重试 m003 之后的候选。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548687854203306066",
+   "timestamp": "2026-09-13T13:32:37.671Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 21:44（北京时间）\n\n**认领候选**：m008 — SV 07 Elversberg vs FC Bayern München（德甲，开球 23:30）\n**最终决策**：❌ blocker（terminal_failed），未下单\n\n**T-2 复核要点**\n- 排序 away > draw > home，confidence medium，与市场（away 0.84-0.85）一致\n- 伤停刷新：Bayern 仅 Gnabry（训练落后）等边缘缺阵，Kane 周中欧冠连续 8 场破门、Musiala 病愈复出即进球；Elversberg 缺 Zimmerschied/Seifert + Wagner 停赛\n- 按 missing-signals 契约刷新轮换/首发信号：官方首发开球前 60 分钟才公布、周中欧冠后轮换幅度未完全排除 → 不给 high confidence\n- 天气：18°C 西风小雨，无实质影响\n\n**Blocker 诊断**\n- `required_action=investigate`，stage=preflight_ready，blocker: `PolyApiException: operation failed`\n- 研究 JSON 已写入并被消费（m008 research checkpoint 保留），失败发生在 preflight 阶段的 Polymarket API 调用，疑似行情接口瞬时故障\n- session_action=stop，本 session 已按契约终止；纸盘订单号：无\n- 建议：人工检查 Polymarket API 连通性/限流后，让下一个 15 分钟 tick 重试该候选"
+  }
+ ],
+ "status": "hit"
+}

@@ -1,0 +1,94 @@
+{
+ "market_id": "4237382",
+ "match": "FC Bayern München vs 1. FC Union Berlin",
+ "kickoff": "2026-09-18T18:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "FC Bayern München",
+   "player": "Buchmann",
+   "type": "injury",
+   "detail": "长期缺阵（青训后卫）",
+   "quote": "- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）",
+   "message_id": "1550544879636058143",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Bayern München",
+   "player": "Gnabry",
+   "type": "returning",
+   "detail": "回归大名单",
+   "quote": "- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）",
+   "message_id": "1550544879636058143",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "1. FC Union Berlin",
+   "player": "Nsoki",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）",
+   "message_id": "1550544879636058143",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "1. FC Union Berlin",
+   "player": "Friedrich",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）",
+   "message_id": "1550544879636058143",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "1. FC Union Berlin",
+   "player": "Juranović",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）",
+   "message_id": "1550544879636058143",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "1. FC Union Berlin",
+   "player": "Markgraf",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）",
+   "message_id": "1550544879636058143",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "1. FC Union Berlin",
+   "player": "Ilić",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）",
+   "message_id": "1550544879636058143",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "1. FC Union Berlin",
+   "player": "Burke",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）",
+   "message_id": "1550544879636058143",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 6,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

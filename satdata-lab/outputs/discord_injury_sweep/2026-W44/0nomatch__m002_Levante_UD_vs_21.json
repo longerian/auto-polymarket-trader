@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch__m002_Levante_UD_vs_21",
+ "match": "- m002 Levante UD vs 马德里竞技 21",
+ "messages": [
+  {
+   "id": "5472bdf0-b00a-42bf-93c8-ef497215aebf",
+   "timestamp": "2026-10-31T12:58:13.837Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-10-31 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- ✅ Health：degraded（迁移/卡单/失败工作流全绿；1 个 open diagnostic，见下）\n- ✅ DB 备份：backups/trader-20261031T125202Z.db（311MB，pruned=1）\n- ✅ 规则/教训/必查项：AUTO_TUNING_RULES + lessons-learned + missing-signals 已读，无熔断触发（本批无命中同场景 must-check）\n- ✅ 扫描 daily-run：manifest 20261031T125636Z 产出，T-2 指令已入 SQLite scheduler\n- ⚠️ T-24 研究（K3 委派）：batch 4/8 有效完成\n- ✅ sync（equity=755.68 / cash=749.04 / positions=3，48 笔 external fills）+ settle（checked=1 resolved=0）+ reconcile（全绿）\n- ✅ 决策日志 + 记忆备份（VERIFY-PINS: PASS）\n\n### 📋 K3 delegation 执行状态\n`K3 delegation: research 4/8 valid (m002/m004 COMPLETED_VALID；m018/m022 权威文件已落盘但回执未落，下轮 reconcile 自动修复), 4 pending(m016/m015/m017/m013 未到达——本 occurrence 预算内 dispatcher 停止)`\n\n已完成研究（含概率，北京时间开球）：\n- m002 Levante UD vs 马德里竞技 21:00 — 已 promote\n- m004 勒沃库森 vs 斯图加特 22:30 — home 0.52/draw 0.25/away 0.23，medium\n- m018 皇家贝蒂斯 vs 马拉加 11-01 01:30 — home 0.62/draw 0.25/away 0.13，medium\n- m022 巴塞罗那 vs 阿拉维斯 11-01 04:00 — home 0.78/draw 0.14/away 0.08，medium\n\n### 🚫 NO TRADE / 诊断\n- health degraded 原因：`t2_capacity_overload`（11:00Z cohort 接近 2-lane 容量上限）+ `t2_recheck_missing`（t2-f9a451c2512c781824b8cc64 的 recheck 缺失诊断，dispatcher 自愈路径处理中）\n- 观察到的 dispatcher 噪声：native K3 spawn 恒被拒（spawn_identity_untrusted，嵌套 spawn 归因守卫），failover 到 GLM 亦被拒；bridge 路径（本会话 drain）工作正常。两轮 k3-dispatch 尾部以 `ValidationError: request rejected` (exit 2) 退出，但产物均已 promote/保留——已在决策日志记录\n\n### 📦 scan_batch 进度\n- 旧 run 20261030T120038Z（23 候选）：本批 4 完成，剩余留给下一槽位\n- 新 run 20261031T125636Z：15 候选，下一批（08:00 槽位）batch_keys：m006/m007/m004/m009/m002/m013/m003/m015\n\n### 🎚️ 当前策略参数\nminimum_top_probability=0.42（联赛覆盖：epl/巴甲/MLS/西甲 0.45，欧冠 0.43，意甲/法甲/欧联 0.40）｜minimum_top_gap=0.10｜per_match_fraction=0.008｜max_orders_per_day=3｜纸盘模式\n\nscan: completed=4 remaining=11 batch_done=4/8 blocker=m016+k3-dispatch(尾部ValidationError,产物已落盘)"
+  }
+ ]
+}

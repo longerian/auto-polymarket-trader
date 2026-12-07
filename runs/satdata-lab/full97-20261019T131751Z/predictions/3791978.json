@@ -1,0 +1,12 @@
+{
+ "market_id": "3791978",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.55,
+  "draw": 0.24,
+  "away": 0.21
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning: Brentford hold the edge on essentially every signal. The Elo gap is +49.3 before home advantage (~+65), giving an effective edge around +114 and an Elo expected score near 0.66, which maps roughly to 0.53/0.26/0.21. The early-season table (5th vs 11th, unbeaten vs already beaten) and shot dominance in the two 2026-27 games (26–9 vs Spurs, 22–12 at Leeds) push Brentford up a little furth…",
+ "veto_reasons": []
+}

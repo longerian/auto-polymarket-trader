@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_AS_Roma_vs_Cagliari_Calcio",
+ "match": "AS Roma vs Cagliari Calcio",
+ "messages": [
+  {
+   "id": "cd23f90f-0d15-4fb3-8005-c854eb9bbe19",
+   "timestamp": "2026-10-27T17:49:30.525Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-28 01:45（北京时间）\n\n**认领候选**：m002 — AS Roma vs Cagliari Calcio（Serie A，开球北京时间 03:45）\n\n**最终决策**：✅ approve_trade → auto-execute 已通过全部 gates\n- **纸盘订单号**：`paper-daily-20261026T000510Z-m002-t2-76af67af77b9-1_1_1-conservative-1793123304`（状态 PAPER）\n- 订单：BUY home（罗马胜）@ 0.76 × 7.86 股，最大亏损 $6.05（20% 风险预算），模式 conservative，到期 19:44Z\n- 限额检查：eligible（orders_today 0，max_loss_fraction 0.8%）\n\n**T-2 复核要点**（比赛日当日信源，决策 cutoff 晚于全部信息发布）：\n- 🏥 **伤停刷新**：罗马官方大名单确认 Dybala（小腿）落选、Svilar/Koné/Pellegrini 缺阵，但首发框架完整（Malen 领衔，6 球队内最佳射手）；卡利亚里中场核心 **Winks 腰伤缺席**，可能变阵 4-2-3-1\n- 📊 **近况**：罗马联赛 15 场不败（W W D D W D）；卡利亚里三连胜后连负 Monza/Bologna，两轮 0 进球失 6 球\n- 🏟️ **H2H**：罗马主场对卡利亚里近 4 个赛季全胜零失球（missing-signals 必查项「H2H 结构先验核实」已用最新证据覆盖）\n- ☁️ 天气/旅途：罗马多云 31°C 无降水，罗马连续 5 场第 4 个主场，无不利因素\n- 📚 信源：AS Roma 官网（一手）、Fantacalcio.it、Pazzidifanta/TMW、Sports Mole，≥3 条证据 ≥2 独立出版方\n- 结论：home > draw > away，与市场 0.75/0.16/0.08 一致（aligned），high confidence；反面情形（卡利亚里客场开季三连胜 + 罗马近 3 轮 2 平）已记入 contrary_case\n\n无 missed，无 blocker。session_action=stop（terminal_completed），本 tick 结束。"
+  }
+ ]
+}

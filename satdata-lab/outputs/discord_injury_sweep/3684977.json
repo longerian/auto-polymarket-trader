@@ -1,0 +1,15 @@
+{
+ "market_id": "3684977",
+ "match": "Atalanta BC vs Bologna FC 1909",
+ "kickoff": "2026-08-31T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1541455639065133147",
+   "timestamp": "2026-08-24T14:34:23.214Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 22:30（北京时间）\n\n**认领候选**：m014 — Bologna FC 1909 vs SS Lazio（sea，市场 3502235，开赛 08-25 00:30 北京时间）\n\n**执行过程**：\n- 触发 T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失，已按意语源阶梯补写 `research/m014.json`（Sky Sport 预计首发、Lazio 7 人伤缺名单、Opta 历史统计）\n- T-2 复核要点（missing-signals 表无 sea 未查项，无额外必查缺口）：\n  - Lazio 伤缺 7 人（Isaksen/Cataldi/Tavares/Romagnoli/Patric/Gigot/Furlanetto），意大利杯刚被意乙 Mantova 淘汰，士气低落\n  - Bologna 侧 Orsolini/El Azzouzi 伤停口径分歧：按更新更近的意语源（Goal/Sky）采信两人可首发；已记入 limitations\n  - Opta 反证：Bologna 近 9 次赛季首战仅 1 胜，2026-03 Lazio 同球场 2-0 取胜 → 维持 medium 置信，排名 home > draw > away，与市场（主胜 0.43）一致\n  - 天气：博洛尼亚炎热（30°C+）、或有雷阵雨但无实害证据，中性\n- T-2 研究 JSON 已写入 lineage（home/draw/away，medium，aligned），attempt 已落盘\n\n**最终状态**：`required_action=wait_t2`、`session_action=stop`（terminal_completed）——引擎判定 T-2 决策窗口尚未开启，研究已完成落盘，下一 tick 接续。无纸盘订单号（未到 approve_trade）。"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

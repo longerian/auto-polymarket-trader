@@ -1,0 +1,12 @@
+{
+ "market_id": "5057134",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.23,
+  "draw": 0.26,
+  "away": 0.51
+ },
+ "confidence": "medium",
+ "evidence": "**Reasoning:** - **Elo:** Juventus lead by 87.3 even *after* Cagliari's home advantage (~+65) is baked in — on neutral terms the gap is ~150+. A pure Elo read translates to roughly a 50% away win expectation. - **Table/form:** Surface-level this looks close (Cagliari 4th, 12 pts; Juventus 7th, 10 pts), but it's only a 5-match sample and Cagliari's points are flattering. - **Shots — the key signal:…",
+ "veto_reasons": []
+}

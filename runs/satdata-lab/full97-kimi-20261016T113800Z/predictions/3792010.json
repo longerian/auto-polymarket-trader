@@ -1,0 +1,12 @@
+{
+ "market_id": "3792010",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.74,
+  "draw": 0.17,
+  "away": 0.09
+ },
+ "confidence": "high",
+ "evidence": "Elo +205；Man City 近10 W7D2、开季两连胜；Coventry 升班马两连败零进球；无 H2H。",
+ "veto_reasons": []
+}

@@ -1,0 +1,52 @@
+{
+ "market_id": "6171788",
+ "match": "Fulham FC vs Newcastle United FC",
+ "kickoff": "2026-11-07T15:00:00.000Z",
+ "records": [
+  {
+   "team_name": "Newcastle",
+   "player": "Joelinton",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Joelinton 伤缺、Ramsey 停赛、Livramento/Jaouen 缺席、MFP/Miley 成疑",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794056401895:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Newcastle",
+   "player": "Ramsey",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "Ramsey 停赛",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794056401895:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Newcastle",
+   "player": "Livramento",
+   "type": "injury",
+   "detail": "缺席",
+   "quote": "Livramento/Jaouen 缺席",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794056401895:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Newcastle",
+   "player": "Jaouen",
+   "type": "injury",
+   "detail": "缺席",
+   "quote": "Livramento/Jaouen 缺席",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794056401895:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Newcastle",
+   "player": "Miley",
+   "type": "doubt",
+   "detail": "成疑",
+   "quote": "MFP/Miley 成疑",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794056401895:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

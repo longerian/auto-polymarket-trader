@@ -1,0 +1,28 @@
+{
+ "market_id": "4016640",
+ "match": "Le Mans FC vs Racing Club de Lens",
+ "kickoff": "2026-09-13T15:15:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1545841256435818640",
+   "timestamp": "2026-09-05T17:01:15.876Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 01:00（北京时间）\n\n**认领候选**：m019 — OGC Nice vs Le Mans FC（Ligue 1，开球 02:45 北京时间）\n\n**最终决策**：❌ 终态 **no_trade**（T-2 复核后被策略 gate 否决，无纸盘订单）\n\n**T-2 复核要点**：\n- 尼斯开局低迷：两轮仅 1 分（0-0 洛里昂、0-3 巴黎FC），近 5 场 0 进球；OPTA 数据场均进球 0.00（联赛第 18）\n- 伤停：尼斯 Abergel（ACL 赛季报销）、Sanson、Abdi、Bombito 缺阵，Amoura 存疑；勒芒 Sidibé 停赛、Yohou/Larouci/Colas 伤缺，门将 Kocik 踝伤存疑\n- 勒芒攻击端火热：Mafouta 前 2 轮 3 球（并列射手榜第一），场均 2 球（联赛第 3）\n- T-2 刷新：无新增伤停/轮换信号（官方首发开赛前 ~1h 才公布），天气晴好无影响；missing-signals 登记表无 Ligue 1 命中条目\n- 研究排序 away > draw > home（中等置信），但未能通过确定性市场强度 gate → no_trade\n\n**执行说明**：该候选已到终态，session_action=stop，本次 tick 结束。"
+  },
+  {
+   "id": "1543610548665716767",
+   "timestamp": "2026-08-30T13:17:13.699Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 21:15（北京时间）\n\n**认领候选**：m002 — Stade Rennais vs Le Mans FC（Ligue 1 第2轮，Roazhon Park，开球 23:15）\n\n**最终决策**：approve_trade → 已自动下单（纸盘）\n- 订单号：`paper-daily-20260829T000519Z-m002-t2-b8953db5bfaa-1_1_1-conservative-1788095805`\n- 策略：BUY home @ 0.69 × 10.85 股，最大损失 $7.60（风险预算内），模式 conservative\n\n**T-2 复核要点**：\n- ✅ 伤停刷新：Le Mans 后防残缺 — Rayan Bamba（雷恩外租条款）确定缺席，队长 Yohou 大腿伤存疑，Larouci 亦有伤疑；雷恩 Mahdi Camara 解禁复出（Ouest-France / Sports Mole / Top Mercato 多源交叉）\n- ✅ 状态：雷恩 J1 客场 2-2 逼平 PSG（Szymański、Lepaul 进球），21 世纪主场对 Le Mans 不败；Le Mans 16 年重返 L1，J1 平 Brest\n- ⚠️ 反面：Le Mans 跨两级 12 场不败、雷恩近 5 场不胜且防守有瑕疵 → 置信 medium，非 high\n- missing-signals 登记表无 L1 同场景命中条目\n\n**纸盘订单号**：paper-daily-20260829T000519Z-m002-t2-b8953db5bfaa-1_1_1-conservative-1788095805（PAPER）\n\n候选已到终态（terminal_completed），本次 tick 结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548684245168427122",
+   "timestamp": "2026-09-13T13:18:17.210Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 21:15（北京时间）\n\n**认领候选**：m007 — Le Mans FC vs RC Lens（Ligue 1 第4轮，开球 23:15，市场 4016640）\n\n**最终决策**：approve_trade → 自动下单成功（paper 模式）\n- 策略：football_1x2_bounded_loss conservative，BUY away（Lens 胜）@ 0.60，12.44 股，最大损失 7.61 USDC（20% 风险预算内）\n- **纸盘订单号**：`paper-daily-20260912T120522Z-m007-t2-d1f34db6b66e-1_1_1-conservative-1789305471`（PAPER，无真实资金）\n\n**T-2 复核要点**（missing-signals 契约已执行：无 fl1 命中条目，UEL「欧战夹击下国内降温」场景已按契约检索）：\n- Lens 大面积伤停：Nawrocki（ACL 赛季报销）、Baidoo/Chavez/Titraoui 伤、Sagnan 停赛；周四刚踢欧冠客场（布拉格 2-3 十人取胜），疲劳+轮换风险真实\n- Lens 联赛状态降温：L1 仅 1胜2负（主场 0-1 负 Lorient），xG 优势仍明显（2.78 vs 2.05）\n- Le Mans 阵容近齐整（Sidibé 解禁复出，Kocik/Colas 复出待定），场场进球、主场 2-2 平 Brest，票房售罄\n- 天气晴朗 ~29°C 无实质影响；置信度 medium，away > draw > home，与市场一致\n- 首次 auto-execute 因 data-api 瞬时网络错误失败，原命令重试一次后成功\n\n候选终态（terminal_completed），本 session 结束。"
+  }
+ ],
+ "status": "hit"
+}

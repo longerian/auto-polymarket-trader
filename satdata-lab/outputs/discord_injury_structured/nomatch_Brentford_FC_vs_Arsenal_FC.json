@@ -1,0 +1,16 @@
+{
+ "market_id": "nomatch_Brentford_FC_vs_Arsenal_FC",
+ "match": "Brentford FC vs Arsenal FC",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Thiago",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 布伦特福德伤停名单扩至 9 人（Henry、Milambo、Wilson、Yarmolyuk、Da Silva、Hickey、Collins、Furo + Thiago 停赛至 12/5），防线/中场/锋线全线减员",
+   "message_id": "call_243cd9031d67431c913f0ac0:0",
+   "pit_class": "t24"
+  }
+ ]
+}

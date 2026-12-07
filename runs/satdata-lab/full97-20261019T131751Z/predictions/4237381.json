@@ -1,0 +1,12 @@
+{
+ "market_id": "4237381",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.5,
+  "draw": 0.27,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning: - **Elo:** Monaco +22.8 edge with home advantage already embedded — a modest lean to Monaco (roughly low-50s win expectancy before the draw adjustment). - **Table/form:** Monaco are unbeaten (3W-1D, rank 2, GA 2) versus Lens’s shaky 1W-1D-2L start (rank 10, GA 7). Monaco’s defense and results are clearly better, though the 2-1 at PSG came despite being heavily outshot (some fortune). - …",
+ "veto_reasons": []
+}

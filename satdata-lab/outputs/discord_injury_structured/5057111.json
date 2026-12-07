@@ -1,0 +1,104 @@
+{
+ "market_id": "5057111",
+ "match": "SS Lazio vs AC Monza",
+ "kickoff": "2026-10-11T13:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "SS Lazio",
+   "player": "Gudmundsson",
+   "type": "injury",
+   "detail": "确认缺阵",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SS Lazio",
+   "player": "Cataldi",
+   "type": "injury",
+   "detail": "确认缺阵",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SS Lazio",
+   "player": "Marusic",
+   "type": "injury",
+   "detail": "伤缺或替补",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SS Lazio",
+   "player": "Rovella",
+   "type": "injury",
+   "detail": "伤缺或替补",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SS Lazio",
+   "player": "Cancellieri",
+   "type": "injury",
+   "detail": "伤缺或替补",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SS Lazio",
+   "player": "Przyborek",
+   "type": "injury",
+   "detail": "伤缺或替补",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AC Monza",
+   "player": "Pessina",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AC Monza",
+   "player": "Ciurria",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AC Monza",
+   "player": "Ziółkowski",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛",
+   "message_id": "1558801072926236724",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 6,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

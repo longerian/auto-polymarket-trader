@@ -1,0 +1,52 @@
+{
+ "market_id": "6171223",
+ "match": "AJ Auxerre vs Paris FC",
+ "kickoff": "2026-11-07T18:00:00.000Z",
+ "records": [
+  {
+   "team_name": "Auxerre",
+   "player": "Dioubate",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "欧塞尔 Dioubate 停赛 + Okoh/Labeau-Lascary/Dioussé 伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794067200987:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Auxerre",
+   "player": "Okoh",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Okoh/Labeau-Lascary/Dioussé 伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794067200987:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Auxerre",
+   "player": "Labeau-Lascary",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Labeau-Lascary",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794067200987:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Auxerre",
+   "player": "Dioussé",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Dioussé",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794067200987:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Paris FC",
+   "player": "Sinayoko",
+   "type": "doubt",
+   "detail": "射手王（8 球）出战成疑",
+   "quote": "巴黎 FC 射手王 Sinayoko（8 球）出战成疑 + 4 人伤疑",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794067200987:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

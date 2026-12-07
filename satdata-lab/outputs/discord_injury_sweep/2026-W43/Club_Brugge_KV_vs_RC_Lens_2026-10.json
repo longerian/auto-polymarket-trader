@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Club Brugge KV vs RC Lens",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562518954063433844",
+   "timestamp": "2026-10-21T17:32:28.847000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 01:45（北京时间）\n\n**认领候选**：m005 — Club Brugge vs RC Lens（欧冠联赛阶段 MD3，开球 10-22 03:00）\n\n**最终决策**：approve_trade → 纸盘已提交\n- 策略：football_1x2_bounded_loss（conservative）\n- 方向：BUY home（Club Brugge）@ 0.53，7.05 份，max_loss $3.82（风险预算 20%）\n- 纸盘订单号：`paper-daily-20261020T000401Z-m005-t2-a4f99ffec415-1_1_1-conservative-1792603925`（remote_status: PAPER）\n\n**T-2 复核要点**（含 missing-signals 必查刷新）：\n- 阵容：Brugge 近乎全主力（仅 Ordóñez/Meijer 缺）；Lens 后防重建——Gradit 新增缺阵，Todibo 疑虑，预计 Baidoo-Antonio-Ganiou 三中卫 + 年轻门将 Risser\n- 欧战夹击场景（register 命中）：两队上次正式比赛均为 10/17-18 国内联赛，休息对等，无单侧疲劳差\n- 状态：Brugge 客场 4-3 胜 Inter 后四连胜；Lens 0-2 负 Sporting 后回稳，两队欧冠同积 3 分\n- 置信 medium（正式首发开赛前 1 小时才公布 + Lens 重建后防方差），排序 home > draw > away，与市场 0.52/0.53 一致，无 veto\n\n状态：terminal_completed，本 session 结束。"
+  }
+ ]
+}

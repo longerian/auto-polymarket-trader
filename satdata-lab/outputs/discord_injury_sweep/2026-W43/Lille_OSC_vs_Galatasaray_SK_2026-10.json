@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Lille OSC vs Galatasaray SK",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562479162525220928",
+   "timestamp": "2026-10-21T14:54:21.805000+00:00",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 22:53（北京时间）\n\n**认领候选**：m002 — Lille OSC vs Galatasaray SK（UCL 第3轮，开球 10-22 00:45 北京时间）\n**最终决策**：approve_trade → daily-auto-execute（auto 模式，全 gates 通过）\n\n**T-2 复核要点**\n- Lille：Tiago Santos、Ueda 伤缺，Ethan Mbappé 停赛；Özer、Alexsandro 复出，主力框架齐整（L'Équipe/MadeInFOOT）\n- Galatasaray：Rafael Leão 伤缺，Osimhen 领衔锋线（Yahoo × Maxifoot 交叉）\n- 结构性对冲：Lille 欧冠主场三连败、前两轮 0 分 vs Galatasaray 客战法国球队近 11 场仅 1 胜\n- 天气/行程：多云 8-13°C 可闭顶，无实质影响；双方均正常休息，无欧战夹击\n- missing-signals 必查项已刷新（轮换/伤停/首发），无未覆盖命中 → 给 medium confidence\n\n**纸盘订单**：`paper-daily-20261020T000401Z-m002-t2-3c14f2220b37-1_1_1-conservative-1792594403`\nBUY home (Lille) @ 0.44，size 8.45，max loss 3.82（risk budget 3.83 内），remote_status=PAPER\n\n✅ 候选终态完成（terminal_completed），本 session 结束"
+  }
+ ]
+}

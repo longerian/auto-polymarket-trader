@@ -1,0 +1,34 @@
+{
+ "market_id": "5009006",
+ "match": "TSG 1899 Hoffenheim vs Hamburger SV",
+ "kickoff": "2026-10-10T13:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548657541855313961",
+   "timestamp": "2026-09-13T11:32:10.644Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 19:30（北京时间）\n\n**认领候选**：m005 — RB Leipzig vs Hamburger SV（bun，market 4016609，开球 21:30 北京时间）\n\n**T-2 复核要点**：\n- HSV 垫底（0 分，0:7），主帅 Polzin 周五发布会确认 Bornauw（肌肉）、Amoako（病）、Røssing-Lelesiit（踝）、Dickes（肩）缺阵，防线五人减员（hsv.de 官方）\n- RBL 缺 Baumgartner、Reitz、Gebel、Klostermann，均非核心位置；主场作战（Bulinews + Transfermarkt 交叉）\n- 天气：多云 17-18°C，微风无雨，非实质因素（DWD/Wetterdienst）\n- 一条称主帅为 Demichelis 的轮换报道与现任主帅 Ole Werner 不符，按源质量规则弃用 → 故未给 high confidence\n- 结论：home > draw > away，medium，与市场（home 0.72/0.73）一致\n\n**最终决策**：研究通过，preflight ready（BUY home YES 0.73 × 10.30，max loss 7.62，auto 模式），但在生成 approve_trade 快照后的后续步骤抛出 `PolyApiException: operation failed`，状态转为 **investigate / blocked**（session_action=stop）。**未提交任何订单**（本阶段全程 read-only）。\n\n⚠️ 该候选停在 preflight_ready + blocker，需人工排查 Poly API 异常后补处理；本 session 按契约不再继续认领。"
+  },
+  {
+   "id": "1546139600639234190",
+   "timestamp": "2026-09-06T12:46:46.677Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 20:55（北京时间）\n\n**认领候选**：m005 — Hamburger SV vs 1. FSV Mainz 05（德甲第2轮，21:30 开球，run `t2-5a8a71229efd3a7c368970a5`）\n\n**最终决策**：终态 `no_trade`（T-2 复核后 finalize，非 blocker）\n\n**T-2 复核要点**：\n- 伤停刷新（近开赛最新证据）：美因茨减员更重 — Kohr（上轮对帕德博恩临场伤退）、Martel、Nebel、Hollerbach、Silas 均缺阵，Posch 复出；HSV 缺 Muheim、Rossing\n- 状态：HSV 首轮 0-2 负多特；美因茨 0-0 平帕德博恩（进攻端同样乏力）\n- 市场/赔率：约 34/27/39，客队轻微领先，市场一致性 aligned\n- 场地天气：汉堡 18°C 左右、基本无雨，无实质影响\n- 排序 away > home > draw，中等置信；双方均未展现出可下注的确定性优势，gate 判定 no_trade\n\n**纸盘订单**：无（未产生 approve_trade snapshot，无自动提交）"
+  },
+  {
+   "id": "1543282011677007882",
+   "timestamp": "2026-08-29T15:31:44.377Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:30（北京时间）\n\n**认领候选**：m017 — BV Borussia 09 Dortmund vs Hamburger SV（德甲，开球 2026-08-30 00:30 北京时间）\n**run_id**：t2-801677e7b7a33f0bdb91d785 / workflow wf-20260828T144244Z-5e064e6a7c40\n\n## ⚠️ 结果：blocker（研究未完成，未写 research JSON）\n\n**最终决策**：无 —— 未到达终态判定\n\n**诊断**：本 session 内所有联网检索工具连续失败（web_search、tavily_search、tavily_extract 均 `fetch failed` / 超时；直接 web_fetch 被 DNS 解析拦截为内网地址拒绝）。T-2 必查项（临近开赛伤停/轮换/首发刷新）无法获得任何证据，按契约「检索不完整应保持 unfinished，不得写浅薄低置信文件凑数」，未写入 `research/m017.json`，也未 rerun 阶梯。\n\n**影响**：该候选 kickoff 约 60 分钟后，本 session 为其最后可服务窗口，租约到期后大概率 missed。无任何远程写入、无订单。\n\n**建议人工**：① 检查 Gateway 主机网络/出站 DNS；② 若开球前网络恢复，可人工补做 T-2 研究或确认放弃该候选；③ 下一个候选请由后续 tick 正常认领。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1558442613319929870",
+   "timestamp": "2026-10-10T11:34:33.479Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-10 19:32（北京时间）\n\n**认领候选**：m006 — TSG Hoffenheim vs Hamburger SV（德甲第5轮，开球 21:30 北京时间）\n\n**最终决策**：approve_trade → 已通过 daily-auto-execute 干净提交（paper 模式，全部 policy gates eligible）\n\n**T-2 复核要点**：\n- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7\n- 霍芬海姆主力 XI 基本完整（Coufal/Lemperle 回归），仅 Hajdari/Bernardo 缺席；近 H2H 占优（上次 2-1，Ilzer 对 Polzin 全胜）\n- 反面信号：霍村自身状态差（4 轮 3 分，连败 OFI Crete 与 Paderborn），故 confidence 定为 medium 而非 high\n- missing-signals 登记表核对：无德甲场景命中条目；伤停/首发已在 T-2 全量刷新\n- 排序 home > draw > away，与市场一致（home 0.68/0.69）\n\n**纸盘订单**：`paper-daily-20261009T000502Z-m006-t2-b549ab9f4331-1_1_1-conservative-1791632057`（BUY home 0.69 × 10.86 股，max loss $7.61）"
+  }
+ ],
+ "status": "hit"
+}

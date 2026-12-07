@@ -1,0 +1,12 @@
+{
+ "market_id": "5009006",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.24,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning: - **Elo gap (+73.4)**: Hoffenheim is meaningfully stronger, and since home advantage (~+65) is already baked into the ratings, this reflects a genuine quality edge for Hoffenheim on top of playing at home. An Elo-based expectation translates to roughly a 0.60 win-equivalent score for the home side. - **Table/form**: Both teams are on 3 pts from 4 games, but the underlying numbers diverg…",
+ "veto_reasons": []
+}

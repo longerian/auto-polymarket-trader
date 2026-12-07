@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_m004_Torino_FC_vs_US_Lecce",
+ "match": "Torino FC vs US Lecce",
+ "kickoff_bj": "2026-11-07T14:00:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T12:04:34.597Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 20:00（北京时间）\n\n**认领候选**：m004 — Torino FC vs US Lecce（Serie A，北京 11/7 22:00 开球）\n**最终决策**：approve_trade（auto-enabled 变体，全部 gates 通过）→ 纸盘订单已提交\n**纸盘订单号**：`paper-daily-20261106T000024Z-m004-t2-19ca058dcf93-1_1_1-conservative-1794053030`（PAPER，BUY home YES 5.49 股 @ 0.54，max_loss $3.03）\n\n**T-2 复核要点**（意大利语 source ladder，≥3 条实质证据、多发布者交叉）：\n- **积分/近况**：都灵 13 分第 10（近两轮连败）；莱切 4 连败、仅高出降级区 2 分\n- **H2H 必查项**（missing-signals Serie A 命中刷新）：都灵近 4 个主场对莱切 3 胜 1 平零失球；36 次交锋 17-9-10 占优\n- **伤停刷新**：都灵缺 Rodríguez/Mandragora/Israel/Fortini 无停赛；莱切缺 Ilic/Berisha/Pierotti/Monteiro，但 Gaspar 解禁、Coulibaly/Geubbels 回归\n- **预测首发**：都灵 3-5-2（Adams+Simeone 锋线）；莱切 4-3-3（Sky/Gazzetta 11/7 更新）\n- **反证**：莱切客场射门输出高于都灵主场、伤停缓解 + 都灵连败 → 置信度收敛为 **medium**（不给 high），排序 home > draw > away，与市场（home 0.53/0.54）对齐\n- **限制**：web_fetch 全域被 SSRF 防护拦截，evidence 采用多家意语信源搜索快照交叉；无官方最终名单\n\nSession 终态 terminal_completed，本 tick 结束。"
+  }
+ ]
+}

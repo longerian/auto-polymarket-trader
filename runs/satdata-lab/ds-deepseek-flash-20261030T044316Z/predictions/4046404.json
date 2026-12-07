@@ -1,0 +1,27 @@
+{
+ "market_id": "4046404",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.27,
+  "draw": 0.29,
+  "away": 0.44
+ },
+ "confidence": "medium",
+ "evidence": "Elo gives Juventus a clear but not overwhelming edge once home advantage is applied; Juventus are unbeaten and defensively solid, while Sassuolo have mixed form but useful home scoring. Recent H2H slightly favors Juventus, and a low-scoring draw is plausible.\n\n{\"home\": 0.27, \"draw\": 0.29, \"away\": 0.44}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1621,
+  "completion_tokens": 2465,
+  "total_tokens": 4086,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2384
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1621
+ },
+ "elapsed_s": 16.3
+}

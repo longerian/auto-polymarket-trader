@@ -1,0 +1,22 @@
+{
+ "market_id": "3757656",
+ "match": "Real Sociedad de Fútbol vs RC Celta de Vigo",
+ "kickoff": "2026-09-03T19:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1542221537044598804",
+   "timestamp": "2026-08-26T17:17:47.522Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-27 01:15（北京时间）\n\n**认领候选**：m001 — Real Madrid vs Real Sociedad（La Liga，开赛 08-27 03:00 北京时间）\n\n**结果**：本 tick 未达终态，`session_action=stop`（budget_deferred）\n\n**过程**：\n- 认领后首轮输出 `required_action=research_t24`：该候选的 T-24 研究缺失（被有界 base batch 延迟，staging 中留有 m001 研究文件）\n- 已按 T-24 追补分支将 `.staging/m001.json`（8 条证据，ranking home/draw/away，confidence high）落位到 `runs/20260825T000340Z/research/m001.json`\n- rerun 后仍返回 `research_t24`（finalize 尚未覆盖其 digest），随后命令因 tick 预算（budget_deferred）主动停止\n- 已读 missing-signals.md：无「未查」级必查项命中本场景；T-2 刷新留待下一 tick\n\n**下一 tick 预期**：finalize_t24 覆盖 m001 digest 后进入 T-2 阶梯（伤停/首发/轮换必须重新刷新，Real Madrid 伤停名单较长：Militão、Rodrygo、Mendy 等缺阵，Bellingham 赛后冰敷待观察——这是 T-2 高置信前的关键复核点）\n\n**无 missed；无订单提交；只读，无远程写**"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545116827452182568",
+   "timestamp": "2026-09-03T17:02:38.547Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-04 01:20（北京时间）\n\n**认领候选**：m002 — Real Sociedad vs RC Celta（LaLiga，开球 09-04 03:00 北京时间）\n\n**T-2 研究与复核**：完成 source ladder（西语优先：Mundo Deportivo / AS，交叉 Sports Mole、Fox Sports）\n- 主队：Odriozola（ACL）、Marín 伤缺为存量；Remiro 肩伤评估可出战；主帅 Matarazzo 停赛看台指挥；新援 Sarr/Fort 可用\n- 客队伤停更重：Borja Iglesias、Febas 缺席大名单，Bajčetić 不可用；塞尔塔开局 1 分、两连败\n- H2H：皇社近 22 主场对塞尔塔 19 不败；天气晴好无物质影响\n- missing-signals 登记表无 LaLiga 场景命中；轮换/首发信号已按 T-2 契约刷新\n- 排序 home > draw > away，与市场（0.53/0.25/0.21）一致；置信度 medium（门将伤疑 + 主帅停赛 → 不给 high）\n\n**最终决策**：❌ 未能进入下单 — preflight 阶段被阻断，research 已 finalize（fingerprint 已写入）\n**阻断原因**：`authoritative platform fee is unavailable`（required_action=investigate，session_action=stop）\n\n**纸盘订单号**：无（未产生 approve_trade snapshot，未执行任何远程写入）\n\n⚠️ 本次 tick 到此终止（契约规定 stop 即不再续跑）。fee 数据源不可用属基础设施问题，建议人工检查 platform fee 获取链路后让其自然重试。"
+  }
+ ],
+ "status": "hit"
+}

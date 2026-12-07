@@ -1,0 +1,27 @@
+{
+ "market_id": "5009084",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.61,
+  "draw": 0.21,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap of +159.5 (with home advantage already included) gives Paris SG a clear but not overwhelming edge, roughly a 0.715 expected score. PSG\u2019s recent form is mixed (2W 2D 1L), while Le Mans are draw-heavy (1W 3D 1L), supporting a fairly high draw probability. No H2H data exists to adjust further.\n\n{\"home\": 0.61, \"draw\": 0.21, \"away\": 0.18}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1354,
+  "completion_tokens": 7548,
+  "total_tokens": 8902,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7437
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1354
+ },
+ "elapsed_s": 117.3
+}

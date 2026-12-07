@@ -1,0 +1,12 @@
+{
+ "market_id": "3829933",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.22,
+  "draw": 0.26,
+  "away": 0.52
+ },
+ "confidence": "medium",
+ "evidence": "Elo -138；Rennes 近10 W6D2、H2H 对 Angers 五场不败（4胜1平）；Angers 上季末 W1D4L5 弱势。",
+ "veto_reasons": []
+}

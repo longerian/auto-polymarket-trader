@@ -1,0 +1,117 @@
+{
+ "market_id": "4237381",
+ "match": "AS Monaco FC vs Racing Club de Lens",
+ "kickoff": "2026-09-18T18:45:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "AS Monaco FC",
+   "player": "Fati",
+   "type": "injury",
+   "detail": "进攻端缺员之一",
+   "quote": "- 反面：摩纳哥进攻端缺员（Fati、Teze、Coulibaly 等，Balogun/Minamino 存疑 + 一名边锋 psoas 存疑）；Sportytrader 仅给主胜 43.1%",
+   "message_id": "1550552613408481372",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "AS Monaco FC",
+   "player": "Teze",
+   "type": "injury",
+   "detail": "进攻端缺员之一",
+   "quote": "- 反面：摩纳哥进攻端缺员（Fati、Teze、Coulibaly 等，Balogun/Minamino 存疑 + 一名边锋 psoas 存疑）；Sportytrader 仅给主胜 43.1%",
+   "message_id": "1550552613408481372",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "AS Monaco FC",
+   "player": "Coulibaly",
+   "type": "injury",
+   "detail": "进攻端缺员之一",
+   "quote": "- 反面：摩纳哥进攻端缺员（Fati、Teze、Coulibaly 等，Balogun/Minamino 存疑 + 一名边锋 psoas 存疑）；Sportytrader 仅给主胜 43.1%",
+   "message_id": "1550552613408481372",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "AS Monaco FC",
+   "player": "Balogun",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 反面：摩纳哥进攻端缺员（Fati、Teze、Coulibaly 等，Balogun/Minamino 存疑 + 一名边锋 psoas 存疑）；Sportytrader 仅给主胜 43.1%",
+   "message_id": "1550552613408481372",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "AS Monaco FC",
+   "player": "Minamino",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 反面：摩纳哥进攻端缺员（Fati、Teze、Coulibaly 等，Balogun/Minamino 存疑 + 一名边锋 psoas 存疑）；Sportytrader 仅给主胜 43.1%",
+   "message_id": "1550552613408481372",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Nawrocki",
+   "type": "injury",
+   "detail": "ACL 伤停",
+   "quote": "- 朗斯 4 分列第 10，防线伤停危机（Nawrocki ACL、Baidoo、Chávez、Abdulhamid、Titraoui），上轮 2-2 平勒芒",
+   "message_id": "1550548977475260458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Baidoo",
+   "type": "injury",
+   "detail": "防线伤停危机之一",
+   "quote": "- 朗斯 4 分列第 10，防线伤停危机（Nawrocki ACL、Baidoo、Chávez、Abdulhamid、Titraoui），上轮 2-2 平勒芒",
+   "message_id": "1550548977475260458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Chávez",
+   "type": "injury",
+   "detail": "防线伤停危机之一",
+   "quote": "- 朗斯 4 分列第 10，防线伤停危机（Nawrocki ACL、Baidoo、Chávez、Abdulhamid、Titraoui），上轮 2-2 平勒芒",
+   "message_id": "1550548977475260458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Abdulhamid",
+   "type": "injury",
+   "detail": "防线伤停危机之一",
+   "quote": "- 朗斯 4 分列第 10，防线伤停危机（Nawrocki ACL、Baidoo、Chávez、Abdulhamid、Titraoui），上轮 2-2 平勒芒",
+   "message_id": "1550548977475260458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Titraoui",
+   "type": "injury",
+   "detail": "防线伤停危机之一",
+   "quote": "- 朗斯 4 分列第 10，防线伤停危机（Nawrocki ACL、Baidoo、Chávez、Abdulhamid、Titraoui），上轮 2-2 平勒芒",
+   "message_id": "1550548977475260458",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 5,
+  "home_doubt": 2,
+  "away_doubt": 0
+ },
+ "status": "extracted",
+ "team_level_notes": [
+  "摩纳哥约 8 人伤缺（一名边锋 psoas 存疑，未具名）；Golovin/Vanderson 停赛为 2 月旧闻（上次交锋），与本场无关已剔除"
+ ]
+}

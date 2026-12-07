@@ -1,0 +1,13 @@
+{
+ "market_id": "7326645",
+ "match": "FC Barcelona vs Club Atlético de Madrid",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:d6331299-c361-4cc2-b3f4-2e17dd7b0db7:message-tool:Dwx-Vj0OluRNCjyy_2ct6ap4:call_527cb709fabf48ecb304f2e4:0",
+   "timestamp": "2026-12-02T18:34:03.103Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 02:33（北京时间）\n\n**认领候选**：m010 — FC Barcelona vs Club Atlético de Madrid（LaLiga，market 7326645，开赛 2026-12-03 04:30 北京时间）\n\n**最终决策**：approve_trade → BUY home（巴萨胜）@ 0.70，限价 0.70，size 8.56，max loss 6.08（conservative 模式，covered outcome: home）\n\n**T-2 复核要点**（missing-signals 必查项已重新检索刷新）：\n- 🔴 赛前新增伤停（T-2 刷新关键）：巴萨主力后腰 De Jong 12-01 官方确认左小腿腓肠肌损伤，缺阵约一个月，确定缺席本场；Fermín López 停赛（首回合制胜功臣）→ 中场结构性削弱\n- 马竞三将伤缺：Sørloth、Cristian Romero、Lookman，无停赛\n- 积分 1v2（39 vs 34 分），巴萨近 5 场全胜、近 5 次交锋 4 胜（含 11 月客场 2-1 胜马竞）；Yamal 14 场 11 球 11 助攻\n- 天气（Camp Nou，多云无雨 15°C）与行程均无实质影响\n- 证据：Goal/TyC/RTVE/Notimérica（引巴萨官方公告）四源交叉；因伤停刷新后中场削弱为实质反向因素且首发未官方确认，confidence 定为 medium（非 high），与市场 0.70/0.16/0.14 aligned\n\n**纸盘订单号**：`paper-daily-20261201T055912Z-m010-t2-80b931bb7f66-1_1_1-conservative-1796236413`（PAPER 模式，gates 全部通过：eligible / ready / cash 749.04 / risk budget 内）\n\nsession_action=stop（terminal_completed），本次 tick 结束。"
+  }
+ ]
+}

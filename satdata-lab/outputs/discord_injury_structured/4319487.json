@@ -1,0 +1,84 @@
+{
+ "market_id": "4319487",
+ "match": "OGC Nice vs Lille OSC",
+ "kickoff": "2026-09-20T15:15:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "OGC Nice",
+   "player": "Mendy",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **尼斯**（第18名，2分，危机中）：Mendy、Bombito、Abergel、Sanson 均伤缺，Boudaoui 也缺阵，防线重组（Onze Mondial / Footix / Topmercato 多源交叉）",
+   "message_id": "1551220616257081375",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "OGC Nice",
+   "player": "Bombito",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **尼斯**（第18名，2分，危机中）：Mendy、Bombito、Abergel、Sanson 均伤缺，Boudaoui 也缺阵，防线重组（Onze Mondial / Footix / Topmercato 多源交叉）",
+   "message_id": "1551220616257081375",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "OGC Nice",
+   "player": "Abergel",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **尼斯**（第18名，2分，危机中）：Mendy、Bombito、Abergel、Sanson 均伤缺，Boudaoui 也缺阵，防线重组（Onze Mondial / Footix / Topmercato 多源交叉）",
+   "message_id": "1551220616257081375",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "OGC Nice",
+   "player": "Sanson",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **尼斯**（第18名，2分，危机中）：Mendy、Bombito、Abergel、Sanson 均伤缺，Boudaoui 也缺阵，防线重组（Onze Mondial / Footix / Topmercato 多源交叉）",
+   "message_id": "1551220616257081375",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "OGC Nice",
+   "player": "Boudaoui",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **尼斯**（第18名，2分，危机中）：Mendy、Bombito、Abergel、Sanson 均伤缺，Boudaoui 也缺阵，防线重组（Onze Mondial / Footix / Topmercato 多源交叉）",
+   "message_id": "1551220616257081375",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Lille OSC",
+   "player": "Igamane",
+   "type": "injury",
+   "detail": "膝伤缺席",
+   "quote": "- **里尔**（榜首，4轮10分）：仅 Igamane（膝伤）与 Nianzou 缺席，官方小组名单 J-1 已发布，主力齐整（Made in Dogues）",
+   "message_id": "1551220616257081375",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Lille OSC",
+   "player": "Nianzou",
+   "type": "injury",
+   "detail": "缺席",
+   "quote": "- **里尔**（榜首，4轮10分）：仅 Igamane（膝伤）与 Nianzou 缺席，官方小组名单 J-1 已发布，主力齐整（Made in Dogues）",
+   "message_id": "1551220616257081375",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

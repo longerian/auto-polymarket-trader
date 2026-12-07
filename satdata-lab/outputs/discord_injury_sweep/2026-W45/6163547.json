@@ -1,0 +1,13 @@
+{
+ "market_id": "6163547",
+ "match": "AS Roma vs US Sassuolo Calcio",
+ "kickoff_bj": "2026-11-07T19:45:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T17:49:23.746Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-08 01:45（北京时间）\n\n**认领候选**：m017 — AS Roma vs US Sassuolo Calcio（Serie A，开赛 11-08 03:45 北京时间，market 6163547）\n\n**最终决策**：研究完成 → approve_trade（保守策略 BUY home/罗马 YES，限价 0.74，target 8.10 股，max_loss $6.07）→ **自动执行被拦：`automatic trading is halted by an open diagnostic`（status=halted，无订单提交，无远程写发生）**。session_action=stop，本 tick 结束，未再认领兄弟候选。\n\n**T-2 复核要点**（对照 missing-signals 必查项全部刷新）：\n- 官方名单：罗马失 Mancini（右屈肌不适，兼退出国家队）、替补门将 Gollini（背伤）；Koné 回归预计首发；Dybala/Pellegrini/Svilar/Rensch 缺阵（AS Roma 官网 + Corriere dello Sport，11-07）\n- 萨索洛：缺队长 Berardi 与 Volpato，Aquilani 阵型仍有疑问；Thorstvedt 解禁（Sky Sport 赛日首发，11-07 17:25）\n- 当季 form/积分（10-16 教训必查）：罗马第 3 联赛不败、28 球意甲最强攻击；萨索洛第 17 四连败、26 失球意甲最差防守、客场上次赢球在 2 月\n- H2H 先验核实（10-16 教训必查）：方向罗马占优——24 次交锋萨索洛仅 2 胜、近 4 次全负\n- 结论 home > draw > away，与市场 0.73/0.15/0.10 对齐，high confidence\n\n**纸盘/实际订单**：无（gate 拦截，未下单）\n\n⚠️ **需人工关注**：自动交易通道因一个未关闭的 diagnostic 处于 halted 状态；本次 approve_trade 未执行，候选已到终态。建议老板查看 open diagnostic（`python trader.py scan-progress --json` 或诊断面板）后决定是否人工补单或关闭诊断。"
+  }
+ ]
+}

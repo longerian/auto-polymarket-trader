@@ -1,0 +1,12 @@
+{
+ "market_id": "4016607",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.71,
+  "draw": 0.18,
+  "away": 0.11
+ },
+ "confidence": "high",
+ "evidence": "**Reasoning:** - **Elo**: A +243.6 gap (with home advantage already baked in) is very large — pure Elo gives Lille roughly an 80% expected-points share, which typically maps to a 1X2 distribution around 70/19/11. - **Table/form**: Lille are unbeaten (2W 1D, +3 GD) and sit 5th; Troyes have already leaked 7 goals in 3 games, including a 2-6 home humiliation by Strasbourg where they conceded 12 shots…",
+ "veto_reasons": []
+}

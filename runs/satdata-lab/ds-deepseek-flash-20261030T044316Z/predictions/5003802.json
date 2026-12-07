@@ -1,0 +1,27 @@
+{
+ "market_id": "5003802",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.56,
+  "draw": 0.25,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Napoli hold a clear Elo edge, and the home advantage makes them the deserved favourite despite a slower start. Frosinone have the better early table position and form, but their shot numbers suggest some overperformance, while Napoli\u2019s home performances have generally been more controlling. The H2H is mixed but not strongly against Napoli at home. I\u2019ll shade the home win down slightly for Frosinone\u2019s momentum and raise the draw/away shares.\n\n{\"home\": 0.56, \"draw\": 0.25, \"away\": 0.19}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1546,
+  "completion_tokens": 4441,
+  "total_tokens": 5987,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4320
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1546
+ },
+ "elapsed_s": 29.2
+}

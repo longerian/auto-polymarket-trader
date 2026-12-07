@@ -1,0 +1,19 @@
+{
+ "market_id": "5470554",
+ "match": "Jagiellonia Białystok vs RSC Anderlecht",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562875647410307126",
+   "timestamp": "2026-10-22T17:09:51.168000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 01:06（北京时间）\n\n**认领候选**：m016（market 5470554，workflow wf-20261021T000543Z-68982adbd5fd，kickoff 2026-10-23 03:00 UTC+8）\n\n**过程**：\n- 首次 daily-run 返回 `research_t24` → 触发 T-24 追补分支：k3-dispatch 成功完成 T-24 研究 promote（validation: valid）\n- 重跑同命令进入 T-2 阶梯前被 **budget_deferred**：occurrence 已 durable 重排队，租约已释放\n\n**最终决策**：未到终态（未 approve / no_trade），无纸盘订单\n\n**T-2 复核要点**：m016 的 T-24 研究已补齐，下一次 15 分钟 tick 会重新认领并从 durable checkpoint 继续 T-2 阶梯\n\n**session_action = stop（budget_deferred）** → 本 session 按 contract 结束，不再继续 dispatch"
+  },
+  {
+   "id": "1562889005706514518",
+   "timestamp": "2026-10-22T18:02:56.034000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 02:15（北京时间）\n\n**认领候选**：m016 — Jagiellonia Białystok vs RSC Anderlecht（UEL，kickoff 10-23 03:00 CST，市场 5470554 = 主队胜 Yes/No）\n**run_id**: `t2-31b198470677763ce9421cbf`\n\n## ❌ 结果：blocker — 研究未完成，未写 research JSON\n\nT-2 source ladder 无法执行：外部检索通道全部失效\n- web_search（searxng provider）：多条英文/波兰语查询均返回 0 结果\n- Tavily：432 配额超限（plan usage limit）\n- web_fetch 直连 Bing/DuckDuckGo：被网络策略阻断（resolves to private IP）\n\n按契约不写浅层低置信文件、不伪造研究成功；该候选 T-2 research 保持未完成（无 research/m016.json，无目录污染），留给下一次 occurrence 重试（但 kickoff 仅剩约 45 分钟，大概率 missed）。\n\n## 诊断提醒（需人工）\n1. **searxng 搜索通道疑似故障**——不是查询太冷门，是所有查询 0 结果\n2. Tavily 配额耗尽可能影响其他 lane（scan-6h 等），建议检查配额"
+  }
+ ]
+}

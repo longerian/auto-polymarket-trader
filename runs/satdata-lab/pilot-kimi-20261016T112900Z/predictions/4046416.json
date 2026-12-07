@@ -1,0 +1,12 @@
+{
+ "market_id": "4046416",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.7,
+  "draw": 0.18,
+  "away": 0.12
+ },
+ "confidence": "high",
+ "evidence": "Elo +212；Inter 三连胜、主场火力强（4-1蒙扎、29射那不勒斯）；Udinese 中游，H2H 近5次 Inter 4胜1负（唯一爆冷为上季主场1-2）。",
+ "veto_reasons": []
+}

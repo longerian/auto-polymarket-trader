@@ -1,0 +1,64 @@
+{
+ "market_id": "5590057",
+ "match": "Atalanta BC vs Frosinone Calcio",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Atalanta BC",
+   "player": "Hien",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Hien/Scalvini/Kossounou/Pompei/Kolašinac（Goal.com IT + infobetting 双源）",
+   "message_id": "1563889609069568154",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Atalanta BC",
+   "player": "Scalvini",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Hien/Scalvini/Kossounou/Pompei/Kolašinac（Goal.com IT + infobetting 双源）",
+   "message_id": "1563889609069568154",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Atalanta BC",
+   "player": "Kossounou",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Hien/Scalvini/Kossounou/Pompei/Kolašinac（Goal.com IT + infobetting 双源）",
+   "message_id": "1563889609069568154",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Atalanta BC",
+   "player": "Pompei",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Hien/Scalvini/Kossounou/Pompei/Kolašinac（Goal.com IT + infobetting 双源）",
+   "message_id": "1563889609069568154",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Atalanta BC",
+   "player": "Kolašinac",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 缺 Hien/Scalvini/Kossounou/Pompei/Kolašinac（Goal.com IT + infobetting 双源）",
+   "message_id": "1563889609069568154",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

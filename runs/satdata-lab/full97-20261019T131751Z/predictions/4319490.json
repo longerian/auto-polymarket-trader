@@ -1,0 +1,12 @@
+{
+ "market_id": "4319490",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.34,
+  "draw": 0.27,
+  "away": 0.39
+ },
+ "confidence": "low",
+ "evidence": "- Elversberg: 2W-1L, with impressive wins over Leverkusen (3-2) and Gladbach (4-3, away) and a narrow 1-2 home loss to Bayern despite being heavily outshot. Resilient, high-variance attack. - Schalke: 1W-1D-1L. Encouraging 3-1 away win at Union Berlin and a gritty 0-0 vs Bayern, but a concerning 0-3 collapse at Augsburg. The 2023 results (top-flight before promotion gap) suggest defensive fragilit…",
+ "veto_reasons": []
+}

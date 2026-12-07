@@ -1,0 +1,27 @@
+{
+ "market_id": "3691276",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.44,
+  "draw": 0.29,
+  "away": 0.27
+ },
+ "confidence": "medium",
+ "evidence": "Osasuna\u2019s effective Elo edge at home is about +56 after applying home advantage, making them a slight favourite despite nearly level raw ratings. Early-season table and Getafe\u2019s away loss also point mildly toward Osasuna, but Osasuna\u2019s longer home form is mixed and the H2H is tight, so a draw and away win remain realistic.\n\n{\"home\": 0.44, \"draw\": 0.29, \"away\": 0.27}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1670,
+  "completion_tokens": 6999,
+  "total_tokens": 8669,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6897
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1670
+ },
+ "elapsed_s": 73.2
+}

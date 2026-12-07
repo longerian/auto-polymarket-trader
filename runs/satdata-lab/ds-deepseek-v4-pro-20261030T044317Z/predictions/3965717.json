@@ -1,0 +1,27 @@
+{
+ "market_id": "3965717",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.45,
+  "draw": 0.27,
+  "away": 0.28
+ },
+ "confidence": "medium",
+ "evidence": "Rennes have a modest Elo edge and stronger early-season form, with Marseille struggling away from home. The recent head-to-head slightly favours the home side in this fixture, but Marseille\u2019s quality keeps it close.\n{\"home\": 0.45, \"draw\": 0.27, \"away\": 0.28}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1648,
+  "completion_tokens": 5325,
+  "total_tokens": 6973,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5255
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1648
+ },
+ "elapsed_s": 63.4
+}

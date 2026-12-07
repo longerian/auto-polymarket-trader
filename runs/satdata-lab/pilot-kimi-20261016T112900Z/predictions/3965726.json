@@ -1,0 +1,12 @@
+{
+ "market_id": "3965726",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.4,
+  "draw": 0.3,
+  "away": 0.3
+ },
+ "confidence": "low",
+ "evidence": "Elo +16 势均力敌，双方均0胜(1平1负)；Union 主场曾3-3法兰克福有火力但0-4惨败勒沃库森；Schalke 时隔多年回德甲、数据陈旧(2023)，逼平拜仁但0-3奥堡。高不确定性，略偏主队。",
+ "veto_reasons": []
+}

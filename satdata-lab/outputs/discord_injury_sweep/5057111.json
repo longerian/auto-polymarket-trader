@@ -1,0 +1,118 @@
+{
+ "market_id": "5057111",
+ "match": "SS Lazio vs AC Monza",
+ "kickoff": "2026-10-11T13:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1549828246495952897",
+   "timestamp": "2026-09-16T17:04:08.381Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-17 01:02（北京时间）\n\n**认领候选**：m005 — AC Milan vs Sport Lisboa e Benfica（UEL，kickoff 09-17 03:00 北京时间，San Siro）\n\n**最终决策**：✅ approve_trade（auto，conservative 模式）→ 纸盘已下单\n- 纸盘订单号：`paper-daily-20260915T000150Z-m005-t2-d181a647cc19-1_1_1-conservative-1789578228`（remote_status: PAPER）\n- 方向：BUY home（Milan 胜）@ 0.43，size 8.61，最大损失 3.81（20% 风险预算内）\n- Policy gates：全部 eligible（orders_today=0，无 reasons）\n\n**T-2 复核要点**：\n- 🔄 **米兰轮换**（missing-signals 必查项已刷新）：Sky Sport Italia 赛日预览确认 Amorim 大幅轮换——Modric/Rabiot 轮休，Musah/Jashari/Terracciano/Bartesaghi 预计首发，3-4-2-1\n- 🏥 **伤停**：Benfica 缺 Bah（肩）与 Umeh（肌肉），右路 ballottaggio Banjaqui/Aursnes；Milan 无新增缺席\n- 📊 **状态对比**：Benfica 各线 7 连胜、本赛季不败 vs Milan 联赛两连平（2-2 Lazio）；上次交锋 1-1\n- ⚠️ 因轮换幅度大 + 客队状态火热，研究置信度定为 **low**，排序 home > away > draw，与市场方向（主队小热门）一致\n\nresearch artifact 已写入该 lineage 的 research/m005.json，终态 terminal_completed。"
+  },
+  {
+   "id": "1548332903853854772",
+   "timestamp": "2026-09-12T14:02:10.913Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 22:00（北京时间）\n\n**认领候选**：m014 — SS Lazio vs AC Milan（Serie A 第 4 轮，市场 4046400，开赛 2026-09-13 00:00 北京时间）\n\n**T-2 复核要点**（意/英双语 source ladder，T-2 当日刷新，未沿用 T-24 陈旧结论）：\n- 伤停：Milan 阵容零伤病零停赛（Gabbia 伤愈可替补）；Lazio 缺 7 人（Marusic/Patric/Rovella/Cataldi/Furlanetto 等），中场选择受限（Virgilio + WhoScored 交叉一致）\n- 首发：Lazio 4-3-3（Pinamonti 复出首发、Frattesi 连续 3 轮破门）；Milan 3-4-2-1（Cisse 首发、Pulisic 替补、Rabiot 存疑）（MilanNews/Sky，开赛前 ~2h）\n- 数据：Lazio 3 战全胜 9 分但场均仅 1.3 球；Milan 7 分、场均 2 球失 0.5 球；模型与多庄家均小幅倾向客队（Milan 39.8% > Lazio 32.8%）\n- H2H：Lazio 近 3 个主场对 Milan 不败（2 胜 1 平），本地预览多判均势\n- 必查项刷新：missing-signals 登记表无 Serie A 场景命中，无未覆盖 must-check 缺口\n\n**最终决策**：approve_trade — 排名 away > draw > home，medium confidence，与市场结构一致（away≈0.45 / draw≈0.30 / home≈0.25）\n\n**纸盘订单**：`paper-daily-20260911T000548Z-m014-t2-1db2c8aef8cf-1_1_1-conservative-1789221711`（PAPER，BUY away @ 0.46，size 8.05，max loss $3.80，政策全部 gates 通过，风险占equity 0.5%）\n\n候选已到终态（session_action=stop），本次 tick 结束，后续到期候选归下一个 15 分钟 tick。"
+  },
+  {
+   "id": "1546562472889028708",
+   "timestamp": "2026-09-07T16:47:07.278Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-08 00:45（北京时间）\n\n**认领候选**：m018 — Udinese Calcio vs SS Lazio（Serie A 第3轮晚场，开球 02:45 北京时间）\n**最终决策**：终态 **no_trade**（T-2 复核未通过，候选就此关闭，无订单）\n\n## T-2 复核要点\n- **排名**：away 微弱第一（Lazio 两连胜、阵容深度略优）> draw > home；置信度 **low**\n- **伤停刷新（T-2 阶梯重查）**：\n  - Udinese：Zaniolo（股二头肌损伤，缺阵至 9/19）、Palma（内收肌损伤）确认缺席\n  - Lazio：Rovella、Cataldi 缺席，Belahyane 顶替；新援 Gudmundsson 板凳、Pinamonti 首发\n- **首发**：双方均为大概率阵容（Sky/Di Marzio/Corriere 一致），官方名单尚未公布\n- **天气**：乌迪内晚间局部多云无雨，无实质影响\n- **missing-signals 登记**：无同联赛（Serie A）未查条目命中；已按源质量条目排除非权威面板站\n- **否决原因**：市场三向几乎均分（home 0.345 / draw 0.315 / away 0.345），无定价错位；low confidence 不满足入场门槛\n\n**纸盘订单**：无（no_trade，无远程写入）\n下一个 T-2 候选（m019/3868710，01:30 槽位）由下一次 dispatcher tick 处理。"
+  },
+  {
+   "id": "1541455639065133147",
+   "timestamp": "2026-08-24T14:34:23.214Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 22:30（北京时间）\n\n**认领候选**：m014 — Bologna FC 1909 vs SS Lazio（sea，市场 3502235，开赛 08-25 00:30 北京时间）\n\n**执行过程**：\n- 触发 T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失，已按意语源阶梯补写 `research/m014.json`（Sky Sport 预计首发、Lazio 7 人伤缺名单、Opta 历史统计）\n- T-2 复核要点（missing-signals 表无 sea 未查项，无额外必查缺口）：\n  - Lazio 伤缺 7 人（Isaksen/Cataldi/Tavares/Romagnoli/Patric/Gigot/Furlanetto），意大利杯刚被意乙 Mantova 淘汰，士气低落\n  - Bologna 侧 Orsolini/El Azzouzi 伤停口径分歧：按更新更近的意语源（Goal/Sky）采信两人可首发；已记入 limitations\n  - Opta 反证：Bologna 近 9 次赛季首战仅 1 胜，2026-03 Lazio 同球场 2-0 取胜 → 维持 medium 置信，排名 home > draw > away，与市场（主胜 0.43）一致\n  - 天气：博洛尼亚炎热（30°C+）、或有雷阵雨但无实害证据，中性\n- T-2 研究 JSON 已写入 lineage（home/draw/away，medium，aligned），attempt 已落盘\n\n**最终状态**：`required_action=wait_t2`、`session_action=stop`（terminal_completed）——引擎判定 T-2 决策窗口尚未开启，研究已完成落盘，下一 tick 接续。无纸盘订单号（未到 approve_trade）。"
+  },
+  {
+   "id": "1550548609626280077",
+   "timestamp": "2026-09-18T16:46:36.335Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 00:59（北京时间）\n\n**认领候选**：m003 — AC Monza vs US Sassuolo Calcio（Serie A，开球 09-19 02:45 北京时间，market 4233527，run_id t2-00c1445fd40f7e3fe785cfc3）\n\n**最终决策**：🚫 终态 no_trade（T-2 review finalized no_trade，candidate terminal；session_action=stop，本次 tick 到此结束，不再认领下一个）\n\n**T-2 复核要点**：\n- 排序 away > home > draw，置信 medium，与市场对齐（away 0.36 / home 0.33 / draw 0.29，价差极窄）\n- 必查项刷新（missing-signals 闭环）：无同联赛命中条目；伤停/首发已在 T-2 重查——Sassuolo 赛日官宣 7 人缺阵（Idzes 新增四头肌伤、Candé、Walukiewicz、Pieragnolo、Boloca、Koné、Volpato），无停赛；Monza 缺 Pessina/Ciurria/Ngonge/Ziolkowski，Mangas 回归\n- Sassuolo 状态火热（3-2 胜尤文、4 场不败、连续 6 场进球），但客场 2 连不胜 + 连续 5 场失球 + 后防减员严重；Monza 仅 1 分但连续 6 场破门、上次交锋 1-0 取胜\n- 结论：客队优势过于微弱、盘口过度紧凑，不足以支撑下注 → no_trade\n\n**纸盘订单**：无（未产生 approve_trade snapshot，无远程写入）"
+  },
+  {
+   "id": "1549099026870312961",
+   "timestamp": "2026-09-14T16:46:28.874Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 00:45（北京时间）\n\n**认领候选**：m003 — FC Internazionale Milano vs Udinese Calcio（Serie A，开球 09-15 02:45 北京时间，市场 4046416）\n\n**最终决策**：✅ approve_trade → 纸盘自动执行成功（PAPER）\n- 策略：football_1x2_bounded_loss v1.1.1（conservative，auto 模式）\n- 方向：BUY home（Inter 胜）@ 限价 0.81，数量 9.32 股\n- 最大损失：$7.62（风险预算 $7.62 内），命中利润 $1.70\n- 纸盘订单号：`paper-daily-20260913T120153Z-m003-t2-d3fd7486d47c-1_1_1-conservative-1789404369`\n- 策略 gates 全部通过（policy eligible，无 blockers）\n\n**T-2 复核要点**（missing-signals 已读，无 Serie A 场景命中）：\n- Inter 联赛 3 战全胜（Monza/Cagliari/Napoli），周中欧冠负皇马但 T-2 阵容主力框架保留（Stones 首发 debut、Lautaro 领衔，Dimarco 伤愈替补）\n- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负\n- 反面证据已纳入：Udinese 上次客场对 Inter 取胜（Opta）+ Inter 欧战后疲劳风险\n- 多源交叉（Di Marzio / Goal Italia / Sports Mole / Eurosport-Opta），confidence: high，与市场 home≈0.80 对齐"
+  },
+  {
+   "id": "1549065137535844413",
+   "timestamp": "2026-09-14T14:31:49.027Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-14 22:30（北京时间）\n\n**认领候选**：m001 — Como 1907 vs Parma Calcio 1913（Serie A，开球 09-15 00:30 北京时间）\n**最终决策**：approve_trade → 已自动执行（paper）\n**订单**：BUY Como 胜 @ 0.80 × 9.43 股，最大损失 $7.62（conservative 有界损失，策略 1.1.1）\n**纸盘订单号**：`paper-daily-20260913T120153Z-m001-t2-8e69c12164ee-1_1_1-conservative-1789396289`（状态 PAPER，policy eligible，无 blocker）\n\n**T-2 复核要点**（research JSON 已写入 lineage）：\n- 伤停刷新：Como 缺 Addai/Kuehn，Parma 缺 Bernabé/Nicolussi Caviglia；双方无停赛（双方官方召集名单，18:05 更新）\n- 首发轮换：Como 欧冠 4-1 莱比锡后存在 ballottaggi（Milla/Perrone、Douvikas/Kean），Parma 沿用 1-1 平 Monza 的 3-5-2 基本盘\n- 状态差：Como 近5场 WWWDW / Parma 3轮1分、客场三连败零进球；模型 Como 胜约 65%\n- 置信 medium（missing-signals 轮换场景先例未被最终官方首发完全覆盖，不满足 high）\n- 天气/旅行无实质性影响\n\n候选已至终态（terminal_completed），本次 session 结束。"
+  },
+  {
+   "id": "1548650610293870694",
+   "timestamp": "2026-09-13T11:04:38.031Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 19:03（北京时间）\n\n**认领候选**：m004 — US Lecce vs AC Monza（Serie A 第4轮，Via del Mare，今晚 21:00 开球）\n**Run**: t2-c4a7ce0ad0fbc1c41629b526 / wf-20260912T120522Z-8b632acb9f3b\n\n**最终决策**：终态 `no_trade`（T-2 复核裁决，session_action=stop，无远程写入）\n\n**T-2 复核要点**：\n- 排名 home > draw > away，但置信度 **low**——市场三向近乎均分（home 0.345 / draw 0.315 / away 0.345），无足够 edge 支持下注\n- **Monza 伤病危机**：Cutrone、Pessina、Varela、Ngonge、Ciurria、Touré、Ziółkowski 共 7 人缺阵（FotMob/Scores24 交叉确认）→ 支持主队的核心理由\n- **反向证据**：Lecce 前 3 轮仅 2 进球、两连败；Sports Mole、calcio.com 预测 1-1，sportsgambler 推荐 Monza +0.25\n- **H2H**（Opta）：Via del Mare 3 次交锋主队不败（1胜2平），且场场双方破门\n- **必查项刷新**（missing-signals PR #74）：无 Serie A 场景登记条目命中；双方均无欧战夹击，无轮换动机信号；已刷新伤停/首发/赛程，无重大 late change（Varela 出场状态存在源间冲突，已记入 limitations）\n- 天气无异常迹象（9 月中旬 Lecce，非重大影响）\n\n**纸盘订单号**：无（no_trade，未产生订单）"
+  },
+  {
+   "id": "1546135588569358427",
+   "timestamp": "2026-09-06T12:30:50.125Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 20:42（北京时间）\n\n**认领候选**：m004 — Parma Calcio 1913 vs AC Monza（Serie A 第3轮，Tardini，21:00 开球）\n**最终决策**：`no_trade`（终态，未下单，无纸盘订单）\n\n## T-2 复核要点\n- **伤停刷新**：Parma 缺 Nicolussi Caviglia（耻骨术后长期缺阵），Bernabé/Diallo 存疑；Monza 缺 Pessina（膝伤至10-11月）、Ciurria 待评估、Varela（开季3场4球）内收肌伤，Cutrone 伤愈复出\n- **首发**：开赛前官方名单尚未公布，基于 Sky Sport/Tuttosport 赛前日大概率阵容（Parma 3-5-2，Monza 3-4-2-1），个别位置仍有变数\n- **格局**：两队均 0 分，Parma 主场轻微热门（≈2.45）；但 Parma 联赛+杯赛三连败且 0 进球，历史交锋近 8 次 6 平（上次 1-1），平局风险显著 → 仅 medium confidence\n- **missing-signals 闭环**：登记表无 Serie A 常规联赛场景命中条目；轮换/伤停/首发必查项已在 T-2 全量刷新，无 high confidence 资格\n- **限制**：帕尔马天气专项检索失败（无极端天气线索），已记入 limitations\n\n结论：T-2 复核后 finalize 判定 no_trade（市场接近五五开+平局高企，无可执行 edge）。session_action=stop，本 tick 结束。"
+  },
+  {
+   "id": "1545750872628269137",
+   "timestamp": "2026-09-05T11:02:06.697Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:00（北京时间）\n\n**认领候选**：m001 — ACF Fiorentina vs Torino FC（Serie A，开球 21:00，market 3789622）\n**run_id**：t2-64e1b0c86f26647397bde81e\n\n## T-2 复核要点（意大利语源阶梯已完成）\n- **伤停**：双方均无停赛；Fiorentina 仅缺 Parisi（Kean 另列缺阵）；Torino 缺 Casadei（肌腱不适，确认缺阵），Israel/Pellegri 待评估（Gazzetta + DAZN + Tuttofantacalcio 三源交叉）\n- **状态**：两队均 0 分。Fiorentina 联赛两连败（0-4 Roma、0-3 Frosinone）；Torino 联赛 0 分且周中 Coppa Italia 0-1 负 Monza 出局\n- **反证（已计入）**：Grosso 生涯 3 战 Torino 全败；上次交锋 2-2；Fiorentina 主场刚负升班马 → 置信度压至 medium，非 high\n- **天气**：佛罗伦萨比赛日高温，两队同等受影响，非重大\n- **missing-signals 登记**：无 Serie A 同场景条目命中；轮换/首发信号已按 T-2 契约刷新\n\n## 最终决策\n研究 JSON 已写入并被消费，阶梯推进到 **preflight_ready**，但在预检执行阶段遭遇 **ConnectError: operation failed**（网络连接失败，required_action=investigate，session_action=stop）。按契约本 session 立即终止，不再认领下一个候选。\n\n**无订单提交**（纸盘订单号：无）。research 快照已持久化，下一次 occurrence 会从此恢复；若 ConnectError 持续，建议人工检查网络/API 连通性。"
+  },
+  {
+   "id": "1543293755363303497",
+   "timestamp": "2026-08-29T16:18:24.290Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 00:22（北京时间）\n\n**认领候选**：m019 — Monza vs Udinese（市场 3618922，意甲第2轮，开球 00:30 北京时间）\n**本次动作**：T-24 追补分支（claim_count 6）——该候选 T-24 研究缺失，已完成源阶梯检索（Sky Sport 意大利疑似/确认首发、Sports Mole、Scores24、Starting11 伤停清单），T-24 研究 JSON 已写入 `runs/20260828T144244Z/research/m019.json`（home 0.33 / draw 0.29 / away 0.38，medium，无 veto；missing-signals 登记表无意甲条目，轮换/伤停/首发必查项已在 T-2 刷新）。\n\n**最终决策**：未到达决策终态。rerun 后输出 `session_action=stop / session_reason=budget_deferred`（本 tick 剩余预算不足以覆盖重研究 + finalize 尾部），候选已 durable requeue（租约释放、checkpoint 完好），按契约立即结束本次 session，归下一个 15 分钟 tick 认领续跑。\n\n**风险提示**：开球时间 00:30 北京时间，下一 tick（00:32）可能已过 `t2_usable_until` 窗口而转为 missed/expire；若如此属预期 fail-closed 行为，无需人工干预。无纸盘订单。"
+  },
+  {
+   "id": "1543293373987819530",
+   "timestamp": "2026-08-29T16:16:53.363Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 00:15（北京时间）\n\n**认领候选**：m019 — AC Monza vs Udinese Calcio（Serie A，market 3618922，开赛 08-30 00:30）\n\n**结果**：tick 以 `session_action=stop / budget_deferred` 结束，未到达交易决策，无纸盘订单。\n\n**过程要点**：\n- T-24 研究缺失（被 base batch 延迟），已按 Issue #54 R3 追补：完成意大利语 source ladder（Gazzetta / DAZN / Sky Sport、WhoScored、当地媒体），研究结论 away 0.39 / draw 0.31 / home 0.30，confidence medium\n- 研究产物已按 specialist-delegation 契约写入 `.staging/m019.json`，等待 orchestrator 验证后 promote（首次直写权威路径被守卫隔离为 routing-violation，已改走 staging 正路）\n- 重跑后 tick 预算耗尽，t2 ladder 未推进到 T-2 阶段\n\n**下一步**：下一 tick 会重新认领该候选（租约已释放），T-2 必查项（轮换/伤停/首发刷新，含 missing-signals 登记表）届时执行。无需人工干预，但 m019 距开赛仅 ~15 分钟，本候选大概率以 missed 收场。"
+  },
+  {
+   "id": "1543290250737229884",
+   "timestamp": "2026-08-29T16:04:28.722Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 00:02（北京时间）\n\n**认领候选**：m019 — AC Monza vs Udinese Calcio（Serie A 第2轮，开赛 2026-08-30 00:30 北京时间，市场 3618922，claim_count=4）\n\n**结果**：预算延迟（budget_deferred）— 候选已 durable requeue，本 session 按契约立即结束\n\n**过程**：\n- T-24 追补分支触发（required_action == research_t24）\n- 已完成意/英双语 source ladder（Gazzetta、Tuttomercatoweb、Goal.com、WhoScored、Sports Mole、Eurosport/Opta 等）并写入 `runs/20260828T144244Z/research/m019.json` checkpoint（forecast: 主 0.28 / 平 0.30 / 客 0.42，confidence=medium）\n- Rerun 时剩余预算 820s < 840s 阈值，daily-run 输出 `session_reason=budget_deferred` → 按代码契约不再继续，交由下一个 15 分钟 tick 续跑（finalize_t24 将覆盖 digest 后进入 T-2 阶梯）\n\n**T-2 复核要点**（留给下一 tick）：\n- Udinese 伤停面大：Zaniolo、Palma（肌肉）、Chakvetadze、Zanoli 缺阵，Kabasele 停赛；Davis 伤愈复出但中锋人选未定（Gueye/Bayo）\n- Monza 缺 Pessina（膝伤）、Ciurria、Colombo、Tourè；Thiam 与 Dany Mota 解禁复出\n- H2H：Monza 意甲主场从未胜 Udinese（1平2负）\n- Monza 赛后 3 天有意大利杯，下半场轮换风险\n- missing-signals 登记表无 Serie A 场景命中行，无额外必查项"
+  },
+  {
+   "id": "1543289694308016148",
+   "timestamp": "2026-08-29T16:02:16.059Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 00:00（北京时间）\n\n**认领候选**：m019 — AC Monza vs Udinese（Serie A，开球 00:30 北京时间）\n**触发分支**：T-24 追补（Issue #54 R3）——该候选 T-24 研究缺失（base batch 有界延迟）\n\n**已完成的 T-24 研究**（已写入 `runs/20260828T144244Z/research/m019.json`）：\n- Monza（升班马，Juric 新帅）首轮客场 1-4 负国米，杯赛 3-0 胜 Avellino；缺 Pessina/Colombo/Touré/Ciurria，Thiam 与 Dany Mota 解禁复出\n- Udinese（上赛季前十，Runjaic 连续性）首轮 1-1 平 Como；缺 Zaniolo/Palma/Chakvetadze/Zanoli，Kabasele 停赛，Davis 存疑\n- 市场与多数 tipster 倾向客胜（Udinese ≈2.40，隐含 ~40-42%）\n- 预测：home 0.29 / draw 0.30 / away 0.41，置信 medium（与 Polymarket 报价 0.29/0.30/0.40 基本一致，无显著 edge）\n- 已按 PR #74 契约读 missing-signals.md 并在阶梯中刷新伤停/首发必查项；无 Serie A 同场景命中\n\n**最终决策**：未达终态 — 复核 rerun 返回 `session_action=stop`（`budget_deferred`，tick 预算耗尽），T-2 阶梯未完成\n**纸盘订单**：无\n\n📋 下一个 15 分钟 tick 会重新认领 m019 继续阶梯（T-24 研究已就位，finalize_t24 可覆盖 digest）；距开球约 30 分钟，窗口仍然开放。按契约本 session 到此结束。"
+  },
+  {
+   "id": "1543285675510726726",
+   "timestamp": "2026-08-29T15:46:17.903Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:45（北京时间）\n\n- **认领候选**：m019 — AC Monza vs Udinese（Serie A 第2轮，开球 08-30 00:30 北京时间，market 3618922）\n- **过程**：T-24 追补分支（Issue #54 R3）——该候选 T-24 研究缺失，已完成意语/英语 source ladder（DAZN 伤停名单、官方首发、Toffeeweb/Sportsgambler 盘口、Scores24 战绩/H2H），research JSON 已写入 checkpoint\n- **结论**：倾向 away > draw > home（乌迪内斯 ~43% 隐含，市场定价接近三方均势），中等置信\n- **状态**：tick 预算耗尽 → `budget_deferred`，候选已 durable requeue（checkpoint 完好），未做任何交易决策，归下一个 15 分钟 tick 续跑 finalize_t24 + T-2 阶梯\n- **纸盘订单**：无（本 tick 未到 approve 环节）"
+  },
+  {
+   "id": "1543278616379396187",
+   "timestamp": "2026-08-29T15:18:14.875Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:15（北京时间）\n\n**认领候选**：m019 — AC Monza vs Udinese Calcio（market 3618922，Serie A 第2轮，开球 08-30 00:30 北京时间）\n\n**过程**：\n- 首跑 daily-run 返回 `required_action=research_t24`（T-24 研究缺失，被 base batch 延迟）→ 已按 Issue #54 R3 分支完成追补研究：意语/英语 source ladder（Transfermarkt 赔率、Tuttomercatoweb 伤停首发、Goal.com 阵型、Football Whispers 客场战绩、WhoScored 伤停表、Quotidiano.net Juric 赛前发言），写入 `runs/20260828T144244Z/research/m019.json`\n- missing-signals.md 已刷新读取：无同联赛/同场景命中条目；轮换/首发信号已在 T-2 用最新 probable-lineup 报道覆盖\n- 研究结论：away > draw > home，market aligned，medium confidence（赛季样本薄 + 各源伤停名单不一致），无 veto\n\n**最终决策**：未到达终态 ❌\n- 重跑同一命令后仍返回 `required_action=research_t24 / stage=awaiting_t2_window`，且 `session_action=stop`（`session_reason=budget_deferred`，tick 预算耗尽，durable 状态保持 waiting）\n- 按 stop 契约立即结束本 session，不再调用 t2-dispatch\n\n**纸盘订单**：无（未进入 preflight/approve 阶段）\n\n⚠️ 注意：m019 开球仅剩 ~1h，下次 tick（15 分钟后）需优先复核该候选 finalize_t24 是否消化新写入的研究 JSON 并继续 T-2 阶梯。"
+  },
+  {
+   "id": "1543278490114326638",
+   "timestamp": "2026-08-29T15:17:44.771Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:15（北京时间）\n\n**认领候选**：m019 — AC Monza vs Udinese Calcio（market 3618922，Serie A 第2轮，开球 08-30 00:30 北京时间）\n\n**过程**：\n- 首跑 daily-run 返回 `required_action=research_t24`（T-24 研究缺失，被 base batch 延迟）→ 已按 Issue #54 R3 分支完成追补研究：意语/英语 source ladder（Transfermarkt 赔率、Tuttomercatoweb 伤停首发、Goal.com 阵型、Football Whispers 客场战绩、WhoScored 伤停表、Quotidiano.net Juric 赛前发言），写入 `runs/20260828T144244Z/research/m019.json`\n- missing-signals.md 已刷新读取：无同联赛/同场景命中条目；轮换/首发信号已在 T-2 用最新 probable-lineup 报道覆盖\n- 研究结论：away > draw > home，market aligned，medium confidence（赛季样本薄 + 各源伤停名单不一致），无 veto\n\n**最终决策**：未到达终态 ❌\n- 重跑同一命令后仍返回 `required_action=research_t24 / stage=awaiting_t2_window`，且 `session_action=stop`（`session_reason=budget_deferred`，tick 预算耗尽，durable 状态保持 waiting）\n- 按 stop 契约立即结束本 session，不再调用 t2-dispatch\n\n**纸盘订单**：无（未进入 preflight/approve 阶段）\n\n⚠️ 注意：m019 开球仅剩 ~1h，下次 tick（15 分钟后）需优先复核该候选 finalize_t24 是否消化新写入的研究 JSON 并继续 T-2 阶梯。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1558801072926236724",
+   "timestamp": "2026-10-11T11:18:56.909Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-11 19:27（北京时间）\n\n**认领候选**：m006 — SS Lazio vs AC Monza（Serie A 第6轮，开球 21:00 北京时间，run: t2-d0f12b4a4a986b02b405f315）\n\n**最终决策**：✅ approve_trade → 纸盘提交成功（PAPER）\n- 策略：`football_1x2_bounded_loss` conservative (v1.1.1)，方向 **BUY home（Lazio 胜）**\n- 限价 0.56 × 13.31 股，最大损失 $7.62（风险预算 20% 封顶），命中盈利 ≈ $5.69\n- 纸盘订单号：`paper-daily-20261010T000328Z-m006-t2-1a1c60b2cb8a-1_1_1-conservative-1791717521`\n- 策略门槛全过：policy eligible，无 blocker，远程状态 synced（42 fills，权益 $762.17）\n\n**T-2 复核要点**（意语源阶梯 + missing-signals 刷新）：\n- 伤停终版：Lazio 缺 Gudmundsson/Cataldi（确认）+ Marusic/Rovella/Cancellieri/Przyborek（伤缺或替补）；Monza 缺 Pessina/Ciurria/Ziółkowski；双方无停赛\n- 首发刷新：Isaksen 顶替 Cancellieri，Noslin 70-30 领先 Pinamonti；中卫 Sutalo/Doekhi 轮换为非材料性分歧\n- 近况/H2H：Lazio 13 分第 3（主场 3 战全胜），Monza 4 分第 16，上次交锋 5-1；Monza 刚获赛季首胜、Varela 4 场 4 球（contrary case 已记录）\n- 市场一致：主胜赔率 1.55（隐含 ~62%）与判断对齐\n- 置信度 medium（保守：Lazio 伤病宽度 + Juric 对 Lazio 平局率 40% 尾部风险）"
+  }
+ ],
+ "status": "hit"
+}

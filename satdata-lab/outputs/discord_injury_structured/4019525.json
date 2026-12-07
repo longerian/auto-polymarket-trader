@@ -1,0 +1,174 @@
+{
+ "market_id": "4019525",
+ "match": "Real Madrid CF vs Rayo Vallecano de Madrid",
+ "kickoff": "2026-09-12T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Mendy",
+   "type": "injury",
+   "detail": "4伤员之一",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Militão",
+   "type": "injury",
+   "detail": "4伤员之一",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Asencio",
+   "type": "injury",
+   "detail": "4伤员之一",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Rodrygo",
+   "type": "injury",
+   "detail": "4伤员之一",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Güler",
+   "type": "returning",
+   "detail": "欧冠停赛解禁复出",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Bernardo Silva",
+   "type": "returning",
+   "detail": "欧冠停赛解禁复出",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Camavinga",
+   "type": "returning",
+   "detail": "欧冠停赛解禁复出",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Tchouaméni",
+   "type": "returning",
+   "detail": "回归",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Endrick",
+   "type": "returning",
+   "detail": "回归",
+   "quote": "- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Batalla",
+   "type": "injury",
+   "detail": "6人确认缺阵之一（伤员）",
+   "quote": "- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Isi Palazón",
+   "type": "injury",
+   "detail": "6人确认缺阵之一（伤员）",
+   "quote": "- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Luiz Felipe",
+   "type": "injury",
+   "detail": "6人确认缺阵之一（伤员）",
+   "quote": "- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Vertrouwd",
+   "type": "injury",
+   "detail": "6人确认缺阵之一（伤员）",
+   "quote": "- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "De Frutos",
+   "type": "suspension",
+   "detail": "停赛缺阵",
+   "quote": "- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Fran Pérez",
+   "type": "suspension",
+   "detail": "停赛缺阵",
+   "quote": "- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Kumbulla",
+   "type": "doubt",
+   "detail": "赛前存疑",
+   "quote": "- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次",
+   "message_id": "1548385601311739935",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 6,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

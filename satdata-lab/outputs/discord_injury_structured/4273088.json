@@ -1,0 +1,94 @@
+{
+ "market_id": "4273088",
+ "match": "Everton FC vs Ipswich Town FC",
+ "kickoff": "2026-09-19T14:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Everton FC",
+   "player": "Nørgaard",
+   "type": "injury",
+   "detail": "腹股沟伤缺阵",
+   "quote": "- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home",
+   "message_id": "1550855843497639989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Everton FC",
+   "player": "Röhl",
+   "type": "doubt",
+   "detail": "late call",
+   "quote": "- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home",
+   "message_id": "1550855843497639989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Everton FC",
+   "player": "Garner",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home",
+   "message_id": "1550855843497639989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Ipswich Town FC",
+   "player": "Jack Taylor",
+   "type": "injury",
+   "detail": "缺阵更重之一",
+   "quote": "- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home",
+   "message_id": "1550855843497639989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Ipswich Town FC",
+   "player": "Palmer",
+   "type": "injury",
+   "detail": "门将缺阵（GK Palmer）",
+   "quote": "- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home",
+   "message_id": "1550855843497639989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Ipswich Town FC",
+   "player": "Emersonn",
+   "type": "injury",
+   "detail": "缺阵（队内2球得分手）",
+   "quote": "- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home",
+   "message_id": "1550855843497639989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Ipswich Town FC",
+   "player": "Matusiwa",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home",
+   "message_id": "1550855843497639989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Ipswich Town FC",
+   "player": "Philogene",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home",
+   "message_id": "1550855843497639989",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 4,
+  "home_doubt": 2,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

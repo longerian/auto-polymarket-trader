@@ -1,0 +1,56 @@
+{
+ "market_id": "nomatch_Chelsea_FC_vs_Liverpool_FC",
+ "match": "Chelsea FC vs Liverpool FC",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Joao",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 切尔西：五人缺阵（Joao Pedro、Lacroix、James、Hato、Anselmino）；11 位联赛排名+三连败后靠绝杀副班长止颓；门将 Martinez 连续失误存弃用呼声",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Lacroix",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 切尔西：五人缺阵（Joao Pedro、Lacroix、James、Hato、Anselmino）；11 位联赛排名+三连败后靠绝杀副班长止颓；门将 Martinez 连续失误存弃用呼声",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "James",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 切尔西：五人缺阵（Joao Pedro、Lacroix、James、Hato、Anselmino）；11 位联赛排名+三连败后靠绝杀副班长止颓；门将 Martinez 连续失误存弃用呼声",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Hato",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 切尔西：五人缺阵（Joao Pedro、Lacroix、James、Hato、Anselmino）；11 位联赛排名+三连败后靠绝杀副班长止颓；门将 Martinez 连续失误存弃用呼声",
+   "message_id": ":0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Anselmino",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 切尔西：五人缺阵（Joao Pedro、Lacroix、James、Hato、Anselmino）；11 位联赛排名+三连败后靠绝杀副班长止颓；门将 Martinez 连续失误存弃用呼声",
+   "message_id": ":0",
+   "pit_class": "t2"
+  }
+ ]
+}

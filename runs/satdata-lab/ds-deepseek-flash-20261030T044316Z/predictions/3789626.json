@@ -1,0 +1,27 @@
+{
+ "market_id": "3789626",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.56,
+  "draw": 0.25,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Inter hold a clear Elo edge (+103.9 with home advantage included) and have started the season with two wins, while Napoli have split their opening two and lost at home to Como. Inter\u2019s recent scoring and shot volume are stronger, though Napoli\u2019s head-to-head record includes recent draws and a win, which raises draw/away chances. I\u2019ll set Inter as clear favorite but not overwhelming: home 56%, draw 25%, away 19%.\n\n{\"home\": 0.56, \"draw\": 0.25, \"away\": 0.19}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1555,
+  "completion_tokens": 593,
+  "total_tokens": 2148,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 472
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1555
+ },
+ "elapsed_s": 4.6
+}

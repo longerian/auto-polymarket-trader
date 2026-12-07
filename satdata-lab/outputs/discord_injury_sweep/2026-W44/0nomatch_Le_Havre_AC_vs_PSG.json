@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_Le_Havre_AC_vs_PSG",
+ "match": "Le Havre AC vs PSG",
+ "messages": [
+  {
+   "id": "f5bd0fe6-9602-400a-8c45-7d0b57718d3d",
+   "timestamp": "2026-10-30T17:07:50.203Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 01:01（北京时间）\n\n**AUTOMATION_FAILED**（T-24 追补 producer 失败，候选保持 pending，非静默空 tick）\n\n## 认领的候选\n- workflow `wf-20261029T000025Z-8e0c80b622bf` / market `5794335`（m003：Le Havre AC vs PSG，Ligue 1，kickoff 2026-10-31 02:00 北京时间 / 18:00Z）\n- run_id `t2-9e873359ed981ce3a07d92ae`，首次 daily-run 返回 `required_action=research_t24` → 走 #121 sanctioned producer 分支\n\n## 执行过程\n1. 后台启动 `k3-dispatch --candidate-key m003`（spawn-bridge 模式），本会话完成 bridge drain：\n   - 主链路请求 `20261029T000025Z-t24-m003` → spawn polymarket-specialist（kimi/kimi-for-coding）成功返回，已写 response.json\n   - v1s-shadow 请求 `::v1s-shadow`（zai/glm-5.2）同样 spawn 成功并写回\n2. 但 k3-dispatch 终局输出两条 delegation 均 **`failed_provider`**：专员声称写入 `research/.staging/m003.json`，实际 staging 目录只有 envelope 文件，无研究 JSON → producer 无法 promote\n   - 另 v1s NoRun：`producer_chain_unavailable`（quota-state fixture `build_failed:fixture_unresolved`）\n\n## 最终决策\n- **Blocker（producer failed）**：按契约未伪造研究、未直接写 research 文件、未做任何远程写；候选 m003 保持 pending（claim_count 已消耗 2/3），durable requeue 归下一个 15 分钟 tick 重试\n- 本 session 未再调用 t2-dispatch；无 missed、无订单\n\n## 人工关注建议\n- specialist 两次都“报告成功但未真正落盘 staging”，疑似专员侧写文件被隔离或幻觉——建议查 `delegation-attempts/` 与 `.routing-violations/`\n- v1s shadow quota fixture `build_failed:fixture_unresolved` 持续存在\n- ⏰ 距 kickoff 仅约 50 分钟，若后续 tick 重试仍失败将 fail-closed，请人工评估是否补查"
+  }
+ ]
+}

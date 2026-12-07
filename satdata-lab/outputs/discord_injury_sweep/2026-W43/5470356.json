@@ -1,0 +1,19 @@
+{
+ "market_id": "5470356",
+ "match": "TSG 1899 Hoffenheim vs Olympique Lyonnais",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562885004458074195",
+   "timestamp": "2026-10-22T17:47:02.062000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 01:45（北京时间）\n\n**认领候选**：m019 — TSG Hoffenheim vs Olympique Lyonnais（UEL，开球 10-23 03:00 北京时间，market 5470356，run_id t2-8c829cce4c424111d29a6332）\n\n**处理过程与终态**\n- 认领后进入 T-2 research 阶梯，完成 T-2 研究并写入 `research/m019.json`（durable checkpoint 已落盘）\n- 已读 missing-signals 登记表并注入必查项：UEL 强队轮换（Benfica 案例）与 Hoffenheim 欧战场景条目\n- 最终输出：`session_action=stop / session_reason=budget_deferred` —— 本次 occurrence 被durably 重新排队，claim lease 已释放，**非交易终态**；按契约本 session 立即结束，不再调用 t2-dispatch，下一个 15 分钟 tick 会从 durable checkpoint 续跑\n\n**T-2 复核要点**\n- kicker 阵容页确认霍芬海姆缺阵延续：足底筋膜伤员 + Petersson 未征召 + Wimmer（与 T-24 的 De Cat/Hajdari/Wimmer 一致）\n- kicker.ch 赛前 6 小时报道：里昂为“当前状态最佳球队”，霍芬海姆面临极大考验\n- 近 5 场：霍芬海姆 4 场失球，里昂仅 1 场（protipster 统计）\n- 反面证据：霍村上轮德甲 2-1 胜门兴、赛前气氛轻松（kicker 视频）\n- 排序 away > home > draw，**置信度 low**：web_fetch 全程被私网过滤器阻断、搜索源中途大面积失效，里昂官方伤停/确认首发/天气未能完成刷新（登记表必查项未全覆盖，按契约不给 medium 以上）\n\n**纸盘订单号**：无（未到达 approve_trade / auto-execute 阶段）"
+  },
+  {
+   "id": "1562893298509680641",
+   "timestamp": "2026-10-22T18:19:59.518000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 02:25（北京时间）\n\n## 认领候选\n- **m019** | TSG 1899 Hoffenheim vs Olympique Lyonnais（UEL，开赛 03:00 北京时间 / 19:00 UTC）\n- workflow `wf-20261021T000543Z-68982adbd5fd`，market 5470356，run_id `t2-8c829cce4c424111d29a6332`\n\n## 最终决策：❌ Blocker — T-2 研究未完成，候选保持 pending\n**未写 research JSON、未执行任何交易命令**（不伪造研究成功）。\n\n## 诊断：全部检索通道同时失效\n- Tavily search/extract：432 配额超限（plan usage limit）\n- web_search（searxng 后端）：多组中英查询均返回 0 结果\n- web_fetch：目标域名解析被沙箱拦截（private IP block）\n- exec curl 兜底（DuckDuckGo html/lite、Bing）：无可解析结果\n\n## 风险与提醒（请人工补查）\n1. 开赛在即（<35 分钟），本候选本 tick 窗口已实质错过；租约到期后由下一次 occurrence 重试"
+  }
+ ]
+}

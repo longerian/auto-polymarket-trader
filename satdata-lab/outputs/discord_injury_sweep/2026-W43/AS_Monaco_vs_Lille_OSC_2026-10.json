@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "AS Monaco vs Lille OSC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563893598217445583",
+   "timestamp": "2026-10-25T12:34:49.553000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 20:45（北京时间）\n\n**认领候选**：m007 — AS Monaco vs Lille OSC（Ligue 1 J8，今晚 22:00 开球）\n**run_id**: t2-8d2221b4d891714409d432a3\n\n**T-2 复核要点**（法语源阶梯，TOP Mercato + Goal.com 交叉）：\n- 两队同积 14 分，Monaco 主场不败（2胜1平），周四欧协联 3-0 Fribourg 士气正佳\n- Lille 攻击线严重减员：Santos（ACL 赛季报销）、Ueda、Igamane 缺阵，Sahraoui/Mbappé 存疑\n- 反面证据（missing-signals 必查已刷新）：Lille 近 3 次 H2H 全胜（含 5 月客场 1-0 路易二世）；Monaco 欧战晚赛一天恢复更少、上轮 0-1 首败 Lorient\n- 官方首发开赛前未公布，置信度 **medium**，排序 home > draw > away，与市场（0.49/0.27/0.24）一致\n\n**最终决策**：研究阶梯走到 approve_trade（conservative 策略：BUY Monaco YES @0.50 × 7.39，max loss $3.79），但 daily-auto-execute 返回 **halted — \"automatic trading is halted by an open diagnostic\"**（自动交易被未关闭的诊断开关暂停）\n\n**纸盘订单号**：无（未提交任何订单，无远程写入）\n\n⚠️ 需人工处理：存在未关闭的 diagnostic 暂停了自动交易通道，请检查后解除；本 session 按 stop 契约终止。"
+  }
+ ]
+}

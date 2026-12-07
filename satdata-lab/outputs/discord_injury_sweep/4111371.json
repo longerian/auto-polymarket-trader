@@ -1,0 +1,52 @@
+{
+ "market_id": "4111371",
+ "match": "Deportivo Alavés vs Valencia CF",
+ "kickoff": "2026-09-15T18:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548313848484864012",
+   "timestamp": "2026-09-12T12:46:27.759Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 20:45（北京时间）\n\n**认领候选**：m012 — CA Osasuna vs RCD Espanyol（La Liga J5，El Sadar，今晚 22:15 开球）\n**最终决策**：🟢 终态 **no_trade**（T-2 复核后裁定，流程成功结束，无订单）\n\n**T-2 复核要点**\n- **伤停刷新**：Osasuna 官方 9/11 训练报告确认 4 人缺阵（Rosier、Oroz、Herrando、Moi Gómez，均为肌肉伤）；Espanyol 仅缺 Puado、Kike García，其余阵容齐整\n- **轮换信号**（missing-signals 必查项已刷新）：AS 报道 Ramis 除门将外全线可能轮换（Rockson 或首次首发、Diego Rico 换 Bretones），主队阵容方差大\n- **状态对比**：Osasuna 第 8（7分，上轮 2-5 惨败 Alavés）vs Espanyol 第 12（近 3 轮 1 分）；Budimir 4 球 vs Roberto Fernández 3 球\n- **市场校准**：home 0.41 / draw 0.30 / away 0.28，研究排名 home > draw > away 与市场一致，但轮换+客队低位防守压缩主队优势 → 仅 medium confidence，不满足进场门槛\n- 无 veto、无 blocker；missing-signals 登记表无 La Liga 同场景命中\n\n**纸盘订单**：无（no_trade 终态）"
+  },
+  {
+   "id": "1547578757689249926",
+   "timestamp": "2026-09-10T12:05:28.456Z",
+   "pit_class": "t24",
+   "content": "- 研究倾向：客胜阿拉维斯 0.42 / 平 0.30 / 主胜 0.28，confidence medium\n  - 关键信息：阿拉维斯联赛第 2（开季小样本）且近期状态强；桑坦德主场有竞争力（3-2 胜 Elche、2-2 平 Villarreal）；8/7 友谊赛 1-1；双方均有伤停（Racing 门将 Eriksson 缺阵；Alavés Garces/Rodríguez 缺阵）\n  - ⚠️ top 0.42 < 西甲 0.45 门槛，若 T-2 无新信息大概率 NO_TRADE\n  - T-2 指令：9/12 18:00（北京）SQLite 已排程，dispatcher 自动认领\n\n### 🚫 NO TRADE 比赛\n本批无（无 veto 落地，m001 待 T-2 终判）\n\n### 📦 scan_batch 进度\n- completed=1 / remaining=0 / batch_done=1/1，research_complete ✅\n- 下一批预告：无未完成候选；下一次扫描槽位 9/11 08:00\n\n### 🎚️ 当前策略参数\n- 全局：min_top_prob 0.42 / min_gap 0.10 / strong 0.55+0.15 / 仓位 0.008 / 日上限 3 单\n- 联赛覆盖：西甲 0.45｜意甲/法甲/欧联杯 0.40｜巴甲/K联赛/MLS/墨西哥/欧冠 0.45\n\nK3 delegation: research 1/1 valid, 0 pending"
+  },
+  {
+   "id": "1546166636992659509",
+   "timestamp": "2026-09-06T14:34:12.646Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 22:32（北京时间）\n\n**认领候选**：m011 — Deportivo Alavés vs CA Osasuna（LaLiga J4，Mendizorroza，9/7 00:30 开球）\n**最终决策**：`no_trade`（终态，T-2 复核后策略层裁定不交易；无纸盘订单）\n\n## T-2 复核要点\n- **Osasuna 伤停加重（利主队）**：核心攻击中场 Aimar Oroz 与主力中卫 Jorge Herrando 上轮胜 Getafe 时受伤确认缺席，Rosier 存疑\n- **Alavés 伤情**：Mikel Rodríguez（ACL，长期）、Garcés（FIFA 处分）缺阵，Toni Martínez 微撕裂存疑\n- **市场**：home 0.42 / draw 0.32 / away 0.28，独立模型 41.5/28.3/30.2 与市场一致 → 研究排序 home>draw>away（medium，与市场对齐）\n- **反向压力**：H2H 近 5 次 Osasuna 3 胜占优、Budimir 近 3 次交锋 4 球；主队小让价缺乏足够优势空间，策略层最终否决交易\n- **missing-signals 登记表**：无 La Liga 命中条目；已按契约刷新轮换/伤停/首发类信号，无未覆盖必查项\n\nsession_action=stop（terminal_no_trade），本 tick 结束。"
+  },
+  {
+   "id": "1541122892878712972",
+   "timestamp": "2026-08-23T16:32:10.341Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 00:30（北京时间）\n\n**认领候选**：m020 — Getafe CF vs Real Racing Club（La Liga J2，开球 01:30，市场 3476550）\n\n**最终决策**：approve_trade → 纸盘提交成功 ✅\n- 策略：`daily-20260822T000640Z-m020-t2-809b2ca2e8cd-1_1_1-conservative`（conservative 模式，auto）\n- 订单：BUY home(Yes) @ 0.43 × 8.62 股，最大损失 $3.81，命中利润 $4.81\n- 纸盘订单号：`paper-daily-20260822T000640Z-m020-t2-809b2ca2e8cd-1_1_1-conservative-1787502697`（remote_status=PAPER）\n\n**T-2 复核要点**（medium confidence，排名 home > draw > away，与市场 0.43/0.32/0.26 一致）：\n- Getafe 缺阵：Uche（ACL 报销）、Juanmi（膝伤）、Femenía（红牌停赛），Mario Martín 存疑；首轮 0-3 负 Alavés\n- Racing：升班马首轮 2-2 逼平 Villarreal 状态好；Pedro Felipe 缺阵、Guliashvili 术后入选名单但可能轮空、Zabiri 病程缺阵\n- Getafe 周中有 UECL 资格赛，赛程紧凑有轮换/疲劳风险；历史近 4 次主场对 Racing 不胜（contrary case 已记录）\n- 首发基于 AS/Estadio Deportivo/Sportsgambler 多源预测一致性（官方名单开赛前约 60 分钟才公布）\n- missing-signals 登记表无 La Liga 相关有效必查项（仅观察/源质量级），无需降级\n\n候选终态（terminal_completed），本 session 结束，兄弟候选归下一个 15 分钟 tick。"
+  },
+  {
+   "id": "1538210567121281104",
+   "timestamp": "2026-08-15T15:39:37.772Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-15 23:39（北京时间）\n\n**认领候选**：m002 — Deportivo Alavés vs Getafe CF（西甲揭幕战 J1，市场 `3282778`，开球 08-16 01:30 北京时间；run_id `t2-4697e755137c4666edc94cd7`，claim_count 1）\n\n**最终状态**：❌ **blocker / investigate（session_action=stop，本次 session 已终止）**\n- T-2 source ladder 已完成、research JSON 已写入（home > draw > away，medium confidence，与市场 0.40/0.34/0.26 一致）\n- 但 rerun 在 `t2_finalized` 阶段抛出 `ValueError: operation failed`；stderr 显示 `py_clob_client` 遇到 **SSL UNEXPECTED_EOF + 读超时**（Polymarket 数据接口瞬时网络故障），finalize 未成功落库\n- durable 行状态：`failed / investigate`，workflow 持久化为 `failed`；diagnostic #9 已开启（severity=blocker，occurrence_count=2），系统建议「kickoff 前人工重跑 T-2 recheck，成功前执行保持封锁」\n\n**T-2 复核要点**（研究已完成，供人工参考）：\n- Alavés：Boyé 战胜内收肌伤情、通过赛前测试进入官方 23 人名单（Protesoni 同样入列）；Valentini（意甲遗留停赛）、Garcés（FIFA 停赛）缺阵；季前 3胜1平\n- Getafe：Uche 赛季报销（右膝重伤）、Juanmi 伤至 11 月、Mojica 停赛（马略卡遗留）、Femenía 肌肉伤存疑（The Athletic 列伤停、MARCA 阵容仍含他）、Mangala 压哨注册；9 进 8 出大换血，名单 12 日才注册完毕\n- 反面证据：H2H Getafe 近 4 次交锋不败（3 零封）；上赛季 Getafe 第 7 vs Alavés 第 14（主场仅 27 分）；Sports Mole 预测客胜 1-2\n\n**纸盘订单号**：无 —— 未到达 approve_trade，全程只读，未发生任何远程写/下单\n\n**建议人工动作**：开球（北京时间 08-16 01:30）前手动重跑该候选的 T-2 recheck；若网络恢复，research JSON 已就位，rerun `daily-run --workflow wf-20260814T120042Z-aeb29017669f --market 3282778 --source automation --read-only --json` 即可推进到决策阶段。本次 dispatcher session 到此结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1549450270734291005",
+   "timestamp": "2026-09-15T16:02:11.937Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-16 00:00（北京时间）\n\n**认领候选**：m002 — Deportivo Alavés vs Valencia CF（西甲 J6，市场 4111371，开球 09-16 02:00 北京时间）\n\n**最终决策**：approve_trade（auto 已执行，纸盘成交）\n- 策略：football_1x2_bounded_loss v1.1.1 conservative\n- 方向：BUY home（Alavés 胜）@ 限价 0.60，12.45 股，最大成本 7.62，命中盈利 4.83\n- 纸盘订单号：`paper-daily-20260914T000407Z-m002-t2-60811b1761c4-1_1_1-conservative-1789488109`（状态 PAPER，未发真实单）\n\n**T-2 复核要点**（T-24 必查项已全部重新检索刷新）：\n- 伤停：Valencia 7 人伤缺（Tárrega/Diakhaby/Copete/Foulquier/Sadiq/Diego López/Canós），Guido/Rioja 仓促复出存疑；Alavés 仅缺 Garcés（停赛）、M. Rodríguez、Mañas，主力框架完整\n- 教练：Corberán 已下课，B 队 Óscar Sánchez 临时接手仅约 48h 备战\n- 状态：Alavés 第 3（主场 3 战全胜 9:2）vs Valencia 垫底第 20（1 分，场均 0.2 球）\n- 天气：维多利亚晴、23°C、无降水，无干扰\n- 反向情形：H2H 偏向 Valencia（近 24 次 11 胜、上次客场 3-2 胜）+ 换帅反弹 → 置信取 medium，未给 high\n- missing-signals 登记表无西甲命中条目，源质量与近况淹没类教训已对照检查"
+  },
+  {
+   "id": "1549372865638568058",
+   "timestamp": "2026-09-15T10:54:37.124Z",
+   "pit_class": "t2",
+   "content": "刚查完，结论：**影响很小，基本是虚惊，窗口刚好错开了**。\n\n**时间线关键点**：\n- 报错时间约 18:45，glm-4.7 的 5 小时限额**重置点是 18:45:37——已经过了**（现在 18:53）\n- 失败的是 T-2 Dispatcher 的一个 15 分钟 tick，fail-closed 契约下候选不会被丢，下一个 tick（重置后）会自动重新认领重试\n\n**今晚真正的 T-2 窗口都在重置之后才打开**：\n- Rayo vs Espanyol：开球 17:00Z → T-2 窗口约 **23:00（GMT+8）**\n- Alavés vs Valencia：开球 18:00Z → 窗口约 **00:00**\n- Elche vs Real Madrid：开球 19:30Z → 窗口约 **01:30**\n\n也就是说额度恢复后有 4 个多小时缓冲，三场的 T-2 研究和下单都不受影响。\n\n**DB 现状核实**：两个 active workflow（9/15、9/14 的 run）都停在 awaiting_t2_window，consecutive_failures=0，无 open 诊断——账面干净。\n\n**需要留意的一点**：zai/glm-5.2 那边是\"cooldown (suspending lanes)\"，冷却解除通常要几分钟到十几分钟。建议等 19:00 的 tick 跑完确认 dispatcher 恢复正常（我可以到点看一眼）。另外 22:00 进化复盘 cron 也在重置后，正常不受影响；今晚 23:00 起是真正的额度消耗高峰，如果 5 小时窗内三场研究+复盘叠 K3 周配额也耗尽的情况，fallback 压力会集中在 GLM 上——到时候看实际消耗再说。"
+  }
+ ],
+ "status": "hit"
+}

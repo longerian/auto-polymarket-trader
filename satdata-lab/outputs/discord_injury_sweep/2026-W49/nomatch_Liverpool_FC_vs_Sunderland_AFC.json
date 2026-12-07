@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Liverpool_FC_vs_Sunderland_AFC",
+ "match": "Liverpool FC vs Sunderland AFC",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:2fa4d048-1697-4dd4-90d0-9dbdc688dc84:message-tool:5v8N5onKgI9c3jK5AOv0rjFQ:call_9690dd8e28c347769d72a6f8:0",
+   "timestamp": "2026-12-02T17:32:54.721Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 01:32（北京时间）\n\n**认领候选**：m004 — Liverpool FC vs Sunderland AFC（EPL，Anfield，北京时间 12-03 03:30 开球）\n\n**最终决策**：approve_trade ✅（auto 模式，全部 gates 通过，PAPER 纸盘提交）\n\n**T-2 复核要点**（missing-signals 必查项已刷新）：\n- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情\n- 当季状态：Liverpool 第 4（22 分，4-0 Man Utd、3-1 Palace 后 1-1 德比）；Sunderland 第 18 降级区（12 轮 9 分，上轮 0-2 负热刺）\n- H2H：Sunderland 客战 Anfield 联赛 19 场不胜（上赛季 1-1 平局为最强反例）\n- 反面案例：Liverpool 德比 sloppy、12 月密集赛程或轮换（Mac Allister 或轮休）→ 已作 contrary_case 记录\n- 天气：Anfield 各预报源分歧（0-95% 降雨概率），无实质破坏性条件，记为非实质\n- 结论 home 高置信，与市场 0.75/0.76 对齐\n\n**纸盘订单**：`paper-daily-20261201T055912Z-m004-t2-354cc65ad655-1_1_1-conservative-1796232748`（BUY home YES 7.91 份 @ $0.76，max loss $6.08，conservative 策略，remote_status=PAPER）\n\nsession_action=stop（terminal_completed），本次 tick 结束。"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "market_id": null,
+ "match": "Torino FC vs AC Monza",
+ "kickoff": "2026-10-23T18:45:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Torino FC",
+   "player": "Rodriguez",
+   "type": "injury",
+   "detail": "新伤缺阵",
+   "quote": "- 伤停：都灵 Rodriguez 新伤缺阵（Ilkhan/Fortini/Ricardo 也缺），Sky/SOS Fanta 确认首发基本沿用客场 3-0 胜帕尔马的原班人马",
+   "message_id": "1563232738289524737",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Torino FC",
+   "player": "Ilkhan",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：都灵 Rodriguez 新伤缺阵（Ilkhan/Fortini/Ricardo 也缺），Sky/SOS Fanta 确认首发基本沿用客场 3-0 胜帕尔马的原班人马",
+   "message_id": "1563232738289524737",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Torino FC",
+   "player": "Fortini",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：都灵 Rodriguez 新伤缺阵（Ilkhan/Fortini/Ricardo 也缺），Sky/SOS Fanta 确认首发基本沿用客场 3-0 胜帕尔马的原班人马",
+   "message_id": "1563232738289524737",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Torino FC",
+   "player": "Ricardo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：都灵 Rodriguez 新伤缺阵（Ilkhan/Fortini/Ricardo 也缺），Sky/SOS Fanta 确认首发基本沿用客场 3-0 胜帕尔马的原班人马",
+   "message_id": "1563232738289524737",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

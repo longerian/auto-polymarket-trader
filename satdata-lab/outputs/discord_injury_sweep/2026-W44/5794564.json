@@ -1,0 +1,12 @@
+{
+ "market_id": "5794564",
+ "match": "Lille OSC vs Racing Club de Lens",
+ "messages": [
+  {
+   "id": "25ae8670-4b54-4062-b9d3-7eed6bf640bb",
+   "timestamp": "2026-10-30T19:20:45.986Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 03:20（北京时间）\n\n**认领候选**：m007（Lille OSC vs Racing Club de Lens，market 5794564，kickoff 北京时间 04:05，run_id `t2-827a318f1d9472c8504e5a96`，claim_count 2/3）\n\n## 结果：❌ T-24 追补 producer 失败（failed_provider），候选保持 pending，留待下一 tick\n\n**过程**\n1. t2-dispatch 认领 m007 → daily-run 返回 `required_action == research_t24`（T-24 研究缺失）\n2. 按契约走 sanctioned producer：后台启动 `k3-dispatch`（manifest_run_id `20261029T000025Z`），随后 spawn-bridge drain 正常执行——队列中 3 个 pending（2×m007 陈旧 + 1×m005 陈旧），全部经 `sessions_spawn`（polymarket-specialist / kimi）派发并逐一写回 response.json，bridge 队列已清空、k3-dispatch 干净退出\n3. 但 k3-dispatch 终态为 `failed_provider`（task `20261029T000025Z-t24-m007`，validation_result=null，route_proven=unproven）。专项研究已实际写入 `.staging/m007.json`，但本轮未通过 promote 校验——**research/m007.json 未生成，绝不伪造成功，不改走直写路径**\n4. 历史隔离区显示同一 task 早前已被 quarantine 一次：`error_class: reconciled_identity_untrusted`（issue #108），疑似 staging 身份/模型归属校验在 spawn-bridge 路径上反复不信任\n\n**影响与下一步**\n- m007 durable 行保持 pending，kickoff 04:05 北京时间，下一 tick（03:30）为最后的 T-2 窗口，claim_count 已 2/3——很可能 missed，需人工关注\n- 未做任何远程写；未调用 daily-auto-execute；无纸盘订单\n\n**建议人工补查**：spawn-bridge producer 的 `reconciled_identity_untrusted`（#108）——kimi 子代理产出的 staging 研究为何无法通过 identity 信任校验，m007 已连续两轮卡死在同一位置（附 quarantine-events.jsonl 证据）"
+  }
+ ]
+}

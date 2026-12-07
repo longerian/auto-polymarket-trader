@@ -1,0 +1,27 @@
+{
+ "market_id": "4319490",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.37,
+  "draw": 0.27,
+  "away": 0.36
+ },
+ "confidence": "medium",
+ "evidence": "Elo is effectively level once home advantage (~+65) offsets Elversberg\u2019s ~65-point rating edge. Elversberg has the better early table/form and scoring output, but their wins came with poor shot suppression and high conversion variance. Schalke\u2019s home draw vs Bayern and away win at Union suggest a tight, near-even match, with Elversberg slightly more likely to convert chances but not enough to be clear favourites.\n\n{\"home\": 0.37, \"draw\": 0.27, \"away\": 0.36}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1259,
+  "completion_tokens": 2488,
+  "total_tokens": 3747,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2374
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1259
+ },
+ "elapsed_s": 17.3
+}

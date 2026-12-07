@@ -1,0 +1,25 @@
+{
+ "market_id": "6179310",
+ "match": "RCD Espanyol vs RC Deportivo A Coruña",
+ "kickoff_bj": "2026-11-07T15:15:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794057300705:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T13:18:05.168Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 21:20（北京时间）\n\n**认领候选**：m011 — 西甲 Espanyol vs Deportivo La Coruña（market 6179310，开球 23:15 北京时间）\n\n**本次进展**：\n- 完成 T-2 研究并写入 `research-t2/m011.json`（durable checkpoint）\n- 排序：away > home > draw，置信度 medium，与市场一致（Polymarket 主胜 Yes=0.385）\n\n**T-2 复核要点**：\n- Espanyol：新帅 Sarabia 首秀（11/4 官宣），主场 4 场不胜；J12 三人确认伤缺（Urko González、Jofre Carreras、Kike García）\n- Deportivo：2 连胜状态好，Aubameyang 可出场，仅两人伤缺\n- **missing-signals 必查项刷新**：Depor 队内病毒/illness 风险本轮未复现（比赛日无新报道，Galicia 流感发病率下降），已记录无命中\n- 搜索通道 web_search 报 provider_error，按降级契约走本地 SearXNG 完成检索\n\n**最终状态**：`session_action=stop`（budget_deferred）— 该 occurrence 被 durable 重排队、租约已释放，研究检查点已落盘，下一个 15 分钟 dispatcher tick 会重新认领并从 T-2 检查点续跑。未产生订单，无远程写。"
+  },
+  {
+   "id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794058201080:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T13:33:21.549Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 21:30（北京时间）\n\n**认领候选**：m011 — RCD Espanyol vs RC Deportivo A Coruña（西甲，北京 23:15 开球，market 6179310）\n\n**最终决策**：❌ 未达成交易（claim 被取代，session 终止）\n\n**过程**：\n- t2-dispatch 认领成功（run_id `t2-2e474a062410de70dc8845a2`），daily-run 返回 `research_t2`\n- 执行 T-2 源阶梯刷新（Brave 搜索 402 已按降级链切 Tavily）：伤停（西班牙人 Kike García/Jofre 伤缺+Hinojo 停赛；Depor Ede/Eddahchouri 伤缺、Casado 存疑）、官方发布会（11-06 Hidalgo 无病毒披露，Depor 病毒必查项已刷新未命中）、当季积分/近况、H2H（近 16 次西人 8 胜 4 平 4 负）、赔率（1X2 ≈ 41/29/30，与 Polymarket 一致）\n- ⚠️ 发现 `research-t2/m011.json` 已于 13:17Z 由更早 worker 写入（排序 away>home>draw，medium）。我误将其覆盖后**立即完整恢复原 artifact**（durable checkpoint 不得重做），本 lane 刷新结论另存为 provenance 旁注，未影响原研究内容\n- rerun daily-run 返回 **blocker：`claim_token_superseded`**（claim 所有权被更新的 dispatcher tick 取代，ownership_race）→ 按 session_action==stop 契约立即终止，未再调 t2-dispatch\n\n**T-2 复核要点**：主队换帅首秀（Sarabia 11-04 官宣）+主场 4 场不胜 vs 客队 2 连胜+阵容更完整；市场 No(主不胜) 61.5%，无价值阈值信号；无 veto、无 missed\n\n**纸盘订单**：无\n\n**建议**：下一个固定 tick 会接管 m011 的恢复（research checkpoint 已就位，只剩 decision/preflight 阶梯）；claim 竞争疑因 Lane A/B 同窗重叠，建议人工复核 dispatcher 并发配置。"
+  },
+  {
+   "id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794059101546:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T13:47:49.421Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 21:47（北京时间）\n\n**认领候选**：m011 — 西甲 J12 西班牙人 vs 拉科鲁尼亚（market 6179310，开赛 23:15 北京时间，run t2-2e474a062410de70dc8845a2）\n\n**最终决策**：terminal **no_trade**（T-2 复核裁定不交易，无订单提交，无纸盘订单号）\n\n**T-2 复核要点**：\n- **必查项刷新（missing-signals 闭环）**：Depor 病毒/illness（10-06 条目同场景）已专门检索——本周西语源无任何队内疫情迹象，医疗室仅 2 名非核心伤员；教练变更已捕捉（Espanyol 三场内第三位指挥者：新帅 Sarabia 停赛、助教 Jon López 临场）；H2H 已核实（Depor 客场 RCDE Stadium 20 年不胜）；双方当季 form 均已吸收\n- **西班牙人**：新帅首秀+上轮客胜 Villarreal 士气，但 Hinojo 停赛、Urko/Kike/Jofre 伤缺，且 Sarabia 可能激进变阵三中卫，磨合风险高\n- **拉科**：上轮逆转 Osasuna 状态上行，Aubameyang 复出但大概率替补、Casadó 提前进名单难出场\n- **结论**：研究给 medium 置信 home>draw>away 与市场（0.38/0.29/0.31）方向一致但差距过小、主场优势非结构性，系统裁定 no_trade\n- 天气核实：巴塞罗那 17°C 零降水微风，无实质影响\n\n**其他**：本次 tick 无 missed；搜索主通道 Brave 402 配额耗尽，已按降级链走本地 SearXNG 完成全部检索，不影响研究质量。候选已终态，session 结束。"
+  }
+ ]
+}

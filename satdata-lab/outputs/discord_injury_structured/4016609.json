@@ -1,0 +1,94 @@
+{
+ "market_id": "4016609",
+ "match": "RB Leipzig vs Hamburger SV",
+ "kickoff": "2026-09-13T13:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "RB Leipzig",
+   "player": "Baumgartner",
+   "type": "injury",
+   "detail": "缺阵（非核心位置）",
+   "quote": "- RBL 缺 Baumgartner、Reitz、Gebel、Klostermann，均非核心位置；主场作战（Bulinews + Transfermarkt 交叉）",
+   "message_id": "1548657541855313961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "RB Leipzig",
+   "player": "Reitz",
+   "type": "injury",
+   "detail": "缺阵（非核心位置）",
+   "quote": "- RBL 缺 Baumgartner、Reitz、Gebel、Klostermann，均非核心位置；主场作战（Bulinews + Transfermarkt 交叉）",
+   "message_id": "1548657541855313961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "RB Leipzig",
+   "player": "Gebel",
+   "type": "injury",
+   "detail": "缺阵（非核心位置）",
+   "quote": "- RBL 缺 Baumgartner、Reitz、Gebel、Klostermann，均非核心位置；主场作战（Bulinews + Transfermarkt 交叉）",
+   "message_id": "1548657541855313961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "RB Leipzig",
+   "player": "Klostermann",
+   "type": "injury",
+   "detail": "缺阵（非核心位置）",
+   "quote": "- RBL 缺 Baumgartner、Reitz、Gebel、Klostermann，均非核心位置；主场作战（Bulinews + Transfermarkt 交叉）",
+   "message_id": "1548657541855313961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Bornauw",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- HSV 垫底（0 分，0:7），主帅 Polzin 周五发布会确认 Bornauw（肌肉）、Amoako（病）、Røssing-Lelesiit（踝）、Dickes（肩）缺阵，防线五人减员（hsv.de 官方）",
+   "message_id": "1548657541855313961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Amoako",
+   "type": "injury",
+   "detail": "患病缺阵",
+   "quote": "- HSV 垫底（0 分，0:7），主帅 Polzin 周五发布会确认 Bornauw（肌肉）、Amoako（病）、Røssing-Lelesiit（踝）、Dickes（肩）缺阵，防线五人减员（hsv.de 官方）",
+   "message_id": "1548657541855313961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Røssing-Lelesiit",
+   "type": "injury",
+   "detail": "踝伤缺阵",
+   "quote": "- HSV 垫底（0 分，0:7），主帅 Polzin 周五发布会确认 Bornauw（肌肉）、Amoako（病）、Røssing-Lelesiit（踝）、Dickes（肩）缺阵，防线五人减员（hsv.de 官方）",
+   "message_id": "1548657541855313961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Dickes",
+   "type": "injury",
+   "detail": "肩伤缺阵",
+   "quote": "- HSV 垫底（0 分，0:7），主帅 Polzin 周五发布会确认 Bornauw（肌肉）、Amoako（病）、Røssing-Lelesiit（踝）、Dickes（肩）缺阵，防线五人减员（hsv.de 官方）",
+   "message_id": "1548657541855313961",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 4,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

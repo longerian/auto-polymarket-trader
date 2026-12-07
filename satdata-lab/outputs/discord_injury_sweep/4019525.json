@@ -1,0 +1,34 @@
+{
+ "market_id": "4019525",
+ "match": "Real Madrid CF vs Rayo Vallecano de Madrid",
+ "kickoff": "2026-09-12T19:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1546932535064535172",
+   "timestamp": "2026-09-08T17:17:36.976Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-09 01:16（北京时间）\n\n**认领候选**：m006 — Real Madrid CF vs FC Internazionale Milano（UCL 揭幕战，伯纳乌，北京时间 03:00 开球）\n\n**最终决策**：✅ approve_trade → 自动执行（纸盘）\n- BUY home（皇马胜）@ 0.62，size 12.04 shares\n- 最大风险 $7.61（上限 20%），命中预估利润 $4.43\n- 纸盘订单号：`paper-daily-20260907T000302Z-m006-t2-896bec765869-1_1_1-conservative-1788887809`（status: PAPER，eligible，全部 policy gates 通过）\n\n**T-2 复核要点**（missing-signals 必查项已刷新：伤停/停赛/首发/天气全部重查）：\n- 皇马缺约 10 人：Mendy/Militão/Asencio/Rodrygo/Pitarch 伤，Camavinga/Güler/B.Silva 停赛，Tchouaméni/Endrick/Cucurella 赛前评估（Evening Standard + SI.com 西语交叉确认）\n- 国米 Dimarco（膝伤）未随队，Carlos Augusto 顶替；Spence 未达状态（Gazzetta 本地权威）\n- 国米 14 场不败 + Serie A 全胜（上轮 3-2 逆转那不勒斯），皇马刚 0-1 负贝蒂斯——反向尾部风险真实存在，故置信度 medium 而非 high\n- 主胜支撑：近 4 次交锋全胜且近 3 次零封国米、进攻三叉戟齐整、模型/庄家一致约 62%\n- 马德里比赛日无雨、约 26-30°C，伯纳乌有顶棚，天气无实质影响\n- 排名 home > draw > away，与市场盘口 aligned"
+  },
+  {
+   "id": "1545480451295019198",
+   "timestamp": "2026-09-04T17:07:33.227Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 01:20（北京时间）\n\n**认领候选**：m005 — Real Betis vs Real Madrid（lal，开球 2026-09-05 03:00 北京时间，market 3775007）\n\n**T-2 复核要点**（研究 JSON 已写入并通过）：\n- 皇马 3 战全胜领跑，Mbappé 4 球；预计首发保留 Vinícius/Bellingham/Mbappé 全攻击线，赛前无轮换信号（Champions 在下周）\n- 皇马 7 人缺阵（Militão/Asencio/Mendy/Rodrygo/Pitarch 出局；Tchouaméni/Endrick 存疑），防线深度受损\n- 贝蒂斯缺 Abde（病毒）、Ceballos、Lo Celso，上轮 2-5 负 Levante\n- 塞维利亚天气多云无降水，无实质影响\n- missing-signals 登记表无 La Liga 同场景命中；轮换/伤停必查项已刷新\n- 研究结论：away > draw > home，与市场一致（~0.66/0.18/0.14），confidence: medium\n\n**最终状态**：❌ blocker — preflight 阶段 Polymarket CLOB 远程读取 SSL 握手超时（`ReadTimeout: operation failed`），required_action=investigate，session_action=stop。研究检查点已落盘，未产生任何订单，无远程写入。\n\n**处置**：按契约本 session 到此终止，不再认领后续候选。下一个 dispatcher tick 会自动重试该候选（租约过期后）。若持续超时，建议人工检查网络出口对 gamma/clob.polymarket.com 的连通性。"
+  },
+  {
+   "id": "1545807985970913284",
+   "timestamp": "2026-09-05T14:49:03.579Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 23:00（北京时间）\n\n**认领候选**：m017 — Rayo Vallecano vs Real Racing Club（LaLiga，开球 09-06 00:30 北京时间，market 3796620，run_id t2-ebcca51d879ac551fea88069）\n\n**流程**：\n- T-2 研究已完成并写入 research/m017.json（西语当地 ElDesmarque + Sports Mole + ESPN/Yahoo/365Scores，≥3 条证据、≥2 独立源）\n- T-2 复核要点：Rayo 伤停危机（Batalla 胫骨骨折、Luiz Felipe、Vertrouwd、Isi Palazón 缺阵，Kumbulla 疑）+ 开季 3 轮 0 胜积 1 分；Racing 状态更佳（Zabiri 帽子戏法、Canales 核心），仅 Andrés Martín/Pedro Felipe 缺阵。判定 home > draw > away，置信度 medium（弱于市场 home 0.47 定价）；missing-signals 登记表无 LaLiga 未查条目，轮换/伤停/首发已全部刷新\n- **最终决策**：⚠️ blocker — 研究通过后进入 preflight，但网络错误 `ConnectError: operation failed`（terminal_failed / session_action=stop），未产生订单，无纸盘订单号\n\n**结论**：本次 session 已按契约停止，不再继续 dispatch。该候选 durable 状态仍为 blocked，建议人工补查网络/ConnectError 后由下个 tick 重试。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548385601311739935",
+   "timestamp": "2026-09-12T17:31:34.966Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 01:31（北京时间）\n\n**认领候选**：m024 — Real Madrid CF vs Rayo Vallecano（La Liga J5，开球 09-13 03:00 北京时间，伯纳乌）\n\n**最终决策**：✅ approve_trade → 自动执行完成（纸盘）\n\n**T-2 复核要点**\n- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛\n- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次\n- missing-signals 登记表核对：无 La Liga/该场景命中项（现有条目均为 UEL 轮换与源质量类），无必查缺口\n- 证据链：Mundo Deportivo、Comuniate（当日 10:00 更新）、SI 西语版、Football Whispers、Goal 共 5 源交叉一致，home 排序、high confidence、与市场 0.85/0.86 定价 aligned\n\n**纸盘订单号**：`paper-daily-20260911T000548Z-m024-t2-5c879d113168-1_1_1-conservative-1789234279`（BUY home @ 0.86，size 8.79，max loss $7.61，状态 PAPER，policy eligible）"
+  }
+ ],
+ "status": "hit"
+}

@@ -1,0 +1,40 @@
+{
+ "market_id": "3829933",
+ "match": "Angers SCO vs Stade Rennais FC 1901",
+ "kickoff": "2026-09-06T15:15:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543304701024669797",
+   "timestamp": "2026-08-29T17:01:53.939Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 01:00（北京时间）\n\n**认领候选**：m023 — AJ Auxerre vs Angers SCO（Ligue 1，开球 02:45 BJT，市场 3621986）\n\n**T-2 复核要点**（研究已完成并写入 research/m023.json）：\n- 排序 home > draw > away，与市场一致（home 0.47 / draw 0.28 / away 0.24），置信度 medium\n- Angers 跨季 10 场联赛不胜、上赛季客场进球并列最少、先失球后 0 逆转；Belkebla/Mouton/Zinga 伤缺\n- Auxerre 自身伤停严重（Makosso 停赛、Okoh/Senaya/Fofana 等缺阵），首轮 2-5 负 Lens → 不给 high\n- 天气 ~23°C 局部小雨，无实质影响；missing-signals 登记表无 fl1 同场景命中，轮换/伤停/首发必查项已全部刷新\n\n**最终决策**：研究+preflight 全部通过，产出精确 approve_trade 快照（BUY home @0.47，size 7.88，max_loss $3.80，conservative）→ 执行 daily-auto-execute 时被政策闸门拦截：\n\n⛔ **自动交易已暂停**（`automatic trading is halted by an open diagnostic`，policy status: halted）\n\n**纸盘/真实订单号**：无（未提交任何远程订单）\n\n⚠️ 人工处理建议：存在一个未关闭的 diagnostic 挡板导致 auto 路径 halt。该快照已过期前有效（至 18:44Z），若需交易请检查诊断状态后人工裁决。本 session 按 session_action==stop 结束，不再认领后续候选。"
+  },
+  {
+   "id": "1541066253769113620",
+   "timestamp": "2026-08-23T12:47:06.525Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-23 20:45（北京时间）\n\n**认领候选**：m014 — Angers SCO vs Lille OSC（法甲第1轮，开球 21:00 北京时间，market 3474251，run_id t2-c3c3456650758e42d3ac0623）\n\n**最终决策**：研究完成、无交易 —— 候选以 `wait_t2` 状态正常落档（terminal_completed，session_action=stop），未产生 approve_trade snapshot，无纸盘订单。\n\n**T-2 复核要点**：\n- **必查项刷新**（missing-signals.md PR #74 闭环）：已读登记表，无 fl1/轮换场景命中条目；伤停/停赛/首发信号在 T-2 全部重新检索\n- **伤停**：Lille 缺 André（停赛）、Fernandez-Pardo（停赛）、Igamane（十字韧带）、Nianzou（肌肉伤）；Angers 缺 Belkebla、Mouton 存疑——多源交叉一致（GFFN/L'Équipe、sport.fr、FotMob）\n- **首发**：Lille 预计 Özer–Santos, Ngoy, Alexsandro, Perraud–Bentaleb, Mukau–Mbappé, Haraldsson, Önal–Giroud，Giroud 赛前通告 a priori apte\n- **天气/旅行**：Angers 开球时段多云 ~26°C、降水概率 0-3%，非实质因素\n- **结论**：away > draw > home，与市场（away 0.53-0.54）对齐，但赛季首轮 + Ancelotti 欧洲执教首秀 + Lille 热身防线不稳（3-6 负 OHL）→ **medium confidence**，limitations 已记录，未达 high\n- **证据**：5 条、4 家独立出版方（含本地语言源 sport.fr）\n\n无 missed，无 blocker。本次 tick 结束。"
+  },
+  {
+   "id": "1541145550559125692",
+   "timestamp": "2026-08-23T18:02:12.353Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 02:00（北京时间）\n\n**认领候选**：m010 — Paris Saint-Germain vs Stade Rennais（Ligue 1 揭幕战，开赛 08-24 02:45 北京时间，market 3474300）\n\n**最终决策**：approve_trade → auto-execute ✅ eligible\n\n**T-2 复核要点**：\n- **PSG**：仅 Nuno Mendes 停赛（超级杯红牌），L'Équipe 预测全主力首发（Safonov; Digne, Pacho, Marquinhos, Hakimi; Neves, Vitinha, Zaïre-Emery; Kvaratskhelia, Dembélé, Doué）；Barcola/Mbaye 转会谈判中缺席但非首发核心\n- **Rennes**：防线伤停严重 — 两中卫 Ait Boudlal/Jacquet 伤缺、Kamara 踝伤、Camara 停赛、门将 Lemaitre 伤缺；Frankowski/Cissé 存疑\n- **反面情形**：2026-02 上次交锋 Rennes 3-1 胜 PSG；PSG 揭幕战有慢热史 → 定为 medium confidence（官方首发开赛前 1h 才公布）\n- 排名 home > draw > away，与市场一致（home ask 0.66，ESPN 参考 -230 同向）\n\n**纸盘订单**：`paper-daily-20260823T000409Z-m010-t2-fa5e7c4c8d4e-1_1_1-conservative-1787508098`\nBUY home YES 11.37 份 @ 0.66（max loss $7.63，20% 风险预算，conservative 模式，status PAPER）\n\n注：场地信息存在源间冲突（psg.fr 官方页显示 Roazhon Park 为 Rennes 主场），不影响 home=PSG 胜结算语义，已记入 limitations。"
+  },
+  {
+   "id": "1541127916317052931",
+   "timestamp": "2026-08-23T16:52:08.022Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 00:55（北京时间）\n\n**认领候选**：m021 — PSG vs Stade Rennais（Ligue 1，开赛 08-24 02:45 北京时间，market 3474300）\n\n**本次进展**：\n- 完成 T-2 source ladder 研究，已写入 `research/m021.json`（PSG 官网 + The Athletic 伤停表 + Ouest-France/BeFoot 法语本地源 + GFFN 引 L'Équipe + RotoWire 赔率/天气）\n- 研究结论：ranking home > draw > away，**medium confidence**，与市场一致\n- 系统接收后返回 `wait_t2` / `session_action=stop`（terminal_completed）：本轮 session 到此为止，决策尚未出终态\n\n**T-2 复核要点**：\n- 场地反转确认：比赛在 Roazhon Park（LFP 因巴黎草坪高温损坏改址，PSG 官网确认），PSG 名义主场实际客场作战\n- PSG：Nuno Mendes 停赛，Barcola/Mbaye 转会存疑可能缺席；Neves 伤愈回归；阵容整体健康\n- Rennes 危机加深：主帅 Beye 被解雇（临时教练执教）、Ait Boudlal/Jacquet/Kamara 伤缺、Mahdi Camara 停赛、近期热身赛连败（布伦特福德×2、桑德兰）\n- 轮换/首发信号已刷新（missing-signals 登记表无 Ligue 1 命中项，无需注入必查）\n- 官方首发名单未公布（开赛前 1 小时发布），故维持 medium 而非 high\n\n**纸盘订单**：无（未到 approve_trade 阶段，下个 tick 窗口开启后继续）"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1546147494747181189",
+   "timestamp": "2026-09-06T13:18:08.779Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 21:26（北京时间）\n\n**认领候选**：m007 — Angers SCO vs Stade Rennais FC 1901（法甲第3轮，开球 23:15）\n- run_id: t2-d004fbe8b63b484b04513c0c\n\n**最终决策**：`no_trade`（终态，无下单）\n\n**T-2 复核要点**：\n- 排序 away > draw > home（市场 away≈0.51 / draw≈0.245 / home≈0.235，判定 aligned，medium confidence）\n- 雷恩 2 战 4 分、Lepaul 连续进球；昂热 Koffi/Ekomié/Koyalipou 缺阵、van den Boomen 伤疑，主场曾 0-2 负里尔\n- 反面：雷恩两场均被追平后逆转（2 场丢 4 球），Samba 门将伤疑，平局风险 ~25%，置信不足以 high\n- missing-signals 登记表无 Ligue 1 命中条目；必查项（伤停/首发/官方名单）已刷新：Gilli 20 人名单、Raolisoa 回归已核\n- 系统终判 no_trade：edge 不足以通过自动策略 gates（无 auto_execute 快照，未触碰任何远程订单）\n\n**纸盘订单号**：无\n\nsession_action=stop（terminal_no_trade），本次 tick 结束。"
+  }
+ ],
+ "status": "hit"
+}

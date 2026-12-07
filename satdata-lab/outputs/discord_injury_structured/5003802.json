@@ -1,0 +1,84 @@
+{
+ "market_id": "5003802",
+ "match": "SSC Napoli vs Frosinone Calcio",
+ "kickoff": "2026-10-10T18:45:00+00:00",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Frosinone Calcio",
+   "player": "Raimondo",
+   "type": "injury",
+   "detail": "国际比赛日期间接伤缺阵（头号射手4球）",
+   "quote": "- 🔑 **新增重大信号**：Frosinone 头号射手 Raimondo（4 球）+ 中锋 Birligea 双双在国际比赛日期间接伤缺阵，仅剩 Bobcek 首次 Serie A 首发——客队攻击力大减，利好 home",
+   "message_id": "1558521825850433587",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Frosinone Calcio",
+   "player": "Birligea",
+   "type": "injury",
+   "detail": "国际比赛日期间接伤缺阵（中锋）",
+   "quote": "- 🔑 **新增重大信号**：Frosinone 头号射手 Raimondo（4 球）+ 中锋 Birligea 双双在国际比赛日期间接伤缺阵，仅剩 Bobcek 首次 Serie A 首发——客队攻击力大减，利好 home",
+   "message_id": "1558521825850433587",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SSC Napoli",
+   "player": "Buongiorno",
+   "type": "injury",
+   "detail": "伤停6-7人之一",
+   "quote": "- Napoli 伤停 6-7 人（Buongiorno、Anguissa、Vergara、Favasuli 等），但 De Bruyne/Højlund 核心框架完整，McTominay 复出可打 20-30 分钟",
+   "message_id": "1558521825850433587",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SSC Napoli",
+   "player": "Anguissa",
+   "type": "injury",
+   "detail": "伤停6-7人之一",
+   "quote": "- Napoli 伤停 6-7 人（Buongiorno、Anguissa、Vergara、Favasuli 等），但 De Bruyne/Højlund 核心框架完整，McTominay 复出可打 20-30 分钟",
+   "message_id": "1558521825850433587",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SSC Napoli",
+   "player": "Vergara",
+   "type": "injury",
+   "detail": "伤停6-7人之一",
+   "quote": "- Napoli 伤停 6-7 人（Buongiorno、Anguissa、Vergara、Favasuli 等），但 De Bruyne/Højlund 核心框架完整，McTominay 复出可打 20-30 分钟",
+   "message_id": "1558521825850433587",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SSC Napoli",
+   "player": "Favasuli",
+   "type": "injury",
+   "detail": "伤停6-7人之一",
+   "quote": "- Napoli 伤停 6-7 人（Buongiorno、Anguissa、Vergara、Favasuli 等），但 De Bruyne/Højlund 核心框架完整，McTominay 复出可打 20-30 分钟",
+   "message_id": "1558521825850433587",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SSC Napoli",
+   "player": "McTominay",
+   "type": "returning",
+   "detail": "复出可打 20-30 分钟",
+   "quote": "- Napoli 伤停 6-7 人（Buongiorno、Anguissa、Vergara、Favasuli 等），但 De Bruyne/Højlund 核心框架完整，McTominay 复出可打 20-30 分钟",
+   "message_id": "1558521825850433587",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

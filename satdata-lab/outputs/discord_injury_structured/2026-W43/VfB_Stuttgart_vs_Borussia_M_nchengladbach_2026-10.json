@@ -1,0 +1,84 @@
+{
+ "market_id": null,
+ "match": "VfB Stuttgart vs Borussia Mönchengladbach",
+ "kickoff": "2026-10-23T18:30:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Diehl",
+   "type": "doubt",
+   "detail": "边缘伤员",
+   "quote": "- 官方 bundesliga.com MD7 预测首发：斯图加特近乎全主力（仅边缘伤员缺阵：Diehl、Vagnoman、Zagadou 等）；门兴 9 人伤停（Kleindienst、Itakura、Honorat、Kühn 等），Machino 顶替锋线",
+   "message_id": "1563229214415654955",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Vagnoman",
+   "type": "doubt",
+   "detail": "边缘伤员",
+   "quote": "- 官方 bundesliga.com MD7 预测首发：斯图加特近乎全主力（仅边缘伤员缺阵：Diehl、Vagnoman、Zagadou 等）；门兴 9 人伤停（Kleindienst、Itakura、Honorat、Kühn 等），Machino 顶替锋线",
+   "message_id": "1563229214415654955",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Zagadou",
+   "type": "doubt",
+   "detail": "边缘伤员",
+   "quote": "- 官方 bundesliga.com MD7 预测首发：斯图加特近乎全主力（仅边缘伤员缺阵：Diehl、Vagnoman、Zagadou 等）；门兴 9 人伤停（Kleindienst、Itakura、Honorat、Kühn 等），Machino 顶替锋线",
+   "message_id": "1563229214415654955",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Kleindienst",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "- 官方 bundesliga.com MD7 预测首发：斯图加特近乎全主力（仅边缘伤员缺阵：Diehl、Vagnoman、Zagadou 等）；门兴 9 人伤停（Kleindienst、Itakura、Honorat、Kühn 等），Machino 顶替锋线",
+   "message_id": "1563229214415654955",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Itakura",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "- 官方 bundesliga.com MD7 预测首发：斯图加特近乎全主力（仅边缘伤员缺阵：Diehl、Vagnoman、Zagadou 等）；门兴 9 人伤停（Kleindienst、Itakura、Honorat、Kühn 等），Machino 顶替锋线",
+   "message_id": "1563229214415654955",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Honorat",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "- 官方 bundesliga.com MD7 预测首发：斯图加特近乎全主力（仅边缘伤员缺阵：Diehl、Vagnoman、Zagadou 等）；门兴 9 人伤停（Kleindienst、Itakura、Honorat、Kühn 等），Machino 顶替锋线",
+   "message_id": "1563229214415654955",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Kühn",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "- 官方 bundesliga.com MD7 预测首发：斯图加特近乎全主力（仅边缘伤员缺阵：Diehl、Vagnoman、Zagadou 等）；门兴 9 人伤停（Kleindienst、Itakura、Honorat、Kühn 等），Machino 顶替锋线",
+   "message_id": "1563229214415654955",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 4,
+  "home_doubt": 3,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

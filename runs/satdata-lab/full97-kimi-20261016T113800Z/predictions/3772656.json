@@ -1,0 +1,12 @@
+{
+ "market_id": "3772656",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.24,
+  "away": 0.18
+ },
+ "confidence": "high",
+ "evidence": "Elo +146；H2H 近5次 Stuttgart 全胜（含主客双杀）；Koln 上季客场对中上游全败，虽开季爆冷胜 Hoffenheim。",
+ "veto_reasons": []
+}

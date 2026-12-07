@@ -1,0 +1,13 @@
+{
+ "market_id": "7401045",
+ "match": "FC Barcelona vs RC Celta de Vigo",
+ "kickoff_bj": "2026-12-05T20:00:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:4ef283a9-98c9-42cf-a3f3-e281bf5f1162:message-tool:Mk5nMBo0eL6D4WgYdvhOVVJH:call_68a17811dc5e447f8b9be2f6:0",
+   "timestamp": "2026-12-05T18:23:06.270Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 02:22（北京时间）\n\n**认领候选**：m025 — FC Barcelona vs RC Celta de Vigo（market 7401045，开球 12-06 04:00 北京时间）\n\n**最终决策**：✅ approve_trade → 纸盘订单已提交\n- 订单号：`paper-daily-20261204T000105Z-m025-t2-a7565dd7a19d-1_1_1-conservative-1796494961`\n- 方向：BUY home（巴萨胜）@ 0.84，规模 7.18，max loss 6.08（风险预算 0.2 保守模式）\n- 策略：`daily-20261204T000105Z-m025-t2-…-conservative`\n\n**T-2 复核要点**（missing-signals 必查项已全部刷新）：\n- 伤停：Yamal 右腘绳肌轻伤缺席至 2027 年初（俱乐部官方医疗公告）；Fermín 解禁复出、Kounde 无碍；其余缺阵均为长期伤号/替补\n- 阵容：巴萨官方 22 人名单已发布，深度充足；Celta 第 15 位、近 4 场全败（含国王杯负第四级别 Arosa）\n- 欧战夹击信号：巴萨下周中对曼城，已记入 contrary_case 但不足以撼动排序\n- 开赛确认：BBC 赛程确认 20:00 UTC 正常开球；天气 12°C 多云无风无降水，无实质影响\n- 市场一致性：0.835/0.105/0.0565 与研究排序 home > draw > away 对齐；置信度 high\n\nsession_action=stop（终态完成），本次 tick 结束。"
+  }
+ ]
+}

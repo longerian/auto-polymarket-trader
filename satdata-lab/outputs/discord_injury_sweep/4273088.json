@@ -1,0 +1,34 @@
+{
+ "market_id": "4273088",
+ "match": "Everton FC vs Ipswich Town FC",
+ "kickoff": "2026-09-19T14:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548340706970435756",
+   "timestamp": "2026-09-12T14:33:11.321Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 22:32（北京时间）\n\n**认领候选**：m016 — Tottenham vs Everton（EPL，开球 09-13 00:30 北京时间，market 3989327）\n\n**最终决策**：终态 no_trade（research JSON 已写入，T-2 复核判定交易不通过）\n\n**T-2 复核要点**：\n- 热刺开局低迷：赛季至今无进球无胜绩，排名接近榜底；伤病危机恶化——Mudryk 新伤缺阵至国际比赛日后，Kulusevski 恢复反复，Porro/Udogie 均带小肌肉问题赛前评估，De Zerbi 明言不愿冒险（Standard / FotMob）\n- Everton 开局不败（3 轮 5 分），Grealish 确认准备好回归首发，Nørgaard 为唯一确定缺阵，阵容接近齐整（Moyes 发布会，9/11）\n- 研究结论 away 排首位、中等置信、与市场 misaligned（市场仍定价热刺 ~48% 为热门）；但首发未定 + 预测阵容分歧较大，分歧幅度不满足下单条件 → no_trade\n- missing-signals 必查项：无 EPL 同场景命中条目；伤停/首发类信号已按 T-2 契约全部刷新\n\n**纸盘订单**：无（未到达 approve_trade）"
+  },
+  {
+   "id": "1546113297772839003",
+   "timestamp": "2026-09-06T11:02:15.585Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 19:10（北京时间）\n\n**认领候选**：m001 — Everton FC vs Manchester United FC（EPL，market 3829888，开球 21:00 北京）\n**最终决策**：终态 **no_trade**（候选 T-2 复核完成，非交易终态，无订单提交）\n\n## T-2 复核要点\n- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard\n- **首发**：官方首发未公布（T-2 预测 XI 仅有）；曼联预计延续 5-2 胜 Ipswich 的 4-2-3-1；埃弗顿 Grealish 二次首秀在即、Maitland-Niles 可能首发右后卫\n- **必查项刷新（missing-signals 反馈闭环）**：登记表无 EPL/同场景条目命中，轮换/伤停/首发表已完成 T-2 重新检索\n- **证据结论**：away > draw > home（Sports Mole 模型 45.5% 客胜，与市场 ~48% 一致）；因官方阵容未确认，confidence 定为 **medium**（符合契约：未确认首发不给 high）\n- 系统判定 finalize 为 no_trade（medium confidence 不足以触发交易门槛），durable 终态，无 missed、无 blocker\n\nsession_action=stop，本 session 结束；下一个 15 分钟 tick 处理兄弟候选。"
+  },
+  {
+   "id": "1536058723267510375",
+   "timestamp": "2026-08-09T17:08:58.218Z",
+   "pit_class": "t24",
+   "content": "| T-24 决定 | **recommend**（READY, 无 blocker） |\n\n### T-24 研究摘要\n\n- **巴伊亚（Bahia）**：巴甲第 5，32 分/21 场（8胜8平5负），近 5 轮不败（2胜3平），主场强势（Fonte Nova 球场），对达伽马主场 11 场不败\n- **达伽马（Vasco da Gama）**：巴甲第 18，21 分/20 场（5胜6平9负），近 5 场不胜（4 平 1 负），防守糟糕（20 场丢 31 球），客场至今无胜\n- **隐忧**：Bahia 缺少 Erick Pulga（停赛）、Everton Ribeiro、Caio Alexandre、Léo Vieira（伤停）；达伽马全员可用，新帅 Pedro Emanuel 带队杯赛 3-1 淘汰 Fluminense\n\n### 建议\n\n🔴 **本次 T-2 确认未能完成执行。** 主要原因：\n1. 网络环境导致 Polymarket API 不可达\n2. 工作流的 T-2 recheck 窗口未覆盖此 market\n\n如果需要手动执行，需在网络恢复后：\n- 重新运行 `daily-recheck-prepare --hours-before 3`（需先清理已有 T-2 文件）\n- 完成 T-2 研究 + finalize"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1550855843497639989",
+   "timestamp": "2026-09-19T13:07:26.598Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 21:06（北京时间）\n\n**认领候选**：m008 — Everton FC vs Ipswich Town FC（EPL，22:00 开球，market 4273088）\n\n**最终决策**：✅ approve_trade → 纸盘下单成功\n- 策略：football_1x2_bounded_loss（conservative v1.1.1）\n- 方向：BUY home（Everton 胜）@ 0.56，目标 13.30 股，最大风险 $7.61（20% fraction）\n- 纸盘订单号：`paper-daily-20260918T000408Z-m008-t2-056d070a6054-1_1_1-conservative-1789823231`（状态 PAPER，policy eligible）\n\n**T-2 复核要点**：\n- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home\n- 周中杯赛夹击对等：Everton 9/16 联赛杯大轮换（Tarkowski/Branthwaite/Johnson 替补），Ipswich 9/15 客负 Arsenal 2-4\n- missing-signals 必查项刷新：主队低迷近况（不命中，Everton 近2轮不败）、体能夹击（对等）、教练 H2H（Moyes vs O'Neil 未检索到公开记录，未覆盖）→ 按契约封顶 **medium** confidence\n- 反面证据：上次交锋 2-2、Ipswich 左卫 Davis 近3场3球贡献，平局为真实风险（市场 0.24）\n- ranking home > draw > away，与市场（0.55/0.24/0.19）一致"
+  }
+ ],
+ "status": "hit"
+}

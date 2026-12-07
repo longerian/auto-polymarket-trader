@@ -1,0 +1,11 @@
+{
+ "run_id": "pilot-kimi-20261016T112900Z",
+ "created_at": "2026-10-16T11:29:00Z",
+ "type": "B-group rerun with A-aligned model (kimi/kimi-for-coding), correcting documented deviation in pilot-20261016T074409Z",
+ "baseline_run": "pilot-20261016T074409Z",
+ "b_group_model": "kimi/kimi-for-coding (same model family as A-group)",
+ "prompts": "unchanged copies of pilot-20261016T074409Z/*.prompt.txt (market-blind PIT saturation)",
+ "contract": "market-blind; no odds/price lookup; no result lookup; predictions from PIT data only",
+ "outcomes_source": "trader.db market_resolutions (settlement, scoring only; matches baseline manifest)",
+ "files": ["predictions/<market_id>.json (20)", "per_match.json", "scores.json"]
+}

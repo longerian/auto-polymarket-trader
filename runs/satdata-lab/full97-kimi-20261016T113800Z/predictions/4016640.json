@@ -1,0 +1,12 @@
+{
+ "market_id": "4016640",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.29,
+  "draw": 0.29,
+  "away": 0.42
+ },
+ "confidence": "low",
+ "evidence": "Elo -91 客优；Lens 状态波动（近3 W1L2）但 Le Mans 升班马5轮不胜仅靠平局；Le Mans 主场有进球能力（5球/3场）；无 H2H。",
+ "veto_reasons": []
+}

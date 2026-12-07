@@ -1,0 +1,74 @@
+{
+ "market_id": null,
+ "match": "KKS Lech Poznań vs Sunderland AFC",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "KKS Lech Poznań",
+   "player": "Sayyadmanesh",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lech 伤停：Sayyadmanesh、Douglas、Gholizadeh 缺阵，Monka 存疑；Murawski 解禁复出",
+   "message_id": "1562860974518837359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "KKS Lech Poznań",
+   "player": "Douglas",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lech 伤停：Sayyadmanesh、Douglas、Gholizadeh 缺阵，Monka 存疑；Murawski 解禁复出",
+   "message_id": "1562860974518837359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "KKS Lech Poznań",
+   "player": "Gholizadeh",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lech 伤停：Sayyadmanesh、Douglas、Gholizadeh 缺阵，Monka 存疑；Murawski 解禁复出",
+   "message_id": "1562860974518837359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "KKS Lech Poznań",
+   "player": "Monka",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Lech 伤停：Sayyadmanesh、Douglas、Gholizadeh 缺阵，Monka 存疑；Murawski 解禁复出",
+   "message_id": "1562860974518837359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "KKS Lech Poznań",
+   "player": "Murawski",
+   "type": "return",
+   "detail": "解禁复出",
+   "quote": "- Lech 伤停：Sayyadmanesh、Douglas、Gholizadeh 缺阵，Monka 存疑；Murawski 解禁复出",
+   "message_id": "1562860974518837359",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Sunderland AFC",
+   "player": "Brobbey",
+   "type": "out",
+   "detail": "不出场",
+   "quote": "- Sunderland 欧战 2/2 全胜（仅 3 次射正被射，全 UEL 最少）；Brobbey 不出场，Isidor/Meunier 或替补；Danso 停赛仅限国内联赛，本场可出场",
+   "message_id": "1562860974518837359",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 1,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

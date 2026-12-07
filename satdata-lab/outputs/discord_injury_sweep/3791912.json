@@ -1,0 +1,22 @@
+{
+ "market_id": "3791912",
+ "match": "Racing Club de Lens vs FC Lorient",
+ "kickoff": "2026-09-05T15:15:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543301011853152317",
+   "timestamp": "2026-08-29T16:47:14.372Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 00:45（北京时间）\n\n**认领候选**：m024 — FC Lorient vs ES Troyes AC（法甲 J2，开球 08-30 02:45 北京时间）\n\n**最终决策**：approve_trade → 纸盘提交成功 ✅\n- 策略：保守模式 BUY home（Lorient）@ 0.52 × 7.14 股，max loss $3.80\n- 纸盘订单号：`paper-daily-20260828T144244Z-m024-t2-d1478d225e9c-1_1_1-conservative-1788022006`\n- 排名：home > draw > away，置信度 medium，与市场（0.51/0.27/0.21）一致\n\n**T-2 复核要点**：\n- Lorient 近乎满员、主力框架连续（本地源 Ouest-France compo）；Troyes 四人缺阵（Boura/Fatah/Gomis/Titi）+ 夏窗失血（Bentayeb/Chavalerin 离队）\n- 反面证据已纳入：Lorient 近 13 次主场对升班马仅 2 胜、J1 仅 1 射正、交手低比分倾向 → 压制置信度至 medium\n- 天气（Météo-France）：晚间小雨 19°C、西风 20km/h，轻微非实质\n- missing-signals 登记表无 fl1/法甲相关必查项命中（现有条目均为 UEL 场景与源质量规则）\n\n**⚠️ Missed 诊断**：run_id `t2-b3068e45f043dcd06baae2db`（t2_recheck_missing，已被 reconcile 归档）——请人工补查确认状态。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545789201486844038",
+   "timestamp": "2026-09-05T13:34:25.009Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 21:45（北京时间）\n\n**认领候选**：m013 — Racing Club de Lens vs. FC Lorient（法甲 J3，开球 23:15 北京时间，market 3791912）\n\n**最终决策**：`no_trade`（终态，T-2 复核 finalize 后判定，无下单）\n\n**T-2 复核要点**：\n- 伤停刷新（FotMob/WhoScored/Sports Mole 交叉）：Lens 缺 Baidoo、Chavez、Gradit，Antonio 停赛，Celik/Edouard/Abdulhamid 存疑；Lorient 缺 Bamba、Fadiga\n- 基本面：Lens 上赛季亚军、本赛季主场 5-2 大胜且上赛季主场 8 次零封；Lorient 2 轮 1 分仅 1 球，进攻乏力\n- 市场一致性：主胜 0.63/0.64，与证据方向 aligned（home > draw > away，medium confidence）\n- 反面案例已计入：上次交锋 Lorient 2-1 爆冷、Lens 上轮负 Strasbourg；因首发未官宣 + H2H 冷门先例未给 high confidence\n- 天气：多云 23/15°C 无降水，非实质因素\n- missing-signals 登记表无 Ligue 1 命中条目，无未覆盖必查项\n\n**纸盘订单**：无（no_trade 终态，未触发 approve_trade snapshot）\n\nsession_action=stop，本次 tick 结束。"
+  }
+ ],
+ "status": "hit"
+}

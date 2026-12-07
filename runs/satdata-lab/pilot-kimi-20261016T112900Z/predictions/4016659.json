@@ -1,0 +1,12 @@
+{
+ "market_id": "4016659",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.2,
+  "draw": 0.23,
+  "away": 0.57
+ },
+ "confidence": "high",
+ "evidence": "Elo -153；PSG 实力显著高，H2H 近5次全胜（3-1/2-5/0-3 等）；Brest 平局型球队、上季末连败。客胜为主。",
+ "veto_reasons": []
+}

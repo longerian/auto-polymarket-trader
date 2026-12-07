@@ -1,0 +1,134 @@
+{
+ "market_id": "5009006",
+ "match": "TSG 1899 Hoffenheim vs Hamburger SV",
+ "kickoff": "2026-10-10T13:30:00+00:00",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Grønbæk",
+   "type": "injury",
+   "detail": "锋线重创缺阵",
+   "quote": "- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Daka",
+   "type": "injury",
+   "detail": "锋线重创缺阵",
+   "quote": "- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Røssing",
+   "type": "injury",
+   "detail": "锋线重创缺阵",
+   "quote": "- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Muheim",
+   "type": "injury",
+   "detail": "锋线重创缺阵",
+   "quote": "- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Vušković",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Poulsen",
+   "type": "doubt",
+   "detail": "带伤存疑",
+   "quote": "- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "Moffi",
+   "type": "doubt",
+   "detail": "带伤存疑",
+   "quote": "- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Hamburger SV",
+   "player": "El Ouahdi",
+   "type": "doubt",
+   "detail": "带伤存疑",
+   "quote": "- HSV 锋线遭重创：Grønbæk/Daka/Røssing/Muheim 缺阵，Vušković 停赛，Poulsen/Moffi/El Ouahdi 带伤存疑；客场两战 0-7",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "TSG 1899 Hoffenheim",
+   "player": "Hajdari",
+   "type": "injury",
+   "detail": "缺席",
+   "quote": "- 霍芬海姆主力 XI 基本完整（Coufal/Lemperle 回归），仅 Hajdari/Bernardo 缺席；近 H2H 占优（上次 2-1，Ilzer 对 Polzin 全胜）",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "TSG 1899 Hoffenheim",
+   "player": "Bernardo",
+   "type": "injury",
+   "detail": "缺席",
+   "quote": "- 霍芬海姆主力 XI 基本完整（Coufal/Lemperle 回归），仅 Hajdari/Bernardo 缺席；近 H2H 占优（上次 2-1，Ilzer 对 Polzin 全胜）",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "TSG 1899 Hoffenheim",
+   "player": "Coufal",
+   "type": "returning",
+   "detail": "回归",
+   "quote": "- 霍芬海姆主力 XI 基本完整（Coufal/Lemperle 回归），仅 Hajdari/Bernardo 缺席；近 H2H 占优（上次 2-1，Ilzer 对 Polzin 全胜）",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "TSG 1899 Hoffenheim",
+   "player": "Lemperle",
+   "type": "returning",
+   "detail": "回归",
+   "quote": "- 霍芬海姆主力 XI 基本完整（Coufal/Lemperle 回归），仅 Hajdari/Bernardo 缺席；近 H2H 占优（上次 2-1，Ilzer 对 Polzin 全胜）",
+   "message_id": "1558442613319929870",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 5,
+  "home_doubt": 0,
+  "away_doubt": 3
+ },
+ "status": "extracted"
+}

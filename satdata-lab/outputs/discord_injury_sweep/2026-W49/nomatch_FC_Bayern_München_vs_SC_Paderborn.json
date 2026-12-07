@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_FC_Bayern_München_vs_SC_Paderborn",
+ "match": "FC Bayern München vs SC Paderborn",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:873518bf-5516-48da-9691-ce7b9b564408:message-tool:vzjhh8c7TjR0wkrpakc-e06K:call_9edb3d63f099495cad5f2506:0",
+   "timestamp": "2026-12-03T00:32:46.155Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-12-03 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅ / db-backup ✅（backups/trader-20261203T001841Z.db，pruned=1）\n- 规则/lessons/missing-signals 读取 ✅（无熔断）\n- daily-run 扫描 ✅（4 候选，48h 窗口）\n- T-24 研究 ✅ 4/4 全部完成（K3 delegation）\n- sync/settle/reconcile ✅（open_orders=0, trades=48, cash=749.04, equity=760.87）\n- T-2 排期核验 ✅（SQLite durable，5 scheduled，本 session 未动 cron）\n- 决策日志 ✅ / 记忆备份 ✅（VERIFY-PINS: PASS）\n\n### 📋 READY 比赛（研究倾向，T-2 时由 dispatcher 终裁）\n- **拜仁慕尼黑 vs 帕德博恩**（FC Bayern München vs SC Paderborn 07，德甲）—— 12-05 03:30 北京时间 | medium | 主胜 0.75\n- **图卢兹 vs 巴黎圣日耳曼**（Toulouse FC vs PSG，法甲）—— 12-05 03:45 | medium | 客胜 0.64\n- **博洛尼亚 vs 罗马**（Bologna FC 1909 vs AS Roma，意甲）—— 12-05 03:45 | medium | 客胜 0.49（平局 0.26 接近，信号偏弱）\n\n### 🚫 NO TRADE 比赛\n- **阿拉维斯 vs 西班牙人**（Deportivo Alavés vs RCD Espanyol，西甲）—— 12-05 04:00 | low | 0.40/0.31/0.29 三向无优势，倾向于不交易\n\n### 📦 scan_batch 进度\n- completed=4/4，remaining=0，research_complete ✅ 本批收敛\n- K3 delegation: research 4/4 valid（m004 经 kimi attempt-1 invalid_artifact → zai/glm-5.2 semantic_retry fallback 完成；m001-m003 前序会话完成）\n- v1s-shadow: m002/m004 completed_valid\n- spawn-bridge drain 3 轮全闭环（0 pending），k3-dispatch 正常退出\n- 下一批：无积压；下次 12h 槽位（今晚 20:00）扫描新窗口候选\n\n### 🎚️ 当前策略参数\n- 纸盘模式（read-only，remote_writes_allowed=false），T-2 决策权在 dispatcher（daily-auto-execute 专用命令）\n- equity=760.87（cash 749.04 + 持仓 11.83）\n\nscan: completed=4 remaining=0 batch_done=4/4 blocker=none"
+  }
+ ]
+}

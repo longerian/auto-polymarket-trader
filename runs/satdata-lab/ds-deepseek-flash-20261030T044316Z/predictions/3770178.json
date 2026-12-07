@@ -1,0 +1,27 @@
+{
+ "market_id": "3770178",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.19,
+  "draw": 0.25,
+  "away": 0.56
+ },
+ "confidence": "medium",
+ "evidence": "Como is clearly stronger on Elo, table position, form, and recent head-to-head, while Genoa has opened the season with two defeats and no goals. Genoa\u2019s home advantage narrows the gap somewhat, and a low-scoring draw remains plausible, but Como\u2019s away form and attacking output make them clear favorites.\n\n{\"home\": 0.19, \"draw\": 0.25, \"away\": 0.56}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1575,
+  "completion_tokens": 2291,
+  "total_tokens": 3866,
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2198
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 167
+ },
+ "elapsed_s": 13.7
+}

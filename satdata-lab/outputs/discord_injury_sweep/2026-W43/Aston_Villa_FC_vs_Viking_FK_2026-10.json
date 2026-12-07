@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Aston Villa FC vs Viking FK",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562515304507113544",
+   "timestamp": "2026-10-21T17:17:58.725000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 01:15（北京时间）\n\n**认领候选**：m004 — Aston Villa FC vs Viking FK（UCL 联赛阶段第3轮，Villa Park，北京时间 03:00 开球，run_id `t2-8e7c8ad67e0e84bf51dd049c`）\n\n**最终决策**：approve_trade → daily-auto-execute ✅ **eligible**（PAPER 纸盘）\n**纸盘订单号**：`paper-daily-20261020T000401Z-m004-t2-3040064b459d-1_1_1-conservative-1792603052`\n- BUY home @ 0.78 × 9.70 股，max loss $7.65（风险预算 0.20%），profit-if-hit ≈ $2.05\n\n**T-2 复核要点**（research 排序 home > away > draw，medium confidence，与市场一致）：\n- **维拉反弹信号已刷新**（missing-signals 登记表 9/15「近况低迷被淹没」条目覆盖）：近 7 场 5胜1平1负、进19球，欧冠两连胜（3-2 Brugge、6-0 Fenerbahce），欧战主场 14 场不败\n- **伤停刷新**（T-2 必查）：维拉 Wan-Bissaka/Maatsen/Onana/Ruggeri/Cisse/Manzambi 缺阵，Mings 疑客串左后卫——这是 confidence 压在 medium 的主因；Viking 缺 Roseth/D'Agostino/Berisha/Baertelsen\n- **反面证据**：Viking 近 12 场仅 1 败、刚 3-3 逼平拜仁，Tripic+Christiansen 锋线状态好——away 排第二\n- 天气（伯明翰 8°C 阴、风 29km/h）与旅行因素无实质影响；两队首次正式交锋，无 H2H 先验\n- 证据源：Sports Mole（10-20 更新）、OneFootball（10-21 当日）、BBC 发布会报道三家独立交叉\n\n该候选已到终态（session_action=stop），本次 tick 结束。"
+  }
+ ]
+}

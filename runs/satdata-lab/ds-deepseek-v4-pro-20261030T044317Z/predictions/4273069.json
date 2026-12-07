@@ -1,0 +1,27 @@
+{
+ "market_id": "4273069",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.38,
+  "draw": 0.3,
+  "away": 0.32
+ },
+ "confidence": "medium",
+ "evidence": "Elo ratings give Newcastle a small effective edge after home advantage (+65) despite Hull\u2019s slightly higher rating. Hull are in better early-season form and unbeaten, while Newcastle have been mixed but competitive at home. The data points to a close match with a modest home lean and a meaningful draw chance.\n\n{\"home\": 0.38, \"draw\": 0.30, \"away\": 0.32}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1310,
+  "completion_tokens": 2115,
+  "total_tokens": 3425,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2029
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1310
+ },
+ "elapsed_s": 34.9
+}

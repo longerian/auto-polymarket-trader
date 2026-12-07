@@ -1,0 +1,94 @@
+{
+ "market_id": "5479419",
+ "match": "Stade Brestois 29 vs OGC Nice",
+ "kickoff": "2026-10-23T18:45:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Stade Brestois 29",
+   "player": "Le Guen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Nice 13e/8pts，Pantaloni 3-4-2-1（Wahi 突前）；sport.fr 报 Le Guen 缺阵",
+   "message_id": "1563233752015183983",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Stade Brestois 29",
+   "player": "Chardonnet",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Brest 缺 Chardonnet/Le Guen/Diop；Nice 缺 Abdi/Bombito/Mendy/Abergel（Maxifoot + Foot National 双独立当日源交叉确认首发）",
+   "message_id": "1563236250700357813",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Stade Brestois 29",
+   "player": "Le Guen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Brest 缺 Chardonnet/Le Guen/Diop；Nice 缺 Abdi/Bombito/Mendy/Abergel（Maxifoot + Foot National 双独立当日源交叉确认首发）",
+   "message_id": "1563236250700357813",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Stade Brestois 29",
+   "player": "Diop",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Brest 缺 Chardonnet/Le Guen/Diop；Nice 缺 Abdi/Bombito/Mendy/Abergel（Maxifoot + Foot National 双独立当日源交叉确认首发）",
+   "message_id": "1563236250700357813",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "OGC Nice",
+   "player": "Abdi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Brest 缺 Chardonnet/Le Guen/Diop；Nice 缺 Abdi/Bombito/Mendy/Abergel（Maxifoot + Foot National 双独立当日源交叉确认首发）",
+   "message_id": "1563236250700357813",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "OGC Nice",
+   "player": "Bombito",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Brest 缺 Chardonnet/Le Guen/Diop；Nice 缺 Abdi/Bombito/Mendy/Abergel（Maxifoot + Foot National 双独立当日源交叉确认首发）",
+   "message_id": "1563236250700357813",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "OGC Nice",
+   "player": "Mendy",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Brest 缺 Chardonnet/Le Guen/Diop；Nice 缺 Abdi/Bombito/Mendy/Abergel（Maxifoot + Foot National 双独立当日源交叉确认首发）",
+   "message_id": "1563236250700357813",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "OGC Nice",
+   "player": "Abergel",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：Brest 缺 Chardonnet/Le Guen/Diop；Nice 缺 Abdi/Bombito/Mendy/Abergel（Maxifoot + Foot National 双独立当日源交叉确认首发）",
+   "message_id": "1563236250700357813",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 4,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

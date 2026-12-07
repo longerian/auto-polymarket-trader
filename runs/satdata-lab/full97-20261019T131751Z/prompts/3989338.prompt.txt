@@ -1,0 +1,63 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-11T19:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Premier League 2026-27 (season 2026-27)
+Kickoff: 2026-09-12T19:00:00+00:00
+Home team: Sunderland  |  Away team: Arsenal
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Sunderland: 1501.6
+Arsenal: 1697.7
+(Elo difference home-away: -196.1; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Sunderland: rank 12, 3P 1W 1D 1L, GF 3 GA 3 GD +0, 4 pts
+  Arsenal: rank 2, 3P 3W 0D 0L, GF 6 GA 1 GD +5, 9 pts
+Neighbouring table rows:
+  10. Brighton         3P 1W 1D 1L 8:5 GD+3 4pts
+  11. Man United       3P 1W 1D 1L 7:6 GD+1 4pts
+  12. Sunderland       3P 1W 1D 1L 3:3 GD+0 4pts
+  13. Crystal Palace   3P 1W 0D 2L 4:8 GD-4 3pts
+  14. Ipswich          3P 1W 0D 2L 4:8 GD-4 3pts
+
+=== RECENT FORM — last 10 completed matches, Sunderland (newest first) ===
+  - 2026-09-05 [eng.1] vs Brentford (A): 1-1 (D, shots 14-12 (SOT 5-2))
+  - 2026-08-30 [eng.1] vs Fulham (H): 1-0 (H, shots 12-11 (SOT 4-0))
+  - 2026-08-22 [eng.1] vs Ipswich (A): 1-2 (A, shots 11-10 (SOT 4-3))
+  - 2026-05-24 [eng.1] vs Chelsea (H): 2-1 (H, shots 20-10 (SOT 2-1))
+  - 2026-05-17 [eng.1] vs Everton (A): 3-1 (H, shots 7-10 (SOT 3-4))
+  - 2026-05-09 [eng.1] vs Man United (H): 0-0 (D, shots 15-11 (SOT 4-1))
+  - 2026-05-02 [eng.1] vs Wolves (A): 1-1 (D, shots 10-20 (SOT 2-7))
+  - 2026-04-24 [eng.1] vs Nott'm Forest (H): 0-5 (A, shots 14-10 (SOT 4-6))
+  - 2026-04-19 [eng.1] vs Aston Villa (A): 3-4 (A, shots 10-15 (SOT 7-7))
+  - 2026-04-12 [eng.1] vs Tottenham (H): 1-0 (H, shots 13-11 (SOT 2-7))
+
+=== RECENT FORM — last 10 completed matches, Arsenal (newest first) ===
+  - 2026-09-06 [eng.1] vs Chelsea (H): 2-1 (H, shots 16-13 (SOT 9-5))
+  - 2026-08-31 [eng.1] vs Aston Villa (A): 1-0 (H, shots 7-7 (SOT 2-0))
+  - 2026-08-21 [eng.1] vs Coventry (H): 3-0 (H, shots 20-4 (SOT 6-1))
+  - 2026-05-24 [eng.1] vs Crystal Palace (A): 2-1 (H, shots 17-8 (SOT 7-3))
+  - 2026-05-18 [eng.1] vs Burnley (H): 1-0 (H, shots 13-5 (SOT 3-0))
+  - 2026-05-10 [eng.1] vs West Ham (A): 1-0 (H, shots 15-9 (SOT 4-3))
+  - 2026-05-02 [eng.1] vs Fulham (H): 3-0 (H, shots 18-10 (SOT 9-1))
+  - 2026-04-25 [eng.1] vs Newcastle (H): 1-0 (H, shots 11-13 (SOT 4-3))
+  - 2026-04-19 [eng.1] vs Man City (A): 1-2 (A, shots 9-15 (SOT 3-5))
+  - 2026-04-11 [eng.1] vs Bournemouth (H): 1-2 (A, shots 15-8 (SOT 3-3))
+
+=== HEAD-TO-HEAD, most recent 2 meetings ===
+  - 2026-02-07 [eng.1] Arsenal 3-0 Sunderland
+  - 2025-11-08 [eng.1] Sunderland 2-2 Arsenal
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

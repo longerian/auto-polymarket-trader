@@ -1,0 +1,16 @@
+{
+ "market_id": "nomatch_ES_Troyes_AC_vs_Le_Mans_FC",
+ "match": "ES Troyes AC vs Le Mans FC",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "Troyes 仅",
+   "player": "Ouze",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Troyes 仅缺 Ouzenadji/Koné 边缘伤员\n- 近况/H2H（反面证据）：Troyes 近 5 轮不胜（0胜2平3负，联赛第17），H2H 11 场仅 2 胜（Le Mans 6 胜）→ confidence 定为 low，排序跟市场 home>draw>away\n- 天气：特鲁瓦晴、10°C、微风，无实质影响\n- 证据：5 项，≥3 家独立信源（Foot Mercato/Kick Football/MatchEnDirect+Mon-Match/官方发布会）\n\n**纸盘订单**：`paper-daily-20261030T120038Z-m019-t2-209c289ed48",
+   "message_id": "7c079929-4137-4efd-b642-36d1745fb820",
+   "pit_class": "t2"
+  }
+ ]
+}

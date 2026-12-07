@@ -1,0 +1,12 @@
+{
+ "market_id": "4182978",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.62,
+  "draw": 0.24,
+  "away": 0.14
+ },
+ "confidence": "medium",
+ "evidence": "Elo +137；Ath Madrid 主场强势（H2H 主场对 Osasuna 近3次2胜）；Osasuna 近10 W2L7 客场连续大败（2-5 Alaves）；警惕 Osasuna 曾客胜 Ath Madrid 的孤例。",
+ "veto_reasons": []
+}

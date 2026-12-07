@@ -1,0 +1,84 @@
+{
+ "market_id": "3791987",
+ "match": "Borussia Mönchengladbach vs SV 07 Elversberg",
+ "kickoff": "2026-09-05T13:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Leopold",
+   "type": "injury",
+   "detail": "轮换/边缘球员缺阵",
+   "quote": "- 伤停刷新：主队仅轮换/边缘球员缺阵（Leopold/Castrop/Hashioka/Konoplya），无停赛；kicker 确认 Scally 顶替 Hashioka",
+   "message_id": "1545759042637533266",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Castrop",
+   "type": "injury",
+   "detail": "轮换/边缘球员缺阵",
+   "quote": "- 伤停刷新：主队仅轮换/边缘球员缺阵（Leopold/Castrop/Hashioka/Konoplya），无停赛；kicker 确认 Scally 顶替 Hashioka",
+   "message_id": "1545759042637533266",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Hashioka",
+   "type": "injury",
+   "detail": "轮换/边缘球员缺阵",
+   "quote": "- 伤停刷新：主队仅轮换/边缘球员缺阵（Leopold/Castrop/Hashioka/Konoplya），无停赛；kicker 确认 Scally 顶替 Hashioka",
+   "message_id": "1545759042637533266",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Borussia Mönchengladbach",
+   "player": "Konoplya",
+   "type": "injury",
+   "detail": "轮换/边缘球员缺阵",
+   "quote": "- 伤停刷新：主队仅轮换/边缘球员缺阵（Leopold/Castrop/Hashioka/Konoplya），无停赛；kicker 确认 Scally 顶替 Hashioka",
+   "message_id": "1545759042637533266",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SV 07 Elversberg",
+   "player": "Seifert",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 客队 Seifert、Zimmerschied 伤缺，Pinckert 红牌停赛；预计沿用 3-2 胜勒沃库森的原班首发",
+   "message_id": "1545759042637533266",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SV 07 Elversberg",
+   "player": "Zimmerschied",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 客队 Seifert、Zimmerschied 伤缺，Pinckert 红牌停赛；预计沿用 3-2 胜勒沃库森的原班首发",
+   "message_id": "1545759042637533266",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SV 07 Elversberg",
+   "player": "Pinckert",
+   "type": "suspension",
+   "detail": "红牌停赛",
+   "quote": "- 客队 Seifert、Zimmerschied 伤缺，Pinckert 红牌停赛；预计沿用 3-2 胜勒沃库森的原班首发",
+   "message_id": "1545759042637533266",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

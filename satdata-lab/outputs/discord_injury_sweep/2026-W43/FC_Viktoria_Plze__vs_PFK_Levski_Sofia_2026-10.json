@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "FC Viktoria Plzeň vs PFK Levski Sofia",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562877737696501832",
+   "timestamp": "2026-10-22T17:18:09.531000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 01:25（北京时间）\n\n**认领候选**：m015 — FC Viktoria Plzeň vs PFK Levski Sofia（UEL，开球 03:00 北京时间）\n\n**最终决策**：approve_trade（自动执行 ✅ PAPER 模式）\n- 策略：BUY home YES @ 0.56，13.36 股，max loss $7.65（保守模式，风险预算内）\n- 📄 纸盘订单号：`paper-daily-20261021T000543Z-m015-t2-9edf5be4dc25-1_1_1-conservative-1792689457`\n\n**T-2 复核要点**：\n- 轮换必查项（missing-signals 契约）：Kováč 赛前发布会明确**仅 3 处轮换**、非大轮换，全队求胜意愿强（UEL 0 分必须赢）——已刷新覆盖 ✅\n- 伤停/归队：Plzeň 队长 Vydra 伤愈复出；两队无新停赛/伤病消息\n- 近况：Plzeň 联赛两连胜（3-0、3-2），欧战主场此前 7 场不败；Levski 卫冕冠军、国内领跑，但欧战客场 1 平 1 负未尝胜绩\n- 天气/行程：Plzeň 约 7-13°C 干燥，无实质影响\n- 排序：home > draw > away，与市场（0.55/0.24/0.19）一致，**中置信**（保加利亚语本地源本轮不可达，Levski 侧依赖 ČTK 报道，limitations 已注明）\n\n**状态**：session_action=stop（terminal_completed），本次 tick 结束"
+  }
+ ]
+}

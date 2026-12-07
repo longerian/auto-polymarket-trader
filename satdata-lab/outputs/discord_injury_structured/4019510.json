@@ -1,0 +1,87 @@
+{
+ "market_id": "4019510",
+ "match": "Sevilla FC vs Valencia CF",
+ "kickoff": "2026-09-11T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Sevilla FC",
+   "player": "Sangante",
+   "type": "suspension",
+   "detail": "红牌停赛",
+   "quote": "- T-2 复核要点：Sevilla 主场 7 分居第 7，仅缺 Sangante（红牌停赛）与 Vargas（伤疑）；Valencia 垫底（4 轮 1 分，上轮主场 0-5 负巴萨），且约 9 人伤停危机（Sadiq、Guido、Canós、Diego López、Foulquier 等）。研究排序 home > draw > away，medium confidence，与市场一致（0.49/0.28/0.22）",
+   "message_id": "1548023244521607271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Sevilla FC",
+   "player": "Vargas",
+   "type": "doubt",
+   "detail": "伤疑",
+   "quote": "- T-2 复核要点：Sevilla 主场 7 分居第 7，仅缺 Sangante（红牌停赛）与 Vargas（伤疑）；Valencia 垫底（4 轮 1 分，上轮主场 0-5 负巴萨），且约 9 人伤停危机（Sadiq、Guido、Canós、Diego López、Foulquier 等）。研究排序 home > draw > away，medium confidence，与市场一致（0.49/0.28/0.22）",
+   "message_id": "1548023244521607271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Sadiq",
+   "type": "injury",
+   "detail": "约9人伤停危机之一",
+   "quote": "- T-2 复核要点：Sevilla 主场 7 分居第 7，仅缺 Sangante（红牌停赛）与 Vargas（伤疑）；Valencia 垫底（4 轮 1 分，上轮主场 0-5 负巴萨），且约 9 人伤停危机（Sadiq、Guido、Canós、Diego López、Foulquier 等）。研究排序 home > draw > away，medium confidence，与市场一致（0.49/0.28/0.22）",
+   "message_id": "1548023244521607271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Guido",
+   "type": "injury",
+   "detail": "约9人伤停危机之一",
+   "quote": "- T-2 复核要点：Sevilla 主场 7 分居第 7，仅缺 Sangante（红牌停赛）与 Vargas（伤疑）；Valencia 垫底（4 轮 1 分，上轮主场 0-5 负巴萨），且约 9 人伤停危机（Sadiq、Guido、Canós、Diego López、Foulquier 等）。研究排序 home > draw > away，medium confidence，与市场一致（0.49/0.28/0.22）",
+   "message_id": "1548023244521607271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Canós",
+   "type": "injury",
+   "detail": "约9人伤停危机之一",
+   "quote": "- T-2 复核要点：Sevilla 主场 7 分居第 7，仅缺 Sangante（红牌停赛）与 Vargas（伤疑）；Valencia 垫底（4 轮 1 分，上轮主场 0-5 负巴萨），且约 9 人伤停危机（Sadiq、Guido、Canós、Diego López、Foulquier 等）。研究排序 home > draw > away，medium confidence，与市场一致（0.49/0.28/0.22）",
+   "message_id": "1548023244521607271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Diego López",
+   "type": "injury",
+   "detail": "约9人伤停危机之一",
+   "quote": "- T-2 复核要点：Sevilla 主场 7 分居第 7，仅缺 Sangante（红牌停赛）与 Vargas（伤疑）；Valencia 垫底（4 轮 1 分，上轮主场 0-5 负巴萨），且约 9 人伤停危机（Sadiq、Guido、Canós、Diego López、Foulquier 等）。研究排序 home > draw > away，medium confidence，与市场一致（0.49/0.28/0.22）",
+   "message_id": "1548023244521607271",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Valencia CF",
+   "player": "Foulquier",
+   "type": "injury",
+   "detail": "约9人伤停危机之一",
+   "quote": "- T-2 复核要点：Sevilla 主场 7 分居第 7，仅缺 Sangante（红牌停赛）与 Vargas（伤疑）；Valencia 垫底（4 轮 1 分，上轮主场 0-5 负巴萨），且约 9 人伤停危机（Sadiq、Guido、Canós、Diego López、Foulquier 等）。研究排序 home > draw > away，medium confidence，与市场一致（0.49/0.28/0.22）",
+   "message_id": "1548023244521607271",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 5,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted",
+ "team_level_notes": [
+  "Valencia 约 9 人伤停危机（除已列名球员外还有其他人，原文以\"等\"带过）"
+ ]
+}

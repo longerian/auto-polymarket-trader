@@ -1,0 +1,16 @@
+{
+ "market_id": "nomatch_unknown",
+ "match": null,
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "Betis",
+   "player": "Cucho",
+   "type": "injury",
+   "detail": "伤",
+   "quote": "# ⏱️ T-2 Dispatcher | 2026-11-01 01:02（北京时间）\n\n**认领候选**：m018 — Real Betis Balompié vs Málaga CF（La Liga，开球 11-01 01:30 北京时间，La Cartuja）\n\n**最终决策**：approve_trade → daily-auto-execute 全部 gates 通过（eligible），**纸盘订单已提交**\n- 订单号：`paper-daily-20261030T120038Z-m018-t2-36888d5d89f1-1_1_1-conservative-1793466174",
+   "message_id": "8e3121aa-bed6-4b6f-916f-353503425f0a",
+   "pit_class": "t2"
+  }
+ ]
+}

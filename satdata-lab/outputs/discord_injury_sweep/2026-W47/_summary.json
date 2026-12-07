@@ -1,0 +1,17 @@
+{
+ "week": "2026-W47",
+ "window_start": "2026-11-08T13:00:00Z",
+ "window_end": "2026-11-22T13:00:00Z",
+ "source": "OpenClaw session history (agent:main:discord:channel:1535132427918385212) via sessions_history — message read tool unavailable in isolated cron context (delegated discord:read lacks provider/account context); archived from delivery transcripts",
+ "total_transcript_text_msgs": 159,
+ "unique_after_dedup": 108,
+ "t24_messages": 0,
+ "t2_messages": 0,
+ "research_messages": 0,
+ "ops_context_messages": 108,
+ "matches_covered": 0,
+ "discarded_post_kickoff": 0,
+ "structured_matches": 0,
+ "structured_player_records": 0,
+ "notes": "两周窗口（上次 sweep 提交为 W45 07dfb6e，本窗口顺延为 11-08T13Z → 11-22T13Z 无重叠）。窗口内 #polymarket 频道无任何 T-24/T-2 伤停研究消息：K3 研究链持续 degraded（11-08 drain RUN_ID 误传 + Buffer 缺失、11-19 identity gate 拒绝、11-22 批次推进失败），研究委派未恢复常态投递。全部去重后 108 条为 ops 类消息（每日扫描报告、每日复盘、ingest/备份日志、运维对话、PR #542 修复），按 W45 先例归档于 0nomatch_ops_daily_reports.json 作研究上下文。零伤停实体、零结构化提取。"
+}

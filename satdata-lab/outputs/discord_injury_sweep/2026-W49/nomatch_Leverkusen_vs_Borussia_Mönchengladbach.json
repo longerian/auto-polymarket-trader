@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Leverkusen_vs_Borussia_Mönchengladbach",
+ "match": "Leverkusen vs Borussia Mönchengladbach",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:10f59a06-e177-4b33-94d9-018274324d9a:message-tool:T1Zmy0KZFiiMd0rSdaDa2KEC:call_9a8ac2dda7a548d8a237b5e8:0",
+   "timestamp": "2026-12-05T12:50:26.547Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 20:30（北京时间）\n\n**认领候选**：m005 — Bayer 04 Leverkusen vs. Borussia Mönchengladbach（德甲第 12 轮，BayArena，开球 22:30）\n\n**最终决策**：approve_trade → daily-auto-execute 全部 gates 通过，纸盘下单成功\n\n**T-2 复核要点**（含 missing-signals 必查项刷新）：\n- 积分/状态：勒沃库森 11 轮 22 分列第 5、联赛现存 3 连胜（近 6 场 4W1D1L）；格莱德巴赫深陷降级区（模型降级风险 ~68%）\n- 伤停刷新（kicker/官方链路多源交叉）：主队缺 Andrich、Eichhorn、Medina（红牌停赛）、Terrier（另 Quansah/Vázquez 被多源列入）；客队伤面更重：Hack、Leopold（ACL）、Leszczynski、Ullrich（锁骨）、Hashioka、Fleck 六人缺阵\n- H2H（针对 2026-11-01 Leverkusen H2H 未查条目刷新）：近 11 次交锋 Gladbach 1W2D8L，但 2025/26 两回合均 1-1、近 4 次客场有 3 平——主要反向证据，故 confidence 定为 medium\n- 体能/轮换：勒沃库森 12/2 周中德国杯对莱比锡（120 分钟出局），存在疲劳变量；Gladbach 杯赛已轮休主力\n- 市场一致性：0.72/0.15/0.11 与研究 ranking home > draw > away 对齐\n\n**纸盘订单**：`paper-daily-20261204T000105Z-m005-t2-4c4591432dc2-1_1_1-conservative-1796474991`（PAPER 模式，BUY home @0.73，size 8.22，max loss $6.08）\n\nsession_action=stop（terminal_completed），本次 tick 结束。"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_Paris_Saint_Germain_FC_vs_Olympique_Lyonnais",
+ "match": "Paris Saint-Germain FC vs Olympique Lyonnais",
+ "messages": [
+  {
+   "id": "6dab7921-d328-46a2-94e0-5cbc15496600",
+   "timestamp": "2026-10-26T18:31:50.475Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-27 02:30（北京时间）\n\n**认领候选**：m001 — Paris Saint-Germain FC vs Olympique Lyonnais（Ligue 1，开赛 2026-10-27 03:30 +08:00，run_id t2-5635fa1a2fd125b5889105b0）\n\n**最终决策**：🚫 blocker（research_t2 无法完成，研究保持 unfinished，未写 research JSON、未下单）\n\n**诊断**：本轮 web 研究通道全面故障——\n- Tavily：432 计划用量超限（配额耗尽）\n- web_search（searxng）：多组法/英查询全部 0 结果\n- web_fetch：DNS 解析被拦（private/internal IP）\n- curl 直连：lequipe.fr 403、getfootballfrance 000 超时、ligue1.fr 仅首页可达（JS 渲染，无法拿到 PSG-OL 比赛页/伤停名单）\n\n按契约「time-limited or incomplete search should remain unfinished」，绝不伪造研究或用低证据写盘。候选保持 pending，等 web 通道恢复后由下一个 occurrence 重试。\n\n**T-2 复核要点（已预登记，供重试时必查）**：\n- 同联赛命中 missing-signals：Ligue 1 换帅/赛前发布会动机信号（Nice 案例 2026-10-02）→ 需查两队赛前发布会\n- 通用必刷项：T-24 后新增伤停/停赛、官方大名单与预测首发、病况/轮换风险、场地天气\n- 市场现状：home 0.73/0.74，draw 0.16/0.17，away 0.10/0.11（strong home lean）\n\n无 missed，无纸盘订单。session 就此结束（不再调用 t2-dispatch）。"
+  }
+ ]
+}

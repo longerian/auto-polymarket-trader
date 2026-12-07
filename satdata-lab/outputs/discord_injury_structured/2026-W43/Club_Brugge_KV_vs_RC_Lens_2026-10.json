@@ -1,0 +1,54 @@
+{
+ "market_id": null,
+ "match": "Club Brugge KV vs RC Lens",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Club Brugge KV",
+   "player": "Ordóñez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阵容：Brugge 近乎全主力（仅 Ordóñez/Meijer 缺）；Lens 后防重建——Gradit 新增缺阵，Todibo 疑虑，预计 Baidoo-Antonio-Ganiou 三中卫 + 年轻门将 Risser",
+   "message_id": "1562518954063433844",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Club Brugge KV",
+   "player": "Meijer",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阵容：Brugge 近乎全主力（仅 Ordóñez/Meijer 缺）；Lens 后防重建——Gradit 新增缺阵，Todibo 疑虑，预计 Baidoo-Antonio-Ganiou 三中卫 + 年轻门将 Risser",
+   "message_id": "1562518954063433844",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RC Lens",
+   "player": "Gradit",
+   "type": "injury",
+   "detail": "新增缺阵",
+   "quote": "- 阵容：Brugge 近乎全主力（仅 Ordóñez/Meijer 缺）；Lens 后防重建——Gradit 新增缺阵，Todibo 疑虑，预计 Baidoo-Antonio-Ganiou 三中卫 + 年轻门将 Risser",
+   "message_id": "1562518954063433844",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "RC Lens",
+   "player": "Todibo",
+   "type": "doubt",
+   "detail": "疑虑",
+   "quote": "- 阵容：Brugge 近乎全主力（仅 Ordóñez/Meijer 缺）；Lens 后防重建——Gradit 新增缺阵，Todibo 疑虑，预计 Baidoo-Antonio-Ganiou 三中卫 + 年轻门将 Risser",
+   "message_id": "1562518954063433844",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "ok"
+}

@@ -1,0 +1,26 @@
+{
+ "market_id": "nomatch_FC_Union_Berlin_vs_Hamburger_SV",
+ "match": "FC Union Berlin vs Hamburger SV",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "WELT",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- HSV 侧：主帅 Polzin 赛前患病缺席发布会、能否临场未定；Poulsen/Muheim/Nadir/Remberg 缺阵，Vušković 复出；客场疲软（WELT/NDR）",
+   "message_id": "call_6b337621e24343568446b7d4:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "NDR",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- HSV 侧：主帅 Polzin 赛前患病缺席发布会、能否临场未定；Poulsen/Muheim/Nadir/Remberg 缺阵，Vušković 复出；客场疲软（WELT/NDR）",
+   "message_id": "call_6b337621e24343568446b7d4:0",
+   "pit_class": "t2"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "3989251",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.25,
+  "away": 0.17
+ },
+ "confidence": "medium-high",
+ "evidence": "Elo +108；Liverpool 赛季不败但平局多（攻坚一般），Fulham 三连败、H2H 上季客场0-2利物浦。偏主队，平局风险存在。",
+ "veto_reasons": []
+}

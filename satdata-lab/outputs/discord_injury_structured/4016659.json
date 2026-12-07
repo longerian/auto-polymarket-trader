@@ -1,0 +1,114 @@
+{
+ "market_id": "4016659",
+ "match": "Stade Brestois 29 vs Paris Saint-Germain FC",
+ "kickoff": "2026-09-13T18:45:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Stade Brestois 29",
+   "player": "Chardonnet",
+   "type": "injury",
+   "detail": "小腿伤缺阵（队长）",
+   "quote": "- Brest 确定缺阵 4 人：队长 Chardonnet（小腿伤）、Diambou、Cagnon、Edjouma；Longoni 存疑",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Stade Brestois 29",
+   "player": "Diambou",
+   "type": "injury",
+   "detail": "确定缺阵",
+   "quote": "- Brest 确定缺阵 4 人：队长 Chardonnet（小腿伤）、Diambou、Cagnon、Edjouma；Longoni 存疑",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Stade Brestois 29",
+   "player": "Cagnon",
+   "type": "injury",
+   "detail": "确定缺阵",
+   "quote": "- Brest 确定缺阵 4 人：队长 Chardonnet（小腿伤）、Diambou、Cagnon、Edjouma；Longoni 存疑",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Stade Brestois 29",
+   "player": "Edjouma",
+   "type": "injury",
+   "detail": "确定缺阵",
+   "quote": "- Brest 确定缺阵 4 人：队长 Chardonnet（小腿伤）、Diambou、Cagnon、Edjouma；Longoni 存疑",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Stade Brestois 29",
+   "player": "Longoni",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Brest 确定缺阵 4 人：队长 Chardonnet（小腿伤）、Diambou、Cagnon、Edjouma；Longoni 存疑",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Nuno Mendes",
+   "type": "returning",
+   "detail": "停赛复出",
+   "quote": "- PSG 周中欧冠 6-1 大胜 Bratislava，Kvara/Neves/Marquinhos/Doué 轮休待命，Nuno Mendes 停赛复出",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Kvara",
+   "type": "rest",
+   "detail": "欧冠后轮休待命",
+   "quote": "- PSG 周中欧冠 6-1 大胜 Bratislava，Kvara/Neves/Marquinhos/Doué 轮休待命，Nuno Mendes 停赛复出",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Neves",
+   "type": "rest",
+   "detail": "欧冠后轮休待命",
+   "quote": "- PSG 周中欧冠 6-1 大胜 Bratislava，Kvara/Neves/Marquinhos/Doué 轮休待命，Nuno Mendes 停赛复出",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Marquinhos",
+   "type": "rest",
+   "detail": "欧冠后轮休待命",
+   "quote": "- PSG 周中欧冠 6-1 大胜 Bratislava，Kvara/Neves/Marquinhos/Doué 轮休待命，Nuno Mendes 停赛复出",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Doué",
+   "type": "rest",
+   "detail": "欧冠后轮休待命",
+   "quote": "- PSG 周中欧冠 6-1 大胜 Bratislava，Kvara/Neves/Marquinhos/Doué 轮休待命，Nuno Mendes 停赛复出",
+   "message_id": "1548737188588421232",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 4,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

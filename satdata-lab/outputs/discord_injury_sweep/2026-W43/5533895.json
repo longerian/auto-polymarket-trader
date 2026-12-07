@@ -1,0 +1,13 @@
+{
+ "market_id": "5533895",
+ "match": "1. FC Köln vs FC Schalke 04",
+ "kickoff": "2026-10-24T13:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563520926530932767",
+   "timestamp": "2026-10-24T11:53:57.699000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 19:57（北京时间）\n\n**认领候选**：m003 — 1. FC Köln vs FC Schalke 04（德甲，开球 21:30 北京时间，market 5533895，run_id `t2-7368ebf58362991b2e0420fb`）\n\n**最终决策**：approve_trade → 自动执行（纸盘 PAPER）✅\n- 订单：BUY home @ 0.47，7.86 份，最大损失 3.79 USDC（conservative 模式，策略 `football_1x2_bounded_loss v1.1.1`）\n- 纸盘订单号：`paper-daily-20261023T000524Z-m003-t2-115053b747b7-1_1_1-conservative-1792842805`\n- 所有 gates：eligible，费用/预算/风控无 blocker\n\n**T-2 复核要点**：\n- 伤停刷新：科隆缺 Dallinga（十字韧带）、Ache（大腿存疑）、Hubers/van den Berg、Skhiri 带伤；沙尔克缺 Sylla、Karaman、Ljubicic、Wöber，Dzeko 出战存疑（双方均伤兵满营，沙尔克失血更重）\n- 状态对比：沙尔克 15 位仅 5 分、6 轮 4 球全联赛最少、两连败、客场 5 输 3；科隆全部积分来自主场 + H2H 两连胜（Sports Mole 预测 2-0、SportsGambler 60% 主胜，两家独立来源交叉）\n- 必查项登记表（missing-signals.md）已读：无同场景命中（德甲条目为欧战夹击场景，本场无周中欧战）；置信度定为 medium 而非 high（Tavily 配额耗尽未能抓德语一手源，且科隆自身状态波动、平局风险 26% 偏高）\n- 无 veto、无 blocker；session_action=stop，候选终态完成，本 tick 结束"
+  }
+ ]
+}

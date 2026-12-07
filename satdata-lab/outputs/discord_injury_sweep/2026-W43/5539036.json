@@ -1,0 +1,19 @@
+{
+ "market_id": "5539036",
+ "match": "Valencia CF vs Villarreal CF",
+ "kickoff": "2026-10-24T16:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563570920390393857",
+   "timestamp": "2026-10-24T15:12:37.164000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 23:20（北京时间）\n\n**认领候选**：m014 — Valencia CF vs Villarreal CF（LaLiga，开赛 00:30 北京时间，market 5539036）\n\n**最终决策**：⛔ 研究未完成（infrastructure blocker），候选保持 pending，未写 research JSON，未下任何订单\n\n**诊断**：\n- `required_action == research_t2`，但本 tick 检索通道全数失效：\n  - Tavily：432 计划配额耗尽\n  - SearXNG（web_search）：返回 0 结果\n  - DuckDuckGo/Bing：验证码拦截 / 中国区结果无足球内容\n  - web_fetch：所有域名解析被沙箱 DNS 拦截（private IP block）\n  - 直接 curl（Superdeporte/Marca/AS/Villarreal 官网）：WAF 403/430 或连接失败\n- 仅通过 Google News RSS 确认了比赛临近信息（Aguirre 9/23 上任、瓦伦西亚赛季仍未首胜的标题线索），但无法打开任何正文，无法满足 ≥3 条材料证据 / ≥2 独立出版商的 T-2 证据契约，轮换/伤停/首发必查项全部无法刷新\n- 按 brief 契约「time-limited or incomplete search should remain unfinished」，不写浅层低置信文件充数\n\n**下一步**：租约 16:07Z 过期后由下一个 dispatcher tick 重试；建议人工检查 Tavily 配额/沙箱网络出口"
+  },
+  {
+   "id": "1563587670616182805",
+   "timestamp": "2026-10-24T16:19:10.729000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 00:30（北京时间）\n\n**认领候选**：m014 — Valencia CF vs Villarreal CF（La Liga，Mestalla，00:30 开球）\nrun_id `t2-50bbc685279b655ec54e3f1e` / workflow `wf-20261023T000524Z-c3e8d4de07a9`\n\n**最终决策**：approve_trade（auto，conservative 模式）→ 已提交纸盘订单\n- 订单号：`paper-daily-20261023T000524Z-m014-t2-e1befde71eec-1_1_1-conservative-1792858711`（remote_status PAPER）\n- 方向：BUY away（Villarreal）@ 0.47，7.81 股，最大亏损 3.77（风险预算 20%），命中盈利约 4.04\n\n**T-2 复核要点**（必查项已刷新）：\n- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出\n- 首发预测（Sports Mole）：比利亚雷亚尔轮换 Foyth/Ayoze 进首发；预测 1-2 客胜\n- 欧战疲劳（register 契约项）：潜水艇周中主场 4-3 负利物浦（非客场远征，疲劳折扣减弱），近 5 客场输 4\n- illness/病毒 & 纪律模式（La Liga register 命中项）：无病毒/停赛报告；短途同城德比，无行程/天气实质影响\n- 排序 away > draw > home，与市场一致（away ~46c）；置信 medium（缺西语一手源、官方名单未出，封顶不上 high）\n\n**限制**：Tavily 配额耗尽 + Searxng 空结果，靠 curl 直读两个独立英文源（Sports Mole + Football Whispers）完成阶梯。"
+  }
+ ]
+}

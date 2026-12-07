@@ -1,0 +1,30 @@
+{
+ "market_id": "5858951",
+ "match": "Levante UD vs Club Atl",
+ "messages": [
+  {
+   "id": "1120f1d2-1e56-46a6-87ba-a20225f952ff",
+   "timestamp": "2026-10-31T11:25:38.067Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 19:15（北京时间）\n\n**认领候选**：m002 — Levante UD vs Club Atlético de Madrid（市场 5858951，La Liga，开赛 2026-10-31 21:00 北京时间）\n\n**最终决策**：未到达决策阶段 —— T-24 研究追补失败，发生 budget defer，本次 occurrence 已被持久化重新入队，claim 租约已释放。\n\n**过程要点**：\n- daily-run 返回 `required_action == research_t24`（该候选 T-24 研究缺失），按契约启动 k3-dispatch 生产者（后台）并执行 spawn-bridge drain\n- 发现 k3-bridge `--run t2-...` 传错根目录（非 manifest run id），实际队列根为 `runs/20261030T120038Z/spawn-bridge`；用环境变量方式成功列出 pending 并派发 polymarket-specialist（kimi）完成了 m002 研究任务，response.json 已写入\n- 但 k3-dispatch 父进程未读取到有效响应，报 `failed_provider`（有效模型名被拼成 `kimi/kimi/kimi-for-coding` 的异常路由），且进程未自行退出（僵尸），已终止\n- 重跑 daily-run 确认终态：`session_action == stop`，blocker = **budget deferred**（occurrence 已持久化重新入队，claim token 已过期，下一次 15 分钟 dispatcher tick 会重新认领并从持久化研究检查点恢复）\n\n**纸盘订单**：无（未进入 T-2 阶梯，无 approve_trade）\n\n**诊断提醒（人工关注）**：\n1. k3-dispatch 在 bridge 模式下对 response.json 的消费/模型路由存在缺陷（effective_model 双重前缀 `kimi/kimi/kimi-for-coding`），failed_provider 后进程挂起不退出，需排查\n2. 历史 pending 队列积压 21 条（多为 10-30 日遗留），drain 循环按“最旧优先”会被陈旧请求淹没，建议运维侧清理或按 dispatch 时间过滤\n3. m002 研究本身已完成（staging 缺失但专员产出有效：away 0.65 / draw 0.22 / home 0.13, high confidence），下次 tick 重试时应能快速通过\n\n本次 session 按 `session_action == stop` 契约立即结束，不再调用 t2-dispatch。"
+  },
+  {
+   "id": "27a77d18-17a7-437a-b856-0a33fc339355",
+   "timestamp": "2026-10-31T12:44:46.847Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 20:31（北京时间）\n\n**认领候选**：m002 — Levante UD vs Club Atlético de Madrid（market 5858951，La Liga，开赛 2026-10-31 21:00 北京时间）run_id `t2-3c6d95d3e2176701f1b93699`\n\n**最终状态**：⏸️ budget_deferred（非终态，durable requeue）\n- 候选处于 T-24 追补分支（Issue #54 R3）：T-24 研究缺失，由 k3-dispatch producer 经 spawn-bridge 委派专员生产\n- 本 tick 预算耗尽（751/900s），occurrence 已持久化重排，claim lease 已释放；下一次 15 分钟 dispatcher tick 会重新认领并从 research checkpoint 恢复\n- session_action=stop（budget_deferred），本 session 按契约不再调 t2-dispatch\n\n**T-2 复核要点**（尚未到达 T-2 阶梯）\n- 专员研究已落盘 staging：m002 主 0.12 / 平 0.25 / 客 0.63，中等信心，无 veto（Atlético Elo +146、近10场 8W1D1L 六连胜 vs Levante 2W4D4L）\n- 限制：Elo 约7周陈旧；decision_at 时无伤病/首发观测（诚实 null）\n\n**Spawn-bridge drain（#487/#488）**：本 tick 共 drain 11 条委派（m002×2、m003、m004、m005、m007、m013、m021 及回填），全部写入 response.json；排空后所有 k3-dispatch producer 均正常退出，无遗留 pending，无 BRIDGE-DRAIN-FAILED\n- 注意：kimi/kimi-for-coding 专线多次返回 provider 错误，实际研究由回退模型（zai/glm-5.3）完成，routing 已在 response 中如实标注\n\n**纸盘订单**：无（未到达 approve_trade / auto-execute 阶段）\n\n**人工提醒**：m002 开赛临近（21:00），T-24→T-2 阶梯依赖后续 tick 恢复；若后续 tick 仍 budget_deferred，可能错过该场次窗口（将转为 missed，由 dispatcher 标记）。kimi provider 稳定性建议关注。"
+  },
+  {
+   "id": "0f2c39fd-db41-4e68-8b82-abda5a80ae76",
+   "timestamp": "2026-10-31T12:53:04.769Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 20:45（北京时间）\n\n**认领候选**：m002（Levante UD vs Atlético de Madrid，La Liga，market 5858951），run_id `t2-3c6d95d3e2176701f1b93699`\n\n**处理过程**\n- daily-run 首步返回 `research_t24`（T-24 研究缺失）→ 走 Issue #54 R3 追补分支，启动 k3-dispatch producer（bridge 模式）并执行 spawn-bridge drain\n- **Drain 记录**：本 session 派出 4 个 polymarket-specialist（m022/m002/m008/m004，均 kimi/kimi-for-coding）。前 3 个 response 因 `resolvedModel` 写成完整模型串（provider 拼接后成 `kimi/kimi/kimi-for-coding`）被 `reconciled_identity_untrusted` 隔离；修正为 `provider:\"kimi\", model:\"kimi-for-coding\"` 后 m002 重派成功\n- **m002 T-24 研究已通过校验并原子 promote** 到 `runs/20261030T120038Z/research/m002.json`（概率 主0.16/平0.24/客0.60，confidence 中；本 workflow 首个成功 promote）\n\n**最终决策**：**blocker（claim_ownership_lost）**，session_action=stop。rerun daily-run 时 durable 行的 claim 已被更新的 dispatcher tick 取代（lease 被 supersede/requeue），本 session 按契约立即终止，不再认领。下一个固定 tick 负责恢复。无 T-2 复核、无纸盘订单。\n\n**⚠️ missed（需人工补查）**：`t2-f9a451c2512c781824b8cc64`（已 reconcile，属上一次 occurrence 未完成）\n\n**诊断备注**：spawn-bridge 文档第 3 步的 response 示例未写明 model 字段格式，是本轮多次隔离的根因，建议在 docs/spawn-bridge.md 明确「resolvedModel 不得带 provider 前缀」。另注意 m004（另一 session 的队列请求）由本 session 代为 drain 成功。"
+  },
+  {
+   "id": "7a268a46-079b-40ae-ad64-b3455cec20fb",
+   "timestamp": "2026-10-31T11:13:42.057Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 19:00（北京时间）\n\n**认领候选**：m002 — Levante UD vs. Club Atlético de Madrid（La Liga，market 5858951，开赛 21:00 BJT）\n\n**最终决策**：未达交易决策 —— session_action=stop（budget_deferred），本次 tick 结束\n\n**过程要点**：\n- T-2 阶梯进入时发现该候选 T-24 研究缺失（Issue #54 R3 追补分支），启动 k3-dispatch 补研究\n- spawn-bridge drain 正常执行：主 lane（kimi/kimi-for-coding）与 v1s-shadow lane（deepseek）各派发一次专员研究，两次均产出完整评估（主 lane：客胜 0.58/平 0.24/主胜 0.18，high confidence；shadow：客胜 0.55）\n- 但 producer 将两次响应判为 `failed_provider / spawn_identity_untrusted`（响应中 resolvedModel 与派发账本请求模型不一致触发身份校验），研究 JSON 未 promote，m002 保持 pending\n- tick 预算（~15 分钟）耗尽，daily-run 返回 budget_deferred：occurrence 已 durable requeued，claim lease 已释放，**下一个 15 分钟 tick 会自动重新认领并续跑**，无需人工干预\n\n**T-2 复核要点**：开赛前伤停/首发数据在快照中均为 null（no_lineups_observation_visible），下次 tick 重认领后 T-2 阶梯必须重新检索轮换/伤停/首发信号\n\n**纸盘订单**：无（未到 approve_trade）\n\n⚠️ 附注：spawn_identity_untrusted 判定可能与本会话 drain 时以 polymarket-specialist 身份回写响应有关，建议人工复核 docs/spawn-bridge.md 的身份校验期望，否则每次 drain 都可能白做研究。"
+  }
+ ]
+}

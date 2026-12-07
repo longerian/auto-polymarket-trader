@@ -1,0 +1,34 @@
+{
+ "market_id": "4019510",
+ "match": "Sevilla FC vs Valencia CF",
+ "kickoff": "2026-09-11T19:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1547399953960280094",
+   "timestamp": "2026-09-10T00:14:58.325Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-09-10 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（degraded：8 条活跃 diagnostics + 1 条 failed workflow 历史告警，非本次阻塞）\n- DB 备份 ✅（trader-20260910T000329Z.db，53MB，pruned 1）\n- 调优规则/教训/missing-signals/熔断检查 ✅（无熔断中联赛；无新增 missing signal 必查命中）\n- 扫描（daily-run）✅ workflow `wf-20260910T000336Z-e308e999dd8f`\n- T-24 研究 ✅ K3 delegation: research 4/4 valid, 0 pending（k3-on；m003 因 K3 quota 回落 GLM-5.2，验证仍 completed_valid）\n- 结算 sync/settle/reconcile ✅\n- T-2 调度 ✅ 已内化 SQLite（本 session 未创建任何 cron/one-shot）\n- 决策日志 + 记忆备份 ✅（backup 已推送 github）\n\n### 📋 READY 比赛（北京时间，开球 9/12 凌晨）\n- **m002 法甲 | 雷恩 Stade Rennais vs 马赛 Marseille**（09-12 02:45）→ RECOMMEND 主胜 0.46，confidence medium\n- **m004 西甲 | 塞维利亚 Sevilla vs 瓦伦西亚 Valencia**（09-12 03:00）→ RECOMMEND 主胜 0.46，confidence medium\n- **m001 德甲 | 柏林联合 Union Berlin vs 沙尔克04 Schalke 04**（09-12 02:30）→ RECOMMEND 主胜 0.43，confidence low（沙尔克刚 0-0 逼平拜仁 + 伤停名单双长，contrary_case 较重）"
+  },
+  {
+   "id": "1546203863776895168",
+   "timestamp": "2026-09-06T17:02:08.203Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-07 01:00（北京时间）\n\n**认领候选**：m015 — RCD Espanyol vs Sevilla FC（LaLiga，开球 09-07 03:00 北京时间，run_id t2-ab4bbba2899d88dc1ce1a7a5）\n\n**最终决策**：🟢 终态 **no_trade**（T-2 复核判定不交易，无订单提交，无 missed）\n\n**T-2 复核要点**：\n- 伤停刷新：Espanyol 仅缺 Puado、Kike García（与 T-24 一致，无新增）；Sevilla 缺 Marcao、Rubén Vargas，新援 Stassin/Correia/Fofana 入 24 人名单\n- 官方名单确认 Carmona 正常入选（无新增停赛）\n- Espanyol 两连败后主场反弹动机 + Manolo González 百场；Sevilla 项目在建但板凳加深 → 势均力敌\n- 市场价格 0.42/0.30/0.29，三向极窄，置信度 medium，无足够 edge → no_trade\n\n**missing-signals 检查**：登记表无 LaLiga 同场景条目；轮换/停赛/首发类信号已通过 ABC 当日 alineaciones + 塞维利亚官网 convocatoria 完成刷新\n\n**纸盘订单号**：无（no_trade 终态）"
+  },
+  {
+   "id": "1543679221396676731",
+   "timestamp": "2026-08-30T17:50:06.554Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 01:55（北京时间）\n\n**认领候选**：m010 — RC Celta de Vigo vs Athletic Club（LaLiga J3，开球 08-31 03:30 北京时间，market 3656664）\n\n**最终决策**：no trade（本 tick 内 research 已落盘并被消费，状态 wait_t2 / terminal_completed，session_action=stop；无 approve_trade snapshot，未运行 daily-auto-execute，无订单）\n\n**T-2 复核要点**（source ladder：FútbolFantasy/AS 西语本地 + Yahoo/SportsMole/FotMob 英文 + 聚合倾向）：\n- Celta 缺阵：Borja Iglesias（左比目鱼肌伤，~2周）、Marcos Alonso（红牌停赛）；Driouech 无伤但融入有限\n- Athletic 缺阵：Vivian（内收肌）、Prados（大腿）、Eguiluz（ACL 长期）；Berchiche 解禁复出，Nico Williams 可首发\n- 状态：Celta 1分（上轮主场 1-2 负 Osasuna）；Athletic 0 分两连败（负 Sevilla、Barcelona）\n- H2H 近 5 次各 2 胜 1 平，最近一次 1-1；预测站点倾向分裂（Celta 胜 vs 2-2）\n- 市场 home 0.34 / draw 0.30 / away 0.36，三向接近均分，无可信边 → 排序 away>home>draw，置信度 low\n- missing-signals 登记表无 La Liga 同场景未查条目，无附加必查项；天气/旅行无实质异常\n\n结果：**low confidence + 无市场错位 → 不交易**，研究 checkpoint 已 durable。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548023244521607271",
+   "timestamp": "2026-09-11T17:31:42.375Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 01:30（北京时间）\n\n**认领候选**：m004 — Sevilla FC vs Valencia CF（La Liga，开球 09-12 03:00 北京时间）\n- T-2 复核要点：Sevilla 主场 7 分居第 7，仅缺 Sangante（红牌停赛）与 Vargas（伤疑）；Valencia 垫底（4 轮 1 分，上轮主场 0-5 负巴萨），且约 9 人伤停危机（Sadiq、Guido、Canós、Diego López、Foulquier 等）。研究排序 home > draw > away，medium confidence，与市场一致（0.49/0.28/0.22）\n- **最终决策：no_trade（终态）** — 复核后未达交易门槛，无订单提交\n- 反面证据已记入 contrary_case：上次交手 Valencia 2-0 取胜、Sevilla 近两轮不胜\n\n**⚠️ Missed（需人工补查，t2_recheck_missing）**：\n- `t2-7b660c665170e9762295e8de`\n- `t2-efba0ecca0b256cee6851528`\n\nsession_action=stop，本次 tick 结束。"
+  }
+ ],
+ "status": "hit"
+}

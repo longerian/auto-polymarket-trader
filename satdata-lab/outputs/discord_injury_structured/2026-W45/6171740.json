@@ -1,0 +1,70 @@
+{
+ "market_id": "6171740",
+ "match": "RB Leipzig vs FC Augsburg",
+ "kickoff": "2026-11-07T14:30:00.000Z",
+ "records": [
+  {
+   "team_name": "Augsburg",
+   "player": "Banks",
+   "type": "injury",
+   "detail": "膝伤（三中卫之一）",
+   "quote": "Augsburg 三名中卫全缺（Banks 膝伤、Brackelmann 脑震荡、Juma Bah 停赛）",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794054600823:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Augsburg",
+   "player": "Brackelmann",
+   "type": "injury",
+   "detail": "脑震荡",
+   "quote": "Brackelmann 脑震荡",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794054600823:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Augsburg",
+   "player": "Juma Bah",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "Juma Bah 停赛",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794054600823:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Leipzig",
+   "player": "Guiu",
+   "type": "injury",
+   "detail": "腿筋",
+   "quote": "Leipzig 缺 Guiu（腿筋）、Ouedraogo（肩）",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794054600823:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Leipzig",
+   "player": "Ouedraogo",
+   "type": "injury",
+   "detail": "肩伤",
+   "quote": "Ouedraogo（肩）",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794054600823:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Leipzig",
+   "player": "Nusa",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "Nusa/Finkgrafe 存疑但有替补",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794054600823:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Leipzig",
+   "player": "Finkgrafe",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "Nusa/Finkgrafe 存疑但有替补",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794054600823:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

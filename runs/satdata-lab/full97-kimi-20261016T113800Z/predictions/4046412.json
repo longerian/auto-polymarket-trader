@@ -1,0 +1,12 @@
+{
+ "market_id": "4046412",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.68,
+  "draw": 0.21,
+  "away": 0.11
+ },
+ "confidence": "high",
+ "evidence": "Elo +208；Como 开季不败、客场三连客2胜1平；Parma 3轮不胜1进球；H2H Como 四场不败（2胜2平）。",
+ "veto_reasons": []
+}

@@ -1,0 +1,18 @@
+{
+ "market_id": "5852629",
+ "match": "Tottenham Hotspur vs Crystal Palace",
+ "messages": [
+  {
+   "id": "10e2cea4-c0c6-4b5e-a3ce-14d70fbd55da",
+   "timestamp": "2026-10-31T16:50:03.022Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 00:45（北京时间）\n\n**认领候选**：m017 / market 5852629 — Tottenham Hotspur vs Crystal Palace（EPL，开赛 2026-10-31 17:30 UTC，即北京时间 11-01 01:30）\n\n**处理过程**：\n1. daily-run 返回 `research_t24` → 该候选 T-24 研究缺失，走 #121 sanctioned producer 路径\n2. 后台启动 `k3-dispatch`（spawn bridge 模式），drain 文件队列：spawn `polymarket-specialist`（kimi/kimi-for-coding）完成市场盲研 v2，写入 staging 后由 dispatcher 验证并原子 promote（`completed_valid`）\n   - 首次 drain 响应的 resolvedModel 字段格式写错（带 provider 前缀）导致 identity join 失败（failed_provider），修正为裸模型名后重跑 producer 一次即成功\n3. rerun 原始 daily-run，finalize_t24 已覆盖 digest\n\n**专员 T-24 研究要点**（market-blind, regime B）：\n- home 0.47 / draw 0.28 / away 0.25，confidence: medium，无 veto\n- 主依据：热刺近 3 场不败（2-0 客胜切尔西）；水晶宫两连败 0 进 7 失、近 10 场丢 19 球\n- 不确定性：Elo 快照 7 周陈旧且偏客队（1516 vs 1454）；决策时点无伤停/阵容数据\n\n**最终决策**：`budget_deferred`（durable requeue）——本 tick 剩余预算 622s < 840s 阈值，T-2 重研究被安全延后；租约已释放、research checkpoint 完好，下一个 15 分钟 tick 认领续跑 T-2 阶梯（含必查项刷新）。无纸盘订单。\n\n**⚠️ 附注（非本 session 职责内动作）**：drain 期间观察到另一并行会话的 m018（Betis vs Málaga）委派在我会话的重试中被 reconcile 为 `failed_provider`（`effective_model: unknown/unrecoverable`）——它归另一个 dispatcher 会话所有，我未处理其队列；若那边未收口，归下一个 tick 重试。"
+  },
+  {
+   "id": "253b9b58-946d-48e7-8d7d-9b2a72c4ea1c",
+   "timestamp": "2026-10-31T17:05:42.341Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-01 01:01（北京时间）\n\n**认领候选**：m017 — Tottenham Hotspur FC vs Crystal Palace FC（EPL，开赛 01:30，市场 5852629）\n\n**最终决策**：approve_trade → auto-execute ✅ eligible（纸盘）\n- 策略：football_1x2_bounded_loss（conservative），BUY home @ 0.58，size 10.21\n- 最大损失 6.05（equity 的 0.8%），命中利润 +4.16\n- **纸盘订单号**：`paper-daily-20261030T120038Z-m017-t2-bc86da38ef1e-1_1_1-conservative-1793466316`（PAPER）\n\n**T-2 复核要点**（来源阶梯：football.london / Tottenham Insight / BBC（Atlas 转载 Sage 发布会）/ Hotspur HQ / wttr.in）：\n- 热刺双伤员回归：Maddison（腹股沟）+ Udogie 均 available（De Zerbi 周五发布会确认）；两连胜势头含客胜切尔西\n- Palace：Sarr（腹股沟）确认缺阵至国际比赛日后；Strand Larsen（脚踝）存疑；Timber/Tomiyasu/Simons 等 5 人长期缺阵；周中多赛一场联赛杯\n- Palace 联赛失 19 球全联赛最差防守（17 位）；热刺第 14\n- 天气无实质影响（多云 13°C 无降水），同城无差旅负荷\n- 反向案例已记录：Palace 近两次客战热刺球场均胜（含今年 3 月 3-1）、热刺本赛季未取三连胜 → confidence 限定 medium（missing-signals 契约：EPL 被淹没/未查场景不得给 high）\n- veto：无；排序 home > draw > away，与市场一致\n\nSession 终态：terminal_completed，纸盘已下单并同步（48 trades, equity 755.98）。无 missed。"
+  }
+ ]
+}

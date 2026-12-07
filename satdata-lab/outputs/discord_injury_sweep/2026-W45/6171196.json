@@ -1,0 +1,19 @@
+{
+ "market_id": "6171196",
+ "match": "Leeds United vs Tottenham",
+ "kickoff_bj": "2026-11-07T12:30:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794048300646:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T10:56:37.418Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 19:00（北京时间）\n\n**认领候选**：wf-20261106T000024Z-8368802ed64c / market 6171196 / m001（Leeds United vs Tottenham，EPL，开赛 20:30 北京时间），run_id `t2-bd6f4b04270bf09a61bf9f0d`\n\n**过程**：\n- 首次 daily-run 返回 `research_t24`（T-24 研究缺失）→ 走 Issue #54 R3 追补分支：k3-dispatch 单候选生产者 + spawn-bridge drain（specialist kimi/kimi-for-coding 完成 T-24 研究，venue 0.45 away / 0.28 home / 0.27 draw，confidence medium，schema 校验通过并原子 promote 至 research/m001.json）\n- 重跑 daily-run 让 finalize_t24 覆盖 digest → 阶梯推进到 `research_t2`\n\n**最终决策**：未到达交易决策。输出 `session_action=stop`、`session_reason=budget_deferred`（tick 预算耗尽，T-2 研究延迟到下一个 occurrence 重试）。候选保持非终态，租约到期后由下个 15 分钟 tick 接续。无纸盘订单。\n\n**T-2 复核要点**：T-2 研究尚未执行；下个 tick 需按契约先读 missing-signals.md 并重新刷新轮换/伤停/首发必查项。\n\n**运维提示**：drain 模板生成的回执命令硬编码系统 `python3`（3.10，无 `datetime.UTC`），导致 write-response 静默失败、k3 生产者轮询近 10 分钟；改用 `.venv/bin/python` 后成功。建议 repo 侧修正 emit-spawns 模板。"
+  },
+  {
+   "id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T11:03:22.857Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 19:04（北京时间）\n\n**认领候选**：m001 — Leeds United vs Tottenham（EPL，Elland Road，北京 20:30 开球）｜run `t2-bd6f4b04270bf09a61bf9f0d`\n\n**最终决策**：终态 `no_trade`（无下单，无纸盘订单）\n\n**T-2 复核要点**（研究前已读 missing-signals.md，同场景 EPL 条目均已刷新核查）：\n- **伤停/阵容**：Leeds 赛前双重打击（Okafor 内收肌、Stach 脚伤 major doubts，Calvert-Lewin 脚伤反复后通过体检首发，Rodon 久伤初愈）；Spurs 缺 Simons/Odobert/Mudryk/Bergvall/Savio 五人，但首发框架稳定。比赛日双方预测首发已交叉验证（VAVEL/Standard/Athlon/Yahoo）\n- **近况信号**（对应 Villa 案“低迷近况被淹没”必查项）：Leeds 联赛 5 轮不胜、9 轮 5 平仅 2 负，12 分第 12；Spurs 三连胜冲击四连胜，12 分第 9 —— 已进入排序而非只看交锋叙事\n- **欧战夹击必查项**：本周为国际比赛日后，无周中欧战远征，不适用\n- **教练 H2H**（对应 Glasner-Emery 条目）：De Zerbi 客战 Elland Road 历史战绩差，作为反面证据收录\n- **天气**：Leeds 小雨 7-10°C、风力平静（Met Office/BBC），非实质因素\n\n**排序结论**：away > draw > home，medium confidence，market_consistency=partial（Polymarket home 0.34/away 0.37 几近平手；bookie 反把 Spurs 列 13/8 小热门）。引擎复核后裁定 no_trade 终态——近均势定价下缺乏满足有界亏损门槛的边际，符合保守预期。工作流该候选已终态，session 结束，未再认领下一个。"
+  }
+ ]
+}

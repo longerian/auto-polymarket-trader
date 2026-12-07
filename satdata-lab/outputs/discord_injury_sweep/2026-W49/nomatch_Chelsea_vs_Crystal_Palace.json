@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Chelsea_vs_Crystal_Palace",
+ "match": "Chelsea vs Crystal Palace",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:f51b08f7-1e4a-44db-868b-16c536c9fe77:message-tool:s-qjHGkLZMDEsSmD4bFfN7Aq:call_1ceb2fffbc0a47978f0ac8a9:0",
+   "timestamp": "2026-12-02T17:37:30.208Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 01:30（北京时间）\n\n**认领候选**：m002 — Chelsea vs Crystal Palace（EPL，开球 2026-12-03 03:30 CST，Stamford Bridge）\n\n**最终决策**：approve_trade（auto 执行成功，纸盘）→ `session_action=stop`，本次 session 结束\n\n**T-2 复核要点**：\n- 伤停刷新：切尔西确认 5 人缺阵（Joao Pedro 大腿、Lacroix、Hato、James、Gittens），Neto 停赛风险；Palace 缺 Sarr/Riad/Tomiyasu，Disasi 租借回避，Mateta+Pino 双解禁回归\n- missing-signals 必查项已刷新：主队低迷近况（切尔西联赛三连败、12轮仅16分第11位）、H2H（近3次 Palace 两度逼平）、Palace 当季 form（垫底六连败但欧联上轮赢球）均已入证据，confidence 按 PR#74 契约降为 **medium**\n- 天气/旅行：同城德比，伦敦 9-13°C 降雨概率 50%，无实质影响\n- 证据源：Evening Standard / football.london 跟队记者、Crystal Palace 官网 Frank 发布会、BBC 官方数据页、The Football Faithful（共 3+ 独立发布方含一手来源）\n\n**纸盘订单**：\n- 策略：`daily-20261201T055912Z-m002-t2-942ac0ed977f-1_1_1-conservative`（conservative，covered_outcome=home/Chelsea 胜）\n- BUY 9.78 @ 0.61，max_loss 6.08（0.80% equity），policy=eligible\n- 订单号：`paper-daily-20261201T055912Z-m002-t2-942ac0ed977f-1_1_1-conservative-1796233025`（PAPER，未发生真实远程写）"
+  }
+ ]
+}

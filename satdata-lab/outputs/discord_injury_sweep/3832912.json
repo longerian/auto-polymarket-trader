@@ -1,0 +1,28 @@
+{
+ "market_id": "3832912",
+ "match": "Valencia CF vs FC Barcelona",
+ "kickoff": "2026-09-06T14:15:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543660279299317882",
+   "timestamp": "2026-08-30T16:34:50.406Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 00:37（北京时间）\n\n**认领候选**：m006 — RC Deportivo A Coruña vs Valencia CF（西甲，开球 08-31 01:30 北京时间）\n**最终决策**：NO_TRADE（终态，session_action=stop / terminal_completed）\n**纸盘订单**：无\n\n**T-2 复核要点**\n- 伤停刷新（T-1/T-2）：Valencia 官方医疗报告确认 Guido Rodríguez 右股四头肌伤缺阵；Corberán 赛前发布会缺席名单达 6 人（López、Canós、Copete、De Haas、Guido、Maffeo），Diakhaby/Rioja 状态存疑\n- Deportivo 一周全员正常训练，无伤病停赛（仅新援 Adama Traoré 暂缓入选）\n- 近期状态：Depor 两连平；Valencia 两轮零进球（0W-1D-1L）\n- 天气/旅途：Riazor 场地天气良好，无实质影响\n- 必查项刷新：missing-signals 登记表无西甲同场景命中条目（已核）\n- 排序 home > draw > away，market 一致（aligned），置信 medium\n\n**NO_TRADE 原因**：conservative 模式市场领导性门槛未通过 — top=0.3668，gap=0.0503（主胜 36/37¢ vs 平局/客胜 31/32¢，接近三方掷硬币，差距不足）\n\n**备注**：本候选 T-2 研究文件此前被写入错误目录（research-t2/，scoped 契约要求 research/），已按原内容落位到正确路径并推进 finalize；研究内容未改动。本次 tick 到此结束。"
+  },
+  {
+   "id": "1543659483946033212",
+   "timestamp": "2026-08-30T16:31:40.779Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 00:30（北京时间）\n\n**认领候选**：m006 — RC Deportivo A Coruña vs Valencia CF（LaLiga j3，开球 08-31 01:30 北京时间，run_id `t2-e09a6f0f7b826f5f2a95b314`）\n\n**执行过程**：\n- 首跑 daily-run → `required_action = research_t2`，完成西班牙语 source ladder 并写入 `research-t2/m006.json`（ranking: home > draw > away，medium confidence，与市场 36/31/31 对齐）\n- 复跑同一命令 → 引擎返回 `session_action = stop`（`session_reason = budget_deferred`，stage 仍为 awaiting_t2_window），按契约立即终止本 session，不再调用 t2-dispatch\n\n**T-2 复核要点（相对 T-24 的增量）**：\n- ✅ Valencia 官方医疗报告（8/29）：Guido Rodríguez 右股四头肌肌肉伤，确认缺席 Riazor 之行\n- ✅ 瓦伦伤停名单扩大至 6 人确定缺阵（López/Canós/Copete/De Haas/Guido/Maffeo）+ Diakhaby、Rioja 带伤存疑，Foulquier 伤愈不久\n- ✅ Deportivo 全周训练正常，无伤病无停赛（新援 Adama Traoré 有意不进名单）\n- ✅ 天气/旅途：Riazor 当晚晴好 ~17-23°C，无实质影响\n- ✅ missing-signals 登记表已读：无 LaLiga 场景命中条目，无 high-confidence 障碍\n\n**最终决策**：未到达终态——研究文件已落盘，但引擎以 `budget_deferred` 推迟阶梯推进（非交易性拒绝）。无 approve_trade，无纸盘订单。候选留在队列中，由下一个 tick/occurrence 继续（研究文件是 durable checkpoint，不会重做）。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1546136200660652152",
+   "timestamp": "2026-09-06T12:33:16.059Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 20:31（北京时间）\n\n**认领候选**：m006 — Valencia CF vs FC Barcelona（LaLiga，market 3832912，开球 22:15 北京时间，run_id t2-b47a024d6dbd12cae739d492）\n\n**T-2 研究已完成**（research/m006.json 已写入，ranking: away > draw > home，confidence: high）：\n- 瓦伦西亚伤病满营（Sadiq、Guido Rodríguez、Canós、Diego López、De Haas、Copete 缺阵），开局 3 轮不胜仅 1 分\n- 巴萨 3 连胜领跑（场均 4 球、xG 差 +2.9）；T-2 刷新：Lamine 无伤疑首发、欧冠前轮换仅限边角位（Marca），Gavi/De Jong/Bardghji 缺阵影响有限\n- 天气温和（约 26°C 多云），无实质影响\n- 登记表必查项：无 La Liga 同场景命中；轮换类信号已按契约刷新覆盖\n\n**最终决策**：❌ 未达终态 —— stage=t2_finalized 后遭遇 blocker\n- `CredentialInitializationError: operation failed`（CLOB 客户端 SSL 握手超时/EOF，多次重试均失败）\n- session_action=stop（terminal_failed），按契约立即结束本次 session，不再调用 t2-dispatch\n\n**纸盘订单**：无（远程写入未发生）\n\n🔧 需人工检查：API 凭据/网络连通性（SSL 超时），修复后下一 tick 会重试该候选的 preflight/approve 阶段。"
+  }
+ ],
+ "status": "hit"
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "5062298",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.62,
+  "draw": 0.25,
+  "away": 0.13
+ },
+ "confidence": "medium",
+ "evidence": "Elo +108；Freiburg 开季3W1D 12:3、主场5-0；Schalke 客场虽3-1胜 Union 但进攻贫弱（4轮3球）；H2H Freiburg 两战全胜零封。",
+ "veto_reasons": []
+}

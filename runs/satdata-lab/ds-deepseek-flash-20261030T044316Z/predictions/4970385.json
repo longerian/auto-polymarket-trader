@@ -1,0 +1,27 @@
+{
+ "market_id": "4970385",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.72,
+  "draw": 0.17,
+  "away": 0.11
+ },
+ "confidence": "medium",
+ "evidence": "Dortmund have a large Elo edge (+217 incl. home advantage), sit top with 4 wins from 4, and dominate the recent H2H (unbeaten in last five, including 2-0 away and 3-0 home vs Bremen). Werder have decent recent scoring form but are leakier defensively and were beaten 4-1 by Freiburg. This points to a strong home win, with draw the main alternative and a modest away chance.\n\n{\"home\": 0.72, \"draw\": 0.17, \"away\": 0.11}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1563,
+  "completion_tokens": 882,
+  "total_tokens": 2445,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 757
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1563
+ },
+ "elapsed_s": 6.1
+}

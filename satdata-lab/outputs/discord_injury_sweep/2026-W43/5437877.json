@@ -1,0 +1,13 @@
+{
+ "market_id": "5437877",
+ "match": "Ferencvárosi TC vs SC União Torreense",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "messages": [
+  {
+   "id": "1562852492100894721",
+   "timestamp": "2026-10-22T15:37:50.512000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 23:40（北京时间）\n\n**认领候选**：m004 — Ferencvárosi TC vs SC União Torreense（UEL 联赛阶段第3轮，开球 00:45 北京时间，market 5437877）\n\n**最终决策**：✅ approve_trade → daily-auto-execute（paper 盘，策略 conservative）\n- 订单：BUY home YES @ 0.74，10.20 份，最大损失 7.646 USDC\n- **纸盘订单号**：`paper-daily-20261021T000543Z-m004-t2-ca3b34797859-1_1_1-conservative-1792683410`（remote_status: PAPER）\n\n**T-2 复核要点**：\n- 🏆 Ferencváros 欧联两连胜（客场 3-1 凯尔特人、2-1 比尔森），近 6 场不败；主场对葡乙球队优势明显（赔率 ~1.37）\n- 🗣️ Torreense 赛前发布会（NSO，10-21）：3 分在手、拒绝摆大巴，但主帅无 UEFA 牌由助教指挥，且上轮主场 1-2 遭桑德兰补时逆转，防线对高位逼抢脆弱（RTP/ESPN 交叉验证）\n- ⚠️ 反面信号（missing-signals 必查项已刷新）：Fradi 国内联赛降温——10-18 客场 1-1 平 Kisvárda，控制但屡屡不赢；官方首发开赛前未公布、Varga 伤情无更新 → 置信度封顶 **medium**，无 veto\n- 排序：home > draw > away，与市场一致（0.73/0.74）\n\n状态：session_action=stop（terminal_completed），本 tick 结束，不继续认领。"
+  }
+ ]
+}

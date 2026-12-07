@@ -1,0 +1,64 @@
+{
+ "market_id": "3792010",
+ "match": "Manchester City FC vs Coventry City FC",
+ "kickoff": "2026-09-05T14:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Manchester City FC",
+   "player": "Doku",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 证据：Goal.com 预览（考文垂 0 分、Wright/Woolfenden/Kesler-Hayden 三人伤缺；曼城 6 分榜首）、Sports Mole T-2 伤停刷新（Doku 缺阵，Nunes 复出、Enzo Fernandez 待首秀）、Football Whispers + Sports Mole 模型（主胜 65.7%）、天气核实无实质影响",
+   "message_id": "1545771217565392896",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Manchester City FC",
+   "player": "Nunes",
+   "type": "returning",
+   "detail": "复出",
+   "quote": "- 证据：Goal.com 预览（考文垂 0 分、Wright/Woolfenden/Kesler-Hayden 三人伤缺；曼城 6 分榜首）、Sports Mole T-2 伤停刷新（Doku 缺阵，Nunes 复出、Enzo Fernandez 待首秀）、Football Whispers + Sports Mole 模型（主胜 65.7%）、天气核实无实质影响",
+   "message_id": "1545771217565392896",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Coventry City FC",
+   "player": "Wright",
+   "type": "injury",
+   "detail": "三人伤缺之一",
+   "quote": "- 证据：Goal.com 预览（考文垂 0 分、Wright/Woolfenden/Kesler-Hayden 三人伤缺；曼城 6 分榜首）、Sports Mole T-2 伤停刷新（Doku 缺阵，Nunes 复出、Enzo Fernandez 待首秀）、Football Whispers + Sports Mole 模型（主胜 65.7%）、天气核实无实质影响",
+   "message_id": "1545771217565392896",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Coventry City FC",
+   "player": "Woolfenden",
+   "type": "injury",
+   "detail": "三人伤缺之一",
+   "quote": "- 证据：Goal.com 预览（考文垂 0 分、Wright/Woolfenden/Kesler-Hayden 三人伤缺；曼城 6 分榜首）、Sports Mole T-2 伤停刷新（Doku 缺阵，Nunes 复出、Enzo Fernandez 待首秀）、Football Whispers + Sports Mole 模型（主胜 65.7%）、天气核实无实质影响",
+   "message_id": "1545771217565392896",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Coventry City FC",
+   "player": "Kesler-Hayden",
+   "type": "injury",
+   "detail": "三人伤缺之一",
+   "quote": "- 证据：Goal.com 预览（考文垂 0 分、Wright/Woolfenden/Kesler-Hayden 三人伤缺；曼城 6 分榜首）、Sports Mole T-2 伤停刷新（Doku 缺阵，Nunes 复出、Enzo Fernandez 待首秀）、Football Whispers + Sports Mole 模型（主胜 65.7%）、天气核实无实质影响",
+   "message_id": "1545771217565392896",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

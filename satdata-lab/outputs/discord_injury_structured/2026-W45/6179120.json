@@ -1,0 +1,106 @@
+{
+ "market_id": "6179120",
+ "match": "Málaga CF vs Real Racing Club",
+ "kickoff": "2026-11-07T13:00:00.000Z",
+ "records": [
+  {
+   "team_name": "Málaga",
+   "player": "Juan Cruz",
+   "type": "injury",
+   "detail": "伤缺（7 人伤缺之一）",
+   "quote": "主队 7 人伤缺（Juan Cruz / Recio / Murillo / P.Martínez / Joaquín / Lopete / Ochoa，Puga 存疑）",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Málaga",
+   "player": "Recio",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Juan Cruz / Recio / Murillo / P.Martínez / Joaquín / Lopete / Ochoa",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Málaga",
+   "player": "Murillo",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Juan Cruz / Recio / Murillo / P.Martínez / Joaquín / Lopete / Ochoa",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Málaga",
+   "player": "P.Martínez",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Juan Cruz / Recio / Murillo / P.Martínez / Joaquín / Lopete / Ochoa",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Málaga",
+   "player": "Joaquín",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Juan Cruz / Recio / Murillo / P.Martínez / Joaquín / Lopete / Ochoa",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Málaga",
+   "player": "Lopete",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Juan Cruz / Recio / Murillo / P.Martínez / Joaquín / Lopete / Ochoa",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Málaga",
+   "player": "Ochoa",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Juan Cruz / Recio / Murillo / P.Martínez / Joaquín / Lopete / Ochoa",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Málaga",
+   "player": "Puga",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "Puga 存疑",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Racing",
+   "player": "Mantilla",
+   "type": "injury",
+   "detail": "ACL 赛季报销",
+   "quote": "客队队长 Mantilla ACL 赛季报销",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Racing",
+   "player": "Andrés Martín",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Andrés Martín 缺阵",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Racing",
+   "player": "Salinas",
+   "type": "return",
+   "detail": "停赛期满复出",
+   "quote": "Salinas 停赛期满复出",
+   "message_id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794049200605:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

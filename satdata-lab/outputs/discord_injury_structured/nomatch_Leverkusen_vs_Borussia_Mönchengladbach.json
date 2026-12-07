@@ -1,0 +1,46 @@
+{
+ "market_id": "nomatch_Leverkusen_vs_Borussia_Mönchengladbach",
+ "match": "Leverkusen vs Borussia Mönchengladbach",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Leverkusen",
+   "player": "Andrich",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（kicker/官方链路多源交叉）：主队缺 Andrich、Eichhorn、Medina（红牌停赛）、Terrier（另 Quansah/Vázquez 被多源列入）；客队伤面更重：Hack、Leopold（ACL）、Leszczynski、Ullrich（锁骨）、Hashioka、Fleck 六人缺阵",
+   "message_id": "call_9a8ac2dda7a548d8a237b5e8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Leverkusen",
+   "player": "Eichhorn",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（kicker/官方链路多源交叉）：主队缺 Andrich、Eichhorn、Medina（红牌停赛）、Terrier（另 Quansah/Vázquez 被多源列入）；客队伤面更重：Hack、Leopold（ACL）、Leszczynski、Ullrich（锁骨）、Hashioka、Fleck 六人缺阵",
+   "message_id": "call_9a8ac2dda7a548d8a237b5e8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Leverkusen",
+   "player": "Medina",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（kicker/官方链路多源交叉）：主队缺 Andrich、Eichhorn、Medina（红牌停赛）、Terrier（另 Quansah/Vázquez 被多源列入）；客队伤面更重：Hack、Leopold（ACL）、Leszczynski、Ullrich（锁骨）、Hashioka、Fleck 六人缺阵",
+   "message_id": "call_9a8ac2dda7a548d8a237b5e8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Leverkusen",
+   "player": "Terrier",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（kicker/官方链路多源交叉）：主队缺 Andrich、Eichhorn、Medina（红牌停赛）、Terrier（另 Quansah/Vázquez 被多源列入）；客队伤面更重：Hack、Leopold（ACL）、Leszczynski、Ullrich（锁骨）、Hashioka、Fleck 六人缺阵",
+   "message_id": "call_9a8ac2dda7a548d8a237b5e8:0",
+   "pit_class": "t2"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "3775007",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.23,
+  "draw": 0.25,
+  "away": 0.52
+ },
+ "confidence": "medium",
+ "evidence": "Real Madrid are the clear favorite: the post-home-advantage Elo gap is about 127 points, their season start is perfect (9 pts, 10:2), and their recent shot profiles are dominant. Betis are respectable at home but coming off a 2-5 away collapse, which raises reliability concerns. H2H is mixed and Betis have been competitive at home versus Madrid recently, so the upset/draw chances stay meaningful.",
+ "veto_reasons": []
+}

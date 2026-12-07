@@ -1,0 +1,94 @@
+{
+ "market_id": "4046416",
+ "match": "FC Internazionale Milano vs Udinese Calcio",
+ "kickoff": "2026-09-14T18:45:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "FC Internazionale Milano",
+   "player": "Dimarco",
+   "type": "returning",
+   "detail": "伤愈替补",
+   "quote": "- Inter 联赛 3 战全胜（Monza/Cagliari/Napoli），周中欧冠负皇马但 T-2 阵容主力框架保留（Stones 首发 debut、Lautaro 领衔，Dimarco 伤愈替补）",
+   "message_id": "1549099026870312961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Udinese Calcio",
+   "player": "Zaniolo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负",
+   "message_id": "1549099026870312961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Udinese Calcio",
+   "player": "Solet",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负",
+   "message_id": "1549099026870312961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Udinese Calcio",
+   "player": "Piotrowski",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负",
+   "message_id": "1549099026870312961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Udinese Calcio",
+   "player": "Palma",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负",
+   "message_id": "1549099026870312961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Udinese Calcio",
+   "player": "Arizala",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负",
+   "message_id": "1549099026870312961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Udinese Calcio",
+   "player": "Zanoli",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负",
+   "message_id": "1549099026870312961",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Udinese Calcio",
+   "player": "Chakvetadze",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负",
+   "message_id": "1549099026870312961",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 7,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

@@ -1,0 +1,66 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-08-30T17:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-08-31T17:30:00+00:00
+Home team: Osasuna  |  Away team: Getafe
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Osasuna: 1483.2
+Getafe: 1491.7
+(Elo difference home-away: -8.5; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Osasuna: rank 7, 2P 1W 1D 0L, GF 2 GA 1 GD +1, 4 pts
+  Getafe: rank 11, 2P 1W 0D 1L, GF 1 GA 3 GD -2, 3 pts
+Neighbouring table rows:
+   5. Sevilla          3P 2W 0D 1L 6:5 GD+1 6pts
+   6. Betis            3P 2W 0D 1L 4:5 GD-1 6pts
+   7. Osasuna          2P 1W 1D 0L 2:1 GD+1 4pts
+   8. Levante          3P 1W 1D 1L 5:5 GD+0 4pts
+   9. Santander        3P 1W 1D 1L 5:5 GD+0 4pts
+
+=== RECENT FORM — last 10 completed matches, Osasuna (newest first) ===
+  - 2026-08-27 [esp.1] vs Celta (A): 2-1 (H, shots 13-4 (SOT 5-2))
+  - 2026-08-24 [esp.1] vs Levante (H): 0-0 (D, shots 12-11 (SOT 7-1))
+  - 2026-05-23 [esp.1] vs Getafe (A): 0-1 (A, shots 11-6 (SOT 5-3))
+  - 2026-05-17 [esp.1] vs Espanol (H): 1-2 (A, shots 24-7 (SOT 8-3))
+  - 2026-05-12 [esp.1] vs Ath Madrid (H): 1-2 (A, shots 23-5 (SOT 5-4))
+  - 2026-05-08 [esp.1] vs Levante (A): 2-3 (A, shots 5-35 (SOT 3-12))
+  - 2026-05-02 [esp.1] vs Barcelona (H): 1-2 (A, shots 9-13 (SOT 4-4))
+  - 2026-04-26 [esp.1] vs Sevilla (H): 2-1 (H, shots 15-8 (SOT 7-2))
+  - 2026-04-21 [esp.1] vs Ath Bilbao (A): 0-1 (A, shots 8-7 (SOT 3-2))
+  - 2026-04-12 [esp.1] vs Betis (H): 1-1 (D, shots 12-8 (SOT 4-3))
+
+=== RECENT FORM — last 10 completed matches, Getafe (newest first) ===
+  - 2026-08-23 [esp.1] vs Santander (H): 1-0 (H, shots 12-6 (SOT 1-3))
+  - 2026-08-15 [esp.1] vs Alaves (A): 0-3 (A, shots 6-18 (SOT 2-8))
+  - 2026-05-23 [esp.1] vs Osasuna (H): 1-0 (H, shots 6-11 (SOT 3-5))
+  - 2026-05-17 [esp.1] vs Elche (A): 0-1 (A, shots 4-10 (SOT 0-3))
+  - 2026-05-13 [esp.1] vs Mallorca (H): 3-1 (H, shots 6-9 (SOT 4-2))
+  - 2026-05-10 [esp.1] vs Oviedo (A): 0-0 (D, shots 22-8 (SOT 4-4))
+  - 2026-05-03 [esp.1] vs Vallecano (H): 0-2 (A, shots 13-10 (SOT 3-6))
+  - 2026-04-25 [esp.1] vs Barcelona (H): 0-2 (A, shots 4-13 (SOT 0-4))
+  - 2026-04-22 [esp.1] vs Sociedad (A): 1-0 (H, shots 5-13 (SOT 0-4))
+  - 2026-04-13 [esp.1] vs Levante (A): 0-1 (A, shots 5-22 (SOT 1-4))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-05-23 [esp.1] Getafe 1-0 Osasuna
+  - 2025-10-03 [esp.1] Osasuna 2-1 Getafe
+  - 2025-03-16 [esp.1] Osasuna 1-2 Getafe
+  - 2024-10-05 [esp.1] Getafe 1-1 Osasuna
+  - 2024-01-21 [esp.1] Osasuna 3-2 Getafe
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

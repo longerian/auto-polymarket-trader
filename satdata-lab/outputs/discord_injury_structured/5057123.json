@@ -1,0 +1,94 @@
+{
+ "market_id": "5057123",
+ "match": "US Sassuolo Calcio vs AC Milan",
+ "kickoff": "2026-10-11T16:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Idzes",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛",
+   "message_id": "1558842728018870385",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Koné",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛",
+   "message_id": "1558842728018870385",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Candé",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛",
+   "message_id": "1558842728018870385",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Pieragnolo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛",
+   "message_id": "1558842728018870385",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Volpato",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛",
+   "message_id": "1558842728018870385",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "US Sassuolo Calcio",
+   "player": "Muric",
+   "type": "doubt",
+   "detail": "门将存疑",
+   "quote": "- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛",
+   "message_id": "1558842728018870385",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AC Milan",
+   "player": "Saelemaekers",
+   "type": "injury",
+   "detail": "踝伤缺席至 2027 年 1 月",
+   "quote": "- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛",
+   "message_id": "1558842728018870385",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AC Milan",
+   "player": "Estupiñán",
+   "type": "doubt",
+   "detail": "赛日存疑",
+   "quote": "- 阵容/伤停刷新（意语本地源：MilanNews、Canale Sassuolo、Virgilio）：米兰 Saelemaekers 缺席至 2027 年 1 月、Estupiñán 赛日存疑（Bartesaghi 顶替）；Sassuolo 缺 Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑。双方无停赛",
+   "message_id": "1558842728018870385",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 1,
+  "home_doubt": 1,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

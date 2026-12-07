@@ -1,0 +1,12 @@
+{
+ "market_id": "3792010",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.84,
+  "draw": 0.11,
+  "away": 0.05
+ },
+ "confidence": "high",
+ "evidence": "**Reasoning:** - **Elo gap (+205.1)**: A very large advantage for Man City, even accounting for home advantage being embedded. Elo-based models translate a ~205-point gap into roughly an 80%+ win expectation before draw adjustment. - **Table/form**: Man City sit top with 2 wins, 6 scored, strong underlying numbers. Coventry sit 17th, 0 points, 0 goals scored and 4 conceded — they've been shut out …",
+ "veto_reasons": []
+}

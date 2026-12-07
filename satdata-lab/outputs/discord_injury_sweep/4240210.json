@@ -1,0 +1,64 @@
+{
+ "market_id": "4240210",
+ "match": "RCD Espanyol de Barcelona vs Elche CF",
+ "kickoff": "2026-09-18T19:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1549435112767361085",
+   "timestamp": "2026-09-15T15:01:57.996Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 23:12（北京时间）\n\n**认领候选**：m001 — Rayo Vallecano vs RCD Espanyol（西甲 J6，市场 4111359，开球北京时间 09-16 01:00）\n\n**最终决策**：`no_trade`（终态，无远程写入，无纸盘订单）\n\n**T-2 复核要点**（西班牙语本地源 ladder，已按 missing-signals 契约刷新必查项）：\n- **Rayo 可用性危机**：主帅 San José 确认 Batalla（门将/胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛第 2 场，Nteka 成疑 → 缺 5-6 名轮换主力，被迫换首发门将\n- **Espanyol 相对齐整**：仅 Puado（ACL）与 Kike García 长期缺阵，携两连胜 + 首个客场胜利（2-0 奥萨苏纳），7 分列第 8；Rayo 5 轮 1 胜积 4 分列第 16，失 14 球\n- **反向风险**：Espanyol 2026 年客场仅 2 胜（均对奥萨苏纳），结构性客场疲软；市场仍定价 home 第一热门（0.40/0.41），与证据指向冲突\n- 结论：away 第一（medium）但与市场显著冲突、接近均势，复核后判定不满足下单门槛 → no_trade\n\nmissing-signals 登记表无西甲命中条目；本场无 weather/travel 材料性因素。session_action=stop，本 tick 结束。"
+  },
+  {
+   "id": "1549372865638568058",
+   "timestamp": "2026-09-15T10:54:37.124Z",
+   "pit_class": "t24",
+   "content": "刚查完，结论：**影响很小，基本是虚惊，窗口刚好错开了**。\n\n**时间线关键点**：\n- 报错时间约 18:45，glm-4.7 的 5 小时限额**重置点是 18:45:37——已经过了**（现在 18:53）\n- 失败的是 T-2 Dispatcher 的一个 15 分钟 tick，fail-closed 契约下候选不会被丢，下一个 tick（重置后）会自动重新认领重试\n\n**今晚真正的 T-2 窗口都在重置之后才打开**：\n- Rayo vs Espanyol：开球 17:00Z → T-2 窗口约 **23:00（GMT+8）**\n- Alavés vs Valencia：开球 18:00Z → 窗口约 **00:00**\n- Elche vs Real Madrid：开球 19:30Z → 窗口约 **01:30**\n\n也就是说额度恢复后有 4 个多小时缓冲，三场的 T-2 研究和下单都不受影响。\n\n**DB 现状核实**：两个 active workflow（9/15、9/14 的 run）都停在 awaiting_t2_window，consecutive_failures=0，无 open 诊断——账面干净。\n\n**需要留意的一点**：zai/glm-5.2 那边是\"cooldown (suspending lanes)\"，冷却解除通常要几分钟到十几分钟。建议等 19:00 的 tick 跑完确认 dispatcher 恢复正常（我可以到点看一眼）。另外 22:00 进化复盘 cron 也在重置后，正常不受影响；今晚 23:00 起是真正的额度消耗高峰，如果 5 小时窗内三场研究+复盘叠 K3 周配额也耗尽的情况，fallback 压力会集中在 GLM 上——到时候看实际消耗再说。"
+  },
+  {
+   "id": "1549372447621513247",
+   "timestamp": "2026-09-15T10:52:57.461Z",
+   "pit_class": "t24",
+   "content": "先确认一下：你说的额度是哪个——GLM Coding Plan 的 MCP 调用额度（search-prime/web-reader），还是 Tavily 搜索、或者 API-Football？我按影响面给你过一遍：\n\n**如果是搜索类额度（GLM search-prime 或 Tavily）耗尽，受影响的：**\n- ⚠️ **今晚 T-24/T-2 研究**：研究者靠 web 搜索抓伤停/状态/新闻，搜索不可用的话研究质量降级（研究本身是 LLM 调用，还走模型额度）\n- ⚠️ **22:00 进化复盘里的 hindsight 归因**（依赖搜索，之前就发生过因搜索配额 pending 积压补跑）\n- ⚠️ 每日三大资讯播报（马斯克帝国晨报等，重度依赖搜索）\n\n**不受影响的（纯 HTTP 拉数，不吃模型/搜索额度）：**\n- ✅ 每日增量 ingest（football-data/Understat/ClubElo，12:43 刚跑的 10/10 fresh，#232 修复生效）\n- ✅ T-2 执行链路：下单、风控、结算（走 Polymarket API）\n- ✅ dashboard、备份、各验证 cron\n\n**如果是 GLM 模型额度耗尽**，那影响就大了：研究委派、dual-judge、进化复盘全链路停摆——但按 K3/GLM 的历史经验，网关会 failover，只是质量降级。\n\n今晚 20:00 前后就有 T-2 窗口（今天有 Rayo vs Espanyol、Elche vs Real Madrid 等场次），如果确实是搜索额度没了，研究降级今晚就会体现。告诉我是哪个额度，我去看对应链路的降级行为和兜底。"
+  },
+  {
+   "id": "1548313848484864012",
+   "timestamp": "2026-09-12T12:46:27.759Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 20:45（北京时间）\n\n**认领候选**：m012 — CA Osasuna vs RCD Espanyol（La Liga J5，El Sadar，今晚 22:15 开球）\n**最终决策**：🟢 终态 **no_trade**（T-2 复核后裁定，流程成功结束，无订单）\n\n**T-2 复核要点**\n- **伤停刷新**：Osasuna 官方 9/11 训练报告确认 4 人缺阵（Rosier、Oroz、Herrando、Moi Gómez，均为肌肉伤）；Espanyol 仅缺 Puado、Kike García，其余阵容齐整\n- **轮换信号**（missing-signals 必查项已刷新）：AS 报道 Ramis 除门将外全线可能轮换（Rockson 或首次首发、Diego Rico 换 Bretones），主队阵容方差大\n- **状态对比**：Osasuna 第 8（7分，上轮 2-5 惨败 Alavés）vs Espanyol 第 12（近 3 轮 1 分）；Budimir 4 球 vs Roberto Fernández 3 球\n- **市场校准**：home 0.41 / draw 0.30 / away 0.28，研究排名 home > draw > away 与市场一致，但轮换+客队低位防守压缩主队优势 → 仅 medium confidence，不满足进场门槛\n- 无 veto、无 blocker；missing-signals 登记表无 La Liga 同场景命中\n\n**纸盘订单**：无（no_trade 终态）"
+  },
+  {
+   "id": "1546203863776895168",
+   "timestamp": "2026-09-06T17:02:08.203Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-07 01:00（北京时间）\n\n**认领候选**：m015 — RCD Espanyol vs Sevilla FC（LaLiga，开球 09-07 03:00 北京时间，run_id t2-ab4bbba2899d88dc1ce1a7a5）\n\n**最终决策**：🟢 终态 **no_trade**（T-2 复核判定不交易，无订单提交，无 missed）\n\n**T-2 复核要点**：\n- 伤停刷新：Espanyol 仅缺 Puado、Kike García（与 T-24 一致，无新增）；Sevilla 缺 Marcao、Rubén Vargas，新援 Stassin/Correia/Fofana 入 24 人名单\n- 官方名单确认 Carmona 正常入选（无新增停赛）\n- Espanyol 两连败后主场反弹动机 + Manolo González 百场；Sevilla 项目在建但板凳加深 → 势均力敌\n- 市场价格 0.42/0.30/0.29，三向极窄，置信度 medium，无足够 edge → no_trade\n\n**missing-signals 检查**：登记表无 LaLiga 同场景条目；轮换/停赛/首发类信号已通过 ABC 当日 alineaciones + 塞维利亚官网 convocatoria 完成刷新\n\n**纸盘订单号**：无（no_trade 终态）"
+  },
+  {
+   "id": "1541690676448727121",
+   "timestamp": "2026-08-25T06:08:20.493Z",
+   "pit_class": "t24",
+   "content": "The research artifact is complete and properly written. Here's a summary of what was accomplished:\n\n## T-24 Research Complete: m001 (Real Madrid CF vs Real Sociedad)\n\n**Output:** `~/Documents/auto-polymarket-trader/runs/20260825T000340Z/research/.staging/m001.json`\n\n### Key Findings:\n\n**Ranking:** home > draw > away | **Confidence:** high | **Market consistency:** aligned\n\n**Evidence (8 items from 6+ independent sources):**\n1. **Real Madrid official site** — Mourinho's post-Espanyol presser: won 2-1, praised squad depth\n2. **Flashscore** — Madrid have won last 6 consecutive H2H meetings; lost only 1 of last 14\n3. **Sports Mole** — Detailed injury lists for both teams; Madrid missing 5 confirmed + 3 doubts\n4. **Diario AS** — Sociedad lost opener 1-0 to Betis; 3 straight away losses to Andalusian sides\n5. **Cadena SER** — Sociedad missing Odriozola (ACL), Guedes/Gorrotxategi/Marín doubtful\n6. **Sports Mole data model** — 61.66% home win probability; bookmaker odds 1.38 for home win"
+  },
+  {
+   "id": "1541474285011341402",
+   "timestamp": "2026-08-24T15:48:28.754Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 23:45（北京时间）\n\n**认领候选**：m015 — CA Osasuna vs Levante UD（LaLiga，开赛 08-25 01:30 北京时间，claim_count=2）\n\n**T-2 复核要点**（西语 source ladder + missing-signals 刷新）：\n- 伤停刷新：Osasuna 缺 Rosier（肌肉伤）、Rockson（注册未齐）；Levante 缺 Álex Primo（肩部手术）、Arriaga（转会离队），Brugue 解禁复出 —— 均为赛前已知，无临近开赛新增伤停\n- 首发：官方 XI 开赛前约 60 分钟公布；AS/infobetting/365Scores 预测首发高度一致（Osasuna 4-4-2，Budimir 领衔）\n- 基本面：Osasuna 首轮推迟、以逸待劳主场首秀；Levante 首轮 0-3 负 Espanyol、近年做客 El Sadar 输多胜少；市场主胜约 1.76-1.81，方向一致\n- 反面：Osasuna 季前近 5 场 4 负 + 新帅 Ramis 首秀 + 周一 Levante 近 3 场不败，限制置信度 → **medium**（missing-signals 登记表无同联赛/同场景有效必查项命中）\n\n**最终决策**：research JSON 已写入并被 ladder 消费，候选进入终态（required_action=wait_t2，session_reason=terminal_completed）——策略层未产生 approve_trade 快照，未达自动执行条件，**无订单提交**（纸盘订单号：无）\n\n候选结束 session_action=stop，本次 dispatcher session 结束；后续兄弟候选（3502254 @ 00:45、3505968 @ 01:00、3508012 @ 01:30 北京时间）归下一个 15 分钟 tick 认领。"
+  },
+  {
+   "id": "1541470665650077797",
+   "timestamp": "2026-08-24T15:34:05.831Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 23:30（北京时间）\n\n**认领候选**：m015 — CA Osasuna vs Levante UD（LaLiga，开赛 08-25 01:30 北京时间 / 17:30Z）\n\n**处理过程**：\n- 首次 daily-run 返回 `required_action=research_t24`（T-24 追补分支，Issue #54 R3）：该候选 T-24 研究缺失\n- 已补写 T-24 研究 `research/m015.json`（西语 source ladder：Oddschecker ES 预计首发、Osasuna 官方训练报告确认 Rosier 股二头肌伤缺、Yahoo/playmakerstats 确认 Levante 6 人缺阵 + 首轮 0-3 惨败 Espanyol、Cadena SER 官方确认首发无轮换意外）；ranking: home > draw > away，confidence: medium，market_consistency: aligned\n- rerun 后进入 T-2 阶梯（`required_action=research_t2`），但触发 **budget_deferred**（剩余预算 822s < 840s 阈值，#63 P2-1 契约）\n\n**最终状态**：⏸️ durable requeue（租约释放、checkpoint 完好，T-24 研究已覆盖 digest），归下一个 15 分钟 tick（23:45）认领续跑 T-2 阶梯\n\n**T-2 复核要点（留给下一 tick）**：轮换/伤停必查项已按 missing-signals.md 刷新——官方确认首发已公布且与预计一致；需在 T-2 复核 Orsolini 无关（本场）→ 重点核对 Rosier 缺席影响与 Levante 注册问题球员（Sotelo/Thiago）最终是否进名单\n\n无 missed，无纸盘订单。session 按 stop 契约结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1550553161008152662",
+   "timestamp": "2026-09-18T17:04:41.469Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 01:08（北京时间）\n\n**认领候选**：m005 — RCD Espanyol vs Elche CF（LaLiga J7，开球 09-19 03:00 北京时间，market 4240210）\n\n**最终决策**：approve_trade → 纸盘自动执行 ✅\n- 策略：football_1x2_bounded_loss（conservative v1.1.1）\n- BUY home YES @ 0.55，数量 6.77，最大损失 $3.81（风险预算 20%）\n- **纸盘订单号**：`paper-daily-20260917T000347Z-m005-t2-ecf3bf22ba43-1_1_1-conservative-1789751062`（remote_status: PAPER）\n\n**T-2 复核要点**（研究排序 home > draw > away，medium confidence，与市场 0.54/0.55 一致）：\n- 西班牙人 7 分第 8，上轮客胜 Osasuna 2-0 止颓；Elche 垫底（0胜2平4负、净胜 -8），客场场均失 1.67 球、xG 差 -0.9\n- 伤停刷新（T-24 → T-2）：Espanyol 缺 Kike García（约4个月）、Jofre Carreras（耻骨）、**El Hilali 赛前大名单落选（T-2 新增，La Grada 当日确认）**；Gorosabel/Mullerat 回归；Elche 无新增伤停\n- 反面案例：Elche 近两轮连续破门（平 Athletic、2-3 惜败皇马），近 6 次德比交锋 Elche 不败率过半，压制置信度至 medium\n- 天气：巴塞罗那夜间小雨/雷暴可能，非重大因素；无欧战行程差\n- missing-signals.md 必查项已刷新：无 LaLiga 同场景命中条目，轮换/首发信号已用当日大名单与最近一轮确切首发覆盖"
+  }
+ ],
+ "status": "hit"
+}

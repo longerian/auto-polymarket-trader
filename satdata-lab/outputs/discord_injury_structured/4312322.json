@@ -1,0 +1,94 @@
+{
+ "market_id": "4312322",
+ "match": "ACF Fiorentina vs SSC Napoli",
+ "kickoff": "2026-09-20T10:30:00+00:00",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Meret",
+   "type": "injury",
+   "detail": "7-8人缺阵之一",
+   "quote": "- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）",
+   "message_id": "1551153064336035928",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Buongiorno",
+   "type": "injury",
+   "detail": "7-8人缺阵之一",
+   "quote": "- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）",
+   "message_id": "1551153064336035928",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Marianucci",
+   "type": "injury",
+   "detail": "7-8人缺阵之一",
+   "quote": "- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）",
+   "message_id": "1551153064336035928",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "McTominay",
+   "type": "injury",
+   "detail": "7-8人缺阵之一",
+   "quote": "- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）",
+   "message_id": "1551153064336035928",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Giovane",
+   "type": "injury",
+   "detail": "7-8人缺阵之一",
+   "quote": "- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）",
+   "message_id": "1551153064336035928",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Alisson Santos",
+   "type": "injury",
+   "detail": "7-8人缺阵之一",
+   "quote": "- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）",
+   "message_id": "1551153064336035928",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Spinazzola",
+   "type": "injury",
+   "detail": "轻度挛缩出局",
+   "quote": "- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）",
+   "message_id": "1551153064336035928",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SSC Napoli",
+   "player": "Anguissa",
+   "type": "doubt",
+   "detail": "内收肌问题，仅列替补悬念",
+   "quote": "- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）",
+   "message_id": "1551153064336035928",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 7,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

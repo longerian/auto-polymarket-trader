@@ -1,0 +1,22 @@
+{
+ "market_id": "3986276",
+ "match": "Atalanta BC vs Cagliari Calcio",
+ "kickoff": "2026-09-12T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1545837858131021955",
+   "timestamp": "2026-09-05T16:47:45.657Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 00:45（北京时间）\n\n**认领候选**：m020 — AS Roma vs Atalanta BC（Serie A 第3轮，开球 2026-09-06 02:45 北京时间，Olimpico）\n**run_id**：t2-56e13d5c843fadfa0a720cb9（claim_count 1）\n\n**最终决策**：❌ 终态 **no_trade**（T-2 复核后 finalize 否决，候选对本 workflow 终结，无订单提交）\n\n**T-2 复核要点**（意/英双语 source ladder，赛日实时刷新）：\n- **伤停**：双方均无停赛；Atalanta 缺 Hien（大腿伤，约 10 月复出）、Sulemana（膝伤，约 10 月复出），Kristensen（踝伤）存疑（DAZN 伤停汇总 + Di Marzio / Sky）\n- **首发刷新**：Roma 3-4-2-1，Dybala 伤愈进入首发，Malen 前 2 轮 5 球；Ndicka 首发/替补存在源间分歧（Sky 列 Ghilardi 首发 vs TuttoASRoma 赛日 14:28 表列 Ndicka 首发），记入 limitations\n- **状态/H2H**：Roma 两轮 8 进球 0 失球但 H2H 近 4 次交锋 0 胜 1 平 3 负被 Atalanta 压制，客队近 6 场 5 次零封——反向证据充分，不足以支撑高置信方向性下注\n- **天气/行程**：Olimpico 晚间 24-28°C、降水 0.2mm、微风（yr.no），无实质影响；双方均无欧战远征，休息对称\n- **missing-signals 必查项**：登记表无 Serie A 场景命中条目，无强制注入项\n\n研究 ranking：home > away > draw（medium confidence，与市场 aligned），但系统 T-2 复核判定不满足下注门槛 →"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548374476436279297",
+   "timestamp": "2026-09-12T16:47:22.589Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 00:47（北京时间）\n\n**认领候选**：m022 — Atalanta BC vs Cagliari Calcio（Serie A，开赛 09-13 02:45，market 3986276）\n\n**T-2 复核要点**\n- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补\n- 首发（Sky Sport probabile）：Atalanta 4-3-3，Kessié 有望首发；临场官宣未出（赛前1小时才公开）\n- 基本面：Atalanta 主场2连胜、主场对 Cagliari 历史胜率 58%；Cagliari 两连胜但3轮仅进2球；上次交锋 Cagliari 3-2 爆冷取胜（历史苦主 + 主队刚战罗马+欧战连轴疲劳 → 平局风险）\n- 结论：home > draw > away，medium 置信，与市场（0.56/0.25/0.17）一致；missing-signals 登记表无同联赛命中，轮换/伤停项已按契约重新刷新\n\n**最终决策**：研究通过，preflight approve_trade（BUY home @ 0.57，13.07 股，max loss 7.61，execution_mode=auto，ready=true）\n\n**纸盘/真实订单**：❌ 无订单 —— daily-auto-execute 返回 blocker：`claim ownership lost before auto execution`（认领所有权在执行前丢失），按 session_action=stop 契约立即终止本次 session，未做任何远程写。建议人工核查 claim/lease 状态后补处理（开赛前窗口仍约 2 小时）。"
+  }
+ ],
+ "status": "hit"
+}

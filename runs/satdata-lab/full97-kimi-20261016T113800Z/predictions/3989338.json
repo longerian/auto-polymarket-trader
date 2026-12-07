@@ -1,0 +1,12 @@
+{
+ "market_id": "3989338",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.17,
+  "draw": 0.23,
+  "away": 0.6
+ },
+ "confidence": "medium",
+ "evidence": "Elo -196；Arsenal 近10 W8、开季三连胜丢1球；Sunderland 中游稳定但上限有限；H2H 上次客场3-0胜桑德兰。",
+ "veto_reasons": []
+}

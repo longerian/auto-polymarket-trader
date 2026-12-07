@@ -1,0 +1,27 @@
+{
+ "market_id": "4312322",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.23,
+  "draw": 0.26,
+  "away": 0.51
+ },
+ "confidence": "medium",
+ "evidence": "Elo and table position favor Napoli, with the away side roughly 135 points stronger even before accounting for home advantage. Fiorentina have been leaky defensively and have lost four of the last five head-to-heads, while Napoli\u2019s form is mixed but stronger overall. Fiorentina\u2019s high shot volume at home gives them a chance, so the draw and home win retain meaningful probability.\n\n{\"home\": 0.23, \"draw\": 0.26, \"away\": 0.51}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1615,
+  "completion_tokens": 3362,
+  "total_tokens": 4977,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3254
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1615
+ },
+ "elapsed_s": 21.4
+}

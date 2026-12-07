@@ -1,0 +1,66 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-19T18:45:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Serie A 2026-27 (season 2026-27)
+Kickoff: 2026-09-20T18:45:00+00:00
+Home team: Milan  |  Away team: Lecce
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Milan: 1587.8
+Lecce: 1446.7
+(Elo difference home-away: +141.1; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Milan: rank 6, 4P 2W 2D 0L, GF 7 GA 4 GD +3, 8 pts
+  Lecce: rank 12, 4P 2W 0D 2L, GF 5 GA 7 GD -2, 6 pts
+Neighbouring table rows:
+   4. Como             4P 3W 1D 0L 9:4 GD+5 10pts
+   5. Lazio            4P 3W 1D 0L 6:3 GD+3 10pts
+   6. Milan            4P 2W 2D 0L 7:4 GD+3 8pts
+   7. Frosinone        4P 2W 1D 1L 7:4 GD+3 7pts
+   8. Juventus         4P 2W 1D 1L 6:4 GD+2 7pts
+
+=== RECENT FORM — last 10 completed matches, Milan (newest first) ===
+  - 2026-09-12 [ita.1] vs Lazio (A): 2-2 (D, shots 16-8 (SOT 7-6))
+  - 2026-09-06 [ita.1] vs Juventus (A): 1-1 (D, shots 3-14 (SOT 1-5))
+  - 2026-08-28 [ita.1] vs Venezia (H): 2-0 (H, shots 16-9 (SOT 5-2))
+  - 2026-08-23 [ita.1] vs Torino (A): 2-1 (H, shots 19-8 (SOT 4-1))
+  - 2026-05-24 [ita.1] vs Cagliari (H): 1-2 (A, shots 16-25 (SOT 3-10))
+  - 2026-05-17 [ita.1] vs Genoa (A): 2-1 (H, shots 8-11 (SOT 6-2))
+  - 2026-05-10 [ita.1] vs Atalanta (H): 2-3 (A, shots 20-9 (SOT 9-5))
+  - 2026-05-03 [ita.1] vs Sassuolo (A): 0-2 (A, shots 7-13 (SOT 1-4))
+  - 2026-04-26 [ita.1] vs Juventus (H): 0-0 (D, shots 8-10 (SOT 1-5))
+  - 2026-04-19 [ita.1] vs Verona (A): 1-0 (H, shots 6-13 (SOT 3-2))
+
+=== RECENT FORM — last 10 completed matches, Lecce (newest first) ===
+  - 2026-09-13 [ita.1] vs Monza (H): 3-2 (H, shots 7-19 (SOT 3-11))
+  - 2026-09-07 [ita.1] vs Cagliari (A): 0-1 (A, shots 10-20 (SOT 3-9))
+  - 2026-08-31 [ita.1] vs Roma (H): 0-4 (A, shots 7-15 (SOT 3-8))
+  - 2026-08-23 [ita.1] vs Venezia (A): 2-0 (H, shots 12-19 (SOT 5-7))
+  - 2026-05-24 [ita.1] vs Genoa (H): 1-0 (H, shots 9-8 (SOT 4-1))
+  - 2026-05-17 [ita.1] vs Sassuolo (A): 3-2 (H, shots 11-15 (SOT 6-6))
+  - 2026-05-09 [ita.1] vs Juventus (H): 0-1 (A, shots 8-15 (SOT 3-6))
+  - 2026-05-01 [ita.1] vs Pisa (A): 2-1 (H, shots 7-17 (SOT 4-7))
+  - 2026-04-25 [ita.1] vs Verona (A): 0-0 (D, shots 12-6 (SOT 2-3))
+  - 2026-04-20 [ita.1] vs Fiorentina (H): 1-1 (D, shots 14-5 (SOT 4-3))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-01-18 [ita.1] Milan 1-0 Lecce
+  - 2025-08-29 [ita.1] Lecce 0-2 Milan
+  - 2025-03-08 [ita.1] Lecce 2-3 Milan
+  - 2024-09-27 [ita.1] Milan 3-0 Lecce
+  - 2024-04-06 [ita.1] Milan 3-0 Lecce
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

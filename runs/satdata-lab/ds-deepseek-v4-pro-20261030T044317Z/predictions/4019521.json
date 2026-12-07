@@ -1,0 +1,27 @@
+{
+ "market_id": "4019521",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.52,
+  "draw": 0.25,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "Bilbao have the Elo edge (+71 including home advantage), a better table position, and home H2H wins in two of the last three meetings. Elche have been poor defensively (12 conceded in 4 games), but their shot numbers suggest they can still threaten, so the away/draw cases remain meaningful. Overall, a moderate home-favourite distribution is reasonable.\n\n{\"home\": 0.52, \"draw\": 0.25, \"away\": 0.23}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1671,
+  "completion_tokens": 7422,
+  "total_tokens": 9093,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7319
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1671
+ },
+ "elapsed_s": 89.9
+}

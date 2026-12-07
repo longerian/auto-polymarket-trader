@@ -1,0 +1,12 @@
+{
+ "market_id": "5713187",
+ "match": "AC Milan vs Bologna",
+ "messages": [
+  {
+   "id": "77c124ef-bf57-435b-b3fc-fb234e996dee",
+   "timestamp": "2026-10-28T17:02:28.502Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-29 01:00（北京时间）\n\n**认领候选**：m001 — AC Milan vs Bologna（Serie A 第 9 轮，开球 10-29 01:30 北京时间，market 5713187，run t2-e21bb4a9…，claim_count 2）\n\n**最终决策**：❌ no_trade（终态，T-2 复核后未达自动交易门槛，无纸盘订单）\n\n**T-2 复核要点**：\n- **首发已官方确认**（Sky Sport，开赛前约 1 小时）：米兰 4-4-1-1，Amorim 伤停潮下轮换（Cissè 替 Pulisic、Ramos 带伤首发、Estupiñán 左路）；博洛尼亚两处轮换（Alhassane、Mbangula）\n- **伤停**：米兰缺 Rabiot（4球3助攻队内最佳）/Loftus-Cheek/Gila/Moreira/Saelemaekers/Chukwueze；博洛尼亚缺 Orsolini/Holm/Piccoli（与 Pianeta Milan 交叉一致）\n- **必查项刷新**（missing-signals 契约）：Serie A 登记的 H2H 核实、当季积分/form、平局密集 profile、轮换动机全部用赛前公开证据重新覆盖——米兰 8 轮不败 18 分 vs 博洛尼亚 13 位 8 分，近 2 次 H2H 米兰零封，但米兰本季 3 平 + 周中欧战 0-3 后疲劳，故 ranking home>draw>away 仅 medium 置信，未给 high\n- **天气**：米兰 17°C 无雨微风，无实质影响\n- 检索链路说明：Tavily 配额耗尽（432）、web_search 降级 SearXNG 中文无结果，已按降级技能直连本地 SearXNG 意语检索完成 source ladder（Sky Sport / Fantacalcio / SitiScommesse / Goal.com / Calciomercato + wttr.in）\n\n候选已终态，本 session 按 session_action=stop 结束。"
+  }
+ ]
+}

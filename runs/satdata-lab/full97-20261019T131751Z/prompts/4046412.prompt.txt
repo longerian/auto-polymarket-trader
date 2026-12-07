@@ -1,0 +1,65 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-13T16:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Serie A 2026-27 (season 2026-27)
+Kickoff: 2026-09-14T16:30:00+00:00
+Home team: Como  |  Away team: Parma
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Como: 1649.0
+Parma: 1441.2
+(Elo difference home-away: +207.8; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Como: rank 6, 3P 2W 1D 0L, GF 7 GA 3 GD +4, 7 pts
+  Parma: rank 17, 3P 0W 1D 2L, GF 1 GA 4 GD -3, 1 pts
+Neighbouring table rows:
+   4. Cagliari         4P 3W 0D 1L 4:2 GD+2 9pts
+   5. Milan            4P 2W 2D 0L 7:4 GD+3 8pts
+   6. Como             3P 2W 1D 0L 7:3 GD+4 7pts
+   7. Frosinone        4P 2W 1D 1L 7:4 GD+3 7pts
+   8. Juventus         3P 2W 1D 0L 4:1 GD+3 7pts
+
+=== RECENT FORM — last 10 completed matches, Como (newest first) ===
+  - 2026-09-04 [ita.1] vs Genoa (A): 4-1 (H, shots 20-11 (SOT 9-2))
+  - 2026-08-30 [ita.1] vs Napoli (A): 2-1 (H, shots 21-13 (SOT 6-2))
+  - 2026-08-22 [ita.1] vs Udinese (A): 1-1 (D, shots 20-17 (SOT 6-3))
+  - 2026-05-24 [ita.1] vs Cremonese (A): 4-1 (H, shots 15-6 (SOT 6-1))
+  - 2026-05-17 [ita.1] vs Parma (H): 1-0 (H, shots 23-2 (SOT 7-2))
+  - 2026-05-10 [ita.1] vs Verona (A): 1-0 (H, shots 11-11 (SOT 4-3))
+  - 2026-05-02 [ita.1] vs Napoli (H): 0-0 (D, shots 16-8 (SOT 5-1))
+  - 2026-04-26 [ita.1] vs Genoa (A): 2-0 (H, shots 8-9 (SOT 2-1))
+  - 2026-04-17 [ita.1] vs Sassuolo (A): 1-2 (A, shots 12-11 (SOT 3-4))
+  - 2026-04-12 [ita.1] vs Inter (H): 3-4 (A, shots 24-7 (SOT 8-5))
+
+=== RECENT FORM — last 10 completed matches, Parma (newest first) ===
+  - 2026-09-06 [ita.1] vs Monza (H): 1-1 (D, shots 7-16 (SOT 3-5))
+  - 2026-08-29 [ita.1] vs Juventus (A): 0-2 (A, shots 4-21 (SOT 3-6))
+  - 2026-08-22 [ita.1] vs Cagliari (H): 0-1 (A, shots 13-14 (SOT 2-5))
+  - 2026-05-24 [ita.1] vs Sassuolo (H): 1-0 (H, shots 16-6 (SOT 3-1))
+  - 2026-05-17 [ita.1] vs Como (A): 0-1 (A, shots 2-23 (SOT 2-7))
+  - 2026-05-10 [ita.1] vs Roma (H): 2-3 (A, shots 11-15 (SOT 3-7))
+  - 2026-05-03 [ita.1] vs Inter (A): 0-2 (A, shots 4-12 (SOT 0-5))
+  - 2026-04-25 [ita.1] vs Pisa (H): 1-0 (H, shots 15-12 (SOT 5-3))
+  - 2026-04-18 [ita.1] vs Udinese (A): 1-0 (H, shots 10-16 (SOT 1-3))
+  - 2026-04-12 [ita.1] vs Napoli (H): 1-1 (D, shots 3-20 (SOT 2-6))
+
+=== HEAD-TO-HEAD, most recent 4 meetings ===
+  - 2026-05-17 [ita.1] Como 1-0 Parma
+  - 2025-10-25 [ita.1] Parma 0-0 Como
+  - 2025-05-03 [ita.1] Parma 0-1 Como
+  - 2024-10-19 [ita.1] Como 1-1 Parma
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

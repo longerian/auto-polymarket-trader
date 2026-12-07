@@ -1,0 +1,18 @@
+{
+ "market_id": "5713285",
+ "match": null,
+ "messages": [
+  {
+   "id": "35dec1e8-8819-4307-b698-22e9f38abdc6",
+   "timestamp": "2026-10-28T17:45:40.426Z",
+   "pit_class": "t2",
+   "content": "T-2 producer 在候选 m004 上持续失败，无法进入 T-2 阶梯，本次 session 按契约终止。\n\n# ⏱️ T-2 Dispatcher | 2026-10-29 01:45（北京时间）\n\n**认领候选**：m004 — AC Monza vs. SSC Napoli（Serie A，market 5713285，workflow wf-20261027T000509Z-c99bea991d99，run_id t2-23f52de6bc86117a1ec69415）\n\n**最终决策**：❌ Blocker（未下达任何订单，全程只读，无远程写）\n\n**过程**：\n1. t2-dispatch 认领成功，daily-run 返回 `required_action == research_t24`（T-24 研究缺失，m004 的 research JSON 不存在）\n2. 按契约走 k3-dispatch 单候选 producer，连续 3 次全部 `status: failed_provider`：\n   - 请求模型 `kimi/kimi-for-coding`，returncode 1，fallback_layer=none，fallback_reason=provider\n   - envelope 已生成到 staging（schema 正常），失败发生在 specialist 会话 spawn/provider 层，非 schema 或预算问题\n3. 按 prompt 契约「producer 失败则留候选 pending、不伪造研究成功」，m004 保持 pending，交给下一次调度重试\n\n**诊断建议**：kimi/kimi-for-coding provider 通道当前不可用（本 tick 内 3 次确定性失败）。请人工检查该 provider 的 API key/配额/连通性，或为 t24_research 配置 fallback 层。同 workflow 的另一个候选 m005（market 5713236）也将受同一 provider 问题影响。\n\n**纸盘订单号**：无（未到达 approve_trade）"
+  },
+  {
+   "id": "ffe964a9-cf8c-4cf4-9836-287e0d796f0d",
+   "timestamp": "2026-10-28T19:00:35.924Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-29 03:00（北京时间）\n\n**认领候选**：m004 — AC Monza vs. SSC Napoli（Serie A，市场 5713285，开赛 10-29 03:45 北京时间）\n\n**最终决策**：⛔ blocker，无交易\n\n**诊断**：\n- 该候选 T-24 研究缺失（T-24 追补分支，Issue #54 R3）\n- 规定路径 k3-dispatch 连续失败：`status: failed_provider`（kimi/kimi-for-coding，fallback_layer: none）\n- staging 区已累积 12+ 次 m004 失败 envelope，均为 provider 层故障，非 schema 校验问题\n- 按契约未伪造研究成功、未执行任何远程写；候选保持 pending，等下次 occurrence 重试\n\n**影响**：距开赛约 45 分钟，本候选本轮 T-2 阶梯无法完成。m004 的 provider 故障建议人工检查 kimi 路由健康度。"
+  }
+ ]
+}

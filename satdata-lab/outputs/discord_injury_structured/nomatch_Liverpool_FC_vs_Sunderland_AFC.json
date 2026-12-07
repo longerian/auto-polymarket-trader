@@ -1,0 +1,126 @@
+{
+ "market_id": "nomatch_Liverpool_FC_vs_Sunderland_AFC",
+ "match": "Liverpool FC vs Sunderland AFC",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Le Fee",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Xhaka",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Brobbey",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Ballard",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Mundle",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Meunier",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Liverpool FC",
+   "player": "Gravenberch",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Liverpool FC",
+   "player": "Gakpo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Liverpool FC",
+   "player": "Ekitike",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Liverpool FC",
+   "player": "Leoni",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Liverpool FC",
+   "player": "Bradley",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Liverpool FC",
+   "player": "Jaros",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停/停赛：Sunderland 缺 Le Fee（膝）、Xhaka、Brobbey、Ballard、Mundle，Diarra/Alderete 存疑，Meunier 红牌停赛——主力骨架近乎掏空；Liverpool 仅长期伤员（Gravenberch/Gakpo/Ekitike/Leoni/Bradley/Jaros），德比无新增伤情",
+   "message_id": "call_9690dd8e28c347769d72a6f8:0",
+   "pit_class": "t2"
+  }
+ ]
+}

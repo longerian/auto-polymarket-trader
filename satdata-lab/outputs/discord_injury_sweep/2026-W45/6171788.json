@@ -1,0 +1,13 @@
+{
+ "market_id": "6171788",
+ "match": "Fulham FC vs Newcastle United FC",
+ "kickoff_bj": "2026-11-07T15:00:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794056401895:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T13:05:40.418Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 21:00（北京时间）\n\n**认领候选**：m010 — Fulham FC vs Newcastle United FC（EPL，市场 6171788，开赛 23:00）\n\n**最终决策**：approve_trade 到达精确快照后执行 daily-auto-execute，但**提交失败**，session_action=stop，本次 tick 结束，无订单产生（远程零副作用）。\n\n**T-2 复核要点**（medium 置信，home > draw > away，与市场 0.47/0.27/0.27 对齐）：\n- 纽卡官方伤情：Joelinton 伤缺、Ramsey 停赛、Livramento/Jaouen 缺席、MFP/Miley 成疑（BBC 发布会实录 + Sports Mole，缺 4 + 2 疑）\n- 富勒姆近 6 轮仅 1 负、近 6 轮仅失 3 球，H2H 近 4 次交锋 3 胜\n- 反面：纽卡近 4 场客场胜利全在伦敦；富勒姆进球联赛第三少，平局风险高\n- missing-signals EPL 必查项（近况淹没/欧战夹击/教练 H2H）已逐项刷新；本周两队均无欧战负荷\n\n**执行失败诊断**（需人工关注）：\n1. 第一次 daily-auto-execute：`PreSubmissionFailure` — approval claim 在提交前失败（代码注释证明该边界远程副作用为 0），属 DB/网络类瞬时错误\n2. 重试一次：被拒绝，原因 **\"automatic preflight is stale\"** — 第一次失败后 prepared 快照已过时，durable gates 正确拦截；session_action=stop，按契约不再重试、不再调 t2-dispatch\n\n**纸盘订单号**：无（未提交任何真实订单）\n\n**建议**：候选 m010 状态为 rejected/auto_execute_not_clean，开赛前（23:00）如需交易需人工复核 preflight 时效问题；首次 PreSubmissionFailure 的根因（claim 阶段 DB/网络错误）值得排查是否为 #127 P0-1 已知类的再现。"
+  }
+ ]
+}

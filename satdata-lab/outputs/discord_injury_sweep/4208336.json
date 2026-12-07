@@ -1,0 +1,46 @@
+{
+ "market_id": "4208336",
+ "match": "Málaga CF vs Villarreal CF",
+ "kickoff": "2026-09-17T19:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1549102751177375797",
+   "timestamp": "2026-09-14T17:01:16.818Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 01:00（北京时间）\n\n**认领候选**：m005 — Villarreal CF vs Real Betis（西甲 J5，开赛 09-15 03:00 北京时间，market 4053133）\n\n**最终决策**：终态 **no_trade**（策略门控裁决，未下单）\n\n**T-2 复核要点**：\n- 伤停刷新：Villarreal 后防 Romero/Foyth 肌肉伤未随队合练存疑；Betis 仅 Ruibal 确认缺阵，Abde 退烧回归、Llorente 戴面具复出，无停赛\n- 近况：Betis 联赛 9 分（含 1-0 胜皇马）+ 欧冠客胜里尔；Villarreal 联赛未尝胜绩（2 平 2 负）+ 主场连败 Dortmund/Depor\n- 研究排序 away > home > draw（中等置信），但**市场定价明显偏向主胜（~48% vs 客胜 ~26%）**，与公开证据严重冲突 → market_consistency=conflicted，不给高置信，被门控否决为 no_trade\n- missing-signals 登记表无同联赛命中项；官方首发开赛前 ~60 分钟才公布，已在 limitations 注明\n\n**纸盘订单号**：无（no_trade）"
+  },
+  {
+   "id": "1548702781697957999",
+   "timestamp": "2026-09-13T14:31:56.663Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 22:30（北京时间）\n\n**认领候选**：m011 — Getafe CF vs RC Deportivo A Coruña（LaLiga 第5轮，开球 09-14 00:30 北京时间）\n\n**最终决策**：终态 **no_trade**（无下单，无远程写）\n\n**T-2 复核要点**：\n- 必查项刷新：missing-signals 登记表无 LaLiga 同场景未查项；轮换/伤停/首发类信号已按 T-2 契约重新检索（官方发布会 + 独立数据源交叉验证）\n- Getafe 减员严重：Zaid Romero 停赛，Juanmi、Abqar、Uche、Femenía 伤缺，Francho 存疑（Sports Mole / WhoScored / 官方发布会交叉确认）\n- Deportivo 状态火热：第5名、联赛四轮不败、连客胜 Villarreal 3-2，伤情基本干净\n- H2H 历史强烈倾向 Getafe（近7次5胜，上次交手 3-0），Coliseum 主场 + Bordalás 定位球风格构成对冲\n- 排序 home > draw > away 与市场对齐（~35/33/31），但伤停差与客队状态压制信心至 medium，未达交易门槛 → no_trade\n\nsession_action=stop，本 session 结束；下一个 15 分钟 tick 处理后续到期候选。"
+  },
+  {
+   "id": "1548299269696389174",
+   "timestamp": "2026-09-12T11:48:31.905Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 19:46（北京时间）\n\n**认领候选**：m003 — BV Borussia 09 Dortmund vs SC Paderborn 07（bun，开球 21:30）\n**run_id**: t2-c10e054cead44cb9cb1ae88b\n\n**最终决策**：✅ approve_trade → daily-auto-execute → **eligible**（PAPER 模式）\n- 策略：football_1x2_bounded_loss conservative（BUY home @ 0.77，target 9.77 股，max loss 7.61）\n- 纸盘订单号：`paper-daily-20260911T000548Z-m003-t2-e29b586dfae6-1_1_1-conservative-1789213697`\n\n**T-2 复核要点**：\n- 伤停刷新（bvb.de 官方 + Bulinus/WhoScored/OneFootball 多源）：Schlotterbeck（踝）、Bensebaini（肋）伤愈回归，Kovač 确认可用；Can/Konstantelias（ACL）、Mané/Lerma（肌肉）、Inácio（停赛末场）缺阵；Karetsas 周四官方确认继续缺阵\n- 状态：BVB 各赛事四连胜，Guirassy 周中欧冠对 Villarreal 梅开二度；Paderborn 升班马两轮不胜，近 6 场德甲 5 场半全场皆负\n- 风险（medium 而非 high 的原因）：欧冠后仅 3 天半休整 + 伤停长名单压缩轮换深度，存在平局路径\n- missing-signals 登记表已读：无 Bundesliga/同场景命中条目，无需注入额外必查项\n- 排序 home > draw > away，与市场 0.76/0.77 aligned\n\n**状态**：terminal_completed（session_action=stop），本次 session 结束，不再继续认领"
+  },
+  {
+   "id": "1547578757689249926",
+   "timestamp": "2026-09-10T12:05:28.456Z",
+   "pit_class": "t24",
+   "content": "- 研究倾向：客胜阿拉维斯 0.42 / 平 0.30 / 主胜 0.28，confidence medium\n  - 关键信息：阿拉维斯联赛第 2（开季小样本）且近期状态强；桑坦德主场有竞争力（3-2 胜 Elche、2-2 平 Villarreal）；8/7 友谊赛 1-1；双方均有伤停（Racing 门将 Eriksson 缺阵；Alavés Garces/Rodríguez 缺阵）\n  - ⚠️ top 0.42 < 西甲 0.45 门槛，若 T-2 无新信息大概率 NO_TRADE\n  - T-2 指令：9/12 18:00（北京）SQLite 已排程，dispatcher 自动认领\n\n### 🚫 NO TRADE 比赛\n本批无（无 veto 落地，m001 待 T-2 终判）\n\n### 📦 scan_batch 进度\n- completed=1 / remaining=0 / batch_done=1/1，research_complete ✅\n- 下一批预告：无未完成候选；下一次扫描槽位 9/11 08:00\n\n### 🎚️ 当前策略参数\n- 全局：min_top_prob 0.42 / min_gap 0.10 / strong 0.55+0.15 / 仓位 0.008 / 日上限 3 单\n- 联赛覆盖：西甲 0.45｜意甲/法甲/欧联杯 0.40｜巴甲/K联赛/MLS/墨西哥/欧冠 0.45\n\nK3 delegation: research 1/1 valid, 0 pending"
+  },
+  {
+   "id": "1546928703387471955",
+   "timestamp": "2026-09-08T17:02:23.433Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-09 01:09（北京时间）\n\n**认领候选**：m003 — Dortmund vs Villarreal（UCL，开赛 03:00 北京时间），run_id `t2-36561b7b0f3f0bbe7020d3de`\n\n**最终决策**：❌ blocker（investigate / terminal_failed），未下单\n\n**T-2 复核要点**：\n- 完成 T-2 研究 source ladder 并写入 `research/m003.json`：主队三连胜 vs 客队联赛四轮不胜，rank home>draw>away，与市场（~1.8/4.0/4.2）一致；Dortmund 后防缺员严重（Schlotterbeck/Bensebaini 停赛/Mané 伤疑），Villarreal 缺 Foyth（Romero 出场存冲突报道、门将轮换 Gulácsi），置信度 medium\n- missing-signals 登记表已读：无 UCL 同场景命中\n- 复核重跑 daily-run 时在 preflight_ready 阶段出现 `ConnectError: operation failed`（远程数据连接失败），durable 行置 blocked，session_action=stop，本 session 按契约终止，留给下一个 15 分钟 tick 重试\n\n**⚠️ missed 告警**：run_id `t2-e0b82288bf2b3fb543187234`（t2_recheck_missing，已被 reconcile 标记 missed）——请人工补查该次 T-2 复核为何未按时完成\n\n纸盘订单号：无"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1550208825259327541",
+   "timestamp": "2026-09-17T18:16:25.429Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-18 02:15（北京时间）\n\n**认领候选**：m011 — Málaga CF vs Villarreal CF（LaLiga J6，开球 09-18 03:30 北京时间 / 19:30Z，market 4208336）\n\n**最终决策**：✅ approve_trade → 纸盘提交成功\n- 方向：BUY away（Villarreal 胜）@ 限价 0.48\n- 策略：football_1x2_bounded_loss v1.1.1（conservative），target 7.73 股，max loss 3.81 USDC（≤0.5% 风险预算）\n- 纸盘订单号：`paper-daily-20260916T000325Z-m011-t2-70d25e95a1c2-1_1_1-conservative-1789668971`\n\n**T-2 复核要点**：\n- 伤停刷新（T-2 ladder 重新检索）：Málaga 8+ 人缺阵（Lobete/Murillo/Ochoa/Diarra/Cajuste/Aznou 等，Calero 肋骨存疑），主场 5 轮不胜仅 1 球；Villarreal 仅 Foyth 缺阵，Romero 已复出，周一 1-2 负贝蒂斯后无新增伤停\n- 排序 away > draw > home，置信度 low（两队均不胜、市场接近五五开，客队仅小幅 favorite @2.05），market_consistency aligned\n- missing-signals 登记表核对：无 LaLiga 场景的未查类条目，无需注入额外必查项\n- 无 missed / blocker；候选终态 stop，本 session 结束，兄弟候选归下一个 15 分钟 tick"
+  }
+ ],
+ "status": "hit"
+}

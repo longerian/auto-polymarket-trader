@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_CA_Osasuna_vs_Elche_CF",
+ "match": "CA Osasuna vs Elche CF",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:b689917b-1667-41b1-a21a-8e18645d6db9:message-tool:o8ss5eJZCC3XjiLziJvnxdK0:call_58a82fa9dc8140dda48f339c:0",
+   "timestamp": "2026-12-06T11:02:54.341Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 19:04（北京时间）\n\n**认领候选**：m001 — CA Osasuna vs Elche CF（LaLiga J15，开球 21:00 北京时间）\n**最终决策**：approve_trade → daily-auto-execute 通过全部 gates，纸盘成交 ✅\n\n**T-2 复核要点**（missing-signals 必查项已刷新：伤停/停赛/首发/天气）：\n- Osasuna 赛前官宣 bajas：Moi Gómez（肌肉不适，Arrasate 发布会确认）、Bretones、Yeboah、Aitor Fernández 伤缺；Catena 回归——均为非核心减员\n- Elche 倒数第二，上轮主场 2-3 负；Buonanotte 停赛，Rubén Sánchez/Boayar/Yago Santiago 伤缺\n- 两队 XI 均未官方公布（T-2 早于官宣），多家西班牙媒体 probable XI 基本一致\n- 反面证据：Arrasate 自己称 Elche「客场表现最好的球队之一」，客胜赔率 ~30%；故 confidence=medium\n- 排序 [home, draw, away]，与市场一致（主胜 44% / 平 25.5% / 客 30.5%）\n\n**纸盘订单号**：paper-daily-20261205T124527Z-m001-t2-457eb23c186a-1_1_1-conservative-1796554945（BUY home @0.51，size 5.82，max loss $3.04，status PAPER）\n\nsession_action=stop（终态完成），本次 tick 结束。"
+  }
+ ]
+}

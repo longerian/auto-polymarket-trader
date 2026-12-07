@@ -1,0 +1,28 @@
+{
+ "market_id": "3829936",
+ "match": "Eintracht Frankfurt vs FC Augsburg",
+ "kickoff": "2026-09-06T15:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543614989728743434",
+   "timestamp": "2026-08-30T13:34:52.531Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 21:44（北京时间）\n\n**认领候选**：m003 — FC Augsburg vs FC Schalke 04（德甲第1轮，开球 23:30 北京时间，WWK Arena）\n\n**最终决策**：approve_trade → daily-auto-execute ✅ eligible（纸盘）\n- 策略：BUY home YES @ 0.44，8.40 股，max loss $3.80（保守模式，20% 风险预算封顶）\n- 纸盘订单号：`paper-daily-20260829T000519Z-m003-t2-48983b555d37-1_1_1-conservative-1788096863`\n\n**T-2 复核要点**（missing-signals 登记表无德甲/升班马场景命中项）：\n- 伤停刷新：奥堡缺 Mounié（膝）、Claude-Maurice、Sima Suso、Breithaupt；沙尔克缺 Dina Ebimbe（肌肉）、Lasme，Karaman（髋）存疑\n- 首发未官方公布（~T-2h），采用 bulinews/sportsgambler 预测阵容\n- 排序 home > away > draw，与市场（0.44/0.30/0.28）及博彩（2.15/3.20/3.50）一致；中等置信\n- 反面案例已记录：奥堡缺阵名单实际更长 + 沙尔克 H2H 历史占优（25 战 11 胜）→ 限制在高置信以下\n\n无 missed。tick 结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1546151668003905558",
+   "timestamp": "2026-09-06T13:34:43.761Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 21:33（北京时间）\n\n**认领候选**：m008 — Eintracht Frankfurt vs FC Augsburg（德甲，开球 23:30 北京时间，market 3829936）\n\n**最终结果**：❌ Blocker — 公共数据检索通道不可用\n\n**诊断**：\n- 本 session 认领成功（run_id `t2-f6d19a69db8cc6393041a0bd`，claim_count 1），daily-run 返回 `required_action=research_t2`\n- T-2 source ladder 无法启动：web_search / tavily_search 全部返回 `fetch failed`，web_fetch 被网络层拦截（多次重试均失败），无法获取任何伤停/首发/天气证据\n- 按 fail-closed 契约不做无证据决策、不伪造研究文件\n\n**状态与后续**：\n- 候选保持 durable running，租约 60 分钟后由下一个 15 分钟 tick 有界接管（最多 3 次 claim）\n- 距开球尚有约 2 小时，后续 tick 若网络恢复仍可完成 T-2 阶梯；若持续失败将按契约 fail-closed 为 missed\n- 建议人工留意 gateway 网络出口状态"
+  },
+  {
+   "id": "1546151668003905558",
+   "timestamp": "2026-09-06T13:34:43.761Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 21:33（北京时间）\n\n**认领候选**：m008 — Eintracht Frankfurt vs FC Augsburg（德甲，开球 23:30 北京时间，market 3829936）\n\n**最终结果**：❌ Blocker — 公共数据检索通道不可用\n\n**诊断**：\n- 本 session 认领成功（run_id `t2-f6d19a69db8cc6393041a0bd`，claim_count 1），daily-run 返回 `required_action=research_t2`\n- T-2 source ladder 无法启动：web_search / tavily_search 全部返回 `fetch failed`，web_fetch 被网络层拦截（多次重试均失败），无法获取任何伤停/首发/天气证据\n- 按 fail-closed 契约不做无证据决策、不伪造研究文件\n\n**状态与后续**：\n- 候选保持 durable running，租约 60 分钟后由下一个 15 分钟 tick 有界接管（最多 3 次 claim）\n- 距开球尚有约 2 小时，后续 tick 若网络恢复仍可完成 T-2 阶梯；若持续失败将按契约 fail-closed 为 missed\n- 建议人工留意 gateway 网络出口状态"
+  }
+ ],
+ "status": "hit"
+}

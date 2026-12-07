@@ -1,0 +1,27 @@
+{
+ "market_id": "3989338",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.14,
+  "draw": 0.23,
+  "away": 0.63
+ },
+ "confidence": "medium",
+ "evidence": "Arsenal\u2019s Elo advantage (~196 points) and perfect 3-win start outweigh Sunderland\u2019s home edge. Sunderland have been competitive at home, but Arsenal\u2019s defensive record and recent away form point to a clear away-win lean, with draw the secondary outcome.\n\n{\"home\": 0.14, \"draw\": 0.23, \"away\": 0.63}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1531,
+  "completion_tokens": 887,
+  "total_tokens": 2418,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 805
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1531
+ },
+ "elapsed_s": 6.4
+}

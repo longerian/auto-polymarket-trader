@@ -1,0 +1,28 @@
+{
+ "market_id": "4016607",
+ "match": "Lille OSC vs ES Troyes AC",
+ "kickoff": "2026-09-13T13:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1546135039144894566",
+   "timestamp": "2026-09-06T12:28:39.132Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 20:31（北京时间）\n\n**认领候选**：m002 — ES Troyes AC vs RC Strasbourg Alsace（Ligue 1 第3轮，开球 21:00 北京时间，market 3829880，run_id t2-3f8dbf2cfd7d2e26d6ba2e66）\n\n**最终决策**：❌ 终态 no_trade（T-2 复核 finalize 后判定不交易，候选终结，无纸盘订单）\n\n**T-2 复核要点**：\n- 伤停刷新：Troyes 缺 Boura（髋伤）/Titi（大腿淤伤）；Strasbourg 缺 Panichelli，Doukouré/Godo/Oyedele 存疑（WhoScored/Yahoo/Sports Mole 交叉一致）\n- 预计首发与上轮实际首发一致，无临场轮换信号；missing-signals 登记表无 fl1 场景命中条目\n- 近况：Troyes 升班马开局不败（2轮4分仅失1球）；Strasbourg 上轮 2-1 胜 Lens 但客场曾 2-5 负马赛\n- 结论：客队略优但平局风险高（上次交锋 1-1、Sports Mole 预测 1-1），低置信 → 不满足交易门槛\n\n**订单**：无（read-only 全程，未触碰任何真实订单）"
+  },
+  {
+   "id": "1543301011853152317",
+   "timestamp": "2026-08-29T16:47:14.372Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 00:45（北京时间）\n\n**认领候选**：m024 — FC Lorient vs ES Troyes AC（法甲 J2，开球 08-30 02:45 北京时间）\n\n**最终决策**：approve_trade → 纸盘提交成功 ✅\n- 策略：保守模式 BUY home（Lorient）@ 0.52 × 7.14 股，max loss $3.80\n- 纸盘订单号：`paper-daily-20260828T144244Z-m024-t2-d1478d225e9c-1_1_1-conservative-1788022006`\n- 排名：home > draw > away，置信度 medium，与市场（0.51/0.27/0.21）一致\n\n**T-2 复核要点**：\n- Lorient 近乎满员、主力框架连续（本地源 Ouest-France compo）；Troyes 四人缺阵（Boura/Fatah/Gomis/Titi）+ 夏窗失血（Bentayeb/Chavalerin 离队）\n- 反面证据已纳入：Lorient 近 13 次主场对升班马仅 2 胜、J1 仅 1 射正、交手低比分倾向 → 压制置信度至 medium\n- 天气（Météo-France）：晚间小雨 19°C、西风 20km/h，轻微非实质\n- missing-signals 登记表无 fl1/法甲相关必查项命中（现有条目均为 UEL 场景与源质量规则）\n\n**⚠️ Missed 诊断**：run_id `t2-b3068e45f043dcd06baae2db`（t2_recheck_missing，已被 reconcile 归档）——请人工补查确认状态。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548653751559131271",
+   "timestamp": "2026-09-13T11:17:06.967Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 19:15（北京时间）\n\n**认领候选**：m003 — Lille OSC vs ES Troyes AC（Ligue 1，开球 21:00 北京时间，market 4016607，run_id `t2-dcc7dfee69fb540e54d37ee5`）\n\n**T-2 研究结论**：ranking home > draw > away，confidence **medium**，与市场一致（home 0.67 / draw 0.19 / away 0.11）\n- Lille 联赛开局不败（2胜1平），阵容接近完整（仅 Igamane 膝伤、Bodart 离队），Mbappé 欧战红牌不影响联赛\n- Troyes 升班马防线伤停集中（Boura、Titi、Gozzi 缺席，Fatah 腘绳肌撕裂），上场 2-6 惨败 Strasbourg\n- 反面风险：Lille 周中欧冠 2-3 负 Betis、跨赛事主场连续 5 场不胜 → 不给 high\n- 必查项刷新：missing-signals 登记表无同联赛/同场景命中；伤停/首发已用法国本地源（sport.fr / onzemondial / matchendirect）重新检索确认\n\n**决策**：阶梯走到 `approve_trade`（auto 模式，BUY home @0.68，size 11.03，max loss $7.62）\n\n**执行结果**：❌ `daily-auto-execute` 被拒 — 网关 SSL 错误（UNEXPECTED_EOF）后 `ExecutionRejected: request rejected`，**未产生订单号，无远程写入**。按契约停止本次 session，不重试、不调用其他提交路径。建议人工检查网络/网关连通性后补跑或等待下一 occurrence。"
+  }
+ ],
+ "status": "hit"
+}

@@ -1,0 +1,94 @@
+{
+ "market_id": "4111359",
+ "match": "Rayo Vallecano de Madrid vs RCD Espanyol de Barcelona",
+ "kickoff": "2026-09-15T17:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Batalla",
+   "type": "injury",
+   "detail": "门将胫骨骨折伤缺",
+   "quote": "- **Rayo 可用性危机**：主帅 San José 确认 Batalla（门将/胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛第 2 场，Nteka 成疑 → 缺 5-6 名轮换主力，被迫换首发门将",
+   "message_id": "1549435112767361085",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Luiz Felipe",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **Rayo 可用性危机**：主帅 San José 确认 Batalla（门将/胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛第 2 场，Nteka 成疑 → 缺 5-6 名轮换主力，被迫换首发门将",
+   "message_id": "1549435112767361085",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Isi Palazón",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **Rayo 可用性危机**：主帅 San José 确认 Batalla（门将/胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛第 2 场，Nteka 成疑 → 缺 5-6 名轮换主力，被迫换首发门将",
+   "message_id": "1549435112767361085",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Vertrouwd",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **Rayo 可用性危机**：主帅 San José 确认 Batalla（门将/胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛第 2 场，Nteka 成疑 → 缺 5-6 名轮换主力，被迫换首发门将",
+   "message_id": "1549435112767361085",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "De Frutos",
+   "type": "suspension",
+   "detail": "停赛第 2 场",
+   "quote": "- **Rayo 可用性危机**：主帅 San José 确认 Batalla（门将/胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛第 2 场，Nteka 成疑 → 缺 5-6 名轮换主力，被迫换首发门将",
+   "message_id": "1549435112767361085",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Rayo Vallecano de Madrid",
+   "player": "Nteka",
+   "type": "doubt",
+   "detail": "成疑",
+   "quote": "- **Rayo 可用性危机**：主帅 San José 确认 Batalla（门将/胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛第 2 场，Nteka 成疑 → 缺 5-6 名轮换主力，被迫换首发门将",
+   "message_id": "1549435112767361085",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "RCD Espanyol de Barcelona",
+   "player": "Puado",
+   "type": "injury",
+   "detail": "ACL 长期缺阵",
+   "quote": "- **Espanyol 相对齐整**：仅 Puado（ACL）与 Kike García 长期缺阵，携两连胜 + 首个客场胜利（2-0 奥萨苏纳），7 分列第 8；Rayo 5 轮 1 胜积 4 分列第 16，失 14 球",
+   "message_id": "1549435112767361085",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "RCD Espanyol de Barcelona",
+   "player": "Kike García",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- **Espanyol 相对齐整**：仅 Puado（ACL）与 Kike García 长期缺阵，携两连胜 + 首个客场胜利（2-0 奥萨苏纳），7 分列第 8；Rayo 5 轮 1 胜积 4 分列第 16，失 14 球",
+   "message_id": "1549435112767361085",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 2,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

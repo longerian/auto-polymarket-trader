@@ -1,0 +1,27 @@
+{
+ "market_id": "4019532",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.1,
+  "draw": 0.2,
+  "away": 0.7
+ },
+ "confidence": "medium",
+ "evidence": "The large Elo gap, Barcelona\u2019s perfect start and dominant shot numbers, plus a head-to-head sweep make an away win very likely; Levante\u2019s home capability and a typical draw rate for this gap still leave modest home/draw chances.\n{\"home\": 0.10, \"draw\": 0.20, \"away\": 0.70}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1636,
+  "completion_tokens": 7647,
+  "total_tokens": 9283,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7571
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1636
+ },
+ "elapsed_s": 94.3
+}

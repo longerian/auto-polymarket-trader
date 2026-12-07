@@ -1,0 +1,34 @@
+{
+ "market_id": "3829888",
+ "match": "Everton FC vs Manchester United FC",
+ "kickoff": "2026-09-06T13:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1536058723267510375",
+   "timestamp": "2026-08-09T17:08:58.218Z",
+   "pit_class": "t24",
+   "content": "| T-24 决定 | **recommend**（READY, 无 blocker） |\n\n### T-24 研究摘要\n\n- **巴伊亚（Bahia）**：巴甲第 5，32 分/21 场（8胜8平5负），近 5 轮不败（2胜3平），主场强势（Fonte Nova 球场），对达伽马主场 11 场不败\n- **达伽马（Vasco da Gama）**：巴甲第 18，21 分/20 场（5胜6平9负），近 5 场不胜（4 平 1 负），防守糟糕（20 场丢 31 球），客场至今无胜\n- **隐忧**：Bahia 缺少 Erick Pulga（停赛）、Everton Ribeiro、Caio Alexandre、Léo Vieira（伤停）；达伽马全员可用，新帅 Pedro Emanuel 带队杯赛 3-1 淘汰 Fluminense\n\n### 建议\n\n🔴 **本次 T-2 确认未能完成执行。** 主要原因：\n1. 网络环境导致 Polymarket API 不可达\n2. 工作流的 T-2 recheck 窗口未覆盖此 market\n\n如果需要手动执行，需在网络恢复后：\n- 重新运行 `daily-recheck-prepare --hours-before 3`（需先清理已有 T-2 文件）\n- 完成 T-2 研究 + finalize"
+  },
+  {
+   "id": "1543614276680417460",
+   "timestamp": "2026-08-30T13:32:02.527Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 21:30（北京时间）\n\n**认领候选**：m004 — Manchester United FC vs Ipswich Town FC（EPL，市场 3654043，开球 23:30 北京时间）\n- 市场：home 0.70/0.71 | draw 0.17 | away 0.10\n\n**T-2 研究与复核要点**：\n- 伤停刷新：曼联缺 Amad、De Ligt、Baleba、Heaton、Ugarte（ACL），Mount 存疑，Šeško 伤缺；伊普斯维奇中场减员（Florentino、Matusiwa、Taylor、Philogene 缺阵），新援帕拉西奥斯可能替补首秀\n- 首发：多源预测 Rashford 回归首发，Mbeumo/B.费尔南德斯支援 Cunha；尚无官方确认名单（已注明 limitation）\n- 背景：曼联首轮 0-2 负赫尔城，伊普斯维奇 2-1 胜桑德兰；近 10 次交锋曼联 7 胜；比赛日曼彻斯特有雨+风（对 draw 有轻微支持）\n- missing-signals 必查项已刷新：登记表无 EPL 场景命中条目，轮换/首发信号已按 T-2 契约重新检索\n\n**研究结论**：ranking home > draw > away，confidence medium，与市场一致（aligned）。反面案例：曼联伤员多+首轮低迷，Yahoo 分析师甚至倾向伊普斯维奇 +1.5。\n\n**最终状态**：rerun 后 required_action=wait_t2（status waiting，stage awaiting_t2_window），session_action=stop / terminal_completed——本候选研究已落盘，等待 T-2 窗口内 finalize，本 session 就此结束。\n- 纸盘订单号：无（未产生 approve_trade snapshot）"
+  },
+  {
+   "id": "1540669908982038550",
+   "timestamp": "2026-08-22T10:32:10.564Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-22 18:31（北京时间）\n\n**认领候选**：m005 — Hull City vs Manchester United（EPL 揭幕战，开赛 19:30）\n\n**最终决策**：approve_trade → 已自动执行（纸盘）\n- 策略：football_1x2_bounded_loss conservative，BUY away（曼联胜）@ 0.73，size 10.31，max loss 7.63（风险预算 20%）\n- 纸盘订单号：`paper-daily-20260820T120742Z-m005-t2-ee6261a275e7-1_1_1-conservative-1787394698`（remote_status: PAPER）\n\n**T-2 复核要点**：\n- Hull 伤病危机：Butland（手臂手术）、Hughes、Zambrano、Gyabi、Drameh、Matazo、Morita 缺阵，Egan 等 6 人存疑（squawka + 雅虎/教练发布会）\n- 曼联预测首发：Lammens/Shaw/Maguire/Yoro/Dalot + 新援 Tielemans、Andrey Santos 首秀（ESPN）；De Ligt、Ugarte 缺阵，Mount/Šeško 存疑\n- 天气：Hull ~14°C 多云间晴，无实质影响\n- missing-signals 登记表：无 EPL 场景命中（仅 UEL 轮换观察项 + 源质量项）\n- 置信度 medium（官方首发未公布 + 赛季首战方差），市场 away 0.72-0.73 与证据一致\n\nmissed：无 | 状态：terminal_completed，session 结束"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1546113297772839003",
+   "timestamp": "2026-09-06T11:02:15.585Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 19:10（北京时间）\n\n**认领候选**：m001 — Everton FC vs Manchester United FC（EPL，market 3829888，开球 21:00 北京）\n**最终决策**：终态 **no_trade**（候选 T-2 复核完成，非交易终态，无订单提交）\n\n## T-2 复核要点\n- **伤停刷新**：曼联伤员均为轮换/替补深度（Amad、Mount、Ugarte、Baleba、De Ligt、Heaton），主力攻击线（Fernandes、Cunha、Mbeumo、Rashford）健康；埃弗顿缺 Nørgaard\n- **首发**：官方首发未公布（T-2 预测 XI 仅有）；曼联预计延续 5-2 胜 Ipswich 的 4-2-3-1；埃弗顿 Grealish 二次首秀在即、Maitland-Niles 可能首发右后卫\n- **必查项刷新（missing-signals 反馈闭环）**：登记表无 EPL/同场景条目命中，轮换/伤停/首发表已完成 T-2 重新检索\n- **证据结论**：away > draw > home（Sports Mole 模型 45.5% 客胜，与市场 ~48% 一致）；因官方阵容未确认，confidence 定为 **medium**（符合契约：未确认首发不给 high）\n- 系统判定 finalize 为 no_trade（medium confidence 不足以触发交易门槛），durable 终态，无 missed、无 blocker\n\nsession_action=stop，本 session 结束；下一个 15 分钟 tick 处理兄弟候选。"
+  }
+ ],
+ "status": "hit"
+}

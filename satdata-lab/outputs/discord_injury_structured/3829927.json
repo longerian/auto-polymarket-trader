@@ -1,0 +1,94 @@
+{
+ "market_id": "3829927",
+ "match": "Arsenal FC vs Chelsea FC",
+ "kickoff": "2026-09-06T15:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Arsenal FC",
+   "player": "Saliba",
+   "type": "injury",
+   "detail": "背伤缺阵",
+   "quote": "- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵",
+   "message_id": "1546151268848894005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Arsenal FC",
+   "player": "Timber",
+   "type": "injury",
+   "detail": "腹股沟伤缺阵",
+   "quote": "- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵",
+   "message_id": "1546151268848894005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Arsenal FC",
+   "player": "Mosquera",
+   "type": "doubt",
+   "detail": "存疑但预计可用",
+   "quote": "- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵",
+   "message_id": "1546151268848894005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Arsenal FC",
+   "player": "Rice",
+   "type": "doubt",
+   "detail": "存疑但预计可用",
+   "quote": "- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵",
+   "message_id": "1546151268848894005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Arsenal FC",
+   "player": "Guimaraes",
+   "type": "doubt",
+   "detail": "存疑但预计可用",
+   "quote": "- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵",
+   "message_id": "1546151268848894005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Chelsea FC",
+   "player": "Caicedo",
+   "type": "doubt",
+   "detail": "严重存疑（替补13分钟伤退，最后一练后决定）",
+   "quote": "- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵",
+   "message_id": "1546151268848894005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Chelsea FC",
+   "player": "Henderson",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵",
+   "message_id": "1546151268848894005",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Chelsea FC",
+   "player": "Palestra",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵",
+   "message_id": "1546151268848894005",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 2,
+  "home_doubt": 3,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

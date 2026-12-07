@@ -1,0 +1,27 @@
+{
+ "market_id": "5057111",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.73,
+  "draw": 0.18,
+  "away": 0.09
+ },
+ "confidence": "medium",
+ "evidence": "Lazio have a large Elo edge (+238.6 including home advantage), are unbeaten and near the top of the table, and have dominated this head-to-head recently. Monza have conceded 12 goals in 5 league games and look defensively vulnerable, though their shot data suggests they can create chances. The main risk to a Lazio win is a low-scoring draw, but the overall profile strongly favors the home side.\n\n{\"home\": 0.73, \"draw\": 0.18, \"away\": 0.09}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1603,
+  "completion_tokens": 1218,
+  "total_tokens": 2821,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1104
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1603
+ },
+ "elapsed_s": 8.5
+}

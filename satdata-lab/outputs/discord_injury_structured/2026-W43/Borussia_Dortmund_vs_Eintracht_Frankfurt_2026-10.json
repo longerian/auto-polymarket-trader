@@ -1,0 +1,44 @@
+{
+ "market_id": null,
+ "match": "Borussia Dortmund vs Eintracht Frankfurt",
+ "kickoff": "2026-10-24T16:30:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Borussia Dortmund",
+   "player": "Karetsas",
+   "type": "injury",
+   "detail": "脚踝韧带伤缺阵",
+   "quote": "- 多特仅两人缺席（Karetsas 脚踝韧带伤、Prates 肌肉问题，均边缘轮换），Schlotterbeck 带伤预计首发；两家本地独立信源（RUHR24 / Ruhr Nachrichten，均 10/24 当日）交叉确认无主力伤停恶化",
+   "message_id": "1563569480028921902",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Borussia Dortmund",
+   "player": "Prates",
+   "type": "injury",
+   "detail": "肌肉问题缺阵",
+   "quote": "- 多特仅两人缺席（Karetsas 脚踝韧带伤、Prates 肌肉问题，均边缘轮换），Schlotterbeck 带伤预计首发；两家本地独立信源（RUHR24 / Ruhr Nachrichten，均 10/24 当日）交叉确认无主力伤停恶化",
+   "message_id": "1563569480028921902",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Borussia Dortmund",
+   "player": "Schlotterbeck",
+   "type": "doubt",
+   "detail": "带伤预计首发",
+   "quote": "- 多特仅两人缺席（Karetsas 脚踝韧带伤、Prates 肌肉问题，均边缘轮换），Schlotterbeck 带伤预计首发；两家本地独立信源（RUHR24 / Ruhr Nachrichten，均 10/24 当日）交叉确认无主力伤停恶化",
+   "message_id": "1563569480028921902",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 0,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

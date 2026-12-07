@@ -1,0 +1,15 @@
+{
+ "market_id": "3691284",
+ "match": "FC Barcelona vs Rayo Vallecano de Madrid",
+ "kickoff": "2026-08-31T19:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543679221396676731",
+   "timestamp": "2026-08-30T17:50:06.554Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 01:55（北京时间）\n\n**认领候选**：m010 — RC Celta de Vigo vs Athletic Club（LaLiga J3，开球 08-31 03:30 北京时间，market 3656664）\n\n**最终决策**：no trade（本 tick 内 research 已落盘并被消费，状态 wait_t2 / terminal_completed，session_action=stop；无 approve_trade snapshot，未运行 daily-auto-execute，无订单）\n\n**T-2 复核要点**（source ladder：FútbolFantasy/AS 西语本地 + Yahoo/SportsMole/FotMob 英文 + 聚合倾向）：\n- Celta 缺阵：Borja Iglesias（左比目鱼肌伤，~2周）、Marcos Alonso（红牌停赛）；Driouech 无伤但融入有限\n- Athletic 缺阵：Vivian（内收肌）、Prados（大腿）、Eguiluz（ACL 长期）；Berchiche 解禁复出，Nico Williams 可首发\n- 状态：Celta 1分（上轮主场 1-2 负 Osasuna）；Athletic 0 分两连败（负 Sevilla、Barcelona）\n- H2H 近 5 次各 2 胜 1 平，最近一次 1-1；预测站点倾向分裂（Celta 胜 vs 2-2）\n- 市场 home 0.34 / draw 0.30 / away 0.36，三向接近均分，无可信边 → 排序 away>home>draw，置信度 low\n- missing-signals 登记表无 La Liga 同场景未查条目，无附加必查项；天气/旅行无实质异常\n\n结果：**low confidence + 无市场错位 → 不交易**，研究 checkpoint 已 durable。"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

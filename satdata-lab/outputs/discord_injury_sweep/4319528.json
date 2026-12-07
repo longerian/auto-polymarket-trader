@@ -1,0 +1,46 @@
+{
+ "market_id": "4319528",
+ "match": "Fulham FC vs Manchester United FC",
+ "kickoff": "2026-09-20T15:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1546573607965302794",
+   "timestamp": "2026-09-07T17:31:22.087Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-08 01:30（北京时间）\n\n**认领候选**：m019 — Elche CF vs Real Sociedad（La Liga J4，开赛 09-08 03:30 北京时间）\n\n**最终决策**：❌ 终态 no_trade（T-2 复核未通过策略门，无纸盘订单）\n\n**T-2 复核要点**：\n- Elche：3 轮 1 分丢 9 球排名第 19；主力中卫 Affengruber 转会 Fulham 离队；Yago Santiago 确定缺阵，Boayar/Lemar/Fer Niño 伤疑；4 名压哨新援待磨合\n- Real Sociedad：近两轮 4 分状态回升，Odriozola/Marín 缺阵影响有限，Pacheco 回归大名单，主帅 Matarazzo 解禁复出\n- 研究排名 away > home > draw（medium confidence），与市场 away 0.46-0.47 一致；但双方首发均未官宣、客队存在轮换变数，不足以支撑进场\n- 必查项（伤停/首发/轮换/天气）已按 missing-signals 契约全部刷新：场地约 28°C 无极端天气，无重大旅行因素\n\n**状态**：session_action=stop（terminal_no_trade），本次 tick 结束，未做任何远程写操作"
+  },
+  {
+   "id": "1545785066733441054",
+   "timestamp": "2026-09-05T13:17:59.207Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 21:32（北京时间）\n\n**认领候选**：m009 — Fulham FC vs Crystal Palace FC（EPL， kickoff 22:00 北京时间， market 3791943, run_id t2-098affc2c9beb99ed53c0044）\n\n**最终决策**：⛔ blocker — `session_action=stop`（retry_later_requeued），无订单提交\n\n**T-2 复核要点**（research 已写入 lineage research/m009.json，完成 source ladder）：\n- 富勒姆仅缺 Tom Cairney（膝伤，10 月中旬复出）；Garcia 3 场 2 球状态好，近全员出战\n- 水晶宫确认缺 Mateta（大腿）、Sarr（腹股沟）、Chadi Riad（膝，长期）——Sage 赛前发布会亲口确认；近 5 场 1 平 4 负垫底\n- 天气无实质影响（Craven Cottage 晴， ~19-23°C， 0mm 雨）；同城无旅途差\n- 反面证据：H2H 近 6 次宫 4 胜；富勒姆本赛季同样未尝胜绩 → 仅给 medium confidence，排名 home > away > draw\n- missing-signals.md 已读：无 EPL 同场景命中条目，轮换/伤停项已按契约在 T-2 全量刷新\n\n**阻塞原因**：rerun daily-run 进入 preflight 阶段时 Polymarket 公共数据拉取失败（py_clob_client SSL 握手/读取超时 → PublicDataUnavailable），任务被重新排队（retry_later）。研究 checkpoint 已落盘，下个 tick 可直接复用，无需重做研究。\n\n无 missed、无纸盘订单。"
+  },
+  {
+   "id": "1543580213269766154",
+   "timestamp": "2026-08-30T11:16:41.177Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 19:20（北京时间）\n\n**认领候选**：m029 — Chelsea vs Brighton（EPL，21:00 开球， Stamford Bridge）｜run_id `t2-79aa050002780feb8225bf4b`\n\n**结果**：T-2 研究已完成并写入 lineage `research-t2/m029.json`，但引擎复核后返回 `session_action=stop`（`budget_deferred`），本 tick 预算窗口关闭，候选留在 `awaiting_t2_window`，由下一个调度槽位（19:30 tick）继续阶梯 → 预计走向 preflight/approve 快照。无远程写入，无订单。\n\n**T-2 复核要点**（已刷新，未复用 T-24 旧证据）：\n- **主队方向 home 第一**（medium 置信，与市场 0.51/0.52 对齐）：Chelsea 开季两连胜（3-2 Fulham、2-0 Luton），Fofana 解禁复出，Palmer/Rogers/João Pedro 锋线成型\n- **Brighton 伤兵满营**：Mitoma、Minteh、Tzimas、Ferguson 长期缺阵，Hinshelwood/Rutter 疑虑，锋线仅 19 岁 Kostoulas；周四（8/27）欧战 4-0 Tromsø 用强阵，比 Chelsea 少休且轮换/体能风险已按 missing-signals 登记表「欧战夹击轮换」场景必查覆盖\n- **反面证据已入档**：Chelsea 自身中场伤病（Henderson/Palestra/Emegha/Anselmino）+ Enzo 转会曼城悬而未决 + Caicedo 仅为疑虑；Brighton 开季状态极佳且上赛季客场 3-1 胜 Chelsea → 不足以支撑 high confidence\n- 检索中出现的 2025-09 Maresca 时期旧文已识别剔除，仅采用 2026-08-29/30 时效来源（LWOS/SI/Yahoo·football.london/F365，≥3 条实质证据、≥2 独立出版方）\n\n**纸盘订单**：无（tick 未到达 approve_trade 终态）"
+  },
+  {
+   "id": "1543576770295365745",
+   "timestamp": "2026-08-30T11:03:00.308Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 19:10（北京时间）\n\n**认领候选**：m031 — Sunderland AFC vs Fulham FC（EPL，光明球场，北京时间 21:00 开球），market 3653997，run_id `t2-70b64b6b4da84ba1e97ecf7a`\n\n**最终决策**：本轮完成 T-2 研究写入并进入 `wait_t2` 状态（session_reason: terminal_completed，session_action: stop）。未产生 approve_trade 快照，**无下单、无纸盘订单号**。策略规划（strategy-plan）已生成，等待后续 tick 推进。\n\n**T-2 复核要点**：\n- Fulham 队长 Cairney 膝伤缺阵至 9 月；主力中卫 De Fougerolles 周中杯赛伤退、赛前存疑（BBC/官方发布会确认）\n- Sunderland 主力框架完整，Mukiele 伤愈有望首发；新援 Methalie 停赛缺阵影响有限（SAFC 官方 + Sports Mole）\n- 排名 home > away > draw，confidence: medium，与市场定价 aligned（home ≈0.40 / away ≈0.32 / draw ≈0.30）\n- 反向案例：上次交锋 Fulham 客场 3-1 获胜；新援 Garcia 连续两场进球，周中杯赛 3-0 大胜\n- missing-signals 登记表无 EPL 场景命中；伤停/首发信号已按契约全部重新检索刷新，非沿用 T-24 结论\n- 天气：小雨转多云 18-22°C，无材料性影响\n\n**无 missed，无需人工补查。** 本 session 结束。"
+  },
+  {
+   "id": "1541492710739939458",
+   "timestamp": "2026-08-24T17:01:41.790Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-25 01:10（北京时间）\n\n**认领候选**：m017 — Fulham FC vs Chelsea FC（EPL，开赛 08-25 03:00 北京时间，市场 3505968）\n\n**最终决策**：⚠️ `approve_trade` 已达成但 **自动执行被熔断** —— `automatic trading is halted by an open diagnostic`（存在未关闭的诊断窗口），未提交任何订单。\n\n**T-2 复核要点**（medium confidence，away>draw>home，与市场一致）：\n- 切尔西主力框架完整（Alonso 首战，Palmer/Rogers/João Pedro 预测首发）；仅 Anselmino 伤、Fofana 停赛、Henderson/Emegha 存疑（Evening Standard，含发布会）\n- Fulham 阵容干净：Arbeloa 确认仅 Cairney 缺阵，Andersen 停赛由 Cuenca 顶替（Yahoo/发布会）\n- 反面证据：上次交锋 Fulham 2-1 胜、切尔西新体系（3/4 后卫未定）客场磨合风险\n- 天气中性（Craven Cottage 周一晚 ~19°C 无雨）；missing-signals 必查项已刷新：无未覆盖命中，但官方阵容未公布 → 不给 high\n\n**待执行快照**（diagnostic 关闭后需人工或下次机会处理）：BUY away YES @0.51 限价，size 7.31，max loss $3.82（20% 参考资本，conservative 模式），expires 18:59 UTC\n\n**纸盘订单号**：无（执行被 halted，remote_order_id=null）\n\n🔧 请人工检查 open diagnostic 状态后决定是否补执行。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1551224926592303177",
+   "timestamp": "2026-09-20T13:34:02.865Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 21:33（北京时间）\n\n**认领候选**：m013 — Fulham FC vs Manchester United FC（EPL，开球 23:30 北京时间）\n\n**最终决策**：approve_trade → 自动执行（conservative bounded-loss，纸盘）\n\n**T-2 复核要点**：\n- 伤停刷新：曼联 Shaw 成疑、Amad/Heaton/Ugarte 伤缺，Baleba/De Ligt 接近复出；富勒姆 Sessegnon 可能入名单；双方无停赛\n- 首发预测（SI/Yahoo 独立一致）：曼联 Cunha、B费回归；无重大轮换信号\n- 教练 H2H 必查项（missing-signals）已刷新：Arbeloa vs Carrick 无历史交锋记录\n- H2H：曼联近5次交锋 3胜2平、对克拉文农场客场10场不败\n- 双方均开局低迷（富勒姆前4轮不胜处降级区；曼联4分并列队史最差开局，Carrick 承压）→ 置信度压制至 medium，排序 away > home > draw，与市场一致（away 0.48）\n- 天气：伦敦干燥微风，无实质影响\n\n**纸盘订单号**：`paper-daily-20260920T000421Z-m013-t2-22b116b1e4c6-1_1_1-conservative-1789911224`（PAPER，BUY away @ 0.49，目标 7.58 股，max loss ≈ $3.81，占风险预算 0.5%）\n\n候选终态完成（session_action=stop），兄弟候选归下一个 15 分钟 tick。"
+  }
+ ],
+ "status": "hit"
+}

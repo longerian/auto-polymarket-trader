@@ -1,0 +1,27 @@
+{
+ "market_id": "4312337",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.22,
+  "away": 0.15
+ },
+ "confidence": "medium",
+ "evidence": "Milan have a clear Elo edge and strong head-to-head dominance (five straight wins, no Lecce goals in the last two meetings). Milan are unbeaten in the league, while Lecce have been inconsistent and defensively vulnerable, though their recent form is not hopeless. I give Milan a solid home-win edge, with draw next and a smaller away chance.\n\n{\"home\": 0.63, \"draw\": 0.22, \"away\": 0.15}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1607,
+  "completion_tokens": 1672,
+  "total_tokens": 3279,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1573
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1607
+ },
+ "elapsed_s": 10.7
+}

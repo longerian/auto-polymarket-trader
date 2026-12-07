@@ -1,0 +1,13 @@
+{
+ "market_id": "5590007",
+ "match": "FC Internazionale Milano vs ACF Fiorentina",
+ "kickoff": "2026-10-25T11:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563848211289083985",
+   "timestamp": "2026-10-25T09:34:28.466000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 17:45（北京时间）\n\n**认领候选**：m001 — FC Internazionale Milano vs ACF Fiorentina（Serie A，北京时间今晚 19:30 开球，市场 5590007）\n\n**最终决策**：approve_trade → 纸盘自动执行 ✅\n- 订单号：`paper-daily-20261024T121158Z-m001-t2-d2df0a2474fb-1_1_1-conservative-1792920836`\n- 方向：BUY Inter 胜 @ 0.73，size 10.25，max loss $7.58（风险的 20% 上限），状态 PAPER，策略 football_1x2_bounded_loss\n\n**T-2 复核要点**（来源阶梯：Inter 官方比赛指南意语一手源 + Sports Mole 预览 10/23 与比赛日预测 10/25 双独立源）：\n- **状态/排名**（missing-signals 必查项刷新）：Inter 意甲 6W1D 不败并列榜首、主场 4/4、联赛最佳攻击（7 轮 21 球）；Fiorentina 7 轮 5 负、已换帅（Grosso→Vanoli）、上轮 1-3 负 Como，防守联赛垫底\n- **H2H 先验核实**（Serie A 必查项）：官方数据确认近 18 次联赛交锋 Inter 16 场不败；Fiorentina 近 3 次做客圣西罗全败（总比分 1-9）——先验方向与市场一致\n- **T-2 伤停/轮换刷新**：Inter 缺 Lautaro（伤）、Luis Henrique（新伤）、Stones/Pavard/Jones；Chivu 为米兰德比预轮换（Esposito/Zielinski 或首发）；Fiorentina 缺 Parisi，Atta/Ranieri 预计缺席；Çalhanoglu 对紫百合生涯 7 球\n- **天气**：米兰晴、10-15°C、微风——无实质影响\n- **反面案例已折价**：欧冠周中消耗 + 午间场 + 德比前瞻轮换 + Inter 本季多次先丢球（7 轮从落后抢回 10 分）\n\n置信度 high，市场 home 0.72 与证据 aligned。研究文件已写入 `runs/20261024T121158Z/t2/m001/.../research/m001.json`，无 missed、无 blocker。"
+  }
+ ]
+}

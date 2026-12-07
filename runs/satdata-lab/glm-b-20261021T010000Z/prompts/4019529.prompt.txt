@@ -1,0 +1,56 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-12T12:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-09-13T12:00:00+00:00
+Home team: Celta  |  Away team: Malaga
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Celta: 1478.7
+Malaga: 1473.1
+(Elo difference home-away: +5.6; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Celta: rank 16, 5P 0W 3D 2L, GF 2 GA 5 GD -3, 3 pts
+  Malaga: rank 18, 4P 0W 2D 2L, GF 1 GA 7 GD -6, 2 pts
+Neighbouring table rows:
+  14. Vallecano        4P 1W 1D 2L 7:10 GD-3 4pts
+  15. Getafe           4P 1W 1D 2L 2:5 GD-3 4pts
+  16. Celta            5P 0W 3D 2L 2:5 GD-3 3pts
+  17. Villarreal       4P 0W 2D 2L 6:8 GD-2 2pts
+  18. Malaga           4P 0W 2D 2L 1:7 GD-6 2pts
+
+=== RECENT FORM — last 10 completed matches, Celta (newest first) ===
+  - 2026-09-07 [esp.1] vs Getafe (A): 1-1 (D, shots 16-10 (SOT 3-2))
+  - 2026-09-03 [esp.1] vs Sociedad (A): 0-0 (D, shots 7-16 (SOT 2-5))
+  - 2026-08-30 [esp.1] vs Ath Bilbao (H): 0-2 (A, shots 8-17 (SOT 2-7))
+  - 2026-08-27 [esp.1] vs Osasuna (H): 1-2 (A, shots 4-13 (SOT 2-5))
+  - 2026-08-22 [esp.1] vs Valencia (A): 0-0 (D, shots 7-8 (SOT 3-2))
+  - 2026-05-23 [esp.1] vs Sevilla (H): 1-0 (H, shots 12-9 (SOT 3-2))
+  - 2026-05-17 [esp.1] vs Ath Bilbao (A): 1-1 (D, shots 3-27 (SOT 2-9))
+  - 2026-05-12 [esp.1] vs Levante (H): 2-3 (A, shots 11-14 (SOT 6-6))
+  - 2026-05-09 [esp.1] vs Ath Madrid (A): 1-0 (H, shots 3-20 (SOT 1-4))
+  - 2026-05-03 [esp.1] vs Elche (H): 3-1 (H, shots 6-15 (SOT 4-4))
+
+=== RECENT FORM — last 4 completed matches, Malaga (newest first) ===
+  - 2026-09-06 [esp.1] vs Levante (H): 0-0 (D, shots 10-11 (SOT 3-3))
+  - 2026-08-30 [esp.1] vs Real Madrid (A): 0-4 (A, shots 14-19 (SOT 1-8))
+  - 2026-08-24 [esp.1] vs La Coruna (H): 1-1 (D, shots 13-6 (SOT 2-4))
+  - 2026-08-19 [esp.1] vs Ath Madrid (A): 0-2 (A, shots 5-15 (SOT 1-6))
+
+=== HEAD-TO-HEAD, most recent 0 meetings ===
+  (no prior Celta vs Malaga meetings on record)
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

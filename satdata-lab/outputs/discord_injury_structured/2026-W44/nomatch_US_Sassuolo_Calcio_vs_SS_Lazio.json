@@ -1,0 +1,34 @@
+{
+ "market_id": "nomatch_US_Sassuolo_Calcio_vs_SS_Lazio",
+ "match": "US Sassuolo Calcio vs SS Lazio",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "萨索洛",
+   "player": "Boloca",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "缺 Marušić/Rovella/Gudmundsson/Furlanetto——与 T-24 一致无恶化。萨索洛缺 Boloca/Idzes/Paz，Murić 存疑\n- **首发**：拉齐奥 4-3-3 主力框架完整（Mandas",
+   "message_id": "ca046422-1c95-4282-9033-ceb34d73b637",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "萨索洛",
+   "player": "Idzes",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "缺 Marušić/Rovella/Gudmundsson/Furlanetto——与 T-24 一致无恶化。萨索洛缺 Boloca/Idzes/Paz，Murić 存疑\n- **首发**：拉齐奥 4-3-3 主力框架完整（Mandas",
+   "message_id": "ca046422-1c95-4282-9033-ceb34d73b637",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "萨索洛",
+   "player": "Paz",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "缺 Marušić/Rovella/Gudmundsson/Furlanetto——与 T-24 一致无恶化。萨索洛缺 Boloca/Idzes/Paz，Murić 存疑\n- **首发**：拉齐奥 4-3-3 主力框架完整（Mandas",
+   "message_id": "ca046422-1c95-4282-9033-ceb34d73b637",
+   "pit_class": "t2"
+  }
+ ]
+}

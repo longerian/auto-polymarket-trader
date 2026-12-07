@@ -1,0 +1,27 @@
+{
+ "market_id": "3965726",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.3,
+  "away": 0.28
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap is small once home advantage is included (+16.4), suggesting a closely matched game. Union Berlin have been stronger at home than Schalke have been away, but both sides are struggling near the bottom and Union have drawn often at home. Schalke\u2019s away form is poor and they have failed to score in their last away match, while the recent H2H at Union Berlin ended 0-0. This points to a modest home edge with a fairly high draw probability.\n\n{\"home\": 0.42, \"draw\": 0.30, \"away\": 0.28}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1626,
+  "completion_tokens": 4675,
+  "total_tokens": 6301,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4547
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1626
+ },
+ "elapsed_s": 56.4
+}

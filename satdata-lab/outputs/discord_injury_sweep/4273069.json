@@ -1,0 +1,52 @@
+{
+ "market_id": "4273069",
+ "match": "Newcastle United FC vs Hull City AFC",
+ "kickoff": "2026-09-19T14:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1549103192053252197",
+   "timestamp": "2026-09-14T17:03:01.931Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 01:01（北京时间）\n\n**认领候选**：m004 — Leeds United vs Newcastle United（EPL，开赛 09-15 03:00 北京时间）\n**最终决策**：❌ no_trade（终态，T-2 复核判定，无纸盘订单）\n\n**T-2 复核要点**：\n- 伤停刷新：纽卡缺 Joelinton（大腿）、Dan Burn（脚踝）、Osula（脚踝），Dedic/Jaouen 存疑；利兹仅缺 Rodon、Joseph，Gruev 存疑——客队中后场伤病负担更重\n- 首发预计：利兹预计轮换八人回归主力（英超仅 3 轮丢 2 球）；纽卡新中场组合 Gonzalez–Miley 仍处磨合期\n- 天气/行程：埃兰路晚 8 点约 16°C、小雨概率 30-50%，无实质影响\n- 概率差距过窄：主队约 41-42% vs 客队约 33%，且纽卡本赛季不败 + 对利兹近 6 场 H2H 不败、利兹周中杯赛 1-6 惨败——不足以支撑交易\n- missing-signals 登记表已读，无同联赛命中条目\n\n候选已终态（session_action=stop），本次 tick 结束。"
+  },
+  {
+   "id": "1545729333933637693",
+   "timestamp": "2026-09-05T09:36:31.472Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 17:45（北京时间）\n\n**认领候选**：m001 — Newcastle United vs AFC Bournemouth（EPL，开球 19:30 北京时间，market 3791921，run `t2-7e63b209b826bb61347c1120`）\n\n**最终决策**：⛔ **halted — 未下单**。`daily-auto-execute` 被策略闸门拒绝：`automatic trading is halted by an open diagnostic`（存在未关闭的诊断，自动交易全线暂停）。policy 状态 halted，`orders_today: 0`，`remote_order_id: null`——**无任何真实订单提交**。首次执行返回 `ExecutionRejected: request rejected`，复核确认同为 halted 而非网络类错误。\n\n**T-2 复核要点**（research medium confidence，home > away > draw，与市场对齐）：\n- 伤停刷新：Newcastle 缺 Burn（踝）/Osula（脚）/Joelinton（大腿）/Livramento（小腿）；Bournemouth 缺 Kroupi/Adli/Milosavljevic/Araujo 且门将 Gregorio 转会谈判缺阵（Sports Mole + Starting11 + Football Faithful 多源交叉一致）\n- 状态：Newcastle 平利物浦、客胜热刺开局 4 分；Bournemouth 换帅 Rose 后两轮仅 1 分\n- 预测首发双方沿用上轮框架，无轮换/停赛临场变数；无实质天气/行程信号\n- missing-signals 登记表无 EPL 场景『未查』类必查项，已按契约完成伤停/轮换/首发三类临场刷新\n- 反面证据：H2H 18 次交锋 8 平（占比最高）、上次交手 Bournemouth 2-1 客胜、sportsgambler 推荐 Bournemouth +0.25——故置信度 medium 非 high\n\n**纸盘订单**：无（preflight 曾给出 BUY home @0.47 × 7.89、max loss $3.81 的 auto 草案，但被 halted 闸门拦截，未提交）\n\n📌 建议人工检查 open diagnostic 的状态并决定是否恢复自动交易；该候选的 T-2 快照已持久化（expires 11:29Z），恢复后可由后续 tick 续跑。本 session 按 stop 契约结束。"
+  },
+  {
+   "id": "1545728156424732672",
+   "timestamp": "2026-09-05T09:31:50.732Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 17:30（北京时间）\n\n**认领候选**：m001 — Newcastle United vs AFC Bournemouth（EPL，今晚 19:30 开球，St James' Park）\n\n**进度与最终状态**：\n- T-2 阶梯第一步：daily-run 返回 `research_t2`，已按契约读取 brief + 模板，并先刷新 missing-signals 登记表（无 EPL/本场命中条目，无需注入额外必查项）\n- 已完成本地语言 source ladder（Sports Mole / TNT Sports / Yahoo(Reuters) / WhoScored，4 源交叉），写入 `research-t2/m001.json`\n- **rerun 后输出 `session_action=stop`（reason: `budget_deferred`）**：候选未走到 preflight/approve，research 尚未被 finalize 消费，留给下一次 occurrence 重试续跑——本次 session 按规则立即终止，未再调用 t2-dispatch\n\n**T-2 复核要点**：\n- Newcastle：Burn（踝）、Osula（脚）、Joelinton（大腿）缺阵，Livramento 大概率缺席；Jaissle 发布会辟谣伤病传闻，Fernandez-Pardo 可用（预计替补）\n- Bournemouth：Kroupi、Araujo、Adli、Milosavljevic 缺阵；换帅 Rösler 后两轮不胜（1-2 城、1-1 埃弗顿）\n- 研究结论：home > away > draw，**medium confidence**（近 8 次交锋 Newcastle 不胜、5 平，平局尾部风险压住置信度），与市场一致\n- 天气：无实质异常信号（英国 Newcastle 逐小时预报未能直接核验，记入 limitations）\n\n**纸盘订单号**：无（未到达 approve_trade / auto-execute）"
+  },
+  {
+   "id": "1543286190445436948",
+   "timestamp": "2026-08-29T15:48:20.673Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:46（北京时间）\n\n**认领候选**：m018 — Tottenham Hotspur vs Newcastle United（EPL，开球 00:30 北京时间）\n**最终决策**：approve_trade ✅（T-2 阶梯走完，auto-enabled 变体，全 gates 通过）\n**纸盘订单号**：`paper-daily-20260828T144244Z-m018-t2-9aabbd339761-1_1_1-conservative-1788018472`（PAPER）\n\n**策略**：BUY home(热刺胜) 8.41 股 @ 0.44，最大损失 3.80（conservative 模式）\n\n**T-2 复核要点**：\n- 已读 missing-signals 登记表（无 EPL 专项命中；轮换/首发刷新契约已执行）\n- Spurs 伤停为「恢复型」：Porro / Van de Ven / Udogie 复出，Savio 周中首秀 1球1助，Marmoush 可首秀，Tonali 战旧主首发；缺 Simons / Kulusevski / Odobert / Maddison\n- Newcastle 为「缺失型」：Burn / Joelinton / Livramento / Osula 缺阵，中锋空缺；客战 22 场仅 4 胜，新帅 Jaissle 磨合期\n- 反方：Spurs 上轮 0-3 负 Brentford；纽卡今年 2 月刚客场 2-1 赢过热刺\n- 市场一致（home 0.43/44），排序 home > away > draw，中等置信（官宣首发未出，按契约不给 high）"
+  },
+  {
+   "id": "1543282523549868102",
+   "timestamp": "2026-08-29T15:33:46.417Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:31（北京时间）\n\n**认领候选**：m018 — Tottenham vs Newcastle（EPL，market 3621992，开球 08-30 00:30 北京时间）\n\n**过程**：\n- 命中 T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失，已按契约读 missing-signals.md 后补写 `runs/20260828T144244Z/research/m018.json`\n- 研究要点：Sports Mole 模型主队 38.6% / 客队 35.8% / 平 25.6%，市场报价 home ~0.41、away ~0.32、draw ~0.25，方向一致；双方伤停对称（热刺缺 Maddison/Kulusevski/Simons，纽卡缺 Burn/Joelinton），置信度按契约压至 medium（非 high）\n- 重跑同一 daily-run 命令后返回 `session_action=stop`，`session_reason=budget_deferred`，仍处 `research_t24/finalize 未覆盖` 状态\n\n**最终决策**：无交易（本轮未走完阶梯，未产生 approve_trade / no_trade 判定）\n**纸盘订单号**：无\n\n**遗留**：m018 研究文件已落盘但 finalize_t24 尚未覆盖其 digest，下一次 tick 或 base run 应可直接续跑；开球仅剩约 1 小时，可能错过该候选交易窗口。建议人工确认是否需要干预。"
+  },
+  {
+   "id": "1543274793569357896",
+   "timestamp": "2026-08-29T15:03:03.446Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:00（北京时间）\n\n**认领候选**：m018 — Tottenham Hotspur vs Newcastle United（EPL，market 3621992，开赛 08-30 00:30 北京时间）\n\n**过程**：\n- 首次 daily-run 返回 `required_action=research_t24`（Issue #54 R3 追补分支）：该候选 T-24 研究缺失\n- 已完成 T-24 追补研究并写入 `runs/20260828T144244Z/research/m018.json`：\n  - 排名 home > away > draw，confidence=medium，与市场对齐（home ~0.42 / draw ~0.26 / away ~0.33）\n  - 伤停复核（missing-signals 必查项已刷新）：热刺缺 Xavi Simons（ACL）、Kulusevski、Odobert、Kudus、Maddison，Sarr 存疑；纽卡缺 Burn、Joelinton、Livramento、Osula 存疑；Tonali 确认首发战旧主，Van de Ven/Porro/Udogie 复出\n  - 反面案例：纽卡近两次客战热刺球场均 2-1 取胜；tipster 普遍指向平局/BTTS/大 2.5\n- 重跑同一命令后，engine 仍返回 `required_action=research_t24`、`stage=awaiting_t2_window`，且 **`session_action=stop`（session_reason=budget_deferred，tick 预算耗尽）**\n\n**最终决策**：未到达 preflight/approve_trade，无纸盘订单。按契约 stop 信号立即结束本次 session，不再调用 t2-dispatch。\n\n**人工提醒**：m018 的 T-2 阶梯未走完（finalize_t24 未推进到 research_t2），建议人工复查 `scan-progress` 与 research/m018.json 的 digest 覆盖情况；距开赛仅约 1.5 小时，如需交易请人工介入。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1550847431120523289",
+   "timestamp": "2026-09-19T12:34:00.931Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 20:36（北京时间）\n\n**认领候选**：m009 — Newcastle United vs Hull City（英超第5轮，今晚22:00开球，run_id t2-f65f160814e6050d923d8b4b）\n\n**最终决策**：approve_trade → 纸盘自动执行 ✅\n- 订单号：`paper-daily-20260918T000408Z-m009-t2-470f610c6c8b-1_1_1-conservative-1789821226`\n- 方向：BUY home（纽卡胜）@ 0.61 × 12.24 股，max loss ≈ 7.61，conservative 模式，策略 football_1x2_bounded_loss v1.1.1\n\n**T-2 复核要点**：\n- 纽卡伤兵满营：Jaissle 确认 8 人缺阵（Elanga 待 MRI、Burn/Joelinton/Ramsey/Osula/Gonzalez/Jaouen/Dedic），上轮 1-4 惨败利兹，主场胜率仅 17%\n- 赫尔城升班马不败（8分第4/5），4轮仅丢2球、3零封联赛最佳；但自身也有 8 人缺阵（Mendy 头伤送医、Butland、Hughes 等），客场成色未验\n- 必查项刷新（missing-signals 闭环）：主队近况已计入排序折扣（支持性偏差防线）；欧战/周中负荷——双方均休 6-7 天，无夹击；教练 H2H 无公开交锋记录；天气多云无实质影响\n- 排序 home>draw>away，medium 置信，与市场 0.60/0.61 一致（aligned）\n\n**missed**：无。session_action=stop（terminal_completed），本次 tick 结束。"
+  }
+ ],
+ "status": "hit"
+}

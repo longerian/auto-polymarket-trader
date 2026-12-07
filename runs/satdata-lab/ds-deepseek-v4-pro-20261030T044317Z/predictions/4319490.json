@@ -1,0 +1,27 @@
+{
+ "market_id": "4319490",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.35,
+  "draw": 0.29,
+  "away": 0.36
+ },
+ "confidence": "medium",
+ "evidence": "Elo ratings with home advantage cancel out almost exactly, making this a near pick\u2019em. Elversberg\u2019s early-season form and stronger goal output give them a marginal edge, but Schalke\u2019s home setting keeps it close.\n\n{\"home\": 0.35, \"draw\": 0.29, \"away\": 0.36}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1312,
+  "completion_tokens": 3645,
+  "total_tokens": 4957,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3572
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1312
+ },
+ "elapsed_s": 64.8
+}

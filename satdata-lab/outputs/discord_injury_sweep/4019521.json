@@ -1,0 +1,40 @@
+{
+ "market_id": "4019521",
+ "match": "Athletic Club vs Elche CF",
+ "kickoff": "2026-09-12T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1547578757689249926",
+   "timestamp": "2026-09-10T12:05:28.456Z",
+   "pit_class": "t24",
+   "content": "- 研究倾向：客胜阿拉维斯 0.42 / 平 0.30 / 主胜 0.28，confidence medium\n  - 关键信息：阿拉维斯联赛第 2（开季小样本）且近期状态强；桑坦德主场有竞争力（3-2 胜 Elche、2-2 平 Villarreal）；8/7 友谊赛 1-1；双方均有伤停（Racing 门将 Eriksson 缺阵；Alavés Garces/Rodríguez 缺阵）\n  - ⚠️ top 0.42 < 西甲 0.45 门槛，若 T-2 无新信息大概率 NO_TRADE\n  - T-2 指令：9/12 18:00（北京）SQLite 已排程，dispatcher 自动认领\n\n### 🚫 NO TRADE 比赛\n本批无（无 veto 落地，m001 待 T-2 终判）\n\n### 📦 scan_batch 进度\n- completed=1 / remaining=0 / batch_done=1/1，research_complete ✅\n- 下一批预告：无未完成候选；下一次扫描槽位 9/11 08:00\n\n### 🎚️ 当前策略参数\n- 全局：min_top_prob 0.42 / min_gap 0.10 / strong 0.55+0.15 / 仓位 0.008 / 日上限 3 单\n- 联赛覆盖：西甲 0.45｜意甲/法甲/欧联杯 0.40｜巴甲/K联赛/MLS/墨西哥/欧冠 0.45\n\nK3 delegation: research 1/1 valid, 0 pending"
+  },
+  {
+   "id": "1546573607965302794",
+   "timestamp": "2026-09-07T17:31:22.087Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-08 01:30（北京时间）\n\n**认领候选**：m019 — Elche CF vs Real Sociedad（La Liga J4，开赛 09-08 03:30 北京时间）\n\n**最终决策**：❌ 终态 no_trade（T-2 复核未通过策略门，无纸盘订单）\n\n**T-2 复核要点**：\n- Elche：3 轮 1 分丢 9 球排名第 19；主力中卫 Affengruber 转会 Fulham 离队；Yago Santiago 确定缺阵，Boayar/Lemar/Fer Niño 伤疑；4 名压哨新援待磨合\n- Real Sociedad：近两轮 4 分状态回升，Odriozola/Marín 缺阵影响有限，Pacheco 回归大名单，主帅 Matarazzo 解禁复出\n- 研究排名 away > home > draw（medium confidence），与市场 away 0.46-0.47 一致；但双方首发均未官宣、客队存在轮换变数，不足以支撑进场\n- 必查项（伤停/首发/轮换/天气）已按 missing-signals 契约全部刷新：场地约 28°C 无极端天气，无重大旅行因素\n\n**状态**：session_action=stop（terminal_no_trade），本次 tick 结束，未做任何远程写操作"
+  },
+  {
+   "id": "1542927188381270038",
+   "timestamp": "2026-08-28T16:01:47.911Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 00:10（北京时间）\n\n**认领候选**：m001 — Real Racing Club vs Elche CF（LaLiga J3，开球 01:00 北京时间，market 3599360）\n\n**本次进展**：\n- T-24 追补分支（Issue #54 R3）：该候选 T-24 研究缺失，已完成西班牙语 source ladder（Fútbol Fantasy、AS.com、Yahoo/Playmakerstats、Sports Mole 四源交叉），写入 `research/m001.json` checkpoint\n- 研究结论：home > draw > away，medium confidence，与市场一致（home ask 0.48）；Elche 两名确认伤员缺阵且上轮 0-5 惨败巴萨，但 Racing 火力有限、平局风险实际存在\n\n**终止原因**：下一次 rerun 输出 `session_action=stop / budget_deferred`（剩余预算 810s < 840s 阈值，Issue #63 P2-1）——候选已 durable requeue，租约释放、checkpoint 完好，finalize_t24 digest 未覆盖\n\n**下一步**：归下一个 15 分钟 tick 认领续跑（research_t24 → finalize → T-2 阶梯）。无纸盘订单。"
+  },
+  {
+   "id": "1541160555786797067",
+   "timestamp": "2026-08-23T19:01:49.878Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 03:08（北京时间）\n\n**认领候选**：m027 — Elche CF vs FC Barcelona（LaLiga J2，开赛 03:30 BJT）\n\n**T-2 复核要点**（已按 missing-signals 契约刷新轮换/伤停/首发信号，无未查级命中）：\n- 巴萨赛季正式首秀：Flick 赛前发布会确认 Rodri 未准备好首秀；De Jong、Bardghji 长期伤缺；无停赛；季前全胜（含 Gamper 杯胜 Al-Ahly）\n- Elche 四人伤缺（Yago Santiago、Diangana、Osorio、Boayar），J1 客场 1-1 平 Deportivo\n- 双方首发为高概率预测（官方名单开赛前约1小时公布），Martínez Valero 约28°C 无极端天气\n- 研究结论：away 第一（巴萨近4次联赛交锋全胜），与市场 ≈0.72 一致，confidence medium\n\n**最终决策**：preflight 全部通过（ready，conservative 模式，BUY away YES @0.73，size 10.31，max loss 7.63）→ approve_trade → 执行 daily-auto-execute\n\n**结果**：⛔ **halted — automatic trading is halted by an open diagnostic**（存在未关闭的诊断任务，自动交易被全局暂停）\n- 未提交任何真实订单（remote_order_id: null）\n- 纸盘订单号：无（执行被 halt 门拦截）\n\n需要人工处理该 open diagnostic 后恢复自动交易；本 session 按 session_action=stop 结束，不再认领后续候选。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548344245381759139",
+   "timestamp": "2026-09-12T14:47:14.944Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 22:52（北京时间）\n\n**认领候选**：m017 — Athletic Club vs Elche CF（LaLiga J5，开球 09-13 00:30 北京时间，market 4019521）\n\n**最终决策**：✅ approve_trade → 自动执行完成（paper 盘）\n- 方向：BUY home（Athletic 胜）@ 限价 0.70，规模 10.71，bounded-loss conservative 模式，最大损失 7.61（风险预算内）\n- 纸盘订单号：`paper-daily-20260911T000548Z-m017-t2-002cc000816b-1_1_1-conservative-1789224420`（status: PAPER）\n\n**T-2 复核要点**：\n- 状态反差：Athletic 两连胜零封（3-0 胜 Atlético）；Elche 4轮1分、丢12球、3连败\n- 开赛日官方23人名单已核（El Correo）：Guruzeta/Vivian 等伤缺但主力框架齐整；Elche 仅 Boayar/Yago Santiago 缺席\n- 天气：毕尔巴鄂晴、~22°C，无实质影响\n- missing-signals 登记表已读，无 LaLiga 场景命中；无停赛/轮换红旗\n\n**终态**：terminal_completed，session 结束（session_action=stop）"
+  }
+ ],
+ "status": "hit"
+}

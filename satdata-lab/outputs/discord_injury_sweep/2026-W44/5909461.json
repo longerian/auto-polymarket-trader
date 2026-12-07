@@ -1,0 +1,12 @@
+{
+ "market_id": "5909461",
+ "match": "Racing Santander vs Real Madrid",
+ "messages": [
+  {
+   "id": "b8fc8829-64bb-4c38-99bf-4bdcf3d09b48",
+   "timestamp": "2026-11-01T12:17:45.103Z",
+   "pit_class": "t24",
+   "content": "spawn-bridge drain 失败（BRIDGE-DRAIN-FAILED），无法完成本 tick 的 T-2 候选处理：\n\n**经过**\n1. t2-dispatch 认领 1 个候选：`t2-f86b40fbe5ac88f2480deaf5`（market 5909461，candidate m003），lease 至 13:15Z。\n2. daily-run 返回 `required_action == research_t24`（m003 的 T-24 研究缺失），按契约启动 k3-dispatch（candidate-key m003）。\n3. k3-dispatch 进入文件队列模式（spawn_bridge root = `runs/20261031T125636Z/spawn-bridge`，transport=bridge）。drain 时发现 4 个 pending T-24 研究委派：\n   - `20261031T125636Z-t24-m006`（Racing Santander vs Real Madrid）\n   - `20261031T125636Z-t24-m007`（Lyon vs Angers）\n   - `20261031T125636Z-t24-m012`（Elche vs Valencia）\n   - `20261031T125636Z-t24-m014`（Juventus vs Napoli）\n4. 按 drain 契约用 sessions_spawn 派 polymarket-specialist，model_override 为 null → 显式传 `kimi/kimi-for-coding` 精确串，但网关 4 次全部拒绝：`model not allowed: kimi/kimi-for-coding`。\n\n**根因**：该模型在本网关不可用/未授权（与早前 m003/m004 `failed_provider: spawn_nonzero`、fallback_layer=none 同源）。drain 通道无法派单，4 个 pending 委派将全部超时。\n\n**未做任何远程写**：全程 read-only，无订单提交，无 cron 变更。\n\n**需人工处理**\n- 恢复 `kimi/kimi-for-coding` 在网关的可用性，或为 k3-bridge/委派链配置可用 fallback 模型\n- 复核 workflow `wf-20261031T125636Z-6d7c60735fbc` 的 m003（T-2 候选）及 m006/m007/m012/m014 的 T-24 研究 pending，由下次 tick 重试或人工补做"
+  }
+ ]
+}

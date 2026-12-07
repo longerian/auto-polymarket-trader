@@ -1,0 +1,12 @@
+{
+ "market_id": "4016645",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.13,
+  "draw": 0.18,
+  "away": 0.69
+ },
+ "confidence": "high",
+ "evidence": "Elo -218；Bayern 近10 W8D2 不败、丢1球；Elversberg 开季2连胜但丢5球防线对拜仁级别火力难挡；无 H2H。",
+ "veto_reasons": []
+}

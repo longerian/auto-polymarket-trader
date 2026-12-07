@@ -1,0 +1,27 @@
+{
+ "market_id": "4277502",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.45,
+  "draw": 0.28,
+  "away": 0.27
+ },
+ "confidence": "medium",
+ "evidence": "The Elo ratings are nearly level, but Bilbao\u2019s home advantage (~+65) makes them a modest favourite. Alaves are slightly higher in the table and have a better goal difference, though they have lost their last two matches. Bilbao\u2019s recent home form is mixed but includes a strong win over Atl\u00e9tico Madrid, and they won the most recent H2H 4-2 away. Overall, this looks close, with home advantage slightly offsetting Alaves\u2019 marginally better rating/form.\n\n{\"home\": 0.45, \"draw\": 0.28, \"away\": 0.27}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1670,
+  "completion_tokens": 5421,
+  "total_tokens": 7091,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5293
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1670
+ },
+ "elapsed_s": 79.0
+}

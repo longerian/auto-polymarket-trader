@@ -1,0 +1,94 @@
+{
+ "market_id": "4016640",
+ "match": "Le Mans FC vs Racing Club de Lens",
+ "kickoff": "2026-09-13T15:15:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Le Mans FC",
+   "player": "Sidibé",
+   "type": "returning",
+   "detail": "解禁复出",
+   "quote": "- Le Mans 阵容近齐整（Sidibé 解禁复出，Kocik/Colas 复出待定），场场进球、主场 2-2 平 Brest，票房售罄",
+   "message_id": "1548684245168427122",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Le Mans FC",
+   "player": "Kocik",
+   "type": "returning",
+   "detail": "复出待定",
+   "quote": "- Le Mans 阵容近齐整（Sidibé 解禁复出，Kocik/Colas 复出待定），场场进球、主场 2-2 平 Brest，票房售罄",
+   "message_id": "1548684245168427122",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Le Mans FC",
+   "player": "Colas",
+   "type": "returning",
+   "detail": "复出待定",
+   "quote": "- Le Mans 阵容近齐整（Sidibé 解禁复出，Kocik/Colas 复出待定），场场进球、主场 2-2 平 Brest，票房售罄",
+   "message_id": "1548684245168427122",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Nawrocki",
+   "type": "injury",
+   "detail": "ACL 赛季报销",
+   "quote": "- Lens 大面积伤停：Nawrocki（ACL 赛季报销）、Baidoo/Chavez/Titraoui 伤、Sagnan 停赛；周四刚踢欧冠客场（布拉格 2-3 十人取胜），疲劳+轮换风险真实",
+   "message_id": "1548684245168427122",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Baidoo",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "- Lens 大面积伤停：Nawrocki（ACL 赛季报销）、Baidoo/Chavez/Titraoui 伤、Sagnan 停赛；周四刚踢欧冠客场（布拉格 2-3 十人取胜），疲劳+轮换风险真实",
+   "message_id": "1548684245168427122",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Chavez",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "- Lens 大面积伤停：Nawrocki（ACL 赛季报销）、Baidoo/Chavez/Titraoui 伤、Sagnan 停赛；周四刚踢欧冠客场（布拉格 2-3 十人取胜），疲劳+轮换风险真实",
+   "message_id": "1548684245168427122",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Titraoui",
+   "type": "injury",
+   "detail": "伤停",
+   "quote": "- Lens 大面积伤停：Nawrocki（ACL 赛季报销）、Baidoo/Chavez/Titraoui 伤、Sagnan 停赛；周四刚踢欧冠客场（布拉格 2-3 十人取胜），疲劳+轮换风险真实",
+   "message_id": "1548684245168427122",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Racing Club de Lens",
+   "player": "Sagnan",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- Lens 大面积伤停：Nawrocki（ACL 赛季报销）、Baidoo/Chavez/Titraoui 伤、Sagnan 停赛；周四刚踢欧冠客场（布拉格 2-3 十人取胜），疲劳+轮换风险真实",
+   "message_id": "1548684245168427122",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 5,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

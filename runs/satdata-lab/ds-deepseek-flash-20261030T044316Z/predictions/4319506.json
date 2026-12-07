@@ -1,0 +1,27 @@
+{
+ "market_id": "4319506",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.24,
+  "draw": 0.25,
+  "away": 0.51
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap favors Paris SG by ~116 points, and PSG has dominated the recent head-to-head, though their current form is only moderate. Marseille\u2019s poor league position and 1W-0D-3L start limit their home credibility, but home advantage and PSG\u2019s tendency to draw away matches keep the home side live. I\u2019ll set PSG as clear favorite with a fairly standard draw share.\n\n{\"home\": 0.24, \"draw\": 0.25, \"away\": 0.51}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1597,
+  "completion_tokens": 6856,
+  "total_tokens": 8453,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6745
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1597
+ },
+ "elapsed_s": 40.5
+}

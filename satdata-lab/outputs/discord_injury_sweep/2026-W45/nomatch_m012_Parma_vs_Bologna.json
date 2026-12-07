@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_m012_Parma_vs_Bologna",
+ "match": "Parma Calcio 1913 vs Bologna FC 1909",
+ "kickoff_bj": "2026-11-07T17:00:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:1817e8a9-83af-4d76-9c33-622cfb0bf45c:1794063600598:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T15:03:36.334Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 23:00（北京时间）\n\n**认领候选**：m012 — Parma Calcio 1913 vs Bologna FC 1909（Serie A 第11轮，塔尔迪尼，北京时间 11-08 01:00 开球），run_id `t2-d04815a1084e47baff7fa586`\n\n**T-2 研究与复核要点**（Brave 搜索配额 402，已按降级契约走本地 SearXNG 完成检索）：\n- 博洛尼亚（客）近 5 轮 4 胜、客场 3 连胜（含圣西罗 4-2 胜米兰），Palladino 9 月上任后状态联赛最佳梯队；帕尔马 15 位积 8 分，主场 5 场仅 3 球，官方名单确认 Bernabé（大腿伤）/Drobnic/De Martis 缺阵\n- H2H 风险已核查：帕尔马近 3 次对话 2 胜、2 月刚 1-0 客胜；博洛尼亚 10 轮仅 1 场零封 → 平局风险不低，故仅 medium 置信\n- missing-signals 必查项（当季 form / H2H / 伤停名单 / 首发 / 教练变更 / illness）已逐项刷新：无 illness 信号，无新增教练变动\n- 结论 ranking：away > draw > home，market_consistency aligned（away 0.56-0.57）\n\n**最终决策**：策略侧产出 approve_trade 快照（BUY away @0.57，size 10.43，max loss $6.07，conservative 模式，preflight 全部通过），但执行被挡：\n\n🛑 **daily-auto-execute 返回 halted —— \"automatic trading is halted by an open diagnostic\"**（存在未关闭的诊断，自动交易被系统冻结）\n\n- 纸盘/真实订单号：无（未提交任何订单）\n- session_action=stop，本次 session 已按契约终止，不再认领后续候选\n- ⚠️ 请人工检查未关闭的 diagnostic（`python trader.py scan-progress --json` 或诊断面板）并裁定；该 approve 快照过期时间为 UTC 16:59（北京时间 11-08 00:59，开球前）"
+  }
+ ]
+}

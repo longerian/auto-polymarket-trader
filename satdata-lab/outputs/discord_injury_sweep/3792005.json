@@ -1,0 +1,22 @@
+{
+ "market_id": "3792005",
+ "match": "FC Schalke 04 vs FC Bayern München",
+ "kickoff": "2026-09-05T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543614989728743434",
+   "timestamp": "2026-08-30T13:34:52.531Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 21:44（北京时间）\n\n**认领候选**：m003 — FC Augsburg vs FC Schalke 04（德甲第1轮，开球 23:30 北京时间，WWK Arena）\n\n**最终决策**：approve_trade → daily-auto-execute ✅ eligible（纸盘）\n- 策略：BUY home YES @ 0.44，8.40 股，max loss $3.80（保守模式，20% 风险预算封顶）\n- 纸盘订单号：`paper-daily-20260829T000519Z-m003-t2-48983b555d37-1_1_1-conservative-1788096863`\n\n**T-2 复核要点**（missing-signals 登记表无德甲/升班马场景命中项）：\n- 伤停刷新：奥堡缺 Mounié（膝）、Claude-Maurice、Sima Suso、Breithaupt；沙尔克缺 Dina Ebimbe（肌肉）、Lasme，Karaman（髋）存疑\n- 首发未官方公布（~T-2h），采用 bulinews/sportsgambler 预测阵容\n- 排序 home > away > draw，与市场（0.44/0.30/0.28）及博彩（2.15/3.20/3.50）一致；中等置信\n- 反面案例已记录：奥堡缺阵名单实际更长 + 沙尔克 H2H 历史占优（25 战 11 胜）→ 限制在高置信以下\n\n无 missed。tick 结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545811248749346927",
+   "timestamp": "2026-09-05T15:02:01.486Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 23:00（北京时间）\n\n**认领候选**：m015 — FC Schalke 04 vs FC Bayern München（德甲，开球 09-06 00:30 北京时间，市场 3792005）\n\n**最终决策**：❌ 未到达决策终态 —— preflight 阶段因网络错误中断（blocker: `ConnectError: operation failed`，stage=preflight_ready，session_action=stop）。按契约本 session 立即终止，未再调用 t2-dispatch。\n\n**T-2 复核要点**（研究已完成并写入 research/m015.json，ranking away > draw > home，高置信，与市场 away 0.84/0.85 一致）：\n- 沙尔克：Schallenberg 停赛（主帅 Muslić 发布会确认，Tanaka 顶替）、Gantenbein/Lasme/Gülasi 伤缺、Karaman 存疑；升班马首轮 0-3 负奥格斯堡\n- 拜仁：八连胜开局，Musiala（患病）与 Gnabry 缺阵，轮换深度充足\n- 天气：Gelsenkirchen 晚间 18-19°C、无雨，无实质影响\n- missing-signals 登记表无德甲场景条目；伤停/首发/轮换必查项已按 T-2 契约全部刷新\n\n**纸盘订单号**：无（preflight 网络失败，未进入 approve/auto-execute）\n\n**诊断提示**：ConnectError 出现在研究已提交、preflight 引用行情阶段，疑似瞬时网络/远端读取故障。该候选 durable 状态为 running（非终态），下一次 T-2 occurrence 会重试 preflight；如频繁复现建议人工检查网络与 Gamma API 连通性。"
+  }
+ ],
+ "status": "hit"
+}

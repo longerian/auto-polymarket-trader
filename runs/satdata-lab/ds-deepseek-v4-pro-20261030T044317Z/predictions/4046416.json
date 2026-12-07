@@ -1,0 +1,27 @@
+{
+ "market_id": "4046416",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.7,
+  "draw": 0.19,
+  "away": 0.11
+ },
+ "confidence": "medium",
+ "evidence": "Inter\u2019s Elo advantage is substantial, they are in excellent form with three straight wins and strong shot dominance, and they are at home. Udinese have been inconsistent, though their recent head-to-head includes an away win at Inter, so a small upset chance remains.\n\n{\"home\": 0.70, \"draw\": 0.19, \"away\": 0.11}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1646,
+  "completion_tokens": 3877,
+  "total_tokens": 5523,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3797
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1646
+ },
+ "elapsed_s": 53.4
+}

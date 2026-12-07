@@ -1,0 +1,33 @@
+{
+ "market_id": "4319490",
+ "match": "FC Schalke 04 vs SV 07 Elversberg",
+ "kickoff": "2026-09-20T15:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548319220033523713",
+   "timestamp": "2026-09-12T13:07:48.436Z",
+   "pit_class": "t24",
+   "content": "# 📊 每日复盘 2026-09-12（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- ✅ Step 0–7 全部完成（锚点/上下文/纸盘 dry-run/归因/Hindsight/统计/调优评估/Evolution/容量监控/日报一次成型写入 + 首次备份 commit `a4d3af8`）\n- ✅ Step 9 策略调优落盘：AUTO_TUNING_RULES.md 已整文件重写（**全部再触发项按一调一停维持，无参数变更**）\n- ⚠️ Step 9a 二次同步：本地 commit `d35b983` 已完成（fuse 读仓库本地副本 memory/patterns/ 即时生效，熔断表本次无变更），但 **git push 被拒**（non-fast-forward：远程 master 领先，且本地当前在 `agent/i126-t24-name-resolution` 分支）。产物已全部落盘无丢失；次日 run 需先 reconcile 远程 master 再推送\n\n### 今日结算\n- 纸盘：19 笔订单等待 resolve（0 笔 ready），无结算\n- 研究维度 resolve 3 场（北京 9/12 凌晨）：Rennes 主胜 ✅、Sevilla 主胜 ✅（T2）、**Union Berlin 1-3 Schalke ❌**（T24 home 0.43/low）\n\n### 归因分析（Union Berlin 1-3 Schalke）\n- Gosens 反戈 + Aouchiche 46'，沙尔克取 2023 年 5 月以来首场德甲胜利，延续 0-0 拜仁防守势头（Sky Sport DE + ESPN 401884793 + FOX 交叉印证）\n- T24 research（cutoff 9/10）已写入 Union 防线脆弱/长伤病 + Schalke 精英防守验证，confidence 已 low → **execution_of_known_risk**\n\n### 🔍 Hindsight Gap\n- 新错误市场 1 场归因完成（execution_of_known_risk），missing-signals 无新增（累计 28 场 0 场 research_gap），**pending=0**"
+  },
+  {
+   "id": "1547399953960280094",
+   "timestamp": "2026-09-10T00:14:58.325Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-09-10 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（degraded：8 条活跃 diagnostics + 1 条 failed workflow 历史告警，非本次阻塞）\n- DB 备份 ✅（trader-20260910T000329Z.db，53MB，pruned 1）\n- 调优规则/教训/missing-signals/熔断检查 ✅（无熔断中联赛；无新增 missing signal 必查命中）\n- 扫描（daily-run）✅ workflow `wf-20260910T000336Z-e308e999dd8f`\n- T-24 研究 ✅ K3 delegation: research 4/4 valid, 0 pending（k3-on；m003 因 K3 quota 回落 GLM-5.2，验证仍 completed_valid）\n- 结算 sync/settle/reconcile ✅\n- T-2 调度 ✅ 已内化 SQLite（本 session 未创建任何 cron/one-shot）\n- 决策日志 + 记忆备份 ✅（backup 已推送 github）\n\n### 📋 READY 比赛（北京时间，开球 9/12 凌晨）\n- **m002 法甲 | 雷恩 Stade Rennais vs 马赛 Marseille**（09-12 02:45）→ RECOMMEND 主胜 0.46，confidence medium\n- **m004 西甲 | 塞维利亚 Sevilla vs 瓦伦西亚 Valencia**（09-12 03:00）→ RECOMMEND 主胜 0.46，confidence medium\n- **m001 德甲 | 柏林联合 Union Berlin vs 沙尔克04 Schalke 04**（09-12 02:30）→ RECOMMEND 主胜 0.43，confidence low（沙尔克刚 0-0 逼平拜仁 + 伤停名单双长，contrary_case 较重）"
+  },
+  {
+   "id": "1545811248749346927",
+   "timestamp": "2026-09-05T15:02:01.486Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 23:00（北京时间）\n\n**认领候选**：m015 — FC Schalke 04 vs FC Bayern München（德甲，开球 09-06 00:30 北京时间，市场 3792005）\n\n**最终决策**：❌ 未到达决策终态 —— preflight 阶段因网络错误中断（blocker: `ConnectError: operation failed`，stage=preflight_ready，session_action=stop）。按契约本 session 立即终止，未再调用 t2-dispatch。\n\n**T-2 复核要点**（研究已完成并写入 research/m015.json，ranking away > draw > home，高置信，与市场 away 0.84/0.85 一致）：\n- 沙尔克：Schallenberg 停赛（主帅 Muslić 发布会确认，Tanaka 顶替）、Gantenbein/Lasme/Gülasi 伤缺、Karaman 存疑；升班马首轮 0-3 负奥格斯堡\n- 拜仁：八连胜开局，Musiala（患病）与 Gnabry 缺阵，轮换深度充足\n- 天气：Gelsenkirchen 晚间 18-19°C、无雨，无实质影响\n- missing-signals 登记表无德甲场景条目；伤停/首发/轮换必查项已按 T-2 契约全部刷新\n\n**纸盘订单号**：无（preflight 网络失败，未进入 approve/auto-execute）\n\n**诊断提示**：ConnectError 出现在研究已提交、preflight 引用行情阶段，疑似瞬时网络/远端读取故障。该候选 durable 状态为 running（非终态），下一次 T-2 occurrence 会重试 preflight；如频繁复现建议人工检查网络与 Gamma API 连通性。"
+  },
+  {
+   "id": "1543614989728743434",
+   "timestamp": "2026-08-30T13:34:52.531Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 21:44（北京时间）\n\n**认领候选**：m003 — FC Augsburg vs FC Schalke 04（德甲第1轮，开球 23:30 北京时间，WWK Arena）\n\n**最终决策**：approve_trade → daily-auto-execute ✅ eligible（纸盘）\n- 策略：BUY home YES @ 0.44，8.40 股，max loss $3.80（保守模式，20% 风险预算封顶）\n- 纸盘订单号：`paper-daily-20260829T000519Z-m003-t2-48983b555d37-1_1_1-conservative-1788096863`\n\n**T-2 复核要点**（missing-signals 登记表无德甲/升班马场景命中项）：\n- 伤停刷新：奥堡缺 Mounié（膝）、Claude-Maurice、Sima Suso、Breithaupt；沙尔克缺 Dina Ebimbe（肌肉）、Lasme，Karaman（髋）存疑\n- 首发未官方公布（~T-2h），采用 bulinews/sportsgambler 预测阵容\n- 排序 home > away > draw，与市场（0.44/0.30/0.28）及博彩（2.15/3.20/3.50）一致；中等置信\n- 反面案例已记录：奥堡缺阵名单实际更长 + 沙尔克 H2H 历史占优（25 战 11 胜）→ 限制在高置信以下\n\n无 missed。tick 结束。"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

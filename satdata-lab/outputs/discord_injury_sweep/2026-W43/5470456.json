@@ -1,0 +1,19 @@
+{
+ "market_id": "5470456",
+ "match": "Celtic FC vs RC Celta de Vigo",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562885546856943790",
+   "timestamp": "2026-10-22T17:49:11.380000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 01:55（北京时间）\n\n- **认领候选**: m014（market 5470456，workflow wf-20261021T000543Z-68982adbd5fd）\n- **过程**: daily-run 返回 required_action=research_t24（T-24 研究缺失）→ 执行 k3-dispatch 单候选补产，status=completed_valid，T-24 研究已原子 promote\n- **最终状态**: budget_deferred（预算守卫触发）——该 occurrence 已 durable requeue，本次 claim lease 已释放；T-24 检查点已落盘，**下一个 15 分钟 tick 会自动重新认领并从检查点续跑 T-2 阶梯**，无需人工干预\n- **最终决策**: 未到达（T-2 研究尚未开始），无订单\n- 纸盘订单号：无（远程写未发生）\n\nsession_action=stop，本次 session 按契约结束。"
+  },
+  {
+   "id": "1562896363686207551",
+   "timestamp": "2026-10-22T18:32:10.313000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 02:30（北京时间）\n\n**认领候选**：m014 — Celtic FC vs RC Celta de Vigo（UEL，开赛 10-23 03:00 北京时间）\n**最终决策**：🚫 终态 **no_trade**（T-2 复核完成，gates 未通过，无纸盘订单）\n\n**T-2 复核要点**\n- 凯尔特人周日联赛 7-1 血洗 Hearts、主场气势强；塞尔塔欧战客场至今不胜且锋线减员严重（Borja Iglesias、Miguel Román、Starfelt、Núñez/Anxo Rodríguez 均缺阵）→ 主队小幅占优\n- 反面：凯尔特人本赛季欧战状态低迷（近 5 场 W-L-W-L-L），且 CCV/Johnston 伤缺、预计替补后防线，市场三方价差极窄（home 0.39 / draw 0.27 / away 0.34），无明确 edge\n- missing-signals 登记表必查项已刷新：UEL 轮换动机/欧战客场疲软/球队 illness 场景均已检索，无未覆盖命中；研究置信度 low（开赛临近、官方首发未公布、web 配额受限）\n\n**容量提示**：本时段 cohort 4 个 due / 2 个 worker 槽位（t2_capacity_overload），本 tick 按 batch-size 1 仅处理本候选，其余留给后续 tick。\nmissed：无"
+  }
+ ]
+}

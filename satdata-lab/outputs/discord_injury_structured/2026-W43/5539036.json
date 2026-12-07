@@ -1,0 +1,104 @@
+{
+ "market_id": "5539036",
+ "match": "Valencia CF vs Villarreal CF",
+ "kickoff": "2026-10-24T16:30:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Valencia CF",
+   "player": "Sadiq",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Valencia CF",
+   "player": "Canos",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Valencia CF",
+   "player": "D.Lopez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Valencia CF",
+   "player": "Foulquier",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Valencia CF",
+   "player": "Copete",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Villarreal CF",
+   "player": "Pepe",
+   "type": "injury",
+   "detail": "眼伤缺阵",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Villarreal CF",
+   "player": "Romero",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Villarreal CF",
+   "player": "Saliba",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Villarreal CF",
+   "player": "Buchanan",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- 伤停：瓦伦 Sadiq/Canos/D.Lopez 缺阵，Foulquier/Copete 存疑；比利亚雷亚尔 Pepe 眼伤缺阵，Romero/Saliba 存疑，Buchanan 复出",
+   "message_id": "1563587670616182805",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 1,
+  "home_doubt": 2,
+  "away_doubt": 2
+ },
+ "status": "ok"
+}

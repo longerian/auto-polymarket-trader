@@ -1,0 +1,104 @@
+{
+ "market_id": "5015038",
+ "match": "FC Barcelona vs Getafe CF",
+ "kickoff": "2026-10-10T16:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "FC Barcelona",
+   "player": "Raphinha",
+   "type": "injury",
+   "detail": "大腿水肿缺阵本轮+欧冠（new_since_t24，Flick 官方确认）",
+   "quote": "- **伤停刷新（T-24→T-2 变化）**：Flick 发布会官方确认 **Raphinha（大腿水肿）与 De Jong 缺阵本轮+欧冠**（ESPN/AFP 交叉）；Christensen、Bardghji 长期缺阵。门将 Joan García 伤愈回归首发（Marca 确认）",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Barcelona",
+   "player": "De Jong",
+   "type": "injury",
+   "detail": "缺阵本轮+欧冠（new_since_t24，Flick 官方确认）",
+   "quote": "- **伤停刷新（T-24→T-2 变化）**：Flick 发布会官方确认 **Raphinha（大腿水肿）与 De Jong 缺阵本轮+欧冠**（ESPN/AFP 交叉）；Christensen、Bardghji 长期缺阵。门将 Joan García 伤愈回归首发（Marca 确认）",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Barcelona",
+   "player": "Christensen",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- **伤停刷新（T-24→T-2 变化）**：Flick 发布会官方确认 **Raphinha（大腿水肿）与 De Jong 缺阵本轮+欧冠**（ESPN/AFP 交叉）；Christensen、Bardghji 长期缺阵。门将 Joan García 伤愈回归首发（Marca 确认）",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Barcelona",
+   "player": "Bardghji",
+   "type": "injury",
+   "detail": "长期缺阵",
+   "quote": "- **伤停刷新（T-24→T-2 变化）**：Flick 发布会官方确认 **Raphinha（大腿水肿）与 De Jong 缺阵本轮+欧冠**（ESPN/AFP 交叉）；Christensen、Bardghji 长期缺阵。门将 Joan García 伤愈回归首发（Marca 确认）",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "FC Barcelona",
+   "player": "Joan García",
+   "type": "returning",
+   "detail": "伤愈回归首发（门将，Marca 确认）",
+   "quote": "- **伤停刷新（T-24→T-2 变化）**：Flick 发布会官方确认 **Raphinha（大腿水肿）与 De Jong 缺阵本轮+欧冠**（ESPN/AFP 交叉）；Christensen、Bardghji 长期缺阵。门将 Joan García 伤愈回归首发（Marca 确认）",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Juanmi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **Getafe 侧**：Juanmi、Uche 缺阵；Abqar/Femenía 存疑；**客场 4 战全败且 0 进球**，全队联赛仅 4 球",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Uche",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **Getafe 侧**：Juanmi、Uche 缺阵；Abqar/Femenía 存疑；**客场 4 战全败且 0 进球**，全队联赛仅 4 球",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Abqar",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **Getafe 侧**：Juanmi、Uche 缺阵；Abqar/Femenía 存疑；**客场 4 战全败且 0 进球**，全队联赛仅 4 球",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Femenía",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **Getafe 侧**：Juanmi、Uche 缺阵；Abqar/Femenía 存疑；**客场 4 战全败且 0 进球**，全队联赛仅 4 球",
+   "message_id": "1558491632024686643",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "5062298",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.23,
+  "away": 0.14
+ },
+ "confidence": "high",
+ "evidence": "Reasoning: The Elo gap (+108.3, with home edge already baked in) translates to an expected home score around 0.65, making Freiburg a clear favorite. The early-season table reinforces this: Freiburg are 3rd (12 GF / 3 GA) while Schalke are 13th with just 3 goals in 4 games — a blunt attack facing one of the league's tightest defenses. Freiburg's recent form (5-0, 4-1, 1-0, 2-2) is far stronger than…",
+ "veto_reasons": []
+}

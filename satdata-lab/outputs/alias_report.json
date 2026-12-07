@@ -1,0 +1,15 @@
+{
+ "settled_t24_top5_markets": 162,
+ "distinct_team_names": 96,
+ "team_names_matched": 96,
+ "team_match_rate": 1.0,
+ "fixtures_matched": 161,
+ "fixture_match_rate": 0.9938,
+ "by_league": {
+  "bun": 24,
+  "fl1": 25,
+  "sea": 35,
+  "lal": 46,
+  "epl": 31
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "market_id": null,
+ "match": "VfB Stuttgart vs Club Atlético de Madrid",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Al-Dakhil",
+   "type": "doubt",
+   "detail": "伤停/成疑",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Zagadou",
+   "type": "doubt",
+   "detail": "伤停/成疑",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Mittelstädt",
+   "type": "doubt",
+   "detail": "伤停/成疑",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Nartey",
+   "type": "doubt",
+   "detail": "伤停/成疑",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Tiago Tomás",
+   "type": "doubt",
+   "detail": "伤停/成疑",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "VfB Stuttgart",
+   "player": "Diehl",
+   "type": "doubt",
+   "detail": "伤停/成疑",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Club Atlético de Madrid",
+   "player": "Koke",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Club Atlético de Madrid",
+   "player": "Romero",
+   "type": "injury",
+   "detail": "内收肌伤缺阵",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Club Atlético de Madrid",
+   "player": "Cardoso",
+   "type": "return",
+   "detail": "病愈回归",
+   "quote": "- 伤停刷新（UEFA 官方预计阵容）：马竞缺 Koke（肌肉）+ Romero（内收肌），Cardoso 病愈回归；斯图加特 6 人伤停/成疑（Al-Dakhil、Zagadou、Mittelstädt、Nartey、Tiago Tomás、Diehl），防线深度受损",
+   "message_id": "1562149047803060366",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 2,
+  "home_doubt": 6,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

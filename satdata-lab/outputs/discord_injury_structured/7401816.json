@@ -1,0 +1,56 @@
+{
+ "market_id": "7401816",
+ "match": "SSC Napoli vs US Lecce",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Ilic",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lecce 22 人名单（PianetaLecce 引 Di Francesco 发布会）：停赛 Veiga + 伤缺 Ilic/Kaba/Pierotti/Gandelman(背)/Tiago Gabriel，客队缺阵清单较 T-24 进一步扩大",
+   "message_id": "call_98a169fc8ffb4ee6853c2d48:0",
+   "pit_class": "t24"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Kaba",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lecce 22 人名单（PianetaLecce 引 Di Francesco 发布会）：停赛 Veiga + 伤缺 Ilic/Kaba/Pierotti/Gandelman(背)/Tiago Gabriel，客队缺阵清单较 T-24 进一步扩大",
+   "message_id": "call_98a169fc8ffb4ee6853c2d48:0",
+   "pit_class": "t24"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Pierotti",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lecce 22 人名单（PianetaLecce 引 Di Francesco 发布会）：停赛 Veiga + 伤缺 Ilic/Kaba/Pierotti/Gandelman(背)/Tiago Gabriel，客队缺阵清单较 T-24 进一步扩大",
+   "message_id": "call_98a169fc8ffb4ee6853c2d48:0",
+   "pit_class": "t24"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Gandelman",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lecce 22 人名单（PianetaLecce 引 Di Francesco 发布会）：停赛 Veiga + 伤缺 Ilic/Kaba/Pierotti/Gandelman(背)/Tiago Gabriel，客队缺阵清单较 T-24 进一步扩大",
+   "message_id": "call_98a169fc8ffb4ee6853c2d48:0",
+   "pit_class": "t24"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Tiago Gabriel",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Lecce 22 人名单（PianetaLecce 引 Di Francesco 发布会）：停赛 Veiga + 伤缺 Ilic/Kaba/Pierotti/Gandelman(背)/Tiago Gabriel，客队缺阵清单较 T-24 进一步扩大",
+   "message_id": "call_98a169fc8ffb4ee6853c2d48:0",
+   "pit_class": "t24"
+  }
+ ]
+}

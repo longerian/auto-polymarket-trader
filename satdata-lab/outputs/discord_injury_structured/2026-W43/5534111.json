@@ -1,0 +1,104 @@
+{
+ "market_id": "5534111",
+ "match": "SC Paderborn 07 vs Hamburger SV",
+ "kickoff": "2026-10-24T13:30:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "SC Paderborn 07",
+   "player": "Batista Meier",
+   "type": "injury",
+   "detail": "踝伤确认缺阵",
+   "quote": "- **Paderborn（主队）**：升班马，9/21 才获赛季首胜，近期 2:2 平不莱梅；Batista Meier（踝伤）确认缺阵，Hoffmeier/Gayret 仍单独训练；队长 Götze 伤愈复出",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SC Paderborn 07",
+   "player": "Hoffmeier",
+   "type": "doubt",
+   "detail": "单独训练",
+   "quote": "- **Paderborn（主队）**：升班马，9/21 才获赛季首胜，近期 2:2 平不莱梅；Batista Meier（踝伤）确认缺阵，Hoffmeier/Gayret 仍单独训练；队长 Götze 伤愈复出",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SC Paderborn 07",
+   "player": "Gayret",
+   "type": "doubt",
+   "detail": "单独训练",
+   "quote": "- **Paderborn（主队）**：升班马，9/21 才获赛季首胜，近期 2:2 平不莱梅；Batista Meier（踝伤）确认缺阵，Hoffmeier/Gayret 仍单独训练；队长 Götze 伤愈复出",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "SC Paderborn 07",
+   "player": "Götze",
+   "type": "return",
+   "detail": "伤愈复出",
+   "quote": "- **Paderborn（主队）**：升班马，9/21 才获赛季首胜，近期 2:2 平不莱梅；Batista Meier（踝伤）确认缺阵，Hoffmeier/Gayret 仍单独训练；队长 Götze 伤愈复出",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hamburger SV",
+   "player": "Daka",
+   "type": "return",
+   "detail": "复出可用",
+   "quote": "- **HSV（客队）**：状态强势反弹——开局 0 分 0:12 后三连胜（1:0 胜斯图加特、3:2 胜霍芬海姆）；周四发布会确认 Daka/Lokonga/Jatta 复出可用，Grönbaek 已伤愈回归；隐患是中卫线上两处问号（Capaldo 等），队长 Remberg 十字韧带长期缺阵",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hamburger SV",
+   "player": "Lokonga",
+   "type": "return",
+   "detail": "复出可用",
+   "quote": "- **HSV（客队）**：状态强势反弹——开局 0 分 0:12 后三连胜（1:0 胜斯图加特、3:2 胜霍芬海姆）；周四发布会确认 Daka/Lokonga/Jatta 复出可用，Grönbaek 已伤愈回归；隐患是中卫线上两处问号（Capaldo 等），队长 Remberg 十字韧带长期缺阵",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hamburger SV",
+   "player": "Jatta",
+   "type": "return",
+   "detail": "复出可用",
+   "quote": "- **HSV（客队）**：状态强势反弹——开局 0 分 0:12 后三连胜（1:0 胜斯图加特、3:2 胜霍芬海姆）；周四发布会确认 Daka/Lokonga/Jatta 复出可用，Grönbaek 已伤愈回归；隐患是中卫线上两处问号（Capaldo 等），队长 Remberg 十字韧带长期缺阵",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hamburger SV",
+   "player": "Grönbaek",
+   "type": "return",
+   "detail": "伤愈回归",
+   "quote": "- **HSV（客队）**：状态强势反弹——开局 0 分 0:12 后三连胜（1:0 胜斯图加特、3:2 胜霍芬海姆）；周四发布会确认 Daka/Lokonga/Jatta 复出可用，Grönbaek 已伤愈回归；隐患是中卫线上两处问号（Capaldo 等），队长 Remberg 十字韧带长期缺阵",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Hamburger SV",
+   "player": "Remberg",
+   "type": "injury",
+   "detail": "十字韧带长期缺阵",
+   "quote": "- **HSV（客队）**：状态强势反弹——开局 0 分 0:12 后三连胜（1:0 胜斯图加特、3:2 胜霍芬海姆）；周四发布会确认 Daka/Lokonga/Jatta 复出可用，Grönbaek 已伤愈回归；隐患是中卫线上两处问号（Capaldo 等），队长 Remberg 十字韧带长期缺阵",
+   "message_id": "1563524566804987978",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 1,
+  "home_doubt": 2,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

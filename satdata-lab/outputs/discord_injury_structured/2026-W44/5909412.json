@@ -1,0 +1,25 @@
+{
+ "market_id": "5909412",
+ "match": "Como 1907 vs Venezia FC",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "Como",
+   "player": "Kea",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "# ⏱️ T-2 Dispatcher | 2026-11-01 17:31（北京时间）\n\n**认领候选**：m023 — Como 1907 vs Venezia FC（Serie A 第10轮，北京时间 19:30 开球，市场 5909412）\n\n**最终决策**：approve_trade ✅（auto 模式，纸盘成交）\n\n**T-2 复核要点**：\n- 伤停刷新（DAZN IT）：Como 缺 Kean/Diao/Jesús Rodríguez/Chalobah，Addai 待评估",
+   "message_id": "3f527dd9-397c-49b0-87b9-2ab0cfe4353d",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Venezia",
+   "player": "Fra",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Venezia 缺 Franjic/Adorante，Correia/Šverko 存疑",
+   "message_id": "3f527dd9-397c-49b0-87b9-2ab0cfe4353d",
+   "pit_class": "t2"
+  }
+ ]
+}

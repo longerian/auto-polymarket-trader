@@ -1,0 +1,14 @@
+{
+ "week": "2026-W44",
+ "window_start": "2026-10-25T13:24:00Z",
+ "window_end": "2026-11-01T13:02:22.870Z",
+ "source": "OpenClaw session history (agent:main:discord:channel:1535132427918385212) — message read tool unavailable in isolated cron context; archived from delivery transcripts with internal transcript ids",
+ "total_messages": 93,
+ "t24_messages": 14,
+ "t2_messages": 79,
+ "matches_covered": 44,
+ "matches_with_market_id": 29,
+ "matches_without_market_id": 22,
+ "discarded_post_kickoff": 8,
+ "no_injury_content_kept_as_research": 66
+}

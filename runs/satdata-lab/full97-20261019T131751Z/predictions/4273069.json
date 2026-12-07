@@ -1,0 +1,12 @@
+{
+ "market_id": "4273069",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.38,
+  "draw": 0.28,
+  "away": 0.34
+ },
+ "confidence": "low",
+ "evidence": "**Reasoning:** - **Elo:** Raw gap favors Hull by 31.7, but with ~+65 home advantage baked in, Newcastle's effective edge is ~+33, making them a modest favorite on neutral-ground strength. - **Table/form:** Hull sit 4th, unbeaten (2W-2D-0L), with the league's best defensive profile in this snapshot (GA 2, GD +3), including a 2-0 home win over Man United and a creditable 2-2 at Chelsea. Newcastle ar…",
+ "veto_reasons": []
+}

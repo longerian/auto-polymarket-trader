@@ -1,0 +1,134 @@
+{
+ "market_id": "5015068",
+ "match": "Real Madrid CF vs Villarreal CF",
+ "kickoff": "2026-10-10T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Huijsen",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- 伤停刷新：皇马 Huijsen 停赛 + Mendy/Asencio/Rodrygo/Militão 长伤缺；Mbappé（膝）与 Konaté（膝）国际赛日小伤但已入选大名单（Yahoo 跟队记者确认）；Valverde（踝）赛前评估疑问",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Mendy",
+   "type": "injury",
+   "detail": "长伤缺阵",
+   "quote": "- 伤停刷新：皇马 Huijsen 停赛 + Mendy/Asencio/Rodrygo/Militão 长伤缺；Mbappé（膝）与 Konaté（膝）国际赛日小伤但已入选大名单（Yahoo 跟队记者确认）；Valverde（踝）赛前评估疑问",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Asencio",
+   "type": "injury",
+   "detail": "长伤缺阵",
+   "quote": "- 伤停刷新：皇马 Huijsen 停赛 + Mendy/Asencio/Rodrygo/Militão 长伤缺；Mbappé（膝）与 Konaté（膝）国际赛日小伤但已入选大名单（Yahoo 跟队记者确认）；Valverde（踝）赛前评估疑问",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Rodrygo",
+   "type": "injury",
+   "detail": "长伤缺阵",
+   "quote": "- 伤停刷新：皇马 Huijsen 停赛 + Mendy/Asencio/Rodrygo/Militão 长伤缺；Mbappé（膝）与 Konaté（膝）国际赛日小伤但已入选大名单（Yahoo 跟队记者确认）；Valverde（踝）赛前评估疑问",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Militão",
+   "type": "injury",
+   "detail": "长伤缺阵",
+   "quote": "- 伤停刷新：皇马 Huijsen 停赛 + Mendy/Asencio/Rodrygo/Militão 长伤缺；Mbappé（膝）与 Konaté（膝）国际赛日小伤但已入选大名单（Yahoo 跟队记者确认）；Valverde（踝）赛前评估疑问",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Mbappé",
+   "type": "doubt",
+   "detail": "膝小伤但已入选大名单",
+   "quote": "- 伤停刷新：皇马 Huijsen 停赛 + Mendy/Asencio/Rodrygo/Militão 长伤缺；Mbappé（膝）与 Konaté（膝）国际赛日小伤但已入选大名单（Yahoo 跟队记者确认）；Valverde（踝）赛前评估疑问",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Konaté",
+   "type": "doubt",
+   "detail": "膝小伤但已入选大名单",
+   "quote": "- 伤停刷新：皇马 Huijsen 停赛 + Mendy/Asencio/Rodrygo/Militão 长伤缺；Mbappé（膝）与 Konaté（膝）国际赛日小伤但已入选大名单（Yahoo 跟队记者确认）；Valverde（踝）赛前评估疑问",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Madrid CF",
+   "player": "Valverde",
+   "type": "doubt",
+   "detail": "踝伤赛前评估疑问",
+   "quote": "- 伤停刷新：皇马 Huijsen 停赛 + Mendy/Asencio/Rodrygo/Militão 长伤缺；Mbappé（膝）与 Konaté（膝）国际赛日小伤但已入选大名单（Yahoo 跟队记者确认）；Valverde（踝）赛前评估疑问",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Villarreal CF",
+   "player": "Buchanan",
+   "type": "injury",
+   "detail": "确认缺阵",
+   "quote": "- 比利亚雷亚尔：Buchanan 确认缺阵，Akhomach/Comesaña/Foyth 伤愈归队，无其他伤停（Mundo Deportivo 西语源交叉）",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Villarreal CF",
+   "player": "Akhomach",
+   "type": "returning",
+   "detail": "伤愈归队",
+   "quote": "- 比利亚雷亚尔：Buchanan 确认缺阵，Akhomach/Comesaña/Foyth 伤愈归队，无其他伤停（Mundo Deportivo 西语源交叉）",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Villarreal CF",
+   "player": "Comesaña",
+   "type": "returning",
+   "detail": "伤愈归队",
+   "quote": "- 比利亚雷亚尔：Buchanan 确认缺阵，Akhomach/Comesaña/Foyth 伤愈归队，无其他伤停（Mundo Deportivo 西语源交叉）",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Villarreal CF",
+   "player": "Foyth",
+   "type": "returning",
+   "detail": "伤愈归队",
+   "quote": "- 比利亚雷亚尔：Buchanan 确认缺阵，Akhomach/Comesaña/Foyth 伤愈归队，无其他伤停（Mundo Deportivo 西语源交叉）",
+   "message_id": "1558532907297939458",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 1,
+  "home_doubt": 3,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

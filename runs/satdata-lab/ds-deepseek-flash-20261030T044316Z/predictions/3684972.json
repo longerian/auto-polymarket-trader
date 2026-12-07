@@ -1,0 +1,27 @@
+{
+ "market_id": "3684972",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.17,
+  "draw": 0.23,
+  "away": 0.6
+ },
+ "confidence": "medium",
+ "evidence": "Roma hold a clear Elo edge (~160 points, still substantial after home advantage), superior recent form, and a dominant head-to-head record (four wins and a draw in the last five). Lecce\u2019s opening win was useful but based on fewer shots than Venezia, while Roma\u2019s 4-0 win reflects stronger underlying performance. This makes an away win most likely, with draw next and a low but non-trivial home probability.\n\n{\"home\": 0.17, \"draw\": 0.23, \"away\": 0.60}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1608,
+  "completion_tokens": 713,
+  "total_tokens": 2321,
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 596
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 200
+ },
+ "elapsed_s": 5.2
+}

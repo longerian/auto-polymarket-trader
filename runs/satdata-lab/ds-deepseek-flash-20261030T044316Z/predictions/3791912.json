@@ -1,0 +1,27 @@
+{
+ "market_id": "3791912",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.23,
+  "away": 0.17
+ },
+ "confidence": "medium",
+ "evidence": "Lens have a meaningful Elo edge (1601.9 vs 1480.0), home advantage, and stronger early-season goal output. Lorient sit lower in the table with only one goal in two league matches, though their recent form includes some resilient results and a recent 2-1 H2H win over Lens. Overall, the data favours a Lens home win, with draw as the second-most likely outcome.\n\n{\"home\": 0.60, \"draw\": 0.23, \"away\": 0.17}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1591,
+  "completion_tokens": 1524,
+  "total_tokens": 3115,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1411
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1591
+ },
+ "elapsed_s": 10.1
+}

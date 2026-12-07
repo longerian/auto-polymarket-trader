@@ -1,0 +1,63 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-03T19:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Premier League 2026-27 (season 2026-27)
+Kickoff: 2026-09-04T19:00:00+00:00
+Home team: Ipswich  |  Away team: Liverpool
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Ipswich: 1373.9
+Liverpool: 1556.3
+(Elo difference home-away: -182.4; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Ipswich: rank 12, 2P 1W 0D 1L, GF 4 GA 6 GD -2, 3 pts
+  Liverpool: rank 13, 2P 0W 2D 0L, GF 4 GA 4 GD +0, 2 pts
+Neighbouring table rows:
+  10. Man United       2P 1W 0D 1L 5:4 GD+1 3pts
+  11. Sunderland       2P 1W 0D 1L 2:2 GD+0 3pts
+  12. Ipswich          2P 1W 0D 1L 4:6 GD-2 3pts
+  13. Liverpool        2P 0W 2D 0L 4:4 GD+0 2pts
+  14. Bournemouth      2P 0W 1D 1L 2:3 GD-1 1pts
+
+=== RECENT FORM — last 10 completed matches, Ipswich (newest first) ===
+  - 2026-08-30 [eng.1] vs Man United (A): 2-5 (A, shots 9-33 (SOT 5-11))
+  - 2026-08-22 [eng.1] vs Sunderland (H): 2-1 (H, shots 10-11 (SOT 3-4))
+  - 2025-05-25 [eng.1] vs West Ham (H): 1-3 (A, shots 14-10 (SOT 4-6))
+  - 2025-05-18 [eng.1] vs Leicester (A): 0-2 (A, shots 20-9 (SOT 2-3))
+  - 2025-05-10 [eng.1] vs Brentford (H): 0-1 (A, shots 11-15 (SOT 4-5))
+  - 2025-05-03 [eng.1] vs Everton (A): 2-2 (D, shots 12-8 (SOT 5-3))
+  - 2025-04-26 [eng.1] vs Newcastle (A): 0-3 (A, shots 4-25 (SOT 0-5))
+  - 2025-04-20 [eng.1] vs Arsenal (H): 0-4 (A, shots 4-24 (SOT 0-7))
+  - 2025-04-13 [eng.1] vs Chelsea (A): 2-2 (D, shots 13-34 (SOT 4-9))
+  - 2025-04-05 [eng.1] vs Wolves (H): 1-2 (A, shots 6-22 (SOT 2-7))
+
+=== RECENT FORM — last 10 completed matches, Liverpool (newest first) ===
+  - 2026-08-29 [eng.1] vs Nott'm Forest (H): 2-2 (D, shots 13-12 (SOT 4-3))
+  - 2026-08-23 [eng.1] vs Newcastle (A): 2-2 (D, shots 27-13 (SOT 7-4))
+  - 2026-05-24 [eng.1] vs Brentford (H): 1-1 (D, shots 24-11 (SOT 8-2))
+  - 2026-05-15 [eng.1] vs Aston Villa (A): 2-4 (A, shots 16-14 (SOT 5-9))
+  - 2026-05-09 [eng.1] vs Chelsea (H): 1-1 (D, shots 8-6 (SOT 3-3))
+  - 2026-05-03 [eng.1] vs Man United (A): 2-3 (A, shots 13-18 (SOT 5-6))
+  - 2026-04-25 [eng.1] vs Crystal Palace (H): 3-1 (H, shots 9-14 (SOT 3-7))
+  - 2026-04-19 [eng.1] vs Everton (A): 2-1 (H, shots 14-10 (SOT 6-4))
+  - 2026-04-11 [eng.1] vs Fulham (H): 2-0 (H, shots 18-19 (SOT 5-4))
+  - 2026-03-21 [eng.1] vs Brighton (A): 1-2 (A, shots 12-16 (SOT 5-7))
+
+=== HEAD-TO-HEAD, most recent 2 meetings ===
+  - 2025-01-25 [eng.1] Liverpool 4-1 Ipswich
+  - 2024-08-17 [eng.1] Ipswich 0-2 Liverpool
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

@@ -1,0 +1,16 @@
+{
+ "market_id": "nomatch_CA_Osasuna_vs_Elche_CF",
+ "match": "CA Osasuna vs Elche CF",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Elche CF",
+   "player": "Buonanotte",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- Elche 倒数第二，上轮主场 2-3 负；Buonanotte 停赛，Rubén Sánchez/Boayar/Yago Santiago 伤缺",
+   "message_id": "call_58a82fa9dc8140dda48f339c:0",
+   "pit_class": "t2"
+  }
+ ]
+}

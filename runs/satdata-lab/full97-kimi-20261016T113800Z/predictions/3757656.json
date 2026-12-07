@@ -1,0 +1,12 @@
+{
+ "market_id": "3757656",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.3,
+  "away": 0.28
+ },
+ "confidence": "low",
+ "evidence": "Elo +7 微弱主场；两队开局均差（1W2L vs 0W2L）；Sociedad 上季末持续不胜但 H2H 主场占优。",
+ "veto_reasons": []
+}

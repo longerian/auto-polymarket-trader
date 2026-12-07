@@ -1,0 +1,13 @@
+{
+ "market_id": "4312337",
+ "match": "AC Milan vs US Lecce",
+ "kickoff": "2026-09-20T18:45:00+00:00",
+ "records": [],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "empty"
+}

@@ -1,0 +1,76 @@
+{
+ "market_id": "5098083",
+ "match": "Atalanta BC vs Venezia FC",
+ "kickoff": "2026-10-12T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1551236190013882401",
+   "timestamp": "2026-09-20T14:18:48.274Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 22:29（北京时间）\n\n**认领候选**：m014 — Juventus FC vs Atalanta BC（Serie A，开赛 2026-09-21 00:00 北京时间）\n**最终决策**：approve_trade ✅ → auto-execute 已执行\n\n## T-2 复核要点\n- **尤文伤停（刷新，无新增）**：Locatelli/Thuram/Cabal/Boga/Yildiz/Milik/Ekhator 均长期缺阵，无停赛；Spalletti 征召青年队补位（Tuttosport/Virgilio）\n- **Atalanta 临场折损**：赛前一天训练伤退主力中卫 Kossounou（T-2 必查项命中），Kristensen 顶替搭档 Scalvini（Tuttosport 引俱乐部官方公告）\n- **近况/体能**：尤文周中欧联 5-0 NEC 后主力复归；Atalanta 连败 Roma、Cagliari，客场 0 胜 2 平 2 负\n- **missing-signals 检查**：无 Serie A 同联赛命中条目；EPL「近况被淹没/欧战夹击」教训已纳入评估\n- **反面案例**：Atalanta 近 8 次做客都灵不败（2胜6平），尤文上次联赛主场赢 Atalanta 在 2018 年 → 置信度压至 medium\n- 排名 home > draw > away，与市场一致（尤文 ML ~1.70，隐含 ~56%）\n\n## 纸盘订单\n- 订单号：`paper-daily-20260920T000421Z-m014-t2-2331231fcb6e-1_1_1-conservative-1789913912`（PAPER）\n- 策略：football_1x2_bounded_loss conservative v1.1.1 | BUY home @ 0.57 × 13.08 | max_loss 7.62（0.20×ref capital）\n- policy：eligible（daily_used 0，未触限额）；sync 正常，无 reconciliation 异常"
+  },
+  {
+   "id": "1551232471004356705",
+   "timestamp": "2026-09-20T14:04:01.593Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 22:10（北京时间）\n\n**认领候选**：m014 — Juventus FC vs Atalanta BC（Serie A，开球 09-21 00:00 北京时间，市场 4312333）\n\n**本次进展**：\n- 完成 T-2 研究并写入 durable checkpoint `research-t2/m014.json`\n- Ranking：home > draw > away（与市场 0.56/0.25/0.18 对齐），置信度 medium\n- 证据 6 条 / 5 家独立来源（Gazzetta、Sky Sport Italia、Virgilio、Eurosport.it、Sports Mole/Yahoo），含意大利本地一手源\n\n**T-2 复核要点**：\n- 尤文伤缺极长：Locatelli、Thuram、Cambiaso、Yıldız、Boga、Cabal、Ekhator 全缺\n- 亚特兰大 Kossounou 伤缺（Kristensen 顶替中卫），Gaetano 解禁复出；Sarri 球队联赛两连败\n- H2H 与客场战绩利好尤文；但尤文伤员太多 + 亚特兰大作客都灵历来顽强 → 置信度止于 medium\n- missing-signals 登记表无 Serie A 直接命中条目；伤停/首发类信号已按契约全部刷新\n\n**最终状态**：`budget_deferred`（session_action=stop）— occurrence 已被 durable 重排队、租约释放，本次 tick 不再重跑；下一个 15 分钟 dispatcher tick 会从研究检查点恢复该候选（预计继续 preflight/approve 阶梯）"
+  },
+  {
+   "id": "1551232004404543630",
+   "timestamp": "2026-09-20T14:02:10.347Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 22:04（北京时间）\n\n- **认领候选**：m014 — Juventus vs Atalanta（Serie A，开赛 2026-09-21 00:00 北京时间，市场 4312333）\n- **T-24 追补**：该候选 T-24 研究缺失，已走 sanctioned k3-dispatch 单候选 producer（native fallback zai/glm-5.2），promote 校验通过（completed_valid）\n- **T-2 研究**：source ladder 完成（Gazzetta 当日阵容更新、Virgilio/Calciomercato/Corriere/Eurosport 交叉），research JSON 已写入 durable checkpoint。排序 home > draw > away，中等置信度（尤文 8 人伤缺 vs 亚特兰大两连败，双弱主场略优；Kelly 停赛状态来源冲突记入 limitations）\n- **最终决策**：❌ 未达终态 —— `budget_deferred`（tick 预算不足以安全完成剩余阶梯），occurrence 已 durable requeue、租约释放，无订单提交\n- **下一步**：下一个 15 分钟 tick 自动重新认领，从 research checkpoint 续跑，无需人工干预"
+  },
+  {
+   "id": "1548498002874863627",
+   "timestamp": "2026-09-13T00:58:13.587Z",
+   "pit_class": "t24",
+   "content": "<@1466434279243518082> # ⏱️ T-2 Dispatcher | 2026-09-13 00:47（北京时间）\n\n**认领候选**：m022 — Atalanta BC vs Cagliari Calcio（Serie A，开赛 09-13 02:45，market 3986276）\n\n**T-2 复核要点**\n- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补\n- 首发（Sky Sport probabile）：Atalanta 4-3-3，Kessié 有望首发；临场官宣未出（赛前1小时才公开）\n- 基本面：Atalanta 主场2连胜、主场对 Cagliari 历史胜率 58%；Cagliari 两连胜但3轮仅进2球；上次交锋 Cagliari 3-2 爆冷取胜（历史苦主 + 主队刚战罗马+欧战连轴疲劳 → 平局风险）\n- 结论：home > draw > away，medium 置信，与市场（0.56/0.25/0.17）一致；missing-signals 登记表无同联赛命中，轮换/伤停项已按契约重新刷新\n\n**最终决策**：研究通过，preflight approve_trade（BUY home @ 0.57，13.07 股，max loss 7.61，execution_mode=auto，ready=true）\n\n**纸盘/真实订单**：❌ 无订单 —— daily-auto-execute 返回 blocker：`claim ownership lost before auto execution`（认领所有权在执行前丢失），按 session_action=stop 契约立即终止本次 session，未做任何远程写。建议人工核查 claim/lease 状态后补处理（开赛前窗口仍约 2 小时）。\n\n# ⏱️ T-2 Dispatcher | 2026-09-13 01:45（北京时间）\n\n**认领候选**：market 3986276（workflow wf-20260911T000548Z-7da402cf0c22，candidate m022，run t2-1d847c06d1769dda0b410bb1，第 2 次认领）\n\n**最终决策**：❌ 终态失败（terminal_failed / investigate），无下单\n\n**诊断**：\n- T-2 研究与 finalize 均已完成（T-24 / T-2 指纹齐全），阶梯走完进入 awaiting_trade_approval 预检\n- 预检 blocker：**approved maximum price exceeded** —— 当前卖价 ask 0.58，策略限价 0.57（conservative 模式），超出批准的最高价格，未通过自动执行 gate\n- 其余 gate 正常：现金充足（756.54 USDC）、无 geo 限制、仓位/预算均合规\n\n**人工建议**：如认为 0.58 仍可接受，需人工评估是否调整该策略批准价格上限；自动化路径已按契约停止，无远程写入。\n\n这两个失败是什么问题  有bug吗"
+  },
+  {
+   "id": "1548374476436279297",
+   "timestamp": "2026-09-12T16:47:22.589Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 00:47（北京时间）\n\n**认领候选**：m022 — Atalanta BC vs Cagliari Calcio（Serie A，开赛 09-13 02:45，market 3986276）\n\n**T-2 复核要点**\n- 伤停刷新：Atalanta 缺 Gaetano（停赛）、Hien、Sulemana（伤），均为轮换级，主力框架完整；Cagliari 缺 Idrissi、Trepy、Borrelli、Felici，Mina 伤愈仅替补\n- 首发（Sky Sport probabile）：Atalanta 4-3-3，Kessié 有望首发；临场官宣未出（赛前1小时才公开）\n- 基本面：Atalanta 主场2连胜、主场对 Cagliari 历史胜率 58%；Cagliari 两连胜但3轮仅进2球；上次交锋 Cagliari 3-2 爆冷取胜（历史苦主 + 主队刚战罗马+欧战连轴疲劳 → 平局风险）\n- 结论：home > draw > away，medium 置信，与市场（0.56/0.25/0.17）一致；missing-signals 登记表无同联赛命中，轮换/伤停项已按契约重新刷新\n\n**最终决策**：研究通过，preflight approve_trade（BUY home @ 0.57，13.07 股，max loss 7.61，execution_mode=auto，ready=true）\n\n**纸盘/真实订单**：❌ 无订单 —— daily-auto-execute 返回 blocker：`claim ownership lost before auto execution`（认领所有权在执行前丢失），按 session_action=stop 契约立即终止本次 session，未做任何远程写。建议人工核查 claim/lease 状态后补处理（开赛前窗口仍约 2 小时）。"
+  },
+  {
+   "id": "1545837858131021955",
+   "timestamp": "2026-09-05T16:47:45.657Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 00:45（北京时间）\n\n**认领候选**：m020 — AS Roma vs Atalanta BC（Serie A 第3轮，开球 2026-09-06 02:45 北京时间，Olimpico）\n**run_id**：t2-56e13d5c843fadfa0a720cb9（claim_count 1）\n\n**最终决策**：❌ 终态 **no_trade**（T-2 复核后 finalize 否决，候选对本 workflow 终结，无订单提交）\n\n**T-2 复核要点**（意/英双语 source ladder，赛日实时刷新）：\n- **伤停**：双方均无停赛；Atalanta 缺 Hien（大腿伤，约 10 月复出）、Sulemana（膝伤，约 10 月复出），Kristensen（踝伤）存疑（DAZN 伤停汇总 + Di Marzio / Sky）\n- **首发刷新**：Roma 3-4-2-1，Dybala 伤愈进入首发，Malen 前 2 轮 5 球；Ndicka 首发/替补存在源间分歧（Sky 列 Ghilardi 首发 vs TuttoASRoma 赛日 14:28 表列 Ndicka 首发），记入 limitations\n- **状态/H2H**：Roma 两轮 8 进球 0 失球但 H2H 近 4 次交锋 0 胜 1 平 3 负被 Atalanta 压制，客队近 6 场 5 次零封——反向证据充分，不足以支撑高置信方向性下注\n- **天气/行程**：Olimpico 晚间 24-28°C、降水 0.2mm、微风（yr.no），无实质影响；双方均无欧战远征，休息对称\n- **missing-signals 必查项**：登记表无 Serie A 场景命中条目，无强制注入项\n\n研究 ranking：home > away > draw（medium confidence，与市场 aligned），但系统 T-2 复核判定不满足下注门槛 →"
+  },
+  {
+   "id": "1546120685125107817",
+   "timestamp": "2026-09-06T11:31:36.867Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 19:50（北京时间）\n\n**认领候选**：m003 — Frosinone Calcio vs Venezia FC（Serie A 第3轮，开球 21:00 北京时间，run t2-47870354552ff0be20bed3d4）\n\n**最终决策**：❌ no_trade（终态，策略 gates 未通过自动下单位置；无纸盘订单）\n\n**T-2 复核要点**（medium confidence，ranking: home > draw > away，与市场 home 0.37 / draw 0.28 / away 0.35 基本一致）：\n- 阵容/伤停刷新（Gazzetta 9/6 早7点更新）：Frosinone 无停赛无伤缺，Schmid 小腿伤愈回到首发；Venezia 缺 Sverko（髋，约第8轮回归）、Franjic（肩，米兰一役受伤）、Adorante（背）、Moreno（待评估），双方均无停赛\n- 近况：Frosinone 客场 3-0 胜 Fiorentina（上轮零封），Venezia 联赛两连败零进球、各项赛事三连败\n- 反面证据：市场定价接近五五开；Venezia 阵容仍有顶级联赛级别球员，上次交锋 2-1 取胜\n- missing-signals 登记表检查：无同联赛/同场景未查项命中；已剔除非权威聚合源\n\n**结论**：研究完成并落盘（runs/20260906T000458Z/t2/m003/.../research/m003.json），复核后 finalize 判定 no_trade，session 结束，不再认领下一候选。"
+  },
+  {
+   "id": "1542954450493112472",
+   "timestamp": "2026-08-28T17:50:07.705Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 01:58（北京时间）\n\n**认领候选**：m004 — AC Milan vs Venezia FC（Serie A，开赛 02:45，市场 3593361）\n\n**研究完成** ✅\n- T-2 阶梯已完成：Gazzetta / Tuttosport（意大利本地）+ Sports Mole / Eurosport-Opta（英文）交叉验证\n- 米兰：阿莫林 3-4-2-1，无停赛无伤停主力缺阵（首轮 2-1 客胜都灵）；威尼斯：升班马，首轮 0-2 负莱切，缺 Sverko/Adorante/Duncan/Moreno，历史交锋对米兰 18 负\n- 结论：home > draw > away，high confidence，与市场 0.65-0.70 定价一致\n- missing-signals 登记表已读：无 Serie A 场景命中条目；T-24 类必查项（伤停/首发/停赛）已全量刷新\n\n**最终结果**：❌ preflight 阶段失败（terminal_failed）\n- blocker：`PolyApiException: operation failed`（与本次 session 早前两次 py_clob SSL 错误 `UNEXPECTED_EOF` / 握手超时同源，疑似 Polymarket API 网络层故障）\n- required_action = investigate，session_action = stop → 按契约立即终止本 tick，不再认领下一个\n- 无订单提交，无远程写\n\n**建议**：人工检查 Polymarket API 连通性（SSL/代理）；网络恢复后 m004 的 research 已落盘为 durable checkpoint，重跑可从 preflight 直接续，无需重做研究。开赛前仅剩约 45 分钟，若网络短期无法恢复本场将错过。"
+  },
+  {
+   "id": "1542942786611847289",
+   "timestamp": "2026-08-28T17:03:46.819Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 01:15（北京时间）\n\n**认领候选**：m004 — AC Milan vs Venezia FC（Serie A，开赛 08-29 02:45 北京时间，market 3593361，run t2-daa7737e41a4e868f36d59b6）\n\n**本次 tick 结果**：触发 **T-24 追补分支（Issue #54 R3）**——该候选 T-24 研究缺失。已完成追补：\n- 已读 missing-signals 登记表，无 Serie A 同场景命中条目；轮换/伤停/首发类必查项已按 T-2 契约重新检索（Gazzetta 当日 06:30 更新的 probabili formazioni、DAZN、Tuttosport、milannews、Sports Mole、The Athletic/Opta）\n- 已写入 `runs/20260828T144244Z/research/m004.json`：**home > draw > away，medium confidence，与市场对齐（~66/21/13）**。要点：米兰首轮客场 2-1 胜都灵，威尼斯升班马首轮 0-2 负莱切且缺 Adorante/Sverko；H2H 米兰 18 胜 4 平 6 负占绝对优势、上次交手 2-0；双方无停赛；米兰缺 Leão/Giménez/Fofana/Tomori 但板凳深度足够；反方论据：威尼斯首轮控球/射正数据靠前、米兰无 Leão 后攻击上限存疑\n- rerun 后 finalize_t24 未及消化：daily-run 返回 `session_action=stop / budget_deferred`，阶梯未进入 T-2 阶段，**无 approve_trade / no_trade 终态，无纸盘订单**\n\n**⚠️ missed**：`t2-1c070ac436e2f78420f2700f`（本次 tick 已 reconcile，对应工作已并入当前认领，但请人工留意该 slot 的原始覆盖）\n\n**下一步**：m004 研究文件已落盘为 durable checkpoint，下一次 base/daily-run 槽位会由 finalize_t24 覆盖 digest 并继续 T-2 阶梯；按契约本 session 就此停止，不再调用 t2-dispatch。"
+  },
+  {
+   "id": "1541060569908514977",
+   "timestamp": "2026-08-23T12:24:31.387Z",
+   "pit_class": "t24",
+   "content": "- m012 布莱顿 vs 维拉（Brighton vs Aston Villa，英超，08-23 21:00）：主 lean low，MW1 方差大，Sports Mole 预测 1-1\n- m029 沙佩科恩斯 vs 圣保罗（Chapecoense vs São Paulo，巴甲，08-24 05:30）：客 lean low，主队 8 缺阵但圣保罗客场仅 25% 取分率\n- m019 威尼斯 vs 莱切（Venezia vs Lecce，意甲，08-24 00:30）：主 lean low，保级混战首轮\n- m032 圣路易斯 vs 帕丘卡（San Luis vs Pachuca，墨超，08-24 07:00）：客 lean low（41.8%），双下游低迷\n- m028 新英格兰革命 vs 纽约城（NE Revolution vs NYCFC，美职联，08-24 04:30）：主 lean low（~41% < 0.45 门槛，MLS 上调后不达标）\n- m031 科里蒂巴 vs 科林蒂安（Coritiba vs Corinthians，巴甲，08-24 06:30）：客 lean low（2.45→~41% < 0.45 门槛，客队 6 人缺阵，H2H 11 场 6 平）\n\n### 📦 scan_batch 进度\n- 本槽位 batch_done = 8/8（m030 m029 m012 m019 m032 m020 m028 m031）\n- 累计 completed = 27/33，remaining = 1（m024 EC Vitória vs EC Bahia）→ 留给下一槽位（08-24 08:00）\n- ⚠️ finalize 因健康门 blocked 未能覆盖本批，T-2 dispatcher 会经 research_t24 指令兜底消化\n\n### 🎚️ 当前策略参数\n- 最低概率 0.42 / 差距 0.10；强置信 0.55 / 0.15；仓位 0.008/场（减仓中）；≤3 单/日\n- 联赛覆盖：巴甲/MLS/墨西哥/西甲 0.45；欧联杯 0.40；K联赛熔断到期待观察\n- K3 specialist 委派：k3-off"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1559212174755233824",
+   "timestamp": "2026-10-12T14:32:31.223Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-12 22:30（北京时间）\n\n**认领候选**：m001 — Atalanta BC vs Venezia FC（Serie A，开赛 2026-10-13 00:30 北京时间，market 5098083）\n\n**最终决策**：❌ blocked / investigate（session_action=stop，本 tick 到此终止，未下任何订单）\n\n**T-2 复核要点**（研究已完成并写入 research/m001.json，排序 home > draw > away，medium confidence，与市场 home 0.63 一致）：\n- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）\n- 当日首发（di Marzio，今日更新）：Sarri 或改 4-2-3-1，Scamacca 接近首发、Zalewski 可回归首发\n- 基本面：Atalanta 6 分第 11 但三连败；Venezia 0 分垫底；H2H 近 7 场 6 胜 6 零封（上次交手 0-0 为主要反向风险）\n- missing-signals 登记表无 Serie A 场景命中，轮换/伤停/首发必查项已全部 T-2 重查\n\n**失败点**：daily-run 在 preflight_ready 阶段抛 `HTTPStatusError: operation failed`（blockers[0]），research 与 strategy plan 已落盘但 preflight 远程调用失败，候选被标记 investigate。此为终态失败，本 session 按 stop 规则立即结束，不再认领后续候选。\n\n**纸盘订单号**：无（未到达 approve_trade）\n\n⚠️ 请人工检查 preflight 的 HTTP 错误（可能为 Gamma API 限流/网络问题），补查后由下一个 tick 重试。"
+  }
+ ],
+ "status": "hit"
+}

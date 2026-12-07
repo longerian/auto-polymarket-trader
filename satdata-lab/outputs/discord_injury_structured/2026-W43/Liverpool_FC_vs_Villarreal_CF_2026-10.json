@@ -1,0 +1,44 @@
+{
+ "market_id": null,
+ "match": "Liverpool FC vs Villarreal CF",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Liverpool FC",
+   "player": "Frimpong",
+   "type": "injury",
+   "detail": "新肌肉伤缺阵（或至11月后）",
+   "quote": "- 利物浦官方：Frimpong（新肌肉伤，或缺阵至11月间歇期后）+ Szoboszlai（旧伤复发）确认缺席",
+   "message_id": "1562158042777128972",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Liverpool FC",
+   "player": "Szoboszlai",
+   "type": "injury",
+   "detail": "旧伤复发缺阵",
+   "quote": "- 利物浦官方：Frimpong（新肌肉伤，或缺阵至11月间歇期后）+ Szoboszlai（旧伤复发）确认缺席",
+   "message_id": "1562158042777128972",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Liverpool FC",
+   "player": "Munoz",
+   "type": "doubt",
+   "detail": "缺席训练、出场存疑",
+   "quote": "- 临场变数：£34m 新援 Munoz 周一缺席训练（护膝），出场存疑 → 主队伤病堆积是主要逆风",
+   "message_id": "1562158042777128972",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 0,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

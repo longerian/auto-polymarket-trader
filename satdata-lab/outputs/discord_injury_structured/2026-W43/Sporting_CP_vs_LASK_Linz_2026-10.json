@@ -1,0 +1,34 @@
+{
+ "market_id": null,
+ "match": "Sporting CP vs LASK Linz",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Sporting CP",
+   "player": "Nuno Santos",
+   "type": "injury",
+   "detail": "膝伤缺阵",
+   "quote": "- 伤停刷新：Sporting 缺 Nuno Santos（膝伤）、Zalazar（伤缺），主力框架完整；UEFA 官方 MD3 预测首发已刷新，无新增伤停/停赛信号",
+   "message_id": "1562512129746010303",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Sporting CP",
+   "player": "Zalazar",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 伤停刷新：Sporting 缺 Nuno Santos（膝伤）、Zalazar（伤缺），主力框架完整；UEFA 官方 MD3 预测首发已刷新，无新增伤停/停赛信号",
+   "message_id": "1562512129746010303",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

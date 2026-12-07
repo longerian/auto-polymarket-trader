@@ -1,0 +1,13 @@
+{
+ "market_id": "6171223",
+ "match": "AJ Auxerre vs Paris FC",
+ "kickoff_bj": "2026-11-07T18:00:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794067200987:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T16:05:35.250Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-08 00:00（北京时间）\n\n**认领候选**：m016 — AJ Auxerre vs Paris FC（Ligue 1，开球 11-08 02:00 北京时间，market 6171223）\n\n**T-2 复核要点**（来源阶梯 + missing-signals 必查项刷新）：\n- 积分差 10 位：巴黎 FC 第 4（17 分，上轮 3-1 摩纳哥）vs 欧塞尔第 14（上轮 1-5 斯特拉斯堡、联赛最差防守）→ 排序 away > draw > home（与市场 0.57/0.24/0.20 一致，medium confidence）\n- 伤停刷新：欧塞尔 Dioubate 停赛 + Okoh/Labeau-Lascary/Dioussé 伤缺；巴黎 FC 射手王 Sinayoko（8 球）出战成疑 + 4 人伤疑（Sports Mole + Yahoo/Playmakerstats 双源交叉）\n- 当季 form/主客场拆分（Ligue 1 必查项）：巴黎 FC 客场两连败、10 月初起客场不胜；欧塞尔近 3 主场不败、主场仅 5 失球 → 已作折扣，压低置信至 medium\n- H2H（必查项）：顶级联赛两战皆平（含 2026-02 0-0）；Rosenior 对欧塞尔 3 战全胜\n- 天气/行程：晴、5-7°C、微风，无实质影响；两队均无欧战周行程\n- 注：Brave 搜索 402 降级，经 Tavily 兜底完成检索（limitations 已记录）\n\n**最终决策**：研究通过 preflight 产出 approve_trade 快照（BUY away @0.58，风险预算 max loss 6.08 USDC，conservative 模式），但 `daily-auto-execute` 被 **open diagnostic 全局 halted**（\"automatic trading is halted by an open diagnostic\"）——**未提交任何订单（无订单号）**，session 按 stop 规则终止。\n\n⚠️ 建议：存在未关闭的 diagnostic 挡住了自动交易通道，需人工核查诊断状态后由下次 T-2 槽位重试（开球前仍有约 2 小时窗口）。"
+  }
+ ]
+}

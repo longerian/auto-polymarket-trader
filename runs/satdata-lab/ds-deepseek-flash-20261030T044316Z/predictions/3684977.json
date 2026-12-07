@@ -1,0 +1,27 @@
+{
+ "market_id": "3684977",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.46,
+  "draw": 0.28,
+  "away": 0.26
+ },
+ "confidence": "medium",
+ "evidence": "Atalanta holds a clear but not overwhelming Elo edge (+69.9 including home advantage), implying about a 0.60 expected-score share. Their opening win was flattered by the result given shots conceded, while Bologna lost despite solid shot numbers, and Bologna won the most recent H2H at Atalanta. That nudges draw/away up slightly, but home advantage still favors Atalanta.\n\n{\"home\": 0.46, \"draw\": 0.28, \"away\": 0.26}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1612,
+  "completion_tokens": 1128,
+  "total_tokens": 2740,
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1019
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 204
+ },
+ "elapsed_s": 7.6
+}

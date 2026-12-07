@@ -1,0 +1,13 @@
+{
+ "market_id": "7325476",
+ "match": "Newcastle United FC vs Manchester United FC",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:07452818-904e-4034-b00c-2d51d2e0c8a5:message-tool:OknmAaHvh_jByYJFDUahnItB:call_5b3897d081ec4ff9ac5bcbec:0",
+   "timestamp": "2026-12-02T19:20:40.818Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-03 03:15（北京时间）\n\n**认领候选**：m009 — Newcastle United FC vs Manchester United FC（EPL，开赛 2026-12-03 04:15 北京时间，market 7325476）\n\n**最终决策**：终态 **no_trade**（T-2 复核后策略 gate 未通过，无纸盘订单）\n\n**T-2 复核要点**：\n- MU 官方 team news（11-30）：Maguire 停赛、Mazraoui 因病存疑\n- 官方确认首发（12-02 19:00 UTC，赛前约 75 分钟）：MU 后防拼凑（Yoro-De Ligt-Martinez-Shaw，Shaw 10 月以来首次首发；Mazraoui/Lacey 因病缺席）；纽卡 Dedic 顶替 Livramento\n- 纽卡近 3 轮 5 分 + 1-0 胜 Brighton，H2H 对 MU 连续 4 场顶级联赛取胜（上赛季主场 4-1）\n- MU 10 场不胜、近 3 场每场丢 4 球、深陷降级区 + Wilcox 离任动荡\n- 研究结论 home > draw > away，中等置信，市场价 0.40/0.41 一致；但策略 gate 判定无充分下注优势，终态 no_trade"
+  }
+ ]
+}

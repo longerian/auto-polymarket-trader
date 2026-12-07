@@ -1,0 +1,13 @@
+{
+ "market_id": "5534111",
+ "match": "SC Paderborn 07 vs Hamburger SV",
+ "kickoff": "2026-10-24T13:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563524566804987978",
+   "timestamp": "2026-10-24T12:08:25.608000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 20:00（北京时间）\n\n**认领候选**：m007 — SC Paderborn 07 vs Hamburger SV（德甲，开球 21:30 北京时间，market 5534111）\n\n**最终决策**：终态 **no_trade**（T-2 复核完成，判定不满足交易条件，无纸盘订单）\n\n**T-2 复核要点**：\n- **HSV（客队）**：状态强势反弹——开局 0 分 0:12 后三连胜（1:0 胜斯图加特、3:2 胜霍芬海姆）；周四发布会确认 Daka/Lokonga/Jatta 复出可用，Grönbaek 已伤愈回归；隐患是中卫线上两处问号（Capaldo 等），队长 Remberg 十字韧带长期缺阵\n- **Paderborn（主队）**：升班马，9/21 才获赛季首胜，近期 2:2 平不莱梅；Batista Meier（踝伤）确认缺阵，Hoffmeier/Gayret 仍单独训练；队长 Götze 伤愈复出\n- **必查项刷新**（missing-signals 登记表，同场景命中：Paderborn-Hoffenheim 欧战夹击条目）：已核查 HSV 无周中欧战远征行程（仅有此前哥本哈根测试赛报道，非正式比赛负荷）\n- **结论**：研究与市场定价分歧（市场 home 0.40 领先 away 0.34，证据偏向 away），证据来源集中单一媒体网络（搜索配额受限），置信度仅 medium → 判 no_trade\n\n**说明**：Tavily 配额耗尽、多个搜索引擎被拦截，研究通过俱乐部/区域媒体（absolutfussball，引 HSV 发布会与 Westfalen-Blatt）完成，limitations 已如实记录。\n\nsession_action=stop，本次 tick 结束。"
+  }
+ ]
+}

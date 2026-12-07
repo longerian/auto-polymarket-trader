@@ -1,0 +1,76 @@
+{
+ "market_id": "4273050",
+ "match": "Brighton & Hove Albion FC vs Arsenal FC",
+ "kickoff": "2026-09-19T14:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548650178838265858",
+   "timestamp": "2026-09-13T11:02:55.164Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 19:00（北京时间）\n\n**认领候选**：m002 — Coventry City vs Brighton & Hove Albion（英超第4轮，开球 21:00）\n\n**T-2 研究与复核要点**：\n- 排名 away > draw > home，与市场一致（away ~0.52 / draw ~0.25 / home ~0.23），置信度 medium\n- Brighton 10th、场均2.7球；Coventry 20th、开季0球0分，0-1 负曼城后仍无起色\n- T-2 刷新：Brighton 伤情严重（Mitoma、Minteh、Ferguson、Wieffer、Hinshelwood、Tzimas 缺阵，Rutter/Azeez 存疑不预计首发）；Coventry 缺 Wright、Kesler-Hayden、Eccles、Woolfenden，Mfuni 解禁复出\n- 反面案例：Brighton 客场联赛3连败+客场5场不胜，Coventry 上轮客场仅0-1小负曼城\n- missing-signals 登记表无同联赛/同场景命中；官方首发开赛前约1小时才公布，已记入 limitations\n- 证据：Sports Mole 伤停名单 + Brighton 官方 Hürzeler 发布会（一手源）+ Football365 / Fox Sports（≥2 家独立来源，≥3 条实质证据）\n\n**最终决策**：preflight 通过 → approve_trade（auto 模式，BUY away YES @0.52 × 7.15 shares，最大损失 $3.81）\n\n**执行结果**：❌ daily-auto-execute 提交前失败（PreSubmissionFailure）——提交阶段对 Polymarket CLOB 的请求连续出现 SSL 错误（UNEXPECTED_EOF / 握手超时），订单**未提交**，无远程写发生，无纸盘订单号。快照有效期至 20:59，本 session 按契约就此终止，不再重试；建议人工检查网络/代理到 CLOB 的连通性后手动补处理。"
+  },
+  {
+   "id": "1548309780257443951",
+   "timestamp": "2026-09-12T12:30:17.818Z",
+   "pit_class": "t24",
+   "content": "📋 **regime B 首跑核验（#126 Phase D，20:00 档，run 20260912T120522Z）** — 全程只读\n\n**1) football.db 首例快照 ✅（但非本次 run 产物）**\n- `football_feature_snapshots` 有 2 条，均为 `fx-eng-1-2026-27-aston-villa-vs-nott-m-forest-league`（decision_at 13:00 / 13:30 UTC，created_at 12:07:40 / 12:07:57）\n- payload 结构完整：`schema_version: 1`，home/away 含 elo、recent_form（10 场窗口），另有 injuries、lineups、kickoff_at、payload_hash\n- **null 字段全部带 reason** ✅：elo→`no_elo_observation_visible_at_decision_at`（含 source_breakpoints 空数组）、injuries→`no_injuries_observation_visible_at_decision_at`、lineups→`no_lineups_observation_visible_at_decision_at`\n- ⚠️ 表无独立 regime 列，payload 内也无 regime 标记；regime 只体现在委派侧（见下）\n\n**2) trader.db 最新 run 的 T-24 委派 ❌ 未携带特征块**\n- run `daily-20260912T120522Z`（12:09:48Z）21 条 t24_research 委派（12 个 subject m001–m014），`research_regime` 全部 = **B** ✅\n- 但 **feature_snapshot_status 全部 = `build_failed:fixture_unresolved`** → 委派 envelope（research/.staging/*.envelope）与 research/m*.json 均无 `football_feature_snapshot_v1` input_refs、无特征块 ❌\n- 流程按设计 fail-closed：快照失败不阻断研究本身，t24_finalized 重试后 completed（首 attempt ValueError: operation failed，attempt 2 成功）\n\n**3) build_failed 原因：team-id 规范化不匹配**\n- 代码 `research_wiring.canonical_team_id()` 把 \"Coventry City FC\" 映射为 `coventry-city-fc`，而 warehouse fixtures 表里是 `coventry`，`resolve_fixture_for_candidate` 查不到 → 全部 21 条 fixture_unresolved\n- 佐证：warehouse 明明有 `fx-eng-1-2026-27-coventry-vs-brighton-league`（kickoff 2026-09-13T13:00Z，与候选完全一致）、`fx-eng-1-2026-27-man-united-vs-man-city-league` 也存在，理应可解析\n- 2 条已有快照（Aston Villa）是 12:07（run 启动前）直接按 fixture_id 构建的，证明快照管线本身可用，问题只在候选→fixture 的 team-id 解析"
+  },
+  {
+   "id": "1546151268848894005",
+   "timestamp": "2026-09-06T13:33:08.595Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 21:30（北京时间）\n\n**认领候选**：m009 — Arsenal FC vs Chelsea FC（EPL，北京时间今晚 23:30 开球，market 3829927）\n\n**最终决策**：`no_trade`（终态）— T-2 复核后策略门未通过，本轮不交易，无纸盘订单\n\n**T-2 复核要点**：\n- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵\n- 首发（预测）：Arsenal 4-2-3-1（Raya; White, Konsa, Gabriel, Calafiori; Rice, Lewis-Skelly; Saka, Ødegaard, Tzolis; Havertz）；Chelsea 3-4-2-1（Martinez; Lacroix, Colwill, Fofana; James/Gusto, Lavia, Hato; Rogers, Palmer; Pedro）\n- 形态：最佳防守 vs 最佳进攻 — Arsenal 两连胜零封，Chelsea 两场 12 球但防守混乱（4-3 胜 Brighton）\n- 天气：伦敦 9/6 阴天无雨、约 21-24°C，无实质影响；同城德比无旅行因素\n- missing-signals 登记表无 EPL/同场景命中，T-24 必查项已全部重刷\n- 研究结论：home > away > draw，中等置信（官方首发未公布 + Caicedo 出战存疑，不足以支撑高置信）；bounded-loss 策略市场强度门判定为 no_trade\n\n**纸盘订单**：无（no_trade 终态，未触发 daily-auto-execute）"
+  },
+  {
+   "id": "1545774242799423512",
+   "timestamp": "2026-09-05T12:34:58.580Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 20:31（北京时间）\n\n**认领候选**：m008 — Brighton vs Leeds（EPL，市场 3791994，开赛 22:00 北京时间）\nrun_id: `t2-dd9c2852b7b8f83a84ec12ff`\n\n**最终结果**：⛔ blocker → retry-later 重新入队，session 已停止（session_action=stop）\n\n**过程**：\n- T-24 研究已存在，完成 T-2 阶梯研究并写入 lineage research JSON（home > draw > away，medium confidence；必查项已刷新：Brighton 伤病名单较 T-24 恶化——Wieffer/Hinshelwood 新增，Rutter/Ayari 出战成疑；Leeds 仅缺 Rodon；天气晴 17°C 无实质影响）\n- Rerun daily-run 后进入 preflight 阶段，但 **公网行情拉取连续 SSL EOF 失败**（py_clob_client_v2 ×3），最终 `PublicDataUnavailable`，preflight 输出缺失 → 候选被标记 retry_later\n\n**结论**：无订单提交（纸盘/真实均无）。该候选将在下一个 tick 自动重试；若持续 PublicDataUnavailable，建议人工检查网络/代理到 Polymarket CLOB 的连通性。⚠️ 距开赛约 85 分钟，余量尚可但不多。"
+  },
+  {
+   "id": "1543587840447881246",
+   "timestamp": "2026-08-30T11:46:59.638Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 19:45（北京时间）\n\n**认领候选**：m029 — Chelsea vs Brighton（EPL，今晚 21:00 开球，run_id t2-79aa050002780feb8225bf4b）\n\n**最终决策**：终态完成，无自动交易。T-2 复核结论 home > draw > away、medium confidence、与市场 aligned（home 0.52 / draw 0.24 / away 0.23），但未触发 approve_trade 快照，无纸盘订单。\n\n**T-2 复核要点**：\n- 研究文件在 11:22Z 已完成（durable checkpoint），本 tick 复核后归位到候选级 research 目录并通过 finalize\n- Brighton 缺 Mitoma / Minteh / Ferguson / Tzimas，Rutter、Hinshelwood 出场疑虑，且周四多打一场欧战（4-0 Tromsø）少休整\n- Chelsea 两连胜但自身伤病多（Henderson / Palestra / Emegha / Anselmino），Enzo 因曼城转会传闻大概率缺阵、Caicedo 疑虑 → 不足以支撑 high confidence\n- missing-signals 登记表已读取：无 EPL 同场景命中；欧战夹击轮换场景必查项已覆盖（Brighton 周中欧战与轮换风险已核实）\n\n**状态**：session_action=stop / terminal_completed，本 tick 结束。"
+  },
+  {
+   "id": "1543580213269766154",
+   "timestamp": "2026-08-30T11:16:41.177Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 19:20（北京时间）\n\n**认领候选**：m029 — Chelsea vs Brighton（EPL，21:00 开球， Stamford Bridge）｜run_id `t2-79aa050002780feb8225bf4b`\n\n**结果**：T-2 研究已完成并写入 lineage `research-t2/m029.json`，但引擎复核后返回 `session_action=stop`（`budget_deferred`），本 tick 预算窗口关闭，候选留在 `awaiting_t2_window`，由下一个调度槽位（19:30 tick）继续阶梯 → 预计走向 preflight/approve 快照。无远程写入，无订单。\n\n**T-2 复核要点**（已刷新，未复用 T-24 旧证据）：\n- **主队方向 home 第一**（medium 置信，与市场 0.51/0.52 对齐）：Chelsea 开季两连胜（3-2 Fulham、2-0 Luton），Fofana 解禁复出，Palmer/Rogers/João Pedro 锋线成型\n- **Brighton 伤兵满营**：Mitoma、Minteh、Tzimas、Ferguson 长期缺阵，Hinshelwood/Rutter 疑虑，锋线仅 19 岁 Kostoulas；周四（8/27）欧战 4-0 Tromsø 用强阵，比 Chelsea 少休且轮换/体能风险已按 missing-signals 登记表「欧战夹击轮换」场景必查覆盖\n- **反面证据已入档**：Chelsea 自身中场伤病（Henderson/Palestra/Emegha/Anselmino）+ Enzo 转会曼城悬而未决 + Caicedo 仅为疑虑；Brighton 开季状态极佳且上赛季客场 3-1 胜 Chelsea → 不足以支撑 high confidence\n- 检索中出现的 2025-09 Maresca 时期旧文已识别剔除，仅采用 2026-08-29/30 时效来源（LWOS/SI/Yahoo·football.london/F365，≥3 条实质证据、≥2 独立出版方）\n\n**纸盘订单**：无（tick 未到达 approve_trade 终态）"
+  },
+  {
+   "id": "1541060569908514977",
+   "timestamp": "2026-08-23T12:24:31.387Z",
+   "pit_class": "t24",
+   "content": "- m012 布莱顿 vs 维拉（Brighton vs Aston Villa，英超，08-23 21:00）：主 lean low，MW1 方差大，Sports Mole 预测 1-1\n- m029 沙佩科恩斯 vs 圣保罗（Chapecoense vs São Paulo，巴甲，08-24 05:30）：客 lean low，主队 8 缺阵但圣保罗客场仅 25% 取分率\n- m019 威尼斯 vs 莱切（Venezia vs Lecce，意甲，08-24 00:30）：主 lean low，保级混战首轮\n- m032 圣路易斯 vs 帕丘卡（San Luis vs Pachuca，墨超，08-24 07:00）：客 lean low（41.8%），双下游低迷\n- m028 新英格兰革命 vs 纽约城（NE Revolution vs NYCFC，美职联，08-24 04:30）：主 lean low（~41% < 0.45 门槛，MLS 上调后不达标）\n- m031 科里蒂巴 vs 科林蒂安（Coritiba vs Corinthians，巴甲，08-24 06:30）：客 lean low（2.45→~41% < 0.45 门槛，客队 6 人缺阵，H2H 11 场 6 平）\n\n### 📦 scan_batch 进度\n- 本槽位 batch_done = 8/8（m030 m029 m012 m019 m032 m020 m028 m031）\n- 累计 completed = 27/33，remaining = 1（m024 EC Vitória vs EC Bahia）→ 留给下一槽位（08-24 08:00）\n- ⚠️ finalize 因健康门 blocked 未能覆盖本批，T-2 dispatcher 会经 research_t24 指令兜底消化\n\n### 🎚️ 当前策略参数\n- 最低概率 0.42 / 差距 0.10；强置信 0.55 / 0.15；仓位 0.008/场（减仓中）；≤3 单/日\n- 联赛覆盖：巴甲/MLS/墨西哥/西甲 0.45；欧联杯 0.40；K联赛熔断到期待观察\n- K3 specialist 委派：k3-off"
+  },
+  {
+   "id": "1541043658214744085",
+   "timestamp": "2026-08-23T11:17:19.325Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-23 19:15（北京时间）\n\n**认领候选**：m001 — Brighton vs Aston Villa（英超 MW1，kickoff 21:00 北京时间，market 3474282）\n\n**最终决策**：no_trade（终态 terminal_completed，session_action=stop）\n\n**T-2 复核要点**：\n- 伤停刷新（发布会+官方 preview+Sports Mole 交叉）：Brighton 缺 Mitoma、Minteh、Baleba、Tzimas、Ferguson 五人，且周四欧会杯后仅 3 天短休；Villa 缺 Onana、Manzambi、Joao Gomes、Madjo、Bailey，Abraham/Garnacho/Watkins 存疑、Emi Martinez 不在大名单\n- 首发：双方预测首发多源一致（ESPN/Sports Mole/Yahoo），官方名单未公布（开赛前约 1 小时）\n- 历史 H2H 显著利于 Villa（Brighton 对 Villa 败率 64%，Hürzeler 对 Emery 4 场不胜）→ contrary case 强\n- 天气（Met Office）：周日阳光间多云、微风、零星阵雨，无实质影响\n- missing-signals 必查项：登记表无 EPL 轮换/伤停类有效必查条目，无未覆盖命中\n- 排序 home > away > draw，与市场（0.43/0.29/0.27）一致但仅 **medium confidence**（首轮双缺阵阵容+首发未公布），未达交易门槛 → 干净终止，未提交订单\n\n**纸盘订单**：无"
+  },
+  {
+   "id": "1548382590719893678",
+   "timestamp": "2026-09-12T17:19:37.185Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 01:30（北京时间）\n\n**认领候选**：m023 — Sunderland AFC vs Arsenal FC（英超，光明球场，北京时间 09-13 03:00 开球）\n\n**最终决策**：approve_trade → 已自动执行（纸盘）\n- 订单号：`paper-daily-20260911T000548Z-m023-t2-5e80c583571d-1_1_1-conservative-1789233559`（PAPER）\n- 方向：BUY away（阿森纳胜）0.62 × 12.05 股，最大损失 $7.61（限额内，gates 全过）\n\n**T-2 复核要点**（排名 away > draw > home，medium 置信，与市场一致）：\n- Arteta 周五发布会确认无新增伤病，White 无碍，唯一缺阵 Saliba（背伤长期）\n- 桑德兰减员：Habib Diarra（大腿，6-8 周）+ Mundle（膝）缺阵，中场创造力受损，场均仅 1 球\n- Timber/Mosquera 赛前体测存疑但非首发刚需（Konsa 搭 Gabriel）\n- 天气：多云，无不利影响\n- 反面案例：桑德兰为本季唯一主场不败队，上赛季同场地 93 分钟绝平阿森纳 2-2；Saliba 缺阵下平局尾部风险真实 → 置信度压至 medium\n- missing-signals 登记表无 EPL 同场景未查条目，无遗漏必查项"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1550846918752739430",
+   "timestamp": "2026-09-19T12:31:58.773Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 20:33（北京时间）\n\n**认领候选**：m007 — Brighton & Hove Albion vs Arsenal（EPL， kickoff 22:00 北京时间，市场 4273050）\n\n**最终决策**：approve_trade → 纸盘下单 ✅（PAPER）\n- 策略：football_1x2_bounded_loss conservative v1.1.1，BUY away（Arsenal）@ 0.57，13.07 股，max loss 7.61\n- 纸盘订单号：`paper-daily-20260918T000408Z-m007-t2-437d3fd8a221-1_1_1-conservative-1789821100`\n- Policy gates 全部 eligible（daily_used 0，max_loss_fraction ~1%）\n\n**T-2 复核要点**：\n- ranking: away > draw > home，confidence high，与市场（away 0.56/0.57）及独立赔率（4/6）对齐\n- Arsenal 联赛 4 战全胜居榜首，周中杯赛轮换后主力回归（Raya/Rice/Calafiori）；Saliba 背伤长期缺阵，Timber/White/Mosquera 存疑\n- Brighton 锋线大幅减员：Mitoma、Minteh（脚伤）、Ferguson、Tzimas、Hinshelwood、Wieffer 均缺阵；Vušković 确认可用\n- missing-signals 登记表 EPL 必查项已刷新：双方均有周中杯赛（疲劳对称）、国内近况/教练 H2H 无未覆盖命中\n- 场地天气：Amex 大风（阵风 ~40km/h）+ 零星小雨，记为中性微扰因素；SEO 垃圾源（saarlinux.org）已按源质量规则降权\n- 反方观点（contrary case）：Brighton 主场第 5 且周中客胜曼联，Arsenal 0.57 价格含明显 draw/home 尾部风险"
+  },
+  {
+   "id": "1550855843497639989",
+   "timestamp": "2026-09-19T13:07:26.598Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 21:06（北京时间）\n\n**认领候选**：m008 — Everton FC vs Ipswich Town FC（EPL，22:00 开球，market 4273088）\n\n**最终决策**：✅ approve_trade → 纸盘下单成功\n- 策略：football_1x2_bounded_loss（conservative v1.1.1）\n- 方向：BUY home（Everton 胜）@ 0.56，目标 13.30 股，最大风险 $7.61（20% fraction）\n- 纸盘订单号：`paper-daily-20260918T000408Z-m008-t2-056d070a6054-1_1_1-conservative-1789823231`（状态 PAPER，policy eligible）\n\n**T-2 复核要点**：\n- 伤停刷新（The Athletic 面板 + Sports Mole）：Everton 缺 Nørgaard（腹股沟）、Röhl（late call）、Garner 存疑；Ipswich 缺阵更重——Jack Taylor、GK Palmer、Emersonn（队内2球）、Matusiwa，Philogene 存疑 → 利好 home\n- 周中杯赛夹击对等：Everton 9/16 联赛杯大轮换（Tarkowski/Branthwaite/Johnson 替补），Ipswich 9/15 客负 Arsenal 2-4\n- missing-signals 必查项刷新：主队低迷近况（不命中，Everton 近2轮不败）、体能夹击（对等）、教练 H2H（Moyes vs O'Neil 未检索到公开记录，未覆盖）→ 按契约封顶 **medium** confidence\n- 反面证据：上次交锋 2-2、Ipswich 左卫 Davis 近3场3球贡献，平局为真实风险（市场 0.24）\n- ranking home > draw > away，与市场（0.55/0.24/0.19）一致"
+  }
+ ],
+ "status": "hit"
+}

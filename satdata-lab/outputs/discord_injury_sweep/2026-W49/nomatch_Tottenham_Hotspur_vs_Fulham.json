@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_Tottenham_Hotspur_vs_Fulham",
+ "match": "Tottenham Hotspur vs Fulham",
+ "kickoff_bj": "2026-12-03T18:00:00.000Z",
+ "messages": [
+  {
+   "id": "outbound-delivery:cron-direct-delivery:v1:cron:dd0a8b49-90b2-418f-8485-12b6fbb3a739:1796212801036:discord:main:channel%3A1535132427918385212::0",
+   "timestamp": "2026-12-02T12:18:17.950Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-12-02 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（迁移 v7 / 0 diagnostics / 无卡单 / 无失败工作流）\n- db-backup ✅（`trader-20261202T120925Z.db`，pruned=1）\n- 规则读取 ✅（AUTO_TUNING_RULES / lessons-learned / missing-signals，无熔断）\n- daily-run（read-only）✅ → run `20261202T120932Z`，workflow `wf-20261202T120932Z-203462041aad`\n- K3 路由门控：**k3-on** → 走确定性委派（本 session 未手写任何 research JSON）\n- k3-dispatch + spawn-bridge drain ✅（2 轮 emit-spawns 均 VERBATIM 执行，最终 0 pending，无 BRIDGE-DRAIN-FAILED）\n- 研究 finalize ✅（重跑 daily-run：research_complete=true）\n- sync / settle / reconcile ✅（open_orders=0，settled checked=7 resolved=0，equity 760.85）\n- 决策日志 ✅（`decisions/2026-12-02-scan-2000.md`）\n- 记忆备份 ✅（首次 `git push` 被拒：远端含本地缺失提交 `5657620`；已 `git pull --rebase` 后重推成功，远端 master=`b76f6ed`）\n- T-2 ✅ 已内化 SQLite（本 session 未创建任何 cron/one-shot）；inspect 显示 m001 已 `scheduled`，scheduled_for 2026-12-03T18:00Z（北京 12/04 02:00）\n\n### 📋 READY 比赛（北京时间）\n- 本槽位无 READY：唯一候选 m001 已完成 T-24 研究，现处于 `awaiting_t2_window`，等 T-2 dispatcher 触发\n\n### 🚫 NO TRADE 比赛\n- 无（manifest 48h 窗口内仅 1 个候选，无 veto/terminal no_trade）\n\n### 🧠 本批研究结论\n- **m001 热刺 vs 富勒姆（Tottenham Hotspur vs. Fulham，EPL，2026-12-04 04:00 北京）**\n  - 研究概率：主胜 0.53 / 平 0.25 / 客胜 0.22，confidence = medium，evidence 12 条\n  - 要点：热刺近 6 轮 5 胜、连续 2-0；富勒姆近 5 轮不胜（3 平）且伤缺 Bobb（2026 赛季报销）、Andersen\n  - 最强反向信号：富勒姆对热刺已三连胜（含上赛季在本场地 2-1），Muniz 连续 3 场进球\n  - 限制：特征快照 `build_failed:fixture_ambiguous`（无量化特征，纯质性证据）；部分来源仅搜索摘要、时间戳按 UTC 推定\n\n### 📦 scan_batch 进度\n- completed = 1 / total = 1（`m001`），remaining = 0，research_complete = true，workflow_stage = `awaiting_t2_window`\n- 下一批预告：无剩余候选，等下一次 48h 窗口生成新 manifest\n- K3 delegation：research 1/1 valid, 0 pending（路由 k3_primary，requested=effective=kimi/kimi-for-coding；v1s-shadow m001 亦 completed_valid，saturation=build_failed:fixture_ambiguous）\n\n### 🎚️ 当前策略参数\n- 全局：minimum_top_probability 0.42 / minimum_top_gap 0.10 / strong 0.55 / strong_gap 0.15 / per_match_fraction 0.008 / max_orders_per_day 3\n- 联赛覆盖：英超 0.45（48% 区间一调一停观察期）、意甲 0.40、法甲 0.40、欧冠 0.43、欧联 0.40、西甲/巴甲/MLS/墨西哥/K联赛 0.45\n\nscan: completed=1 remaining=0 batch_done=1/1 blocker=none"
+  }
+ ]
+}

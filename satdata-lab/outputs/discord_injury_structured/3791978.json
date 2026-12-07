@@ -1,0 +1,74 @@
+{
+ "market_id": "3791978",
+ "match": "Brentford FC vs Sunderland AFC",
+ "kickoff": "2026-09-05T14:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Brentford FC",
+   "player": "Jensen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Brentford 官方发布会（Andrews）：Jensen/Dasilva/van den Berg/Milambo 缺阵，但核心框架健康、无新增伤病；3-0 胜热刺首发保持可用",
+   "message_id": "1545770622385262642",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Brentford FC",
+   "player": "Dasilva",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Brentford 官方发布会（Andrews）：Jensen/Dasilva/van den Berg/Milambo 缺阵，但核心框架健康、无新增伤病；3-0 胜热刺首发保持可用",
+   "message_id": "1545770622385262642",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Brentford FC",
+   "player": "van den Berg",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Brentford 官方发布会（Andrews）：Jensen/Dasilva/van den Berg/Milambo 缺阵，但核心框架健康、无新增伤病；3-0 胜热刺首发保持可用",
+   "message_id": "1545770622385262642",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Brentford FC",
+   "player": "Milambo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Brentford 官方发布会（Andrews）：Jensen/Dasilva/van den Berg/Milambo 缺阵，但核心框架健康、无新增伤病；3-0 胜热刺首发保持可用",
+   "message_id": "1545770622385262642",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Diarra",
+   "type": "injury",
+   "detail": "大腿伤缺阵",
+   "quote": "- Sports Mole：Sunderland 自 1987 年以来客战 Brentford 不胜；客队仅缺 Diarra（大腿），Adingra（脚踝）确认缺阵",
+   "message_id": "1545770622385262642",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Adingra",
+   "type": "injury",
+   "detail": "脚踝伤确认缺阵",
+   "quote": "- Sports Mole：Sunderland 自 1987 年以来客战 Brentford 不胜；客队仅缺 Diarra（大腿），Adingra（脚踝）确认缺阵",
+   "message_id": "1545770622385262642",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

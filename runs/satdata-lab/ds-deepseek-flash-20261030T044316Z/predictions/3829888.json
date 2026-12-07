@@ -1,0 +1,27 @@
+{
+ "market_id": "3829888",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.35,
+  "draw": 0.27,
+  "away": 0.38
+ },
+ "confidence": "medium",
+ "evidence": "Elo favors Man United, but Everton\u2019s home advantage narrows the gap substantially. Everton are unbeaten and defensively solid early in the season, while Man United have more attacking firepower but an inconsistent away result already this season. H2H is mixed, with recent meetings low-scoring and close. Overall, this profiles as a near-even match with a slight away edge.\n\n{\"home\": 0.35, \"draw\": 0.27, \"away\": 0.38}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1593,
+  "completion_tokens": 2295,
+  "total_tokens": 3888,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2193
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1593
+ },
+ "elapsed_s": 15.2
+}

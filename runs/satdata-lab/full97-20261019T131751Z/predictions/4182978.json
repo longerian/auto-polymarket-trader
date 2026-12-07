@@ -1,0 +1,12 @@
+{
+ "market_id": "4182978",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.24,
+  "away": 0.16
+ },
+ "confidence": "high",
+ "evidence": "Reasoning: Atletico hold a large Elo edge (+136.8, home advantage embedded), sit 5th with a +4 GD versus Osasuna 11th on -3, and have taken 10/15 points. Osasuna arrive in poor form, winless in their last two (0-2 home to Espanyol, 2-5 at Alaves) and conceding freely. H2H favors Atletico too, with home wins in the two most recent meetings, though the May 2026 clash (Osasuna outshot Atletico 23-5 y…",
+ "veto_reasons": []
+}

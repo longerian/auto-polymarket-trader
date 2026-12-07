@@ -1,0 +1,19 @@
+{
+ "market_id": null,
+ "match": "RB Leipzig vs SV 07 Elversberg",
+ "kickoff": "2026-10-24T13:30:00+00:00",
+ "messages": [
+  {
+   "id": "1563516685963628577",
+   "timestamp": "2026-10-24T11:37:06.669000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 19:48（北京时间）\n\n**认领候选**：m006 — RB Leipzig vs SV 07 Elversberg（德甲第 7 轮，21:30 开球）\n**最终决策**：⚠️ blocker — claim ownership lost，未到达交易决策，无订单\n\n**过程**\n- 认领成功（run_id `t2-2ea9ffbb718d0c91f3a0a5f4`），进入 research_t2 阶梯\n- 已完成 T-2 研究并写入 `research/m006.json`（durable checkpoint 保留）：排序 home > draw > away，confidence **medium**，市场方向一致\n- 复核要点：\n  - 必查项「德甲欧战夹击」命中并已刷新：Leipzig 周三欧冠客场 1-4 惨败皇马，三日内联赛+官方确认无新增伤病但 Demichelis 明示可能轮换 → draw 风险上调，confidence 封顶 medium\n  - 主场堡垒（全胜、14:0）支撑 home 第一；Elversberg 升班马以 10 分反超 Leipzig 1 分，非弱旅\n- 研究 JSON 写入后 rerun 时发现租约被更新的 dispatcher tick / requeue 接管，claim token 不再匹配 durable 行 → 按契约立即停止\n\n**后续**：研究文件已落盘，下一次固定 tick 会接管 m006 的 finalize 与决策；无需人工补数据。"
+  },
+  {
+   "id": "1563525348035928188",
+   "timestamp": "2026-10-24T12:11:31.868000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-24 20:12（北京时间）\n\n**认领候选**：m006 — RB Leipzig vs SV 07 Elversberg（德甲第7轮，今晚 21:30 开球）\n\n**最终决策**：✅ approve_trade → daily-auto-execute 全部 gates 通过，**纸盘下单成功**\n\n**T-2 复核要点**（missing-signals 反馈闭环已执行）：\n- **欧战夹击场景刷新**（登记表「德甲/周中欧战远征未查」条目）：Leipzig 周三（10-21）欧冠客场 1-4 惨败皇马，3 天内连赛，体能负荷已作为实质信号纳入\n- 主帅 Demichelis 公开宣布对 Elversberg **轮换**（LigaInsider）；联赛上轮 1-6 惨败、状态低迷（n-tv）\n- 反向：对手为升班马、阵容差距明显，官方 10-23 已发伤停更新（rbleipzig.com，正文抓取受限已在 limitations 注明）\n- 综合排序 home > draw > away，与市场（0.67/0.17/0.15）一致，因轮换+疲劳+状态三重反向信号仅给 **medium** 置信\n\n**纸盘订单**：`paper-daily-20261023T000524Z-m006-t2-212197a3b1d5-1_1_1-conservative-1792843862`\nBUY home YES 10.98 份 @ 0.68｜max_loss $7.59（预算内）｜remote_status: PAPER\n\n候选已达终态（terminal_completed），本 session 结束。"
+  }
+ ]
+}

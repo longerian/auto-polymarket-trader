@@ -1,0 +1,19 @@
+{
+ "market_id": "5470209",
+ "match": "Beşiktaş JK vs Crystal Palace FC",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562882261270012027",
+   "timestamp": "2026-10-22T17:36:08.035000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 01:34（北京时间）\n\n**认领候选**：market 5470209（candidate m013，workflow wf-20261021T000543Z-68982adbd5fd）\n\n**处理过程与终态**：\n- 首次 daily-run 返回 `research_t24`（T-24 研究缺失，Issue #54 R3 追补分支）\n- 按新契约运行唯一 producer `k3-dispatch --candidate-key m013` → `completed_valid`（T-24 研究已原子 promote）\n- 重跑 rerun_command 后 finalize_t24 已覆盖 digest，阶梯进入 `research_t2`\n- 随后输出 **budget_deferred blocker**：occurrence 已被 durable 重排、claim lease 已释放，下次 15 分钟 dispatcher tick 会自动重新认领并从研究检查点续跑\n\n**最终决策**：⏸️ 未到交易决策（session_action=stop，budget_deferred，非终态）\n**纸盘订单**：无（全程 read-only，无任何远程写）\n**下次动作**：无需人工干预，下个 tick 自动恢复；如连续多次 deferred 再人工排查预算设置"
+  },
+  {
+   "id": "1562892914772676741",
+   "timestamp": "2026-10-22T18:18:28.028000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 02:40（北京时间）\n\n**认领候选**：m013 — Beşiktaş JK vs Crystal Palace FC（UEL，北京时间 10/23 03:00 开球）\n**最终决策**：终态 `no_trade`（T-2 复核裁决不交易），无订单\n\n**T-2 复核要点**（必查项已刷新）：\n- ✅ 官方首发确认（水晶宫官网 matchday team news）：贝西克塔斯**轮换 8 人**（周一联赛 0-2 负特拉布宗后仅 Nübel/Miretti/Trossard 连续首发），Vlahović 替补；水晶宫伤情仅 Timber 一人，Mateta 赛季首次回归首发 —— 命中 missing-signals 登记表的 UEL 主队轮换场景，已覆盖\n- ✅ 天气：伊斯坦布尔 17-18°C、降水 ≤8%、微风，无实质影响\n- ✅ 市场一致性：主胜 Yes=0.335，方向 away>draw>home 与市场对齐\n- ⚠️ 降置信原因：本轮搜索引擎工具全面故障（searxng 空结果、Tavily 配额耗尽、土超本地源均不可达），material evidence 实质仅一家独立发布方（虽为一手权威），按契约降为 low confidence → 不满足交易门槛\n\n**纸盘订单号**：无（no_trade）\nsession_action=stop（terminal_no_trade），本次 session 结束"
+  }
+ ]
+}

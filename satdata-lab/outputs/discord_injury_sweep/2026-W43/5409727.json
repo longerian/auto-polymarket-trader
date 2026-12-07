@@ -1,0 +1,13 @@
+{
+ "market_id": "5409727",
+ "match": "Como 1907 vs Manchester United FC",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562478204231491676",
+   "timestamp": "2026-10-21T14:50:33.330000+00:00",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 23:05（北京时间）\n\n**认领候选**：m001 — Como 1907 vs Manchester United FC（欧冠，开赛 10-22 00:45 北京时间，市场 #5409727）\n\n**最终决策**：`no_trade`（终态，T-2 复核后判定不交易；无订单提交）\n\n**T-2 复核要点**：\n- 曼联处于 Carrick 治下的公开状态危机（ESPN：董事会支持但“必须开始赢球”；“gathering storms” 分析），Martínez 与 Rashford 赛前缺席合练（ESPN 10-20）\n- Como 主场窄幅领先盘口（0.39/0.40 vs 客 0.35/0.36，平 0.25/0.26），Fàbregas 驳斥“危机论”\n- ⚠️ 天气风险显著：科莫湖畔大雨预警（BBC + wttr.in 95% 强降雨），多家媒体（Goal/SI/AOL）报道比赛一度濒临易地、存在推迟风险；推迟将使市场继续开放，方差上升\n- Como 赛前数小时获准临时更改欧冠名单（Yahoo），提示临近的伤病/可用性变动\n- 检索受限说明：Tavily 配额耗尽、多个搜索引擎被环境封锁，证据经 ESPN 公共 API + Google News 索引时间戳交叉验证，置信度按契约压至 medium\n\n**纸盘订单**：无（no_trade 终态，未提交任何订单）\n\n流程状态：session_action=stop（terminal_no_trade），本次 tick 结束，不再继续认领。"
+  }
+ ]
+}

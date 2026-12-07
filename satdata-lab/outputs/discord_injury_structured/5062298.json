@@ -1,0 +1,104 @@
+{
+ "market_id": "5062298",
+ "match": "SC Freiburg vs FC Schalke 04",
+ "kickoff": "2026-10-11T15:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "SC Freiburg",
+   "player": "Muslija",
+   "type": "injury",
+   "detail": "十字韧带缺阵",
+   "quote": "- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SC Freiburg",
+   "player": "Osterhage",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SC Freiburg",
+   "player": "Irié",
+   "type": "doubt",
+   "detail": "国际比赛日受伤存疑",
+   "quote": "- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Schalke 04",
+   "player": "Højlund",
+   "type": "injury",
+   "detail": "全部缺阵（攻击线减员）",
+   "quote": "- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Schalke 04",
+   "player": "Lasme",
+   "type": "injury",
+   "detail": "全部缺阵（攻击线减员）",
+   "quote": "- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Schalke 04",
+   "player": "Ljubičić",
+   "type": "injury",
+   "detail": "全部缺阵（攻击线减员）",
+   "quote": "- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Schalke 04",
+   "player": "Siebeking",
+   "type": "injury",
+   "detail": "全部缺阵（攻击线减员）",
+   "quote": "- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Schalke 04",
+   "player": "Gantenbein",
+   "type": "injury",
+   "detail": "全部缺阵（攻击线减员）",
+   "quote": "- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Schalke 04",
+   "player": "Becker",
+   "type": "returning",
+   "detail": "复出",
+   "quote": "- 🔄 首发刷新：弗赖堡预计沿用对法兰克福原班 4-2-3-1（Matanovic 箭头，近4场3球）；沙尔克 3-4-2-1，Becker 复出、Sylla 取代 Džeko 首发——4+ 独立信源高度收敛，无轮换意外信号",
+   "message_id": "1558835325533421610",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 5,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

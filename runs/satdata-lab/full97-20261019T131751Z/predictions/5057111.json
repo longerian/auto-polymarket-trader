@@ -1,0 +1,12 @@
+{
+ "market_id": "5057111",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.7,
+  "draw": 0.2,
+  "away": 0.1
+ },
+ "confidence": "high",
+ "evidence": "- **Elo gap:** +238.6 in Lazio's favour (with home advantage already baked in) — a substantial gap, typical of a strong home favourite. - **Table:** Lazio 3rd (4W 1D 0L, GD +5), Monza 16th (GD −4, 12 goals conceded in 5). Clear quality/season-start gulf. - **Form:** Lazio unbeaten this season; wins over Venezia, Udinese, Genoa, Bologna — defensively excellent (3 GA in 5). Monza's recent results sh…",
+ "veto_reasons": []
+}

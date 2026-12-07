@@ -1,0 +1,114 @@
+{
+ "market_id": "5590106",
+ "match": "Genoa CFC vs Venezia FC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Genoa CFC",
+   "player": "Frendrup",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Genoa 第17位（7轮4分，1胜1平5负），本赛季 5 个联赛进球中 4 个来自主场 Ferraris；Colombo 伤愈召回，但 Frendrup/Traoré/Ehizibue 缺阵，Puczka 客串左路（DAZN/fantacalcio/gazzetta 交叉）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Genoa CFC",
+   "player": "Traoré",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Genoa 第17位（7轮4分，1胜1平5负），本赛季 5 个联赛进球中 4 个来自主场 Ferraris；Colombo 伤愈召回，但 Frendrup/Traoré/Ehizibue 缺阵，Puczka 客串左路（DAZN/fantacalcio/gazzetta 交叉）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Genoa CFC",
+   "player": "Ehizibue",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Genoa 第17位（7轮4分，1胜1平5负），本赛季 5 个联赛进球中 4 个来自主场 Ferraris；Colombo 伤愈召回，但 Frendrup/Traoré/Ehizibue 缺阵，Puczka 客串左路（DAZN/fantacalcio/gazzetta 交叉）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Genoa CFC",
+   "player": "Colombo",
+   "type": "return",
+   "detail": "伤愈召回",
+   "quote": "- Genoa 第17位（7轮4分，1胜1平5负），本赛季 5 个联赛进球中 4 个来自主场 Ferraris；Colombo 伤愈召回，但 Frendrup/Traoré/Ehizibue 缺阵，Puczka 客串左路（DAZN/fantacalcio/gazzetta 交叉）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Venezia FC",
+   "player": "Bašić",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Venezia：Nicola 赛前发布会确认 Busio、Bella-Kotchap 复出，Mazzocchi 存疑；Bašić/Sohm/Kike Pérez 缺阵；国际比赛日后两队均有亮眼胜场（Sports Mole）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Venezia FC",
+   "player": "Sohm",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Venezia：Nicola 赛前发布会确认 Busio、Bella-Kotchap 复出，Mazzocchi 存疑；Bašić/Sohm/Kike Pérez 缺阵；国际比赛日后两队均有亮眼胜场（Sports Mole）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Venezia FC",
+   "player": "Kike Pérez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Venezia：Nicola 赛前发布会确认 Busio、Bella-Kotchap 复出，Mazzocchi 存疑；Bašić/Sohm/Kike Pérez 缺阵；国际比赛日后两队均有亮眼胜场（Sports Mole）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Venezia FC",
+   "player": "Mazzocchi",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- Venezia：Nicola 赛前发布会确认 Busio、Bella-Kotchap 复出，Mazzocchi 存疑；Bašić/Sohm/Kike Pérez 缺阵；国际比赛日后两队均有亮眼胜场（Sports Mole）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Venezia FC",
+   "player": "Busio",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- Venezia：Nicola 赛前发布会确认 Busio、Bella-Kotchap 复出，Mazzocchi 存疑；Bašić/Sohm/Kike Pérez 缺阵；国际比赛日后两队均有亮眼胜场（Sports Mole）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Venezia FC",
+   "player": "Bella-Kotchap",
+   "type": "return",
+   "detail": "复出",
+   "quote": "- Venezia：Nicola 赛前发布会确认 Busio、Bella-Kotchap 复出，Mazzocchi 存疑；Bašić/Sohm/Kike Pérez 缺阵；国际比赛日后两队均有亮眼胜场（Sports Mole）",
+   "message_id": "1563890714566328461",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "ok"
+}

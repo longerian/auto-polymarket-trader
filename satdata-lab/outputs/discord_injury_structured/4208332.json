@@ -1,0 +1,104 @@
+{
+ "market_id": "4208332",
+ "match": "Real Betis Balompié vs Getafe CF",
+ "kickoff": "2026-09-17T17:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Real Betis Balompié",
+   "player": "Ruibal",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **轮换信号刷新**：Pellegrini 一周三赛宣布轮换，但官方 24 人名单确认 Abde、Ceballos 在列，Isco 存疑；Betis 仅缺 Ruibal/Llorente → 未压低至低置信",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Betis Balompié",
+   "player": "Llorente",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **轮换信号刷新**：Pellegrini 一周三赛宣布轮换，但官方 24 人名单确认 Abde、Ceballos 在列，Isco 存疑；Betis 仅缺 Ruibal/Llorente → 未压低至低置信",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Betis Balompié",
+   "player": "Isco",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **轮换信号刷新**：Pellegrini 一周三赛宣布轮换，但官方 24 人名单确认 Abde、Ceballos 在列，Isco 存疑；Betis 仅缺 Ruibal/Llorente → 未压低至低置信",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Abqar",
+   "type": "injury",
+   "detail": "四人缺阵之一",
+   "quote": "- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Femenía",
+   "type": "injury",
+   "detail": "四人缺阵之一",
+   "quote": "- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Uche",
+   "type": "injury",
+   "detail": "四人缺阵之一",
+   "quote": "- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Juanmi",
+   "type": "injury",
+   "detail": "四人缺阵之一",
+   "quote": "- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Satriano",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Getafe CF",
+   "player": "Serrano",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球",
+   "message_id": "1550171208220286987",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 4,
+  "home_doubt": 1,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

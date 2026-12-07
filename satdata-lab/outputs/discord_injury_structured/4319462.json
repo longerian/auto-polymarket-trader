@@ -1,0 +1,64 @@
+{
+ "market_id": "4319462",
+ "match": "Manchester City FC vs Sunderland AFC",
+ "kickoff": "2026-09-20T13:00:00+00:00",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Diarra",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 🔴 Sunderland 减员严重：Diarra、Mundle 伤缺，Reinildo 红牌停赛至 10/10（RotoWire/Sunderland Echo 交叉确认），升班马缺阵约 7 人",
+   "message_id": "1551190372686757989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Mundle",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 🔴 Sunderland 减员严重：Diarra、Mundle 伤缺，Reinildo 红牌停赛至 10/10（RotoWire/Sunderland Echo 交叉确认），升班马缺阵约 7 人",
+   "message_id": "1551190372686757989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Sunderland AFC",
+   "player": "Reinildo",
+   "type": "suspension",
+   "detail": "红牌停赛至 10/10",
+   "quote": "- 🔴 Sunderland 减员严重：Diarra、Mundle 伤缺，Reinildo 红牌停赛至 10/10（RotoWire/Sunderland Echo 交叉确认），升班马缺阵约 7 人",
+   "message_id": "1551190372686757989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Manchester City FC",
+   "player": "Foden",
+   "type": "suspension",
+   "detail": "曼市德比红牌三场停赛第二场",
+   "quote": "- 🟡 City 缺 Foden（曼市德比红牌，三场停赛第二场），但 Doku 伤愈大概率复出（Maresca 赛前确认\"quite close\"）",
+   "message_id": "1551190372686757989",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Manchester City FC",
+   "player": "Doku",
+   "type": "returning",
+   "detail": "伤愈大概率复出",
+   "quote": "- 🟡 City 缺 Foden（曼市德比红牌，三场停赛第二场），但 Doku 伤愈大概率复出（Maresca 赛前确认\"quite close\"）",
+   "message_id": "1551190372686757989",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

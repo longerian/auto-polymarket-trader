@@ -1,0 +1,13 @@
+{
+ "market_id": "7394389",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:a06d6604-6e36-4a20-b3cf-0e0ac10ce368:message-tool:aa_qBmFdVUVNc8ZLyvaiSK88:call_af2428bc6b254ff2b1682ba2:0",
+   "timestamp": "2026-12-05T12:45:25.445Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 20:30（北京时间）\n\n- **认领候选**：m004 / market 7394389（workflow wf-20261204T000052Z-a04cf678c6d1，run_id t2-a1048003056714fd922d741c）\n- **T-24 追补**：daily-run 首步返回 research_t24 → 已按契约调用 k3-dispatch producer（envelope→staging→校验→原子 promote），约 10 分钟完成，research JSON 已落盘，finalize_t24 digest 已被覆盖\n- **T-2 复核**：尚未进入——T-24 追补耗时后，occurrence 被 durably requeue，claim lease 释放（required_action=research_t2 但 session_action=stop，blocker：budget deferred）\n- **最终决策**：无终态决策，无订单提交（零远程写）\n- **下一步**：下一个 15 分钟固定 tick 会重新认领该 occurrence 并从 T-24 检查点直接进入 T-2 research ladder（无需人工补查，属计划内的 budget 延迟重排队）"
+  }
+ ]
+}

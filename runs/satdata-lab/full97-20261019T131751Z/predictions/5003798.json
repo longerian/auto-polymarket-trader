@@ -1,0 +1,12 @@
+{
+ "market_id": "5003798",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.74,
+  "draw": 0.18,
+  "away": 0.08
+ },
+ "confidence": "high",
+ "evidence": "- **Elo**: A +274.5 gap (home advantage already included) maps to a match-win expectancy of roughly 83% for Inter on a no-draw basis — a very strong favorite profile. - **Table/form**: Inter sit 2nd with 4 wins and a +7 GD, scoring freely (15 goals in 5). Parma are 15th, with just 4 goals scored in 5 games and three defeats, two of them scoreless. - **Shots/underlying form**: Inter are dominating …",
+ "veto_reasons": []
+}

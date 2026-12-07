@@ -1,0 +1,27 @@
+{
+ "market_id": "5057134",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.3,
+  "draw": 0.28,
+  "away": 0.42
+ },
+ "confidence": "medium",
+ "evidence": "Elo favors Juventus, but Cagliari\u2019s home record, current table position, and last home H2H win keep the match close. Cagliari\u2019s shot data suggests their results are overperforming, while Juventus have stronger underlying attacking numbers, so I give the visitors a modest edge.\n\n{\"home\": 0.30, \"draw\": 0.28, \"away\": 0.42}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1621,
+  "completion_tokens": 2759,
+  "total_tokens": 4380,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2671
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1621
+ },
+ "elapsed_s": 17.6
+}

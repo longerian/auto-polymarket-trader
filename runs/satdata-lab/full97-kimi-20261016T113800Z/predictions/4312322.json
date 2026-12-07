@@ -1,0 +1,12 @@
+{
+ "market_id": "4312322",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.27,
+  "draw": 0.26,
+  "away": 0.47
+ },
+ "confidence": "medium",
+ "evidence": "Elo -135；Napoli 实力档位高、H2H 近5次对 Fiorentina 4胜1平；Fiorentina 4轮3败丢11球防守崩；Napoli 状态也波动（主负 Como）故平局保留。",
+ "veto_reasons": []
+}

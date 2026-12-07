@@ -1,0 +1,106 @@
+{
+ "market_id": "nomatch_m004_Torino_FC_vs_US_Lecce",
+ "match": "Torino FC vs US Lecce",
+ "kickoff": "2026-11-07T14:00:00.000Z",
+ "records": [
+  {
+   "team_name": "Torino",
+   "player": "Rodríguez",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "都灵缺 Rodríguez/Mandragora/Israel/Fortini 无停赛",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Torino",
+   "player": "Mandragora",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "都灵缺 Rodríguez/Mandragora/Israel/Fortini",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Torino",
+   "player": "Israel",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "都灵缺 Rodríguez/Mandragora/Israel/Fortini",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Torino",
+   "player": "Fortini",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "都灵缺 Rodríguez/Mandragora/Israel/Fortini",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Lecce",
+   "player": "Ilic",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "莱切缺 Ilic/Berisha/Pierotti/Monteiro",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Lecce",
+   "player": "Berisha",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "莱切缺 Ilic/Berisha/Pierotti/Monteiro",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Lecce",
+   "player": "Pierotti",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "莱切缺 Ilic/Berisha/Pierotti/Monteiro",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Lecce",
+   "player": "Monteiro",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "莱切缺 Ilic/Berisha/Pierotti/Monteiro",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Lecce",
+   "player": "Gaspar",
+   "type": "return",
+   "detail": "解禁",
+   "quote": "Gaspar 解禁、Coulibaly/Geubbels 回归",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Lecce",
+   "player": "Coulibaly",
+   "type": "return",
+   "detail": "回归",
+   "quote": "Coulibaly/Geubbels 回归",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Lecce",
+   "player": "Geubbels",
+   "type": "return",
+   "detail": "回归",
+   "quote": "Coulibaly/Geubbels 回归",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794052801004:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "4016640",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.26,
+  "draw": 0.27,
+  "away": 0.47
+ },
+ "confidence": "medium",
+ "evidence": "- **Elo gap (-91.4, advantage already baked in):** Lens is meaningfully stronger. A ~91-point away-side edge translates roughly to a ~0.37 home expected score, which typically maps to something like 27% / 26% / 47% for home/draw/away before other adjustments. - **Table:** Early-season (3 matches) but consistent — Lens 10th (+1 GD), Le Mans 13th (-1 GD). Slight edge Lens. - **Le Mans form:** Winles…",
+ "veto_reasons": []
+}

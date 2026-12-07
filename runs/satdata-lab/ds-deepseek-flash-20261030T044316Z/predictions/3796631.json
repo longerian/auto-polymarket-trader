@@ -1,0 +1,27 @@
+{
+ "market_id": "3796631",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.54,
+  "draw": 0.26,
+  "away": 0.2
+ },
+ "confidence": "medium",
+ "evidence": "Villarreal hold a clear Elo advantage and at home should be favored, despite an unconvincing start. La Coruna are unbeaten but have been outshot in recent matches, suggesting their points haul may overstate current performance. With no head-to-head history and limited team news, I lean home win, with draw as the main risk.\n\n{\"home\": 0.54, \"draw\": 0.26, \"away\": 0.20}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1236,
+  "completion_tokens": 1672,
+  "total_tokens": 2908,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1575
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1236
+ },
+ "elapsed_s": 10.3
+}

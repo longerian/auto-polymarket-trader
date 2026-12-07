@@ -1,0 +1,19 @@
+{
+ "market_id": "7398190",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:c56ca49b-69da-4490-92ea-27183f730701:message-tool:anm9Wu-p0bQbzn-Elc7VP3kt:call_d7105519fbf3432b917652f2:0",
+   "timestamp": "2026-12-05T15:48:04.750Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 23:30（北京时间）\n\n**认领候选**：m017 / market 7398190（run t2-2b80b36e9df2e0e9af346a3f，kickoff 17:30Z）\n\n**结果**：`budget_deferred`（预算自检命中）——最终决策未出，候选已 durable requeue，租约释放、checkpoint 完好，由下一个 15 分钟 tick 重新认领续跑。\n\n**过程要点**：\n- 首次 daily-run 返回 `research_t24`（T-24 研究缺失）→ 走 sanctioned producer `k3-dispatch`（spawn-bridge 后台 + 确定性 drain）\n- 本 session 先前被中断（SIGTERM），恢复后重跑 k3-dispatch：m017 的 specialist 研究已成功（kimi/kimi-for-coding，无 fallback），research/m017.json 已 promote\n- 后续 daily-run 复核时本 tick 预算已耗尽（tick_elapsed ≈ 1041s，剩余 0s），daily-run 按代码契约输出 `session_action=stop / budget_deferred`，T-24 digest 已落，T-2 ladder 留待下个 tick\n\n**注意**：t2-dispatch 输出同时报告 missed runs `t2-65ed67632a83bc5293eee881`、`t2-c2e1dc8e0085012b2756f4e3`（已 reconciled，错过窗口期，建议人工复核）。\n\n无纸盘订单、无远程写。"
+  },
+  {
+   "id": "outbound-delivery:cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1796485721956:discord:main:channel%3A1535132427918385212::0",
+   "timestamp": "2026-12-05T15:54:44.104Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 23:48（北京时间）\n\n**认领候选**：m017 — Nottingham Forest vs Brighton & Hove Albion（EPL，开球 12-06 01:30 北京时间，market 7398190）\n\n**最终决策**：终态 **no_trade**（`terminal_no_trade`，session_action=stop）\n\n**T-2 复核要点**：\n- **伤停对比**：Forest 缺 Dominguez/Savona/停赛的 Delap/McAtee（4人）；Brighton 缺 6 人（队长 Dunk 髋伤、Mitoma、Ferguson、Yalcouye、Yohanna、O'Riley，Wieffer 存疑）——客队中轴伤缺更重\n- **近况**：Forest 近 4 轮 7 分（主场连克曼城、切尔西），主场 6 战仅丢 6 球；Brighton 近 3 轮 1 分 0 进球（但按 missing-signals 12-03 条目：高射门量表明属终结方差而非表现崩塌）\n- **必查项刷新**：已读 missing-signals 登记表，命中 EPL 场景 2 条（Bournemouth-Brighton 高射门量被淹没条目已吸收进 contrary_case）；EPL 级未查条目均已重新检索\n- **其他**：Hurzeler 十二月执教 16 战 0 胜魔咒；天气（8-10°C 阴雾无雨）与旅途无重大影响\n- **不交易理由**：研究结论（home 优先）与市场定价（away 0.42 第一热门）严重相悖，证据集中于单一出版商（web_fetch 网关封锁，仅能本机 curl 获取 Sports Mole 三篇 + 天气源），置信度 medium，不满足反市场高门槛\n\n**纸盘订单**：无（未达 approve_trade snapshot，未调用 daily-auto-execute）\n\n下一批到期候选（7401308 等 17:45Z）归下一个 15 分钟 tick 认领。"
+  }
+ ]
+}

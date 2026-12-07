@@ -1,0 +1,22 @@
+{
+ "market_id": "3792010",
+ "match": "Manchester City FC vs Coventry City FC",
+ "kickoff": "2026-09-05T14:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1541063212814958692",
+   "timestamp": "2026-08-23T12:35:01.505Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-23 20:45（北京时间）\n\n**认领候选**：m002 — Manchester City vs AFC Bournemouth（EPL 第1轮，21:00 北京时间开球，Etihad Stadium）\n\n**最终决策**：研究结论 `approve_trade`（BUY home YES @0.66，size 11.36，max loss 7.63，conservative），但 **auto-execute 被熔断** ❌ — 原因：`automatic trading is halted by an open diagnostic`（存在未关闭的诊断窗口，自动交易全局 halted）。按契约未做任何远程提交，无纸盘/真实订单。\n\n**T-2 复核要点**：\n- 曼城：Doku（小腿）缺阵数周；Savinho/Marmoush 转会热刺、Rodri 已转会巴萨均不出场；Haaland/Foden/Cherki/Semenyo 框架健康（Evening Standard + AOL 同稿）\n- 伯恩茅斯：7 人缺阵——Christie 停赛、Adli/Kroupi/Milosavljevic/Araujo/Soler/Brooks 伤缺，Adams 等体测存疑（Sports Mole + Premier Injuries 教练引语互证）\n- 反面：曼城夏窗大换血 + 社区盾 0-3 负阿森纳，磨合风险；Maresca 对伯恩茅斯 5 战 3 平，上次交手 1-1 → 置信度 medium（非 high）\n- 天气：曼彻斯特晴约 21°C、无降水微风，无实质影响\n- missing-signals 登记表已读：无 EPL/本场景未查级命中，无需降级处理\n\n**⚠️ 需人工处理**：诊断窗口未关闭导致自动交易 halted，m002 的 approve_trade 快照已过期（expires 12:59Z）。请检查 open diagnostic 并人工决定是否补单，后续候选（20:00Z 起的 3474251/3474282 等）同样会受阻。本次 session 按 session_action==stop 终止。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545771217565392896",
+   "timestamp": "2026-09-05T12:22:57.308Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 20:35（北京时间）\n\n**认领候选**：m010 — Manchester City vs Coventry City（EPL，开球 22:00）\n- run_id: `t2-2cfcfd1d9d879d1e3bbfc370` | market 3792010\n\n**T-2 研究完成** ✅\n- 排名 home > draw > away，confidence high，与市场对齐（主胜 0.82/0.83）\n- 证据：Goal.com 预览（考文垂 0 分、Wright/Woolfenden/Kesler-Hayden 三人伤缺；曼城 6 分榜首）、Sports Mole T-2 伤停刷新（Doku 缺阵，Nunes 复出、Enzo Fernandez 待首秀）、Football Whispers + Sports Mole 模型（主胜 65.7%）、天气核实无实质影响\n- missing-signals 必查项已刷新：登记表无 EPL 同场景条目，无未覆盖缺口\n\n**最终决策**：❌ 未到决策阶段 —— preflight 失败\n- required_action: `investigate`，session_action: `stop`，status: blocked\n- 阻塞原因：`ConnectError: operation failed`（日志中伴随多次 py_clob_client SSL UNEXPECTED_EOF / 读超时，疑似到 Polymarket CLOB 的网络问题）\n\n**纸盘订单**：无（未生成 approval snapshot，无远程写入）\n\n⚠️ 建议人工检查网关到 Polymarket API 的连接；该候选研究 JSON 已落盘（durable checkpoint），网络恢复后下一个 occurrence 会重试 preflight。本次 session 到此结束。"
+  }
+ ],
+ "status": "hit"
+}

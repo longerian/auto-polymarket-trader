@@ -1,0 +1,40 @@
+{
+ "market_id": "4237382",
+ "match": "FC Bayern München vs 1. FC Union Berlin",
+ "kickoff": "2026-09-18T18:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548687854203306066",
+   "timestamp": "2026-09-13T13:32:37.671Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 21:44（北京时间）\n\n**认领候选**：m008 — SV 07 Elversberg vs FC Bayern München（德甲，开球 23:30）\n**最终决策**：❌ blocker（terminal_failed），未下单\n\n**T-2 复核要点**\n- 排序 away > draw > home，confidence medium，与市场（away 0.84-0.85）一致\n- 伤停刷新：Bayern 仅 Gnabry（训练落后）等边缘缺阵，Kane 周中欧冠连续 8 场破门、Musiala 病愈复出即进球；Elversberg 缺 Zimmerschied/Seifert + Wagner 停赛\n- 按 missing-signals 契约刷新轮换/首发信号：官方首发开球前 60 分钟才公布、周中欧冠后轮换幅度未完全排除 → 不给 high confidence\n- 天气：18°C 西风小雨，无实质影响\n\n**Blocker 诊断**\n- `required_action=investigate`，stage=preflight_ready，blocker: `PolyApiException: operation failed`\n- 研究 JSON 已写入并被消费（m008 research checkpoint 保留），失败发生在 preflight 阶段的 Polymarket API 调用，疑似行情接口瞬时故障\n- session_action=stop，本 session 已按契约终止；纸盘订单号：无\n- 建议：人工检查 Polymarket API 连通性/限流后，让下一个 15 分钟 tick 重试该候选"
+  },
+  {
+   "id": "1547657505386274877",
+   "timestamp": "2026-09-10T17:18:23.370Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-11 01:15（北京时间）\n\n**认领候选**：m004 — FC Bayern München vs FK Bodø/Glimt（UCL 联赛阶段第 1 轮，北京时间 03:00 开球，market 3977564）\n\n**最终决策**：approve_trade → 已通过 daily-auto-execute 自动执行（纸盘）\n- 订单号：`paper-daily-20260909T000505Z-m004-t2-384c90657d36-1_1_1-conservative-1789060650`（remote_status: PAPER）\n- 方向：BUY home @ 0.92，size 8.24 shares，最大损失 $7.61（保守模式，风险预算占用 1%）\n\n**T-2 复核要点**：\n- 轮换/留力信号（missing-signals 必查项刷新）：Bayern 周末 0-0 沙尔克明确轮换，Kane/Olise 替补留力本场，Musiala 复出并清除出场限制 → 最强首发可派出\n- 伤停对比：Bayern 仅缺 Gnabry/Buchmann；Bodø/Glimt 缺 5-6 名主力（Evjen、Riisnæs、Gundersen、Aleesami、Sjong，Mikkelsen 存疑），被迫以 Nielsen–Bjørtuft 临时中卫组合应对 Kane\n- 多源交叉（bulinews / Sports Mole / Yahoo / FotMob / abseits / Wettbasis ≥3 家独立出版方）一致支持 home；历史对挪威球队主场 4 战全胜（17:3）\n- 反面案例：Bayern 近 4 场 3 场失球、破密集防守乏力（沙尔克 0-0），Bodø/Glimt 自 5 月以来不败 — 已写入 contrary_case，未达 veto 标准\n- 天气：慕尼黑当晚无恶劣天气警报 + 球场有顶棚，无实质影响\n- 置信度 high，ranking: home > draw > away，与市场一致\n\n**循环状态**：该候选终态完成（eligible + 订单号），session_action=stop，本次 session 结束。无 missed。"
+  },
+  {
+   "id": "1545811248749346927",
+   "timestamp": "2026-09-05T15:02:01.486Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 23:00（北京时间）\n\n**认领候选**：m015 — FC Schalke 04 vs FC Bayern München（德甲，开球 09-06 00:30 北京时间，市场 3792005）\n\n**最终决策**：❌ 未到达决策终态 —— preflight 阶段因网络错误中断（blocker: `ConnectError: operation failed`，stage=preflight_ready，session_action=stop）。按契约本 session 立即终止，未再调用 t2-dispatch。\n\n**T-2 复核要点**（研究已完成并写入 research/m015.json，ranking away > draw > home，高置信，与市场 away 0.84/0.85 一致）：\n- 沙尔克：Schallenberg 停赛（主帅 Muslić 发布会确认，Tanaka 顶替）、Gantenbein/Lasme/Gülasi 伤缺、Karaman 存疑；升班马首轮 0-3 负奥格斯堡\n- 拜仁：八连胜开局，Musiala（患病）与 Gnabry 缺阵，轮换深度充足\n- 天气：Gelsenkirchen 晚间 18-19°C、无雨，无实质影响\n- missing-signals 登记表无德甲场景条目；伤停/首发/轮换必查项已按 T-2 契约全部刷新\n\n**纸盘订单号**：无（preflight 网络失败，未进入 approve/auto-execute）\n\n**诊断提示**：ConnectError 出现在研究已提交、preflight 引用行情阶段，疑似瞬时网络/远端读取故障。该候选 durable 状态为 running（非终态），下一次 T-2 occurrence 会重试 preflight；如频繁复现建议人工检查网络与 Gamma API 连通性。"
+  },
+  {
+   "id": "1542949903259533333",
+   "timestamp": "2026-08-28T17:32:03.560Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 01:38（北京时间）\n\n**认领候选**：m002 — FC Bayern München vs VfB Stuttgart（德甲揭幕战，市场 #3595720，开赛 02:30 北京时间）\n\n**执行过程**：\n- T-2 窗口先于 base 槽位开启，触发 T-24 追补分支（required_action=research_t24）\n- 已完成 T-24 研究 source ladder（德语+英语：absolutfussball / BFW+官方伤情 / FotMob-Opta / Sports Mole / Yahoo 赔率），写入 `runs/20260828T144244Z/research/m002.json`（home 第一，high confidence，market aligned；斯图加特防线伤停 7-8 人，H2H 近 16 次 1 胜，博彩隐含 ~77.5% 与市场 0.79 一致）\n- missing-signals 登记表已读：无德甲场景有效未查条目，无必查注入\n- 重跑命令后输出 `session_reason=budget_deferred`（剩余预算 817s < 840s 阈值，不足以启动 T-2 重研究 + finalize 尾部余量）→ 按 #63 契约 durable requeue，租约释放、checkpoint 完好\n\n**最终决策**：本次 tick 未到达交易决策（T-2 复核尚未执行）；候选已排回队列，归下一个 15 分钟 tick 从 checkpoint 续跑（finalize_t24 → T-2 阶梯）。无纸盘订单。\n\n**提醒**：开赛前仅剩 ~52 分钟，约还有 3 个 tick 窗口，需留意 claim_count（当前 2/3）若持续 budget_deferred 可能触顶 miss。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1550544879636058143",
+   "timestamp": "2026-09-18T16:31:47.036Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-19 00:30（北京时间）\n\n**认领候选**：m001 — FC Bayern München vs 1. FC Union Berlin（德甲第4轮，开球 02:30 / market 4237382）\n\n**最终决策**：✅ approve_trade → daily-auto-execute 通过全部 gates，已下纸盘订单\n- 纸盘订单号：`paper-daily-20260917T000347Z-m001-t2-e49197d132a0-1_1_1-conservative-1789749088`（remote_status: PAPER）\n- 策略：football_1x2_bounded_loss v1.1.1（conservative），BUY home @ 0.94，size 8.08，max_loss 7.62（20% 风控预算内），limit 到期 18:29Z\n\n**T-2 复核要点**：\n- 伤停刷新：拜仁仅青训后卫 Buchmann 长期缺阵，Gnabry 回归大名单；联合 6 人缺阵（Nsoki / Friedrich / Juranović / Markgraf / Ilić / Burke）\n- 状态对比：拜仁 7 分列第 4（近5场 4胜1平），联合 3 轮 1 分未尝胜绩、近两轮联赛丢 7 球\n- 历史：交锋 15 场拜仁 10胜5平不败，近 5 个主场对联合全胜且 4 场净胜 3+\n- 天气/赛程：慕尼黑晴，无不利影响；拜仁欧冠后仍有 4 天休整，负荷无实质折扣\n- missing-signals 登记表无德甲主场强队场景命中项，无未覆盖必查缺口\n- 证据：德甲官方 + 拜仁官方（孔帕尼发布会）+ bulinews / Yahoo / FOX 多源交叉，confidence: high，与市场方向一致（ask 0.94）\n\n**反例备注**：拜仁上半场慢热（7 球中 5 球在 54' 后）+ 联合摆大巴争平路径，但证据强度不足以动摇排序。"
+  }
+ ],
+ "status": "hit"
+}

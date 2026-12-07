@@ -1,0 +1,13 @@
+{
+ "market_id": "7379772",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:da385823-61c4-4655-8d64-552c28e45870:message-tool:qkoHQWSTo2288DMjqeOA-l5M:call_50f9d723e12641609b532a1d:0",
+   "timestamp": "2026-12-04T17:47:17.173Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-05 01:47（北京时间）\n\n**认领候选**：m003 — Bologna FC 1909 vs AS Roma（Serie A，market 7379772，开赛 03:45 北京时间）\n**最终决策**：approve_trade → daily-auto-execute 通过全部 gates，纸盘下单 ✅\n**纸盘订单号**：`paper-daily-20261203T000036Z-m003-t2-16550185e40a-1_1_1-conservative-1796406409`（PAPER，BUY away YES 5.41 份 @ $0.55，最大损失 $3.04）\n\n**T-2 复核要点**（研究排序 away > draw > home，medium confidence，与市场一致）：\n- 罗马（第2，33分）冲击六连胜+反超登顶：联赛 20 场不败、客场 7胜2平（Lega Serie A 官方预览）\n- 博洛尼亚第9（19分），近六场不败但对榜尾连平，状态起伏\n- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔\n- 博洛尼亚天气晴冷（4-8°C），无实质影响\n- 已按 missing-signals 契约刷新伤停/首发/轮换必查项（伤停信号为高复发场景，本次已完整覆盖）；置信度因官方首发未公布+轮换幅度保持 medium"
+  }
+ ]
+}

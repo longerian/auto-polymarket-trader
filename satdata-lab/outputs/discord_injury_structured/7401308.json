@@ -1,0 +1,56 @@
+{
+ "market_id": "7401308",
+ "match": "AS Monaco FC vs Angers SCO",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Fati",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 必查项刷新（missing-signals 表无 Ligue 1 命中条目，但伤停信号已按契约重查）：T-2 当日确认 Monaco 缺头号射手 Brunner（4 球）+ Fati/Golovin/Salisu；Angers 官方大名单确认主力中卫 Lefort + Zinga + Diatta 三缺（MadeInMonegasque 12-05 11:14）",
+   "message_id": "call_0e3412311a4740ff8ab36692:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Golovin",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 必查项刷新（missing-signals 表无 Ligue 1 命中条目，但伤停信号已按契约重查）：T-2 当日确认 Monaco 缺头号射手 Brunner（4 球）+ Fati/Golovin/Salisu；Angers 官方大名单确认主力中卫 Lefort + Zinga + Diatta 三缺（MadeInMonegasque 12-05 11:14）",
+   "message_id": "call_0e3412311a4740ff8ab36692:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Salisu",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 必查项刷新（missing-signals 表无 Ligue 1 命中条目，但伤停信号已按契约重查）：T-2 当日确认 Monaco 缺头号射手 Brunner（4 球）+ Fati/Golovin/Salisu；Angers 官方大名单确认主力中卫 Lefort + Zinga + Diatta 三缺（MadeInMonegasque 12-05 11:14）",
+   "message_id": "call_0e3412311a4740ff8ab36692:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Brunner",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停（Ouest-France 跟队发布会 12-03）：Monaco 缺 Brunner(手术3个月)/Golovin(小腿)/Fati(腿筋)/Köhn/Salisu，Idumbo 或复出、Coulibaly 解禁——仅削深度，主力框架完整（上场 3-1 客胜 Lyon）",
+   "message_id": "call_9d18fda90bb94b58bab11202:0",
+   "pit_class": "t24"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Köhn",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停（Ouest-France 跟队发布会 12-03）：Monaco 缺 Brunner(手术3个月)/Golovin(小腿)/Fati(腿筋)/Köhn/Salisu，Idumbo 或复出、Coulibaly 解禁——仅削深度，主力框架完整（上场 3-1 客胜 Lyon）",
+   "message_id": "call_9d18fda90bb94b58bab11202:0",
+   "pit_class": "t24"
+  }
+ ]
+}

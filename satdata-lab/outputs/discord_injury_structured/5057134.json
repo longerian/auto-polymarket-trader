@@ -1,0 +1,134 @@
+{
+ "market_id": "5057134",
+ "match": "Cagliari Calcio vs Juventus FC",
+ "kickoff": "2026-10-11T18:45:00+00:00",
+ "records": [
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Yildiz",
+   "type": "injury",
+   "detail": "骨折缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Thuram",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Locatelli",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Boga",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Ekhator",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Juventus FC",
+   "player": "Grabara",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Felici",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Idrissi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Trepy",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Sherri",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Deiola",
+   "type": "returning",
+   "detail": "伤愈入 26 人名单",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Cagliari Calcio",
+   "player": "Kevin Carlos",
+   "type": "returning",
+   "detail": "伤愈入 26 人名单",
+   "quote": "- 伤停刷新：尤文缺 Yildiz（骨折）/Thuram/Locatelli/Boga/Ekhator/Grabara；卡利亚里仅缺 Felici/Idrissi/Trepy/Sherri，Deiola 与 Kevin Carlos 已伤愈入 26 人名单（La Nuova Sardegna 主帅发布会确认）",
+   "message_id": "1558884357014429787",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 6,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

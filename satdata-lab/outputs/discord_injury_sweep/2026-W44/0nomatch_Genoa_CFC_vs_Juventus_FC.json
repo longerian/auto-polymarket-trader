@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_Genoa_CFC_vs_Juventus_FC",
+ "match": "Genoa CFC vs Juventus FC",
+ "messages": [
+  {
+   "id": "268a42f1-4b0f-4f86-a9dd-03bd84fb8146",
+   "timestamp": "2026-10-28T19:03:28.038Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-29 03:26（北京时间）\n\n**认领候选**：m005 — Genoa CFC vs Juventus FC（Serie A，开球 03:45，Stadio Luigi Ferraris）\n\n**最终决策**：approve_trade → 纸盘提交成功（PAPER）\n- 订单：`paper-daily-20261027T000509Z-m005-t2-2532f9e1459a-1_1_1-conservative-1793214179`\n- BUY away YES @ 0.54 × 5.47 shares，最大损失 $3.02（20% 风险预算），gates 全部 eligible\n\n**T-2 复核要点**：\n- 排序 away > draw > home，与市场一致（away 0.53/0.54），置信度 medium\n- 伤停刷新：尤文长伤停名单确认（Yildiz、Conceição、N. González、Thuram、Locatelli、Çelik 等），但赛前 2-0 客胜 Lecce 显示伤停影响可控；热那亚无欧战、近两主场连胜但对手为保级队\n- H2H 核实（对应 missing-signals 必查项）：近 10 次交锋尤文 7 胜 2 平 1 负、当前 4 连胜——方向与先验一致，未命中反向缺口\n- 当季数据核实：尤文 16 分 vs 热那亚 7 分（8 轮 2 胜 5 负），均经第二独立源交叉确认\n- 接近确认阵容已刷新（开赛前 1 小时内页面更新），无新增爆点；天气晴 22°C 无影响\n- 检索降级说明：Tavily 配额耗尽，经 SearXNG → Yahoo/Football Italia + SportsGambler 两独立发布者覆盖；Kolo Muani 首发与否存在源间分歧，已记入 limitations（不改变结论，故 medium 而非 high）\n\n候选终态完成，session 结束（stop），下一批候选归下一 15 分钟 tick。"
+  }
+ ]
+}

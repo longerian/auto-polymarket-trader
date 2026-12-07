@@ -1,0 +1,74 @@
+{
+ "market_id": "5482101",
+ "match": "Deportivo Alavés vs Málaga CF",
+ "kickoff": "2026-10-23T19:00:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "Málaga CF",
+   "player": "Juan Cruz",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **客队大面积减员**：Málaga 六人缺阵（Juan Cruz、Joaquín、Pablo Martínez 赛前最后时刻伤退、Murillo、Ochoa、Lobete），左路几乎无人可用（La Opinión de Málaga 13:43 更新；101TV/Málaga Hoy 经 News RSS 交叉确认）",
+   "message_id": "1563241435891769507",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Málaga CF",
+   "player": "Joaquín",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **客队大面积减员**：Málaga 六人缺阵（Juan Cruz、Joaquín、Pablo Martínez 赛前最后时刻伤退、Murillo、Ochoa、Lobete），左路几乎无人可用（La Opinión de Málaga 13:43 更新；101TV/Málaga Hoy 经 News RSS 交叉确认）",
+   "message_id": "1563241435891769507",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Málaga CF",
+   "player": "Pablo Martínez",
+   "type": "injury",
+   "detail": "赛前最后时刻伤退",
+   "quote": "- **客队大面积减员**：Málaga 六人缺阵（Juan Cruz、Joaquín、Pablo Martínez 赛前最后时刻伤退、Murillo、Ochoa、Lobete），左路几乎无人可用（La Opinión de Málaga 13:43 更新；101TV/Málaga Hoy 经 News RSS 交叉确认）",
+   "message_id": "1563241435891769507",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Málaga CF",
+   "player": "Murillo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **客队大面积减员**：Málaga 六人缺阵（Juan Cruz、Joaquín、Pablo Martínez 赛前最后时刻伤退、Murillo、Ochoa、Lobete），左路几乎无人可用（La Opinión de Málaga 13:43 更新；101TV/Málaga Hoy 经 News RSS 交叉确认）",
+   "message_id": "1563241435891769507",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Málaga CF",
+   "player": "Ochoa",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **客队大面积减员**：Málaga 六人缺阵（Juan Cruz、Joaquín、Pablo Martínez 赛前最后时刻伤退、Murillo、Ochoa、Lobete），左路几乎无人可用（La Opinión de Málaga 13:43 更新；101TV/Málaga Hoy 经 News RSS 交叉确认）",
+   "message_id": "1563241435891769507",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Málaga CF",
+   "player": "Lobete",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **客队大面积减员**：Málaga 六人缺阵（Juan Cruz、Joaquín、Pablo Martínez 赛前最后时刻伤退、Murillo、Ochoa、Lobete），左路几乎无人可用（La Opinión de Málaga 13:43 更新；101TV/Málaga Hoy 经 News RSS 交叉确认）",
+   "message_id": "1563241435891769507",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 6,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

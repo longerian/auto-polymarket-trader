@@ -1,0 +1,39 @@
+{
+ "market_id": "5009084",
+ "match": "Paris Saint-Germain FC vs Le Mans FC",
+ "kickoff": "2026-10-10T18:45:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548737188588421232",
+   "timestamp": "2026-09-13T16:48:39.905Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-14 00:47（北京时间）\n\n**认领候选**：m012 — Stade Brestois 29 vs Paris Saint-Germain（Ligue 1，开赛 09-14 02:45 北京时间）\n\n**T-2 研究完成** ✅\n- 排名：away > draw > home，与市场一致（away 0.78 / draw 0.13 / home 0.06）\n- 置信度：medium（不给 high：PSG 国内联赛 3 轮仅 2 分的慢热状态未被最新国内证据完全覆盖）\n- T-2 复核要点：\n  - PSG 周中欧冠 6-1 大胜 Bratislava，Kvara/Neves/Marquinhos/Doué 轮休待命，Nuno Mendes 停赛复出\n  - Brest 确定缺阵 4 人：队长 Chardonnet（小腿伤）、Diambou、Cagnon、Edjouma；Longoni 存疑\n  - 必查项刷新：missing-signals 登记表无 Ligue 1 同场景有效未查条目（现有均为 UEL 场景），无注入\n  - contrary case：PSG 国内慢热 + 欧冠后轮换动机，平局为主要尾部风险\n\n**最终状态**：❌ blocker — preflight 阶段 HTTPStatusError（operation failed），required_action=investigate，session_action=stop\n- 研究 JSON 已写入（durable checkpoint 完好），下一个 15 分钟 tick 会重试 preflight\n- 无订单提交，无远程写\n- 两个兄弟候选（4046404 / 4019540）未动，留给后续 tick"
+  },
+  {
+   "id": "1545487097568170066",
+   "timestamp": "2026-09-04T17:33:57.822Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 01:33（北京时间）\n\n**认领候选**：m006 — Paris Saint-Germain FC vs AS Monaco FC（Ligue 1，开球 09-05 03:05 北京时间，market 3772744）\n\n**最终决策**：研究排序 home > draw > away，medium confidence，与市场一致（home 0.72/0.73）。preflight 通过，策略 `football_1x2_bounded_loss`（conservative）：BUY home YES @ 0.73，size 10.29，max loss 7.61（20% 风险预算）。⚠️ **下单被 halt 拒绝：存在未关闭的 open diagnostic（automatic trading is halted），无订单提交**，session_action=stop，本次 tick 结束。请人工检查诊断面板后决定是否补跑。\n\n**T-2 复核要点**：\n- 巴黎伤停收窄：Dembélé 回归合练、Doué 肌肉小伤无碍；仅 Mendes 停赛（左路 Digne/Zaïre-Emery 客串为软肋）\n- 摩纳哥减员严重：Salisu/Minamino/Fati/Diop 伤缺，Balogun 存疑；Brunner 单箭头\n- 反例：摩纳哥两连胜领跑、上赛季联赛双杀 PSG → 置信度止步 medium\n- 已按契约读取 missing-signals.md 并刷新轮换/首发/天气（巴黎傍晚晴、无材质性影响）；登记表无 fl1 命中\n- 证据：CulturePSG、Le Parisien、WhoScored、PSG 官方 + 天气数据（≥2 独立源）\n\n**纸盘订单号**：无（auto-execute halted，remote_order_id=null）"
+  },
+  {
+   "id": "1545482805360861246",
+   "timestamp": "2026-09-04T17:16:54.480Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 01:15（北京时间）\n\n**认领候选**：m006 — Paris Saint-Germain FC vs AS Monaco FC（fl1，开球 09-05 03:05 北京时间，run t2-d32abe766307fe356eebb154）\n\n**最终结果**：本 session 结束于 `session_action=stop`（reason: budget_deferred）——阶梯未走到 approve_trade / no_trade 终态，无纸盘订单、无任何远程写。\n\n**T-2 复核要点**（研究已完成并写入 durable checkpoint `research-t2/m006.json`，下次 occurrence 直接复用）：\n- **必查项刷新**：已读 missing-signals 登记表，无 Ligue 1 同场景未查条目\n- **PSG**：官方 21 人大名单（比赛日发布）Dembélé、João Neves 回归；缺 Digne（选择）、Nuno Mendes（停赛第 3 场）、Ndjantou、Longoni；前两轮联赛均 2-2 平，开局平淡\n- **摩纳哥**：联赛领头羊（2 战 2 胜 0 失球，含 2-0 胜马赛），但伤停 6-7 人：Salisu、Minamino、Fati、Diop、Teze 确定缺，Balogun、Abline 存疑\n- **结论**：home > draw > away，中等置信，与市场方向一致；反向证据为摩纳哥火热状态 + 今年 3 月曾客胜王子公园\n- 局限：官方首发开赛前 1 小时才公布；无实质天气信号\n\n⚠️ 因 budget_deferred 提前终止，该候选未完成 finalize/决策，留给下一次 t2-dispatch occurrence 接续（研究文件已是 checkpoint，不会重做）。"
+  },
+  {
+   "id": "1542942286218924143",
+   "timestamp": "2026-08-28T17:01:47.516Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 01:05（北京时间）\n\n**认领候选**：m003 — Lille OSC vs Paris Saint-Germain FC（fl1，market 3595722，开赛 02:45 北京时间）\n\n**本 tick 结果**：T-24 追补分支（Issue #54 R3）\n- daily-run 返回 `required_action == research_t24`，确认该候选 T-24 研究缺失（被有界 base batch 延迟）\n- 已完成法语+英语源阶梯研究，写入 `runs/20260828T144244Z/research/m003.json`（要点：PSG 缺 Dembélé/Mendes停赛/Barcola/Mbaye，Neves 疑病；Lille 近满员、Giroud 领衔；ranking away > draw > home，medium confidence，市场对齐）\n- 重跑同一命令后返回 `session_action == stop`（`session_reason == budget_deferred`）：finalize_t24 摘要覆盖被本 tick 预算推迟，候选阶梯未在本 session 继续\n\n**最终决策**：无（未到 approve_trade / no_trade 终态；研究文件已是 durable checkpoint，下个 tick 应从 finalize_t24 继续）\n\n**纸盘订单**：无\n\n按契约，session 就此结束，不再调用 t2-dispatch。"
+  },
+  {
+   "id": "1541145550559125692",
+   "timestamp": "2026-08-23T18:02:12.353Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 02:00（北京时间）\n\n**认领候选**：m010 — Paris Saint-Germain vs Stade Rennais（Ligue 1 揭幕战，开赛 08-24 02:45 北京时间，market 3474300）\n\n**最终决策**：approve_trade → auto-execute ✅ eligible\n\n**T-2 复核要点**：\n- **PSG**：仅 Nuno Mendes 停赛（超级杯红牌），L'Équipe 预测全主力首发（Safonov; Digne, Pacho, Marquinhos, Hakimi; Neves, Vitinha, Zaïre-Emery; Kvaratskhelia, Dembélé, Doué）；Barcola/Mbaye 转会谈判中缺席但非首发核心\n- **Rennes**：防线伤停严重 — 两中卫 Ait Boudlal/Jacquet 伤缺、Kamara 踝伤、Camara 停赛、门将 Lemaitre 伤缺；Frankowski/Cissé 存疑\n- **反面情形**：2026-02 上次交锋 Rennes 3-1 胜 PSG；PSG 揭幕战有慢热史 → 定为 medium confidence（官方首发开赛前 1h 才公布）\n- 排名 home > draw > away，与市场一致（home ask 0.66，ESPN 参考 -230 同向）\n\n**纸盘订单**：`paper-daily-20260823T000409Z-m010-t2-fa5e7c4c8d4e-1_1_1-conservative-1787508098`\nBUY home YES 11.37 份 @ 0.66（max loss $7.63，20% 风险预算，conservative 模式，status PAPER）\n\n注：场地信息存在源间冲突（psg.fr 官方页显示 Roazhon Park 为 Rennes 主场），不影响 home=PSG 胜结算语义，已记入 limitations。"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

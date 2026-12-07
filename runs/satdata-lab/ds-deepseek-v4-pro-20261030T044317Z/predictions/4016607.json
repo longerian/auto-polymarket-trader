@@ -1,0 +1,27 @@
+{
+ "market_id": "4016607",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.71,
+  "draw": 0.18,
+  "away": 0.11
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap of ~244 points (including home advantage) strongly favors Lille. Lille are unbeaten and higher in the table, while Troyes conceded six in their last match and have a weak shot/defensive profile. A small draw probability is warranted, but Troyes\u2019 away win chance is low.\n\n{\"home\": 0.71, \"draw\": 0.18, \"away\": 0.11}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1624,
+  "completion_tokens": 4028,
+  "total_tokens": 5652,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 3942
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1624
+ },
+ "elapsed_s": 53.4
+}

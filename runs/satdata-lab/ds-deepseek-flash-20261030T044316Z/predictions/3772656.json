@@ -1,0 +1,27 @@
+{
+ "market_id": "3772656",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.23,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Stuttgart hold a clear Elo edge (+145.5, with home advantage included) and a strong recent H2H record. Their opening 1-5 loss came away to Bayern and is not strongly indicative, though their defense has been leaky. K\u00f6ln started with a home win but have shown a draw-heavy away profile. This points to a home-win lean, with draw as the next most likely outcome and a smaller away-win chance.\n\n{\"home\": 0.58, \"draw\": 0.23, \"away\": 0.19}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1567,
+  "completion_tokens": 1026,
+  "total_tokens": 2593,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 910
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1567
+ },
+ "elapsed_s": 7.0
+}

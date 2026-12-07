@@ -1,0 +1,97 @@
+{
+ "market_id": "6171455",
+ "match": "1. FSV Mainz 05 vs FC Bayern München",
+ "kickoff": "2026-11-07T14:30:00.000Z",
+ "records": [
+  {
+   "team_name": "Bayern",
+   "player": "Musiala",
+   "type": "injury",
+   "detail": "存疑转确认缺阵",
+   "quote": "Musiala 疑问已定案：从“存疑”转为确认缺阵",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Bayern",
+   "player": "Díaz",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "与 Díaz/Gnabry/Saibari/Ndiaye 同列缺席",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Bayern",
+   "player": "Gnabry",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Díaz/Gnabry/Saibari/Ndiaye 同列缺席",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Bayern",
+   "player": "Saibari",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Díaz/Gnabry/Saibari/Ndiaye 同列缺席",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Bayern",
+   "player": "Ndiaye",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Díaz/Gnabry/Saibari/Ndiaye 同列缺席",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Mainz",
+   "player": "Kohr",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Kohr/Ruoppi/Silas 伤",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Mainz",
+   "player": "Ruoppi",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Kohr/Ruoppi/Silas 伤",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Mainz",
+   "player": "Silas",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "Kohr/Ruoppi/Silas 伤",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Mainz",
+   "player": "Posch",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "Posch/Mwene 停赛",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Mainz",
+   "player": "Mwene",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "Posch/Mwene 停赛",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794054601281:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

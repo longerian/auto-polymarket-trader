@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "SK Sturm Graz vs Olympique de Marseille",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "messages": [
+  {
+   "id": "1562856938281242755",
+   "timestamp": "2026-10-22T15:55:30.564000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-22 23:53（北京时间）\n\n**认领候选**：m010 — SK Puntigamer Sturm Graz vs Olympique de Marseille（UEL，开赛 2026-10-23 00:45 北京时间，workflow wf-20261021T000543Z）\n\n**最终决策**：❌ blocker — **未完成 T-2 研究，未下任何订单，无远程写**。T-2 research JSON 未写入（按契约：检索不完整时保持 unfinished，绝不写浅层低置信文件充数）。\n\n**原因（公共数据通道全挂）**：\n- Tavily Search：432 计划配额耗尽\n- web_search（searxng）：全部查询返回 0 结果\n- web_fetch：DNS 解析被策略拦截（private/special-use IP）\n- 直连 curl（Bing/DDG/skysport.at/uefa.com）：bot 拦截 403 / 无结果\n\nT-24 研究存在（required_action=research_t2），但 T-2 必查项（临场伤停/首发/发布会刷新）在全部检索通道不可用下无法完成，按 missing-signals fail-closed 契约不给置信度，候选留待下一 15 分钟 tick 重试（claim_count=1/3，租约完好）。\n\n**⚠️ 人工提醒**：开赛仅剩 ~50 分钟，usable cutoff（kickoff−60s）≈ 00:44 北京时间。若 00:07 / 00:22 两个 tick 时 web 通道仍未恢复，该候选将 fail-closed 为 missed（t2_recheck_missing）。若希望这单被评估，请尽快人工确认网络/代理或 Tavily 配额状态。"
+  }
+ ]
+}

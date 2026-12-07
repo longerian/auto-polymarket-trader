@@ -1,0 +1,144 @@
+{
+ "market_id": "5098083",
+ "match": "Atalanta BC vs Venezia FC",
+ "kickoff": "2026-10-12T16:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Atalanta BC",
+   "player": "Hien",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Atalanta BC",
+   "player": "Kossounou",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Atalanta BC",
+   "player": "Sulemana",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Atalanta BC",
+   "player": "Raspadori",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Atalanta BC",
+   "player": "Pompei",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Venezia FC",
+   "player": "Sverko",
+   "type": "injury",
+   "detail": "伤兵满营缺阵之一",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Venezia FC",
+   "player": "Franjic",
+   "type": "injury",
+   "detail": "伤兵满营缺阵之一",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Venezia FC",
+   "player": "Busio",
+   "type": "injury",
+   "detail": "伤兵满营缺阵之一",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Venezia FC",
+   "player": "Adorante",
+   "type": "injury",
+   "detail": "伤兵满营缺阵之一",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Venezia FC",
+   "player": "Haps",
+   "type": "injury",
+   "detail": "伤兵满营缺阵之一",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Venezia FC",
+   "player": "Mazzocchi",
+   "type": "injury",
+   "detail": "伤兵满营缺阵之一",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Venezia FC",
+   "player": "Schingtienne",
+   "type": "doubt",
+   "detail": "赛前评估",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Venezia FC",
+   "player": "Dagasso",
+   "type": "doubt",
+   "detail": "赛前评估",
+   "quote": "- 伤停刷新：Atalanta 无停赛，缺 Hien/Kossounou/Sulemana/Raspadori/Pompei；Venezia 无停赛但伤兵满营（Sverko/Franjic/Busio/Adorante/Haps/Mazzocchi，Schingtienne/Dagasso 赛前评估）",
+   "message_id": "1559212174755233824",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 6,
+  "home_doubt": 0,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

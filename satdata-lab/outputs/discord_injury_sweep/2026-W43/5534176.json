@@ -1,0 +1,13 @@
+{
+ "market_id": "5534176",
+ "match": "Racing Club de Lens vs Paris FC",
+ "kickoff": "2026-10-24T18:45:00+00:00",
+ "messages": [
+  {
+   "id": "1563596595772006451",
+   "timestamp": "2026-10-24T16:54:38.652000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 00:49（北京时间）\n\n**认领候选**：m015 — Racing Club de Lens vs Paris FC（Ligue 1，开球 10-25 02:45 北京时间，market 5534176）\n\n**最终决策**：`no_trade`（终态，无订单提交）\n\n**T-2 复核要点**：\n- Lens 周中（10-21）欧战客场 0-3 负 Club Brugge，3 天 turnaround + 跨国行程，近 5 场 L-W-L-W-L、联赛仅列第 9（10 分）——命中 missing-signals 登记表「欧战夹击疲劳」模式（Villa/Hoffenheim 同场景）\n- Paris FC 第 3（14 分），近 5 场 4 胜，已休整 6 天，状态与休息明显占优\n- 反向证据：市场偏 home（0.38 vs away 0.34）+ H2H Lens 压制（2026-02 客场 5-0）\n- 综合：排序 away > home > draw、低置信、与市场轻度背离 → 不满足交易门槛，正常落至 no_trade\n\n**已知限制**：本 tick 搜索通道大面积降级（Tavily 配额 432、Searxng 0 结果、Bing/DDG 劫持、ligue1.fr/lequipe 等法语权威源不可达），法语 source ladder 与临场首发/伤停确认不完整，已如实记入 research limitations。建议关注搜索基础设施修复。\n\n无 missed run，无纸盘订单。session 按 `terminal_no_trade` 结束。"
+  }
+ ]
+}

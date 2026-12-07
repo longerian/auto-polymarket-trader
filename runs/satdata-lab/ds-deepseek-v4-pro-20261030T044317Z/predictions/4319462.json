@@ -1,0 +1,27 @@
+{
+ "market_id": "4319462",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.73,
+  "draw": 0.18,
+  "away": 0.09
+ },
+ "confidence": "medium",
+ "evidence": "Man City\u2019s large Elo edge, perfect start, and strong home form point to a comfortable home win. Sunderland have been mixed away and lost their last H2H at the Etihad, but a low-scoring Man City performance leaves a small draw chance.\n\n{\"home\": 0.73, \"draw\": 0.18, \"away\": 0.09}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1562,
+  "completion_tokens": 1304,
+  "total_tokens": 2866,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1224
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1562
+ },
+ "elapsed_s": 21.1
+}

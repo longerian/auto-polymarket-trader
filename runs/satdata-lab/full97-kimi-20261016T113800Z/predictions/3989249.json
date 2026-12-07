@@ -1,0 +1,12 @@
+{
+ "market_id": "3989249",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.71,
+  "draw": 0.19,
+  "away": 0.1
+ },
+ "confidence": "high",
+ "evidence": "Elo +174；Dortmund 近10 W7、开季两连胜零封两场；Paderborn 升班马两轮零进球；无 H2H。",
+ "veto_reasons": []
+}

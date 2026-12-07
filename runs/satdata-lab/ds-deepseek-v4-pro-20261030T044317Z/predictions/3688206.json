@@ -1,0 +1,27 @@
+{
+ "market_id": "3688206",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.24,
+  "draw": 0.23,
+  "away": 0.53
+ },
+ "confidence": "medium",
+ "evidence": "Arsenal have a clear Elo edge (about 151 points), and even with home advantage for Villa the gap remains substantial. Villa\u2019s opening 0-4 loss and Arsenal\u2019s 3-0 win, plus Arsenal\u2019s strong recent form and the most recent H2H meeting (4-1 Arsenal), point toward an away win, though Villa did beat Arsenal at home last season.\n\n{\"home\": 0.24, \"draw\": 0.23, \"away\": 0.53}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1652,
+  "completion_tokens": 4224,
+  "total_tokens": 5876,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4117
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1652
+ },
+ "elapsed_s": 46.5
+}

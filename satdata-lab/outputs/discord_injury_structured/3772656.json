@@ -1,0 +1,67 @@
+{
+ "market_id": "3772656",
+ "match": "VfB Stuttgart vs 1. FC Köln",
+ "kickoff": "2026-09-04T18:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "VfB Stuttgart",
+   "player": "Tomás",
+   "type": "injury",
+   "detail": "新增肌肉伤缺阵数周（new_since_t24）",
+   "quote": "- 🔄 斯图加特：Tomás 新增肌肉伤（缺阵数周）；Assignon 回归合练、Führich 复出 — 对主队净中性偏正",
+   "message_id": "1545471493746458697",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "VfB Stuttgart",
+   "player": "Assignon",
+   "type": "returning",
+   "detail": "回归合练",
+   "quote": "- 🔄 斯图加特：Tomás 新增肌肉伤（缺阵数周）；Assignon 回归合练、Führich 复出 — 对主队净中性偏正",
+   "message_id": "1545471493746458697",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "VfB Stuttgart",
+   "player": "Führich",
+   "type": "returning",
+   "detail": "复出",
+   "quote": "- 🔄 斯图加特：Tomás 新增肌肉伤（缺阵数周）；Assignon 回归合练、Führich 复出 — 对主队净中性偏正",
+   "message_id": "1545471493746458697",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "1. FC Köln",
+   "player": "Dallinga",
+   "type": "injury",
+   "detail": "患病缺阵",
+   "quote": "- 🤒 科隆：揭幕战功臣 Dallinga（病，缺阵）+ El Mala（病，出战成疑）— 对客队实质性利空（FotMob/Yahoo 交叉验证；WhoScored 仍预期 El Mala 首发，源冲突已记录 → 不给 high confidence）",
+   "message_id": "1545471493746458697",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "1. FC Köln",
+   "player": "El Mala",
+   "type": "doubt",
+   "detail": "患病出战成疑，源间冲突",
+   "quote": "- 🤒 科隆：揭幕战功臣 Dallinga（病，缺阵）+ El Mala（病，出战成疑）— 对客队实质性利空（FotMob/Yahoo 交叉验证；WhoScored 仍预期 El Mala 首发，源冲突已记录 → 不给 high confidence）",
+   "message_id": "1545471493746458697",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "extracted",
+ "team_level_notes": [
+  "T-24 扫描提到斯图加特\"伤病危机抵消\"（队伍级）"
+ ]
+}

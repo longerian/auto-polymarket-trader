@@ -1,0 +1,12 @@
+{
+ "market_id": "3772661",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.56,
+  "draw": 0.25,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Elo +118；Lyon 开季不败；Auxerre 两连败丢8球、客场差；H2H Lyon 近5次不败4次。",
+ "veto_reasons": []
+}

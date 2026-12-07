@@ -1,0 +1,70 @@
+{
+ "market_id": "5713187",
+ "match": "AC Milan vs Bologna",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "米兰",
+   "player": "Rabiot",
+   "type": "injury",
+   "detail": "4球3助攻队内最佳",
+   "quote": "博洛尼亚两处轮换（Alhassane、Mbangula）\n- **伤停**：米兰缺 Rabiot（4球3助攻队内最佳）/Loftus-Cheek/Gila/Moreira/Saelemaekers/Chukwueze",
+   "message_id": "77c124ef-bf57-435b-b3fc-fb234e996dee",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "米兰",
+   "player": "Loftus-Cheek",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "博洛尼亚两处轮换（Alhassane、Mbangula）\n- **伤停**：米兰缺 Rabiot（4球3助攻队内最佳）/Loftus-Cheek/Gila/Moreira/Saelemaekers/Chukwueze",
+   "message_id": "77c124ef-bf57-435b-b3fc-fb234e996dee",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "米兰",
+   "player": "Gila",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "博洛尼亚两处轮换（Alhassane、Mbangula）\n- **伤停**：米兰缺 Rabiot（4球3助攻队内最佳）/Loftus-Cheek/Gila/Moreira/Saelemaekers/Chukwueze",
+   "message_id": "77c124ef-bf57-435b-b3fc-fb234e996dee",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "米兰",
+   "player": "Moreira",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "博洛尼亚两处轮换（Alhassane、Mbangula）\n- **伤停**：米兰缺 Rabiot（4球3助攻队内最佳）/Loftus-Cheek/Gila/Moreira/Saelemaekers/Chukwueze",
+   "message_id": "77c124ef-bf57-435b-b3fc-fb234e996dee",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "米兰",
+   "player": "Saelemaekers",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "博洛尼亚两处轮换（Alhassane、Mbangula）\n- **伤停**：米兰缺 Rabiot（4球3助攻队内最佳）/Loftus-Cheek/Gila/Moreira/Saelemaekers/Chukwueze",
+   "message_id": "77c124ef-bf57-435b-b3fc-fb234e996dee",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "米兰",
+   "player": "Chukwueze",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "博洛尼亚两处轮换（Alhassane、Mbangula）\n- **伤停**：米兰缺 Rabiot（4球3助攻队内最佳）/Loftus-Cheek/Gila/Moreira/Saelemaekers/Chukwueze",
+   "message_id": "77c124ef-bf57-435b-b3fc-fb234e996dee",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "博洛尼亚",
+   "player": "Orsoli",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "博洛尼亚缺 Orsolini/Holm/Piccoli（与 Pianeta Milan 交叉一致）\n- **必查项刷新**（missing-signals 契约）：Serie A 登记的 H2H 核实、当季积分/form、平局密集 profile、轮换动机全部用赛前公开证据重新覆盖——米兰 8 轮不败 18 分 vs 博洛尼亚 13 位 8 分，近 2 次 H2H 米兰零封，但米兰本季 3 平 + 周中欧战 0-3 后疲劳，故 ranking home>draw>away 仅 medium 置信，未给 high\n- **天气**：米兰 17°C 无雨微风，无实质影响\n- 检索链路说明：Tavi",
+   "message_id": "77c124ef-bf57-435b-b3fc-fb234e996dee",
+   "pit_class": "t2"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "4016609",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.66,
+  "draw": 0.22,
+  "away": 0.12
+ },
+ "confidence": "medium",
+ "evidence": "Elo +125；Hamburg 升班马两连败丢7球零进球；RB Leipzig 近10 W7 主场强；H2H 两连胜。",
+ "veto_reasons": []
+}

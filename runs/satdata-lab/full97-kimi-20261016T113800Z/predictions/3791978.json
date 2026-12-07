@@ -1,0 +1,12 @@
+{
+ "market_id": "3791978",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.46,
+  "draw": 0.28,
+  "away": 0.26
+ },
+ "confidence": "medium",
+ "evidence": "Elo +49 主场；Brentford 主场3-0热刺、逼平利物浦，平局多（D6）；Sunderland 客场一般；H2H 主队上次3-0。",
+ "veto_reasons": []
+}

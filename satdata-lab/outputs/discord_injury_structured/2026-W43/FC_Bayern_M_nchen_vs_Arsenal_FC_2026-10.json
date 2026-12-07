@@ -1,0 +1,134 @@
+{
+ "market_id": null,
+ "match": "FC Bayern München vs Arsenal FC",
+ "kickoff": "2026-10-21T19:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "FC Bayern München",
+   "player": "Kimmich",
+   "type": "out",
+   "detail": "家庭丧事缺阵",
+   "quote": "- 拜仁：Kimmich 因家庭丧事缺阵（多家德媒确认）；Olise 红牌停赛；门将人选（Neuer/Urbig）预览不一致",
+   "message_id": "1562522470014255237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Bayern München",
+   "player": "Olise",
+   "type": "suspension",
+   "detail": "红牌停赛",
+   "quote": "- 拜仁：Kimmich 因家庭丧事缺阵（多家德媒确认）；Olise 红牌停赛；门将人选（Neuer/Urbig）预览不一致",
+   "message_id": "1562522470014255237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Bayern München",
+   "player": "Neuer",
+   "type": "doubt",
+   "detail": "足伤存疑",
+   "quote": "- 拜仁：Kimmich 因家庭丧事缺阵（多家德媒确认）；Olise 红牌停赛；门将人选（Neuer/Urbig）预览不一致",
+   "message_id": "1562522470014255237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Arsenal FC",
+   "player": "Saliba",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阿森纳：Saliba、Hincapié 缺阵，Zubimendi 回归，Madueke 预计首发；冲击联赛阶段 15 连胜",
+   "message_id": "1562522470014255237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Arsenal FC",
+   "player": "Hincapié",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 阿森纳：Saliba、Hincapié 缺阵，Zubimendi 回归，Madueke 预计首发；冲击联赛阶段 15 连胜",
+   "message_id": "1562522470014255237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Arsenal FC",
+   "player": "Zubimendi",
+   "type": "return",
+   "detail": "回归",
+   "quote": "- 阿森纳：Saliba、Hincapié 缺阵，Zubimendi 回归，Madueke 预计首发；冲击联赛阶段 15 连胜",
+   "message_id": "1562522470014255237",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Bayern München",
+   "player": "Olise",
+   "type": "suspension",
+   "detail": "红牌停赛",
+   "quote": "- 🔴 拜仁双核心创造者缺阵：Olise 红牌停赛（vs Viking）+ Musiala 大腿伤缺（预计 10/31 回归）",
+   "message_id": "1562523283084148837",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Bayern München",
+   "player": "Musiala",
+   "type": "injury",
+   "detail": "大腿伤缺",
+   "quote": "- 🔴 拜仁双核心创造者缺阵：Olise 红牌停赛（vs Viking）+ Musiala 大腿伤缺（预计 10/31 回归）",
+   "message_id": "1562523283084148837",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Bayern München",
+   "player": "Neuer",
+   "type": "doubt",
+   "detail": "足伤存疑",
+   "quote": "- 🧤 门将不确定：Neuer 足伤存疑，Urbig 可能首发",
+   "message_id": "1562523283084148837",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "FC Bayern München",
+   "player": "Kimmich",
+   "type": "out",
+   "detail": "家庭丧事缺阵",
+   "quote": null,
+   "message_id": "1562523283084148837",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Arsenal FC",
+   "player": "Saliba",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- ✅ 阿森纳状态强势：近 10 场 9 胜，Zubimendi 伤愈复出（官方发布会确认）；但 Saliba 缺阵削弱防线",
+   "message_id": "1562523283084148837",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Arsenal FC",
+   "player": "Zubimendi",
+   "type": "return",
+   "detail": "伤愈复出",
+   "quote": "- ✅ 阿森纳状态强势：近 10 场 9 胜，Zubimendi 伤愈复出（官方发布会确认）；但 Saliba 缺阵削弱防线",
+   "message_id": "1562523283084148837",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 3,
+  "home_doubt": 2,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

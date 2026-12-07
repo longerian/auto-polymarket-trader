@@ -1,0 +1,84 @@
+{
+ "market_id": null,
+ "match": "Hull City AFC vs Brentford FC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Hull City AFC",
+   "player": "Butland",
+   "type": "injury",
+   "detail": "肘伤缺阵",
+   "quote": "- Hull 近 5 轮不胜（3负2平），且 7 人缺阵（Butland 肘伤、Targett 踝伤、Hughes/Gyabi/Mendy 等）",
+   "message_id": "1563885662711718031",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Hull City AFC",
+   "player": "Targett",
+   "type": "injury",
+   "detail": "踝伤缺阵",
+   "quote": "- Hull 近 5 轮不胜（3负2平），且 7 人缺阵（Butland 肘伤、Targett 踝伤、Hughes/Gyabi/Mendy 等）",
+   "message_id": "1563885662711718031",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Hull City AFC",
+   "player": "Hughes",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Hull 近 5 轮不胜（3负2平），且 7 人缺阵（Butland 肘伤、Targett 踝伤、Hughes/Gyabi/Mendy 等）",
+   "message_id": "1563885662711718031",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Hull City AFC",
+   "player": "Gyabi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Hull 近 5 轮不胜（3负2平），且 7 人缺阵（Butland 肘伤、Targett 踝伤、Hughes/Gyabi/Mendy 等）",
+   "message_id": "1563885662711718031",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Hull City AFC",
+   "player": "Mendy",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Hull 近 5 轮不胜（3负2平），且 7 人缺阵（Butland 肘伤、Targett 踝伤、Hughes/Gyabi/Mendy 等）",
+   "message_id": "1563885662711718031",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Brentford FC",
+   "player": "Yarmoliuk",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- Brentford 客场不败、连续 10 场先破门；但 Yarmoliuk + Janelt 双停赛，Sangare+Jensen 新中场组合",
+   "message_id": "1563885662711718031",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Brentford FC",
+   "player": "Janelt",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- Brentford 客场不败、连续 10 场先破门；但 Yarmoliuk + Janelt 双停赛，Sangare+Jensen 新中场组合",
+   "message_id": "1563885662711718031",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

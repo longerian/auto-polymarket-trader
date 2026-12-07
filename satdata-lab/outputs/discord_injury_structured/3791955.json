@@ -1,0 +1,104 @@
+{
+ "market_id": "3791955",
+ "match": "SC Paderborn 07 vs SC Freiburg",
+ "kickoff": "2026-09-05T13:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "SC Paderborn 07",
+   "player": "Gayret",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 帕德博恩赛前确认 6 人缺阵（Gayret、Awortwie-Grant、Eickel、Michel、Götze、Klaas），升班马进攻端首轮 0 进球",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SC Paderborn 07",
+   "player": "Awortwie-Grant",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 帕德博恩赛前确认 6 人缺阵（Gayret、Awortwie-Grant、Eickel、Michel、Götze、Klaas），升班马进攻端首轮 0 进球",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SC Paderborn 07",
+   "player": "Eickel",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 帕德博恩赛前确认 6 人缺阵（Gayret、Awortwie-Grant、Eickel、Michel、Götze、Klaas），升班马进攻端首轮 0 进球",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SC Paderborn 07",
+   "player": "Michel",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 帕德博恩赛前确认 6 人缺阵（Gayret、Awortwie-Grant、Eickel、Michel、Götze、Klaas），升班马进攻端首轮 0 进球",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SC Paderborn 07",
+   "player": "Götze",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 帕德博恩赛前确认 6 人缺阵（Gayret、Awortwie-Grant、Eickel、Michel、Götze、Klaas），升班马进攻端首轮 0 进球",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "SC Paderborn 07",
+   "player": "Klaas",
+   "type": "injury",
+   "detail": "6人缺阵之一",
+   "quote": "- 帕德博恩赛前确认 6 人缺阵（Gayret、Awortwie-Grant、Eickel、Michel、Götze、Klaas），升班马进攻端首轮 0 进球",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SC Freiburg",
+   "player": "Osterhage",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 弗赖堡四线全胜状态火热（4-1 不来梅、双杀 Motherwell、5-1 杜塞尔多夫、3-0 水晶宫），仅 Osterhage/Muslija/Yamamoto 缺阵，主力框架完整（SC Freiburg 官网一手来源 + Sports Mole/WhoScored 交叉验证）",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SC Freiburg",
+   "player": "Muslija",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 弗赖堡四线全胜状态火热（4-1 不来梅、双杀 Motherwell、5-1 杜塞尔多夫、3-0 水晶宫），仅 Osterhage/Muslija/Yamamoto 缺阵，主力框架完整（SC Freiburg 官网一手来源 + Sports Mole/WhoScored 交叉验证）",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "SC Freiburg",
+   "player": "Yamamoto",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 弗赖堡四线全胜状态火热（4-1 不来梅、双杀 Motherwell、5-1 杜塞尔多夫、3-0 水晶宫），仅 Osterhage/Muslija/Yamamoto 缺阵，主力框架完整（SC Freiburg 官网一手来源 + Sports Mole/WhoScored 交叉验证）",
+   "message_id": "1545762282750091284",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 6,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

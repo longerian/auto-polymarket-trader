@@ -1,0 +1,27 @@
+{
+ "market_id": "4323350",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.47,
+  "draw": 0.26,
+  "away": 0.27
+ },
+ "confidence": "medium",
+ "evidence": "Villarreal have the Elo edge and strong recent H2H results, though both teams are close in the table and in mixed form. A home win is most likely, with draw and away win roughly similar.\n{\"home\": 0.47, \"draw\": 0.26, \"away\": 0.27}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1650,
+  "completion_tokens": 2598,
+  "total_tokens": 4248,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2529
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1650
+ },
+ "elapsed_s": 42.1
+}

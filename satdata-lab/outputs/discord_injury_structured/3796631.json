@@ -1,0 +1,54 @@
+{
+ "market_id": "3796631",
+ "match": "Villarreal CF vs RC Deportivo A Coruña",
+ "kickoff": "2026-09-05T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Villarreal CF",
+   "player": "Foyth",
+   "type": "injury",
+   "detail": "确认伤缺（周五最后练未合练）",
+   "quote": "- Villarreal 主力中卫 **Foyth 确认伤缺**（周五最后练仍未合练，FútbolFantasy/AS 本地源确认），Pau Navarro 预计顶替；Moleiro/Freeman 首发仍有悬念",
+   "message_id": "1545845279612342313",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "RC Deportivo A Coruña",
+   "player": "Altimira",
+   "type": "suspension",
+   "detail": "红牌停赛",
+   "quote": "- Deportivo 缺 Altimira（红牌停赛）、Noé、Adama Traoré；新援 Casadó/Giménez 预计替补待命",
+   "message_id": "1545845279612342313",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "RC Deportivo A Coruña",
+   "player": "Noé",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Deportivo 缺 Altimira（红牌停赛）、Noé、Adama Traoré；新援 Casadó/Giménez 预计替补待命",
+   "message_id": "1545845279612342313",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "RC Deportivo A Coruña",
+   "player": "Adama Traoré",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- Deportivo 缺 Altimira（红牌停赛）、Noé、Adama Traoré；新援 Casadó/Giménez 预计替补待命",
+   "message_id": "1545845279612342313",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

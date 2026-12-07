@@ -1,0 +1,40 @@
+{
+ "market_id": "5062298",
+ "match": "SC Freiburg vs FC Schalke 04",
+ "kickoff": "2026-10-11T15:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548295148474081292",
+   "timestamp": "2026-09-12T11:32:09.329Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 19:30（北京时间）\n\n**认领候选**：m005 — SC Freiburg vs Borussia Mönchengladbach（德甲第 3 轮，开球 21:30 北京时间）\n\n**最终决策**：approve_trade → 自动执行 ✅（paper 模式）\n\n**T-2 复核要点**：\n- **伤停对比悬殊**：弗赖堡官方公告无缺阵（Osterhage 已回归合练）；门兴缺 Castrop、Leopold、Konoplia、Hashioka、Kühn 五人\n- **状态**：弗赖堡赛季 5 战全胜（联赛 2 连胜、进 5 失 1，第 2 名）；门兴 0 分垫底区（失 7 球）\n- **历史**：门兴对弗赖堡 10 场不胜，客场自 2002 年起 18 场不胜（6 平 12 负）\n- **天气**：弗赖堡周六晴、24°C、0% 降水 —— 无实质影响\n- **必查项刷新**：missing-signals 登记表无德甲/轮换场景命中项，无未覆盖缺口\n- 置信度 high，排名 home > draw > away，与市场（home 0.56/0.57）一致\n\n**纸盘订单**：`paper-daily-20260911T000548Z-m005-t2-bb13da12cb36-1_1_1-conservative-1789212708`\nBUY home @ 0.57 限价，规模 13.07，最大损失 $7.61（风险预算内），状态 PAPER / eligible"
+  },
+  {
+   "id": "1545762282750091284",
+   "timestamp": "2026-09-05T11:47:27.082Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:55（北京时间）\n\n**认领候选**：m004 — SC Paderborn 07 vs SC Freiburg（德甲，开球 21:30 北京时间，market 3791955）\n\n**T-2 复核要点**\n- 已读 missing-signals 登记表：无德甲/Bundesliga 场景命中条目，无强制未查项\n- 帕德博恩赛前确认 6 人缺阵（Gayret、Awortwie-Grant、Eickel、Michel、Götze、Klaas），升班马进攻端首轮 0 进球\n- 弗赖堡四线全胜状态火热（4-1 不来梅、双杀 Motherwell、5-1 杜塞尔多夫、3-0 水晶宫），仅 Osterhage/Muslija/Yamamoto 缺阵，主力框架完整（SC Freiburg 官网一手来源 + Sports Mole/WhoScored 交叉验证）\n- 天气：17-21°C 多云零星阵雨、西风阵风约 44 km/h，双方共同条件，无重大影响\n- 研究 JSON 已写入 research/m004.json：ranking away > draw > home，medium 置信，与市场（away ~0.50）一致\n\n**最终决策**：❌ blocker 终止（session_action=stop）\n- rerun daily-run 后返回 `required_action=investigate`，`blockers: [\"ConnectError: operation failed\"]`（远程 API 连接失败，preflight 未能执行）\n- 未产生 approve_trade / no_trade 终态，未下任何订单（纸盘订单号：无）\n\n**后续**：本次 session 按契约立即结束，不再调 t2-dispatch。建议人工检查网络/Polymarket API 连通性后让下一个 tick 重试（研究文件已是 durable checkpoint，不会重做）。"
+  },
+  {
+   "id": "1545758404621115412",
+   "timestamp": "2026-09-05T11:32:02.464Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:30（北京时间）\n\n**认领候选**：m005 — SV Werder Bremen vs RB Leipzig（德甲第2轮，北京时间 21:30 开球，market 3791936）\n\n**最终决策**：终态 no_trade（T-2 复核后 finalize 判定，未下单，无纸盘订单）\n\n**T-2 复核要点**：\n- Werder 官方 Vorbericht 确认伤停约 6 人（Stage/Njinmah/Agu/Topp/Weiser/Regeer 缺阵，Lynen 存疑），首轮 1-4 负 Freiburg，状态低迷\n- 莱比锡首轮 3-0 胜 Gladbach（xG≈3.95），对 Werder 近 14 场交锋不败；仅 Reitz 确定缺阵、Gruda 存疑\n- 排名 away > draw > home，confidence=medium（Gruda/Lynen 首发不确定 + 轮换可能，压至 medium）\n- 天气晴好无实质变量；missing-signals 登记表无德甲场景命中必查项\n- 研究按 source ladder 完成（werder.de 官方 + RBLive/kicker 本地媒体 + WhoScored/Oddschecker 独立数据交叉）\n\n**纸盘订单**：无（no_trade 终态，session 结束）"
+  },
+  {
+   "id": "1543608117139349620",
+   "timestamp": "2026-08-30T13:07:33.978Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 21:20（北京时间）\n\n**认领候选**：m033 — SC Freiburg vs SV Werder Bremen（德甲第1轮，开球 21:30）\n**最终决策**：approve_trade（保守模式，auto 全 gates 通过）→ 已纸盘提交\n\n**T-2 复核要点**\n- **伤停刷新**：Werder 缺 8 人（Weiser、Topp、Agu、Wójcik、Stalmach、Hein、Dinkçi、Stark），防线与门将深度严重受损；Thioune 赛前发布会主题就是伤病问题（Kreiszeitung）。Freiburg 仅缺 Muslija、Yamamoto、Steinmann 等长期伤员，主力框架完整\n- **状态对比**：Freiburg 五连胜（含 UECL 4-1/3-1 Motherwell、德国杯 5-1 Düsseldorf），Werder 上季第15名、客场全年仅3胜，热身赛还输 Auxerre\n- **H2H**：上次交手 Freiburg 主场 1-0\n- **天气**：小雨 ~20°C，无实质影响\n- **风险（medium 而非 high 的原因）**：Freiburg 周四踢了欧会杯（3天轮换风险），官方首发开球前1小时才公布\n- **missing-signals 登记表已刷新**：无德甲/轮换类有效必查项命中\n\n**纸盘订单**：`paper-daily-20260828T144244Z-m033-t2-a0eef446c248-1_1_1-conservative-1788095223`\nBUY home @ 0.56 × 13.28 股，max_loss $7.60（风险预算内），状态 PAPER ✅"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1558835325533421610",
+   "timestamp": "2026-10-11T13:35:03.367Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-11 21:41（北京时间）\n\n**认领候选**：m011 — SC Freiburg vs FC Schalke 04（德甲第5轮，开球 23:30 北京时间）\n\n**最终决策**：✅ approve_trade → daily-auto-execute **eligible**，纸盘订单已生成\n- 纸盘订单号：`paper-daily-20261010T000328Z-m011-t2-5b815d7d9763-1_1_1-conservative-1791725684`\n- 方向：BUY Freiburg 主胜（home token）@ 0.57 × 13.08 股，max loss $7.62（风险预算内），conservative 模式\n\n**T-2 复核要点**（相对 T-24 的刷新）：\n- 🔄 伤停刷新：弗赖堡 Muslija（十字韧带）、Osterhage（肌肉）缺阵，Irié 国际比赛日期受伤存疑；沙尔克 Højlund、Lasme、Ljubičić、Siebeking、Gantenbein 全部缺阵，攻击线明显减员\n- 🔄 首发刷新：弗赖堡预计沿用对法兰克福原班 4-2-3-1（Matanovic 箭头，近4场3球）；沙尔克 3-4-2-1，Becker 复出、Sylla 取代 Džeko 首发——4+ 独立信源高度收敛，无轮换意外信号\n- 📊 排序 home > draw > away，与市场（home 0.56/0.57）一致，confidence medium（官方首发未公布 + 沙尔克对拜仁式铁桶平局尾部风险）\n- 📋 missing-signals 登记表无德甲条目，T-24 必查项已全部重检，无未覆盖缺口；两队国际比赛日后无周中欧战负荷差\n\n**会话状态**：terminal_completed，本 session 结束（session_action=stop）"
+  }
+ ],
+ "status": "hit"
+}

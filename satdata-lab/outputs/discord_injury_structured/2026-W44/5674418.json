@@ -1,0 +1,25 @@
+{
+ "market_id": "5674418",
+ "match": "Torino FC vs Como 1907",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "Torino",
+   "player": "Ma",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "# ⏱️ T-2 Dispatcher | 2026-10-28 01:45（北京时间）\n\n**认领候选**：m003 — Torino FC vs Como 1907（Serie A，开球 10-28 03:45 北京时间，市场 5674418）\n\n**最终决策**：approve_trade → 纸盘提交成功（PAPER）\n\n- 订单号：`paper-daily-20261026T000510Z-m003-t2-cb3c8bb30482-1_1_1-conservative-1793123285`\n- 策略：conservative，BUY away（Como 胜）@ 0.56，10.56",
+   "message_id": "75f75ff4-edf2-42ef-88f6-4fc37f9e38be",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Como",
+   "player": "Kea",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Como 缺 Kean/Chalobah/Diao，Nico Paz 回归首发（Gazzetta/SosFanta 交叉）\n- **欧战夹击**：双方均无周中欧战，无行程不对称 ✅\n- **天气**：都灵晴约15°C，无实质影响\n- 排序 away > draw > home，与市场（away 0.55）一致",
+   "message_id": "75f75ff4-edf2-42ef-88f6-4fc37f9e38be",
+   "pit_class": "t2"
+  }
+ ]
+}

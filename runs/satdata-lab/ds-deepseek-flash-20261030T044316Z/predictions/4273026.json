@@ -1,0 +1,27 @@
+{
+ "market_id": "4273026",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.34,
+  "draw": 0.31,
+  "away": 0.35
+ },
+ "confidence": "medium",
+ "evidence": "Both teams are in poor form: Tottenham have scored 0 goals in 4 league games, while Aston Villa have 1 goal and the worse goal difference. Villa hold a clear Elo edge, though home advantage narrows it substantially. Recent head-to-head is mixed, and both attacks look low-confidence, raising draw probability. I slightly favor Villa on overall rating, but only narrowly.\n\n{\"home\": 0.34, \"draw\": 0.31, \"away\": 0.35}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1594,
+  "completion_tokens": 2451,
+  "total_tokens": 4045,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2348
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1594
+ },
+ "elapsed_s": 16.1
+}

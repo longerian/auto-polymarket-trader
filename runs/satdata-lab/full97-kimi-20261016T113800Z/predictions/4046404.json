@@ -1,0 +1,12 @@
+{
+ "market_id": "4046404",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.24,
+  "draw": 0.28,
+  "away": 0.48
+ },
+ "confidence": "medium",
+ "evidence": "Elo -132；Juventus 近10 W5D4L1 稳定、开季不败；Sassuolo 中游但 H2H 主场对尤文近两季1平1负（0-3）；平局惯性（尤文 D4）。",
+ "veto_reasons": []
+}

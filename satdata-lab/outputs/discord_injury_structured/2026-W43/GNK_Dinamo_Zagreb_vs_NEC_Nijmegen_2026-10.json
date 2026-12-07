@@ -1,0 +1,54 @@
+{
+ "market_id": null,
+ "match": "GNK Dinamo Zagreb vs NEC Nijmegen",
+ "kickoff": "2026-10-22T16:45:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "NEC Nijmegen",
+   "player": "Tadić",
+   "type": "injury",
+   "detail": "小腿伤缺阵",
+   "quote": "- NEC 伤停严重：Tadić（小腿，10/15 欧战伤退）、Nuytinck（踝）、Emre Mor（腹股沟）、Thomas 停赛（Soccernews.nl + FotMob 交叉）",
+   "message_id": "1562859529476120652",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "NEC Nijmegen",
+   "player": "Nuytinck",
+   "type": "injury",
+   "detail": "踝伤缺阵",
+   "quote": "- NEC 伤停严重：Tadić（小腿，10/15 欧战伤退）、Nuytinck（踝）、Emre Mor（腹股沟）、Thomas 停赛（Soccernews.nl + FotMob 交叉）",
+   "message_id": "1562859529476120652",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "NEC Nijmegen",
+   "player": "Emre Mor",
+   "type": "injury",
+   "detail": "腹股沟伤缺阵",
+   "quote": "- NEC 伤停严重：Tadić（小腿，10/15 欧战伤退）、Nuytinck（踝）、Emre Mor（腹股沟）、Thomas 停赛（Soccernews.nl + FotMob 交叉）",
+   "message_id": "1562859529476120652",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "NEC Nijmegen",
+   "player": "Thomas",
+   "type": "suspension",
+   "detail": "停赛",
+   "quote": "- NEC 伤停严重：Tadić（小腿，10/15 欧战伤退）、Nuytinck（踝）、Emre Mor（腹股沟）、Thomas 停赛（Soccernews.nl + FotMob 交叉）",
+   "message_id": "1562859529476120652",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

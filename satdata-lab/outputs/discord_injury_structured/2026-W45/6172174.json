@@ -1,0 +1,79 @@
+{
+ "market_id": "6172174",
+ "match": "VfB Stuttgart vs SV Werder Bremen",
+ "kickoff": "2026-11-07T17:30:00.000Z",
+ "records": [
+  {
+   "team_name": "Werder Bremen",
+   "player": "Weiser",
+   "type": "injury",
+   "detail": "新伤缺阵数周",
+   "quote": "新伤 Weiser（数周）、Erevbenagie、Kolke",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Werder Bremen",
+   "player": "Erevbenagie",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Erevbenagie",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Werder Bremen",
+   "player": "Kolke",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Kolke",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Werder Bremen",
+   "player": "Stark",
+   "type": "return",
+   "detail": "回归",
+   "quote": "Stark 回归、Deman 可用",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Stuttgart",
+   "player": "Stiller",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "斯图加特缺 Stiller/Vagnoman/Sauer，Karazor 存疑",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Stuttgart",
+   "player": "Vagnoman",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Stiller/Vagnoman/Sauer",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Stuttgart",
+   "player": "Sauer",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Stiller/Vagnoman/Sauer",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Stuttgart",
+   "player": "Karazor",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "Karazor 存疑",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794065401053:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

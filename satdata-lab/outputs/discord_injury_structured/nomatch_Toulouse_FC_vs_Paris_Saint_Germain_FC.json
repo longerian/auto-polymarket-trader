@@ -1,0 +1,66 @@
+{
+ "market_id": "nomatch_Toulouse_FC_vs_Paris_Saint_Germain_FC",
+ "match": "Toulouse FC vs Paris Saint-Germain FC",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Doué",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停不对称**：PSG 缺 Doué/Kvaratskhelia（ACL，可能赛季报销）+ Fabian Ruiz + Boly，但 Dembélé/Mayulu/Godts/Akliouche 补位、Nuno Mendes 复出；Toulouse 缺队长中卫 Nicolaisen（膝伤）+ Messali + Odogu，防线结构性削弱",
+   "message_id": "call_03a15025056344578d687c88:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Kvaratskhelia",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停不对称**：PSG 缺 Doué/Kvaratskhelia（ACL，可能赛季报销）+ Fabian Ruiz + Boly，但 Dembélé/Mayulu/Godts/Akliouche 补位、Nuno Mendes 复出；Toulouse 缺队长中卫 Nicolaisen（膝伤）+ Messali + Odogu，防线结构性削弱",
+   "message_id": "call_03a15025056344578d687c88:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Fabian Ruiz",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停不对称**：PSG 缺 Doué/Kvaratskhelia（ACL，可能赛季报销）+ Fabian Ruiz + Boly，但 Dembélé/Mayulu/Godts/Akliouche 补位、Nuno Mendes 复出；Toulouse 缺队长中卫 Nicolaisen（膝伤）+ Messali + Odogu，防线结构性削弱",
+   "message_id": "call_03a15025056344578d687c88:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Boly",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停不对称**：PSG 缺 Doué/Kvaratskhelia（ACL，可能赛季报销）+ Fabian Ruiz + Boly，但 Dembélé/Mayulu/Godts/Akliouche 补位、Nuno Mendes 复出；Toulouse 缺队长中卫 Nicolaisen（膝伤）+ Messali + Odogu，防线结构性削弱",
+   "message_id": "call_03a15025056344578d687c88:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Toulouse FC",
+   "player": "Messali",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停不对称**：PSG 缺 Doué/Kvaratskhelia（ACL，可能赛季报销）+ Fabian Ruiz + Boly，但 Dembélé/Mayulu/Godts/Akliouche 补位、Nuno Mendes 复出；Toulouse 缺队长中卫 Nicolaisen（膝伤）+ Messali + Odogu，防线结构性削弱",
+   "message_id": "call_03a15025056344578d687c88:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Toulouse FC",
+   "player": "Odogu",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- **伤停不对称**：PSG 缺 Doué/Kvaratskhelia（ACL，可能赛季报销）+ Fabian Ruiz + Boly，但 Dembélé/Mayulu/Godts/Akliouche 补位、Nuno Mendes 复出；Toulouse 缺队长中卫 Nicolaisen（膝伤）+ Messali + Odogu，防线结构性削弱",
+   "message_id": "call_03a15025056344578d687c88:0",
+   "pit_class": "t2"
+  }
+ ]
+}

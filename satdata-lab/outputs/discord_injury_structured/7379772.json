@@ -1,0 +1,96 @@
+{
+ "market_id": "7379772",
+ "match": null,
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Holm",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "El Azzouzi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Enem",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Rensch",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "L. Pellegrini",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Balerdi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Koulierakis",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Mora",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Castro",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- T-2 伤停刷新：主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/L. Pellegrini，双方无停赛；罗马预计大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro），Dybala 领衔",
+   "message_id": "call_50f9d723e12641609b532a1d:0",
+   "pit_class": "t2"
+  }
+ ]
+}

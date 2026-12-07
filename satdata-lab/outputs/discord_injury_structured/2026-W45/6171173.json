@@ -1,0 +1,43 @@
+{
+ "market_id": "6171173",
+ "match": "SC Paderborn 07 vs Eintracht Frankfurt",
+ "kickoff": "2026-11-07T14:30:00.000Z",
+ "records": [
+  {
+   "team_name": "Frankfurt",
+   "player": "Götze",
+   "type": "injury",
+   "detail": "中耳炎确定缺席",
+   "quote": "法兰克福 Götze 中耳炎确定缺席（Hütter 周四发布会）",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794054601086:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Frankfurt",
+   "player": "Robin Koch",
+   "type": "doubt",
+   "detail": "膝伤赛日成疑",
+   "quote": "队长 Robin Koch 膝伤赛日成疑",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794054601086:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Frankfurt",
+   "player": "Ngankam",
+   "type": "injury",
+   "detail": "长期伤缺",
+   "quote": "仅 Ngankam 长期伤缺",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794054601086:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Paderborn",
+   "player": "Felix Götze",
+   "type": "return",
+   "detail": "伤愈复出",
+   "quote": "帕德博恩 Felix Götze 伤愈复出",
+   "message_id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794054601086:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

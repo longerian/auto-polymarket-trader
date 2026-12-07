@@ -1,0 +1,104 @@
+{
+ "market_id": "4046408",
+ "match": "Torino FC vs AS Roma",
+ "kickoff": "2026-09-14T16:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Torino FC",
+   "player": "Adams",
+   "type": "injury",
+   "detail": "缺阵（锋线人荒）",
+   "quote": "- Roma 联赛三连胜零封领跑，Malen 5 球、Dybala 4 助攻；Torino 锋线人荒（Adams、Casadei 缺阵，Simeone 不满血，Coco 存疑）",
+   "message_id": "1549068916783841361",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Torino FC",
+   "player": "Casadei",
+   "type": "injury",
+   "detail": "缺阵（锋线人荒）",
+   "quote": "- Roma 联赛三连胜零封领跑，Malen 5 球、Dybala 4 助攻；Torino 锋线人荒（Adams、Casadei 缺阵，Simeone 不满血，Coco 存疑）",
+   "message_id": "1549068916783841361",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Torino FC",
+   "player": "Simeone",
+   "type": "doubt",
+   "detail": "背伤恐不首发 / 不满血",
+   "quote": "- 都灵：伤兵满营（Adams/Casadei/Rodriguez/Israel/Pellegri 缺席，Simeone 背伤恐不首发，Coco 膝伤成疑）；但上轮 2-1 逆转佛罗伦萨 + 主场多休整构成反向情形",
+   "message_id": "1549065583092433007",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Torino FC",
+   "player": "Coco",
+   "type": "doubt",
+   "detail": "膝伤成疑",
+   "quote": "- 都灵：伤兵满营（Adams/Casadei/Rodriguez/Israel/Pellegri 缺席，Simeone 背伤恐不首发，Coco 膝伤成疑）；但上轮 2-1 逆转佛罗伦萨 + 主场多休整构成反向情形",
+   "message_id": "1549065583092433007",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Torino FC",
+   "player": "Rodriguez",
+   "type": "injury",
+   "detail": "缺席（伤兵满营）",
+   "quote": "- 都灵：伤兵满营（Adams/Casadei/Rodriguez/Israel/Pellegri 缺席，Simeone 背伤恐不首发，Coco 膝伤成疑）；但上轮 2-1 逆转佛罗伦萨 + 主场多休整构成反向情形",
+   "message_id": "1549065583092433007",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Torino FC",
+   "player": "Israel",
+   "type": "injury",
+   "detail": "缺席（伤兵满营）",
+   "quote": "- 都灵：伤兵满营（Adams/Casadei/Rodriguez/Israel/Pellegri 缺席，Simeone 背伤恐不首发，Coco 膝伤成疑）；但上轮 2-1 逆转佛罗伦萨 + 主场多休整构成反向情形",
+   "message_id": "1549065583092433007",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Torino FC",
+   "player": "Pellegri",
+   "type": "injury",
+   "detail": "缺席（伤兵满营）",
+   "quote": "- 都灵：伤兵满营（Adams/Casadei/Rodriguez/Israel/Pellegri 缺席，Simeone 背伤恐不首发，Coco 膝伤成疑）；但上轮 2-1 逆转佛罗伦萨 + 主场多休整构成反向情形",
+   "message_id": "1549065583092433007",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Roma",
+   "player": "Koné",
+   "type": "returning",
+   "detail": "官方召集名单回归",
+   "quote": "- 罗马：意甲 3 连胜 0 失球领跑；9月13日官方召集名单 Koné 回归、Pellegrini 伤愈入列、无停赛；9月10日欧冠客场后的轮换（Dybala 或替补）是主要变量",
+   "message_id": "1549065583092433007",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Roma",
+   "player": "Pellegrini",
+   "type": "returning",
+   "detail": "伤愈入列",
+   "quote": "- 罗马：意甲 3 连胜 0 失球领跑；9月13日官方召集名单 Koné 回归、Pellegrini 伤愈入列、无停赛；9月10日欧冠客场后的轮换（Dybala 或替补）是主要变量",
+   "message_id": "1549065583092433007",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 5,
+  "away_inj": 0,
+  "home_doubt": 2,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

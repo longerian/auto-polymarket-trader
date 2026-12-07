@@ -1,0 +1,13 @@
+{
+ "market_id": "nomatch_misc_20261205171157",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1796490584273:discord:main:channel%3A1535132427918385212::0",
+   "timestamp": "2026-12-05T17:11:57.289Z",
+   "pit_class": "t2",
+   "content": "证据已足（确认首发、伤停、近况、H2H、停赛、天气均覆盖），写 T-2 research JSON："
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "market_id": "7323747",
+ "match": "Manchester City vs Leeds United",
+ "records": [
+  {
+   "side": null,
+   "team_name": null,
+   "player": "Semenyo",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：City 缺 Semenyo（膝伤，doubt/out），无停赛；Leeds 缺 Bogle（累计五黄停赛）+ Mateo Joseph（伤）",
+   "message_id": "call_e6fadadd3868448f9b56e28f:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Leeds United",
+   "player": "Bogle",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：City 缺 Semenyo（膝伤，doubt/out），无停赛；Leeds 缺 Bogle（累计五黄停赛）+ Mateo Joseph（伤）",
+   "message_id": "call_e6fadadd3868448f9b56e28f:0",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Leeds United",
+   "player": "Mateo Joseph",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停：City 缺 Semenyo（膝伤，doubt/out），无停赛；Leeds 缺 Bogle（累计五黄停赛）+ Mateo Joseph（伤）",
+   "message_id": "call_e6fadadd3868448f9b56e28f:0",
+   "pit_class": "t2"
+  }
+ ]
+}

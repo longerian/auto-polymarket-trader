@@ -1,0 +1,27 @@
+{
+ "market_id": "3772661",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.58,
+  "draw": 0.24,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap (118 points, home edge included) clearly favors Lyon, and the early table/form contrast reinforces that: Lyon are unbeaten with solid defensive numbers, while Auxerre have lost both matches and conceded eight. Lyon\u2019s recent scoring edge and 3-2 H2H win add support, though Auxerre have shown enough attacking output to keep the draw/away chances alive.\n\n{\"home\": 0.58, \"draw\": 0.24, \"away\": 0.18}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1595,
+  "completion_tokens": 572,
+  "total_tokens": 2167,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 469
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1595
+ },
+ "elapsed_s": 4.3
+}

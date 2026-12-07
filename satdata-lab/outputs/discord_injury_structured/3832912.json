@@ -1,0 +1,104 @@
+{
+ "market_id": "3832912",
+ "match": "Valencia CF vs FC Barcelona",
+ "kickoff": "2026-09-06T14:15:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Valencia CF",
+   "player": "Sadiq",
+   "type": "injury",
+   "detail": "伤病满营缺阵之一",
+   "quote": "- 瓦伦西亚伤病满营（Sadiq、Guido Rodríguez、Canós、Diego López、De Haas、Copete 缺阵），开局 3 轮不胜仅 1 分",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Valencia CF",
+   "player": "Guido Rodríguez",
+   "type": "injury",
+   "detail": "伤病满营缺阵之一",
+   "quote": "- 瓦伦西亚伤病满营（Sadiq、Guido Rodríguez、Canós、Diego López、De Haas、Copete 缺阵），开局 3 轮不胜仅 1 分",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Valencia CF",
+   "player": "Canós",
+   "type": "injury",
+   "detail": "伤病满营缺阵之一",
+   "quote": "- 瓦伦西亚伤病满营（Sadiq、Guido Rodríguez、Canós、Diego López、De Haas、Copete 缺阵），开局 3 轮不胜仅 1 分",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Valencia CF",
+   "player": "Diego López",
+   "type": "injury",
+   "detail": "伤病满营缺阵之一",
+   "quote": "- 瓦伦西亚伤病满营（Sadiq、Guido Rodríguez、Canós、Diego López、De Haas、Copete 缺阵），开局 3 轮不胜仅 1 分",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Valencia CF",
+   "player": "De Haas",
+   "type": "injury",
+   "detail": "伤病满营缺阵之一",
+   "quote": "- 瓦伦西亚伤病满营（Sadiq、Guido Rodríguez、Canós、Diego López、De Haas、Copete 缺阵），开局 3 轮不胜仅 1 分",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Valencia CF",
+   "player": "Copete",
+   "type": "injury",
+   "detail": "伤病满营缺阵之一",
+   "quote": "- 瓦伦西亚伤病满营（Sadiq、Guido Rodríguez、Canós、Diego López、De Haas、Copete 缺阵），开局 3 轮不胜仅 1 分",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Barcelona",
+   "player": "Gavi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 巴萨 3 连胜领跑（场均 4 球、xG 差 +2.9）；T-2 刷新：Lamine 无伤疑首发、欧冠前轮换仅限边角位（Marca），Gavi/De Jong/Bardghji 缺阵影响有限",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Barcelona",
+   "player": "De Jong",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 巴萨 3 连胜领跑（场均 4 球、xG 差 +2.9）；T-2 刷新：Lamine 无伤疑首发、欧冠前轮换仅限边角位（Marca），Gavi/De Jong/Bardghji 缺阵影响有限",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "FC Barcelona",
+   "player": "Bardghji",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 巴萨 3 连胜领跑（场均 4 球、xG 差 +2.9）；T-2 刷新：Lamine 无伤疑首发、欧冠前轮换仅限边角位（Marca），Gavi/De Jong/Bardghji 缺阵影响有限",
+   "message_id": "1546136200660652152",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 6,
+  "away_inj": 3,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

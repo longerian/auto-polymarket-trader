@@ -1,0 +1,12 @@
+{
+ "market_id": "5003802",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.54,
+  "draw": 0.25,
+  "away": 0.21
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning: Napoli carry a clear Elo edge (+108.3, home advantage already baked in), which maps to a comfortable-but-not-dominant home expectancy (~0.65 Elo score), translating roughly to mid-50s home win. They are also unbeaten in the last two H2H meetings. However, the current-season snapshot cuts the other way: Frosinone sit 6th (10 pts, GD +5, only 4 conceded) above Napoli (9th, 7 pts), with a …",
+ "veto_reasons": []
+}

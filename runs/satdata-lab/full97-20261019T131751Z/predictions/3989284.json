@@ -1,0 +1,12 @@
+{
+ "market_id": "3989284",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.62,
+  "draw": 0.22,
+  "away": 0.16
+ },
+ "confidence": "high",
+ "evidence": "- **Elo**: Freiburg leads by +86.7 with home advantage already embedded (~65), so Freiburg is modestly stronger on raw rating and benefits from playing at home. This alone suggests a clear but not overwhelming home edge (~58–62% home win expectation). - **Table/form**: After 2 rounds, Freiburg is 2-0-0 (5:1) sitting 2nd, while Gladbach is 0-0-2 (3:7) sitting 17th. Small sample, but the trajectory …",
+ "veto_reasons": []
+}

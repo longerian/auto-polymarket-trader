@@ -1,0 +1,12 @@
+{
+ "market_id": "4970385",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.67,
+  "draw": 0.19,
+  "away": 0.14
+ },
+ "confidence": "high",
+ "evidence": "- **Elo gap (+217.2):** This is a large gap. Standard Elo conversion gives Dortmund roughly a 0.77 expected win probability, which after translating to a 1X2 triple (draws included) typically splits to ~65–70% home / ~18% draw / ~13–15% away. - **Table/form:** Dortmund are top with a perfect 4-0-0 record, conceding only 2 goals. Werder are 8th at 2-1-1 with GD 0 — decent but clearly a tier below. …",
+ "veto_reasons": []
+}

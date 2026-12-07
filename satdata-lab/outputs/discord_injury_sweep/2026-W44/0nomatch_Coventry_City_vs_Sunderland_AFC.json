@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_Coventry_City_vs_Sunderland_AFC",
+ "match": "Coventry City vs Sunderland AFC",
+ "messages": [
+  {
+   "id": "954d4d57-9a0a-4ead-aacd-a4637ea44c4d",
+   "timestamp": "2026-10-31T14:21:55.008Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 22:15（北京时间）\n\n**认领候选**：m011 — Coventry City vs Sunderland AFC（英超，开赛 23:00 北京时间，claim_count 2）\n\n**最终决策**：终态 **no_trade**（T-2 复核后 finalize 为不交易，候选在本 workflow 内终结；无订单提交）\n\n**T-2 复核要点**：\n- 必查项刷新：已读 missing-signals 登记表；本场无同联赛/同场景命中的有效 must-check（未查类均非 EPL 保级六分位/本轮场景）\n- 检索通道降级说明：web_search（Brave 配额耗尽/SearXNG 引擎全挂）、Tavily（432 额度耗尽）均不可用，改走直连抓取本地权威信源完成 source ladder\n- 考文垂（当日官方 team news，CoventryLive 22:12 发布）：队长 Grimes 落替补、Onyeka 训练小伤缺阵、Thomas 小腿伤缺、Gboho 首秀——保级六分位四换人，临场信息利空主队\n- 桑德兰（Roker Report 预览）：积分垫底但仅差 1 分，周中杯赛全轮换 11 人、联赛主力充分休整，Roefs/Meunier 回归\n- 反面证据：H2H 主场 15 胜 4 负强烈利主；双方保级 desperation 抬高平局风险（本地预览预测 1-1）\n- 结论 ranking：away > draw > home，medium confidence（市场 away 0.40/0.41 领先，与庄家报价 Coventry 13/10 存在不一致，置信度封顶 medium）\n\n**纸盘订单**：无（no_trade，无远程写）\n\n⚠️ 附注：本场 tick 顺带观察到搜索三级降级链（Brave 402 / Tavily 432 / SearXNG 引擎 suspended）同时不可用，靠直连 curl 完成研究；如长期如此建议检查 SearXNG 实例引擎健康。"
+  }
+ ]
+}

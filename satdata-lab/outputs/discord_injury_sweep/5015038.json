@@ -1,0 +1,106 @@
+{
+ "market_id": "5015038",
+ "match": "FC Barcelona vs Getafe CF",
+ "kickoff": "2026-10-10T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1550918700880629761",
+   "timestamp": "2026-09-19T17:17:12.966Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 01:25（北京时间）\n\n**认领候选**：m021 — Sevilla FC vs FC Barcelona（LaLiga J7，开球 09-20 03:00，market 4277528）\n\n**最终决策**：🚫 **no_trade（终态）** — T-2 复核后策略阶梯判为不开单；无纸盘订单，无远程写入\n\n**T-2 复核要点**（source ladder 全部刷新，无 stale T-24 复用）：\n- **伤停（T-2 当日确认）**：巴萨主力门将 Joan García 膝伤缺席（Szczęsny 顶替，ESPN/FutbolFantasy 出征名单交叉验证），de Jong/Bardghji 长期缺阵；塞维利亚更重：主力中锋 Stassin（内收肌）、Vargas 缺阵，中卫 Sangante 踝伤缺阵/存疑\n- **状态**：巴萨联赛全胜领跑（18 分、28 球、Raphinha 7 场 11 球）；塞维利亚第 5（13/18），主场本季不败\n- **missing-signals 闭环**：登记表无 LaLiga 命中条目，但「欧战夹击体能负荷」场景同构——巴萨 9/16 周中欧冠后客场远征 + 塞维利亚多休 5 天，已作为 contrary case 计入，故 confidence 压在 medium（不满足 high 门槛）\n- **天气**：塞维利亚晚约 30-33°C 高温干燥，非单边因素，记入 limitations\n- 排序 away > home > draw，与市场一致，但确定性不足以通过开单 gates → 终态 no_trade\n\n**session 结束**：该候选 terminal_no_trade（session_action=stop），本 tick 不再认领下一个。无 missed 需补查。"
+  },
+  {
+   "id": "1549842993584799815",
+   "timestamp": "2026-09-16T18:02:44.361Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-17 02:00（北京时间）\n\n**认领候选**：m012 — FC Barcelona vs Real Racing Club（LaLiga 第6轮，开赛 09-17 03:30 北京时间，market 4182981）\n\n**最终决策**：❌ **no_trade**（终态，无订单提交，纸盘订单号：无）\n\n**T-2 复核要点**：\n- **必查项刷新**（missing-signals 登记表）：无 LaLiga 同联赛/同场景命中；轮换类信号已按契约重新检索\n- **伤停/首发刷新**（西语源为主，Marca / AS / SI-西语交叉）：\n  - 巴萨仅长期伤员 De Jong、Bardghji 缺阵；Gerard Martín 伤愈可用；Flick 全线轮换但骨架仍在（Lamine、Raphinha、Pedri、Olmo 领衔）\n  - Racing 新升级队（1胜1平2负），缺 Andrés Martín（膝伤）+ André Almeida（停赛），Eriksoon 肩伤存疑；卖走核心 Sergio Martínez 后中场重组\n  - 主队追求联赛六连胜、独居榜首，排名 home > draw > away，高置信、与市场一致\n- **天气/行程**：巴塞罗那当晚 ~24°C、低降雨概率，无实质影响\n- **结论**：研究证据与市场定价方向一致（home 强势），系统确定性复核后判 **no_trade**（无错误定价优势，不满足进场条件），候选对该 workflow 终态\n\nsession_action=stop，本次 tick 结束，共 1 个候选处理完毕。"
+  },
+  {
+   "id": "1548668909635239991",
+   "timestamp": "2026-09-13T12:17:20.934Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 20:27（北京时间）\n\n**认领候选**：m006 — Levante UD vs FC Barcelona（LaLiga J5，开球 22:15 北京时间，market 4019532，run_id `t2-79c0eead26fe3555a7c6c78a`）\n\n**T-2 复核要点**\n- 巴萨联赛 4 战全胜领跑（进 17 失 2），周中欧冠 5-1 费耶诺德、上轮同城客场 5-0 瓦伦西亚；伤停仅长期病号 de Jong / Bardghji，无停赛，Eric García 戴面具复出，Yamal/Raphinha/Pedri/Rodri 齐整\n- 莱万特第 11 位（5 分），上轮 0-0 平马拉加；仅 Etta Eyong（肌肉伤）、Álex Primo 两处减员\n- 天气：瓦伦西亚晴约 28°C、0% 降雨，无实质影响\n- missing-signals 登记表无 LaLiga 场景命中（现有条目均为 UEL 欧战），无注入必查项\n- 研究结论：away > draw > home，置信 high，与市场（away 0.83/0.84）及赔率（~1.17）一致\n\n**最终决策**：研究通过 → preflight 通过（auto 模式 ready：BUY away YES @0.84 × 8.99，max loss 7.61）→ **执行阶段终端失败（terminal_failed）**：远程 API 连接错误（`ConnectError: operation failed`，伴随 SSL UNEXPECTED_EOF / handshake timeout），**未提交任何订单**（无纸盘订单号）\n\n**状态**：session_action=stop，候选 durable 行为 investigate/failed 终态，本 session 不再调用 t2-dispatch；SQLite 权威状态留给下一个 15 分钟 tick 决定是否重领。无 missed。连接错误若为瞬时网络问题，下个 tick 可自然重试；若持续出现建议人工检查网络/CLOB 端点。"
+  },
+  {
+   "id": "1547257048239177830",
+   "timestamp": "2026-09-09T14:47:06.946Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-09 22:45（北京时间）\n\n**认领候选**：m001 — FC Barcelona vs Feyenoord Rotterdam（UCL 揭幕战，开球 09-10 00:45 北京时间）\n\n**T-2 复核要点**：\n- 伤停刷新：巴萨缺 De Jong（膝）、Bardghji（膝）、Eric García（停赛）；费耶诺德缺 Beelen/Nieuwkoop/Smal/Moder/Bos 五人\n- 首发：Flick 锋线三人组（Yamal/Gordon/Raphinha）全员健康、明确不轮换；仅防线因 García 停赛微调\n- 状态：巴萨开季四连胜（17 球 2 失），客队联赛两连平；H2H 上次巴萨 3-0\n- 天气：约 24°C 零星小雨，非实质；missing-signals 登记表无 UCL 同场景命中\n- 研究结论：home > draw > away，high confidence，与市场 ~91% 定价方向一致（已写入 research/m001.json）\n\n**最终决策**：❌ 未成交 —— `session_action=stop`（terminal_failed / investigate）\n**Blocker**：`authoritative platform fee is unavailable`（preflight 无法获取权威平台费率，fee_source/fee_rate 均为空，ready=false，未生成 approve_trade snapshot，未下单）\n\n⚠️ 平台费率数据源异常，本次 session 已按契约终止，请人工检查 fee 数据源后由下个 tick 重试。"
+  },
+  {
+   "id": "1546136200660652152",
+   "timestamp": "2026-09-06T12:33:16.059Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 20:31（北京时间）\n\n**认领候选**：m006 — Valencia CF vs FC Barcelona（LaLiga，market 3832912，开球 22:15 北京时间，run_id t2-b47a024d6dbd12cae739d492）\n\n**T-2 研究已完成**（research/m006.json 已写入，ranking: away > draw > home，confidence: high）：\n- 瓦伦西亚伤病满营（Sadiq、Guido Rodríguez、Canós、Diego López、De Haas、Copete 缺阵），开局 3 轮不胜仅 1 分\n- 巴萨 3 连胜领跑（场均 4 球、xG 差 +2.9）；T-2 刷新：Lamine 无伤疑首发、欧冠前轮换仅限边角位（Marca），Gavi/De Jong/Bardghji 缺阵影响有限\n- 天气温和（约 26°C 多云），无实质影响\n- 登记表必查项：无 La Liga 同场景命中；轮换类信号已按契约刷新覆盖\n\n**最终决策**：❌ 未达终态 —— stage=t2_finalized 后遭遇 blocker\n- `CredentialInitializationError: operation failed`（CLOB 客户端 SSL 握手超时/EOF，多次重试均失败）\n- session_action=stop（terminal_failed），按契约立即结束本次 session，不再调用 t2-dispatch\n\n**纸盘订单**：无（远程写入未发生）\n\n🔧 需人工检查：API 凭据/网络连通性（SSL 超时），修复后下一 tick 会重试该候选的 preflight/approve 阶段。"
+  },
+  {
+   "id": "1543679221396676731",
+   "timestamp": "2026-08-30T17:50:06.554Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 01:55（北京时间）\n\n**认领候选**：m010 — RC Celta de Vigo vs Athletic Club（LaLiga J3，开球 08-31 03:30 北京时间，market 3656664）\n\n**最终决策**：no trade（本 tick 内 research 已落盘并被消费，状态 wait_t2 / terminal_completed，session_action=stop；无 approve_trade snapshot，未运行 daily-auto-execute，无订单）\n\n**T-2 复核要点**（source ladder：FútbolFantasy/AS 西语本地 + Yahoo/SportsMole/FotMob 英文 + 聚合倾向）：\n- Celta 缺阵：Borja Iglesias（左比目鱼肌伤，~2周）、Marcos Alonso（红牌停赛）；Driouech 无伤但融入有限\n- Athletic 缺阵：Vivian（内收肌）、Prados（大腿）、Eguiluz（ACL 长期）；Berchiche 解禁复出，Nico Williams 可首发\n- 状态：Celta 1分（上轮主场 1-2 负 Osasuna）；Athletic 0 分两连败（负 Sevilla、Barcelona）\n- H2H 近 5 次各 2 胜 1 平，最近一次 1-1；预测站点倾向分裂（Celta 胜 vs 2-2）\n- 市场 home 0.34 / draw 0.30 / away 0.36，三向接近均分，无可信边 → 排序 away>home>draw，置信度 low\n- missing-signals 登记表无 La Liga 同场景未查条目，无附加必查项；天气/旅行无实质异常\n\n结果：**low confidence + 无市场错位 → 不交易**，研究 checkpoint 已 durable。"
+  },
+  {
+   "id": "1551171653084516353",
+   "timestamp": "2026-09-20T10:02:21.471Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 18:02（北京时间）\n\n**认领候选**：m002 — Getafe CF vs Málaga CF（LaLiga J7，开球 20:00 北京时间）\n**最终决策**：approve_trade → 自动执行通过（paper 模式）\n\n**T-2 复核要点**\n- Getafe 缺阵 5 人：Abqar/Juanmi/Uche/Femenía 伤停 + Mario Martín 停赛，Mayoral 疑伤（La Opinión de Málaga，赛前 2h 刷新）\n- Málaga 伤情更重：Cajuste/Murillo/Ochoa/Lobete 长期缺阵，Calero 刚恢复部分训练，Abaida 个人原因缺席，Aznou 胃病毒疑\n- 近况：Getafe 客 0-1 负贝蒂斯；Málaga 主 1-3 负比利亚雷亚尔，升班马赛季未尝胜绩、降级区\n- 数据：Málaga 客场场均 0.33 球，双方 xG 合计约 1.67，低比分僵持格局\n- missing-signals 登记表无同联赛命中项；伤停/首发类信号已按 T-2 契约全部刷新\n- 结论：ranking home/draw/away，与市场（0.47/0.31/0.21）对齐，confidence medium（Getafe 伤病同样严重，平局威胁显著）\n\n**纸盘订单**：`paper-daily-20260920T000421Z-m002-t2-7731ad840d0b-1_1_1-conservative-1789898525`\nBUY home @ 0.48 × 7.73 股｜max loss 3.81 USDC（保守模式，policy eligible）\n\n候选已终态完成，本 session 结束（不再认领下一个）。"
+  },
+  {
+   "id": "1550171208220286987",
+   "timestamp": "2026-09-17T15:46:56.828Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-17 23:46（北京时间）\n\n**认领候选**：m003 — Real Betis vs Getafe CF（LaLiga J6，开赛 09-18 01:00 北京时间）\n\n**最终决策**：✅ approve_trade → auto-execute 已通过全部 gates，提交**纸盘订单**（PAPER）\n\n- 订单号：`paper-daily-20260916T000325Z-m003-t2-a3cffde0e2df-1_1_1-conservative-1789660000`\n- 方向：BUY home（Betis 胜）@ 0.64，11.69 份，最大成本/损失 $7.62（风险预算内），命中盈利约 $4.07\n\n**T-2 复核要点**（missing-signals 契约已执行，登记表无同联赛命中，但轮换场景按契约刷新）：\n- **轮换信号刷新**：Pellegrini 一周三赛宣布轮换，但官方 24 人名单确认 Abde、Ceballos 在列，Isco 存疑；Betis 仅缺 Ruibal/Llorente → 未压低至低置信\n- **Getafe 伤停**：Abqar、Femenía、Uche、Juanmi 四人缺阵，Satriano/Serrano 存疑；客场仅约 0.85 分/场，5 轮丢 6 球\n- **近况**：Betis 12/15 分、近 5 场 4 胜；博彩隐含 ~57-60% 与市场 0.63/0.64 对齐\n- 结论 ranking：home > draw > away，**medium 置信**（轮换不确定性限制为非 high）\n\n**状态**：候选 m003 已到终态（terminal_completed），本 session 结束，不再继续认领。"
+  },
+  {
+   "id": "1548702781697957999",
+   "timestamp": "2026-09-13T14:31:56.663Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 22:30（北京时间）\n\n**认领候选**：m011 — Getafe CF vs RC Deportivo A Coruña（LaLiga 第5轮，开球 09-14 00:30 北京时间）\n\n**最终决策**：终态 **no_trade**（无下单，无远程写）\n\n**T-2 复核要点**：\n- 必查项刷新：missing-signals 登记表无 LaLiga 同场景未查项；轮换/伤停/首发类信号已按 T-2 契约重新检索（官方发布会 + 独立数据源交叉验证）\n- Getafe 减员严重：Zaid Romero 停赛，Juanmi、Abqar、Uche、Femenía 伤缺，Francho 存疑（Sports Mole / WhoScored / 官方发布会交叉确认）\n- Deportivo 状态火热：第5名、联赛四轮不败、连客胜 Villarreal 3-2，伤情基本干净\n- H2H 历史强烈倾向 Getafe（近7次5胜，上次交手 3-0），Coliseum 主场 + Bordalás 定位球风格构成对冲\n- 排序 home > draw > away 与市场对齐（~35/33/31），但伤停差与客队状态压制信心至 medium，未达交易门槛 → no_trade\n\nsession_action=stop，本 session 结束；下一个 15 分钟 tick 处理后续到期候选。"
+  },
+  {
+   "id": "1546536058156613652",
+   "timestamp": "2026-09-07T15:02:09.515Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-07 23:00（北京时间）\n\n**认领候选**：m017 — Getafe CF vs RC Celta de Vigo（LaLiga J4，开球 09-08 01:00 北京时间，market 3868705）\n\n**最终决策**：`no_trade`（终态，策略门未通过，无订单提交）\n\n**T-2 复核要点**（已按契约刷新伤停/首发/晚间新闻，AS + Sports Mole 两独立源交叉）：\n- 赫塔费：Uche（ACL 长缺）、Juanmi（膝伤至 11 月）、Mario Martín 缺阵，Andrés García（上轮股四头肌伤退）与 Abqar 存疑；3 轮仅 1 球，欧协联资格赛刚被游击淘汰\n- 塞尔塔：Febas 肋伤确定缺阵，Borja Iglesias 伤愈首进名单但无 90 分钟状态，Cáceres 新援替补；联赛 5 场不胜、4 轮 1 球，但客场韧性强（Anoeta 0-0），Radu 状态全队最佳\n- 定价极窄：Polymarket 0.36/0.34/0.29，上次 H2H 0-0，低进球画像明显 → 主胜边际不足以通过策略门，判 no_trade\n- missing-signals 登记表无 La Liga 命中条目，必查项已刷新\n\n**纸盘订单号**：无（no_trade 终态）"
+  },
+  {
+   "id": "1546166636992659509",
+   "timestamp": "2026-09-06T14:34:12.646Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 22:32（北京时间）\n\n**认领候选**：m011 — Deportivo Alavés vs CA Osasuna（LaLiga J4，Mendizorroza，9/7 00:30 开球）\n**最终决策**：`no_trade`（终态，T-2 复核后策略层裁定不交易；无纸盘订单）\n\n## T-2 复核要点\n- **Osasuna 伤停加重（利主队）**：核心攻击中场 Aimar Oroz 与主力中卫 Jorge Herrando 上轮胜 Getafe 时受伤确认缺席，Rosier 存疑\n- **Alavés 伤情**：Mikel Rodríguez（ACL，长期）、Garcés（FIFA 处分）缺阵，Toni Martínez 微撕裂存疑\n- **市场**：home 0.42 / draw 0.32 / away 0.28，独立模型 41.5/28.3/30.2 与市场一致 → 研究排序 home>draw>away（medium，与市场对齐）\n- **反向压力**：H2H 近 5 次 Osasuna 3 胜占优、Budimir 近 3 次交锋 4 球；主队小让价缺乏足够优势空间，策略层最终否决交易\n- **missing-signals 登记表**：无 La Liga 命中条目；已按契约刷新轮换/伤停/首发类信号，无未覆盖必查项\n\nsession_action=stop（terminal_no_trade），本 tick 结束。"
+  },
+  {
+   "id": "1541122892878712972",
+   "timestamp": "2026-08-23T16:32:10.341Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 00:30（北京时间）\n\n**认领候选**：m020 — Getafe CF vs Real Racing Club（La Liga J2，开球 01:30，市场 3476550）\n\n**最终决策**：approve_trade → 纸盘提交成功 ✅\n- 策略：`daily-20260822T000640Z-m020-t2-809b2ca2e8cd-1_1_1-conservative`（conservative 模式，auto）\n- 订单：BUY home(Yes) @ 0.43 × 8.62 股，最大损失 $3.81，命中利润 $4.81\n- 纸盘订单号：`paper-daily-20260822T000640Z-m020-t2-809b2ca2e8cd-1_1_1-conservative-1787502697`（remote_status=PAPER）\n\n**T-2 复核要点**（medium confidence，排名 home > draw > away，与市场 0.43/0.32/0.26 一致）：\n- Getafe 缺阵：Uche（ACL 报销）、Juanmi（膝伤）、Femenía（红牌停赛），Mario Martín 存疑；首轮 0-3 负 Alavés\n- Racing：升班马首轮 2-2 逼平 Villarreal 状态好；Pedro Felipe 缺阵、Guliashvili 术后入选名单但可能轮空、Zabiri 病程缺阵\n- Getafe 周中有 UECL 资格赛，赛程紧凑有轮换/疲劳风险；历史近 4 次主场对 Racing 不胜（contrary case 已记录）\n- 首发基于 AS/Estadio Deportivo/Sportsgambler 多源预测一致性（官方名单开赛前约 60 分钟才公布）\n- missing-signals 登记表无 La Liga 相关有效必查项（仅观察/源质量级），无需降级\n\n候选终态（terminal_completed），本 session 结束，兄弟候选归下一个 15 分钟 tick。"
+  },
+  {
+   "id": "1541060562648174602",
+   "timestamp": "2026-08-23T12:24:29.656Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-08-23 20:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（degraded：35 条 active diagnostics + 18 stale unknown_remote >24h，既有已知问题）\n- 备份 ✅（trader-20260823T121055Z.db，81MB，pruned=1）\n- 规则/教训/缺查项 ✅（K联赛熔断已到期待观察；missing-signals 无有效「未查」必查项，仅观察/源质量类，无需注入查询）\n- 扫描 daily-run ✅（run1 正常产出 manifest + T-2 durable scheduler）\n- 研究 ✅ batch 8/8 完成（K3 门控 k3-off，本 session 直研，逐个 scan-note started/completed）\n- 结算 ✅（sync equity $763.06 / settle checked=14 resolved=0 / reconcile 全零）\n- ⚠️ 重跑 daily-run 被健康门拦截：status=blocked, required_action=investigate（35 条 diagnostics）→ 新完成候选的 finalize 覆盖未能执行，T-2 dispatcher 的 research_t24 指令会兜底（m012 已有 running 任务认领）\n- 决策日志 ✅；记忆备份 ⚠️（backup_memory.sh 挂起被 kill，未完成，下槽位重试）\n\n### 📋 READY 比赛（倾向，均未达下单门槛 → 实际无 READY）\n- m030 桑托斯 vs 米拉索尔（Santos vs Mirassol，巴甲，08-24 05:30）：主胜 medium（~1.90，两连胜+Sudamericana 势头 vs 客队客场哑火），H2H 近两场高比分平局为反面\n- m020 赫塔费 vs 桑坦德竞技（Getafe vs Racing，西甲，08-24 01:30）：主胜 medium 偏低（模型 45.4%），赫塔费 6 人缺阵 vs 升班马首轮赢球\n\n### 🚫 NO TRADE 比赛"
+  },
+  {
+   "id": "1538210567121281104",
+   "timestamp": "2026-08-15T15:39:37.772Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-15 23:39（北京时间）\n\n**认领候选**：m002 — Deportivo Alavés vs Getafe CF（西甲揭幕战 J1，市场 `3282778`，开球 08-16 01:30 北京时间；run_id `t2-4697e755137c4666edc94cd7`，claim_count 1）\n\n**最终状态**：❌ **blocker / investigate（session_action=stop，本次 session 已终止）**\n- T-2 source ladder 已完成、research JSON 已写入（home > draw > away，medium confidence，与市场 0.40/0.34/0.26 一致）\n- 但 rerun 在 `t2_finalized` 阶段抛出 `ValueError: operation failed`；stderr 显示 `py_clob_client` 遇到 **SSL UNEXPECTED_EOF + 读超时**（Polymarket 数据接口瞬时网络故障），finalize 未成功落库\n- durable 行状态：`failed / investigate`，workflow 持久化为 `failed`；diagnostic #9 已开启（severity=blocker，occurrence_count=2），系统建议「kickoff 前人工重跑 T-2 recheck，成功前执行保持封锁」\n\n**T-2 复核要点**（研究已完成，供人工参考）：\n- Alavés：Boyé 战胜内收肌伤情、通过赛前测试进入官方 23 人名单（Protesoni 同样入列）；Valentini（意甲遗留停赛）、Garcés（FIFA 停赛）缺阵；季前 3胜1平\n- Getafe：Uche 赛季报销（右膝重伤）、Juanmi 伤至 11 月、Mojica 停赛（马略卡遗留）、Femenía 肌肉伤存疑（The Athletic 列伤停、MARCA 阵容仍含他）、Mangala 压哨注册；9 进 8 出大换血，名单 12 日才注册完毕\n- 反面证据：H2H Getafe 近 4 次交锋不败（3 零封）；上赛季 Getafe 第 7 vs Alavés 第 14（主场仅 27 分）；Sports Mole 预测客胜 1-2\n\n**纸盘订单号**：无 —— 未到达 approve_trade，全程只读，未发生任何远程写/下单\n\n**建议人工动作**：开球（北京时间 08-16 01:30）前手动重跑该候选的 T-2 recheck；若网络恢复，research JSON 已就位，rerun `daily-run --workflow wf-20260814T120042Z-aeb29017669f --market 3282778 --source automation --read-only --json` 即可推进到决策阶段。本次 dispatcher session 到此结束。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1558491632024686643",
+   "timestamp": "2026-10-10T14:49:20.449Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-10 22:52（北京时间）\n\n**认领候选**：m016 — FC Barcelona vs Getafe CF（LaLiga J8，开赛 10-11 00:30）\n**run_id**：t2-b3c9c7d9d2773cb7d5442acd · workflow wf-20261009T000502Z\n\n**最终决策**：approve_trade ✅（auto，conservative 1_1_1 有界损失策略）\n\n**T-2 复核要点**：\n- **伤停刷新（T-24→T-2 变化）**：Flick 发布会官方确认 **Raphinha（大腿水肿）与 De Jong 缺阵本轮+欧冠**（ESPN/AFP 交叉）；Christensen、Bardghji 长期缺阵。门将 Joan García 伤愈回归首发（Marca 确认）\n- **Getafe 侧**：Juanmi、Uche 缺阵；Abqar/Femenía 存疑；**客场 4 战全败且 0 进球**，全队联赛仅 4 球\n- **格局**：Barcelona 联赛 7/7 全胜领跑（31:7），近 9 次交锋 Getafe 仅进 1 球；唯一逆风是 3 天后客战 Galatasaray 的轮换风险（已计入 contrary case，不改变排序）\n- **missing-signals 登记**：已读取，无同联赛/同场景命中；轮换/伤停/首发类必查项已按契约重新检索刷新\n- 结论：home > draw > away，high confidence，与市场（0.89/0.07/0.03）aligned\n\n**纸盘订单** 📝：\n- `paper-daily-20261009T000502Z-m016-t2-665afd8d77f6-1_1_1-conservative-1791643741`\n- BUY home YES 8.42 份 @ 0.90，最大损失 $7.62（风险预算 20% 内），status=PAPER/eligible"
+  },
+  {
+   "id": "1558162626985328731",
+   "timestamp": "2026-10-09T17:01:59.535Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-10 01:05（北京时间）\n\n**认领候选**：m003 — Málaga CF vs RCD Espanyol de Barcelona（La Liga J8，开球 10-10 03:00 北京时间，market 4973404）\n\n**最终决策**：terminal no_trade（T-2 复核裁定不交易，候选在本 workflow 内终态）\n\n**T-2 复核要点**：\n- Málaga 垫底（7 轮 0 胜积 3 分、仅进 3 球），伤员满营（Lobete/Ochoa/Murillo/Cajuste/Diarra）+ Salinas 租借回避条款本场禁战\n- Espanyol H2H 压倒性（近 15 次不败、近 6 次全胜、上次 3-0），El Hilali 解禁回归，Roberto Fernández 7 场 6 球\n- 反面：Espanyol 两连败、客场场均仅 0.43 球；市场三向价差极小（home 0.335 / draw 0.295 / away 0.375），无明显强弱边\n- 排序 away > home > draw，medium 置信，与市场 aligned；置信度不足以支撑 bounded-loss 策略进场\n- missing-signals 必查项已刷新：无队内 illness/病毒报道、无换帅动机信号，轮换/伤停以 T-2 当日西语源（Bolavip/Comuniate）+ Sports Mole/WhoScored 交叉确认\n\n**纸盘订单**：无（no_trade，未触发 auto-execute）\n\n本次 session 终态结束（terminal_no_trade），不再认领下一候选。"
+  }
+ ],
+ "status": "hit"
+}

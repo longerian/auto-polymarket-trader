@@ -1,0 +1,94 @@
+{
+ "market_id": "3772661",
+ "match": "Olympique Lyonnais vs AJ Auxerre",
+ "kickoff": "2026-09-04T17:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Olympique Lyonnais",
+   "player": "Duranville",
+   "type": "injury",
+   "detail": "缺席",
+   "quote": "- 里昂阵容近乎完整（仅 Duranville 缺席），沿用 4-3-3 主力框架（Eurosport France 预计首发）",
+   "message_id": "1545449224198553771",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AJ Auxerre",
+   "player": "Dioussé",
+   "type": "injury",
+   "detail": "6人伤停之一",
+   "quote": "- 欧塞尔两连败垫底，6 人伤停（Dioussé、S. Fofana、Okoh、Senaya、Tuanzebe、Sierralta），Oppegård 存疑（WhoScored）",
+   "message_id": "1545449224198553771",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AJ Auxerre",
+   "player": "S. Fofana",
+   "type": "injury",
+   "detail": "6人伤停之一",
+   "quote": "- 欧塞尔两连败垫底，6 人伤停（Dioussé、S. Fofana、Okoh、Senaya、Tuanzebe、Sierralta），Oppegård 存疑（WhoScored）",
+   "message_id": "1545449224198553771",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AJ Auxerre",
+   "player": "Okoh",
+   "type": "injury",
+   "detail": "6人伤停之一",
+   "quote": "- 欧塞尔两连败垫底，6 人伤停（Dioussé、S. Fofana、Okoh、Senaya、Tuanzebe、Sierralta），Oppegård 存疑（WhoScored）",
+   "message_id": "1545449224198553771",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AJ Auxerre",
+   "player": "Senaya",
+   "type": "injury",
+   "detail": "6人伤停之一",
+   "quote": "- 欧塞尔两连败垫底，6 人伤停（Dioussé、S. Fofana、Okoh、Senaya、Tuanzebe、Sierralta），Oppegård 存疑（WhoScored）",
+   "message_id": "1545449224198553771",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AJ Auxerre",
+   "player": "Tuanzebe",
+   "type": "injury",
+   "detail": "6人伤停之一",
+   "quote": "- 欧塞尔两连败垫底，6 人伤停（Dioussé、S. Fofana、Okoh、Senaya、Tuanzebe、Sierralta），Oppegård 存疑（WhoScored）",
+   "message_id": "1545449224198553771",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AJ Auxerre",
+   "player": "Sierralta",
+   "type": "injury",
+   "detail": "6人伤停之一",
+   "quote": "- 欧塞尔两连败垫底，6 人伤停（Dioussé、S. Fofana、Okoh、Senaya、Tuanzebe、Sierralta），Oppegård 存疑（WhoScored）",
+   "message_id": "1545449224198553771",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AJ Auxerre",
+   "player": "Oppegård",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 欧塞尔两连败垫底，6 人伤停（Dioussé、S. Fofana、Okoh、Senaya、Tuanzebe、Sierralta），Oppegård 存疑（WhoScored）",
+   "message_id": "1545449224198553771",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 1,
+  "away_inj": 6,
+  "home_doubt": 0,
+  "away_doubt": 1
+ },
+ "status": "extracted"
+}

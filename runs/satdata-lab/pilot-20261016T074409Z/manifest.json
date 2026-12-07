@@ -1,0 +1,351 @@
+{
+ "run_id": "pilot-20261016T074409Z",
+ "created_at": "2026-10-16T07:44:09.930453+00:00",
+ "cohort_with_a_baseline": 92,
+ "pilot_n": 20,
+ "seed": 422,
+ "selection": "stratified round-robin by league",
+ "b_group_model": "session model (glm-5.2) — Kimi coding quota exhausted; documented deviation",
+ "records": [
+  {
+   "market_id": "3791970",
+   "league": "bun",
+   "match": "Bayer 04 Leverkusen vs 1. FC Union Berlin",
+   "kickoff_at": "2026-09-05T13:30:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.58",
+    "draw": "0.24",
+    "away": "0.18"
+   },
+   "market_q_mid": {
+    "home": "0.7014925373134328358208955224",
+    "draw": "0.1741293532338308457711442786",
+    "away": "0.1243781094527363184079601990"
+   }
+  },
+  {
+   "market_id": "4273088",
+   "league": "epl",
+   "match": "Everton FC vs Ipswich Town FC",
+   "kickoff_at": "2026-09-19T14:00:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.46",
+    "draw": "0.29",
+    "away": "0.25"
+   },
+   "market_q_mid": {
+    "home": "0.5577889447236180904522613065",
+    "draw": "0.2462311557788944723618090452",
+    "away": "0.1959798994974874371859296482"
+   }
+  },
+  {
+   "market_id": "3965717",
+   "league": "fl1",
+   "match": "Stade Rennais FC 1901 vs Olympique de Marseille",
+   "kickoff_at": "2026-09-11T18:45:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.42",
+    "draw": "0.28",
+    "away": "0.3"
+   },
+   "market_q_mid": {
+    "home": "0.4527363184079601990049751244",
+    "draw": "0.2437810945273631840796019900",
+    "away": "0.3034825870646766169154228856"
+   }
+  },
+  {
+   "market_id": "5065315",
+   "league": "lal",
+   "match": "Real Betis Balompié vs CA Osasuna",
+   "kickoff_at": "2026-10-11T16:30:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.58",
+    "draw": "0.24",
+    "away": "0.18"
+   },
+   "market_q_mid": {
+    "home": "0.6381909547738693467336683417",
+    "draw": "0.2160804020100502512562814070",
+    "away": "0.1457286432160804020100502513"
+   }
+  },
+  {
+   "market_id": "4312329",
+   "league": "sea",
+   "match": "Frosinone Calcio vs Como 1907",
+   "kickoff_at": "2026-09-20T13:00:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.23",
+    "draw": "0.27",
+    "away": "0.5"
+   },
+   "market_q_mid": {
+    "home": "0.1457286432160804020100502513",
+    "draw": "0.2060301507537688442211055276",
+    "away": "0.6482412060301507537688442211"
+   }
+  },
+  {
+   "market_id": "3829936",
+   "league": "bun",
+   "match": "Eintracht Frankfurt vs FC Augsburg",
+   "kickoff_at": "2026-09-06T15:30:00+00:00",
+   "outcome": "away",
+   "a_p_raw": {
+    "home": "0.45",
+    "draw": "0.26",
+    "away": "0.29"
+   },
+   "market_q_mid": {
+    "home": "0.4925373134328358208955223881",
+    "draw": "0.2338308457711442786069651741",
+    "away": "0.2736318407960199004975124378"
+   }
+  },
+  {
+   "market_id": "4319462",
+   "league": "epl",
+   "match": "Manchester City FC vs Sunderland AFC",
+   "kickoff_at": "2026-09-20T13:00:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.74",
+    "draw": "0.16",
+    "away": "0.1"
+   },
+   "market_q_mid": {
+    "home": "0.7386934673366834170854271357",
+    "draw": "0.1658291457286432160804020101",
+    "away": "0.09547738693467336683417085427"
+   }
+  },
+  {
+   "market_id": "5009084",
+   "league": "fl1",
+   "match": "Paris Saint-Germain FC vs Le Mans FC",
+   "kickoff_at": "2026-10-10T18:45:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.78",
+    "draw": "0.15",
+    "away": "0.07"
+   },
+   "market_q_mid": {
+    "home": "0.9031936127744510978043912176",
+    "draw": "0.06487025948103792415169660679",
+    "away": "0.03193612774451097804391217565"
+   }
+  },
+  {
+   "market_id": "3796631",
+   "league": "lal",
+   "match": "Villarreal CF vs RC Deportivo A Coruña",
+   "kickoff_at": "2026-09-05T19:00:00+00:00",
+   "outcome": "away",
+   "a_p_raw": {
+    "home": "0.55",
+    "draw": "0.26",
+    "away": "0.19"
+   },
+   "market_q_mid": {
+    "home": "0.6517412935323383084577114428",
+    "draw": "0.2039800995024875621890547264",
+    "away": "0.1442786069651741293532338308"
+   }
+  },
+  {
+   "market_id": "4046408",
+   "league": "sea",
+   "match": "Torino FC vs AS Roma",
+   "kickoff_at": "2026-09-14T16:30:00+00:00",
+   "outcome": "away",
+   "a_p_raw": {
+    "home": "0.2",
+    "draw": "0.26",
+    "away": "0.54"
+   },
+   "market_q_mid": {
+    "home": "0.1542288557213930348258706468",
+    "draw": "0.2238805970149253731343283582",
+    "away": "0.6218905472636815920398009950"
+   }
+  },
+  {
+   "market_id": "3965726",
+   "league": "bun",
+   "match": "1. FC Union Berlin vs FC Schalke 04",
+   "kickoff_at": "2026-09-11T18:30:00+00:00",
+   "outcome": "away",
+   "a_p_raw": {
+    "home": "0.42",
+    "draw": "0.33",
+    "away": "0.25"
+   },
+   "market_q_mid": {
+    "home": "0.4228855721393034825870646766",
+    "draw": "0.2636815920398009950248756219",
+    "away": "0.3134328358208955223880597015"
+   }
+  },
+  {
+   "market_id": "4319528",
+   "league": "epl",
+   "match": "Fulham FC vs Manchester United FC",
+   "kickoff_at": "2026-09-20T15:30:00+00:00",
+   "outcome": "draw",
+   "a_p_raw": {
+    "home": "0.42",
+    "draw": "0.28",
+    "away": "0.3"
+   },
+   "market_q_mid": {
+    "home": "0.2709359605911330049261083744",
+    "draw": "0.2512315270935960591133004926",
+    "away": "0.4778325123152709359605911330"
+   }
+  },
+  {
+   "market_id": "4319506",
+   "league": "fl1",
+   "match": "Olympique de Marseille vs Paris Saint-Germain FC",
+   "kickoff_at": "2026-09-20T18:45:00+00:00",
+   "outcome": "away",
+   "a_p_raw": {
+    "home": "0.24",
+    "draw": "0.26",
+    "away": "0.5"
+   },
+   "market_q_mid": {
+    "home": "0.1243781094527363184079601990",
+    "draw": "0.1741293532338308457711442786",
+    "away": "0.7014925373134328358208955224"
+   }
+  },
+  {
+   "market_id": "4019510",
+   "league": "lal",
+   "match": "Sevilla FC vs Valencia CF",
+   "kickoff_at": "2026-09-11T19:00:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.55",
+    "draw": "0.26",
+    "away": "0.19"
+   },
+   "market_q_mid": {
+    "home": "0.4482758620689655172413793103",
+    "draw": "0.3004926108374384236453201970",
+    "away": "0.2512315270935960591133004926"
+   }
+  },
+  {
+   "market_id": "3684972",
+   "league": "sea",
+   "match": "US Lecce vs AS Roma",
+   "kickoff_at": "2026-08-31T16:30:00+00:00",
+   "outcome": "away",
+   "a_p_raw": {
+    "home": "0.18",
+    "draw": "0.24",
+    "away": "0.58"
+   },
+   "market_q_mid": {
+    "home": "0.1144278606965174129353233831",
+    "draw": "0.2238805970149253731343283582",
+    "away": "0.6616915422885572139303482587"
+   }
+  },
+  {
+   "market_id": "4237382",
+   "league": "bun",
+   "match": "FC Bayern München vs 1. FC Union Berlin",
+   "kickoff_at": "2026-09-18T18:30:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.72",
+    "draw": "0.15",
+    "away": "0.13"
+   },
+   "market_q_mid": {
+    "home": "0.9254627313656828414207103552",
+    "draw": "0.04502251125562781390695347674",
+    "away": "0.02951475737868934467233616808"
+   }
+  },
+  {
+   "market_id": "3989251",
+   "league": "epl",
+   "match": "Liverpool FC vs Fulham FC",
+   "kickoff_at": "2026-09-12T14:00:00+00:00",
+   "outcome": "draw",
+   "a_p_raw": {
+    "home": "0.66",
+    "draw": "0.21",
+    "away": "0.13"
+   },
+   "market_q_mid": {
+    "home": "0.6783919597989949748743718593",
+    "draw": "0.1859296482412060301507537688",
+    "away": "0.1356783919597989949748743719"
+   }
+  },
+  {
+   "market_id": "4016659",
+   "league": "fl1",
+   "match": "Stade Brestois 29 vs Paris Saint-Germain FC",
+   "kickoff_at": "2026-09-13T18:45:00+00:00",
+   "outcome": "away",
+   "a_p_raw": {
+    "home": "0.22",
+    "draw": "0.28",
+    "away": "0.5"
+   },
+   "market_q_mid": {
+    "home": "0.075",
+    "draw": "0.14",
+    "away": "0.785"
+   }
+  },
+  {
+   "market_id": "4111371",
+   "league": "lal",
+   "match": "Deportivo Alavés vs Valencia CF",
+   "kickoff_at": "2026-09-15T18:00:00+00:00",
+   "outcome": "away",
+   "a_p_raw": {
+    "home": "0.52",
+    "draw": "0.26",
+    "away": "0.22"
+   },
+   "market_q_mid": {
+    "home": "0.5124378109452736318407960199",
+    "draw": "0.2935323383084577114427860697",
+    "away": "0.1940298507462686567164179104"
+   }
+  },
+  {
+   "market_id": "4046416",
+   "league": "sea",
+   "match": "FC Internazionale Milano vs Udinese Calcio",
+   "kickoff_at": "2026-09-14T18:45:00+00:00",
+   "outcome": "home",
+   "a_p_raw": {
+    "home": "0.66",
+    "draw": "0.21",
+    "away": "0.13"
+   },
+   "market_q_mid": {
+    "home": "0.785",
+    "draw": "0.145",
+    "away": "0.07"
+   }
+  }
+ ]
+}

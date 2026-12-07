@@ -1,0 +1,18 @@
+{
+ "market_id": "5851895",
+ "match": null,
+ "messages": [
+  {
+   "id": "a8f27a04-d936-498f-8f22-3e21ecb99c03",
+   "timestamp": "2026-10-31T15:15:44.124Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 23:15（北京时间）\n\n本次 tick 无认领（claimed == []），但发现 **1 条 missed**，按要求报告后结束 session。\n\n**Missed run**\n- run_id: `t2-40744cd3f224949e93ca1bd9`\n- workflow: `wf-20261030T120038Z-14c15a0e2118` / market `5851895`\n- scheduled_for: 2026-10-31 21:00（北京时间），status: **missed**\n- 诊断：`t2_window_passed` —— T-2 决策窗口已过才被放弃。该行 `started_at=null`（从未真正开始），claim_count=2、failure_count=1，即前两次租约接管耗尽后 fail-closed；所需动作本为 `research_t24`（T-24 研究缺失，属被有界 base batch 延迟的候选）\n- `diag-reconcile --dry-run`：无 terminal evidence 可解决，无 skipped（诊断生命周期未给出新证据）\n\n**建议人工补查**\n- 确认 workflow `wf-20261030T120038Z-14c15a0e2118`（market 5851895）该场赛事是否仍可交易、是否需人工补做 T-24/T-2 研究或直接放弃\n- 关注 T-24 base batch 是否持续延迟导致 T-2 窗口空转（此为第二次同类模式）\n\n本次 session 未做任何远程写、未触碰 cron，到此结束。"
+  },
+  {
+   "id": "c5d2794d-b791-4747-a446-204f8304d28b",
+   "timestamp": "2026-10-31T13:34:07.464Z",
+   "pit_class": "t2",
+   "content": "T-2 Dispatcher Lane C tick（2026-10-31 21:31 北京时间）认领了一个候选，但未能完成：\n\n- **认领**：workflow `wf-20261030T120038Z-14c15a0e2118`，market 5851895，candidate `m013`（run_id `t2-40744cd3f224949e93ca1bd9`）\n- **卡点**：`research_t24` 分支。契约规定 T-24 研究缺失时必须运行受制裁的 producer `python trader.py k3-dispatch --candidate-key m013 ...`，但该命令**静默退出（exit 0）且两个输出文件均为 0 字节**，未产出任何研究 JSON；随后按 token 重跑 `rerun_command`，输出 `session_action=stop`（required_action 仍为 research_t24），本次 session 按契约立即终止，未再调用 t2-dispatch。\n- **spawn-bridge drain**：`k3-bridge --run t2-40744cd3f224949e93ca1bd9` 在 k3-dispatch 存活期间多次轮询，pending 始终为空，无需要 drain 的任务；未发生 BRIDGE-DRAIN-FAILED。推测这正是 producer 静默失败的原因之一：bridge 队列从未收到 staging 任务，specialist 从未被派发。\n- **已做尝试**：① 前台重跑 daily-run 确认 required_action=research_t24；② 以 background 方式运行 k3-dispatch 并全程轮询 bridge（多轮，每 20s）；③ k3-dispatch 退出后重跑带 token 的 rerun_command，仍 research_t24 + session_action=stop。\n- **边界遵守**：全程只读，未做任何远程写，未运行 daily-auto-execute，未创建/修改任何 cron。\n\n建议人工排查：k3-dispatch 在此环境（spawn_bridge.transport==\"bridge\"）下静默无输出的原因——是否 specialist staging 未入队、或 producer 在无 pending bridge 任务时直接空退；候选 m013 的 T-24 研究仍 pending，下一个槽位会重试。"
+  }
+ ]
+}

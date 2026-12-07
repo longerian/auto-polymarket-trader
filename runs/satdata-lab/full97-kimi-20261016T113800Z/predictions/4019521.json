@@ -1,0 +1,12 @@
+{
+ "market_id": "4019521",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.25,
+  "away": 0.15
+ },
+ "confidence": "medium",
+ "evidence": "Elo +71；Ath Bilbao 刚3-0胜 Ath Madrid 回暖；Elche 开季4轮1分丢12球客场崩（0-5 Barcelona）；H2H 主场两胜。",
+ "veto_reasons": []
+}

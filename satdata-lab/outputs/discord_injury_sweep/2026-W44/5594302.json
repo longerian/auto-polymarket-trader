@@ -1,0 +1,12 @@
+{
+ "market_id": "5594302",
+ "match": "Paris Saint-Germain FC vs Olympique Lyonnais",
+ "messages": [
+  {
+   "id": "6a6e657d-bb55-4a2b-8035-be1b418f090f",
+   "timestamp": "2026-10-26T17:31:00.900Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-27 01:30（北京时间）\n\n**认领候选**：m001 — Paris Saint-Germain FC vs Olympique Lyonnais（Ligue 1，开球 10-27 03:30 北京时间，market 5594302）\n\n**最终决策**：❌ blocker（research_t2 未完成，未写 research JSON，未进入预检/下单，无纸盘订单）\n\n**诊断**：本次 tick 认领成功后，T-2 source ladder 无法启动——所有检索通道同时故障：\n- web_search（searxng）：连泛化查询（\"Ligue 1 results this weekend\"）也返回 0 结果，引擎疑似宕机\n- tavily：Search/Extract 均 432 超配额（plan usage limit）\n- web_fetch：DNS 解析被拦（resolves to private/internal IP），直接抓取 GFFN/Ligue1.com 均失败\n\n按契约「time-limited or incomplete search should remain unfinished」，**未伪造低置信 research 文件**，候选保持 pending，租约到期后由下一次 occurrence 自动重试（下一 tick 01:45，距开球约 2h，窗口尚存）。\n\n**T-2 复核要点**（留给重试 tick）：missing-signals 表有 Ligue 1 命中条目（2026-10-02 Nice 换帅动机/赛前发布会信号），重试时除常规伤停/首发/天气刷新外，必须覆盖两队赛前发布会动机信号。\n\n**人工提醒**：请检查 searxng 实例与 tavily 配额，检索通道恢复前 T-2 阶梯将持续 blocker。"
+  }
+ ]
+}

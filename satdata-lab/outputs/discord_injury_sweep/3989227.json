@@ -1,0 +1,40 @@
+{
+ "market_id": "3989227",
+ "match": "Chelsea FC vs Hull City AFC",
+ "kickoff": "2026-09-12T14:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1546151268848894005",
+   "timestamp": "2026-09-06T13:33:08.595Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 21:30（北京时间）\n\n**认领候选**：m009 — Arsenal FC vs Chelsea FC（EPL，北京时间今晚 23:30 开球，market 3829927）\n\n**最终决策**：`no_trade`（终态）— T-2 复核后策略门未通过，本轮不交易，无纸盘订单\n\n**T-2 复核要点**：\n- 伤停刷新：Arsenal 缺 Saliba（背）/Timber（腹股沟），Mosquera/Rice/Guimaraes 存疑但预计可用；Chelsea 的 Caicedo 严重存疑（对 Brighton 替补 13 分钟伤退，Alonso 官方发布会确认最后一练后决定），Henderson/Palestra 缺阵\n- 首发（预测）：Arsenal 4-2-3-1（Raya; White, Konsa, Gabriel, Calafiori; Rice, Lewis-Skelly; Saka, Ødegaard, Tzolis; Havertz）；Chelsea 3-4-2-1（Martinez; Lacroix, Colwill, Fofana; James/Gusto, Lavia, Hato; Rogers, Palmer; Pedro）\n- 形态：最佳防守 vs 最佳进攻 — Arsenal 两连胜零封，Chelsea 两场 12 球但防守混乱（4-3 胜 Brighton）\n- 天气：伦敦 9/6 阴天无雨、约 21-24°C，无实质影响；同城德比无旅行因素\n- missing-signals 登记表无 EPL/同场景命中，T-24 必查项已全部重刷\n- 研究结论：home > away > draw，中等置信（官方首发未公布 + Caicedo 出战存疑，不足以支撑高置信）；bounded-loss 策略市场强度门判定为 no_trade\n\n**纸盘订单**：无（no_trade 终态，未触发 daily-auto-execute）"
+  },
+  {
+   "id": "1543587840447881246",
+   "timestamp": "2026-08-30T11:46:59.638Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 19:45（北京时间）\n\n**认领候选**：m029 — Chelsea vs Brighton（EPL，今晚 21:00 开球，run_id t2-79aa050002780feb8225bf4b）\n\n**最终决策**：终态完成，无自动交易。T-2 复核结论 home > draw > away、medium confidence、与市场 aligned（home 0.52 / draw 0.24 / away 0.23），但未触发 approve_trade 快照，无纸盘订单。\n\n**T-2 复核要点**：\n- 研究文件在 11:22Z 已完成（durable checkpoint），本 tick 复核后归位到候选级 research 目录并通过 finalize\n- Brighton 缺 Mitoma / Minteh / Ferguson / Tzimas，Rutter、Hinshelwood 出场疑虑，且周四多打一场欧战（4-0 Tromsø）少休整\n- Chelsea 两连胜但自身伤病多（Henderson / Palestra / Emegha / Anselmino），Enzo 因曼城转会传闻大概率缺阵、Caicedo 疑虑 → 不足以支撑 high confidence\n- missing-signals 登记表已读取：无 EPL 同场景命中；欧战夹击轮换场景必查项已覆盖（Brighton 周中欧战与轮换风险已核实）\n\n**状态**：session_action=stop / terminal_completed，本 tick 结束。"
+  },
+  {
+   "id": "1543580213269766154",
+   "timestamp": "2026-08-30T11:16:41.177Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 19:20（北京时间）\n\n**认领候选**：m029 — Chelsea vs Brighton（EPL，21:00 开球， Stamford Bridge）｜run_id `t2-79aa050002780feb8225bf4b`\n\n**结果**：T-2 研究已完成并写入 lineage `research-t2/m029.json`，但引擎复核后返回 `session_action=stop`（`budget_deferred`），本 tick 预算窗口关闭，候选留在 `awaiting_t2_window`，由下一个调度槽位（19:30 tick）继续阶梯 → 预计走向 preflight/approve 快照。无远程写入，无订单。\n\n**T-2 复核要点**（已刷新，未复用 T-24 旧证据）：\n- **主队方向 home 第一**（medium 置信，与市场 0.51/0.52 对齐）：Chelsea 开季两连胜（3-2 Fulham、2-0 Luton），Fofana 解禁复出，Palmer/Rogers/João Pedro 锋线成型\n- **Brighton 伤兵满营**：Mitoma、Minteh、Tzimas、Ferguson 长期缺阵，Hinshelwood/Rutter 疑虑，锋线仅 19 岁 Kostoulas；周四（8/27）欧战 4-0 Tromsø 用强阵，比 Chelsea 少休且轮换/体能风险已按 missing-signals 登记表「欧战夹击轮换」场景必查覆盖\n- **反面证据已入档**：Chelsea 自身中场伤病（Henderson/Palestra/Emegha/Anselmino）+ Enzo 转会曼城悬而未决 + Caicedo 仅为疑虑；Brighton 开季状态极佳且上赛季客场 3-1 胜 Chelsea → 不足以支撑 high confidence\n- 检索中出现的 2025-09 Maresca 时期旧文已识别剔除，仅采用 2026-08-29/30 时效来源（LWOS/SI/Yahoo·football.london/F365，≥3 条实质证据、≥2 独立出版方）\n\n**纸盘订单**：无（tick 未到达 approve_trade 终态）"
+  },
+  {
+   "id": "1541492710739939458",
+   "timestamp": "2026-08-24T17:01:41.790Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-25 01:10（北京时间）\n\n**认领候选**：m017 — Fulham FC vs Chelsea FC（EPL，开赛 08-25 03:00 北京时间，市场 3505968）\n\n**最终决策**：⚠️ `approve_trade` 已达成但 **自动执行被熔断** —— `automatic trading is halted by an open diagnostic`（存在未关闭的诊断窗口），未提交任何订单。\n\n**T-2 复核要点**（medium confidence，away>draw>home，与市场一致）：\n- 切尔西主力框架完整（Alonso 首战，Palmer/Rogers/João Pedro 预测首发）；仅 Anselmino 伤、Fofana 停赛、Henderson/Emegha 存疑（Evening Standard，含发布会）\n- Fulham 阵容干净：Arbeloa 确认仅 Cairney 缺阵，Andersen 停赛由 Cuenca 顶替（Yahoo/发布会）\n- 反面证据：上次交锋 Fulham 2-1 胜、切尔西新体系（3/4 后卫未定）客场磨合风险\n- 天气中性（Craven Cottage 周一晚 ~19°C 无雨）；missing-signals 必查项已刷新：无未覆盖命中，但官方阵容未公布 → 不给 high\n\n**待执行快照**（diagnostic 关闭后需人工或下次机会处理）：BUY away YES @0.51 限价，size 7.31，max loss $3.82（20% 参考资本，conservative 模式），expires 18:59 UTC\n\n**纸盘订单号**：无（执行被 halted，remote_order_id=null）\n\n🔧 请人工检查 open diagnostic 状态后决定是否补执行。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1548310194382049292",
+   "timestamp": "2026-09-12T12:31:56.553Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-12 20:30（北京时间）\n\n**认领候选**：m009 — Chelsea FC vs Hull City AFC（英超 MW4，斯坦福桥，北京时间 22:00 开球）\n\n**T-2 复核要点**（已按 missing-signals 契约刷新轮换/伤停/首发信号，登记表无同场景命中）：\n- 切尔西：Henderson（手腕）、Emegha（肌肉）缺阵，Caicedo/Palestra 赛前存疑；Palmer、João Pedro 核心可用，周中联赛杯 6-3 胜利兹联\n- 赫尔城：伤停多达 8 人，周中杯赛 0-1 负桑德兰，近两场不胜；历史交锋切尔西 9 连胜\n- 天气：斯坦福桥晴、21-24°C、无降水，无影响\n- 官方首发尚未公布 → 置信度 medium（home > draw > away，与市场一致）\n\n**最终决策**：approve_trade（conservative 模式）\n- 纸盘订单号：`paper-daily-20260911T000548Z-m009-t2-9829e043cfcf-1_1_1-conservative-1789216303`\n- BUY home @ 0.81，9.31 股，最大损失 7.61（限额内，policy eligible）\n- 该候选终态完成，session 结束"
+  }
+ ],
+ "status": "hit"
+}

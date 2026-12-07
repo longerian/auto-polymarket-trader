@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "AFC Bournemouth vs AC Milan",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562874866443624610",
+   "timestamp": "2026-10-22T17:06:44.971000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-23 01:20（北京时间）\n\n**认领候选**：m011 — AFC Bournemouth vs AC Milan（UEL，Vitality Stadium，开赛 10-23 03:00 北京时间）\n**最终决策**：approve_trade → daily-auto-execute 执行成功（PAPER）\n**纸盘订单号**：`paper-daily-20261021T000543Z-m011-t2-311efb292712-1_1_1-conservative-1792688758`\n- 策略：football_1x2_bounded_loss（conservative）· BUY home @ 0.52 × 7.17 股 · max_loss 3.82（占 risk budget 全额 20%）\n\n**T-2 复核要点**（均以开赛日 10-22 当天最新证据刷新）：\n- 🔑 **米兰六处轮换**（GdS/Amorim）：仅 Maignan、De Winter、Pavlovic 保留，Tomori 移右后卫、Cisse 客串 false nine——正面对应 missing-signals 登记表「UEL 强队轮换/欧战夹击」场景，已覆盖\n- **米兰无正印中锋**：Gonçalo Ramos 伤缺、Camarda 被弃用；Saelemaekers 踝部手术 + Chukwueze 髋伤缺阵数月（Sky），两翼卫告急\n- **伯恩茅斯欧战 6/6 完美开局**（2-1 皇社、3-0 Sturm Graz，场均 2.5 球），Evanilson 上周末打入生涯百球\n- 米兰在英格兰欧战 22 场仅 2 胜 13 负；两队首次正式交锋\n- ranking：home > draw > away，与市场（home 0.51/0.52）对齐；**confidence: medium**（英方一侧伤停仅靠标题级刷新，源多样性受网络限制，未给 high）\n\n**限制**：Tavily 配额耗尽 + searxng 空结果 + web_fetch 私网过滤，T-2 检索经 Google News RSS + SempreMilan WP API 完成\n\n**Missed**：`t2-a78ecca517d141a747616635` 已被系统 reconciled（并入本 cohort 调度），无需人工补查"
+  }
+ ]
+}

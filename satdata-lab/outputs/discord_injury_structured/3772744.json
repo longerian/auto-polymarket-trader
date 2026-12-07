@@ -1,0 +1,134 @@
+{
+ "market_id": "3772744",
+ "match": "Paris Saint-Germain FC vs AS Monaco FC",
+ "kickoff": "2026-09-04T19:05:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Mendes",
+   "type": "suspension",
+   "detail": "停赛（左路软肋）",
+   "quote": "- 巴黎伤停收窄：Dembélé 回归合练、Doué 肌肉小伤无碍；仅 Mendes 停赛（左路 Digne/Zaïre-Emery 客串为软肋）",
+   "message_id": "1545487097568170066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Dembélé",
+   "type": "returning",
+   "detail": "回归合练",
+   "quote": "- 巴黎伤停收窄：Dembélé 回归合练、Doué 肌肉小伤无碍；仅 Mendes 停赛（左路 Digne/Zaïre-Emery 客串为软肋）",
+   "message_id": "1545487097568170066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "João Neves",
+   "type": "returning",
+   "detail": "回归大名单",
+   "quote": "- **PSG**：官方 21 人大名单（比赛日发布）Dembélé、João Neves 回归；缺 Digne（选择）、Nuno Mendes（停赛第 3 场）、Ndjantou、Longoni；前两轮联赛均 2-2 平，开局平淡",
+   "message_id": "1545482805360861246",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Ndjantou",
+   "type": "injury",
+   "detail": "缺（官方大名单外）",
+   "quote": "- **PSG**：官方 21 人大名单（比赛日发布）Dembélé、João Neves 回归；缺 Digne（选择）、Nuno Mendes（停赛第 3 场）、Ndjantou、Longoni；前两轮联赛均 2-2 平，开局平淡",
+   "message_id": "1545482805360861246",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Paris Saint-Germain FC",
+   "player": "Longoni",
+   "type": "injury",
+   "detail": "缺（官方大名单外）",
+   "quote": "- **PSG**：官方 21 人大名单（比赛日发布）Dembélé、João Neves 回归；缺 Digne（选择）、Nuno Mendes（停赛第 3 场）、Ndjantou、Longoni；前两轮联赛均 2-2 平，开局平淡",
+   "message_id": "1545482805360861246",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Monaco FC",
+   "player": "Salisu",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 摩纳哥减员严重：Salisu/Minamino/Fati/Diop 伤缺，Balogun 存疑；Brunner 单箭头",
+   "message_id": "1545487097568170066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Monaco FC",
+   "player": "Minamino",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 摩纳哥减员严重：Salisu/Minamino/Fati/Diop 伤缺，Balogun 存疑；Brunner 单箭头",
+   "message_id": "1545487097568170066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Monaco FC",
+   "player": "Fati",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 摩纳哥减员严重：Salisu/Minamino/Fati/Diop 伤缺，Balogun 存疑；Brunner 单箭头",
+   "message_id": "1545487097568170066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Monaco FC",
+   "player": "Diop",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 摩纳哥减员严重：Salisu/Minamino/Fati/Diop 伤缺，Balogun 存疑；Brunner 单箭头",
+   "message_id": "1545487097568170066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Monaco FC",
+   "player": "Teze",
+   "type": "injury",
+   "detail": "确定缺",
+   "quote": "- **摩纳哥**：联赛领头羊（2 战 2 胜 0 失球，含 2-0 胜马赛），但伤停 6-7 人：Salisu、Minamino、Fati、Diop、Teze 确定缺，Balogun、Abline 存疑",
+   "message_id": "1545482805360861246",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Monaco FC",
+   "player": "Balogun",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 摩纳哥减员严重：Salisu/Minamino/Fati/Diop 伤缺，Balogun 存疑；Brunner 单箭头",
+   "message_id": "1545487097568170066",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "AS Monaco FC",
+   "player": "Abline",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- **摩纳哥**：联赛领头羊（2 战 2 胜 0 失球，含 2-0 胜马赛），但伤停 6-7 人：Salisu、Minamino、Fati、Diop、Teze 确定缺，Balogun、Abline 存疑",
+   "message_id": "1545482805360861246",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 5,
+  "home_doubt": 0,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

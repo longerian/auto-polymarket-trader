@@ -1,0 +1,94 @@
+{
+ "market_id": "5593625",
+ "match": "Crystal Palace FC vs Newcastle United FC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Crystal Palace FC",
+   "player": "Timber",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称",
+   "message_id": "1563904884141592710",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Crystal Palace FC",
+   "player": "Strand Larsen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称",
+   "message_id": "1563904884141592710",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Crystal Palace FC",
+   "player": "Tomiyasu",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称",
+   "message_id": "1563904884141592710",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Crystal Palace FC",
+   "player": "Riad",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称",
+   "message_id": "1563904884141592710",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Crystal Palace FC",
+   "player": "Henderson",
+   "type": "doubt",
+   "detail": "出战存疑",
+   "quote": "- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称",
+   "message_id": "1563904884141592710",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Crystal Palace FC",
+   "player": "Disasi",
+   "type": "return",
+   "detail": "解禁复出",
+   "quote": "- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称",
+   "message_id": "1563904884141592710",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Newcastle United FC",
+   "player": "Livramento",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称",
+   "message_id": "1563904884141592710",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "Newcastle United FC",
+   "player": "Jaouen",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新（T-24→T-2）：Palace 缺 Timber/Strand Larsen/Tomiyasu/Riad，Henderson 出战存疑，Disasi 解禁复出；Newcastle 缺 Livramento/Jaouen——双方缺席大致对称",
+   "message_id": "1563904884141592710",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 4,
+  "away_inj": 2,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

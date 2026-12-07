@@ -1,0 +1,104 @@
+{
+ "market_id": "3829950",
+ "match": "Olympique de Marseille vs Paris FC",
+ "kickoff": "2026-09-06T18:45:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Olympique de Marseille",
+   "player": "Nnadi",
+   "type": "injury",
+   "detail": "膝伤缺阵",
+   "quote": "- 马赛伤停：Nnadi（膝）、Kondogbia（存疑）、Paixão、Balerdi 缺阵 → 中场深度受损，但主力框架完整",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Olympique de Marseille",
+   "player": "Kondogbia",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 马赛伤停：Nnadi（膝）、Kondogbia（存疑）、Paixão、Balerdi 缺阵 → 中场深度受损，但主力框架完整",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Olympique de Marseille",
+   "player": "Paixão",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 马赛伤停：Nnadi（膝）、Kondogbia（存疑）、Paixão、Balerdi 缺阵 → 中场深度受损，但主力框架完整",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Olympique de Marseille",
+   "player": "Balerdi",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 马赛伤停：Nnadi（膝）、Kondogbia（存疑）、Paixão、Balerdi 缺阵 → 中场深度受损，但主力框架完整",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris FC",
+   "player": "Ikoné",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 巴黎FC 伤停：Ikoné、Sangui、Mbemba 缺阵，Koleosho/Otávio 存疑 → 边路与轮换被削弱",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris FC",
+   "player": "Sangui",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 巴黎FC 伤停：Ikoné、Sangui、Mbemba 缺阵，Koleosho/Otávio 存疑 → 边路与轮换被削弱",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris FC",
+   "player": "Mbemba",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 巴黎FC 伤停：Ikoné、Sangui、Mbemba 缺阵，Koleosho/Otávio 存疑 → 边路与轮换被削弱",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris FC",
+   "player": "Koleosho",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 巴黎FC 伤停：Ikoné、Sangui、Mbemba 缺阵，Koleosho/Otávio 存疑 → 边路与轮换被削弱",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Paris FC",
+   "player": "Otávio",
+   "type": "doubt",
+   "detail": "存疑",
+   "quote": "- 巴黎FC 伤停：Ikoné、Sangui、Mbemba 缺阵，Koleosho/Otávio 存疑 → 边路与轮换被削弱",
+   "message_id": "1546201505198116941",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 3,
+  "home_doubt": 1,
+  "away_doubt": 2
+ },
+ "status": "extracted"
+}

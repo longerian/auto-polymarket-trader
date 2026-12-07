@@ -1,0 +1,40 @@
+{
+ "market_id": "4111359",
+ "match": "Rayo Vallecano de Madrid vs RCD Espanyol de Barcelona",
+ "kickoff": "2026-09-15T17:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1548385601311739935",
+   "timestamp": "2026-09-12T17:31:34.966Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 01:31（北京时间）\n\n**认领候选**：m024 — Real Madrid CF vs Rayo Vallecano（La Liga J5，开球 09-13 03:00 北京时间，伯纳乌）\n\n**最终决策**：✅ approve_trade → 自动执行完成（纸盘）\n\n**T-2 复核要点**\n- 伤停刷新（比赛日当天上午西班牙源）：皇马仅剩 4 伤员（Mendy/Militão/Asencio/Rodrygo），Güler、Bernardo Silva、Camavinga 欧冠停赛解禁复出，Tchouaméni/Endrick 回归，无停赛\n- Rayo 减员严重：6 人确认缺阵（伤员 Batalla/Isi Palazón/Luiz Felipe/Vertrouwd + 停赛 De Frutos/Fran Pérez），Kumbulla 赛前存疑；客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次\n- missing-signals 登记表核对：无 La Liga/该场景命中项（现有条目均为 UEL 轮换与源质量类），无必查缺口\n- 证据链：Mundo Deportivo、Comuniate（当日 10:00 更新）、SI 西语版、Football Whispers、Goal 共 5 源交叉一致，home 排序、high confidence、与市场 0.85/0.86 定价 aligned\n\n**纸盘订单号**：`paper-daily-20260911T000548Z-m024-t2-5c879d113168-1_1_1-conservative-1789234279`（BUY home @ 0.86，size 8.79，max loss $7.61，状态 PAPER，policy eligible）"
+  },
+  {
+   "id": "1545807985970913284",
+   "timestamp": "2026-09-05T14:49:03.579Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 23:00（北京时间）\n\n**认领候选**：m017 — Rayo Vallecano vs Real Racing Club（LaLiga，开球 09-06 00:30 北京时间，market 3796620，run_id t2-ebcca51d879ac551fea88069）\n\n**流程**：\n- T-2 研究已完成并写入 research/m017.json（西语当地 ElDesmarque + Sports Mole + ESPN/Yahoo/365Scores，≥3 条证据、≥2 独立源）\n- T-2 复核要点：Rayo 伤停危机（Batalla 胫骨骨折、Luiz Felipe、Vertrouwd、Isi Palazón 缺阵，Kumbulla 疑）+ 开季 3 轮 0 胜积 1 分；Racing 状态更佳（Zabiri 帽子戏法、Canales 核心），仅 Andrés Martín/Pedro Felipe 缺阵。判定 home > draw > away，置信度 medium（弱于市场 home 0.47 定价）；missing-signals 登记表无 LaLiga 未查条目，轮换/伤停/首发已全部刷新\n- **最终决策**：⚠️ blocker — 研究通过后进入 preflight，但网络错误 `ConnectError: operation failed`（terminal_failed / session_action=stop），未产生订单，无纸盘订单号\n\n**结论**：本次 session 已按契约停止，不再继续 dispatch。该候选 durable 状态仍为 blocked，建议人工补查网络/ConnectError 后由下个 tick 重试。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1549435112767361085",
+   "timestamp": "2026-09-15T15:01:57.996Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 23:12（北京时间）\n\n**认领候选**：m001 — Rayo Vallecano vs RCD Espanyol（西甲 J6，市场 4111359，开球北京时间 09-16 01:00）\n\n**最终决策**：`no_trade`（终态，无远程写入，无纸盘订单）\n\n**T-2 复核要点**（西班牙语本地源 ladder，已按 missing-signals 契约刷新必查项）：\n- **Rayo 可用性危机**：主帅 San José 确认 Batalla（门将/胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛第 2 场，Nteka 成疑 → 缺 5-6 名轮换主力，被迫换首发门将\n- **Espanyol 相对齐整**：仅 Puado（ACL）与 Kike García 长期缺阵，携两连胜 + 首个客场胜利（2-0 奥萨苏纳），7 分列第 8；Rayo 5 轮 1 胜积 4 分列第 16，失 14 球\n- **反向风险**：Espanyol 2026 年客场仅 2 胜（均对奥萨苏纳），结构性客场疲软；市场仍定价 home 第一热门（0.40/0.41），与证据指向冲突\n- 结论：away 第一（medium）但与市场显著冲突、接近均势，复核后判定不满足下单门槛 → no_trade\n\nmissing-signals 登记表无西甲命中条目；本场无 weather/travel 材料性因素。session_action=stop，本 tick 结束。"
+  },
+  {
+   "id": "1549372865638568058",
+   "timestamp": "2026-09-15T10:54:37.124Z",
+   "pit_class": "t2",
+   "content": "刚查完，结论：**影响很小，基本是虚惊，窗口刚好错开了**。\n\n**时间线关键点**：\n- 报错时间约 18:45，glm-4.7 的 5 小时限额**重置点是 18:45:37——已经过了**（现在 18:53）\n- 失败的是 T-2 Dispatcher 的一个 15 分钟 tick，fail-closed 契约下候选不会被丢，下一个 tick（重置后）会自动重新认领重试\n\n**今晚真正的 T-2 窗口都在重置之后才打开**：\n- Rayo vs Espanyol：开球 17:00Z → T-2 窗口约 **23:00（GMT+8）**\n- Alavés vs Valencia：开球 18:00Z → 窗口约 **00:00**\n- Elche vs Real Madrid：开球 19:30Z → 窗口约 **01:30**\n\n也就是说额度恢复后有 4 个多小时缓冲，三场的 T-2 研究和下单都不受影响。\n\n**DB 现状核实**：两个 active workflow（9/15、9/14 的 run）都停在 awaiting_t2_window，consecutive_failures=0，无 open 诊断——账面干净。\n\n**需要留意的一点**：zai/glm-5.2 那边是\"cooldown (suspending lanes)\"，冷却解除通常要几分钟到十几分钟。建议等 19:00 的 tick 跑完确认 dispatcher 恢复正常（我可以到点看一眼）。另外 22:00 进化复盘 cron 也在重置后，正常不受影响；今晚 23:00 起是真正的额度消耗高峰，如果 5 小时窗内三场研究+复盘叠 K3 周配额也耗尽的情况，fallback 压力会集中在 GLM 上——到时候看实际消耗再说。"
+  },
+  {
+   "id": "1549372447621513247",
+   "timestamp": "2026-09-15T10:52:57.461Z",
+   "pit_class": "t2",
+   "content": "先确认一下：你说的额度是哪个——GLM Coding Plan 的 MCP 调用额度（search-prime/web-reader），还是 Tavily 搜索、或者 API-Football？我按影响面给你过一遍：\n\n**如果是搜索类额度（GLM search-prime 或 Tavily）耗尽，受影响的：**\n- ⚠️ **今晚 T-24/T-2 研究**：研究者靠 web 搜索抓伤停/状态/新闻，搜索不可用的话研究质量降级（研究本身是 LLM 调用，还走模型额度）\n- ⚠️ **22:00 进化复盘里的 hindsight 归因**（依赖搜索，之前就发生过因搜索配额 pending 积压补跑）\n- ⚠️ 每日三大资讯播报（马斯克帝国晨报等，重度依赖搜索）\n\n**不受影响的（纯 HTTP 拉数，不吃模型/搜索额度）：**\n- ✅ 每日增量 ingest（football-data/Understat/ClubElo，12:43 刚跑的 10/10 fresh，#232 修复生效）\n- ✅ T-2 执行链路：下单、风控、结算（走 Polymarket API）\n- ✅ dashboard、备份、各验证 cron\n\n**如果是 GLM 模型额度耗尽**，那影响就大了：研究委派、dual-judge、进化复盘全链路停摆——但按 K3/GLM 的历史经验，网关会 failover，只是质量降级。\n\n今晚 20:00 前后就有 T-2 窗口（今天有 Rayo vs Espanyol、Elche vs Real Madrid 等场次），如果确实是搜索额度没了，研究降级今晚就会体现。告诉我是哪个额度，我去看对应链路的降级行为和兜底。"
+  }
+ ],
+ "status": "hit"
+}

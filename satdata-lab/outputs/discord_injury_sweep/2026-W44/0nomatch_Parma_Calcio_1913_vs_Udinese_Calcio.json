@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_Parma_Calcio_1913_vs_Udinese_Calcio",
+ "match": "Parma Calcio 1913 vs Udinese Calcio",
+ "messages": [
+  {
+   "id": "aa0d2056-ffa1-4d2c-9065-20383da8fb49",
+   "timestamp": "2026-10-28T15:32:31.502Z",
+   "pit_class": "t2",
+   "content": "终态 no_trade，session 结束。按要求发布报告：\n\n# ⏱️ T-2 Dispatcher | 2026-10-28 23:30（北京时间）\n\n**认领候选**：m002 — Parma Calcio 1913 vs Udinese Calcio（意甲第9轮，Tardini 球场，北京时间 10/29 01:30 开球）\n**最终决策**：`no_trade`（终态，未下纸盘订单）\n\n**T-2 复核要点**：\n- **伤停刷新（T-2 新证据）**：帕尔马缺 Elphege（阑尾术后）、Almqvist（小腿）、Nicolussi Caviglia，Valenti 赛前评估；乌迪内斯缺 Alaba、Bayo、Guey，Zanoli/Solet 存疑——两队防线均残破，与 T-24 信息有实质更新\n- **状态对比**：乌迪内意甲 6 连败（近 4 场 3 场零进球）、主帅 Runjaic 席位危急；帕尔马 Gilardino 接手 3 连败但主场全部积分来自直接保级对手（2-1 Genoa、1-1 Monza）\n- **市场态度**：赔率实质均势（主 2.65-2.75 / 平 3.10-3.20 / 客 2.60-2.75），策略的市场强度 gate 未通过 → no_trade\n- **missing-signals 必查项**：已按契约在 T-2 刷新 Serie A 命中项（H2H 先验核实✅ 上季互送客场胜利、当季 form✅、主场堡垒信号✅），无未覆盖的未查条目\n- 证据源：Sports Mole（10/27）+ OneFootball（10/28 当日）+ WhoScored（10/28 当日）交叉；意语一手源检索通道受限，已记入 limitations"
+  }
+ ]
+}

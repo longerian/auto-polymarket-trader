@@ -1,0 +1,12 @@
+{
+ "market_id": "3791970",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.55,
+  "draw": 0.24,
+  "away": 0.21
+ },
+ "confidence": "medium-high",
+ "evidence": "Elo +108 主队占优；勒沃库森近10场胜负各半但射门量大（场均~18射），Union 客场起伏（近3客1胜）；H2H 近5次勒沃库森3胜1平1负。首轮失利主要因客场，主场可信度高。",
+ "veto_reasons": []
+}

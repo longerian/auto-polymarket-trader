@@ -1,0 +1,54 @@
+{
+ "market_id": "4046412",
+ "match": "Como 1907 vs Parma Calcio 1913",
+ "kickoff": "2026-09-14T16:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Como 1907",
+   "player": "Addai",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Como 缺 Addai/Kuehn，Parma 缺 Bernabé/Nicolussi Caviglia；双方无停赛（双方官方召集名单，18:05 更新）",
+   "message_id": "1549065137535844413",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Como 1907",
+   "player": "Kuehn",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Como 缺 Addai/Kuehn，Parma 缺 Bernabé/Nicolussi Caviglia；双方无停赛（双方官方召集名单，18:05 更新）",
+   "message_id": "1549065137535844413",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Parma Calcio 1913",
+   "player": "Bernabé",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Como 缺 Addai/Kuehn，Parma 缺 Bernabé/Nicolussi Caviglia；双方无停赛（双方官方召集名单，18:05 更新）",
+   "message_id": "1549065137535844413",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Parma Calcio 1913",
+   "player": "Nicolussi Caviglia",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 伤停刷新：Como 缺 Addai/Kuehn，Parma 缺 Bernabé/Nicolussi Caviglia；双方无停赛（双方官方召集名单，18:05 更新）",
+   "message_id": "1549065137535844413",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

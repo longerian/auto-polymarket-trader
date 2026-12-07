@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch__5763511_Frosinone_vs_Lecce",
+ "match": "- 5763511 Frosinone vs Lecce",
+ "messages": [
+  {
+   "id": "b4b73fdb-0503-402e-b88f-4f087f55a3a2",
+   "timestamp": "2026-10-30T03:35:34.447Z",
+   "pit_class": "t2",
+   "content": "查完了，当前需要人工看的就一类事：**3 场已完赛比赛的 T-2 复查 missed**，加上一条陈旧失败记录。具体：\n\n**1. T-2 错过（3 场，比赛已踢完）**\n- 5713285（10/28 19:45 开球）：claim 2 次、失败 2 次，终态 missed\n- 5763511 Frosinone vs Lecce（10/29 17:30 开球）：claim 2 次、失败 2 次，missed\n- 5763601 Fiorentina vs Atalanta（10/29 19:45 开球）：claim 2 次、失败 2 次，missed\n\n这三场都是调度器重试到上限后判 missed，比赛已结束无法再补 T-2 复查。好消息是全程 fail-closed、**没有下单、无资金风险**。这应该就是报告里说「需人工复查」的事项——和 10/23 那批 t2_recheck_missing 一样的性质。\n\n**2. 陈旧 failed workflow（health warn 的来源）**\n- wf-20261024T121158Z：就是 10/25 那次 429 限流事件的遗留记录，诊断本身已 resolve，只是 workflow 状态行还挂着 failed，非阻断\n\n**其他都正常**\n- open diagnostics = 0，无 stuck orders\n- 昨晚 20:00 扫描 48h 窗口 0 新候选（研究空窗），sync/settle/reconcile 全正常（equity 755.32）\n- 今晚有 5 场 T-2 已排好（勒阿弗尔 vs 巴黎、尼斯 vs 雷恩、埃尔沃斯堡 vs 美因茨、比利亚雷亚尔 vs 西班牙人、里尔 vs 朗斯，16:00Z 起陆续 due），调度器状态健康\n- 8 月遗留的 missed/failed 队列行已过期不触发，无需处理\n\n要不要我按老先例（window_passed 口径）把这 3 场 missed 收口掉？陈旧 workflow 记录也可以一并清。"
+  }
+ ]
+}

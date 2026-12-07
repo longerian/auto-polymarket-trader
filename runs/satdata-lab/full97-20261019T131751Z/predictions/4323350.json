@@ -1,0 +1,12 @@
+{
+ "market_id": "4323350",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.5,
+  "draw": 0.27,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "- Elo: Villarreal +65.9 over Levante, and the ratings note a home edge of ~+65, so the effective edge is roughly a normal home advantage plus a modest quality gap — Villarreal clear but not overwhelming favorites. - Table: both are bottom-half (14th vs 15th) with identical points; little separates them on current-season results, with Levante holding a game in hand. - Form: Levante’s recent league …",
+ "veto_reasons": []
+}

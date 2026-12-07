@@ -1,0 +1,54 @@
+{
+ "market_id": null,
+ "match": "AFC Bournemouth vs AC Milan",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "AC Milan",
+   "player": "Gonçalo Ramos",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- **米兰无正印中锋**：Gonçalo Ramos 伤缺、Camarda 被弃用；Saelemaekers 踝部手术 + Chukwueze 髋伤缺阵数月（Sky），两翼卫告急",
+   "message_id": "1562874866443624610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AC Milan",
+   "player": "Camarda",
+   "type": "out",
+   "detail": "被弃用",
+   "quote": "- **米兰无正印中锋**：Gonçalo Ramos 伤缺、Camarda 被弃用；Saelemaekers 踝部手术 + Chukwueze 髋伤缺阵数月（Sky），两翼卫告急",
+   "message_id": "1562874866443624610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AC Milan",
+   "player": "Saelemaekers",
+   "type": "injury",
+   "detail": "踝部手术缺阵数月",
+   "quote": "- **米兰无正印中锋**：Gonçalo Ramos 伤缺、Camarda 被弃用；Saelemaekers 踝部手术 + Chukwueze 髋伤缺阵数月（Sky），两翼卫告急",
+   "message_id": "1562874866443624610",
+   "pit_class": "t2"
+  },
+  {
+   "side": "a",
+   "team_name": "AC Milan",
+   "player": "Chukwueze",
+   "type": "injury",
+   "detail": "髋伤缺阵数月",
+   "quote": "- **米兰无正印中锋**：Gonçalo Ramos 伤缺、Camarda 被弃用；Saelemaekers 踝部手术 + Chukwueze 髋伤缺阵数月（Sky），两翼卫告急",
+   "message_id": "1562874866443624610",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 4,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

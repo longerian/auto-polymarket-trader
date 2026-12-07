@@ -1,0 +1,12 @@
+{
+ "market_id": "3832912",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.15,
+  "draw": 0.2,
+  "away": 0.65
+ },
+ "confidence": "high",
+ "evidence": "## Reasoning **Elo gap (-230.8):** This is a massive advantage for Barcelona. With home advantage already baked in (~+65), Barcelona is still rated ~165 points above Valencia on neutral terms — an Elo-based win expectancy of roughly 70–75% for Barça before accounting for draws. **Table:** Extreme contrast — Barcelona sit top (3W-0D-0L, 12:2) while Valencia are 17th (0W-1D-2L, 1:4). Barcelona's att…",
+ "veto_reasons": []
+}

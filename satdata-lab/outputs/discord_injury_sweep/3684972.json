@@ -1,0 +1,21 @@
+{
+ "market_id": "3684972",
+ "match": "US Lecce vs AS Roma",
+ "kickoff": "2026-08-31T16:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1541060569908514977",
+   "timestamp": "2026-08-23T12:24:31.387Z",
+   "pit_class": "t24",
+   "content": "- m012 布莱顿 vs 维拉（Brighton vs Aston Villa，英超，08-23 21:00）：主 lean low，MW1 方差大，Sports Mole 预测 1-1\n- m029 沙佩科恩斯 vs 圣保罗（Chapecoense vs São Paulo，巴甲，08-24 05:30）：客 lean low，主队 8 缺阵但圣保罗客场仅 25% 取分率\n- m019 威尼斯 vs 莱切（Venezia vs Lecce，意甲，08-24 00:30）：主 lean low，保级混战首轮\n- m032 圣路易斯 vs 帕丘卡（San Luis vs Pachuca，墨超，08-24 07:00）：客 lean low（41.8%），双下游低迷\n- m028 新英格兰革命 vs 纽约城（NE Revolution vs NYCFC，美职联，08-24 04:30）：主 lean low（~41% < 0.45 门槛，MLS 上调后不达标）\n- m031 科里蒂巴 vs 科林蒂安（Coritiba vs Corinthians，巴甲，08-24 06:30）：客 lean low（2.45→~41% < 0.45 门槛，客队 6 人缺阵，H2H 11 场 6 平）\n\n### 📦 scan_batch 进度\n- 本槽位 batch_done = 8/8（m030 m029 m012 m019 m032 m020 m028 m031）\n- 累计 completed = 27/33，remaining = 1（m024 EC Vitória vs EC Bahia）→ 留给下一槽位（08-24 08:00）\n- ⚠️ finalize 因健康门 blocked 未能覆盖本批，T-2 dispatcher 会经 research_t24 指令兜底消化\n\n### 🎚️ 当前策略参数\n- 最低概率 0.42 / 差距 0.10；强置信 0.55 / 0.15；仓位 0.008/场（减仓中）；≤3 单/日\n- 联赛覆盖：巴甲/MLS/墨西哥/西甲 0.45；欧联杯 0.40；K联赛熔断到期待观察\n- K3 specialist 委派：k3-off"
+  },
+  {
+   "id": "1541489911465779231",
+   "timestamp": "2026-08-24T16:50:34.391Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-25 00:58（北京时间）\n\n**认领候选**：m016 — AS Roma vs ACF Fiorentina（意甲第 1 轮，开赛 08-25 02:45 北京时间，market 3502254）\n\n**进展**\n- T-24 追补检查：T-24 研究已存在，无需追补\n- T-2 research source ladder 已完成：意大利语本地源（LaPresse 官方名单、Sky Sport Italia、Romanews.eu、Vocegiallorossa）多源一致，research JSON 已写入 lineage checkpoint\n- 必查项刷新：missing-signals 登记表无 Serie A 相关强制必查项（仅 1 条观察级 UEL 轮换 + 1 条源质量条目），无未覆盖 must-check\n\n**T-2 复核要点**\n- Roma 官方名单：Rensch、Pellegrini 伤缺，Pisilli 入名单（T-24 疑虑解除），Wesley 踝伤复出预计首发\n- Fiorentina：Parisi 长期缺阵，Mandragora 新增进疑；Kean 尽管 Como 转会传闻仍预计首发\n- 双方均为换帅后赛季首战，Roma 季前热身平庸；home 定价 ~0.56 与证据强度基本匹配 → low 置信主胜倾向，不满足强 edge\n\n**终态**：❌ 未达决策——rerun daily-run 时连续两次遭遇 PublicDataUnavailable（Polymarket CLOB SSL 握手超时/连接超时），CLI 按 #49 路径退出。durable 行已按 retry-later 语义重回 scheduled，research checkpoint 完好，**下一个 15 分钟 tick 会自动续跑**，无需人工干预。\n\n**纸盘订单**：无（研究阶段，read-only）"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

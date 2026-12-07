@@ -1,0 +1,97 @@
+{
+ "market_id": "6163547",
+ "match": "AS Roma vs US Sassuolo Calcio",
+ "kickoff": "2026-11-07T19:45:00.000Z",
+ "records": [
+  {
+   "team_name": "Roma",
+   "player": "Mancini",
+   "type": "injury",
+   "detail": "右屈肌不适兼退出国家队",
+   "quote": "罗马失 Mancini（右屈肌不适，兼退出国家队）",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Roma",
+   "player": "Gollini",
+   "type": "injury",
+   "detail": "背伤",
+   "quote": "替补门将 Gollini（背伤）",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Roma",
+   "player": "Dybala",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Dybala/Pellegrini/Svilar/Rensch 缺阵",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Roma",
+   "player": "Pellegrini",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Pellegrini",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Roma",
+   "player": "Svilar",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Svilar",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Roma",
+   "player": "Rensch",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Rensch",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Roma",
+   "player": "Koné",
+   "type": "return",
+   "detail": "回归预计首发",
+   "quote": "Koné 回归预计首发",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Sassuolo",
+   "player": "Berardi",
+   "type": "injury",
+   "detail": "队长缺阵",
+   "quote": "萨索洛：缺队长 Berardi 与 Volpato",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Sassuolo",
+   "player": "Volpato",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "与 Volpato",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Sassuolo",
+   "player": "Thorstvedt",
+   "type": "return",
+   "detail": "解禁",
+   "quote": "Thorstvedt 解禁",
+   "message_id": "cron-direct-delivery:v1:cron:924937fd-32ba-42e5-8efc-f2dfd6222747:1794073500858:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

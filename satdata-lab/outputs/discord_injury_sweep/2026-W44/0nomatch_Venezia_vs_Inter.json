@@ -1,0 +1,12 @@
+{
+ "market_id": "nomatch_Venezia_vs_Inter",
+ "match": "Venezia vs Inter",
+ "messages": [
+  {
+   "id": "904729c5-06b0-41d0-b60b-66397ad4c2aa",
+   "timestamp": "2026-10-28T15:33:29.233Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-28 23:30（北京时间）\n\n**认领候选**：m003 — Venezia vs Inter（Serie A，10/29 01:30 开球）\n\n**最终决策**：approve_trade（BUY away @ 0.72，size 8.26，max loss 6.03，conservative 有界损失策略）——但**执行失败，未提交任何订单**\n\n**T-2 复核要点**（意语 source ladder：Sky Sport / Sportal / DAZN / Fantacalcio，四源交叉）：\n- 无停赛；预测首发与 T-24 一致，无方向性偏离\n- Inter 确认缺 Lautaro（左股屈肌）、Luis Henrique；Jones/Stones/Pavard 追赶 11/3 欧冠大概率轮换；Calhanoglu 可能轮休（周六德比前轮换场）\n- Venezia 垫底（8轮3分），Correia 明确跳过本场，Franjic/Sverko/Adorante 长期缺席；Busio/Bella-Kotchap 伤愈复出为边角补充\n- 威尼斯当晚多云、34 km/h 风、低降水概率，无实质影响\n- missing-signals 必查项（轮换/伤停/首发/源质量）已全部刷新覆盖；排序 away>draw>home 与市场一致，medium confidence\n\n**执行阻塞**：`daily-auto-execute` 首次调用在 pre-submission 阶段抛 PreSubmissionFailure（POST 边界前失败，远端零副作用）；重试时 claim token 已被判定 superseded（claim_ownership_lost / ownership_race），fence 要求停止，由下一个固定 tick 接管恢复。\n\n⚠️ 无 missed run；纸盘/实盘订单号：无（未提交）。建议人工关注下一 tick 是否恢复该候选的执行，或排查 pre-submission 失败的具体异常。"
+  }
+ ]
+}

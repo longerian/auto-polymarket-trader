@@ -1,0 +1,52 @@
+{
+ "market_id": "4312322",
+ "match": "ACF Fiorentina vs SSC Napoli",
+ "kickoff": "2026-09-20T10:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1546120685125107817",
+   "timestamp": "2026-09-06T11:31:36.867Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 19:50（北京时间）\n\n**认领候选**：m003 — Frosinone Calcio vs Venezia FC（Serie A 第3轮，开球 21:00 北京时间，run t2-47870354552ff0be20bed3d4）\n\n**最终决策**：❌ no_trade（终态，策略 gates 未通过自动下单位置；无纸盘订单）\n\n**T-2 复核要点**（medium confidence，ranking: home > draw > away，与市场 home 0.37 / draw 0.28 / away 0.35 基本一致）：\n- 阵容/伤停刷新（Gazzetta 9/6 早7点更新）：Frosinone 无停赛无伤缺，Schmid 小腿伤愈回到首发；Venezia 缺 Sverko（髋，约第8轮回归）、Franjic（肩，米兰一役受伤）、Adorante（背）、Moreno（待评估），双方均无停赛\n- 近况：Frosinone 客场 3-0 胜 Fiorentina（上轮零封），Venezia 联赛两连败零进球、各项赛事三连败\n- 反面证据：市场定价接近五五开；Venezia 阵容仍有顶级联赛级别球员，上次交锋 2-1 取胜\n- missing-signals 登记表检查：无同联赛/同场景未查项命中；已剔除非权威聚合源\n\n**结论**：研究完成并落盘（runs/20260906T000458Z/t2/m003/.../research/m003.json），复核后 finalize 判定 no_trade，session 结束，不再认领下一候选。"
+  },
+  {
+   "id": "1545750872628269137",
+   "timestamp": "2026-09-05T11:02:06.697Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:00（北京时间）\n\n**认领候选**：m001 — ACF Fiorentina vs Torino FC（Serie A，开球 21:00，market 3789622）\n**run_id**：t2-64e1b0c86f26647397bde81e\n\n## T-2 复核要点（意大利语源阶梯已完成）\n- **伤停**：双方均无停赛；Fiorentina 仅缺 Parisi（Kean 另列缺阵）；Torino 缺 Casadei（肌腱不适，确认缺阵），Israel/Pellegri 待评估（Gazzetta + DAZN + Tuttofantacalcio 三源交叉）\n- **状态**：两队均 0 分。Fiorentina 联赛两连败（0-4 Roma、0-3 Frosinone）；Torino 联赛 0 分且周中 Coppa Italia 0-1 负 Monza 出局\n- **反证（已计入）**：Grosso 生涯 3 战 Torino 全败；上次交锋 2-2；Fiorentina 主场刚负升班马 → 置信度压至 medium，非 high\n- **天气**：佛罗伦萨比赛日高温，两队同等受影响，非重大\n- **missing-signals 登记**：无 Serie A 同场景条目命中；轮换/首发信号已按 T-2 契约刷新\n\n## 最终决策\n研究 JSON 已写入并被消费，阶梯推进到 **preflight_ready**，但在预检执行阶段遭遇 **ConnectError: operation failed**（网络连接失败，required_action=investigate，session_action=stop）。按契约本 session 立即终止，不再认领下一个候选。\n\n**无订单提交**（纸盘订单号：无）。research 快照已持久化，下一次 occurrence 会从此恢复；若 ConnectError 持续，建议人工检查网络/API 连通性。"
+  },
+  {
+   "id": "1541489911465779231",
+   "timestamp": "2026-08-24T16:50:34.391Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-25 00:58（北京时间）\n\n**认领候选**：m016 — AS Roma vs ACF Fiorentina（意甲第 1 轮，开赛 08-25 02:45 北京时间，market 3502254）\n\n**进展**\n- T-24 追补检查：T-24 研究已存在，无需追补\n- T-2 research source ladder 已完成：意大利语本地源（LaPresse 官方名单、Sky Sport Italia、Romanews.eu、Vocegiallorossa）多源一致，research JSON 已写入 lineage checkpoint\n- 必查项刷新：missing-signals 登记表无 Serie A 相关强制必查项（仅 1 条观察级 UEL 轮换 + 1 条源质量条目），无未覆盖 must-check\n\n**T-2 复核要点**\n- Roma 官方名单：Rensch、Pellegrini 伤缺，Pisilli 入名单（T-24 疑虑解除），Wesley 踝伤复出预计首发\n- Fiorentina：Parisi 长期缺阵，Mandragora 新增进疑；Kean 尽管 Como 转会传闻仍预计首发\n- 双方均为换帅后赛季首战，Roma 季前热身平庸；home 定价 ~0.56 与证据强度基本匹配 → low 置信主胜倾向，不满足强 edge\n\n**终态**：❌ 未达决策——rerun daily-run 时连续两次遭遇 PublicDataUnavailable（Polymarket CLOB SSL 握手超时/连接超时），CLI 按 #49 路径退出。durable 行已按 retry-later 语义重回 scheduled，research checkpoint 完好，**下一个 15 分钟 tick 会自动续跑**，无需人工干预。\n\n**纸盘订单**：无（研究阶段，read-only）"
+  },
+  {
+   "id": "1549099026870312961",
+   "timestamp": "2026-09-14T16:46:28.874Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-15 00:45（北京时间）\n\n**认领候选**：m003 — FC Internazionale Milano vs Udinese Calcio（Serie A，开球 09-15 02:45 北京时间，市场 4046416）\n\n**最终决策**：✅ approve_trade → 纸盘自动执行成功（PAPER）\n- 策略：football_1x2_bounded_loss v1.1.1（conservative，auto 模式）\n- 方向：BUY home（Inter 胜）@ 限价 0.81，数量 9.32 股\n- 最大损失：$7.62（风险预算 $7.62 内），命中利润 $1.70\n- 纸盘订单号：`paper-daily-20260913T120153Z-m003-t2-d3fd7486d47c-1_1_1-conservative-1789404369`\n- 策略 gates 全部通过（policy eligible，无 blockers）\n\n**T-2 复核要点**（missing-signals 已读，无 Serie A 场景命中）：\n- Inter 联赛 3 战全胜（Monza/Cagliari/Napoli），周中欧冠负皇马但 T-2 阵容主力框架保留（Stones 首发 debut、Lautaro 领衔，Dimarco 伤愈替补）\n- Udinese 伤停严重：Zaniolo、Solet、Piotrowski、Palma、Arizala、Zanoli、Chakvetadze 缺阵，上轮告负\n- 反面证据已纳入：Udinese 上次客场对 Inter 取胜（Opta）+ Inter 欧战后疲劳风险\n- 多源交叉（Di Marzio / Goal Italia / Sports Mole / Eurosport-Opta），confidence: high，与市场 home≈0.80 对齐"
+  },
+  {
+   "id": "1548695620116684902",
+   "timestamp": "2026-09-13T14:03:29.209Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-13 22:25（北京时间）\n\n**认领候选**：m010 — SSC Napoli vs Bologna FC 1909（Serie A，开球 09-14 00:00 北京时间，market 4013938）\n\n**最终决策**：🚫 终态 **no_trade**（策略门未通过，无订单提交，纸盘订单号：无）\n\n**T-2 复核要点**：\n- 意大利语 source ladder 已完成（Gazzetta 官方名单 / Sky Sport Italia / Virgilio Sport + 英文数据源交叉），5 条独立证据\n- 那不勒斯危机深重：三连败 + 7 人伤缺（官方名单确认 Anguissa 赛前新增出局，Meret、McTominay、Buongiorno 等）\n- 博洛尼亚同样残阵：Orsolini、El Azzouzi、Dovbyk 缺阵，主帅 Tedesco 禁赛，客场 3 轮 1 分\n- 研究判定 home > draw > away（medium 置信，与市场温和热门一致，51% 模型概率），但双向伤停+主队状态低迷使风险回报不足，策略门判定 no_trade\n- missing-signals 登记表已读：无同联赛命中项；轮换/伤停/首发类 T-2 必查项已全部用最新证据刷新，无未覆盖缺口\n\nsession 以终态 no_trade 结束，本次不再认领下一个候选。"
+  },
+  {
+   "id": "1547291100375416927",
+   "timestamp": "2026-09-09T17:02:25.608Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-10 01:00（北京时间）\n\n**认领候选**：m005 — SSC Napoli vs Arsenal FC（UCL，开球 09-10 03:00 北京时间）\n\n**T-2 复核要点**：\n- 那不勒斯中场严重减员：McTominay 心律手术缺阵、Anguissa 内收肌伤缺阵、Neres 出战成疑（Al Jazeera/AP + Sky Sport Italia）\n- 阿森纳缺 Saliba（背伤长期）与 Mosquera（未随队），Konsa 将继续客串中卫；Timber 接近复出可能替补（Evening Standard / SI / Football365 多源交叉）\n- 近况：那不勒斯上轮客负国米 2-3，阿森纳德比胜切尔西（Adnkronos）\n- 那不勒斯天气晴朗 ~27-30°C、无降水，无实质影响\n- missing-signals 登记表无 UCL 同场景命中；轮换/首发类信号已按 T-2 契约刷新\n\n**最终决策**：approve_trade — away（阿森纳胜）方向，BUY @ 0.63，规模 11.86 份，最大损失 $7.61（bounded-loss conservative 策略，与市场 0.62/0.63 报价一致，中等置信度）\n\n**执行结果**：❌ 未下单 — `daily-auto-execute` 返回 **halted**：\"automatic trading is halted by an open diagnostic\"。快照过期前未成交，无订单号。按 session_action=stop 规则，本次 session 结束，不再继续认领。\n\n**需要人工处理**：存在一个未关闭的 diagnostic（诊断开关）挡住了自动交易通道，请检查 `trader.py` 的 diagnostic/halt 状态后决定是否补跑该候选或放开开关。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1551153064336035928",
+   "timestamp": "2026-09-20T08:48:29.568Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-20 16:55（北京时间）\n\n**认领候选**：m001 — ACF Fiorentina vs SSC Napoli（Serie A 第5轮，18:30 开球，Franchi 球场）\n\n**最终决策**：approve_trade → 自动执行 ✅（纸盘）\n- 策略：football_1x2_bounded_loss conservative（v1.1.1）\n- 方向：BUY **away（那不勒斯）** @ 限价 0.44，数量 8.42 份\n- 最大损失 3.81 USDC（风险预算 20% 封顶），命中利润约 4.61\n- 纸盘订单号：`paper-daily-20260920T000421Z-m001-t2-69c7cfc59e97-1_1_1-conservative-1789894089`（remote_status: PAPER）\n- policy 全部 gates 通过（eligible，daily_used 0，无 blockers）\n\n**T-2 复核要点**（临场刷新，不沿用 T-24 旧结论）：\n- 🔴 那不勒斯伤停 7-8 人：Meret / Buongiorno / Marianucci / McTominay / Giovane / Alisson Santos 缺阵，Spinazzola 轻度挛缩出局，Anguissa 内收肌问题仅列替补悬念（Napoli Magazine 9/19 16:00 + sosfanta/sportivo24 交叉一致）\n- ⚔️ H2H 压倒性客队：近 4 次交锋全胜且场场 2+ 球；佛罗伦萨近 17 个主场对那不勒斯仅 1胜（2018）；Allegri 近 12 场对紫百合 9胜2平1负（Sports Mole）\n- 📈 主队换帅反弹：Vanoli 两连胜 7 球、Pellegrino 三连斩——但联赛主场两连败，反弹成色存疑\n- 🌤️ 天气无实质影响：晴到多云 27-29°C，阵风 ≤24km/h，无降水\n- 市场对齐：客胜隐含 ~45% vs 主胜 ~32%，排序 away > home > draw，置信度 medium（官方首发未公布，伤停名单以开赛前为准）"
+  }
+ ],
+ "status": "hit"
+}

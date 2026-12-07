@@ -1,0 +1,12 @@
+{
+ "market_id": "4111390",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.11,
+  "draw": 0.21,
+  "away": 0.68
+ },
+ "confidence": "high",
+ "evidence": "Reasoning: - Elo gap of ~248 points with home advantage already embedded translates to a clear favorite: Real Madrid's expected result share is roughly 80%. - Table: Elche sit 19th (0W in 5, GD -7), Real Madrid 2nd (4W, GD +10) — a massive gulf. - Form: Elche are winless in 5 this season, conceding heavily (0-5 vs Barcelona, 2-3 twice) despite some shot volume. Madrid have scored 14 and conceded j…",
+ "veto_reasons": []
+}

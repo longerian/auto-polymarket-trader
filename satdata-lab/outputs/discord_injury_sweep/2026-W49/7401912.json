@@ -1,0 +1,25 @@
+{
+ "market_id": "7401912",
+ "match": null,
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:bb9192a8-04f4-4d67-b010-a67116a72f88:message-tool:c4jFzZ_yqtxecCtGOMETo_iF:call_252415deb6414dd5875b9ede:0",
+   "timestamp": "2026-12-05T18:03:21.938Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 02:00（北京时间）\n\n**认领候选**：m024 / market 7401912（workflow wf-20261204T000052Z-a04cf678c6d1，run t2-6813759e809b22c71f5f4e72）\n\n**结果**：🛑 阻塞（claim ownership lost），未下单\n\n- 认领成功后 daily-run 返回 `required_action=research_t24`（该候选 T-24 研究缺失，被有界 base batch 延迟）\n- 已按契约启动唯一认可的补研究命令（k3-dispatch --candidate-key m024，后台运行中，进程 3053125 存活；spawn-bridge drain 多轮检查均为 0 pending，无 BRIDGE-DRAIN-FAILED）\n- 补研究完成后重跑同 token daily-run 时，系统返回 `session_action=stop / claim_ownership_lost`：租约过期或被更新的 dispatcher tick 抢占，本 claim 不再有效。按契约立即结束本 session，不再调用 t2-dispatch\n\n**下一步**：k3 补研究进程仍在后台运行；m024 留待下一个固定 tick 认领恢复（契约规定 next tick owns the recovery）。无 missed 记录。"
+  },
+  {
+   "id": "outbound-delivery:c09b3492-264f-4baa-8be1-e691c76c7735:message-tool:5bmUEr_2IPMbt1hUyphLg2JW:call_9682ee7e2e8a4b1389d52ff0:0",
+   "timestamp": "2026-12-05T19:28:56.578Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 03:15（北京时间）\n\n- **认领候选**：m024（市场 7401912，Brentford FC vs. Manchester City FC，EPL，开赛 2026-12-06 04:00 北京时间），run_id `t2-6813759e809b22c71f5f4e72`\n- **过程**：T-24 研究缺失（Issue #54 R3 追补分支）→ 通过 k3-dispatch 单候选生产者补产（spawn-bridge 确定性 drain，7 个 pending spawn 全部 ok=true，含 m024），research/m024.json 已原子 promote\n- **最终结果**：**budget_deferred（非终态，未下任何订单）**——finalize_t24 完成、进入 research_t2 阶梯前 tick 预算耗尽，该 occurrence 已被 durably requeue，claim lease 已释放；输出明确指示：不要 rerun 任何命令，下一个 15 分钟 dispatcher tick 会重新认领并从 T-2 研究检查点续跑\n- **T-2 复核要点**：尚待下一 tick 执行（本次止步于 T-24 追补完成）；届时须先读 missing-signals.md 并刷新轮换/伤停/首发类信号\n- **纸盘订单号**：无（无远程写入，remote_writes_allowed=false）\n\n⚠️ 需注意：本次 tick 起始即有容量压力告警（utilization 1.0，t2_capacity_pressure，cohort 17:45 有 2 running / 2 due），同 workflow 多个候选的 T-24 补产也在排队，后续 tick 会继续消化。"
+  },
+  {
+   "id": "outbound-delivery:cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1796499903927:discord:main:channel%3A1535132427918385212::0",
+   "timestamp": "2026-12-05T19:48:16.355Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 03:45（北京时间）\n\n- **认领候选**：m024 — Brentford FC vs Manchester City FC（EPL，开球 12-06 04:00 北京时间，市场 7401912）\n- **T-2 复核要点**（已完成 source ladder 刷新并写入 research-t2/m024.json）：\n  - 排名 away > draw > home，置信度 medium；曼城第2（26分）客战第6布伦特福德（21分）\n  - 曼城官宣首发接近全主力（Haaland 领衔，Anderson 伤愈通过、Semenyo 复出首发）；布伦特福德缺 Collins/Henry/Hickey/Furo/Dasilva/Wilson，仅 Igor Thiago 解禁复出\n  - H2H：英超时代曼城 8胜2平1负占优；布伦特福德本季平局密集（13轮6平）+ 主场强势，故 draw 排 home 之前\n  - 天气（伦敦，雾+微风）无实质影响；missing-signals 登记表 EPL 同场景必查项（伤停名单/近况淹没/欧战负荷/换帅近况）均已重新检索覆盖\n- **最终决策**：**budget_deferred — 未到达终态**。运行预算触顶，occurrence 已持久化 requeue、租约释放，research checkpoint 已保存；下一 15 分钟 dispatcher tick 会重新认领并从 checkpoint 恢复\n- **纸盘订单号**：无（未进入 approve_trade，无任何远程写入）"
+  }
+ ]
+}

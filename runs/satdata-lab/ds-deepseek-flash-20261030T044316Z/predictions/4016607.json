@@ -1,0 +1,27 @@
+{
+ "market_id": "4016607",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.72,
+  "draw": 0.19,
+  "away": 0.09
+ },
+ "confidence": "medium",
+ "evidence": "Lille holds a large Elo advantage (+243.6 including home edge), is unbeaten in the early season, and faces a Troyes side that has conceded heavily. Troyes\u2019 form is mixed and their most recent 2-6 loss highlights defensive risk. The old head-to-head offers limited signal. This points to a clear home-win probability, with draw next and a modest away chance.\n\n{\"home\": 0.72, \"draw\": 0.19, \"away\": 0.09}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1571,
+  "completion_tokens": 1156,
+  "total_tokens": 2727,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1050
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1571
+ },
+ "elapsed_s": 8.4
+}

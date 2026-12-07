@@ -1,0 +1,21 @@
+{
+ "market_id": "3965726",
+ "match": "1. FC Union Berlin vs FC Schalke 04",
+ "kickoff": "2026-09-11T18:30:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1547399953960280094",
+   "timestamp": "2026-09-10T00:14:58.325Z",
+   "pit_class": "t24",
+   "content": "# 🔍 每日扫描报告 | 2026-09-10 08:00（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- health ✅（degraded：8 条活跃 diagnostics + 1 条 failed workflow 历史告警，非本次阻塞）\n- DB 备份 ✅（trader-20260910T000329Z.db，53MB，pruned 1）\n- 调优规则/教训/missing-signals/熔断检查 ✅（无熔断中联赛；无新增 missing signal 必查命中）\n- 扫描（daily-run）✅ workflow `wf-20260910T000336Z-e308e999dd8f`\n- T-24 研究 ✅ K3 delegation: research 4/4 valid, 0 pending（k3-on；m003 因 K3 quota 回落 GLM-5.2，验证仍 completed_valid）\n- 结算 sync/settle/reconcile ✅\n- T-2 调度 ✅ 已内化 SQLite（本 session 未创建任何 cron/one-shot）\n- 决策日志 + 记忆备份 ✅（backup 已推送 github）\n\n### 📋 READY 比赛（北京时间，开球 9/12 凌晨）\n- **m002 法甲 | 雷恩 Stade Rennais vs 马赛 Marseille**（09-12 02:45）→ RECOMMEND 主胜 0.46，confidence medium\n- **m004 西甲 | 塞维利亚 Sevilla vs 瓦伦西亚 Valencia**（09-12 03:00）→ RECOMMEND 主胜 0.46，confidence medium\n- **m001 德甲 | 柏林联合 Union Berlin vs 沙尔克04 Schalke 04**（09-12 02:30）→ RECOMMEND 主胜 0.43，confidence low（沙尔克刚 0-0 逼平拜仁 + 伤停名单双长，contrary_case 较重）"
+  },
+  {
+   "id": "1545762901304934430",
+   "timestamp": "2026-09-05T11:49:54.557Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 19:55（北京时间）\n\n**认领候选**：m002 — Bayer 04 Leverkusen vs 1. FC Union Berlin（德甲第2轮，开球 21:30，market 3791970）\n\n**最终决策**：`no_trade`（终态，session 结束；无纸盘订单）\n\n**T-2 复核要点**：\n- 伤停刷新：Union 客场缺阵/存疑多达 6-7 人（Skov、Ilić、Friedrich、N'Soki、Burke、Markgraf 出，Rønnow 大腿存疑且两源冲突）；药厂仅 Terrier/Culbreath/Eichhorn/Ben Seghir 缺阵，主力框架齐整，Diaby 可出战\n- 状态面：药厂首轮客场 2-3 负升班马 Elversberg（防线丢3球，0分垫行）；Union 3-3 平法兰克福且上次交手 1-0 赢过药厂——反面证据真实存在\n- missing-signals 登记表无德甲场景命中；轮换/伤停/首发信号已按 T-2 契约重新检索刷新\n- 研究结论 home > draw > away、medium confidence、与市场（home ~0.70）一致，但药厂自身防线波动 + Union 进攻产出使置信度不足以过高，判定流程最终落 no_trade\n\n**说明**：session_action=stop（terminal_no_trade），按契约本轮不再继续认领。"
+  }
+ ],
+ "t2_messages": [],
+ "status": "hit"
+}

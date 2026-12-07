@@ -1,0 +1,46 @@
+{
+ "market_id": "5062293",
+ "match": "Stade Rennais FC 1901 vs AJ Auxerre",
+ "kickoff": "2026-10-11T15:15:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1558159030084436122",
+   "timestamp": "2026-10-09T16:47:41.967Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-10 00:45（北京时间）\n\n**认领候选**：m002 — Lens vs Lyon（Ligue 1 J6，开赛 10-10 02:45 北京时间，market 4970383）\n\n**最终决策**：🚫 终态 no_trade（研究复核后未通过交易门槛，无订单）\n\n**T-2 复核要点**：\n- 排序 away > home > draw，medium confidence（市场 home/away 均价 0.36/0.37，一致）\n- Lyon 5 轮不败居第 2、场均失球联赛最少（0.4）；但 10 球中 4 球来自对 Rennes 一场，输出集中\n- 反向支撑：Lens 近 10 次 H2H 对 Lyon 5胜3平2负（含 5 月 0-4 客胜）、Bollaert 主场 + 换帅反弹动机（Cahuzac 主场首秀）\n- T-2 临场刷新：Lyon 官方 21 人名单确认 Niakhaté/Tagliafico/OUédraogo 缺阵；Lens 缺 Sima（赛季长期）与 Nawrocki，Todibo/Haidara 带伤疑\n- ⚠️ missing-signals 登记表命中 Ligue 1 换帅动机场景 → 置信度封顶 medium\n- 结论：双向证据对冲、无明显错价，no_trade 合理\n\n**纸盘订单**：无（终态 no_trade，未触发 auto-execute）"
+  },
+  {
+   "id": "1549835311272562810",
+   "timestamp": "2026-09-16T17:32:12.755Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-17 01:31（北京时间）\n\n**认领候选**：m010 — SK Sturm Graz vs Stade Rennais FC 1901（UEL，开球 09-17 03:00 北京时间，市场 4192775）\n\n**最终决策**：✅ approve_trade → PAPER 订单\n- 策略：BUY away（Rennes 胜）@ 0.54 × 6.89 shares，bounded-loss conservative\n- 最大损失 $3.81（风险预算 0.20×参考资本），命中盈利约 $3.08\n- **纸盘订单号**：`paper-daily-20260915T000150Z-m010-t2-f111f8fdf4f5-1_1_1-conservative-1789579909`（remote_status: PAPER，全部 policy gates 通过）\n\n**T-2 复核要点**（missing-signals 必查项已刷新）：\n- 🔄 **UEL 轮换必查项命中并已覆盖**：L'Équipe（经 OneFootball，9/16 当日）报道 Haise 将为周六客战里昂轮换，预计首发含 Reynolds/Szymanski/Mayenda/al-Tamari；Frankowski 内收肌存疑 → 压低置信度至 medium\n- Sturm 缺阵更多（Grgic ACL、Soglo 腿筋、Jatta 肩伤存疑 + 3 人无报名），且休息仅 3 天 vs Rennes 5 天\n- 统计模型 Rennes 42.4% 低于市场隐含 ~53%，客胜无价值边际 → 倾向 letting market price，但 bounded-loss 策略自身 gates 全部通过\n- 天气：格拉茨晴夜 ~16-21°C 微风，无实质影响\n- 无 veto、无 blocker；session_action=stop（terminal_completed），本次 tick 结束"
+  },
+  {
+   "id": "1548319220033523713",
+   "timestamp": "2026-09-12T13:07:48.436Z",
+   "pit_class": "t24",
+   "content": "# 📊 每日复盘 2026-09-12（📝纸盘模式）\n\n### ✅ 执行状态汇总\n- ✅ Step 0–7 全部完成（锚点/上下文/纸盘 dry-run/归因/Hindsight/统计/调优评估/Evolution/容量监控/日报一次成型写入 + 首次备份 commit `a4d3af8`）\n- ✅ Step 9 策略调优落盘：AUTO_TUNING_RULES.md 已整文件重写（**全部再触发项按一调一停维持，无参数变更**）\n- ⚠️ Step 9a 二次同步：本地 commit `d35b983` 已完成（fuse 读仓库本地副本 memory/patterns/ 即时生效，熔断表本次无变更），但 **git push 被拒**（non-fast-forward：远程 master 领先，且本地当前在 `agent/i126-t24-name-resolution` 分支）。产物已全部落盘无丢失；次日 run 需先 reconcile 远程 master 再推送\n\n### 今日结算\n- 纸盘：19 笔订单等待 resolve（0 笔 ready），无结算\n- 研究维度 resolve 3 场（北京 9/12 凌晨）：Rennes 主胜 ✅、Sevilla 主胜 ✅（T2）、**Union Berlin 1-3 Schalke ❌**（T24 home 0.43/low）\n\n### 归因分析（Union Berlin 1-3 Schalke）\n- Gosens 反戈 + Aouchiche 46'，沙尔克取 2023 年 5 月以来首场德甲胜利，延续 0-0 拜仁防守势头（Sky Sport DE + ESPN 401884793 + FOX 交叉印证）\n- T24 research（cutoff 9/10）已写入 Union 防线脆弱/长伤病 + Schalke 精英防守验证，confidence 已 low → **execution_of_known_risk**\n\n### 🔍 Hindsight Gap\n- 新错误市场 1 场归因完成（execution_of_known_risk），missing-signals 无新增（累计 28 场 0 场 research_gap），**pending=0**"
+  },
+  {
+   "id": "1541145550559125692",
+   "timestamp": "2026-08-23T18:02:12.353Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 02:00（北京时间）\n\n**认领候选**：m010 — Paris Saint-Germain vs Stade Rennais（Ligue 1 揭幕战，开赛 08-24 02:45 北京时间，market 3474300）\n\n**最终决策**：approve_trade → auto-execute ✅ eligible\n\n**T-2 复核要点**：\n- **PSG**：仅 Nuno Mendes 停赛（超级杯红牌），L'Équipe 预测全主力首发（Safonov; Digne, Pacho, Marquinhos, Hakimi; Neves, Vitinha, Zaïre-Emery; Kvaratskhelia, Dembélé, Doué）；Barcola/Mbaye 转会谈判中缺席但非首发核心\n- **Rennes**：防线伤停严重 — 两中卫 Ait Boudlal/Jacquet 伤缺、Kamara 踝伤、Camara 停赛、门将 Lemaitre 伤缺；Frankowski/Cissé 存疑\n- **反面情形**：2026-02 上次交锋 Rennes 3-1 胜 PSG；PSG 揭幕战有慢热史 → 定为 medium confidence（官方首发开赛前 1h 才公布）\n- 排名 home > draw > away，与市场一致（home ask 0.66，ESPN 参考 -230 同向）\n\n**纸盘订单**：`paper-daily-20260823T000409Z-m010-t2-fa5e7c4c8d4e-1_1_1-conservative-1787508098`\nBUY home YES 11.37 份 @ 0.66（max loss $7.63，20% 风险预算，conservative 模式，status PAPER）\n\n注：场地信息存在源间冲突（psg.fr 官方页显示 Roazhon Park 为 Rennes 主场），不影响 home=PSG 胜结算语义，已记入 limitations。"
+  },
+  {
+   "id": "1541127916317052931",
+   "timestamp": "2026-08-23T16:52:08.022Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-24 00:55（北京时间）\n\n**认领候选**：m021 — PSG vs Stade Rennais（Ligue 1，开赛 08-24 02:45 北京时间，market 3474300）\n\n**本次进展**：\n- 完成 T-2 source ladder 研究，已写入 `research/m021.json`（PSG 官网 + The Athletic 伤停表 + Ouest-France/BeFoot 法语本地源 + GFFN 引 L'Équipe + RotoWire 赔率/天气）\n- 研究结论：ranking home > draw > away，**medium confidence**，与市场一致\n- 系统接收后返回 `wait_t2` / `session_action=stop`（terminal_completed）：本轮 session 到此为止，决策尚未出终态\n\n**T-2 复核要点**：\n- 场地反转确认：比赛在 Roazhon Park（LFP 因巴黎草坪高温损坏改址，PSG 官网确认），PSG 名义主场实际客场作战\n- PSG：Nuno Mendes 停赛，Barcola/Mbaye 转会存疑可能缺席；Neves 伤愈回归；阵容整体健康\n- Rennes 危机加深：主帅 Beye 被解雇（临时教练执教）、Ait Boudlal/Jacquet/Kamara 伤缺、Mahdi Camara 停赛、近期热身赛连败（布伦特福德×2、桑德兰）\n- 轮换/首发信号已刷新（missing-signals 登记表无 Ligue 1 命中项，无需注入必查）\n- 官方首发名单未公布（开赛前 1 小时发布），故维持 medium 而非 high\n\n**纸盘订单**：无（未到 approve_trade 阶段，下个 tick 窗口开启后继续）"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1558525025987067927",
+   "timestamp": "2026-10-10T17:02:02.190Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-11 01:00（北京时间）\n\n**认领候选**：m019 — PSG vs Le Mans FC（Ligue 1 第6轮，Parc des Princes，开球 02:45 北京时间）\n**最终决策**：approve_trade → 纸盘已执行 ✅\n\n**T-2 复核要点**（missing-signals 必查项已刷新）：\n- 勒芒头号攻击手 **Bourabaa 缺阵**（3球2助攻，脚踝重伤数周）+ 主力右卫 **Sidibé 停赛**，攻防双损\n- PSG 为下周二欧冠客战曼城**轮休 Dembélé/Mendes**，但预计阵容仍显著强于升班马；轮换场景按 Benfica 案例契约核查——PSG 联赛仅第6、落后5分，无松懈动机，不构成同款风险\n- 刷新无队内病毒、无换帅/发布会异常动机信号（Ligue 1 Nice 案、Depor 案均未命中）\n- 反面证据已计入：PSG 本季主场联赛已负 Monaco，勒芒近3轮不败且客胜 Rennes → 置信 medium（非 high）\n\n**纸盘订单**：`paper-daily-20261009T000502Z-m019-t2-ea18e6eb504c-1_1_1-conservative-1791651707`\n- BUY home（PSG 胜）@ 0.87 × 8.69 股，最大损失 7.61 USDC（风险预算 20% 档），policy eligible\n- 候选终态 terminal_completed，session 结束，无 missed"
+  }
+ ],
+ "status": "hit"
+}

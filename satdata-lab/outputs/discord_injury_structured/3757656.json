@@ -1,0 +1,77 @@
+{
+ "market_id": "3757656",
+ "match": "Real Sociedad de Fútbol vs RC Celta de Vigo",
+ "kickoff": "2026-09-03T19:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Real Sociedad de Fútbol",
+   "player": "Odriozola",
+   "type": "injury",
+   "detail": "ACL 伤缺",
+   "quote": "- 主队：Odriozola（ACL）、Marín 伤缺为存量；Remiro 肩伤评估可出战；主帅 Matarazzo 停赛看台指挥；新援 Sarr/Fort 可用",
+   "message_id": "1545116827452182568",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Sociedad de Fútbol",
+   "player": "Marín",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 主队：Odriozola（ACL）、Marín 伤缺为存量；Remiro 肩伤评估可出战；主帅 Matarazzo 停赛看台指挥；新援 Sarr/Fort 可用",
+   "message_id": "1545116827452182568",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Real Sociedad de Fútbol",
+   "player": "Remiro",
+   "type": "doubt",
+   "detail": "肩伤评估可出战",
+   "quote": "- 主队：Odriozola（ACL）、Marín 伤缺为存量；Remiro 肩伤评估可出战；主帅 Matarazzo 停赛看台指挥；新援 Sarr/Fort 可用",
+   "message_id": "1545116827452182568",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "RC Celta de Vigo",
+   "player": "Borja Iglesias",
+   "type": "injury",
+   "detail": "缺席大名单",
+   "quote": "- 客队伤停更重：Borja Iglesias、Febas 缺席大名单，Bajčetić 不可用；塞尔塔开局 1 分、两连败",
+   "message_id": "1545116827452182568",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "RC Celta de Vigo",
+   "player": "Febas",
+   "type": "injury",
+   "detail": "缺席大名单",
+   "quote": "- 客队伤停更重：Borja Iglesias、Febas 缺席大名单，Bajčetić 不可用；塞尔塔开局 1 分、两连败",
+   "message_id": "1545116827452182568",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "RC Celta de Vigo",
+   "player": "Bajčetić",
+   "type": "injury",
+   "detail": "不可用",
+   "quote": "- 客队伤停更重：Borja Iglesias、Febas 缺席大名单，Bajčetić 不可用；塞尔塔开局 1 分、两连败",
+   "message_id": "1545116827452182568",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 3,
+  "home_doubt": 1,
+  "away_doubt": 0
+ },
+ "status": "extracted",
+ "team_level_notes": [
+  "主帅 Matarazzo 停赛看台指挥（非球员）"
+ ]
+}

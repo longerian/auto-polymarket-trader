@@ -1,0 +1,28 @@
+{
+ "market_id": "3796631",
+ "match": "Villarreal CF vs RC Deportivo A Coruña",
+ "kickoff": "2026-09-05T19:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543660279299317882",
+   "timestamp": "2026-08-30T16:34:50.406Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 00:37（北京时间）\n\n**认领候选**：m006 — RC Deportivo A Coruña vs Valencia CF（西甲，开球 08-31 01:30 北京时间）\n**最终决策**：NO_TRADE（终态，session_action=stop / terminal_completed）\n**纸盘订单**：无\n\n**T-2 复核要点**\n- 伤停刷新（T-1/T-2）：Valencia 官方医疗报告确认 Guido Rodríguez 右股四头肌伤缺阵；Corberán 赛前发布会缺席名单达 6 人（López、Canós、Copete、De Haas、Guido、Maffeo），Diakhaby/Rioja 状态存疑\n- Deportivo 一周全员正常训练，无伤病停赛（仅新援 Adama Traoré 暂缓入选）\n- 近期状态：Depor 两连平；Valencia 两轮零进球（0W-1D-1L）\n- 天气/旅途：Riazor 场地天气良好，无实质影响\n- 必查项刷新：missing-signals 登记表无西甲同场景命中条目（已核）\n- 排序 home > draw > away，market 一致（aligned），置信 medium\n\n**NO_TRADE 原因**：conservative 模式市场领导性门槛未通过 — top=0.3668，gap=0.0503（主胜 36/37¢ vs 平局/客胜 31/32¢，接近三方掷硬币，差距不足）\n\n**备注**：本候选 T-2 研究文件此前被写入错误目录（research-t2/，scoped 契约要求 research/），已按原内容落位到正确路径并推进 finalize；研究内容未改动。本次 tick 到此结束。"
+  },
+  {
+   "id": "1543659483946033212",
+   "timestamp": "2026-08-30T16:31:40.779Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-31 00:30（北京时间）\n\n**认领候选**：m006 — RC Deportivo A Coruña vs Valencia CF（LaLiga j3，开球 08-31 01:30 北京时间，run_id `t2-e09a6f0f7b826f5f2a95b314`）\n\n**执行过程**：\n- 首跑 daily-run → `required_action = research_t2`，完成西班牙语 source ladder 并写入 `research-t2/m006.json`（ranking: home > draw > away，medium confidence，与市场 36/31/31 对齐）\n- 复跑同一命令 → 引擎返回 `session_action = stop`（`session_reason = budget_deferred`，stage 仍为 awaiting_t2_window），按契约立即终止本 session，不再调用 t2-dispatch\n\n**T-2 复核要点（相对 T-24 的增量）**：\n- ✅ Valencia 官方医疗报告（8/29）：Guido Rodríguez 右股四头肌肌肉伤，确认缺席 Riazor 之行\n- ✅ 瓦伦伤停名单扩大至 6 人确定缺阵（López/Canós/Copete/De Haas/Guido/Maffeo）+ Diakhaby、Rioja 带伤存疑，Foulquier 伤愈不久\n- ✅ Deportivo 全周训练正常，无伤病无停赛（新援 Adama Traoré 有意不进名单）\n- ✅ 天气/旅途：Riazor 当晚晴好 ~17-23°C，无实质影响\n- ✅ missing-signals 登记表已读：无 LaLiga 场景命中条目，无 high-confidence 障碍\n\n**最终决策**：未到达终态——研究文件已落盘，但引擎以 `budget_deferred` 推迟阶梯推进（非交易性拒绝）。无 approve_trade，无纸盘订单。候选留在队列中，由下一个 tick/occurrence 继续（研究文件是 durable checkpoint，不会重做）。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545845279612342313",
+   "timestamp": "2026-09-05T17:17:15.076Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-06 01:28（北京时间）\n\n**认领候选**：m021 — Villarreal CF vs RC Deportivo A Coruña（LaLiga J4，开球 09-06 03:00 北京时间，market 3796631，run_id `t2-5d2a06a0232c934ebe339c01`）\n\n**T-2 复核要点**（已刷新必查项）：\n- Villarreal 主力中卫 **Foyth 确认伤缺**（周五最后练仍未合练，FútbolFantasy/AS 本地源确认），Pau Navarro 预计顶替；Moleiro/Freeman 首发仍有悬念\n- Deportivo 缺 Altimira（红牌停赛）、Noé、Adama Traoré；新援 Casadó/Giménez 预计替补待命\n- 状态逆风：Villarreal 联赛 3 战不胜（第15），Deportivo 不败+ Aubameyang 连场进球；但 H2H 近 4 次主队不败\n- 排序 home > draw > away（medium），与市场（home 0.66/0.67）一致；欧冠临近的轮换风险记为观察项\n- 天气源（wttr.in）多次超时，记入 limitations（非重大）\n\n**最终决策**：❌ 未到达 approve_trade / no_trade 终态——研究 JSON 已写入，preflight 阶段遭遇 **PolyApiException（SSL UNEXPECTED_EOF，Polymarket API 请求失败）**，状态 blocked（session_reason: terminal_failed）\n\n**纸盘订单**：无（未执行 daily-auto-execute，无任何远程写）\n\n⚠️ 该候选研究已完成但 preflight 被网络/SSL 错误打断，租约过期后由下一次 tick 自动重试；如反复出现 SSL 失败，建议人工检查网络出口或 Polymarket API 连通性。本次 session 已按契约终止，不再继续认领。"
+  }
+ ],
+ "status": "hit"
+}

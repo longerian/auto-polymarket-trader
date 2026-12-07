@@ -1,0 +1,12 @@
+{
+ "market_id": "4319490",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.36,
+  "draw": 0.29,
+  "away": 0.35
+ },
+ "confidence": "low",
+ "evidence": "Elo -65 客优；Elversberg 开季2胜火力好（8球）但丢7球；Schalke 刚0-0逼平 Bayern 韧性强；无 H2H。均势偏客。",
+ "veto_reasons": []
+}

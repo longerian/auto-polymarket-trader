@@ -1,0 +1,88 @@
+{
+ "market_id": "6171196",
+ "match": "Leeds United vs Tottenham",
+ "kickoff": "2026-11-07T12:30:00.000Z",
+ "records": [
+  {
+   "team_name": "Leeds",
+   "player": "Okafor",
+   "type": "injury",
+   "detail": "major doubt 赛前伤疑",
+   "quote": "Leeds 赛前双重打击（Okafor 内收肌、Stach 脚伤 major doubts",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Leeds",
+   "player": "Stach",
+   "type": "injury",
+   "detail": "脚伤 major doubt",
+   "quote": "Okafor 内收肌、Stach 脚伤 major doubts",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Leeds",
+   "player": "Calvert-Lewin",
+   "type": "return",
+   "detail": "脚伤反复后通过体检首发",
+   "quote": "Calvert-Lewin 脚伤反复后通过体检首发",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Leeds",
+   "player": "Rodon",
+   "type": "return",
+   "detail": "久伤初愈",
+   "quote": "Rodon 久伤初愈",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Tottenham",
+   "player": "Simons",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Spurs 缺 Simons/Odobert/Mudryk/Bergvall/Savio 五人",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Tottenham",
+   "player": "Odobert",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Spurs 缺 Simons/Odobert/Mudryk/Bergvall/Savio 五人",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Tottenham",
+   "player": "Mudryk",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Spurs 缺 Simons/Odobert/Mudryk/Bergvall/Savio 五人",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Tottenham",
+   "player": "Bergvall",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Spurs 缺 Simons/Odobert/Mudryk/Bergvall/Savio 五人",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  },
+  {
+   "team_name": "Tottenham",
+   "player": "Savio",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "Spurs 缺 Simons/Odobert/Mudryk/Bergvall/Savio 五人",
+   "message_id": "cron-direct-delivery:v1:cron:dd22795c-cb96-448f-8859-56cf3dc2e6cd:1794049200899:discord:main:channel%3A1535132427918385212:",
+   "pit_class": "t2"
+  }
+ ]
+}

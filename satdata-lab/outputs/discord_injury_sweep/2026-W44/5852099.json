@@ -1,0 +1,24 @@
+{
+ "market_id": "5852099",
+ "match": null,
+ "messages": [
+  {
+   "id": "ecaf2b00-a94d-44df-a5ca-0ae723283416",
+   "timestamp": "2026-10-31T12:49:23.603Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 20:45（北京时间）\n\n- **认领候选**：m008（market 5852099，workflow wf-20261030T120038Z-14c15a0e2118，kickoff 22:30 北京时间）\n- **最终决策**：未到达交易决策 —— T-24 研究缺失（research_t24），进入 Issue #54 R3 追补分支\n- **过程**：\n  - k3-dispatch 唔 m008 T-24 producer 已启动（background + spawn-bridge 文件队列模式）\n  - bridge drain 轮询约 5 分钟，本会话均无 pending 委派可派\n  - producer 退出：T-24 研究委派（task 20261030T120038Z-t24-m008，模型 kimi/kimi-for-coding）返回 **failed_provider**，无 fallback 命中\n  - 重跑 daily-run 复核：输出 session_action=stop，session_reason=**budget_deferred** —— 该 occurrence 已被持久化重新排队，本次 claim 租约已释放，下一 15 分钟 tick 会重新认领并从研究检查点续跑\n- **结论**：按续停规则（stop → 立即结束 session，不再调 t2-dispatch）。候选保持 pending，无纸盘订单，无远程写。若后续 tick 反复 failed_provider，需人工检查 kimi 提供方可用性。"
+  },
+  {
+   "id": "fc4a0758-9555-4545-866b-485580fcf36e",
+   "timestamp": "2026-10-31T13:28:19.619Z",
+   "pit_class": "t2",
+   "content": "第三次 k3-dispatch（dispatch_id 7be264cf）在消费 bridge response 后以 `ValidationError: request rejected` 崩溃（exit 2），专员写入的 staging 产物 `research/.staging/m008.json` 也随之消失，ledger 停留在非终态 `spawned`。继续重试只会重复消耗，且本 tick 预算（900s）已远超。按契约 fail-closed：候选保持 pending 留待下一个 tick，报告 blocker 并结束 session。\n\n# ⏱️ T-2 Dispatcher | 2026-10-31 21:15（北京时间）\n\n**认领候选**：m008 — Werder Bremen vs TSG 1899 Hoffenheim（德甲，market 5852099，kickoff 22:30，claim_count=2，run_id t2-e84abad49799eaed18c0b39d）\n\n**最终决策**：blocker（未到交易决策；T-24 追补失败，fail-closed）\n\n**过程**：\n- t2-dispatch 认领成功 → daily-run 返回 `research_t24`（T-24 研究缺失，走 #121 sanctioned producer）\n- 三次 k3-dispatch 尝试，spawn-bridge drain 全程正常履职（本 session 派发 polymarket-specialist 两次，均完成研究并报告 home 0.42 / draw 0.27 / away 0.31、confidence low）\n- 第 1 次：bridge response 模型身份与 spawn 回执不一致 → `reconciled_identity_untrusted` 隔离\n- 第 2 次：专员只回报未实际写 staging 文件 → `staging_artifact_missing`\n- 第 3 次：专员已成功写入并通过 cat 验证 `research/.staging/m008.json`（schema v2 全字段合规），但 dispatcher 消费 response 后抛 `ValidationError: request rejected`（exit 2），staging 产物随之丢失，ledger 行停在非终态 `spawned`，未 promote 到 `research/m008.json`，T-2 阶梯未能开始\n\n**T-2 复核要点**：未进行（T-24 digest 未 finalize）\n**纸盘订单**：无\n\n**⚠️ Blocker 诊断（需人工补查）**：\n- k3-dispatch bridge 消费路径存在确定性 bug：dispatcher 在校验/记录第三次 response（kimi 回执 + zai/glm-5.3 fallback）时抛 ValidationError 崩溃，且吞掉了已验证存在的 staging 产物。同晚 m005/m007 等候选也多次出现同类 `reconciled_identity_untrusted` / staging 丢失，疑似 spawn-bridge（#487/#488）在模型 fallback 场景下的身份对账缺陷\n- 候选 m008 保持 pending，下一 tick 会重试；kickoff 22:30 前仅剩 ~6 个 tick，若 bug 不修复该候选大概率 fail-closed missed\n- 未做任何远程写；未触碰 cron；无 missed 行\n\n建议人工检查 `trader/delegation.py` 中 bridge response → ledger 终态行的 pydantic 校验路径（fallback_used=true 分支）。"
+  },
+  {
+   "id": "50a03b77-01e4-415d-a536-64d2bb79866c",
+   "timestamp": "2026-10-31T14:20:56.193Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-31 22:15（北京时间）\n\n**认领候选**：m008 — SV Werder Bremen vs. TSG 1899 Hoffenheim（德甲，market 5852099，kickoff 22:30 北京时间，claim_count=3）\n\n**最终决策**：⛔ **blocker — T-24 追补生产者身份校验失败，候选回 pending，未交易（no order）**\n\n## 处理过程\n1. `t2-dispatch` 认领成功，`daily-run` 输出 `required_action = research_t24`（T-24 研究缺失）\n2. 按 #121 sanctioned producer 路径后台启动 `k3-dispatch`（spawn bridge 文件队列模式），本会话完成 bridge drain：派发 `polymarket-specialist` 专员\n3. 专员 56 秒完成研究，v2 JSON 已写入 staging（`research/.staging/m008.json`，market-blind 契约合规：home 0.38 / draw 0.27 / away 0.35，confidence low，regime B）\n4. k3-dispatch 校验阶段将本 attempt **quarantine 到 `.staging/.invalid/20261030T120038Z-t24-m008/`，error_class = `reconciled_identity_untrusted`**，退出码非零，未 promote\n\n## 根因（系统性，需人工处理）\n- 专员实际运行模型为 **zai/glm-5.3**（运行时模型路由），而 `trader/delegation.py` 的 sanctioned 身份集合只认 `zai/glm-5.2`（GLM_FALLBACK_MODEL_REF）\n- bridge 响应中的模型身份因此**永远无法通过** `_trustworthy_identity` 校验——这不是本次偶发，今天 m005/m008/m010/m013 等多个候选均以同类 quarantine 失败（quarantine-events.jsonl 可证）\n- 修复方向：更新 `GLM_FALLBACK_MODEL_REF` 以覆盖当前路由版本，或放宽身份匹配规则\n\n## 影响\n- kickoff 22:30 已迫近，本候选 T-2 窗口实际已错过；候选 durable 行回 pending，租约到期后由后续 tick 处置（大概率 fail-closed missed）\n- 专员外部检索全部被网络策略拦截（kicker/weser-kurier 等零结果），即使身份修复，研究质量也受 regime B 限制\n\n**提醒人工补查**：① 身份常量与模型路由漂移问题（阻塞所有 T-24 追补）；② m008 开赛前无法完成决策是否需人工介入。\n\n无 missed 行；本 session 按 stop 契约结束，不再调用 t2-dispatch。"
+  }
+ ]
+}

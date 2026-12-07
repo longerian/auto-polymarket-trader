@@ -1,0 +1,27 @@
+{
+ "market_id": "3986276",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.48,
+  "draw": 0.27,
+  "away": 0.25
+ },
+ "confidence": "medium",
+ "evidence": "Atalanta hold a clear Elo advantage (+91 including home edge), but their recent form is unconvincing and Cagliari have started well defensively. Home advantage still makes Atalanta the likelier winner, with a fairly high draw chance given Cagliari\u2019s low-scoring profile and recent head-to-head competitiveness.\n\n{\"home\": 0.48, \"draw\": 0.27, \"away\": 0.25}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1627,
+  "completion_tokens": 1409,
+  "total_tokens": 3036,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1315
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1627
+ },
+ "elapsed_s": 10.2
+}

@@ -1,0 +1,19 @@
+{
+ "market_id": "5409194",
+ "match": "Manchester City FC vs AEK Athens FC",
+ "kickoff": "2026-10-20T19:00:00+00:00",
+ "messages": [
+  {
+   "id": "1562153836494331906",
+   "timestamp": "2026-10-20T17:21:38.035000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 01:30（北京时间）\n\n**认领候选**：m006 — Manchester City FC vs AEK（UCL，开球 10-21 03:00 北京时间，市场 5409194，run_id t2-9af03ed25f96d5fc20d6b989）\n\n**最终决策**：⛔ blocker — T-2 研究未能完成，未写 research JSON，未产生任何交易决策/订单\n\n**诊断**：\n- daily-run 阶梯正常推进至 `required_action == research_t2`\n- 研究阶段检索基础设施全部不可用：\n  - Tavily Search API 返回 432（plan usage limit exceeded，web_search 与 tavily_search 均命中同一配额）\n  - web_fetch 对 DuckDuckGo / Bing 搜索端点均被阻断（resolves to private/internal IP）\n- 按 brief 契约「time-limited or incomplete search should remain unfinished」：不写 shallow 低质 research 文件，候选留在 pending 状态，等待下一次 occurrence 重试\n\n**T-2 复核要点（未完成项）**：曼城 vs AEK 的临场伤停/停赛、预计首发（轮换风险——missing-signals 登记表中 UCL 强队轮换/首发类信号属必查项）、天气与行程，均未获得任何新证据覆盖，T-24 结论不得直接沿用\n\n**纸盘订单**：无"
+  },
+  {
+   "id": "1562171297583337475",
+   "timestamp": "2026-10-20T18:31:01.083000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-21 02:30（北京时间）\n\n**认领候选**：m006 — Manchester City FC vs AEK（UCL，开球 10-21 03:00 北京时间，market 5409194，run `t2-9af03ed25f96d5fc20d6b989`）\n\n**最终决策**：⛔ blocker — T-2 研究未完成，候选保持 pending\n\n**诊断**：\n- t2-dispatch 成功认领 1 个候选（batch-size 1），daily-run 返回 `required_action=research_t2`，租约正常\n- 研究阶段 web 检索工具（web_search / tavily_search）全部返回 **432 配额耗尽**（Tavily 计划用量超限），无法完成 T-2 source ladder（late injuries / 官方首发 / 停赛 / 场地天气均无法刷新）\n- 按 missing-signals 契约（轮换/首发类信号必须以最新公开证据刷新，未覆盖不得给 high confidence），且契约禁止伪造研究成功：**不写 research JSON，候选留待下次 occurrence 重试**\n- 另注意 capacity 信号：`t2_capacity_overload`（due cohort 3 vs slots 2，窗口剩余约 29 分钟）\n\n**T-2 复核要点**：无（研究未开始）\n**纸盘订单**：无\n**需要人工**：① 检查 Tavily 配额/升级计划；② 距开球仅 ~30 分钟，本候选本场大概率错过，建议人工决定是否手动处置"
+  }
+ ]
+}

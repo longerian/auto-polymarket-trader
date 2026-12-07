@@ -1,0 +1,55 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-04T19:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-09-05T19:00:00+00:00
+Home team: Villarreal  |  Away team: La Coruna
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Villarreal: 1571.0
+La Coruna: 1515.8
+(Elo difference home-away: +55.2; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Villarreal: rank 15, 3P 0W 2D 1L, GF 4 GA 5 GD -1, 2 pts
+  La Coruna: rank 8, 3P 1W 2D 0L, GF 5 GA 3 GD +2, 5 pts
+Neighbouring table rows:
+  13. Ath Bilbao       3P 1W 0D 2L 3:5 GD-2 3pts
+  14. Getafe           3P 1W 0D 2L 1:4 GD-3 3pts
+  15. Villarreal       3P 0W 2D 1L 4:5 GD-1 2pts
+  16. Celta            4P 0W 2D 2L 1:4 GD-3 2pts
+  17. Valencia         3P 0W 1D 2L 1:4 GD-3 1pts
+
+=== RECENT FORM — last 10 completed matches, Villarreal (newest first) ===
+  - 2026-08-28 [esp.1] vs Alaves (A): 0-1 (A, shots 19-9 (SOT 6-2))
+  - 2026-08-23 [esp.1] vs Ath Madrid (A): 2-2 (D, shots 13-19 (SOT 6-4))
+  - 2026-08-16 [esp.1] vs Santander (A): 2-2 (D, shots 12-17 (SOT 7-3))
+  - 2026-05-24 [esp.1] vs Ath Madrid (H): 5-1 (H, shots 14-9 (SOT 8-4))
+  - 2026-05-17 [esp.1] vs Vallecano (A): 0-2 (A, shots 11-15 (SOT 2-7))
+  - 2026-05-13 [esp.1] vs Sevilla (H): 2-3 (A, shots 6-13 (SOT 4-5))
+  - 2026-05-10 [esp.1] vs Mallorca (A): 1-1 (D, shots 7-18 (SOT 2-8))
+  - 2026-05-02 [esp.1] vs Levante (H): 5-1 (H, shots 20-12 (SOT 8-3))
+  - 2026-04-26 [esp.1] vs Celta (H): 2-1 (H, shots 13-9 (SOT 4-3))
+  - 2026-04-23 [esp.1] vs Oviedo (A): 1-1 (D, shots 7-16 (SOT 3-4))
+
+=== RECENT FORM — last 3 completed matches, La Coruna (newest first) ===
+  - 2026-08-30 [esp.1] vs Valencia (H): 3-1 (H, shots 11-12 (SOT 4-4))
+  - 2026-08-24 [esp.1] vs Malaga (A): 1-1 (D, shots 6-13 (SOT 4-2))
+  - 2026-08-17 [esp.1] vs Elche (H): 1-1 (D, shots 8-11 (SOT 3-6))
+
+=== HEAD-TO-HEAD, most recent 0 meetings ===
+  (no prior Villarreal vs La Coruna meetings on record)
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

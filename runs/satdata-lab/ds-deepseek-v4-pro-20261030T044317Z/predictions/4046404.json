@@ -1,0 +1,27 @@
+{
+ "market_id": "4046404",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.23,
+  "draw": 0.27,
+  "away": 0.5
+ },
+ "confidence": "medium",
+ "evidence": "Juventus are clearly stronger by Elo (effective gap around -132 including home advantage), are unbeaten this season, and have a much better recent form and shot profile. Sassuolo\u2019s home edge and Juventus\u2019 tendency to draw keep a draw/home chance meaningful, but an away win is most likely.\n\n{\"home\": 0.23, \"draw\": 0.27, \"away\": 0.50}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1674,
+  "completion_tokens": 4915,
+  "total_tokens": 6589,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4825
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1674
+ },
+ "elapsed_s": 64.9
+}

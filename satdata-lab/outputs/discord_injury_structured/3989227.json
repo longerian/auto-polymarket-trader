@@ -1,0 +1,57 @@
+{
+ "market_id": "3989227",
+ "match": "Chelsea FC vs Hull City AFC",
+ "kickoff": "2026-09-12T14:00:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Chelsea FC",
+   "player": "Henderson",
+   "type": "injury",
+   "detail": "手腕伤缺阵",
+   "quote": "- 切尔西：Henderson（手腕）、Emegha（肌肉）缺阵，Caicedo/Palestra 赛前存疑；Palmer、João Pedro 核心可用，周中联赛杯 6-3 胜利兹联",
+   "message_id": "1548310194382049292",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Chelsea FC",
+   "player": "Emegha",
+   "type": "injury",
+   "detail": "肌肉伤缺阵",
+   "quote": "- 切尔西：Henderson（手腕）、Emegha（肌肉）缺阵，Caicedo/Palestra 赛前存疑；Palmer、João Pedro 核心可用，周中联赛杯 6-3 胜利兹联",
+   "message_id": "1548310194382049292",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Chelsea FC",
+   "player": "Caicedo",
+   "type": "doubt",
+   "detail": "赛前存疑",
+   "quote": "- 切尔西：Henderson（手腕）、Emegha（肌肉）缺阵，Caicedo/Palestra 赛前存疑；Palmer、João Pedro 核心可用，周中联赛杯 6-3 胜利兹联",
+   "message_id": "1548310194382049292",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Chelsea FC",
+   "player": "Palestra",
+   "type": "doubt",
+   "detail": "赛前存疑",
+   "quote": "- 切尔西：Henderson（手腕）、Emegha（肌肉）缺阵，Caicedo/Palestra 赛前存疑；Palmer、João Pedro 核心可用，周中联赛杯 6-3 胜利兹联",
+   "message_id": "1548310194382049292",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 0,
+  "home_doubt": 2,
+  "away_doubt": 0
+ },
+ "status": "extracted",
+ "team_level_notes": [
+  "赫尔城伤停多达 8 人，周中杯赛 0-1 负桑德兰（队伍级，无球员名）"
+ ]
+}

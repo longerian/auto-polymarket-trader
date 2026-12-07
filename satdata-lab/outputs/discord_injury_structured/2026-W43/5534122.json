@@ -1,0 +1,44 @@
+{
+ "market_id": "5534122",
+ "match": "Arsenal FC vs Everton FC",
+ "kickoff": "2026-10-24T14:00:00+00:00",
+ "records": [
+  {
+   "side": "h",
+   "team_name": "Arsenal FC",
+   "player": "Saka",
+   "type": "injury",
+   "detail": "四头肌伤缺6-8周",
+   "quote": "- 欧战夹击：Arsenal 周中客战拜仁 2-2（Arteta 自认「6 天 3 赛」），Saka 四头肌伤缺 6-8 周、Saliba/Tzolis 缺阵，但 matchday 报道确认不大轮换",
+   "message_id": "1563531641765503017",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Arsenal FC",
+   "player": "Saliba",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 欧战夹击：Arsenal 周中客战拜仁 2-2（Arteta 自认「6 天 3 赛」），Saka 四头肌伤缺 6-8 周、Saliba/Tzolis 缺阵，但 matchday 报道确认不大轮换",
+   "message_id": "1563531641765503017",
+   "pit_class": "t2"
+  },
+  {
+   "side": "h",
+   "team_name": "Arsenal FC",
+   "player": "Tzolis",
+   "type": "injury",
+   "detail": "缺阵",
+   "quote": "- 欧战夹击：Arsenal 周中客战拜仁 2-2（Arteta 自认「6 天 3 赛」），Saka 四头肌伤缺 6-8 周、Saliba/Tzolis 缺阵，但 matchday 报道确认不大轮换",
+   "message_id": "1563531641765503017",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 3,
+  "away_inj": 0,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

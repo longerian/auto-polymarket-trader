@@ -1,0 +1,12 @@
+{
+ "market_id": "4273069",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.29,
+  "away": 0.29
+ },
+ "confidence": "low",
+ "evidence": "Elo -32 客优但 Newcastle 主场；Hull 升班马4轮不败防守好（丢2球）；Newcastle 状态波动大（1-4 Leeds）；无 H2H。",
+ "veto_reasons": []
+}

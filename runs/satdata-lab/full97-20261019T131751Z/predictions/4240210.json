@@ -1,0 +1,12 @@
+{
+ "market_id": "4240210",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.56,
+  "draw": 0.25,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Espanol are clearly favored: the Elo gap plus home edge points their way, they sit 8th vs Elche’s winless 20th, and the H2H is unbeaten for Espanol over the last four meetings. Elche have been competitive in narrow defeats and generate shots, which keeps the away/draw chances alive, but their defense has been far leakier. A home lean with a meaningful draw chance is appropriate.",
+ "veto_reasons": []
+}

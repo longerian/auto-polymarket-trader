@@ -1,0 +1,12 @@
+{
+ "market_id": "4016645",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.09,
+  "draw": 0.18,
+  "away": 0.73
+ },
+ "confidence": "high",
+ "evidence": "Reasoning: - **Elo gap**: Bayern leads by ~218 Elo even after Elversberg's home advantage is accounted for — a massive quality differential. Elo-based models typically give the higher-rated side ~70–78% win expectation in such a scenario. - **Table/form**: Elversberg are a surprise 4th with two wins, but both were narrow one-goal wins (4-3, 3-2) with heavy shots against (25 and 21 conceded) — sugg…",
+ "veto_reasons": []
+}

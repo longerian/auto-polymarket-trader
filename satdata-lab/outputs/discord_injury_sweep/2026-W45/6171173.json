@@ -1,0 +1,13 @@
+{
+ "market_id": "6171173",
+ "match": "SC Paderborn 07 vs Eintracht Frankfurt",
+ "kickoff_bj": "2026-11-07T14:30:00.000Z",
+ "messages": [
+  {
+   "id": "cron-direct-delivery:v1:cron:69761f78-9b4a-4f99-b7db-654746f14484:1794054601086:discord:main:channel%3A1535132427918385212:",
+   "timestamp": "2026-11-07T12:34:15.203Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-11-07 20:35（北京时间）\n\n**认领候选**：m008 — SC Paderborn 07 vs Eintracht Frankfurt（德甲第 9 轮，北京时间今晚 22:30 开球，market 6171173）\n\n**最终决策**：终态 no_trade（durable 行已终态，无订单提交，无远程写入）\n\n**T-2 复核要点**（均完成德语 source ladder + missing-signals 必查刷新）：\n- **伤停/阵容（T-2 当日刷新）**：法兰克福 Götze 中耳炎确定缺席（Hütter 周四发布会），队长 Robin Koch 膝伤赛日成疑；仅 Ngankam 长期伤缺。帕德博恩 Felix Götze 伤愈复出\n- **积分/近况**：帕德博恩第 14（9 分）——联赛第二弱进攻（8 轮 6 球、转化率 5.7%、5 轮零进球）但防守联赛第三好（9 失球）且连续两轮零封；法兰克福第 9（11 分），周中德国杯客场 3-1 淘汰 HSV，xG 1.5 vs 0.9 占优\n- **必查项 H2H**：帕德博恩主场对法兰克福历史 3 战全胜（但最近一次已是 2020 年，权重有限）\n- **必查项欧战负荷**：法兰克福本季无欧战（仅双线），轮换/负荷折扣不适用\n- **结论**：排序 away > draw > home 与市场一致，但 Götze 缺席+Koch 成疑、法兰克福客场零封为零与主队防守韧性形成实质对冲 → confidence 仅 medium，不足以过 approval gate，preflight 判定 **no_trade**\n\n**纸盘订单号**：无（no_trade 终态，未生成 approval snapshot）\n\n按契约 session 结束，不调 t2-dispatch；后续兄弟候选归下一个 15 分钟 tick。"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "market_id": "7401305",
+ "match": "Lens vs Le Havre",
+ "kickoff_bj": null,
+ "messages": [
+  {
+   "id": "outbound-delivery:f8f29473-e12f-4572-bdcf-40781bb88770:message-tool:eQBt1LDmHkkzEMKQVxd4ZPrB:call_da4e017e6b9c4f58a97ca484:0",
+   "timestamp": "2026-12-05T17:56:04.920Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-12-06 01:58（北京时间）\n- **认领候选**：m022 / market 7401305（Lens vs Le Havre，法甲，12-05 19:45Z 开球）\n- **过程**：T-24 研究缺失 → k3-dispatch 单候选生产者补齐（bridge 模式，drain 完成，specialist 研究验证 valid 并原子 promote）\n- **最终结果**：⛔ **budget_deferred**（session_action=stop）——daily-run 返回阻塞：本 tick 预算耗尽，该 occurrence 已持久化重排队并释放租约，回显的 claim_token 已过期。契约要求本次 session 立即结束，不得重跑任何命令；下一个固定 15 分钟 tick 会重新认领并从持久化研究检查点恢复\n- **T-2 复核**：未进入 T-2 研究阶梯（T-24 补齐后即被预算闸门拦下）\n- **纸盘订单**：无（全程 read-only，无远程写入）"
+  }
+ ]
+}

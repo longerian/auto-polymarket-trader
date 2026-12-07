@@ -1,0 +1,16 @@
+{
+ "market_id": "nomatch_Venezia_vs_Inter",
+ "match": "Venezia vs Inter",
+ "kickoff": null,
+ "records": [
+  {
+   "team_name": "- Inter 确认",
+   "player": "Lautaro",
+   "type": "injury",
+   "detail": "左股屈肌",
+   "quote": "预测首发与 T-24 一致，无方向性偏离\n- Inter 确认缺 Lautaro（左股屈肌）、Luis Henrique",
+   "message_id": "904729c5-06b0-41d0-b60b-66397ad4c2aa",
+   "pit_class": "t2"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "market_id": "4019521",
+ "match": "Athletic Club vs Elche CF",
+ "kickoff": "2026-09-12T16:30:00+00:00",
+ "records": [
+  {
+   "side": "home",
+   "team_name": "Athletic Club",
+   "player": "Guruzeta",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 开赛日官方23人名单已核（El Correo）：Guruzeta/Vivian 等伤缺但主力框架齐整；Elche 仅 Boayar/Yago Santiago 缺席",
+   "message_id": "1548344245381759139",
+   "pit_class": "t2"
+  },
+  {
+   "side": "home",
+   "team_name": "Athletic Club",
+   "player": "Vivian",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- 开赛日官方23人名单已核（El Correo）：Guruzeta/Vivian 等伤缺但主力框架齐整；Elche 仅 Boayar/Yago Santiago 缺席",
+   "message_id": "1548344245381759139",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Elche CF",
+   "player": "Boayar",
+   "type": "injury",
+   "detail": "缺席",
+   "quote": "- 开赛日官方23人名单已核（El Correo）：Guruzeta/Vivian 等伤缺但主力框架齐整；Elche 仅 Boayar/Yago Santiago 缺席",
+   "message_id": "1548344245381759139",
+   "pit_class": "t2"
+  },
+  {
+   "side": "away",
+   "team_name": "Elche CF",
+   "player": "Yago Santiago",
+   "type": "injury",
+   "detail": "缺席",
+   "quote": "- 开赛日官方23人名单已核（El Correo）：Guruzeta/Vivian 等伤缺但主力框架齐整；Elche 仅 Boayar/Yago Santiago 缺席",
+   "message_id": "1548344245381759139",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 2,
+  "away_inj": 2,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "extracted"
+}

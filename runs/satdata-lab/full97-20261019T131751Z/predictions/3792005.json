@@ -1,0 +1,12 @@
+{
+ "market_id": "3792005",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.07,
+  "draw": 0.15,
+  "away": 0.78
+ },
+ "confidence": "high",
+ "evidence": "- **Elo gap:** Bayern's 1756.5 vs Schalke's 1427.7 (−328.8, home advantage already included) is an enormous gulf — Bayern are elite-tier, Schalke newly promoted and bottom-end. - **Table:** After 1 round: Bayern 1st (5-1 win), Schalke 17th (0-3 loss, GD −3), sitting in the relegation zone. - **Form:** Schalke lost 0-3 to Augsburg with shots heavily against (11-24, SOT 5-13). Bayern crushed Stuttga…",
+ "veto_reasons": []
+}

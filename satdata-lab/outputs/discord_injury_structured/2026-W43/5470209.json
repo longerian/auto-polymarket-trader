@@ -1,0 +1,24 @@
+{
+ "market_id": "5470209",
+ "match": "Beşiktaş JK vs Crystal Palace FC",
+ "kickoff": "2026-10-22T19:00:00+00:00",
+ "records": [
+  {
+   "side": "a",
+   "team_name": "Crystal Palace FC",
+   "player": "Timber",
+   "type": "injury",
+   "detail": "伤缺",
+   "quote": "- ✅ 官方首发确认（水晶宫官网 matchday team news）：贝西克塔斯**轮换 8 人**（周一联赛 0-2 负特拉布宗后仅 Nübel/Miretti/Trossard 连续首发），Vlahović 替补；水晶宫伤情仅 Timber 一人，Mateta 赛季首次回归首发 —— 命中 missing-signals 登记表的 UEL 主队轮换场景，已覆盖",
+   "message_id": "1562892914772676741",
+   "pit_class": "t2"
+  }
+ ],
+ "counts": {
+  "home_inj": 0,
+  "away_inj": 1,
+  "home_doubt": 0,
+  "away_doubt": 0
+ },
+ "status": "ok"
+}

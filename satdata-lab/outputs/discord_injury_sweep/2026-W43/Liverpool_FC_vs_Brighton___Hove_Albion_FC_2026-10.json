@@ -1,0 +1,13 @@
+{
+ "market_id": null,
+ "match": "Liverpool FC vs Brighton & Hove Albion FC",
+ "kickoff": "2026-10-25T14:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563894655471456359",
+   "timestamp": "2026-10-25T12:39:01.622000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 20:35（北京时间）\n\n**认领候选**：m005 — Liverpool FC vs Brighton & Hove Albion FC（EPL 第8轮，Anfield，北京时间 22:00 开球；run: t2-af8a8fa85e2870f4cf7a6718）\n\n**最终决策**：⚠️ `halted` — 未下单（无纸盘订单）\n- T-2 研究 ladder 已完成（research/m005.json 已写入，fingerprint 6ad044ba…）\n- 策略判定 `approve_trade`：BUY home(Liverpool) YES @ 0.46，size 8.02，max_loss 3.789（conservative 模式，preflight ready、无 blockers）\n- 执行 `daily-auto-execute`（携带原始 claim-token）被策略闸门拦截：**automatic trading is halted by an open diagnostic**（policy status=halted，session_reason=auto_execute_not_clean，remote_order_id=null，未发生任何远程写）\n\n**T-2 复核要点**：\n- 排序 home > away > draw，medium confidence，与市场 45/29/25 对齐\n- Liverpool：Iraola 治下 11 场仅 1 负、周中欧冠 4-3 Villarreal；但联赛主场 5 场不胜（5th/12分）；Szoboszlai 缺阵、Muñoz 存疑、Barcola 复出（The Athletic + 官网队报刷新）\n- Brighton：第 3 名 16/21 分、客场 10 球状态火热；Mitoma 存疑、Minteh/Wieffer 体检、Ferguson/Tzímas/Yohanna 缺阵\n- ⛈️ Storm Boelo：Met Office 黄色预警，截至上午比赛照常，但存在推迟/大风方差\n- missing-signals 必查项已刷新：伤停/首发/天气均为 T-2 新证据，无未覆盖的 EPL 场景命中\n\n**后续**：自动交易因 open diagnostic 全局 halted，需人工排查后恢复；本候选策略快照保留，人工可用 `批准当前策略` 路径处理或等下一 occurrence 重试。本次 session 就此结束。"
+  }
+ ]
+}

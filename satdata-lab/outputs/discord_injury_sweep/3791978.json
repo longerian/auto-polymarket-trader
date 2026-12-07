@@ -1,0 +1,34 @@
+{
+ "market_id": "3791978",
+ "match": "Brentford FC vs Sunderland AFC",
+ "kickoff": "2026-09-05T14:00:00+00:00",
+ "t24_messages": [
+  {
+   "id": "1543576348365291570",
+   "timestamp": "2026-08-30T11:01:19.712Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-30 19:00（北京时间）\n\n**认领候选**：m030 — Leeds United vs Brentford（EPL，市场 3654026，开赛 21:00）\n\n**T-2 复核要点**（T-24 结论刷新）：\n- Leeds：Gnonto/Gudmundsson 仅回到合练、本场大概率不上（Farke 8/28 发布会，BBC/官网一手信源）；Gruev 长期伤缺；Mateo Joseph 踝伤\n- Brentford：3-0 热刺 + 杯赛大轮换后主力全部休整完毕，预计全主力 XI（仅 van den Berg 腹股沟、Milambo ACL 缺阵）；新援 Diouf 已注册\n- 天气：Elland Road 周日午后有零星小雨（yr.no ~4mm），判定非实质影响\n- missing-signals 登记表无 EPL 同场景必查项命中\n- 排序 away > home > draw（medium confidence），与市场定价一致（away 0.37 / home 0.34 / draw 0.28）\n\n**最终决策**：no_trade（研究已写入并 finalize，durable 行达终态 terminal_completed；未产生 approve_trade snapshot，无自动下单资格）\n\n**纸盘订单**：无。Session 按契约结束，兄弟候选归下一个 15 分钟 tick。"
+  },
+  {
+   "id": "1543286190445436948",
+   "timestamp": "2026-08-29T15:48:20.673Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-29 23:46（北京时间）\n\n**认领候选**：m018 — Tottenham Hotspur vs Newcastle United（EPL，开球 00:30 北京时间）\n**最终决策**：approve_trade ✅（T-2 阶梯走完，auto-enabled 变体，全 gates 通过）\n**纸盘订单号**：`paper-daily-20260828T144244Z-m018-t2-9aabbd339761-1_1_1-conservative-1788018472`（PAPER）\n\n**策略**：BUY home(热刺胜) 8.41 股 @ 0.44，最大损失 3.80（conservative 模式）\n\n**T-2 复核要点**：\n- 已读 missing-signals 登记表（无 EPL 专项命中；轮换/首发刷新契约已执行）\n- Spurs 伤停为「恢复型」：Porro / Van de Ven / Udogie 复出，Savio 周中首秀 1球1助，Marmoush 可首秀，Tonali 战旧主首发；缺 Simons / Kulusevski / Odobert / Maddison\n- Newcastle 为「缺失型」：Burn / Joelinton / Livramento / Osula 缺阵，中锋空缺；客战 22 场仅 4 胜，新帅 Jaissle 磨合期\n- 反方：Spurs 上轮 0-3 负 Brentford；纽卡今年 2 月刚客场 2-1 赢过热刺\n- 市场一致（home 0.43/44），排序 home > away > draw，中等置信（官宣首发未出，按契约不给 high）"
+  },
+  {
+   "id": "1540737768408227921",
+   "timestamp": "2026-08-22T15:01:49.512Z",
+   "pit_class": "t24",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-08-22 23:00（北京时间）\n\n**认领候选**：m006 — Brentford vs Tottenham（EPL，开赛 2026-08-23 00:30 北京时间，市场 3435083）\n\n**研究完成**：T-2 source ladder 已完成并写入 research/m006.json（medium confidence，ranking: home > draw > away，与市场主胜 0.44/0.45 aligned）。\nT-2 复核要点：\n- 热刺官方发布会确认：范德文、波罗、萨尔缺阵，西米斯/奥多贝尔/库卢塞夫斯基长期伤停，库杜斯不太可能冒险首发；多名新援首秀磨合（Evening Standard 08-21）\n- 布伦特福德阵容齐整，仅范登贝尔赫/米拉姆博缺阵，桑加雷预计首发，季前 7-0 胜法兰克福（Squawka/Football365）\n- 反面证据：H2H 近 6 次布伦特福德不胜、热刺季前不败（TNT Sports/Goal）→ 压制 confidence 至 medium\n- 必查项刷新：missing-signals 登记表无 EPL 同场景未查条目，无遗漏信号命中\n\n**最终结果**：❌ blocker（非终态决策）\n- stage 到达 t2_finalized 后 finalize 阶段抛出 `CredentialInitializationError: operation failed`，伴随多条 Polymateway/CLOB SSL 错误（UNEXPECTED_EOF / handshake timeout）\n- required_action=investigate，session_action=stop → 本次 session 按契约立即结束，未再认领下一个\n- 无任何远程写操作发生，无订单提交\n\n**建议**：人工检查 Polymarket API 凭据初始化与网络连通性（SSL 错误疑似网络/代理不稳定），恢复后该候选租约到期可由下一 tick 重新认领。"
+  }
+ ],
+ "t2_messages": [
+  {
+   "id": "1545770622385262642",
+   "timestamp": "2026-09-05T12:20:35.406Z",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-09-05 20:20（北京时间）\n\n**认领候选**：m007 — Brentford FC vs Sunderland AFC（EPL，开球 22:00 北京时间，market 3791978）\nrun_id：`t2-2143604889dbc70a533b0fd3`\n\n**最终决策**：approve_trade ✅ → 但自动执行失败（PublicDataUnavailable），**未提交任何订单** ❌\n\n**T-2 复核要点**（研究快照 12:21Z，5 条证据 / 4 个独立源，含官方一手源）：\n- Brentford 官方发布会（Andrews）：Jensen/Dasilva/van den Berg/Milambo 缺阵，但核心框架健康、无新增伤病；3-0 胜热刺首发保持可用\n- Sports Mole：Sunderland 自 1987 年以来客战 Brentford 不胜；客队仅缺 Diarra（大腿），Adingra（脚踝）确认缺阵\n- Sunderland Echo + WhoScored：桑德兰上赛季客场仅 5/19 胜，本季首客已负；主队 4 分 + 杯赛 6-0 状态火热\n- 天气（Met Office/BBC）：伦敦周六干燥微风，无物质影响\n- missing-signals 登记表无 EPL 命中条目，无未覆盖必查项\n- 结论：home > draw > away，medium confidence（主队中场伤病堆积 + 客队低位韧性限制置信度），与市场 0.56/0.24/0.18 对齐\n\n**执行失败详情**：审批快照已生成（BUY home YES @ 0.57，target 13.07，max loss 7.61，conservative/bounded-loss，快照 13:59Z 过期），但 `daily-auto-execute` 在 geoblock 预检阶段遭遇 `PublicDataUnavailable`（polymarket.com/api/geoblock SSL 连接错误，本 tick 内第二次 SSL 异常）→ 按契约停止，无远程写入"
+  }
+ ],
+ "status": "hit"
+}

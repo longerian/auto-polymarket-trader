@@ -1,0 +1,12 @@
+{
+ "market_id": "3986276",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.54,
+  "draw": 0.25,
+  "away": 0.21
+ },
+ "confidence": "medium",
+ "evidence": "**Reasoning:** - **Elo:** Atalanta +91.1 including home advantage (~+65), so a genuine but modest underlying edge (~+26 pre-home). That maps to an expected score of roughly 0.63 — a clear but not overwhelming home favorite. - **Table/form:** Both are 2W-0D-1L on 6 pts, effectively neck-and-neck. Cagliari has been tighter defensively (1 GA in 3), Atalanta more open (3 GA) and was dominated shot-wis…",
+ "veto_reasons": []
+}

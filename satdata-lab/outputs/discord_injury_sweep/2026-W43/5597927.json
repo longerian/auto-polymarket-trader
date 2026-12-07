@@ -1,0 +1,13 @@
+{
+ "market_id": "5597927",
+ "match": "Athletic Club vs Getafe CF",
+ "kickoff": "2026-10-25T13:00:00+00:00",
+ "messages": [
+  {
+   "id": "1563870824467792005",
+   "timestamp": "2026-10-25T11:04:19.868000+00:00",
+   "pit_class": "t2",
+   "content": "# ⏱️ T-2 Dispatcher | 2026-10-25 19:00（北京时间）\n\n**认领候选**：m002 — Athletic Club vs Getafe CF（La Liga J10，San Mamés，北京时间今晚 21:00 开球）· market 5597927\n\n**T-2 复核要点**（source ladder 已刷新，medium confidence，与市场一致 home>draw>away）：\n- 🏥 Athletic 减员严重：Laporte 停赛，Sancet（长期伤）、Eguiluz 因伤缺阵（Goal.com 西语 + analiticafantasy 交叉）\n- 🛡️ Getafe 同样残防：Djené 停赛、Zaid Romero 伤缺（Mundo Deportivo）\n- 📊 官方积分榜：双队同处低谷（Athletic 9轮~8分 / Getafe 9分）\n- 🤝 H2H 平局密集：近42次交锋 18 平（~43%），Sports Mole 亦预测 1-1 → draw 低估风险已记入 contrary_case，故未给 high confidence\n- missing-signals 登记表无同联赛同场景命中条目，伤停/停赛/H2H/积分榜必查项均已刷新\n\n**最终决策**：approve_trade（auto，conservative 模式，BUY home @ 0.63 × 11.82 shares，max_loss 7.58 USDC，全部 policy gates 通过 eligible）\n\n**纸盘订单号**：`paper-daily-20261024T121158Z-m002-t2-7ccb5bddefe7-1_1_1-conservative-1792926225`（remote_status: PAPER）\n\n⚠️ **注意**：提交后自动同步失败（blocker: automatic post-submit synchronization failed，required_action: diagnose_auto_halt），session_action=stop，本次 session 已按契约终止。订单状态为 submitted_unverified，建议人工核实该 paper 订单的同步状态。"
+  }
+ ]
+}

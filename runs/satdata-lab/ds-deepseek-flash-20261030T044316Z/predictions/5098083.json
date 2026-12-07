@@ -1,0 +1,27 @@
+{
+ "market_id": "5098083",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.67,
+  "draw": 0.2,
+  "away": 0.13
+ },
+ "confidence": "medium",
+ "evidence": "Atalanta holds a large Elo advantage (+206) and faces a Venezia side with 0 points from five league games, conceding heavily. Atalanta\u2019s own form is inconsistent and low-scoring, and the recent head-to-head includes a 0-0, so draw risk is non-trivial. Still, the gap in quality and home advantage strongly favor Atalanta.\n\n{\"home\": 0.67, \"draw\": 0.20, \"away\": 0.13}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1603,
+  "completion_tokens": 485,
+  "total_tokens": 2088,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 379
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1603
+ },
+ "elapsed_s": 4.0
+}
